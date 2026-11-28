@@ -815,6 +815,24 @@ function lbl(b){ return b ? '<span class="ovn-label">' + b + ')</span>' : ''; }
 function tabellUtanRuta(r){
   return r.typ === 'tabell' && !!r.matris && !r.matris.some(function(rr){ return rr.some(function(c){ return c && typeof c === 'object'; }); });
 }
+/* TYPVALET (Joachim 2026-11-28, procent delkapitel 2 Problemlösning; KONVENTIONER "Typvalet"). Ett tillägg i valrutan,
+   ingen ny komponent: "Vad söks?  andelen  delen  det hela" före svarsraden, och svarsraden ligger DOLD (som "+ led").
+   Valrutan rättar direkt vid klicket: fel val blir rött och raden visas inte — eleven väljer igen; rätt val blir grönt,
+   valet låses och raden visas. Det FÖRSTA valet avgör om typvalet räknas som rätt och är det som loggas (typvalets
+   egen nod, tv.logg). En dold svarsrad räknas i nämnaren som obesvarad. Börja om nollställer valet och döljer raden.
+   Data: rad.typval (på stegraden, bråkraden och formkedjan — valet efter deluppgiftens fråga, raden dold) eller
+   grupp.typval (efter rubriken; alla gruppens rader dolda, också flerval, tecken och ringa in; utan rader bara valet).
+   tv = { fraga (valets fråga), alt (alternativen), ratt (det rätta alternativet), logg?: nod, loggStore? }.
+   Elevtexten (fraga, alt) står i bladets data. Utan typval ritas och rättas allt som förut. */
+function typvalHtml(tv){
+  return '<div class="ovn-typval"' + (tv.logg ? ' data-logg="' + tv.logg + '"' + (tv.loggStore ? ' data-logg-store="' + tv.loggStore + '"' : '') : '')
+    + ' style="flex-basis:100%;display:flex;align-items:center;gap:14px;flex-wrap:wrap;">'
+    + '<span class="ovn-text">' + tv.fraga + '</span>'
+    + '<div class="valruta-grid ovn-typval-grid" data-typval="1" data-ratt="' + encodeURIComponent(tv.ratt) + '" data-flera="">'
+    + tv.alt.map(function(a){ return '<button type="button" class="valruta-btn" data-val="' + encodeURIComponent(a) + '">' + a + '</button>'; }).join('')
+    + '</div></div>';
+}
+function typvalDold(inner){ return '<div class="ovn-typval-dold" hidden style="flex-basis:100%;">' + inner + '</div>'; }
 /* FRÅGAN PÅ EGEN RAD — MED BOKSTAVEN (KONVENTIONER: "a) b) bara vid deluppgifter, också de på raden"; Joachim
    2026-11-21). Rader vars fråga står på en egen rad ovanför rutorna (talföljd, beräkningsraden med avskrift, lucka,
    berakna) lade frågan i en ruta med full bredd — bokstaven blev ensam på raden ovanför. Nu står bokstaven och
@@ -1124,11 +1142,14 @@ function bladHTML(blad){
     // bara en uppgift finns inget att skilja, och bokstaven blir en etikett utan funktion
     // (Joachims granskning 2026-10-04). Figurrader bär inget svar och räknas inte med.
     var _delar = grupp.rader.filter(function(r){ return r.typ !== 'figur' && r.typ !== 'svgfigur' && !tabellUtanRuta(r); }).length;
+    // TYPVALET PÅ GRUPPEN: valet efter rubriken, gruppens rader dolda tills valet är rätt.
+    if(grupp.typval) html += '<div class="ovn-rad ovn-typval-rad">' + typvalHtml(grupp.typval) + '</div><div class="ovn-typval-dold" hidden>';
     grupp.rader.forEach(function(rad){
       var _radStart = html.length;
       radHTML(rad);
       if(rad.logg) html = html.slice(0, _radStart) + radMedLogg(html.slice(_radStart), rad, grupp);   // (e)
     });
+    if(grupp.typval) html += '</div>';
     function radHTML(rad){
       // En figurrad bär inget svar — den hör till uppgiften och ska inte ta en bokstav, annars
       // hoppar deluppgifterna över a) varje gång en figur står först.
@@ -2036,7 +2057,7 @@ function bladHTML(blad){
       } else if(rad.typ === 'stegrad' || rad.typ === 'brakrad'){
         // STEGRADEN och BRÅKRADEN (2026-11-27, procent moment 3): frågan på bokstavens rad, sedan raderna (stegradHtml).
         if(rad.fraga) html = fragaPaRaden(html, bokstav, matteUt(rad.fraga));
-        html += stegradHtml(rad);
+        html += rad.typval ? typvalHtml(rad.typval) + typvalDold(stegradHtml(rad)) : stegradHtml(rad);   // typvalet
       } else if(rad.typ === 'flerled' && (rad.led || []).some(function(l){ return l.form || l.text != null; })){
         /* FORMKEDJAN (TILLÄGG, Joachim 2026-11-26, procent åk7 moment 1): flerled med en FORM PER LED —
            "12/16 = 3/4 = 0,75 = 75 %". Varje led är en formruta (formRuta: bråk, enklaste form, hundradelar,
@@ -2051,7 +2072,12 @@ function bladHTML(blad){
           _fforst = false;
           _fk += l.text != null ? '<span class="ovn-text ovn-num">' + matteUt(l.text) + '</span>' : formRuta(l);
         });
-        if(rad.svg) html += '<div style="display:flex;flex-direction:column;gap:10px;"><div class="alg-bild">' + rad.svg + '</div>'
+        if(rad.typval){
+          // TYPVALET: deluppgiftens fråga på bokstavens rad, valet, och kedjan dold tills valet är rätt.
+          if(rad.fraga) html = fragaPaRaden(html, bokstav, matteUt(rad.fraga));
+          html += typvalHtml(rad.typval) + typvalDold('<div class="ovn-formkedja" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">' + _fk + '</div>');
+        }
+        else if(rad.svg) html += '<div style="display:flex;flex-direction:column;gap:10px;"><div class="alg-bild">' + rad.svg + '</div>'
           + '<div class="ovn-formkedja" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">' + _fk + '</div></div>';
         else html += _fk;
       } else if(rad.typ === 'flerled'){
@@ -2477,6 +2503,35 @@ function bygg_blad(rotEl, blad){
   }
   rotEl.querySelectorAll('.valruta-grid').forEach(function(grid){
     var flera = grid.dataset.flera === '1';
+    if(grid.dataset.typval){
+      /* TYPVALET: rättas direkt. Fel val rött, raden dold, eleven väljer igen; rätt val grönt, låst, raden visas.
+         Första valet loggas (typvalets nod) och avgör poängen (data-forsta). */
+      grid.querySelectorAll('.valruta-btn').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          if(grid.dataset.klar) return;
+          var ok = decodeURIComponent(btn.dataset.val) === decodeURIComponent(grid.dataset.ratt);
+          grid.querySelectorAll('.valruta-btn').forEach(function(b){ b.classList.remove('is-vald', 'correct', 'wrong'); });
+          btn.classList.add('is-vald', ok ? 'correct' : 'wrong');
+          if(!grid.dataset.forsta){
+            grid.dataset.forsta = ok ? 'ratt' : 'fel';
+            var _tg = grid.closest('[data-logg]'), _tn = _tg && _tg.getAttribute('data-logg'), _ts = _tg && _tg.getAttribute('data-logg-store');
+            var _tst = _ts === 'k4' ? window.MasteryK4 : _ts === 'k3' ? window.MasteryK3 : window.Mastery;
+            if(_tn && window.AK8_UI && AK8_UI.loggaForstaForsoket) AK8_UI.loggaForstaForsoket(grid, _tst, _tn, ok);
+          }
+          if(!ok) return;
+          grid.dataset.klar = '1';
+          var tv = grid.closest('.ovn-typval'), dold = null;
+          if(tv && tv.nextElementSibling && tv.nextElementSibling.classList.contains('ovn-typval-dold')) dold = tv.nextElementSibling;
+          else if(tv && tv.parentElement && tv.parentElement.nextElementSibling && tv.parentElement.nextElementSibling.classList.contains('ovn-typval-dold')) dold = tv.parentElement.nextElementSibling;
+          if(dold){
+            dold.hidden = false;
+            (window.requestAnimationFrame || setTimeout)(function(){ valradOrdna(dold); });
+            var f0 = dold.querySelector('input.ovn-in'); if(f0) f0.focus();
+          }
+        });
+      });
+      return;
+    }
     grid.querySelectorAll('.valruta-btn').forEach(function(btn){
       btn.addEventListener('click', function(){
         if(flera){
@@ -2526,6 +2581,15 @@ function bygg_blad(rotEl, blad){
       /* EN DOLD RUTA ÄR INGEN SVARSENHET. Kedjans extra led är gömda tills eleven trycker
          "+ led", och nämnaren ska räkna det hon ser. Utan den här raden gav ett tomt blad
          63 av 71 i stället för 63 av 63. */
+      /* TYPVALET: en ruta som bara är dold därför att typvalet inte är gjort räknas som obesvarad (Joachim 2026-11-28, c)
+         — med samma undantag som en synlig tom ruta (valfritt led, tom tredje rad eller mittrad). */
+      var _tvd = inp.closest('.ovn-typval-dold');
+      if(_tvd && _tvd.hidden && !inp.hidden && inp.parentElement.closest('[hidden]') === _tvd){
+        if(inp.dataset.krav === 'frivilligt') return;
+        if(STEG_TREDJE[inp.dataset.steg] && inp.closest('.ovn-stegrad').dataset.tom3 === '1') return;
+        if(STEG_MITT[inp.dataset.steg] && inp.closest('.ovn-stegrad').dataset.tom2 === '1') return;
+        totalt++; return;
+      }
       if(inp.hidden || inp.closest('[hidden]')) return;
       if(inp.dataset.krav === 'frivilligt' && String(inp.value).trim() === '') return;
       if(STEG_TREDJE[inp.dataset.steg] && inp.closest('.ovn-stegrad').dataset.tom3 === '1') return;
@@ -2971,6 +3035,8 @@ function bygg_blad(rotEl, blad){
     rotEl.querySelectorAll('.valruta-grid').forEach(function(grid){
       if(blad.stegvis){ var gg = grid.closest('.ovn-grupp'); if(gg && gg.classList.contains('steg-dold')) return; }
       totalt++;
+      // TYPVALET: redan rättat vid klicket och loggat där; det första valet avgör poängen. Markeringen står kvar.
+      if(grid.dataset.typval){ if(grid.dataset.forsta === 'ratt') ratt++; return; }
       var ratta = decodeURIComponent(grid.dataset.ratt).split('|');
       var flera = grid.dataset.flera === '1';
       var valda = [];
@@ -3208,6 +3274,9 @@ function bygg_blad(rotEl, blad){
       inp.classList.remove('correct','wrong','just-checked');
     });
     rotEl.querySelectorAll('.valruta-btn').forEach(function(b){ b.classList.remove('is-vald','correct','wrong'); });
+    // TYPVALET (e): valet nollställs och raden döljs igen. Loggningen står kvar (första försöket på bladet).
+    rotEl.querySelectorAll('.ovn-typval-grid').forEach(function(g){ delete g.dataset.forsta; delete g.dataset.klar; });
+    rotEl.querySelectorAll('.ovn-typval-dold').forEach(function(d){ d.hidden = true; });
     rotEl.querySelectorAll('.ovn-tecken .ak8-chip').forEach(function(c){ c.classList.remove('sel', 'ratt', 'fel'); });   // teckenrutan
     rotEl.querySelectorAll('.ovn-fasit, .ovn-mark').forEach(function(f){ f.remove(); });
     // Nollställ flervalsknappar – ta bort vald, rätt och fel

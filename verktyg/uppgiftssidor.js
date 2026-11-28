@@ -6,7 +6,7 @@
 
    Ur sidans egna datafiler: varje moment, blad och variant (?moment=…&blad=…, MOMENTEN-kartan) och varje författat
    test (?test=…, BLAD_*_TEST.TESTER) — ett nytt blad eller test mäts utan att listan här ändras.
-   preLas(forst): pre-skriptet — grindens egen rad (forst), sedan NivaRad:s nyckel <prefix>_naddNiva<n>_<id> för varje moment på sidan, satt innan sidans spärr läser den.
+   preLas(forst): pre-skriptet — grindens egen rad (forst), typvalet (rätt val, verktyg/typval-visa.js), sedan NivaRad:s nyckel <prefix>_naddNiva<n>_<id> för varje moment på sidan, satt innan sidans spärr läser den.
    Ingen nätväg, ingen fil ändras (utom pre-skriptet i os.tmpdir()). */
 'use strict';
 const path = require('path'), fs = require('fs'), os = require('os'), vm = require('vm');
@@ -45,7 +45,8 @@ function sidor(){
 }
 function preLas(forst){
   const fil = path.join(os.tmpdir(), 'uppgiftssidor-pre-' + process.pid + '.js');
-  fs.writeFileSync(fil, (forst || '') + "(function(){ var v; Object.defineProperty(window, 'NivaRad', { configurable: true,"
+  // TYPVALET (2026-11-28): rätt typval görs innan mätningen, så att svarsraden mäts (verktyg/typval-visa.js).
+  fs.writeFileSync(fil, (forst || '') + require('./typval-visa').snutt + "(function(){ var v; Object.defineProperty(window, 'NivaRad', { configurable: true,"
     + " get: function(){ return v; }, set: function(x){ v = x; Object.keys(window).forEach(function(k){"
     + " var M = /^BLAD_/.test(k) && window[k] && window[k].MOMENT; if(!M || !M.nivaPrefix) return;"
     + " for(var n = 2; n <= M.blad.length; n++) try { localStorage.setItem(M.nivaPrefix + '_naddNiva' + n + '_' + M.nivaId, '1'); } catch(e){} }); } }); })();");

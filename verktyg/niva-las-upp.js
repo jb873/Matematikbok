@@ -111,7 +111,8 @@ const NY_VYER = ['1366x768', '1536x864'];
 /* Spärren upplåst med NivaRad:s egna nycklar (<prefix>_naddNiva<n>_<id>) för varje moment på sidan, skrivna när
    NivaRad sätts — bladfilerna är då redan laddade, och sidans spärr har inte läst nycklarna än. Drillens banker
    fångas ur Momentsida.metodtraning. */
-const nyPre = `
+// TYPVALET (2026-11-28): rätt typval görs innan mätningen, så att svarsraden mäts (verktyg/typval-visa.js).
+const nyPre = require('./typval-visa').snutt + `
 (function(){
   function lasUpp(){ Object.keys(window).forEach(function(k){
     var M = /^BLAD_/.test(k) && window[k] && window[k].MOMENT; if(!M || !M.nivaPrefix) return;

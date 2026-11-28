@@ -3,12 +3,13 @@
      { id, namn, parent, niva, arskursRelevans, roll, formaga, generator, begrepp, visning }
    Områden har dessutom { grupp, implemented }.
 
-   ── OMRÅDET Procent med fem lövnoder, alla åk 7 och kärna:
+   ── OMRÅDET Procent med sex lövnoder, alla åk 7 och kärna:
         proc-tillprocent:rakna   Från bråk och decimalform till procentform   (moment 1, Blad 1–4)
         proc-franprocent:rakna   Från procentform till bråk och decimalform   (moment 1, Blad 5)
         proc-andelen:rakna       Andelen                                      (moment 2, Blad 1–6)
         proc-delen:rakna         Delen                                        (moment 3, Blad 1–6)
         proc-hela:rakna          Det hela                                     (moment 4, Blad 1–6)
+        proc-valja:metod         Välja metod                                  (delkapitel 2 Problemlösning: typvalet, Joachim 2026-11-28)
       Löven utan innehåll än bär visning.kommer (plats utan innehåll — kartan visar dem som "kommer", inte som luckor,
       och självskattningen visar dem inte). Andelen fick sitt innehåll 2026-11-26 (moment 2), Delen och Det hela 2026-11-27 (moment 3 och 4).
 
@@ -59,6 +60,12 @@ window.K4_TAXONOMI = {
       "id": "proc-hela:rakna", "namn": "Det hela", "parent": "proc", "niva": "lovnod",
       "arskursRelevans": { "ak7": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
       "begrepp": "Hur stort är det hela när delen och andelen är kända?",
+      "visning": null
+    },
+    {
+      "id": "proc-valja:metod", "namn": "Välja metod", "parent": "proc", "niva": "lovnod",
+      "arskursRelevans": { "ak7": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "METOD", "generator": null,
+      "begrepp": "Avgöra om uppgiften söker andelen, delen eller det hela.",
       "visning": null
     }
   ]
