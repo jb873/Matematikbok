@@ -1,4 +1,4 @@
-/* blad-k4-d1-andelen.js — MOMENTET "ANDELEN" (åk 7, kapitel 4 Procent, Del 1, moment 2): Blad 1–7, variant A.
+/* blad-k4-d1-andelen.js — MOMENTET "ANDELEN" (åk 7, kapitel 4 Procent, Del 1, moment 2): Blad 1–7, varianterna A och B (B: doc/innehall/k4-d1-procent-moment2-B.md, 2026-11-29).
    Källa: doc/innehall/k4-d1-procent-moment2.md — Joachims klartext, VERSION 3 (omsorterad 2026-11-28, facit
    kontrollräknat 2026-11-29), ordagrant. Version 2 finns i historiken.
    MOMENT OCH BLAD (KONVENTIONER, Joachim 2026-11-28): bladen har ingen titel — momentsidan visar "Blad 1" … "Blad 7",
@@ -36,7 +36,7 @@ function andel(fraga, del, hela, mellan){
 function val(alt, ratt, fraga){ var r = { typ: 'valruta', matte: true, alt: alt, ratt: [ratt] }; if(fraga) r.fraga = fraga; return r; }
 function dok(blad, tak){
   return { del: 'Del 1 Procent', moment: 'Andelen', blad: blad, arskurs: 7, roll: 'kärna', metod: 'Andelen = delen / det hela',
-           takregel: tak, kalla: 'doc/innehall/k4-d1-procent-moment2.md' };
+           takregel: tak, kalla: 'doc/innehall/k4-d1-procent-moment2' + (/B$/.test(blad) ? '-B' : '') + '.md' };
 }
 /* Elevtext i fält (elevtext-låset). Ordagrant ur klartexten. Bladets rubrik är momentets namn (inga bladtitlar). */
 var TITEL = { titel: 'Andelen' }.titel;
@@ -236,9 +236,200 @@ BLAD['7A'] = function(){ return medNod({ titel: TITEL, intro: I.valj, dokument: 
   g({ rubrik: 'Hur många procent är 15 minuter av en timme?' }.rubrik, [ val(['A. 15 %', 'B. 25 %', 'C. 40 %'], 'B. 25 %') ])
 ] }); };
 
-/* MOMENTET: sju blad, variant A, utan bladtitlar (momentsidan: "Blad 1" … "Blad 7"). Spärren: NivaRad, krav 80 % rätta
+/* ══ VARIANT B (Joachim 2026-11-29) — doc/innehall/k4-d1-procent-moment2-B.md, ordagrant: samma blad, ordning, antal
+   uppgifter, uppgiftstyper, komponenter, svarsrader, rättning och rubriker som A, nya sammanhang och tal. Blad 4 nr 6
+   rutnätet 5 × 10 (33 färgade), Blad 4 nr 7 och Blad 6 nr 2 tabellkomponenten, Blad 6 nr 3 och Blad 7 valrutan. ══ */
+function forsta(n){ var ut = []; for(var i = 0; i < n; i++) ut.push(i); return ut; }   // de n första rutorna färgade
+
+/* ── BLAD 1B — "x av y": sorterad start, sedan blandat ── */
+BLAD['1B'] = function(){ return medNod({ titel: TITEL, intro: I.hur, dokument: dok('1B', 'golv'), grupper: [
+  // [A 132, C Röd 25, G 4132]
+  g(R.forl, [ andel({ etikett: '19 av 20?' }.etikett, 19, 20, '95/100'), andel({ etikett: '22 av 25?' }.etikett, 22, 25, '88/100'), andel({ etikett: '47 av 50?' }.etikett, 47, 50, '94/100'),
+              andel({ etikett: '24 av 25?' }.etikett, 24, 25, '96/100') ]),
+  // [C Röd 26, D 6, F 961b]
+  g(R.fork, [ andel({ etikett: '99 av 1100?' }.etikett, 99, 1100, '9/100'), andel({ etikett: '32 av 400?' }.etikett, 32, 400, '8/100'), andel({ etikett: '84 av 1200?' }.etikett, 84, 1200, '7/100'),
+              andel({ etikett: '72 av 900?' }.etikett, 72, 900, '8/100') ]),
+  // [E exempel 1, F 961a, F 962]
+  g(R.enk, [ andel({ etikett: '39 av 52?' }.etikett, 39, 52, '3/4'), andel({ etikett: '44 av 55?' }.etikett, 44, 55, '4/5'), andel({ etikett: '14 av 56?' }.etikett, 14, 56, '1/4'),
+             andel({ etikett: '11 av 22?' }.etikett, 11, 22, '1/2') ]),
+  // [D 6, E 10, E 12, G 4124]
+  g(R.bland, [ andel({ etikett: '49 av 50?' }.etikett, 49, 50, '98/100'), andel({ etikett: '96 av 1200?' }.etikett, 96, 1200, '8/100'), andel({ etikett: '36 av 45?' }.etikett, 36, 45, '4/5'),
+               andel({ etikett: '33 av 50?' }.etikett, 33, 50, '66/100'), andel({ etikett: '77 av 700?' }.etikett, 77, 700, '11/100'), andel({ etikett: '28 av 70?' }.etikett, 28, 70, '2/5') ])
+] }); };
+
+/* ── BLAD 2B — "x av y", blandat ── */
+BLAD['2B'] = function(){ return medNod({ titel: TITEL, intro: I.hur, dokument: dok('2B', 'golv'), grupper: [
+  g('', [ andel({ etikett: '23 av 25?' }.etikett, 23, 25, '92/100'), andel({ etikett: '132 av 1200?' }.etikett, 132, 1200, '11/100'),
+          andel({ etikett: '52 av 65?' }.etikett, 52, 65, '4/5'), andel({ etikett: '31 av 50?' }.etikett, 31, 50, '62/100'),
+          andel({ etikett: '55 av 500?' }.etikett, 55, 500, '11/100'), andel({ etikett: '13 av 65?' }.etikett, 13, 65, '1/5'),
+          andel({ etikett: '29 av 50?' }.etikett, 29, 50, '58/100'), andel({ etikett: '54 av 900?' }.etikett, 54, 900, '6/100'),
+          andel({ etikett: '26 av 65?' }.etikett, 26, 65, '2/5'), andel({ etikett: '1 av 20?' }.etikett, 1, 20, '5/100'),
+          andel({ etikett: '28 av 700?' }.etikett, 28, 700, '4/100'), andel({ etikett: '14 av 28?' }.etikett, 14, 28, '1/2') ])
+] }); };
+
+/* ── BLAD 3B — lästalen blandade ── */
+BLAD['3B'] = function(){ return medNod({ titel: TITEL, dokument: dok('3B', 'mellan'), grupper: [
+  // [G 4125, H 5021]
+  g({ rubrik: 'I en orkester spelar 50 elever. 34 av dem spelar fiol. Hur många procent av eleverna spelar fiol?' }.rubrik, [ andel(null, 34, 50, '68/100') ]),
+  // [H K4, H 5044] — 13 + 39 = 52
+  g({ rubrik: 'I en simgrupp finns 13 pojkar och 39 flickor. Hur många procent av gruppen är pojkar?' }.rubrik, [ andel(null, 13, 52, '1/4') ]),
+  // [E exempel 1] — tre kvart = 45 minuter
+  g({ rubrik: 'Hur många procent är 27 minuter av tre kvart?' }.rubrik, [ andel(null, 27, 45, '3/5') ]),
+  // [E 10, F 964]
+  g({ rubrik: 'På en skola går 900 elever. 36 av dem går i skolans schackklubb. Hur många procent av eleverna går i schackklubben?' }.rubrik, [ andel(null, 36, 900, '4/100') ]),
+  // [författad, H 5030b] — 16 + 12 = 28
+  g({ rubrik: 'I en årskurs med 50 elever spelar 16 elever fotboll och 12 elever innebandy. Ingen spelar båda. Hur många procent av eleverna spelar fotboll eller innebandy?' }.rubrik, [ andel(null, 28, 50, '56/100') ]),
+  // [G 4133, F 962]
+  g({ rubrik: 'Omar har 75 kr. Han köper en bok för 45 kr. Hur många procent av pengarna använder han till boken?' }.rubrik, [ andel(null, 45, 75, '3/5') ]),
+  // [H 5098] — 712 + 88 = 800
+  g({ rubrik: 'På en match var 712 vuxna och 88 barn. Hur många procent av åskådarna var barn?' }.rubrik, [ andel(null, 88, 800, '11/100') ]),
+  // [G 4133]
+  g({ rubrik: 'En bok kostar 65 kr. På rean är den 13 kr billigare. Hur många procent är rabatten?' }.rubrik, [ andel(null, 13, 65, '1/5') ]),
+  // [D 17] — 5 cm = 50 mm
+  g({ rubrik: 'Hur många procent är 46 mm av 5 cm?' }.rubrik, [ andel(null, 46, 50, '92/100') ]),
+  // [G 4219b] — 48 − 22 − 14 = 12
+  g({ rubrik: 'Ett ishockeylag spelade 48 matcher. Laget vann 22 och spelade oavgjort i 14. Resten förlorade de. Hur många procent av matcherna förlorade laget?' }.rubrik, [ andel(null, 12, 48, '1/4') ]),
+  // [C Röd 28, G 4132]
+  g({ rubrik: 'En basketspelare kastade 50 straffkast och satte 44. Hur många procent av straffkasten satte hon?' }.rubrik, [ andel(null, 44, 50, '88/100') ]),
+  // [H 5047] — 33 + 15 + 7 = 55
+  g({ rubrik: 'En klubb har 33 juniorer, 15 seniorer och 7 veteraner. Hur många procent av medlemmarna är juniorer?' }.rubrik, [ andel(null, 33, 55, '3/5') ])
+] }); };
+
+/* ── BLAD 4B — lästalen blandade, spiral (nr 13–14) ── */
+BLAD['4B'] = function(){ return medNod({ titel: TITEL, dokument: dok('4B', 'mellan'), grupper: [
+  // [G 4130, F 965]
+  g({ rubrik: 'En bok har 500 sidor. Ida har läst 30 sidor. Hur många procent av boken har hon läst?' }.rubrik, [ andel(null, 30, 500, '6/100') ]),
+  // [H 5079, H 5182] — 16 + 15 + 19 = 50
+  g({ rubrik: 'I en påse finns 16 röda, 15 gröna och 19 gula kulor. Hur många procent av kulorna är röda?' }.rubrik, [ andel(null, 16, 50, '32/100') ]),
+  // [G 4219b, G 4259b] — 1100 − 800 − 245 = 55
+  g({ rubrik: 'Ida har 1 100 kr. Hon köper en mobil för 800 kr och ett skal för 245 kr. Hur många procent av pengarna har hon kvar?' }.rubrik, [ andel(null, 55, 1100, '5/100') ]),
+  // [H 5039] — 1 timme och 10 minuter = 70 minuter
+  g({ rubrik: 'Hur många procent är 42 minuter av 1 timme och 10 minuter?' }.rubrik, [ andel(null, 42, 70, '3/5') ]),
+  // [E exempel 1, H 5046]
+  g({ rubrik: 'I en årskurs finns 70 elever. 56 av dem har en egen cykel. Hur många procent av eleverna har en egen cykel?' }.rubrik, [ andel(null, 56, 70, '4/5') ]),
+  // "(Figur: ett rutnät med 5 rader och 10 rutor i varje rad. 33 rutor är färgade.)" — delRuta, kvadratiska rutor. [H 5034–5035]
+  g({ rubrik: 'Hur många procent av rutorna är färgade?' }.rubrik, [ { typ: 'svgfigur', svg: AN.delRuta(5, 10, forsta(33), { kvadrat: true }) },
+    andel(null, 33, 50, '66/100') ]),
+  // Tabellen (tabellkomponenten): "Antal syskon 0 – 1 elev. 1 – 22 elever. 2 – 18 elever. 3 eller fler – 9 elever."
+  // Rubriken som i A. [G 4136, H 5045]
+  g({ rubrik: 'Tabellen visar hur många syskon eleverna i en grupp har. Hur många procent av eleverna har' }.rubrik, [
+    { typ: 'tabell', huvud: 'kolumn', matris: [
+      [{ etikett: 'Antal syskon' }.etikett, '0', '1', '2', { etikett: '3 eller fler' }.etikett],
+      ['', { etikett: '1 elev' }.etikett, { etikett: '22 elever' }.etikett, { etikett: '18 elever' }.etikett, { etikett: '9 elever' }.etikett] ] },
+    andel({ etikett: 'inga syskon?' }.etikett, 1, 50, '2/100'), andel({ etikett: 'ett syskon?' }.etikett, 22, 50, '44/100') ]),
+  // [författad, H 5030b] — 7 + 8 = 15 (även 3/5)
+  g({ rubrik: 'I en påse finns 25 kulor. 7 är röda, 8 är blå och resten är gula. Hur många procent av kulorna är röda eller blå?' }.rubrik, [ andel(null, 15, 25, '60/100') ]),
+  // [F 960, F 966a]
+  g({ rubrik: 'I ett lotteri finns 20 lotter. 1 av dem ger vinst. Hur många procent av lotterna ger vinst?' }.rubrik, [ andel(null, 1, 20, '5/100') ]),
+  // [H 5036, D 14] — 5 m = 50 dm
+  g({ rubrik: 'Hur många procent är 4 dm av 5 m?' }.rubrik, [ andel(null, 4, 50, '8/100') ]),
+  // [H 5044] — 760 + 40 = 800
+  g({ rubrik: 'På en skola finns 760 elever och 40 vuxna. Hur många procent av alla på skolan är vuxna?' }.rubrik, [ andel(null, 40, 800, '5/100') ]),
+  // [författad, H 5185c] — 30 + 12 = 42
+  g({ rubrik: 'En buss har 56 platser. På bussen sitter 30 vuxna och 12 barn. Resten av platserna är tomma. Hur många procent av platserna är upptagna?' }.rubrik, [ andel(null, 42, 56, '3/4') ]),
+  // [spiral blad 1–2, C Röd 26]
+  g({ rubrik: 'Hur många procent är 48 av 1 200?' }.rubrik, [ andel(null, 48, 1200, '4/100') ]),
+  // [spiral blad 1–2, H 5024]
+  g({ rubrik: 'Hur många procent är 6 av 25?' }.rubrik, [ andel(null, 6, 25, '24/100') ])
+] }); };
+
+/* ── BLAD 5B — lästalen blandade, spiral (nr 13–14) ── */
+BLAD['5B'] = function(){ return medNod({ titel: TITEL, dokument: dok('5B', 'mellan'), grupper: [
+  // [G 4130, F 1032]
+  g({ rubrik: 'En kiosk sålde 1 200 korvar en dag. 72 av dem var vegetariska. Hur många procent av korvarna var vegetariska?' }.rubrik, [ andel(null, 72, 1200, '6/100') ]),
+  // [H 5044] — 36 + 9 = 45
+  g({ rubrik: 'I en dansgrupp finns 36 flickor och 9 pojkar. Hur många procent av gruppen är pojkar?' }.rubrik, [ andel(null, 9, 45, '1/5') ]),
+  // [E 14, D 14] — 5 liter = 50 dl
+  g({ rubrik: 'Hur många procent är 6 dl av 5 liter?' }.rubrik, [ andel(null, 6, 50, '12/100') ]),
+  // [författad, H 5185c] — 12 + 8 = 20
+  g({ rubrik: 'Ett kafé sålde 400 bullar en dag. 12 var veganska och 8 var glutenfria. Hur många procent av bullarna var veganska eller glutenfria?' }.rubrik, [ andel(null, 20, 400, '5/100') ]),
+  // [F 962, H 5028]
+  g({ rubrik: 'Av 55 elever i en årskurs har 22 glasögon. Hur många procent av eleverna har glasögon?' }.rubrik, [ andel(null, 22, 55, '2/5') ]),
+  // [H 5182] — 26 + 24 = 50
+  g({ rubrik: 'I en orkester spelar 26 flickor och 24 pojkar. Hur många procent av orkesterns medlemmar är pojkar?' }.rubrik, [ andel(null, 24, 50, '48/100') ]),
+  // [G 4133]
+  g({ rubrik: 'En mobil kostar 1 200 kr. På rean är den 60 kr billigare. Hur många procent är rabatten?' }.rubrik, [ andel(null, 60, 1200, '5/100') ]),
+  // [H 5036–5037] — 8 m = 800 cm
+  g({ rubrik: 'Hur många procent är 24 cm av 8 m?' }.rubrik, [ andel(null, 24, 800, '3/100') ]),
+  // [G 4130]
+  g({ rubrik: 'En låda innehåller 600 ägg. 18 av dem är trasiga. Hur många procent av äggen är trasiga?' }.rubrik, [ andel(null, 18, 600, '3/100') ]),
+  // [G 4259b] — 700 − 450 − 208 = 42
+  g({ rubrik: 'Leo har 700 kr. Han köper ett par skor för 450 kr och en tröja för 208 kr. Hur många procent av pengarna har han kvar?' }.rubrik, [ andel(null, 42, 700, '6/100') ]),
+  // [H 5021]
+  g({ rubrik: 'En simhall hade 50 besökare en morgon. 32 av dem var barn. Hur många procent av besökarna var barn?' }.rubrik, [ andel(null, 32, 50, '64/100') ]),
+  // [H 5036–5037, D 14] — 5 m = 500 cm
+  g({ rubrik: 'Hur många procent är 20 cm av 5 m?' }.rubrik, [ andel(null, 20, 500, '4/100') ]),
+  // [spiral blad 1–2, F 962]
+  g({ rubrik: 'Hur många procent är 13 av 52?' }.rubrik, [ andel(null, 13, 52, '1/4') ]),
+  // [spiral blad 1–2, H 5023]
+  g({ rubrik: 'Hur många procent är 1 av 25?' }.rubrik, [ andel(null, 1, 25, '4/100') ])
+] }); };
+
+/* ── BLAD 6B — tvåstegsuppgifter, spiral (nr 10) ── */
+BLAD['6B'] = function(){ return medNod({ titel: TITEL, dokument: dok('6B', 'tak'), grupper: [
+  // [författad, H 5185c] — 24 + 26 = 50, 14 + 12 = 26
+  g({ rubrik: 'I klass 7C går 24 elever och i klass 7D går 26 elever. I 7C spelar 14 elever ett instrument och i 7D spelar 12 elever ett instrument. Hur många procent av eleverna i båda klasserna spelar ett instrument?' }.rubrik, [ andel(null, 26, 50, '52/100') ]),
+  // "(Tabell: Pojkar – godkända 18, inte godkända 7. Flickor – godkända 20, inte godkända 5.)" — som i A. [H 5185c]
+  g({ rubrik: 'Tabellen visar resultatet på ett simtest. Hur många procent av alla som gjorde testet blev godkända?' }.rubrik, [
+    { typ: 'tabell', huvud: 'rad', matris: [
+      [ '', { etikett: 'Godkända' }.etikett, { etikett: 'Inte godkända' }.etikett ],
+      [ { etikett: 'Pojkar' }.etikett, '18', '7' ], [ { etikett: 'Flickor' }.etikett, '20', '5' ] ] },
+    andel(null, 38, 50, '76/100') ]),
+  // [G 4219b]
+  g({ rubrik: 'Ett fotbollslag spelade 25 matcher. Laget vann 15 matcher och spelade oavgjort i 7. Hur många procent av matcherna vann laget eller spelade oavgjort?' }.rubrik, [
+    val(['A. 22 %', 'B. 60 %', 'C. 88 %'], 'C. 88 %') ]),
+  // [författad, G 4259b] — 3 · 120 = 360, 800 − 360 − 352 = 88
+  g({ rubrik: 'Ida har 800 kr. Hon köper tre böcker för 120 kr styck och ett par skor för 352 kr. Hur många procent av pengarna har hon kvar?' }.rubrik, [ andel(null, 88, 800, '11/100') ]),
+  // [H 5181] — 2 + 10 = 12 röda av 20 (även 3/5)
+  g({ rubrik: 'I en påse finns 2 röda, 5 gröna och 3 gula kulor. Leo lägger i 10 röda kulor till. Hur många procent av kulorna är röda nu?' }.rubrik, [ andel(null, 12, 20, '60/100') ]),
+  // [D 17, H 5039] — 1 timme och 5 minuter = 65 minuter
+  g({ rubrik: 'Leo tränar i 1 timme och 5 minuter. Han cyklar i 39 minuter av tiden. Hur många procent av träningen cyklar han?' }.rubrik, [ andel(null, 39, 65, '3/5') ]),
+  // [författad, H 5084] — 50 − 14 = 36
+  g({ rubrik: 'I en årskurs finns 28 flickor och 22 pojkar. 9 av flickorna och 5 av pojkarna spelar handboll. Hur många procent av årskursen spelar inte handboll?' }.rubrik, [ andel(null, 36, 50, '72/100') ]),
+  // [författad, G 4219b] — 250 + 314 = 564, 600 − 564 = 36
+  g({ rubrik: 'En bok har 600 sidor. Ida läser 250 sidor på lördagen och 314 sidor på söndagen. Hur många procent av boken har hon kvar att läsa?' }.rubrik, [ andel(null, 36, 600, '6/100') ]),
+  // [H 5042–5043] — fel helhet: 38 + 12 = 50
+  g({ rubrik: 'I en aula sitter 38 elever ur årskursen. 12 elever i årskursen är på studiebesök. Hur många procent av årskursen är på studiebesök?' }.rubrik, [ andel(null, 12, 50, '24/100') ]),
+  // [spiral blad 1–2, H 5027]
+  g({ rubrik: 'Hur många procent är 25 av 500?' }.rubrik, [ andel(null, 25, 500, '5/100') ])
+] }); };
+
+/* ── BLAD 7B — jämföra och hitta felet (flerval), spiral (nr 8) ── */
+BLAD['7B'] = function(){ return medNod({ titel: TITEL, intro: I.valj, dokument: dok('7B', 'tak'), grupper: [
+  // [G 4269, G 4140]
+  g({ rubrik: 'Moa gjorde mål på 46 av 50 straffar. Elias gjorde mål på 24 av 25 straffar.' }.rubrik, [
+    andel({ etikett: 'Moa:' }.etikett, 46, 50, '92/100'), andel({ etikett: 'Elias:' }.etikett, 24, 25, '96/100'),
+    val(['A. Moa', 'B. Elias', 'C. De var lika bra'], 'B. Elias', { fraga: 'Vem var bäst?' }.fraga) ]),
+  // [H 5031, D 11]
+  g({ rubrik: 'I klass 7C cyklar 24 av 25 elever till skolan. I klass 7D cyklar 48 av 50 elever.' }.rubrik, [
+    andel({ etikett: '7C:' }.etikett, 24, 25, '96/100'), andel({ etikett: '7D:' }.etikett, 48, 50, '96/100'),
+    val(['A. 7C', 'B. 7D', 'C. Andelen är lika stor'], 'C. Andelen är lika stor', { fraga: 'I vilken klass är andelen som cyklar störst?' }.fraga) ]),
+  // [H 5032]
+  g({ rubrik: 'Kim fick 33 av 50 poäng på prov 1 och 52 av 65 poäng på prov 2.' }.rubrik, [
+    andel({ etikett: 'Prov 1:' }.etikett, 33, 50, '66/100'), andel({ etikett: 'Prov 2:' }.etikett, 52, 65, '4/5'),
+    val(['A. Prov 1', 'B. Prov 2', 'C. Lika bra på båda'], 'B. Prov 2', { fraga: 'På vilket prov lyckades Kim bäst?' }.fraga) ]),
+  // [D 13, G 4104]
+  g({ rubrik: 'Vilken andel är störst?' }.rubrik, [ val(['A. 1 av 20', 'B. 6 av 100', 'C. 28 av 700'], 'B. 6 av 100') ]),
+  // [H 5041, E 16]
+  g({ rubrik: 'Elsa räknade så här: "Av 40 elever är 8 pojkar. Andelen pojkar = 8/32 = 1/4 = 0,25 = 25 %."' }.rubrik, [
+    val(['A. Hon har räknat med flickorna som det hela.', 'B. Hon har förkortat fel.', 'C. Inget är fel.'],
+        'A. Hon har räknat med flickorna som det hela.', { fraga: 'Vad är fel?' }.fraga),
+    val(['A. 20 %', 'B. 25 %', 'C. 8 %'], 'A. 20 %', { fraga: 'Hur många procent av eleverna är pojkar?' }.fraga) ]),
+  // [H 5041, H 5042–5043]
+  g({ rubrik: 'Leo räknade så här: "I en låda finns 18 blå och 32 vita pennor. Andelen blå = 18/32 ≈ 56 %." Vad är fel?' }.rubrik, [
+    val(['A. Han har delat med de vita pennorna i stället för med alla pennor.', 'B. Han har förkortat fel.', 'C. Inget är fel.'],
+        'A. Han har delat med de vita pennorna i stället för med alla pennor.') ]),
+  // [E 16]
+  g({ rubrik: 'Sara räknade så här: "Andelen = 42/700 = 42/100 = 42 %." Vad är fel?' }.rubrik, [
+    val(['A. Hon har förkortat nämnaren men inte täljaren.', 'B. Hon har förlängt i stället för att förkorta.', 'C. Inget är fel.'],
+        'A. Hon har förkortat nämnaren men inte täljaren.') ]),
+  // [spiral, H 5039]
+  g({ rubrik: 'Hur många procent är 3 månader av ett år?' }.rubrik, [ val(['A. 25 %', 'B. 3 %', 'C. 30 %'], 'A. 25 %') ])
+] }); };
+
+/* MOMENTET: sju blad, varianterna A och B (B 2026-11-29), utan bladtitlar (momentsidan: "Blad 1" … "Blad 7"). Spärren: NivaRad, krav 80 % rätta
    rutor på bladet före; Blad 1 och 2 alltid öppna. */
-var MOMENT = { titel: 'Andelen', varianter: ['A'],
+var MOMENT = { titel: 'Andelen', varianter: ['A', 'B'],
   nivaPrefix: 'k4d1', nivaId: 'andelen', nivaKrav: { andel: 0.8 },
   blad: [ { nr: 1, titel: '' }, { nr: 2, titel: '' }, { nr: 3, titel: '' }, { nr: 4, titel: '' }, { nr: 5, titel: '' },
           { nr: 6, titel: '' }, { nr: 7, titel: '' } ] };

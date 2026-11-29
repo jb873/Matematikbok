@@ -1,4 +1,4 @@
-/* blad-k4-d1-delen.js — MOMENTET "DELEN" (åk 7, kapitel 4 Procent, Del 1, moment 3): Blad 1–7, variant A.
+/* blad-k4-d1-delen.js — MOMENTET "DELEN" (åk 7, kapitel 4 Procent, Del 1, moment 3): Blad 1–7, varianterna A och B (B: doc/innehall/k4-d1-procent-moment3-B.md, 2026-11-29).
    Källa: doc/innehall/k4-d1-procent-moment3.md — Joachims klartext, VERSION 2 (omsorterad 2026-11-28, facit
    faktakollat rad för rad), ordagrant. Version 1 finns i historiken.
    MOMENT OCH BLAD (KONVENTIONER, Joachim 2026-11-28): bladen har ingen titel — momentsidan visar "Blad 1" … "Blad 7",
@@ -46,7 +46,7 @@ function val(alt, ratt, fraga, flera){
 }
 function dok(blad, tak){
   return { del: 'Del 1 Procent', moment: 'Delen', blad: blad, arskurs: 7, roll: 'kärna', metod: 'Delen: 100 %, steget och faktorn',
-           takregel: tak, kalla: 'doc/innehall/k4-d1-procent-moment3.md' };
+           takregel: tak, kalla: 'doc/innehall/k4-d1-procent-moment3' + (/B$/.test(blad) ? '-B' : '') + '.md' };
 }
 /* Elevtext i fält (elevtext-låset). Ordagrant ur klartexten. Bladets rubrik är momentets namn (inga bladtitlar). */
 var TITEL = { titel: 'Delen' }.titel;
@@ -59,7 +59,7 @@ var R = {
    rubrikerna i { rubrik: '…' }, figurens och helheternas text i { etikett: '…' }. */
 var E = { kr: 'kr', elever: 'elever', g: 'g', besokare: 'besökare', barn: 'barn', m: 'm', trad: 'träd', ekar: 'ekar',
           bocker: 'böcker', sidor: 'sidor', lampor: 'lampor', platser: 'platser', min: 'min', mal: 'mål', mossor: 'mössor',
-          mm: 'mm', rutor: 'rutor', l: 'l', ml: 'ml' };
+          mm: 'mm', rutor: 'rutor', l: 'l', ml: 'ml', koppar: 'koppar', bjorkar: 'björkar', vantar: 'vantar' };
 var BLAD = {};
 
 /* ── BLAD 1A — sorterad start (1 %, 10 %, Procent som bråk), sedan blandat ── */
@@ -243,9 +243,194 @@ BLAD['7A'] = function(){ return medNod({ titel: TITEL, dokument: dok('7A', 'tak'
   g({ rubrik: 'En butik har 200 kepsar. 35 % av kepsarna säljs. Hur många kepsar finns kvar?' }.rubrik, [ val(['A. 130', 'B. 70', 'C. 165'], 'A. 130') ])
 ] }); };
 
-/* MOMENTET: sju blad, variant A, utan bladtitlar (momentsidan: "Blad 1" … "Blad 7"). Spärren: NivaRad, krav 80 % rätta
+/* ══ VARIANT B (Joachim 2026-11-29) — doc/innehall/k4-d1-procent-moment3-B.md, ordagrant: samma blad, ordning, antal
+   uppgifter, uppgiftstyper, komponenter, svarsrader, rättning och rubriker som A, nya sammanhang och tal. Figurer:
+   Blad 3 nr 6 sträckan 120 mm, Blad 4 nr 6 rektangeln med 80 rutor (8 · 10 kvadratiska), Blad 6 nr 9 tabellen. ══ */
+
+/* ── BLAD 1B — sorterad start (1 %, 10 %, Procent som bråk), sedan blandat ── */
+BLAD['1B'] = function(){ return medNod({ titel: TITEL, intro: I.hur, dokument: dok('1B', 'golv'), grupper: [
+  // [G 4151, G 4154, H 5106]
+  g(R.en, [ st({ fraga: '8 % av 1 100 kr?' }.fraga, 1100, 8, 1, E.kr), st({ fraga: '7 % av 1 200 kr?' }.fraga, 1200, 7, 1, E.kr),
+            st({ fraga: '9 % av 800 kr?' }.fraga, 800, 9, 1, E.kr), st({ fraga: '11 % av 700 kr?' }.fraga, 700, 11, 1, E.kr) ]),
+  // [G 4152, H 5107, H 5109]
+  g(R.tio, [ st({ fraga: '30 % av 700 kr?' }.fraga, 700, 30, 10, E.kr), st({ fraga: '80 % av 600 kr?' }.fraga, 600, 80, 10, E.kr),
+             st({ fraga: '70 % av 1 100 kr?' }.fraga, 1100, 70, 10, E.kr), st({ fraga: '90 % av 1 200 kr?' }.fraga, 1200, 90, 10, E.kr) ]),
+  // [H s. 216 (Oscar), H 5135]
+  g(R.brak, [ br({ fraga: '25 % av 1 100 kr?' }.fraga, 1100, 25, '1/4', E.kr), br({ fraga: '75 % av 600 kr?' }.fraga, 600, 75, '3/4', E.kr),
+              br({ fraga: '20 % av 700 kr?' }.fraga, 700, 20, '1/5', E.kr), br({ fraga: '50 % av 700 kr?' }.fraga, 700, 50, '1/2', E.kr) ]),
+  // [G 4153–4155, H 5108, H 5187]
+  g(R.bland, [ st({ fraga: '5 % av 900 kr?' }.fraga, 900, 5, 1, E.kr), st({ fraga: '20 % av 800 kr?' }.fraga, 800, 20, 10, E.kr),
+               st({ fraga: '75 % av 900 kr?' }.fraga, 900, 75, 25, E.kr), st({ fraga: '3 % av 1 200 kr?' }.fraga, 1200, 3, 1, E.kr),
+               st({ fraga: '80 % av 700 kr?' }.fraga, 700, 80, 10, E.kr), st({ fraga: '13 % av 400 kr?' }.fraga, 400, 13, 1, E.kr) ])
+] }); };
+
+/* ── BLAD 2B — "p % av x", blandat ── */
+BLAD['2B'] = function(){ return medNod({ titel: TITEL, intro: I.hur, dokument: dok('2B', 'golv'), grupper: [
+  g('', [ st({ fraga: '9 % av 400 kr?' }.fraga, 400, 9, 1, E.kr), st({ fraga: '40 % av 1 300 kr?' }.fraga, 1300, 40, 10, E.kr),
+          st({ fraga: '25 % av 900 kr?' }.fraga, 900, 25, 25, E.kr), st({ fraga: '6 % av 500 kr?' }.fraga, 500, 6, 1, E.kr),
+          st({ fraga: '20 % av 750 kr?' }.fraga, 750, 20, 10, E.kr), st({ fraga: '75 % av 1 600 kr?' }.fraga, 1600, 75, 25, E.kr),
+          st({ fraga: '12 % av 600 kr?' }.fraga, 600, 12, 1, E.kr), st({ fraga: '60 % av 1 400 kr?' }.fraga, 1400, 60, 10, E.kr),
+          st({ fraga: '50 % av 1 300 kr?' }.fraga, 1300, 50, 50, E.kr), st({ fraga: '8 % av 1 200 kr?' }.fraga, 1200, 8, 1, E.kr),
+          st({ fraga: '90 % av 700 kr?' }.fraga, 700, 90, 10, E.kr), st({ fraga: '11 % av 500 kr?' }.fraga, 500, 11, 1, E.kr) ])
+] }); };
+
+/* ── BLAD 3B — lästalen blandade ── */
+BLAD['3B'] = function(){ return medNod({ titel: TITEL, dokument: dok('3B', 'mellan'), grupper: [
+  // [G 4156]
+  g({ rubrik: 'På en skola går 800 elever. 4 % av eleverna är med i skolans schackklubb. Hur många elever är med i schackklubben?' }.rubrik, [ st(null, 800, 4, 1, E.elever) ]),
+  // [G 4167] — cyklar inte: 70 %
+  g({ rubrik: 'På en skola går 650 elever. 30 % av eleverna cyklar till skolan. Hur många elever cyklar inte?' }.rubrik, [ st(null, 650, 70, 10, E.elever) ]),
+  // [G 4158]
+  g({ rubrik: 'En mobil kostar 1 400 kr. Rabatten är 25 %. Hur många kronor är rabatten?' }.rubrik, [ st(null, 1400, 25, 25, E.kr) ]),
+  // [H 5111] — 5 %-vägen
+  g({ rubrik: 'En match pågick i 120 minuter med förlängning. Det röda laget hade bollen 55 % av tiden och det vita laget 45 % av tiden.' }.rubrik, [
+    st({ fraga: 'Hur många minuter hade det röda laget bollen?' }.fraga, 120, 55, 5, E.min), st({ fraga: 'Hur många minuter hade det vita laget bollen?' }.fraga, 120, 45, 5, E.min) ]),
+  // [H 5189]
+  g({ rubrik: 'En dator kostar 4 000 kr. Leo har sparat 60 % av priset. Hur mycket har han sparat?' }.rubrik, [ st(null, 4000, 60, 10, E.kr) ]),
+  // "(Figur: en sträcka som är 120 mm lång.)" — figuren bär uppgiften; rubriken har ingen text. [H 5144]
+  g('', [ { typ: 'svgfigur', svg: AF ? AF.strackfigur({ delar: [{ text: { etikett: '120 mm' }.etikett }], alt: 'En sträcka som är 120 mm lång' }) : '' },
+    st({ fraga: 'Hur lång är 75 % av sträckan?' }.fraga, 120, 75, 25, E.mm), st({ fraga: 'Hur lång är 30 % av sträckan?' }.fraga, 120, 30, 10, E.mm) ]),
+  // [H 5150] — kvar att betala: 60 %
+  g({ rubrik: 'En cykel kostar 1 500 kr. Ida betalar 40 % direkt. Hur mycket har hon kvar att betala?' }.rubrik, [ st(null, 1500, 60, 10, E.kr) ]),
+  // [G 4159]
+  g({ rubrik: 'En påse innehåller 700 g nötter. 25 % av nötterna är mandlar. Hur många gram mandlar finns i påsen?' }.rubrik, [ st(null, 700, 25, 25, E.g) ]),
+  // [H 5147] — c) 100 % − 15 % − 35 % = 50 %
+  g({ rubrik: 'En årskurs har 120 elever. 15 % av eleverna cyklar till skolan, 35 % går och resten åker buss.' }.rubrik, [
+    st({ fraga: 'Hur många elever cyklar?' }.fraga, 120, 15, 5, E.elever), st({ fraga: 'Hur många elever går?' }.fraga, 120, 35, 5, E.elever),
+    st({ fraga: 'Hur många elever åker buss?' }.fraga, 120, 50, 50, E.elever) ]),
+  // [G 4158]
+  g({ rubrik: 'Ett par skor kostar 850 kr. Rabatten är 20 %. Hur många kronor är rabatten?' }.rubrik, [ st(null, 850, 20, 10, E.kr) ])
+] }); };
+
+/* ── BLAD 4B — lästalen blandade, spiral (nr 11–12) ── */
+BLAD['4B'] = function(){ return medNod({ titel: TITEL, dokument: dok('4B', 'mellan'), grupper: [
+  // [G 4156, H 5112]
+  g({ rubrik: 'En festival hade 1 200 besökare. 9 % av besökarna var barn. Hur många barn var på festivalen?' }.rubrik, [ st(null, 1200, 9, 1, E.besokare, E.barn) ]),
+  // [G 4220] — kvar: 80 %
+  g({ rubrik: 'På en skola går 550 elever. 20 % av eleverna är på friluftsdag. Hur många elever är kvar på skolan?' }.rubrik, [ st(null, 550, 80, 10, E.elever) ]),
+  // [H 5147] — c) 100 % − 95 % − 2 % = 3 %
+  g({ rubrik: 'En gurka väger 300 g. 95 % av gurkan är vatten och 2 % är socker.' }.rubrik, [
+    st({ fraga: 'Hur många gram vatten finns i gurkan?' }.fraga, 300, 95, 1, E.g), st({ fraga: 'Hur många gram socker finns i gurkan?' }.fraga, 300, 2, 1, E.g),
+    st({ fraga: 'Hur många gram är varken vatten eller socker?' }.fraga, 300, 3, 1, E.g) ]),
+  // [G 4158]
+  g({ rubrik: 'En hoodie kostar 550 kr. Rabatten är 30 %. Hur många kronor är rabatten?' }.rubrik, [ st(null, 550, 30, 10, E.kr) ]),
+  // [H 5189]
+  g({ rubrik: 'En resa kostar 2 500 kr. Mormor betalar 60 % av priset. Hur mycket betalar mormor?' }.rubrik, [ st(null, 2500, 60, 10, E.kr) ]),
+  // "(Figur: en rektangel som är delad i 80 lika stora rutor.)" — 8 · 10 kvadratiska rutor, inga ifyllda. 5 %-vägen. [H 5145]
+  g({ rubrik: 'Hur många rutor är 65 % av rektangeln?' }.rubrik, [ { typ: 'svgfigur', svg: AN.delRuta(8, 10, [], { kvadrat: true }) },
+    st(null, 80, 65, 5, E.rutor) ]),
+  // [G 4220] — hela: 96 %
+  g({ rubrik: 'En fabrik tillverkade 700 koppar. 4 % av kopparna var trasiga. Hur många koppar var hela?' }.rubrik, [ st(null, 700, 96, 1, E.koppar) ]),
+  // [H 5144]
+  g({ rubrik: 'En motionsslinga är 3 000 m lång. Leo har sprungit 75 % av slingan. Hur långt har han sprungit?' }.rubrik, [ st(null, 3000, 75, 25, E.m) ]),
+  // [H 5147, H 5190] — 5 %-vägen; c) 60 %
+  g({ rubrik: 'Ett lag gjorde 80 mål under en säsong. Moa gjorde 15 % av målen och Elias gjorde 45 %.' }.rubrik, [
+    st({ fraga: 'Hur många mål gjorde Moa?' }.fraga, 80, 15, 5, E.mal), st({ fraga: 'Hur många mål gjorde Elias?' }.fraga, 80, 45, 5, E.mal),
+    st({ fraga: 'Hur många mål gjorde Moa och Elias tillsammans?' }.fraga, 80, 60, 10, E.mal) ]),
+  // [G 4157]
+  g({ rubrik: 'En klass samlade in 1 100 kr. 30 % av pengarna gick till en klassfest. Hur mycket gick till klassfesten?' }.rubrik, [ st(null, 1100, 30, 10, E.kr) ]),
+  // [spiral blad 1–2, G 4154]
+  g({ rubrik: 'Hur mycket är 7 % av 900 kr?' }.rubrik, [ st(null, 900, 7, 1, E.kr) ]),
+  // [spiral blad 1–2, G 4151]
+  g({ rubrik: 'Hur mycket är 12 % av 800 kr?' }.rubrik, [ st(null, 800, 12, 1, E.kr) ])
+] }); };
+
+/* ── BLAD 5B — lästalen blandade, spiral (nr 12–13) ── */
+BLAD['5B'] = function(){ return medNod({ titel: TITEL, dokument: dok('5B', 'mellan'), grupper: [
+  // [H 5119]
+  g({ rubrik: 'I en skog finns 1 300 träd. 4 % av träden är björkar. Hur många björkar finns i skogen?' }.rubrik, [ st(null, 1300, 4, 1, E.trad, E.bjorkar) ]),
+  // [G 4167] — osålda: 25 %
+  g({ rubrik: 'En arena har 1 800 platser. 75 % av platserna är sålda. Hur många platser är osålda?' }.rubrik, [ st(null, 1800, 25, 25, E.platser) ]),
+  // [H 5147] — c) 100 % − 15 % − 45 % = 40 %
+  g({ rubrik: 'En påse godis väger 800 g. 15 % är lakrits, 45 % är geléhjärtan och resten är choklad.' }.rubrik, [
+    st({ fraga: 'Hur många gram lakrits finns i påsen?' }.fraga, 800, 15, 5, E.g), st({ fraga: 'Hur många gram geléhjärtan finns i påsen?' }.fraga, 800, 45, 5, E.g),
+    st({ fraga: 'Hur många gram choklad finns i påsen?' }.fraga, 800, 40, 10, E.g) ]),
+  // [G 4158, H 5116]
+  g({ rubrik: 'En tv kostar 3 600 kr. Rabatten är 15 %. Hur många kronor är rabatten?' }.rubrik, [ st(null, 3600, 15, 1, E.kr) ]),
+  // [G 4157]
+  g({ rubrik: 'En klass samlade in 1 300 kr. 20 % av pengarna gick till en utflykt. Hur mycket gick till utflykten?' }.rubrik, [ st(null, 1300, 20, 10, E.kr) ]),
+  // Mätaren som text, ingen figur. [H 5117]
+  g({ rubrik: 'En tank rymmer 48 liter. Den är fylld till 75 %. Hur många liter bensin finns i tanken?' }.rubrik, [ st(null, 48, 75, 25, E.l) ]),
+  // [G 4163] — läst 75 %
+  g({ rubrik: 'En bok har 520 sidor. Ida har 25 % kvar att läsa. Hur många sidor har hon läst?' }.rubrik, [ st(null, 520, 75, 25, E.sidor) ]),
+  // [H 5147] — 20 % + 35 % = 55 %, 5 %-vägen
+  g({ rubrik: 'En smoothie på 400 ml innehåller 20 % mango och 35 % yoghurt. Hur många ml är mango och yoghurt tillsammans?' }.rubrik, [ st(null, 400, 55, 5, E.ml) ]),
+  // [H 5146]
+  g({ rubrik: 'Ett bibliotek har 1 500 böcker. 50 % av böckerna är faktaböcker. Hur många böcker är faktaböcker?' }.rubrik, [ st(null, 1500, 50, 50, E.bocker) ]),
+  // [G 4167] — kvar: 85 %
+  g({ rubrik: 'En butik hade 900 vantar. 15 % av vantarna såldes. Hur många vantar finns kvar?' }.rubrik, [ st(null, 900, 85, 1, E.vantar) ]),
+  // [G 4167]
+  g({ rubrik: 'Ett flygplan har 180 platser. 70 % av platserna är upptagna. Hur många platser är upptagna?' }.rubrik, [ st(null, 180, 70, 10, E.platser) ]),
+  // [spiral blad 1–2, H 5106]
+  g({ rubrik: 'Hur mycket är 6 % av 1 100 kr?' }.rubrik, [ st(null, 1100, 6, 1, E.kr) ]),
+  // [spiral blad 1–2, H 5109]
+  g({ rubrik: 'Hur mycket är 70 % av 400 kr?' }.rubrik, [ st(null, 400, 70, 10, E.kr) ])
+] }); };
+
+/* ── BLAD 6B — tvåstegsuppgifter, spiral (nr 10) ── */
+BLAD['6B'] = function(){ return medNod({ titel: TITEL, dokument: dok('6B', 'tak'), grupper: [
+  // [författad, G 4156] — två helheter, sedan 5 + 12 = 17
+  g({ rubrik: 'I klass 7C går 20 elever och i klass 7D går 24 elever. 25 % av eleverna i 7C och 50 % av eleverna i 7D spelar ett instrument. Hur många elever spelar ett instrument sammanlagt?' }.rubrik, [
+    tva([ hel({ etikett: '7C:' }.etikett, 20, 25, 25, E.elever), hel({ etikett: '7D:' }.etikett, 24, 50, 50, E.elever) ], '+', 5, 12, E.elever) ]),
+  // [H 5044, H 5147] — det hela räknas först (13 + 12 = 25)
+  g({ rubrik: 'I en klass finns 13 flickor och 12 pojkar. 40 % av eleverna spelar fotboll. Hur många elever spelar fotboll?' }.rubrik, [ st(null, 25, 40, 20, E.elever) ]),
+  // [H 5111, D 17] — 1 timme = 60 min, 5 %-vägen
+  g({ rubrik: 'Hur många minuter är 35 % av en timme?' }.rubrik, [ st(null, 60, 35, 5, E.min) ]),
+  // [H 5139] — två helheter, sedan 220 − 210 = 10
+  g({ rubrik: 'Moa sparar 30 % av sin månadspeng på 700 kr. Elias sparar 40 % av sin månadspeng på 550 kr. Hur mycket mer sparar Elias?' }.rubrik, [
+    tva([ hel({ etikett: 'Moa:' }.etikett, 700, 30, 10, E.kr), hel({ etikett: 'Elias:' }.etikett, 550, 40, 10, E.kr) ], '−', 220, 210, E.kr) ]),
+  // [G 4158] — det hela räknas först (3 · 120 = 360)
+  g({ rubrik: 'Tre biobiljetter kostar 120 kr styck. Man får 20 % rabatt på hela köpet. Hur många kronor är rabatten?' }.rubrik, [ st(null, 360, 20, 10, E.kr) ]),
+  // [författad, G 4167] — en helhet (5 %-vägen), sedan 51 − 12 = 39
+  g({ rubrik: 'En buss har 60 platser. 85 % av platserna är upptagna. Vid nästa hållplats går 12 personer av. Hur många platser är upptagna nu?' }.rubrik, [
+    tva([ hel(null, 60, 85, 5, E.platser) ], '−', 51, 12, E.platser) ]),
+  // [författad, H 5147] — en helhet (5 %-vägen), sedan 135 − 60 = 75
+  g({ rubrik: 'En påse nötter väger 300 g. 45 % av nötterna är cashewnötter. Leo äter 60 g cashewnötter. Hur många gram cashewnötter finns kvar?' }.rubrik, [
+    tva([ hel(null, 300, 45, 5, E.g) ], '−', 135, 60, E.g) ]),
+  // [G 4163] — kvar 100 % − 45 % − 40 % = 15 %, 5 %-vägen
+  g({ rubrik: 'En bok har 800 sidor. Ida läser 45 % av boken på lördagen och 40 % på söndagen. Hur många sidor har hon kvar att läsa?' }.rubrik, [ st(null, 800, 15, 5, E.sidor) ]),
+  // "(Tabell: Månadspeng – Moa 300 kr, Elias 500 kr.)" — två helheter, sedan 105 + 175 = 280. [H 5189]
+  g({ rubrik: 'Båda sparar 35 % av sin månadspeng. Hur mycket sparar de tillsammans?' }.rubrik, [
+    { typ: 'tabell', huvud: 'rad', matris: [ [ '', { etikett: 'Månadspeng' }.etikett ], [ { etikett: 'Moa' }.etikett, '300 kr' ], [ { etikett: 'Elias' }.etikett, '500 kr' ] ] },
+    tva([ hel({ etikett: 'Moa:' }.etikett, 300, 35, 5, E.kr), hel({ etikett: 'Elias:' }.etikett, 500, 35, 5, E.kr) ], '+', 105, 175, E.kr) ]),
+  // [spiral blad 1–2, H 5108]
+  g({ rubrik: 'Hur mycket är 14 % av 600 kr?' }.rubrik, [ st(null, 600, 14, 1, E.kr) ])
+] }); };
+
+/* ── BLAD 7B — jämföra, sant eller falskt och hitta felet (flerval), spiral (nr 7–8) ── */
+BLAD['7B'] = function(){ return medNod({ titel: TITEL, dokument: dok('7B', 'tak'), grupper: [
+  // [H 5113]
+  g({ rubrik: 'Vilket tecken ska stå i rutan: <, = eller >?' }.rubrik, [
+    val(['<', '=', '>'], '=', { fraga: '20 % av 60  □  40 % av 30' }.fraga), val(['<', '=', '>'], '>', { fraga: '25 % av 240  □  50 % av 90' }.fraga),
+    val(['<', '=', '>'], '<', { fraga: '10 % av 400  □  40 % av 120' }.fraga) ]),
+  // [H 5116]
+  g({ rubrik: 'En jacka kostar 800 kr. Vilken rabatt är störst?' }.rubrik, [
+    val(['A. 1/4 av priset i rabatt', 'B. 30 % rabatt', 'C. 220 kr i rabatt'], 'B. 30 % rabatt') ]),
+  // [H 5139]
+  g({ rubrik: 'Vilka påståenden stämmer? Ringa in alla som stämmer.' }.rubrik, [
+    val(['A. 20 % av 80 är lika mycket som 80 % av 20.', 'B. 1 % av 700 är 70.', 'C. 20 % av 300 är lika mycket som 1/4 av 300.',
+         'D. 5 % av 800 är 40.'],
+        ['A. 20 % av 80 är lika mycket som 80 % av 20.', 'D. 5 % av 800 är 40.'], null, true) ]),
+  // [H 5041, E 16]
+  g({ rubrik: 'Elsa räknade ut 8 % av 900 kr så här: "1 % = 900/100 = 9, 8 % = 8 + 9 = 17 kr".' }.rubrik, [
+    val(['A. Hon har adderat i stället för att multiplicera.', 'B. Hon har delat med fel tal.', 'C. Inget är fel.'],
+        'A. Hon har adderat i stället för att multiplicera.', { fraga: 'Vad är fel?' }.fraga),
+    val(['A. 17 kr', 'B. 72 kr', 'C. 7,2 kr'], 'B. 72 kr', { fraga: 'Hur mycket är 8 % av 900 kr?' }.fraga) ]),
+  // [E 16]
+  g({ rubrik: 'Leo räknade ut 25 % av 480 kr så här: "480/25 = 19,2 kr". Vad är fel?' }.rubrik, [
+    val(['A. Inget är fel.', 'B. Han borde ha delat med 4, eftersom 25 % = 1/4.', 'C. Han borde ha multiplicerat med 25.'],
+        'B. Han borde ha delat med 4, eftersom 25 % = 1/4.') ]),
+  // [H 5113]
+  g({ rubrik: 'Vilket är störst?' }.rubrik, [ val(['A. 75 % av 44', 'B. 40 % av 85', 'C. 6 % av 550'], 'B. 40 % av 85') ]),
+  // [spiral, G 4158]
+  g({ rubrik: 'En surfplatta kostar 2 500 kr. Rabatten är 30 %. Hur många kronor är rabatten?' }.rubrik, [ val(['A. 75 kr', 'B. 1 750 kr', 'C. 750 kr'], 'C. 750 kr') ]),
+  // [spiral, G 4167]
+  g({ rubrik: 'En butik har 300 mössor. 45 % av mössorna säljs. Hur många mössor finns kvar?' }.rubrik, [ val(['A. 135', 'B. 165', 'C. 255'], 'B. 165') ])
+] }); };
+
+/* MOMENTET: sju blad, varianterna A och B (B 2026-11-29), utan bladtitlar (momentsidan: "Blad 1" … "Blad 7"). Spärren: NivaRad, krav 80 % rätta
    rutor på bladet före; Blad 1 och 2 alltid öppna. */
-var MOMENT = { titel: 'Delen', varianter: ['A'],
+var MOMENT = { titel: 'Delen', varianter: ['A', 'B'],
   nivaPrefix: 'k4d1', nivaId: 'delen', nivaKrav: { andel: 0.8 },
   blad: [ { nr: 1, titel: '' }, { nr: 2, titel: '' }, { nr: 3, titel: '' }, { nr: 4, titel: '' }, { nr: 5, titel: '' },
           { nr: 6, titel: '' }, { nr: 7, titel: '' } ] };
