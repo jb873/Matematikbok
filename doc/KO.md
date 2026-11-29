@@ -12,6 +12,11 @@ Varje punkt säger vad som brister, var det mättes och när.
   HEAD fadf77d, före 2026-11-27 års justeringar. Mätt 2026-11-27 (`verktyg/sidlist-grind.js`). 2026-11-28: samma 13,
   med procent delkapitel 2 Problemlösning (momentsidan och uppgiftssidan) varje brott omfattar 7 sidor i stället för 5.
 
+- [ ] **Keypad-grinden fäller momentsidorna i k3 (V14, noll mätpunkter).** `node verktyg/keypad-grind.js --sida k3`: k3 d1, d2
+  (Mönster, ny 2026-11-29), d3 och d5 i nytt format, alla `index.html` — momentsidan har inga rutor. Brytnings- och
+  notationsgrinden har ett godkänt skäl för momentsidor i `verktyg/matpunkt.js` (SKAL), keypad-grinden inte. Fråga till
+  Joachim: samma skäl för keypad-grinden? Mätt 2026-11-29.
+
 ## Metodträningen
 
 - [ ] **Delens metodträning: två frågor till Joachim.** (1) D3, 50 %: talregeln har ingen nedre gräns för x ("x högst
@@ -21,6 +26,17 @@ Varje punkt säger vad som brister, var det mättes och när.
 
 ## Sidorna
 
+- [ ] **Mönster (k3 d2) i nytt format: kapitelsidan pekar på den gamla sidan.** `ak7/k3/d2-monster-nyformat/` har
+  momentsidan och moment 1 Fortsätta talföljder (Blad 1–3, A och B) sedan 2026-11-29; kapitelsidan (`ak7-k3.html`)
+  länkar fortfarande `ak7/k3/d2-monster/`. Länken byts när Joachim har tittat. Moment 2–5 står som "Kommer senare".
+- [ ] **Talföljder med kommatecken på andra sidor.** Regeln "Talföljder: utan kommatecken, med ett fast mellanrum"
+  (KONVENTIONER §3, Joachim 2026-11-29) är byggd som tillägg (`rad.tabb`) och gäller i dag bara Mönster. Talföljdsraden
+  med kommatecken står kvar med tal i `blad-k1-d1.js` och `blad-k1-d3.js` (med ", …"), och med uttryck i k3 d1 i nytt
+  format (`blad-k3-d1-tolka.js`, `-typer.js`, `-test.js`, `-metod.js`: "x, x + 1, x + 2"). Fråga till Joachim: ska de
+  byggas om? Notationsgrinden mäter bara talföljder med mellanrummet. 2026-11-29.
+- [ ] **Bladens loggning i k3:s nya format mäts inte av loggningsgrinden.** `loggnings-grind.js` mäter Plugg till prov
+  k1 d10, balansmetodens kedja och kapitel 4; k3 d1, d3 och d2 i nytt format (k3-storen) mäts inte. Mönster Blad 1–3 är
+  mätta i röken 2026-11-29 (varje ruta och val ger ett försök på alg-talfoljd:resonera, bråket ett).
 - [ ] **MOMENT OCH BLAD (KONVENTIONER, Joachim 2026-11-28): lästal med rubriker som avslöjar typen.** Procent moment
   2, 3 och 4 är omsorterade (Delen version 2 2026-11-28, Andelen och Det hela version 3 2026-11-29), och moment 1 Blad
   5A/5B har inga typrubriker på lästalen sedan 2026-11-29. Övriga blad i nytt

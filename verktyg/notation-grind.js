@@ -41,8 +41,13 @@
           Egenskapen ensam går att lura (font-feature-settings "onum" ritar gammalt med lining-nums
           kvar), bläcket ensamt ser bara rader med två olika siffror. Därför två motprov.
 
+     TALFÖLJD  (Joachim 2026-11-29) Talen i en talföljd står utan kommatecken och semikolon, med ett fast
+          mellanrum som en tabb. Mätt: ingen text eller kommaelement mellan talen i talföljdsraden (.ovn-foljd-tabb),
+          inget kommatecken eller semikolon vid ett mellanrum, och varje mellanrum (.ovn-foljd-mellan) 1,6 em brett
+          (±0,05) — i raden och i text (frågor, alternativ, para ihop). --sabba foljdkomma och foljdluft fäller.
+
    Kör:  node verktyg/notation-grind.js [--sida d3] [--bredd 1366x768] [--glyfer] [--spara-bild mapp]
-                                        [--sabba mellanrum|fortecken|blandad|siffror|onum]
+                                        [--sabba mellanrum|fortecken|blandad|siffror|onum|foljdkomma|foljdluft]
    Exit 1 vid brott. Ingen nätväg, ingen fil ändras. */
 'use strict';
 const path = require('path'), fs = require('fs'), os = require('os'), { spawnSync } = require('child_process');
@@ -284,6 +289,31 @@ const PROBE = `(async function(){
       if(br){ br.parentNode.insertBefore(document.createTextNode('2\\u00a0'), br);
         ut.noter.push('SABBA: satte ett heltal med mellanrum fore ett stablat brak'); }
     }
+    /* TALFÖLJDER (KONVENTIONER §3 "Talföljder", Joachim 2026-11-29): talen står utan kommatecken och semikolon, med ett
+       fast mellanrum (.ovn-foljd-mellan, 1,6 em) mellan sig — i talföljdsraden (.ovn-foljd-tabb) och i text. Två
+       sabotage: foljdkomma sätter ett kommatecken före ett mellanrum, foljdluft krymper ett mellanrum. */
+    var MELLAN = Array.prototype.filter.call(sh.querySelectorAll('.ovn-foljd-mellan'), synlig);
+    if(SABBA === 'foljdkomma' && MELLAN[0]){ MELLAN[0].parentNode.insertBefore(document.createTextNode(','), MELLAN[0]);
+      ut.noter.push('SABBA: satte ett kommatecken mellan två tal i en talföljd'); }
+    if(SABBA === 'foljdluft' && MELLAN[0]){ MELLAN[0].style.width = '0.25em';
+      ut.noter.push('SABBA: krympte mellanrummet mellan två tal i en talföljd'); }
+    b.foljder = 0; b.mellan = MELLAN.length;
+    Array.prototype.forEach.call(sh.querySelectorAll('.ovn-foljd-tabb'), function(led){
+      if(!synlig(led)) return;
+      b.foljder++;
+      var lost = Array.prototype.filter.call(led.childNodes, function(c){ return c.nodeType === 3 && /\\S/.test(c.nodeValue); });
+      if(led.querySelector('.ovn-foljd-komma') || lost.length)
+        b.brott.push('TALFÖLJD MED KOMMATECKEN: "' + String(led.textContent).replace(/\\s+/g, ' ').trim().slice(0, 34) + '" — tecken mellan talen');
+    });
+    MELLAN.forEach(function(m){
+      var fs = parseFloat(getComputedStyle(m).fontSize), w = m.getBoundingClientRect().width;
+      var fore = m.previousSibling, efter = m.nextSibling;
+      var ft = fore ? String(fore.textContent) : '', et = efter ? String(efter.textContent) : '';
+      if(Math.abs(w / fs - 1.6) > 0.05)
+        b.brott.push('TALFÖLJD UTAN FAST MELLANRUM: ' + w.toFixed(1) + ' px vid ' + fs + ' px text (ska vara 1,6 em) efter "' + ft.trim().slice(-12) + '"');
+      if(/[,;]\\s*$/.test(ft) || /^\\s*[,;]/.test(et))
+        b.brott.push('TALFÖLJD MED KOMMATECKEN: "' + ft.trim().slice(-12) + '|' + et.trim().slice(0, 12) + '" — tecken vid mellanrummet');
+    });
 
     var gang = document.createTreeWalker(sh, NodeFilter.SHOW_TEXT, null), nod;
     while((nod = gang.nextNode())){
@@ -353,7 +383,12 @@ const PROBE = `(async function(){
   var YTOR = '.ovn-sheet, .ak8-sheet, .eq-kort, .prob-kort';
   for(var ki = 0; ki < (nav.length || 1); ki++){
     var knapp = nav[ki];
-    if(knapp){ if(knapp.disabled) continue; knapp.click(); }
+    /* FLIKEN FÅR LÄGGA SIG (2026-11-29): bladet ritas när fliken visas första gången, och skalet placerar knappsatsen
+       och bladets bredd efteråt. Mättes raderna direkt låg flervalets knappar A och B på samma rad i den bredare
+       ytan och bröts sedan till två — grinden jämförde siffror 58 px isär (en knapprad), Mönster Blad 3B. Vänta
+       tills bladets bredd står still två avläsningar i rad. */
+    if(knapp){ if(knapp.disabled) continue; knapp.click();
+      for(var vb = 0, fb = -1; vb < 20; vb++){ await sov(60); var yb = document.querySelector('.nf-yta, .ovn-sheet, body'), bb = yb ? yb.getBoundingClientRect().width : 0; if(bb === fb) break; fb = bb; } }
     var ytor = Array.prototype.slice.call(document.querySelectorAll(YTOR));
     for(var yi = 0; yi < ytor.length; yi++){
       var sh = ytor[yi];
@@ -399,7 +434,7 @@ const PROBE = `(async function(){
   return ut;
 })()`;
 
-let fel = 0, texter = 0, brak = 0, blad = 0, siffror = 0, rader = 0, blakMax = 0;
+let fel = 0, texter = 0, brak = 0, blad = 0, siffror = 0, rader = 0, blakMax = 0, foljder = 0, mellan = 0;
 console.log('NOTATION-GRIND — K-G mellanrum kring räknetecken · K-I blandad form tätt ihop · K-L raka siffror'
   + (BREDD ? '  [' + BREDD + ']' : '') + (SABBA ? '  [SABBA: ' + SABBA + ']' : '') + '\n');
 
@@ -427,11 +462,11 @@ NY.jobb(Sidor.alla(), BREDD, args).forEach(j => {
   });
   MP.rakna(sida, (ut.blad || []).length);
   (ut.blad || []).forEach(b => {
-    blad++; texter += b.texter; brak += b.brak; siffror += b.siffror; rader += b.rader; blakMax = Math.max(blakMax, b.blakMax);
+    blad++; texter += b.texter; brak += b.brak; foljder += b.foljder || 0; mellan += b.mellan || 0; siffror += b.siffror; rader += b.rader; blakMax = Math.max(blakMax, b.blakMax);
     MP.varde(sida, b.blad, { texter: b.texter, brak: b.brak, siffror: b.siffror, rader: b.rader });
     fel += b.brott.length;
     console.log((b.brott.length ? '✗ ' : '✓ ') + sida.replace(/\/index\.html$/, '') + ' · ' + b.blad
-      + ': ' + b.texter + ' mattetexter, ' + b.brak + ' bråk, ' + b.siffror + ' sifferelement, '
+      + ': ' + b.texter + ' mattetexter, ' + b.brak + ' bråk, ' + (b.mellan ? b.foljder + ' talföljdsrader, ' + b.mellan + ' talföljdsmellanrum, ' : '') + b.siffror + ' sifferelement, '
       + b.rader + ' rader bläckmätta' + (b.rader ? ' (största skillnad ' + b.blakMax.toFixed(1) + ' px)' : '')
       + (b.omatbara ? ', ' + b.omatbara + ' omätbara (' + b.omatbarEx + ')' : '')
       + (b.brott.length ? '\n     ' + b.brott.slice(0, 4).join('\n     ')
@@ -442,6 +477,6 @@ NY.jobb(Sidor.alla(), BREDD, args).forEach(j => {
 
 fel += MP.granska();   // V14
 console.log('\n' + (fel ? '✗ NOTATION-GRIND RÖD (' + fel + ')' : '✓ NOTATION-GRIND GRÖN')
-  + ' · ' + blad + ' blad, ' + texter + ' mattetexter, ' + brak + ' bråk, ' + siffror + ' sifferelement, '
+  + ' · ' + blad + ' blad, ' + texter + ' mattetexter, ' + brak + ' bråk, ' + foljder + ' talföljdsrader, ' + mellan + ' talföljdsmellanrum, ' + siffror + ' sifferelement, '
   + rader + ' rader bläckmätta (största skillnad ' + blakMax.toFixed(1) + ' px)');
 process.exit(fel ? 1 : 0);

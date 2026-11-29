@@ -4,3 +4,11 @@
    De gamla sidorna bär sin egen kopia och laddar INTE den här filen. Laddas efter karna-b-grund.css. */
 
 .ovn-foljd-in{width:60px;text-align:center;}
+
+/* TALFÖLJDENS MELLANRUM (TILLÄGG, Joachim 2026-11-29, KONVENTIONER §3 "Talföljder"): utan kommatecken, ett fast,
+   längre mellanrum mellan talen och rutorna, som en tabb. Elementet .ovn-foljd-mellan (bladkärnans FOLJD_MELLAN)
+   står mellan talen i talföljdsraden (rad.tabb) och i texten där datan har ett tabbtecken. Bredden är 1,6 em —
+   fast i förhållande till texten den står i; notationsgrinden mäter den. */
+.ovn-foljd-led.ovn-foljd-tabb{gap:0;flex-wrap:nowrap;}
+.ovn-foljd-tabb > *{flex:none;white-space:nowrap;}
+.ovn-foljd-mellan{display:inline-block;width:1.6em;height:1px;flex:none;}

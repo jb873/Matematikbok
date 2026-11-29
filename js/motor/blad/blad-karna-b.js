@@ -305,8 +305,21 @@ function brakUt(s){
       + '</span></span>';
   });
 }
-// Elevsynlig matematik: minustecken OCH staplade bråk. En plats, två regler.
-function matteUt(s){ return brakUt(minusUt(s)); }
+/* TALFÖLJDENS MELLANRUM (TILLÄGG, Joachim 2026-11-29, KONVENTIONER §3 "Talföljder"): talen i en talföljd står utan
+   kommatecken och semikolon, med ett fast, längre mellanrum mellan sig, som en tabb. I datan skrivs mellanrummet som
+   ett tabbtecken ("6\t11\t16\t21"); det ritas som ett tomt element med fast bredd (.ovn-foljd-mellan,
+   karna-b-talfoljd.css). Samma element står mellan talen och rutorna i talföljdsraden (rad.tabb). Text utan tabb
+   ritas som förut. */
+var FOLJD_MELLAN = '<span class="ovn-foljd-mellan"></span>';
+function foljdUt(s){ return s == null ? s : String(s).replace(/\t/g, FOLJD_MELLAN); }
+// Ett tal i talföljden: decimalkomma, minus som −, tusentalen åtskilda ("64 000", "3 000 000").
+function foljdTal(t){
+  var s = String(t), neg = /^[-−]/.test(s), p = s.replace(/^[-−]/, '').split('.');
+  p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  return (neg ? '−' : '') + p.join(',');
+}
+// Elevsynlig matematik: minustecken, staplade bråk och talföljdens mellanrum. En plats, tre regler.
+function matteUt(s){ return foljdUt(brakUt(minusUt(s))); }
 window.BLAD_MINUS_UT = minusUt;   // figurmodulen och minus-grinden använder samma funktion
 window.BLAD_BRAK_UT = brakUt;
 
@@ -1161,7 +1174,8 @@ function bladHTML(blad){
       + (grupp.mellanled ? ' data-mellanled="' + grupp.mellanled + '"' : '') + '>';
     /* RUBRIKEN får bråkregeln men INTE minusregeln: rubriker är fri text, och ett tankstreck
        som skiljer två satser ("Förenkla uttrycket – visa mellanled") ska inte bli ett minustecken. */
-    html += '<div class="ovn-grupp-rubrik">' + (gi+1) + '. ' + brakUt(grupp.rubrik) + '</div>';
+    // foljdUt: en talföljd i rubriken (tabbtecken mellan talen) får talföljdens mellanrum; utan tabb som förut.
+    html += '<div class="ovn-grupp-rubrik">' + (gi+1) + '. ' + foljdUt(brakUt(grupp.rubrik)) + '</div>';
     /* MENINGAR UNDER RUBRIKEN (TILLÄGG 2026-11-27, procent moment 4 Blad 6 nr 2 och 5): uppgiftens rader som står
        under rubriken i klartexten ("Pella: …", "Jacka A: …"), en per rad, som matematik (bråken staplade) — samma
        utseende som para ihops meningar. Utan grupp.meningar som förut. */
@@ -1610,7 +1624,25 @@ function bladHTML(blad){
         html += lbl(bokstav);
         /* (b) TILLÄGG: rad.fraga står före följden; rad.uttryckSvar gör de tomma rutorna till uttrycksrutor
            ("n, n + 1, n + 2"), givna termer visas som matematik; rad.fortsatt === false tar bort ", …". */
-        if(rad.fraga) html = fragaPaRaden(html, bokstav, brakUt(rad.fraga));
+        if(rad.fraga) html = fragaPaRaden(html, bokstav, rad.tabb ? matteUt(rad.fraga) : brakUt(rad.fraga));
+        /* TABB (TILLÄGG, Joachim 2026-11-29, KONVENTIONER §3 "Talföljder"): rad.tabb ritar talföljden utan
+           kommatecken — ett fast mellanrum (FOLJD_MELLAN) mellan talen och rutorna, och inget ", …" efter. Talen med
+           tusentalen åtskilda (foljdTal); ett bråk ('1/17') staplat, och dess ruta en staplad bråkruta (formRuta
+           'brak': likvärdiga bråk godtas). Rutans facit visas som talet står (data-foljd, data-visa). */
+        if(rad.tabb){
+          // rad.fore: en kort etikett på samma rad, före talen ("Figur 1–6:").
+          if(rad.fore) html += '<span class="ovn-text">' + matteUt(rad.fore) + '</span>';
+          html += '<span class="ovn-foljd-led ovn-foljd-tabb">';
+          rad.termer.forEach(function(t, k){
+            if(k > 0) html += FOLJD_MELLAN;
+            var f = rad.facit && rad.facit[k];
+            if(t === null && /\//.test(String(f))) html += formRuta({ form: 'brak', svar: f });
+            else if(t === null) html += '<input class="ovn-in ovn-foljd-in" data-svar="' + f + '" data-foljd="1" data-visa="' + foljdTal(f) + '" inputmode="text" autocomplete="off">';
+            else html += '<span class="ovn-text ovn-num ovn-foljd-tal">' + (/\//.test(String(t)) ? brakUt(String(t)) : minusUt(foljdTal(t))) + '</span>';
+          });
+          html += '</span></div>';
+          return;
+        }
         html += '<span class="ovn-foljd-led">';
         rad.termer.forEach(function(t, k){
           if(k>0) html += '<span class="ovn-foljd-komma">,</span>';
@@ -3003,6 +3035,7 @@ function bygg_blad(rotEl, blad){
         else if(inp.dataset.prioled !== undefined) facit = inp.dataset.visa;   // ett korrekt led, t.ex. 2 + 12
         else if(inp.dataset.brakdel !== undefined) facit = inp.dataset.visa;   // bråket, staplat av matteUt
         else if(inp.dataset.pform !== undefined) facit = inp.dataset.visa;     // formrutan (decimal/procent)
+        else if(inp.dataset.foljd !== undefined) facit = inp.dataset.visa;     // talföljdens ruta (rad.tabb): "64 000"
         else if(inp.dataset.omkrets !== undefined) facit = inp.dataset.visa;   // "3x + 5x + 4x = 12x"
         else if(inp.dataset.skriv !== undefined) facit = inp.dataset.visa;    // uppställningen
         else if(inp.dataset.likben !== undefined || inp.dataset.likbas !== undefined) facit = inp.dataset.visa;

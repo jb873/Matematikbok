@@ -1,0 +1,7 @@
+/* karna-b-monster.css — UPPGIFTSTYPEN MÖNSTERFIGUR i bladkärnan (blad-karna-b.js, radtyp figur; figurerna ur
+   js/motor/figur/svg-monster.js) på sidorna i nytt format. Laddas efter ak7-k1blad-kanon.css, som bär figurradens
+   läge (.monster-rad, .monster-figur).
+   K-L (KONVENTIONER §3, 2026-11-29): figurtexten "figur 1", "figur 2" … stod i Cinzel, vars etta är låg också med
+   lining-nums — siffrorna stod på olika höjd (notationsgrinden: 7,5 px). Figurtexten står därför i bokens
+   matematiktypsnitt. De gamla sidorna laddar inte filen. */
+.monster-figur figcaption{font-family:'Source Serif 4',Georgia,serif;font-size:13px;letter-spacing:0;}
