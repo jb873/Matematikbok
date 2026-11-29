@@ -1,4 +1,4 @@
-<!-- ÄNDRING (Joachim 2026-11-29, MOMENT OCH BLAD): bladtitlarna borttagna (momentsidan visar bara "Blad 1" … "Blad 5"), och typrubrikerna på lästalen i Blad 5 (uppgift 3 "Det hela är 100 %" och 4 "Det som är kvar") borttagna. Metodrubrikerna i Blad 1–4 står kvar. Ingen omsortering, ingen ny text. -->
+<!-- ÄNDRING (Joachim 2026-11-29, MOMENT OCH BLAD): bladtitlarna borttagna (momentsidan visar bara "Blad 1" … "Blad 5"), och typrubrikerna på lästalen i Blad 5 (uppgift 3 "Det hela är 100 %" och 4 "Det som är kvar") borttagna. Metodrubrikerna i Blad 1–4 står kvar. Ingen omsortering, ingen ny text. Bladets rubrik på uppgiftssidan är momentets namn, "Procent och byta form", på alla fem bladen (som i Andelen, Delen och Det hela). -->
 
 STRUKTUR (Joachim 2026-11-26): kapitel 4, delkapitlets sju moment enligt punkt 3, märket F i sjuan för det som hör till åttan. Ränta och procent med algebra hör till åttans bok.
 

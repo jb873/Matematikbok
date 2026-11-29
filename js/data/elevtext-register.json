@@ -2589,12 +2589,7 @@
   "rubrik | Tallinjen har tre rader. Fyll i talen som saknas.",
   "rubrik | Vad ska stå på linjerna?",
   "rubrik | Välj bråket i enklaste form.",
-  "titel | Byta form med standardbråk",
-  "titel | Från procent, och det hela är 100 %",
-  "titel | Förenkla till enklaste form",
-  "titel | Förlänga och förkorta till hundradelar",
-  "titel | Procent och byta form",
-  "titel | Samma andel i tre former"
+  "titel | Procent och byta form"
  ],
  "js/data/k4-taxonomi.js": [
   "namn | Andelen",

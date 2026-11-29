@@ -1,4 +1,4 @@
-<!-- ÄNDRING (Joachim 2026-11-29, MOMENT OCH BLAD): bladtitlarna borttagna (momentsidan visar bara "Blad 1" … "Blad 5"), och typrubrikerna på lästalen i Blad 5 (uppgift 3 "Det hela är 100 %" och 4 "Det som är kvar") borttagna. Metodrubrikerna i Blad 1–4 står kvar. Ingen omsortering, ingen ny text. -->
+<!-- ÄNDRING (Joachim 2026-11-29, MOMENT OCH BLAD): bladtitlarna borttagna (momentsidan visar bara "Blad 1" … "Blad 5"), och typrubrikerna på lästalen i Blad 5 (uppgift 3 "Det hela är 100 %" och 4 "Det som är kvar") borttagna. Metodrubrikerna i Blad 1–4 står kvar. Ingen omsortering, ingen ny text. Bladets rubrik på uppgiftssidan är momentets namn, "Procent och byta form", på alla fem bladen (som i Andelen, Delen och Det hela). -->
 
 <!-- KÄLLA: författarchatten "Uppgifter för uttryck", 2026-11-26. Kontrollräknad av ramverkschatten: alla kedjor stämmer. ÄNDRING: Blad 2 nr 2c facit skrivet 0,7 (även 0,70), som övriga decimaler. PLACERING: doc/innehall/k4-d1-procent-moment1-B.md -->
 

@@ -12,6 +12,7 @@
    procentform till bråk och decimalform") — noderna i js/data/k4-taxonomi.js.
    MOMENT OCH BLAD (Joachim 2026-11-29): bladtitlarna står inte på momentsidan, och lästalen i Blad 5A och 5B (uppgift 3
    och 4) har ingen typrubrik ("Det hela är 100 %", "Det som är kvar" borttagna). Metodrubrikerna i Blad 1–4 står kvar.
+   Bladets rubrik är momentets namn, "Procent och byta form", på alla fem bladen A och B.
    Ingen omsortering och ingen ny text. Testet och metodträningen (B7) behåller R.hela.
    Ingen nätväg. */
 (function(){
@@ -41,14 +42,9 @@ function dok(blad, tak){
   return { del: 'Del 1 Procent', moment: 'Procent och byta form', blad: blad, arskurs: 7, roll: 'kärna',
            metod: 'Byta form', takregel: tak, kalla: 'doc/innehall/k4-d1-procent-moment1.md' };
 }
-/* Elevtext i fält (elevtext-låset läser bara kända fält). Ordagrant ur klartexten, godkänd av Joachim 2026-11-26. */
-var T = {
-  b1: { titel: 'Samma andel i tre former' }.titel,
-  b2: { titel: 'Byta form med standardbråk' }.titel,
-  b3: { titel: 'Förenkla till enklaste form' }.titel,
-  b4: { titel: 'Förlänga och förkorta till hundradelar' }.titel,
-  b5: { titel: 'Från procent, och det hela är 100 %' }.titel
-};
+/* Elevtext i fält (elevtext-låset läser bara kända fält). Bladets rubrik är momentets namn (MOMENT OCH BLAD, Joachim
+   2026-11-29), som i Andelen, Delen och Det hela; bladtitlarna ur klartextens tabell används inte. */
+var TITEL = { titel: 'Procent och byta form' }.titel;
 var I = {
   b2: { intro: 'Skriv bråket i decimalform och sedan i procentform.' }.intro,
   b3: { intro: 'Skriv bråket i enklaste form. Skriv det sedan i decimalform och procentform.' }.intro,
@@ -88,7 +84,7 @@ var R = {
 var BLAD = {};
 
 /* ── BLAD 1A — Samma andel i tre former ── */
-BLAD['1A'] = function(){ return medNod(TILL, { titel: T.b1, dokument: dok('1A', 'golv'), grupper: [
+BLAD['1A'] = function(){ return medNod(TILL, { titel: TITEL, dokument: dok('1A', 'golv'), grupper: [
   g(R.b1n1, [
     kedja(null, [br('3/10'), dec(0.3), pro(30)], { svg: A.delStrip(10, [0, 1, 2]) }),
     kedja(null, [br('1/4'), dec(0.25), pro(25)], { svg: A.delRuta(2, 2, [0]) }),
@@ -135,7 +131,7 @@ function bok(ruta, b){ ruta.bokstav = b; return ruta; }
 
 /* ── BLAD 2A — Byta form med standardbråk ── */
 function dp(b, d, p){ return kedja(b, [dec(d), pro(p)]); }
-BLAD['2A'] = function(){ return medNod(TILL, { titel: T.b2, intro: I.b2, dokument: dok('2A', 'golv'), grupper: [
+BLAD['2A'] = function(){ return medNod(TILL, { titel: TITEL, intro: I.b2, dokument: dok('2A', 'golv'), grupper: [
   g(R.n10,  [ dp('3/10', 0.3, 30), dp('7/10', 0.7, 70), dp('1/10', 0.1, 10), dp('9/10', 0.9, 90) ]),
   g(R.n100, [ dp('37/100', 0.37, 37), dp('8/100', 0.08, 8), dp('60/100', 0.6, 60), dp('3/100', 0.03, 3) ]),
   g(R.n24,  [ dp('1/2', 0.5, 50), dp('1/4', 0.25, 25), dp('3/4', 0.75, 75), dp('2/4', 0.5, 50) ]),
@@ -153,7 +149,7 @@ BLAD['2A'] = function(){ return medNod(TILL, { titel: T.b2, intro: I.b2, dokumen
 function edp(b, e, d, p){ return kedja(b, [enk(e), dec(d), pro(p)]); }
 function valj(fraga, ratt){ return { typ: 'valruta', matte: true, fraga: fraga, alt: VAL[fraga], ratt: [ratt] }; }
 var VAL = { '15/20:': ['A. 3/4', 'B. 5/4', 'C. 1/5'], '8/40:': ['A. 1/4', 'B. 1/5', 'C. 2/5'], '18/30:': ['A. 3/5', 'B. 2/3', 'C. 3/10'] };
-BLAD['3A'] = function(){ return medNod(TILL, { titel: T.b3, intro: I.b3, dokument: dok('3A', 'mellan'), grupper: [
+BLAD['3A'] = function(){ return medNod(TILL, { titel: TITEL, intro: I.b3, dokument: dok('3A', 'mellan'), grupper: [
   g(R.halv, [ edp('6/8', '3/4', 0.75, 75), edp('5/10', '1/2', 0.5, 50), edp('4/16', '1/4', 0.25, 25), edp('9/12', '3/4', 0.75, 75) ]),
   g(R.femt, [ edp('6/15', '2/5', 0.4, 40), edp('8/10', '4/5', 0.8, 80), edp('3/15', '1/5', 0.2, 20), edp('12/20', '3/5', 0.6, 60) ]),
   g(R.stor, [ edp('12/16', '3/4', 0.75, 75), edp('18/24', '3/4', 0.75, 75), edp('14/28', '1/2', 0.5, 50),
@@ -163,7 +159,7 @@ BLAD['3A'] = function(){ return medNod(TILL, { titel: T.b3, intro: I.b3, dokumen
 
 /* ── BLAD 4A — Förlänga och förkorta till hundradelar ── */
 function hdp(b, h, d, p){ return kedja(b, [hun(h), dec(d), pro(p)]); }
-BLAD['4A'] = function(){ return medNod(TILL, { titel: T.b4, intro: I.b4, dokument: dok('4A', 'mellan'), grupper: [
+BLAD['4A'] = function(){ return medNod(TILL, { titel: TITEL, intro: I.b4, dokument: dok('4A', 'mellan'), grupper: [
   g(R.d20,  [ hdp('7/20', '35/100', 0.35, 35), hdp('13/20', '65/100', 0.65, 65), hdp('17/20', '85/100', 0.85, 85), hdp('19/20', '95/100', 0.95, 95) ]),
   g(R.d25,  [ hdp('6/25', '24/100', 0.24, 24), hdp('13/25', '52/100', 0.52, 52), hdp('19/25', '76/100', 0.76, 76), hdp('22/25', '88/100', 0.88, 88) ]),
   g(R.d50,  [ hdp('9/50', '18/100', 0.18, 18), hdp('21/50', '42/100', 0.42, 42), hdp('33/50', '66/100', 0.66, 66), hdp('43/50', '86/100', 0.86, 86) ]),
@@ -180,7 +176,7 @@ BLAD['4A'] = function(){ return medNod(TILL, { titel: T.b4, intro: I.b4, dokumen
 /* ── BLAD 5A — Från procent, och det hela är 100 % ── */
 function hed(p, h, e, d){ return kedja(p, [hun(h), enk(e), dec(d)]); }
 function rest(fraga, svar){ return { typ: 'text', fraga: fraga, svar: svar, enhet: '%' }; }
-BLAD['5A'] = function(){ return medNod(FRAN, { titel: T.b5, dokument: dok('5A', 'tak'), grupper: [
+BLAD['5A'] = function(){ return medNod(FRAN, { titel: TITEL, dokument: dok('5A', 'tak'), grupper: [
   g(R.b5n1, [ hed('30 %', '30/100', '3/10', 0.3), hed('50 %', '50/100', '1/2', 0.5), hed('20 %', '20/100', '1/5', 0.2), hed('75 %', '75/100', '3/4', 0.75) ]),
   g(R.b5n2, [ hed('35 %', '35/100', '7/20', 0.35), hed('8 %', '8/100', '2/25', 0.08), hed('45 %', '45/100', '9/20', 0.45), hed('4 %', '4/100', '1/25', 0.04) ]),
   g('', [
@@ -207,7 +203,7 @@ function hp(b, p){ return hdp(b, p + '/100', p / 100, p); }
 function pk(p, e){ return hed(p + ' %', p + '/100', e, p / 100); }
 
 /* ── BLAD 1B — Samma andel i tre former ── */
-BLAD['1B'] = function(){ return medNod(TILL, { titel: T.b1, dokument: dok('1B', 'golv'), grupper: [
+BLAD['1B'] = function(){ return medNod(TILL, { titel: TITEL, dokument: dok('1B', 'golv'), grupper: [
   g(R.b1n1, [
     kedja(null, [br('7/10'), dec(0.7), pro(70)], { svg: A.delStrip(10, upp(7)) }),
     kedja(null, [br('3/4'), dec(0.75), pro(75)], { svg: A.delCirkel(4, [0, 1, 2]) }),
@@ -252,7 +248,7 @@ BLAD['1B'] = function(){ return medNod(TILL, { titel: T.b1, dokument: dok('1B', 
 ] }); };
 
 /* ── BLAD 2B — Byta form med standardbråk ── */
-BLAD['2B'] = function(){ return medNod(TILL, { titel: T.b2, intro: I.b2, dokument: dok('2B', 'golv'), grupper: [
+BLAD['2B'] = function(){ return medNod(TILL, { titel: TITEL, intro: I.b2, dokument: dok('2B', 'golv'), grupper: [
   g(R.n10,  [ dp('6/10', 0.6, 60), dp('4/10', 0.4, 40), dp('8/10', 0.8, 80), dp('2/10', 0.2, 20) ]),
   g(R.n100, [ dp('99/100', 0.99, 99), dp('5/100', 0.05, 5), dp('70/100', 0.7, 70), dp('12/100', 0.12, 12) ]),
   g(R.n24,  [ dp('3/4', 0.75, 75), dp('1/2', 0.5, 50), dp('4/4', 1, 100), dp('1/4', 0.25, 25) ]),
@@ -267,7 +263,7 @@ BLAD['2B'] = function(){ return medNod(TILL, { titel: T.b2, intro: I.b2, dokumen
 ] }); };
 
 /* ── BLAD 3B — Förenkla till enklaste form ── */
-BLAD['3B'] = function(){ return medNod(TILL, { titel: T.b3, intro: I.b3, dokument: dok('3B', 'mellan'), grupper: [
+BLAD['3B'] = function(){ return medNod(TILL, { titel: TITEL, intro: I.b3, dokument: dok('3B', 'mellan'), grupper: [
   g(R.halv, [ edp('10/40', '1/4', 0.25, 25), edp('7/14', '1/2', 0.5, 50), edp('21/28', '3/4', 0.75, 75), edp('11/22', '1/2', 0.5, 50) ]),
   g(R.femt, [ edp('4/20', '1/5', 0.2, 20), edp('9/15', '3/5', 0.6, 60), edp('16/20', '4/5', 0.8, 80), edp('14/35', '2/5', 0.4, 40) ]),
   g(R.stor, [ edp('27/36', '3/4', 0.75, 75), edp('24/60', '2/5', 0.4, 40), edp('15/30', '1/2', 0.5, 50),
@@ -276,7 +272,7 @@ BLAD['3B'] = function(){ return medNod(TILL, { titel: T.b3, intro: I.b3, dokumen
 ] }); };
 
 /* ── BLAD 4B — Förlänga och förkorta till hundradelar ── */
-BLAD['4B'] = function(){ return medNod(TILL, { titel: T.b4, intro: I.b4, dokument: dok('4B', 'mellan'), grupper: [
+BLAD['4B'] = function(){ return medNod(TILL, { titel: TITEL, intro: I.b4, dokument: dok('4B', 'mellan'), grupper: [
   g(R.d20,  [ hp('3/20', 15), hp('9/20', 45), hp('11/20', 55), hp('17/20', 85) ]),
   g(R.d25,  [ hp('8/25', 32), hp('14/25', 56), hp('21/25', 84), hp('23/25', 92) ]),
   g(R.d50,  [ hp('31/50', 62), hp('23/50', 46), hp('19/50', 38), hp('7/50', 14) ]),
@@ -287,7 +283,7 @@ BLAD['4B'] = function(){ return medNod(TILL, { titel: T.b4, intro: I.b4, dokumen
 ] }); };
 
 /* ── BLAD 5B — Från procent, och det hela är 100 % ── */
-BLAD['5B'] = function(){ return medNod(FRAN, { titel: T.b5, dokument: dok('5B', 'tak'), grupper: [
+BLAD['5B'] = function(){ return medNod(FRAN, { titel: TITEL, dokument: dok('5B', 'tak'), grupper: [
   g(R.b5n1, [ pk(40, '2/5'), pk(70, '7/10'), pk(80, '4/5'), pk(25, '1/4') ]),
   g(R.b5n2, [ pk(15, '3/20'), pk(12, '3/25'), pk(65, '13/20'), pk(2, '1/50') ]),
   g('', [
@@ -318,6 +314,6 @@ window.BLAD_K4_D1_PROCENT = {
   /* Bladens byggstenar och rubriker, delade med testet (blad-k4-d1-test.js) och metodträningen (blad-k4-d1-metod.js):
      samma komponenter och samma rättning — ingen kopia. */
   TYPER: { g: g, medNod: medNod, TILL: TILL, FRAN: FRAN, br: br, enk: enk, hun: hun, dec: dec, pro: pro, txt: txt, ca: ca,
-           kedja: kedja, upp: upp, sant: sant, rest: rest, dp: dp, edp: edp, hdp: hdp, hed: hed, hp: hp, pk: pk, R: R, I: I, T: T }
+           kedja: kedja, upp: upp, sant: sant, rest: rest, dp: dp, edp: edp, hdp: hdp, hed: hed, hp: hp, pk: pk, R: R, I: I }
 };
 })();
