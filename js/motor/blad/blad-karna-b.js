@@ -410,9 +410,11 @@ function stegradHtml(rad){
     var K = rad.kombo, Ks = stegRund(K.tecken === '+' ? K.a + K.b : K.a - K.b);
     ut = '<div class="ovn-tvasteg" style="flex-basis:100%;display:flex;flex-direction:column;gap:16px;">';
     rad.helheter.forEach(function(h){
+      // En helhet i det hela (h.spegel, procent moment 4 Blad 6) är en spegelvänd stegrad: procenttalet och delen.
       ut += '<div style="display:flex;flex-direction:column;gap:10px;">'
         + (h.etikett ? '<span class="ovn-text ovn-steg-etikett">' + h.etikett + '</span>' : '')
-        + stegradHtml({ typ: 'stegrad', hela: h.hela, procent: h.procent, steg: h.steg, enhet: h.enhet, enhetSvar: h.enhetSvar })
+        + stegradHtml(h.spegel ? { typ: 'stegrad', spegel: true, procent: h.procent, del: h.del, steg: h.steg, enhet: h.enhet, enhetSvar: h.enhetSvar }
+                               : { typ: 'stegrad', hela: h.hela, procent: h.procent, steg: h.steg, enhet: h.enhet, enhetSvar: h.enhetSvar })
         + '</div>';
     });
     return ut + '<div class="ovn-stegrad" data-kombo="' + (K.tecken === '+' ? '+' : '-') + '" data-ka="' + K.a + '" data-kb="' + K.b
@@ -432,13 +434,23 @@ function stegradHtml(rad){
   }
   if(rad.spegel){
     var D = rad.del, Hs = stegRund(100 * D / P), ss = rad.steg, vs = D * ss / P, Rr = stegRund(Hs - D);
+    /* RESTEN-RADEN SOM STÅR TOM (rad.restTom, Joachim 2026-11-29): uppgiften frågar efter det hela, och raden står ändå
+       under lästalet. Tom är den varken fel eller räknad (data-krav="frivilligt"); ifylld underkänns den — den sista
+       ifyllda raden är svaret. Facit är tomt (data-visa ""), så den ifyllda rutan får bara sitt kryss. */
+    function tomRuta(roll){ return '<input class="ovn-in" data-steg="' + roll + '" data-visa="" data-krav="frivilligt" inputmode="decimal" autocomplete="off">'; }
+    /* ENHETSBYTET (rad.enhetsbyte = enheterna eleven kan välja, procent moment 4 Blad 6 nr 3): enheten efter svaret är en
+       ruta, och svaret och enheten rättas som ett par mot facit (enhetsPar, som lästalens enhetsbyte): 2000 m och 2 km. */
+    var svarEnh = rad.enhetsbyte ? stegRuta('svar', Hs) + '<input class="ovn-in enhet" data-steg="enh" data-visa="' + e2 + '" inputmode="text" autocomplete="off">'
+                                 : enh(stegRuta('svar', Hs), e2);
     return '<div class="ovn-stegrad" data-spegel="1" data-procent="' + P + '" data-del="' + D + '" data-svar="' + Hs + '"'
-      + (rad.rest ? ' data-rest="' + Rr + '"' : '') + ' style="flex-basis:100%;display:flex;flex-direction:column;gap:10px;">'
+      + (rad.rest ? ' data-rest="' + Rr + '"' : '') + (rad.restTom ? ' data-resttom="1"' : '')
+      + (rad.enhetsbyte ? ' data-enhetsbyte="' + e2 + '"' : '') + ' style="flex-basis:100%;display:flex;flex-direction:column;gap:10px;">'
       + led(pro(stegRuta('p', P)) + lik + enh(stegRuta('del', D), e1))
       + led(pro(stegRuta('s', ss)) + lik + brak(stegRuta('h2', D), stegRuta('d', P / ss)) + lik + enh(stegRuta('v1', vs), e1))
-      + led(txt('100 %') + lik + stegRuta('f', 100 / ss) + txt('·') + stegRuta('v2', vs) + lik + enh(stegRuta('svar', Hs), e2))
+      + led(txt('100 %') + lik + stegRuta('f', 100 / ss) + txt('·') + stegRuta('v2', vs) + lik + svarEnh)
       + (rad.rest ? led(txt(STEG_ORD.resten) + lik + stegRuta('ra', Hs) + txt('−') + stegRuta('rb', D) + lik
-                        + enh(stegRuta('rc', Rr), rad.enhetRest || e2)) : '')
+                        + enh(stegRuta('rc', Rr), rad.enhetRest || e2))
+        : rad.restTom ? led(txt(STEG_ORD.resten) + lik + tomRuta('ra') + txt('−') + tomRuta('rb') + lik + enh(tomRuta('rc'), rad.enhetRest || e2)) : '')
       + '</div>';
   }
   var s = rad.steg, v = H * s / 100;
@@ -497,9 +509,17 @@ function stegOk(inp){
     if(r === 'd') return okS && stegNara(v.d * ss, P);
     if(r === 'v1' || r === 'v2') return okS && stegNara(v[r], D * ss / P);
     if(r === 'f') return okS && stegNara(v.f * ss, 100);
+    // Resten-raden som ska stå tom (det hela efterfrågas): en ifylld ruta är fel — den sista ifyllda raden är svaret.
+    if(sr.dataset.resttom && (r === 'ra' || r === 'rb' || r === 'rc')) return false;
     // ▢ − ▢ på värde; står bara den ena ifylld prövas den mot det hela (ra) eller delen (rb).
     if(r === 'ra' || r === 'rb') return isNaN(v.ra) || isNaN(v.rb) ? stegNara(v[r], r === 'ra' ? A : D) : stegNara(v.ra - v.rb, Rr);
     if(r === 'rc') return stegNara(v.rc, Rr);
+    if(sr.dataset.enhetsbyte){
+      // ENHETSBYTET: talet i facits enhet är rätt; annars rättas talet och enheten som ett par (2 km = 2000 m).
+      var fe = sr.dataset.enhetsbyte, rs = (sr.querySelector('[data-steg="svar"]') || {}).value, re = (sr.querySelector('[data-steg="enh"]') || {}).value;
+      if(r === 'enh') return jamforEnhet(re, fe) || enhetsPar(rs, re, A, fe);
+      return stegNara(v.svar, A) || enhetsPar(rs, re, A, fe);
+    }
     return stegNara(v.svar, A);
   }
   var s = v.s, sOk = stegGiltigt(s, P);
@@ -523,6 +543,13 @@ function stegLoggar(inp){
   if(!sr) return true;
   if(sr.closest('.ovn-tvasteg')) return inp.dataset.steg === 'kc';   // tvåsteg: kombinationsradens svar är svaret
   if(sr.dataset.rest) return inp.dataset.steg === 'rc';      // det hela med rest: resten är svaret
+  if(sr.dataset.resttom){
+    // Den sista ifyllda raden är svaret: en ifylld Resten-rad (fel) bär evidensen, annars svaret i tredje raden.
+    var _rf = [].some.call(sr.querySelectorAll('[data-steg="ra"],[data-steg="rb"],[data-steg="rc"]'), function(i){ return String(i.value).trim() !== ''; });
+    if(_rf) return inp.dataset.steg === [].filter.call(sr.querySelectorAll('[data-steg="ra"],[data-steg="rb"],[data-steg="rc"]'),
+      function(i){ return String(i.value).trim() !== ''; }).pop().dataset.steg;
+    return inp.dataset.steg === 'svar';
+  }
   if(sr.dataset.spegel) return inp.dataset.steg === 'svar';
   return inp.dataset.steg === 'svar' || (inp.dataset.steg === 'v1' && sr.dataset.tom3 === '1');
 }
@@ -874,6 +901,7 @@ function bladBokstaver(blad){
   ((blad && blad.grupper) || []).forEach(function(gr){ (gr.rader || []).forEach(function(r){
     if(KLICK[r.typ]) return;
     ta(r.vars); ta(r.svar); (r.accept || []).forEach(ta); (r.facit || []).forEach(ta);
+    (r.enhetsbyte || []).forEach(ta);   // stegradens enhetsbyte: enheternas bokstäver (m, k för m och km)
     (r.rutor || []).forEach(function(x){ ta(x.svar); (x.accept || []).forEach(ta); });
   }); });
   return ut.join('');
@@ -3009,7 +3037,8 @@ function bygg_blad(rotEl, blad){
       if(_besked) f.textContent = _besked;
       else f.innerHTML = 'rätt svar: ' + matteUt(facit);
         inp.insertAdjacentElement('afterend', mark);
-        mark.insertAdjacentElement('afterend', f);
+        // TOMT FACIT (Resten-raden som ska stå tom, 2026-11-29): rutan får bara sitt kryss, ingen facitrad.
+        if(_besked || String(facit) !== '') mark.insertAdjacentElement('afterend', f);
       }
       // Ta bort blink-klassen efter animationen
       setTimeout(function(){ inp.classList.remove('just-checked'); }, 500);

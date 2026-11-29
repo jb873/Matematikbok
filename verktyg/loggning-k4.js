@@ -80,7 +80,10 @@ const PROBE = String.raw`new Promise(function(res){
       var b = [].filter.call(g.querySelectorAll('.valruta-btn'), function(x){ return dek(x.dataset.val) === r; })[0]; if(b) b.click(); });
     await vanta(150);
     function facitAv(i){ var d = i.dataset; if(d.brakdel != null){ var p = String(d.visa).split('/'); return d.brakdel === 't' ? p[0] : p[1]; }
-      if(d.pform != null) return d.visa; if(d.visa0 || d.visa) return d.visa0 || d.visa; return String(d.svar).replace('.', ','); }
+      if(d.pform != null) return d.visa; if(d.visa0 || d.visa) return d.visa0 || d.visa;
+      // Tomt facit (data-visa="", Resten-raden som ska stå tom, 2026-11-29): rutan lämnas tom, som eleven gör.
+      if(d.visa === '' && d.svar === undefined) return '';
+      return String(d.svar).replace('.', ','); }
     [].forEach.call(m.querySelectorAll('.ovn-in'), function(i){ if(i.offsetParent === null) return; i.value = facitAv(i); i.dispatchEvent(new Event('input', { bubbles: true })); });
     [].forEach.call(m.querySelectorAll('.valruta-grid:not(.ovn-typval-grid)'), function(g){ if(!g.offsetParent) return; var r = dek(g.dataset.ratt).split('|');
       [].forEach.call(g.querySelectorAll('.valruta-btn'), function(b){ if(r.indexOf(dek(b.dataset.val)) >= 0) b.click(); }); });
