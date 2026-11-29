@@ -161,7 +161,9 @@ function bladSkriva(nr, seed){
   }
   var om = rader('omkrets', 2);
   grupper.push(G_(TEXT.omkrets.rubrik, om.map(function(x){
-    return { typ: 'omkrets', svg: F ? F.rektangel({ bredd: x.sidor[0], hojd: x.sidor[1] }) : '',
+    // K-C (Joachim 2026-11-29): "skriv ett uttryck och förenkla" = två rutor — uppställningen ur figurens sidor, sedan
+    // det förenklade (skrivforenkla, som sjuans omkretsuppgifter). Förr en kedjeruta (typ 'omkrets').
+    return { typ: 'skrivforenkla', svg: F ? F.rektangel({ bredd: x.sidor[0], hojd: x.sidor[1] }) : '',
              sidor: x.sidor, svar: x.visa, vars: x.varibel };
   })));
   var sl = rader('sammanlagd', 2);
@@ -231,7 +233,8 @@ function bladForenkla(nr, seed){
     grupper.push(G_(TEXT.forenkla.rubrik, dra('konstant', 3).concat(dra('femTermer', 2)).map(function(x){ return forenklaRad(x, 'xy'); })));
     var om = dra('omkretsForenkla', 2);
     grupper.push(G_(TEXT.omkrets.rubrik, om.map(function(x){
-      return { typ: 'omkrets', svg: F ? F.fyrhorning({ sidor: x.sidor }) : '', sidor: x.sidor, svar: x.svar,
+      // K-C (Joachim 2026-11-29): två rutor, som ovan.
+      return { typ: 'skrivforenkla', svg: F ? F.fyrhorning({ sidor: x.sidor }) : '', sidor: x.sidor, svar: x.svar,
                vars: (x.sidor[0].match(/[a-z]/) || ['x'])[0] };
     })));
     return { titel: 'Förenkla uttryck – blad 2', grupper: grupper };

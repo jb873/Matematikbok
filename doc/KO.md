@@ -9,8 +9,10 @@ Varje punkt säger vad som brister, var det mättes och när.
 
 - [ ] **Figurgrinden mäter inte drillernas figurer.** Grinden läser uppgiftssidorna och testen, inte drill.html —
   metodträningens figurer (procent D6: sträckan, rutnätet, stapeln med `hel: 100`) mäts bara av röken. 2026-11-27.
-  2026-11-29: i hela omfånget (utan `--sida`) mätte figurgrinden drillen k4d1:H6 — bankerna tas med via
-  momentsidornas träd (`niva-las-upp.js`). Punkten ser inaktuell ut; inte struken utan order.
+  2026-11-29: grinden mäter drillarna (bankerna ur momentsidornas träd, `niva-las-upp.js`), men BARA FÖRSTA BLADET.
+  Mätt med "Nytt blad" genom bankerna: k4d1:D6 har figurer först på blad 5, 6 och 8 (grinden: 0 figurer), k3d1:T3
+  på blad 5–8, k3d3:P7 och k4d1:B7 bara på vissa blad. H6, K5, K7 och M3 har figur på varje blad och mäts
+  (`--sabba svart` fäller H6). Punkten står kvar: benet behöver gå igenom bankens blad.
 - [ ] **Sidlist-grinden är röd med 13 brott.** Uppgiftssidorna i nytt format (k3 d1, d3, d5 och procent) står utanför
   `kontroll-svep.js`, `yt-kontrakt.js` och `smalruta-svep.js` (V9: "ingen sida växer utanför mätningen"). Samma 13 på
   HEAD fadf77d, före 2026-11-27 års justeringar. Mätt 2026-11-27 (`verktyg/sidlist-grind.js`). 2026-11-28: samma 13,
@@ -46,10 +48,6 @@ Varje punkt säger vad som brister, var det mättes och när.
   omsorterad (2026-11-28). Inte mätt blad för
   blad i k3 d1 och d3. 2026-11-28.
 
-- [ ] **4 TVÅRUTOR-brott i åttans k2 d1.** Uppgiftsgrinden (hela omfånget): `ak8/k2/d1-algebraiska-uttryck`, grupp 13
-  och 27 ("Skriv ett uttryck för figurens omkrets och förenkla"), rad 1 och 2 har en svarsruta där "skriv ett uttryck
-  och förenkla" kräver två. Samma 4 på HEAD c3f6a72, före 2026-11-28 års ändringar; grindarna har körts med
-  `--sida` och såg dem inte. Mätt 2026-11-28 (`verktyg/uppgift-grind.js`).
 - [ ] **87 bokstäver ovanför rutor och 22 ovanför figurer.** 87 deluppgiftsbokstäver står ensamma ovanför en rad som
   börjar med en ruta, mest på sjuans k1-sidor; 22 står ovanför en figur i andra radtyper än K-C. Joachims beslut:
   kvar, fälls inte. (Uppgift-grindens EGEN RAD.)
