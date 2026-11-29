@@ -7,12 +7,6 @@ Varje punkt säger vad som brister, var det mättes och när.
 
 ## Grindarna
 
-- [ ] **Figurgrinden mäter inte drillernas figurer.** Grinden läser uppgiftssidorna och testen, inte drill.html —
-  metodträningens figurer (procent D6: sträckan, rutnätet, stapeln med `hel: 100`) mäts bara av röken. 2026-11-27.
-  2026-11-29: grinden mäter drillarna (bankerna ur momentsidornas träd, `niva-las-upp.js`), men BARA FÖRSTA BLADET.
-  Mätt med "Nytt blad" genom bankerna: k4d1:D6 har figurer först på blad 5, 6 och 8 (grinden: 0 figurer), k3d1:T3
-  på blad 5–8, k3d3:P7 och k4d1:B7 bara på vissa blad. H6, K5, K7 och M3 har figur på varje blad och mäts
-  (`--sabba svart` fäller H6). Punkten står kvar: benet behöver gå igenom bankens blad.
 - [ ] **Sidlist-grinden är röd med 13 brott.** Uppgiftssidorna i nytt format (k3 d1, d3, d5 och procent) står utanför
   `kontroll-svep.js`, `yt-kontrakt.js` och `smalruta-svep.js` (V9: "ingen sida växer utanför mätningen"). Samma 13 på
   HEAD fadf77d, före 2026-11-27 års justeringar. Mätt 2026-11-27 (`verktyg/sidlist-grind.js`). 2026-11-28: samma 13,

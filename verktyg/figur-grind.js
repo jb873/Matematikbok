@@ -22,6 +22,12 @@
  *   ETIKETT, staplarna och sträckan (2026-11-28): rektanglarnas sidor är kanter, och stapelns klasslösa texter
  *             utanför stapeln är sidetiketter — utom skalans tal, som ett streck pekar på.
  *
+ * DRILLENS BANK (Joachim 2026-11-29): drillsidan (js/motor/arbetsyta/drill.html) visar ett blad i taget, och grinden
+ * mätte bara det första — procent D6 har figurer först på blad 5, 6 och 8, k3d1 T3 på blad 5–8. Benet går nu igenom
+ * hela banken med "Nytt blad": bankens alla författade blad och, för ett löv med nya tal efter banken, de tio första
+ * nya (talen sås med lövet och bladnumret, så samma blad mäts varje gång). Varje figur bär bladets nummer i
+ * utskriften. Ett blad i banken som inte nåddes är ett brott (BANKEN INTE GENOMGÅNGEN).
+ *
  * NIVÅVARVET (2026-10-31): ett blad med egen nivårad bygger om sina figurer vid stegbyte. Grinden
  * klickade flikarna men aldrig stegen, så figurerna på nivå 2 och 3 i åttans d3 del 2 mättes inte.
  * Stegen låses upp och vandras med de delade snuttarna i niva-las-upp.js, som de andra grindarna.
@@ -32,6 +38,7 @@
  *       --sabba osynlig   lägger in en <line> med en textklass → OSYNLIG-benet måste fälla
  *       --sabba kontrast  ger en text sin egen bottens färg → KONTRAST-benet måste fälla
  *       --sabba etikett   flyttar en etikett till en hörnpunkt → ETIKETT-benet måste fälla
+ *       --sabba-blad <n>  sabotaget bara på drillens blad n (med --sida <bank>): visar att ett senare blad mäts
  * Exit 1 vid brott. Ingen nätväg, ingen fil ändras. */
 'use strict';
 const path = require('path'), fs = require('fs'), os = require('os'), { spawnSync } = require('child_process');
@@ -42,13 +49,18 @@ const args = process.argv.slice(2);
 if(Sidor.lista(args, Sidor.blad())) process.exit(0);
 const BARA = (i => i >= 0 ? args[i + 1] : null)(args.indexOf('--sida'));
 const SABBA = (i => i >= 0 ? args[i + 1] : null)(args.indexOf('--sabba'));
+const SABBA_BLAD = (i => i >= 0 ? +args[i + 1] : null)(args.indexOf('--sabba-blad'));
+const NYA_EFTER_BANKEN = 10;   // ett löv med nya tal: de tio första nya bladen efter banken mäts också
 const BREDD = (i => i >= 0 ? args[i + 1] : null)(args.indexOf('--bredd'));
 const fileUrl = p => 'file:///' + p.replace(/\\/g, '/').replace(/ /g, '%20');
 const LAS_UPP = require('./niva-las-upp').snutt, STEG = require('./niva-las-upp').stegSnutt;
 const NY = require('./niva-las-upp');   // sidorna i nytt format (jobb, nyPre)
 
 const PROBE = `(function(){
-  var SABBA = ${JSON.stringify(SABBA)};
+  var SABBA_ALLA = ${JSON.stringify(SABBA)}, SABBA_BLAD = ${JSON.stringify(SABBA_BLAD)};
+  /* DRILLSIDAN: monteringen #nf-drill bär banken (data-bank) och bladets bokstav (data-blad). BLAD är numret på bladet
+     som är framme (1 = bankens första); null utanför drillsidan. */
+  var DRILL = document.getElementById('nf-drill'), BLAD = DRILL ? 1 : null;
   ${LAS_UPP}
   ${STEG}
   var ut = { onerr: window.__onerr || null, figurer: 0, ritade: 0, ytor: 0, linjer: 0, texter: 0,
@@ -94,7 +106,8 @@ const PROBE = `(function(){
      inte: en figur i en dold flik har inga rektanglar, och etikettbenen hoppade därför över just
      den figur granskningen gällde (L-figuren ligger i nivå 3). Flikarna klickas fram, och varje
      figur mäts medan dess flik är framme. */
-  var nav = Array.prototype.slice.call(document.querySelectorAll('.blad-nav-btn, .blad-subnav-btn, .nr-rad'));
+  var nav = Array.prototype.slice.call(document.querySelectorAll('.blad-nav-btn, .blad-subnav-btn, .nr-rad'))
+    .filter(function(b){ return !(DRILL && b.getAttribute('data-action') === 'nytt-blad'); });   // drillens Nytt blad: bankbenet nedan
   var rotar = Array.prototype.slice.call(document.querySelectorAll(ROTAR));
   if(!rotar.length) rotar = [document.body];
   var svgar = [];
@@ -110,6 +123,27 @@ const PROBE = `(function(){
       nivaVarv(ark.closest('[id^="sheet-"]') || ark, function(){ samla(); });
     });
   });
+  /* DRILLENS BANK (2026-11-29): "Nytt blad" genom hela banken; varje blad byggs om i monteringen och mäts medan det är
+     framme. Bankens storlek läses ur källregistret (ForfattadKalla), samma källa som drillsidan ritar ur. */
+  if(DRILL){
+    var bank = DRILL.getAttribute('data-bank') || '', N = 0, nya = false;
+    try {
+      var dk = window.ForfattadKalla.delaBank(bank), kk = dk.K && dk.K.hamta(dk.ref);
+      N = kk && kk.instanser ? kk.instanser.length : 0; nya = !!(kk && kk.nasta);
+    } catch(e){}
+    var tak = N + (nya ? ${NYA_EFTER_BANKEN} : 0);
+    ut.drill = { bank: bank, forfattade: N, nya: nya ? ${NYA_EFTER_BANKEN} : 0, gangna: 1, bokstaver: [DRILL.getAttribute('data-blad')] };
+    if(!N) ut.brott.push('BANKEN OK\\u00c4ND: "' + bank + '" finns inte i k\\u00e4llregistret \\u2014 bladen kan inte g\\u00e5s igenom.');
+    for(var bi = 2; bi <= tak; bi++){
+      var nb = document.querySelector('[data-action="nytt-blad"]');
+      if(!nb || nb.hidden || nb.disabled) break;
+      nb.click(); BLAD = bi;
+      ut.drill.gangna = bi; ut.drill.bokstaver.push(DRILL.getAttribute('data-blad'));
+      samla();
+    }
+    if(ut.drill.gangna < N) ut.brott.push('BANKEN INTE GENOMG\\u00c5NGEN: "' + bank + '" har ' + N + ' blad, men bara '
+      + ut.drill.gangna + ' n\\u00e5ddes med Nytt blad.');
+  }
   function samla(){
     void document.body.offsetHeight;
     Array.prototype.slice.call(document.querySelectorAll(ROTAR)).forEach(function(r){
@@ -129,7 +163,9 @@ const PROBE = `(function(){
   }
   function matSvg(sv, fi){
     ut.figurer++;
-    var namn = (sv.getAttribute('aria-label') || ('figur ' + (fi + 1))).slice(0, 44);
+    var namn = (BLAD ? 'blad ' + BLAD + ': ' : '') + (sv.getAttribute('aria-label') || ('figur ' + (fi + 1))).slice(0, 44);
+    // --sabba-blad n: sabotaget bara på drillens blad n.
+    var SABBA = (SABBA_BLAD == null || BLAD === SABBA_BLAD) ? SABBA_ALLA : null;
 
     // SABBA återskapar exakt de tre fel som fanns på riktigt, inte påhittade varianter.
     if(SABBA === 'svart'){
@@ -363,7 +399,7 @@ fs.writeFileSync(TMP, PROBE);
 
 let fel = 0, figurer = 0, ytor = 0, linjer = 0, texter = 0, sidorMedFigur = 0;
 console.log('FIGUR-GRIND — en figur utan formgivning är inte oformad, den är svart'
-  + (SABBA ? '  [SABBA: ' + SABBA + ']' : '') + '\n');
+  + (SABBA ? '  [SABBA: ' + SABBA + (SABBA_BLAD != null ? ', bara drillens blad ' + SABBA_BLAD : '') + ']' : '') + '\n');
 
 /* SIDORNA: Sidor.blad() som förut, och sidorna i NYTT FORMAT (momentsidan, uppgiftssidans alla moment, blad,
    varianter och test, drillsidan) vid 1366 × 768 och 1536 × 864 — den delade upptäckaren i niva-las-upp.js (jobb). */
@@ -386,7 +422,13 @@ NY.jobb(Sidor.blad(), BREDD, args).forEach(j => {
   // En sida utan figurer är utanför grindens område — men frånvaron bevisas (V14).
   MP.rakna(sida, u.figurer ? u.figurer : 1);
   MP.varde(sida, 'figurer', { figurer: u.figurer, ritade: u.ritade, ytor: u.ytor, linjer: u.linjer });
-  if(!u.figurer) return;
+  // Drillens bank: hur många blad som gicks igenom, också på en drill utan figurer — ett bankbrott får inte tystna.
+  if(u.drill) console.log('   drill ' + u.drill.bank + ': ' + u.drill.gangna + ' blad gångna (' + u.drill.forfattade + ' i banken'
+    + (u.drill.nya ? ' + ' + u.drill.nya + ' nya' : '') + ') · ' + u.drill.bokstaver.join(' ') + (u.figurer ? '' : ' · inga figurer'));
+  if(!u.figurer){
+    if(u.brott && u.brott.length){ fel += u.brott.length; console.log('✗ ' + kort + ':\n     ' + u.brott.join('\n     ')); }
+    return;
+  }
   sidorMedFigur++; figurer += u.figurer; ytor += u.ytor; linjer += u.linjer; texter += u.texter;
 
   (u.noter || []).forEach(n => console.log('   ' + n));
