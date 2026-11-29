@@ -49,7 +49,7 @@ const fileUrl = p => 'file:///' + p.replace(/\\/g, '/').replace(/ /g, '%20');
 
 const PROBE = `(function(){
   var SABBA = ${JSON.stringify(SABBA)};
-  // Uppgiftssidorna i nytt format mäts bara av EGEN RAD: de tre äldre benen mäter samma sidor som förut.
+  // Uppgiftssidorna i nytt format mäts av EGEN RAD och BOKSTAV (2026-11-28); BERÄKNA och TVÅRUTOR mäter samma sidor som förut.
   var BARA_EGENRAD = !!window.__BARA_EGENRAD;
   var ut = { onerr: window.__onerr || null, grupper: 0, brott: [], noter: [] };
 
@@ -92,12 +92,16 @@ const PROBE = `(function(){
   function matGrupp(g, gi){
 
   // SABBA återskapar de tre fel reglerna finns för.
-  if(SABBA === 'bokstav'){
-    var ensam = grupper.filter(function(g){ return g.querySelectorAll('.ovn-rad').length === 1; })[0];
-    if(ensam && !ensam.querySelector('.ovn-label')){
-      var r = ensam.querySelector('.ovn-rad');
+  /* SABBA bokstav (rättat 2026-11-28): förr lästes variabeln grupper, som inte finns i proben — proben kraschade och
+     sidan gav "inget svar" i stället för att BOKSTAV fällde. Nu sabbas den GRUPP som mäts: första gruppen på sidan med
+     exakt en svarsbärande rad och ingen bokstav får "a)" på raden, en gång per sida. */
+  if(SABBA === 'bokstav' && !ut.__bokstavSabbad){
+    var ensamR = Array.prototype.filter.call(g.querySelectorAll('.ovn-rad'), function(r){
+      return synlig(r) && r.querySelector('input, .valruta-grid, .ovn-val-grid, .ovn-flerval-grid'); });
+    if(ensamR.length === 1 && !g.querySelector('.ovn-label')){
       var sp = document.createElement('span'); sp.className = 'ovn-label'; sp.textContent = 'a)';
-      r.insertBefore(sp, r.firstChild);
+      ensamR[0].insertBefore(sp, ensamR[0].firstChild);
+      ut.__bokstavSabbad = true;
       ut.noter.push('SABBA: satte dit "a)" p\\u00e5 en ensam deluppgift');
     }
   }
@@ -146,7 +150,8 @@ const PROBE = `(function(){
     // "en rad, sju bokstäver" och fällde 70 gånger över boken, allihop fel. Antalet deluppgifter
     // är det STÖRSTA av svarsbärande rader och bokstäver.
     var delar = Math.max(barande.length, etiketter.length);
-    if(!BARA_EGENRAD && delar <= 1 && etiketter.length > 0){
+    // K-A gäller också uppgiftssidorna i nytt format (2026-11-28): BOKSTAV mäts där, som EGEN RAD.
+    if(delar <= 1 && etiketter.length > 0){
       ut.brott.push('BOKSTAV i ' + namn + ': en enda deluppgift men bokstavsetikett \\u2014 '
         + 'bokstaven skiljer deluppgifter \\u00e5t, och h\\u00e4r finns inget att skilja');
     }

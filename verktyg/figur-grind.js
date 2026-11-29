@@ -17,7 +17,10 @@
  *             geometri: polygonens kanter räknas om till skärmkoordinater och prövas mot varje
  *             etikettruta, med 2 px marginal.
  *   KONTRAST  en text som ligger inuti en yta måste skilja sig från ytans fyllning. Mäts som
- *             avstånd i RGB; samma färg på text och botten betyder oläslig text.
+ *             avstånd i RGB; samma färg på text och botten betyder oläslig text. En text som inte ligger på
+ *             någon yta (tallinjens radnamn, stapelns och sträckans texter) mäts mot sidans bakgrund (2026-11-28).
+ *   ETIKETT, staplarna och sträckan (2026-11-28): rektanglarnas sidor är kanter, och stapelns klasslösa texter
+ *             utanför stapeln är sidetiketter — utom skalans tal, som ett streck pekar på.
  *
  * NIVÅVARVET (2026-10-31): ett blad med egen nivårad bygger om sina figurer vid stegbyte. Grinden
  * klickade flikarna men aldrig stegen, så figurerna på nivå 2 och 3 i åttans d3 del 2 mättes inte.
@@ -60,6 +63,18 @@ const PROBE = `(function(){
     return Math.abs(a[0]-b[0]) + Math.abs(a[1]-b[1]) + Math.abs(a[2]-b[2]);
   }
   function genomskinlig(s){ return /rgba\\(.*,\\s*0\\s*\\)/.test(String(s)) || String(s) === 'none'; }
+  /* SIDANS BAKGRUND bakom en figur (2026-11-28): närmaste förälder med en ifylld bakgrundsfärg. En text som inte ligger
+     på någon yta i figuren (tallinjens radnamn, stapelns och sträckans texter) står på den. */
+  function bakgrund(el){
+    for(var n = el; n && n.nodeType === 1; n = n.parentElement){ var c = getComputedStyle(n).backgroundColor; if(c && !genomskinlig(c) && c !== 'transparent') return c; }
+    return 'rgb(255, 255, 255)';
+  }
+  // Ligger textens mitt på en yta i figuren? Ytan den ligger på, annars null.
+  function ytaUnder(t, ytor){
+    var tb = t.getBoundingClientRect(), mx = tb.left + tb.width / 2, my = tb.top + tb.height / 2, u = null;
+    ytor.forEach(function(y){ var b = y.getBoundingClientRect(); if(mx >= b.left && mx <= b.right && my >= b.top && my <= b.bottom) u = y; });
+    return u;
+  }
 
   // Gå igenom varje figur som eleven kan se.
   // VARJE FIGUR I BLADETS YTA, ritad eller inte — och oavsett klass.
@@ -136,8 +151,12 @@ const PROBE = `(function(){
       // Felet: en etikett flyttad in på figuren, så att den ligger över en linje.
       var t0 = sv.querySelector('text');
       var pg0 = sv.querySelector('polygon');
-      if(t0 && pg0){
-        var p0 = (pg0.getAttribute('points') || '').trim().split(/\\s+/)[0].split(',');
+      /* Utan polygon (staplarna, sträckan; 2026-11-28): linjens startpunkt eller rektangelns hörn — förr gjorde sabotaget
+         ingenting där. */
+      var ln0 = pg0 ? null : sv.querySelector('line'), re0 = pg0 || ln0 ? null : sv.querySelector('rect');
+      var p0 = pg0 ? (pg0.getAttribute('points') || '').trim().split(/\\s+/)[0].split(',')
+             : ln0 ? [ln0.getAttribute('x1'), ln0.getAttribute('y1')] : re0 ? [re0.getAttribute('x'), re0.getAttribute('y')] : null;
+      if(t0 && p0){
         t0.setAttribute('x', p0[0]); t0.setAttribute('y', p0[1]);
         ut.noter.push('SABBA: flyttade en etikett till en h\\u00f6rnpunkt i "' + namn + '"');
       }
@@ -154,6 +173,12 @@ const PROBE = `(function(){
         if(!tr) return false;
         t.style.fill = getComputedStyle(tr).fill;
         ut.noter.push('SABBA: gav en text sin egen bottens f\\u00e4rg i "' + namn + '"');
+        return true;
+      }) || Array.prototype.some.call(sv.querySelectorAll('text'), function(t){
+        // Ingen text på en yta (tallinjens radnamn, staplarna, sträckan): en text på sidans bakgrund får bakgrundens färg.
+        if(!t.getBoundingClientRect().width || ytaUnder(t, ytor0)) return false;
+        t.style.fill = bakgrund(sv);
+        ut.noter.push('SABBA: gav en text sidans bakgrundsf\\u00e4rg i "' + namn + '"');
         return true;
       });
     }
@@ -198,6 +223,15 @@ const PROBE = `(function(){
           }).filter(function(p){ return isFinite(p.x) && isFinite(p.y); });
           for(var i = 0; i < pts.length; i++) kanter.push([pts[i], pts[(i + 1) % pts.length]]);
         });
+        /* RÄKTANGLARNAS SIDOR (2026-11-28): staplarna (SvgAndel.delStrip) ritas med rect, inte polygon — deras kanter
+           fanns inte i benet. */
+        sv.querySelectorAll('rect').forEach(function(re){
+          var x = parseFloat(re.getAttribute('x')) || 0, y = parseFloat(re.getAttribute('y')) || 0;
+          var w = parseFloat(re.getAttribute('width')), h = parseFloat(re.getAttribute('height'));
+          if(!(w > 0 && h > 0)) return;
+          var hp = [[x, y], [x + w, y], [x + w, y + h], [x, y + h]].map(function(q){ var pt = sv.createSVGPoint(); pt.x = q[0]; pt.y = q[1]; return pt.matrixTransform(ctm); });
+          for(var i = 0; i < 4; i++) kanter.push([hp[i], hp[(i + 1) % 4]]);
+        });
         sv.querySelectorAll('line').forEach(function(ln){
           var a = sv.createSVGPoint(); a.x = parseFloat(ln.getAttribute('x1')); a.y = parseFloat(ln.getAttribute('y1'));
           var b = sv.createSVGPoint(); b.x = parseFloat(ln.getAttribute('x2')); b.y = parseFloat(ln.getAttribute('y2'));
@@ -231,7 +265,25 @@ const PROBE = `(function(){
         return k.indexOf(' af-matt ') >= 0
           && k.indexOf('af-horn') < 0 && k.indexOf('af-under') < 0 && k.indexOf('af-enhet') < 0
           && k.indexOf('af-lapp') < 0 && k.indexOf('af-sokt-txt') < 0;
-      });
+      }).concat(etiketter.filter(function(t){
+        /* STAPELNS TEXTER (SvgAndel, 2026-11-28): klasslösa texter som inte ligger på någon yta — texten ovanför den
+           färgade delen och skalan under — står utanför stapeln och får inte korsa dess kanter. */
+        return !t.getAttribute('class') && !ytaUnder(t, Array.prototype.slice.call(sv.querySelectorAll('rect, polygon, circle, path')))
+          && !strecketPekar(t);
+      }));
+      /* SKALANS TAL namnger ett streck ("0 %", "30 %", "100 %" under stapeln): strecket slutar vid talet, inom dess bredd
+         och högst 4 px från dess över- eller underkant. Som tallinjens tal ska det ligga vid strecket — undantaget. */
+      function strecketPekar(t){
+        if(!ctm) return false;
+        var r = t.getBoundingClientRect();
+        return Array.prototype.some.call(sv.querySelectorAll('line'), function(ln){
+          return [['x1', 'y1'], ['x2', 'y2']].some(function(k){
+            var pt = sv.createSVGPoint(); pt.x = parseFloat(ln.getAttribute(k[0])); pt.y = parseFloat(ln.getAttribute(k[1]));
+            var q = pt.matrixTransform(ctm);
+            return q.x >= r.left && q.x <= r.right && (Math.abs(q.y - r.top) <= 4 || Math.abs(q.y - r.bottom) <= 4);
+          });
+        });
+      }
       sidetiketter.forEach(function(t){
         var r = t.getBoundingClientRect();
         var trafftes = kanter.some(function(k){ return korsar(k[0], k[1], r); });
@@ -275,7 +327,15 @@ const PROBE = `(function(){
         var b = y.getBoundingClientRect();
         if(mx >= b.left && mx <= b.right && my >= b.top && my <= b.bottom) under = y;
       });
-      if(!under) return;                                 // texten ligger utanför figuren
+      /* UTANFÖR VARJE YTA (2026-11-28): texten står på sidans bakgrund (tallinjens radnamn, stapelns och sträckans
+         texter) och mäts mot den — förr mättes den inte alls. */
+      if(!under){
+        var bg = bakgrund(sv), db = avstand(tf, rgb(bg));
+        ut.motBakgrund = (ut.motBakgrund || 0) + 1;
+        if(db < 90) ut.brott.push('TEXT MOT SIDANS BAKGRUND i "' + namn + '": "' + (t.textContent || '').trim().slice(0, 18) + '" har fill '
+          + getComputedStyle(t).fill + ' p\\u00e5 bakgrunden ' + bg + ' \\u2014 avst\\u00e5nd ' + db + ', texten g\\u00e5r inte att l\\u00e4sa.');
+        return;
+      }
       var yf = getComputedStyle(under).fill;
       if(genomskinlig(yf)) return;
       var d = avstand(tf, rgb(yf));

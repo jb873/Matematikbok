@@ -418,9 +418,15 @@ const PROBE = `(function(){
           ut.noter.push('SABBA: klamde in det flerradiga svaret i fragans sista rad'); } }
     }
     if(SABBA === 'svarsplats'){
-      var p9 = Array.prototype.filter.call(sh.querySelectorAll('.ovn-svarsrad'), synlig)[0];
-      if(p9){ p9.style.marginLeft = '0'; p9.style.marginRight = 'auto';
-        ut.noter.push('SABBA: flyttade det fria svaret till radens vanstra kant'); }
+      /* VARJE synligt svar (2026-11-28): förr bara det första, som ofta stod i en rad K-K inte mäter som fritt svar
+         (likhet, flera rutor) — sidan blev grön trots sabotaget. Svaret på EGEN rad (.ovn-svarsrad-egen) är fullbrett och
+         högerställs med justify-content, inte med marginalen: sabotaget flyttar därför innehållet också. */
+      var p9 = Array.prototype.filter.call(sh.querySelectorAll('.ovn-svarsrad'), synlig);
+      /* … och frågetexten bredvid får inte växa: på uppgiftssidorna i nytt format tar den all ledig plats (flex), så att
+         svaret står vid högerkanten oavsett marginalen. Utan växten hamnar svaret direkt efter frågan — felet K-K finns för. */
+      p9.forEach(function(p){ p.style.marginLeft = '0'; p.style.marginRight = 'auto'; p.style.justifyContent = 'flex-start';
+        Array.prototype.forEach.call(p.parentElement ? p.parentElement.children : [], function(c){ if(c !== p) c.style.flexGrow = '0'; }); });
+      if(p9.length) ut.noter.push('SABBA: flyttade ' + p9.length + ' fria svar till radens vanstra kant');
     }
     if(SABBA === 'par'){
       var par = sh.querySelector('.ovn-led-par');
@@ -583,9 +589,13 @@ const PROBE = `(function(){
       /* SVARETS högerkant, inte rutans: en enhet efter rutan ("dm²") hör till svaret och ligger
          i samma par. Mäter man rutan ser ett svar med enhet alltid ut att ha luft kvar. */
       var rr = rad.getBoundingClientRect(), ir = par2.getBoundingClientRect();
-      if(rr.right - ir.right > 24)
+      /* INNEHÅLLETS högerkant (2026-11-28): svaret på egen rad är fullbrett, så parets låda står alltid vid kanten —
+         det är rutan och enheten i paret som ska stå där. */
+      var irH = Array.prototype.filter.call(par2.children, synlig).reduce(function(m, k){ return Math.max(m, k.getBoundingClientRect().right); }, -Infinity);
+      if(!isFinite(irH)) irH = ir.right;
+      if(rr.right - irH > 24)
         b.brott.push('K-K FRITT SVAR EJ HOGERSTALLT: "' + txt.slice(0, 28) + '" har '
-          + Math.round(rr.right - ir.right) + ' px luft till radens hogerkant');
+          + Math.round(rr.right - irH) + ' px luft till radens hogerkant');
 
       /* FLERRADIG FRÅGA: svaret ska ligga på EGEN rad under frågan. Mätt på frågans klient-
          rektanglar (en text som bryter över flera rader har flera) och på att svarsparet börjar

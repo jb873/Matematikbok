@@ -25,7 +25,9 @@
      --sabba tyst|dubbel|nod   negativ verifiering i proben: loggningen avslagen, varje försök loggat
              två gånger, eller en uppgifts nod bytt mot en som inte finns. Varje sabotage ska fälla.
 
-   KÖR:  node verktyg/loggnings-grind.js [--sabba tyst|dubbel|nod]
+   KAPITEL 4 (2026-11-28): procentsidorna — uppgiftssidorna, testen och drillarna i k4-storen (verktyg/loggning-k4.js):
+     DATA och LIVE som ovan, med EXAKT så många försök per nod som sidan har loggade enheter; samma tre sabotage.
+   KÖR:  node verktyg/loggnings-grind.js [--sabba tyst|dubbel|nod] [--sida <delsträng>, bara kapitel 4-benet]
    Omfång: OMFANG (Plugg till prov k1 d10) + kedjesidorna (hittas på motorn). Noll nätväg, ingen fil
    ändras (proben skriver bara till den tillfälliga webbläsarens localStorage). */
 'use strict';
@@ -222,6 +224,9 @@ KEDJESIDOR.forEach(sida => {
   console.log('  ' + kort + ': ' + u.live.length + ' blad, ' + uppgifter + ' uppgifter, ' + u.data.length + ' noder i datan');
 });
 try { fs.unlinkSync(TMP3); fs.unlinkSync(PRE3); } catch(e){}
+
+// ══ KAPITEL 4 PROCENT: uppgiftssidorna och drillarna, k4-storen (2026-11-28) ══════════════════════════════════════
+fel += require('./loggning-k4').kor({ sabba: SABBA, bara: (i => i >= 0 ? process.argv[i + 1] : null)(process.argv.indexOf('--sida')) });
 
 console.log('\n' + (fel ? '✗ LOGGNINGS-GRIND RÖD (' + fel + ')' : '✓ LOGGNINGS-GRIND GRÖN'));
 process.exit(fel ? 1 : 0);

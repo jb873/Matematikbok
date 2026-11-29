@@ -9,26 +9,8 @@ Varje punkt säger vad som brister, var det mättes och när.
 
 - [ ] **Figurgrinden mäter inte drillernas figurer.** Grinden läser uppgiftssidorna och testen, inte drill.html —
   metodträningens figurer (procent D6: sträckan, rutnätet, stapeln med `hel: 100`) mäts bara av röken. 2026-11-27.
-- [ ] **Uppgiftsgrindens `--sabba bokstav` kraschar proben.** Sabotaget läser variabeln `grupper`, som inte finns i
-  proben (`verktyg/uppgift-grind.js`, rad 96) — sidan ger "inget svar" i stället för att BOKSTAV fäller. På de äldre
-  sidorna blev det "?" och grinden grön; på uppgiftssidorna i nytt format fäller grinden nu på "inget svar". Benet
-  BOKSTAV är alltså inte negativt verifierat. Mätt 2026-11-27 på procentsidorna.
-- [ ] **Brytningens `--sabba svarsplats` fäller inte på fria svar.** Sabotaget flyttar `.ovn-svarsrad` till radens
-  vänstra kant, men grinden blir grön. K-K:s högerställning av det fria svaret är alltså inte negativt verifierad på
-  uppgiftssidorna i nytt format. Prövat 2026-11-26 på d1 tolka Blad 1A och procent Blad 5A (`verktyg/brytning-grind.js`).
-- [ ] **Figurgrindens KONTRAST mäter inte tallinjens radnamn.** Benet mäter bara text inuti en ritad yta; radnamnen i
-  tallinjen med tre rader (`SvgTallinje.linje` med `rader`, procent Blad 1 nr 3) står på sidans bakgrund, och
-  `--sabba kontrast` blir grön där. 2026-11-26 (`verktyg/figur-grind.js`).
-- [ ] **Figurgrindens etikettben når inte staplarna och sträckan i Det hela.** `--sabba etikett` flyttar en text till en
-  polygons hörn, och staplarna (`delStrip`) och sträckan (`strackfigur`) har inga polygoner — sabotaget gör ingenting på
-  procent Det hela Blad 5A och 6A och grinden blir grön. ETIKETT MOT LINJE mäter bara texter med `af-matt`, så
-  stapelns texter ("24 cm", "0 %", "100 %") prövas inte mot stapelns kanter. ETIKETT MOT ETIKETT fäller där (den fällde
-  sträckans "40 %" mot "28 mm" innan radavståndet blev 24). Prövat 2026-11-27 (`verktyg/figur-grind.js`).
-
-- [ ] **Loggningsgrinden mäter inte procentsidorna.** Omfånget är plugg till prov (k1 d10) och kedjesidorna
-  (`verktyg/loggnings-grind.js`); kapitel 4:s store (MasteryK4) och uppgiftssidorna i nytt format mäts inte där.
-  Procentbladens loggning mäts bara av röken (evidens per blad; med loggningen avstängd blir den 0). Mätt 2026-11-28
-  på Delen Blad 1–7.
+  2026-11-29: i hela omfånget (utan `--sida`) mätte figurgrinden drillen k4d1:H6 — bankerna tas med via
+  momentsidornas träd (`niva-las-upp.js`). Punkten ser inaktuell ut; inte struken utan order.
 - [ ] **Sidlist-grinden är röd med 13 brott.** Uppgiftssidorna i nytt format (k3 d1, d3, d5 och procent) står utanför
   `kontroll-svep.js`, `yt-kontrakt.js` och `smalruta-svep.js` (V9: "ingen sida växer utanför mätningen"). Samma 13 på
   HEAD fadf77d, före 2026-11-27 års justeringar. Mätt 2026-11-27 (`verktyg/sidlist-grind.js`). 2026-11-28: samma 13,
@@ -64,6 +46,10 @@ Varje punkt säger vad som brister, var det mättes och när.
   omsorterad (2026-11-28). Inte mätt blad för
   blad i k3 d1 och d3. 2026-11-28.
 
+- [ ] **4 TVÅRUTOR-brott i åttans k2 d1.** Uppgiftsgrinden (hela omfånget): `ak8/k2/d1-algebraiska-uttryck`, grupp 13
+  och 27 ("Skriv ett uttryck för figurens omkrets och förenkla"), rad 1 och 2 har en svarsruta där "skriv ett uttryck
+  och förenkla" kräver två. Samma 4 på HEAD c3f6a72, före 2026-11-28 års ändringar; grindarna har körts med
+  `--sida` och såg dem inte. Mätt 2026-11-28 (`verktyg/uppgift-grind.js`).
 - [ ] **87 bokstäver ovanför rutor och 22 ovanför figurer.** 87 deluppgiftsbokstäver står ensamma ovanför en rad som
   börjar med en ruta, mest på sjuans k1-sidor; 22 står ovanför en figur i andra radtyper än K-C. Joachims beslut:
   kvar, fälls inte. (Uppgift-grindens EGEN RAD.)

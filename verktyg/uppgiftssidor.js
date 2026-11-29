@@ -43,10 +43,11 @@ function sidor(){
   });
   return ut;
 }
-function preLas(forst){
+// opt.utanTypval: utan typvalets snutt — för loggningsgrinden, som gör valet själv och mäter vad det loggar.
+function preLas(forst, opt){
   const fil = path.join(os.tmpdir(), 'uppgiftssidor-pre-' + process.pid + '.js');
   // TYPVALET (2026-11-28): rätt typval görs innan mätningen, så att svarsraden mäts (verktyg/typval-visa.js).
-  fs.writeFileSync(fil, (forst || '') + require('./typval-visa').snutt + "(function(){ var v; Object.defineProperty(window, 'NivaRad', { configurable: true,"
+  fs.writeFileSync(fil, (forst || '') + (opt && opt.utanTypval ? '' : require('./typval-visa').snutt) + "(function(){ var v; Object.defineProperty(window, 'NivaRad', { configurable: true,"
     + " get: function(){ return v; }, set: function(x){ v = x; Object.keys(window).forEach(function(k){"
     + " var M = /^BLAD_/.test(k) && window[k] && window[k].MOMENT; if(!M || !M.nivaPrefix) return;"
     + " for(var n = 2; n <= M.blad.length; n++) try { localStorage.setItem(M.nivaPrefix + '_naddNiva' + n + '_' + M.nivaId, '1'); } catch(e){} }); } }); })();");
