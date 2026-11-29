@@ -1,3 +1,5 @@
+<!-- ÄNDRING (Joachim 2026-11-29, MOMENT OCH BLAD): bladtitlarna borttagna (momentsidan visar bara "Blad 1" … "Blad 5"), och typrubrikerna på lästalen i Blad 5 (uppgift 3 "Det hela är 100 %" och 4 "Det som är kvar") borttagna. Metodrubrikerna i Blad 1–4 står kvar. Ingen omsortering, ingen ny text. -->
+
 STRUKTUR (Joachim 2026-11-26): kapitel 4, delkapitlets sju moment enligt punkt 3, märket F i sjuan för det som hör till åttan. Ränta och procent med algebra hör till åttans bok.
 
 # Procent åk 7 – moment 1 Procent och byta form, version 2
@@ -23,7 +25,7 @@ Kedjeformen är Joachims: 12/16 = 3/4 = 0,75 = 75 % och 7/20 = 35/100 = 0,35 = 3
 
 ---
 
-# Blad 1 – Samma andel i tre former
+# Blad 1
 
 **1** Hur stor del av figuren är färgad? Skriv i bråkform, decimalform och procentform. [H 5005, G 4106, G diagnos A4]
 
@@ -92,7 +94,7 @@ Svar: A ___ B ___ C ___ D ___ E ___
 
 ---
 
-# Blad 2 – Byta form med standardbråk
+# Blad 2
 
 Skriv bråket i decimalform och sedan i procentform.
 
@@ -168,7 +170,7 @@ d) ____ = 0,01 = ____ %
 
 ---
 
-# Blad 3 – Förenkla till enklaste form
+# Blad 3
 
 Skriv bråket i enklaste form. Skriv det sedan i decimalform och procentform.
 
@@ -216,7 +218,7 @@ c) 18/30:   A. 3/5   B. 2/3   C. 3/10
 
 ---
 
-# Blad 4 – Förlänga och förkorta till hundradelar
+# Blad 4
 
 Skriv bråket i hundradelar. Skriv det sedan i decimalform och procentform.
 
@@ -304,7 +306,7 @@ f) 252/1200 = ____ = ____ = ____ %
 
 ---
 
-# Blad 5 – Från procent, och det hela är 100 %
+# Blad 5
 
 **1** Skriv procenten i hundradelar, i enklaste form och i decimalform. Hela tiotal. [B 156, C G32, G 4093]
 
@@ -326,7 +328,7 @@ c) 45 % = ____ = ____ = ____
 
 d) 4 % = ____ = ____ = ____
 
-**3** Det hela är 100 % [A 89, A 92, G 4105, H 5012–5015]
+**3** [A 89, A 92, G 4105, H 5012–5015]
 
 a) 40 % av eleverna cyklar till skolan. Hur många procent cyklar inte? ____ %
 
@@ -336,7 +338,7 @@ c) (Figur: en kvadrat med 100 rutor. 28 rutor är färgade.) Hur många procent 
 
 d) 1/4 av godiset i påsen är rött. Hur många procent är inte rött? ____ %
 
-**4** Det som är kvar [G 4109, H 5074]
+**4** [G 4109, H 5074]
 
 a) En flagga är 30 % blå och 45 % gul. Resten är vit. Hur många procent är vit? ____ %
 

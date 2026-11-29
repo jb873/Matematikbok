@@ -10,6 +10,9 @@
    Mastery (Joachim 2026-11-26, väg b): kapitel 4:s store (loggStore 'k4' → js/mastery-k4.js). Blad 1–4 loggar till
    proc-tillprocent:rakna ("Från bråk och decimalform till procentform"), Blad 5 till proc-franprocent:rakna ("Från
    procentform till bråk och decimalform") — noderna i js/data/k4-taxonomi.js.
+   MOMENT OCH BLAD (Joachim 2026-11-29): bladtitlarna står inte på momentsidan, och lästalen i Blad 5A och 5B (uppgift 3
+   och 4) har ingen typrubrik ("Det hela är 100 %", "Det som är kvar" borttagna). Metodrubrikerna i Blad 1–4 står kvar.
+   Ingen omsortering och ingen ny text. Testet och metodträningen (B7) behåller R.hela.
    Ingen nätväg. */
 (function(){
 'use strict';
@@ -180,13 +183,13 @@ function rest(fraga, svar){ return { typ: 'text', fraga: fraga, svar: svar, enhe
 BLAD['5A'] = function(){ return medNod(FRAN, { titel: T.b5, dokument: dok('5A', 'tak'), grupper: [
   g(R.b5n1, [ hed('30 %', '30/100', '3/10', 0.3), hed('50 %', '50/100', '1/2', 0.5), hed('20 %', '20/100', '1/5', 0.2), hed('75 %', '75/100', '3/4', 0.75) ]),
   g(R.b5n2, [ hed('35 %', '35/100', '7/20', 0.35), hed('8 %', '8/100', '2/25', 0.08), hed('45 %', '45/100', '9/20', 0.45), hed('4 %', '4/100', '1/25', 0.04) ]),
-  g(R.hela, [
+  g('', [
     rest({ fraga: '40 % av eleverna cyklar till skolan. Hur många procent cyklar inte?' }.fraga, 60),
     rest({ fraga: '65 % av klassen har syskon. Hur många procent har inga syskon?' }.fraga, 35),
     { typ: 'bild', svg: A.delRuta(10, 10, upp(28)), fraga: { fraga: 'Hur många procent är inte färgade?' }.fraga, svar: 72, enhet: ' %' },
     rest({ fraga: '1/4 av godiset i påsen är rött. Hur många procent är inte rött?' }.fraga, 75)
   ]),
-  g(R.kvar, [
+  g('', [
     rest({ fraga: 'En flagga är 30 % blå och 45 % gul. Resten är vit. Hur många procent är vit?' }.fraga, 25),
     rest({ fraga: 'Lisa har läst 3/5 av boken. Hur många procent har hon kvar att läsa?' }.fraga, 40)
   ]),
@@ -287,13 +290,13 @@ BLAD['4B'] = function(){ return medNod(TILL, { titel: T.b4, intro: I.b4, dokumen
 BLAD['5B'] = function(){ return medNod(FRAN, { titel: T.b5, dokument: dok('5B', 'tak'), grupper: [
   g(R.b5n1, [ pk(40, '2/5'), pk(70, '7/10'), pk(80, '4/5'), pk(25, '1/4') ]),
   g(R.b5n2, [ pk(15, '3/20'), pk(12, '3/25'), pk(65, '13/20'), pk(2, '1/50') ]),
-  g(R.hela, [
+  g('', [
     rest({ fraga: '85 % av eleverna äter lunch i skolan. Hur många procent äter inte lunch i skolan?' }.fraga, 15),
     rest({ fraga: '37 % av klassen spelar fotboll. Hur många procent spelar inte fotboll?' }.fraga, 63),
     { typ: 'bild', svg: A.delRuta(10, 10, upp(46)), fraga: { fraga: 'Hur många procent är inte färgade?' }.fraga, svar: 54, enhet: ' %' },
     rest({ fraga: '7/20 av godiset i påsen är grönt. Hur många procent är inte grönt?' }.fraga, 65)
   ]),
-  g(R.kvar, [
+  g('', [
     rest({ fraga: 'I en påse godis är 15 % röda och 48 % gröna. Resten är gula. Hur många procent är gula?' }.fraga, 37),
     rest({ fraga: 'Ali har cyklat 7/10 av sträckan. Hur många procent har han kvar att cykla?' }.fraga, 30)
   ]),
@@ -302,10 +305,11 @@ BLAD['5B'] = function(){ return medNod(FRAN, { titel: T.b5, dokument: dok('5B', 
 ] }); };
 
 /* MOMENTET: fem blad, varianterna A och B (Joachim 2026-11-26). Spärren: NivaRad, krav 80 % rätta rutor på bladet före;
-   Blad 1 och 2 alltid öppna (KONVENTIONER §3). Varianterna delar spärren (samma nivaId). Bladens namn ur klartextens tabell. */
+   Blad 1 och 2 alltid öppna (KONVENTIONER §3). Varianterna delar spärren (samma nivaId). MOMENT OCH BLAD (Joachim
+   2026-11-29): momentsidan visar bara "Blad 1" … "Blad 5", utan titel. */
 var MOMENT = { titel: 'Procent och byta form', varianter: ['A', 'B'],
   nivaPrefix: 'k4d1', nivaId: 'byta', nivaKrav: { andel: 0.8 },
-  blad: [ { nr: 1, titel: T.b1 }, { nr: 2, titel: T.b2 }, { nr: 3, titel: T.b3 }, { nr: 4, titel: T.b4 }, { nr: 5, titel: T.b5 } ] };
+  blad: [ { nr: 1, titel: '' }, { nr: 2, titel: '' }, { nr: 3, titel: '' }, { nr: 4, titel: '' }, { nr: 5, titel: '' } ] };
 
 window.BLAD_K4_D1_PROCENT = {
   MOMENT: MOMENT,

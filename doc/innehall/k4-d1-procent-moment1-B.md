@@ -1,3 +1,5 @@
+<!-- ÄNDRING (Joachim 2026-11-29, MOMENT OCH BLAD): bladtitlarna borttagna (momentsidan visar bara "Blad 1" … "Blad 5"), och typrubrikerna på lästalen i Blad 5 (uppgift 3 "Det hela är 100 %" och 4 "Det som är kvar") borttagna. Metodrubrikerna i Blad 1–4 står kvar. Ingen omsortering, ingen ny text. -->
+
 <!-- KÄLLA: författarchatten "Uppgifter för uttryck", 2026-11-26. Kontrollräknad av ramverkschatten: alla kedjor stämmer. ÄNDRING: Blad 2 nr 2c facit skrivet 0,7 (även 0,70), som övriga decimaler. PLACERING: doc/innehall/k4-d1-procent-moment1-B.md -->
 
 ---
@@ -14,7 +16,7 @@ Avvikelser från regeln "inga identiska tal med A" (oundvikliga):
 
 ---
 
-# Blad 1 – Samma andel i tre former
+# Blad 1
 
 **1** Hur stor del av figuren är färgad? Skriv i bråkform, decimalform och procentform. [H 5005, G 4106, G diagnos A4]
 
@@ -83,7 +85,7 @@ Svar: A ___ B ___ C ___ D ___ E ___
 
 ---
 
-# Blad 2 – Byta form med standardbråk
+# Blad 2
 
 Skriv bråket i decimalform och sedan i procentform.
 
@@ -159,7 +161,7 @@ d) ____ = 0,5 = ____ %
 
 ---
 
-# Blad 3 – Förenkla till enklaste form
+# Blad 3
 
 Skriv bråket i enklaste form. Skriv det sedan i decimalform och procentform.
 
@@ -207,7 +209,7 @@ c) 24/40:   A. 2/5   B. 3/4   C. 3/5
 
 ---
 
-# Blad 4 – Förlänga och förkorta till hundradelar
+# Blad 4
 
 Skriv bråket i hundradelar. Skriv det sedan i decimalform och procentform.
 
@@ -295,7 +297,7 @@ f) 264/1200 = ____ = ____ = ____ %
 
 ---
 
-# Blad 5 – Från procent, och det hela är 100 %
+# Blad 5
 
 **1** Skriv procenten i hundradelar, i enklaste form och i decimalform. Hela tiotal. [B 156, C G32, G 4093]
 
@@ -317,7 +319,7 @@ c) 65 % = ____ = ____ = ____
 
 d) 2 % = ____ = ____ = ____
 
-**3** Det hela är 100 % [A 89, A 92, G 4105, H 5012–5015]
+**3** [A 89, A 92, G 4105, H 5012–5015]
 
 a) 85 % av eleverna äter lunch i skolan. Hur många procent äter inte lunch i skolan? ____ %
 
@@ -327,7 +329,7 @@ c) (Figur: en kvadrat med 100 rutor. 46 rutor är färgade.) Hur många procent 
 
 d) 7/20 av godiset i påsen är grönt. Hur många procent är inte grönt? ____ %
 
-**4** Det som är kvar [G 4109, H 5074]
+**4** [G 4109, H 5074]
 
 a) I en påse godis är 15 % röda och 48 % gröna. Resten är gula. Hur många procent är gula? ____ %
 

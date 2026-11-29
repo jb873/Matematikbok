@@ -22,7 +22,8 @@ Varje punkt säger vad som brister, var det mättes och när.
 ## Sidorna
 
 - [ ] **MOMENT OCH BLAD (KONVENTIONER, Joachim 2026-11-28): lästal med rubriker som avslöjar typen.** Procent moment
-  2, 3 och 4 är omsorterade (Delen version 2 2026-11-28, Andelen och Det hela version 3 2026-11-29). Övriga blad i nytt
+  2, 3 och 4 är omsorterade (Delen version 2 2026-11-28, Andelen och Det hela version 3 2026-11-29), och moment 1 Blad
+  5A/5B har inga typrubriker på lästalen sedan 2026-11-29. Övriga blad i nytt
   format, mätta 2026-11-28 (bladens rubrik och uppgifternas rubriker, uppgiftssidan vid 1366 × 768):
   - k3 d1 Tolka och teckna uttryck: Blad 1A/1B "Per styck och per gång" och Blad 2A/2B "Mer, mindre och delar" (bladets
     rubrik; uppgifterna är lästal). Blad 3 "Blandade uppgifter" namnger ingen typ.
@@ -30,12 +31,11 @@ Varje punkt säger vad som brister, var det mättes och när.
     varandra", "… flera personer och saker", "… omkrets", "… vinklar"), och varje blad har en enda typ. Blandade
     uppgifter har ingen typrubrik. KONVENTIONER "Uppgiftssidan (arbetsytan)" säger i dag "Rubriken är typen" — de två
     reglerna står mot varandra.
-  - Procent moment 1 Blad 5A/5B: uppgift 3 "Det hela är 100 %" och 4 "Det som är kvar" är lästal med typrubrik.
   - k3 d3 Parenteser Blad 6 och Negativa termer och tillämpning Blad 3–4: bladets rubrik "Tillämpning" säger att det
     är lästal men inte vilken sort. Fråga till Joachim: räknas den?
 - [ ] **MOMENT OCH BLAD: bladtitlar på momentsidan.** Bladen ska heta bara "Blad 1", "Blad 2" … Titlar står i dag på
-  k3 d1 Tolka och teckna uttryck (Blad 1–3), k3 d5 Problemlösning (Blad 1–6) och procent moment 1 (Delen har inga
-  sedan 2026-11-28, Andelen och Det hela sedan 2026-11-29). k3 d1
+  k3 d1 Tolka och teckna uttryck (Blad 1–3) och k3 d5 Problemlösning (Blad 1–6). Procent har inga sedan 2026-11-29
+  (Delen sedan 2026-11-28). k3 d1
   Prioriteringsregeln och Räkna med uttryck och k3 d3 har inga titlar. Mätt 2026-11-28.
 - [ ] **MOMENT OCH BLAD: blad med en enda uppgiftstyp.** Regeln "inget blad har en enda uppgiftstyp" gäller
   stegringens blad; k3 d5 Blad 1–5 är byggda per typ; procent moment 2, 3 och 4 är omsorterade (2026-11-28 och
