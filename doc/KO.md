@@ -41,10 +41,8 @@ Varje punkt säger vad som brister, var det mättes och när.
   stegringens blad; k3 d5 Blad 1–5 är byggda per typ; procent moment 2, 3 och 4 är omsorterade (2026-11-28 och
   2026-11-29). Inte mätt blad för
   blad i k3 d1 och d3. 2026-11-28.
-- [ ] **Det hela variant B: två figurval att godkänna (2026-11-29).** Blad 4B nr 4: innehållsfilen säger "Den röda
-  delen är 60 % av sträckan"; sträckfiguren har bara den blå färgen, så delen är blå (texten nämner ingen färg). Blad 3B
-  nr 9: figurens text är "Potatis, 88 m²", byggd som A:s "Jordgubbar, 96 m²" ur beskrivningen. Fråga till Joachim: står
-  de?
+- [ ] **Spärren öppnade en gång Det hela 3B utan 80 % på Blad 2 (2026-11-29), gick inte att återskapa.** Undersök om
+  sparat resultat från en tidigare körning kan släppa igenom spärren.
 
 - [ ] **87 bokstäver ovanför rutor och 22 ovanför figurer.** 87 deluppgiftsbokstäver står ensamma ovanför en rad som
   börjar med en ruta, mest på sjuans k1-sidor; 22 står ovanför en figur i andra radtyper än K-C. Joachims beslut:
