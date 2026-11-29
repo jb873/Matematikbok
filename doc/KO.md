@@ -10,7 +10,8 @@ Varje punkt säger vad som brister, var det mättes och när.
 - [ ] **Sidlist-grinden är röd med 13 brott.** Uppgiftssidorna i nytt format (k3 d1, d3, d5 och procent) står utanför
   `kontroll-svep.js`, `yt-kontrakt.js` och `smalruta-svep.js` (V9: "ingen sida växer utanför mätningen"). Samma 13 på
   HEAD fadf77d, före 2026-11-27 års justeringar. Mätt 2026-11-27 (`verktyg/sidlist-grind.js`). 2026-11-28: samma 13,
-  med procent delkapitel 2 Problemlösning (momentsidan och uppgiftssidan) varje brott omfattar 7 sidor i stället för 5.
+  med procent delkapitel 2 Problemlösning (momentsidan och uppgiftssidan) varje brott omfattar 7 sidor i stället för 5. 2026-11-29:
+  samma 13, nu 10 sidor per brott (Mönster k3 d2 och Plugg till prov k4 d3 i nytt format tillkom).
 
 - [ ] **Keypad-grinden fäller momentsidorna i k3 (V14, noll mätpunkter).** `node verktyg/keypad-grind.js --sida k3`: k3 d1, d2
   (Mönster, ny 2026-11-29), d3 och d5 i nytt format, alla `index.html` — momentsidan har inga rutor. Brytnings- och
@@ -26,6 +27,13 @@ Varje punkt säger vad som brister, var det mättes och när.
 
 ## Sidorna
 
+- [ ] **Plugg till prov (procent åk 7, delkapitel 3): byggbeslut att godkänna (2026-11-29).** (1) "Skriv bråket i
+  hundradelar eller i enklaste form" (Plugg Procent och byta form nr 2, Provlikt blad 2 nr 1): första rutan godtar varje
+  bråk med rätt värde, eftersom eleven får välja form — också det givna bråket avskrivet. (2) "15 % = ____/100" och
+  "____ % = ____/100 = 0,07" (byta form nr 6 b och c): formkedjan har ingen ruta med fast nämnare, så hundradelsrutan har
+  två rutor (täljare och nämnare). (3) Byta form loggar som moment 1: nr 1, 2, 4, 6, 9, 10 mot procentform, nr 3, 5, 7, 8
+  från procentform. (4) Momentsidan har ett moment, Plugg till prov, med de sju dokumenten listade med sina namn;
+  Föreläsningar, Metodträning, Dagens träning och Test står som "Kommer senare".
 - [ ] **Mönster (k3 d2) i nytt format: kapitelsidan pekar på den gamla sidan.** `ak7/k3/d2-monster-nyformat/` har
   momentsidan och moment 1 Fortsätta talföljder (Blad 1–3, A och B) sedan 2026-11-29; kapitelsidan (`ak7-k3.html`)
   länkar fortfarande `ak7/k3/d2-monster/`. Länken byts när Joachim har tittat. Moment 2–5 står som "Kommer senare".
