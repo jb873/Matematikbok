@@ -16,10 +16,12 @@
      Momentsida.el(tagg, klass, text)                ett element.
      Momentsida.metodtraning(scen, data)             Metodträningens sektion med trädet (data: rot, kategorier, löv
                                                      med bankernas id). Utan löv: rubriken med "Kommer senare".
-     Momentsida.montera({ vard, rubrik, moment, tester, testAdress, mina })
+     Momentsida.montera({ vard, rubrik, moment, tester, testAdress, mina, utanTraning })
                                                      ramen: moment = [{ titel (html), kommer, valj }], tester =
                                                      [{ id, titel }] (författade; Test listar dem, inga → "Kommer
-                                                     senare"), mina = ramens Mina kunskaper-vyer. Ger { scen, ram }.
+                                                     senare"), mina = ramens Mina kunskaper-vyer. utanTraning: true
+                                                     → ingen rad för Dagens träning och Test (Plugg till prov,
+                                                     Joachim 2026-11-30). Ger { scen, ram }.
    Ingen nätväg. */
 (function(){
 'use strict';
@@ -154,12 +156,14 @@ function montera(o){
   var ram = window.NavRam && window.NavRam.montera({
     vard: o.vard,
     arbeta: [ { rubrik: o.rubrik, grupper: [
-      { rubrik: null, varianter: varianter },
-      /* Test utan författade test (Joachim 2026-11-24): samma rad som Dagens träning — märket, ingen länk. */
+      { rubrik: null, varianter: varianter }
+    ].concat(o.utanTraning ? [] : [
+      /* Test utan författade test (Joachim 2026-11-24): samma rad som Dagens träning — märket, ingen länk.
+         Med o.utanTraning (Joachim 2026-11-30: "inget Kommer senare för sådant som inte är planerat") finns raden inte. */
       { rubrik: null, varianter: [ { titel: 'Dagens träning<span class="nf-chip soon">Kommer senare</span>', kommer: true },
                                    visaTest ? { titel: 'Test', valj: visaTest }
                                             : { titel: 'Test<span class="nf-chip soon">Kommer senare</span>', kommer: true } ] }
-    ] } ],
+    ]) } ],
     mina: o.mina,
     niva: null
   });

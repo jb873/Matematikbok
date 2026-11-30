@@ -100,10 +100,8 @@ var scen = document.getElementById('scen-moment');
 
 function visaMoment(m){
   scen.innerHTML = '';
-  // Uppgifter ÖPPEN; Föreläsningar och Metodträning finns inte för Plugg till prov ("Kommer senare").
+  // Bara Uppgifter, öppen (Joachim 2026-11-30): Plugg till prov har inga Föreläsningar och ingen Metodträning.
   var S1 = M.sektion(scen, 'Uppgifter');
-  M.sektionKommer(scen, 'Föreläsningar');
-  M.metodtraning(scen, null);
   // UPPGIFTER — ett dokument per rad, med dokumentets namn. Alla öppna.
   var l1 = el('div', 'nf-lista');
   m.bladen.forEach(function(b){
@@ -120,8 +118,8 @@ var moment = MOMENT.map(function(m){
   return { titel: M.horisont(m, TAX, ELEVENS_AR) + m.titel, id: m.id, kommer: false, valj: function(){ visaMoment(m); } };
 });
 
-// TEST: inga egna test i Plugg till prov — skalet visar Test med "Kommer senare".
-M.montera({ vard: document.getElementById('navram'), rubrik: 'Plugg till prov', moment: moment, tester: [],
+// Bara momentet med dokumenten (Joachim 2026-11-30): ingen rad för Dagens träning och Test (utanTraning).
+M.montera({ vard: document.getElementById('navram'), rubrik: 'Plugg till prov', moment: moment, tester: [], utanTraning: true,
   mina: [ { titel: 'Kunskapsläge', sub: '', vy: 'mv-kunskapslage' },
           { titel: 'Självskattning', sub: '', vy: 'mv-sjalvskattning' } ] });
 })();

@@ -22,10 +22,6 @@ Varje punkt säger vad som brister, var det mättes och när.
 
 ## Sidorna
 
-- [ ] **Plugg till prov (procent åk 7, delkapitel 3): två byggbeslut att godkänna (2026-11-29).** (1) Byta form
-  loggar som moment 1: nr 1, 2, 4, 6, 9, 10 mot procentform, nr 3, 5, 7, 8 från procentform. (2) Momentsidan har ett
-  moment, Plugg till prov, med de sju dokumenten listade med sina namn; Föreläsningar, Metodträning, Dagens träning och
-  Test står som "Kommer senare". (Hundradelar eller enklaste form och "____/100": beslutade av Joachim 2026-11-30.)
 - [ ] **Mönster (k3 d2) i nytt format: kapitelsidan pekar på den gamla sidan.** `ak7/k3/d2-monster-nyformat/` har
   momentsidan och moment 1 Fortsätta talföljder (Blad 1–3, A och B) sedan 2026-11-29; kapitelsidan (`ak7-k3.html`)
   länkar fortfarande `ak7/k3/d2-monster/`. Länken byts när Joachim har tittat. Moment 2–5 står som "Kommer senare".

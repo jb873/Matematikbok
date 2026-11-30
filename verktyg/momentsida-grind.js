@@ -48,6 +48,14 @@ function hitta(dir, ut){
 }
 const SIDOR = ['ak7', 'ak8', 'ak9'].filter(a => fs.existsSync(path.join(ROOT, a))).reduce((u, a) => hitta(path.join(ROOT, a), u), []).sort();
 
+/* UNDANTAG MED SKÄL OCH BEVIS (som SKAL i verktyg/matpunkt.js): en momentsida som med flit inte har Metodträning.
+   Beviset måste stå i sidans källa; håller det inte, eller visar sidan ändå en Metodträning, är skälet gammalt och
+   grinden fäller. Plugg till prov (Joachim 2026-11-30): bara momentet med de sju dokumenten — inga rader för
+   Föreläsningar, Metodträning, Dagens träning och Test ("inget Kommer senare för sådant som inte är planerat"). */
+const UTAN_METOD = [
+  { sida: 'ak7/k4/d3-pluggtillprov/index.html', bevis: 'utanTraning: true', skal: 'Plugg till prov har bara momentet med dokumenten' }
+];
+
 // FÖRE sidans skript: konsolfel samlas; ev. injicerat fel. Lagringen töms bara i toppfönstret.
 const PRE = `(function(){
   window.__fel = [];
@@ -128,6 +136,7 @@ async function PROBE(){
     ut.moment.push(m);
   }
   var t = rader.filter(function(b){ return /^Test/.test(txt(b)); })[0];
+  ut.testRad = !!t || rader.some(function(b){ return /^Dagens träning/.test(txt(b)); });
   if(t && !t.disabled){
     t.click(); await v(400);
     var sc = document.getElementById('scen-moment');
@@ -182,7 +191,14 @@ SIDOR.forEach(sida => {
   matta++;
   const brott = [];
   if(!u.moment.length) brott.push('TRÄD: inga moment att öppna');
+  const utan = UTAN_METOD.filter(x => x.sida === sida)[0];
+  if(utan){
+    if(fs.readFileSync(path.join(ROOT, sida), 'utf8').indexOf(utan.bevis) < 0) brott.push('UNDANTAG: skälet säger "' + utan.skal + '" men ' + utan.bevis + ' finns inte i sidan');
+    u.moment.forEach(m => { if(m.trad !== 'ingen Metodträning-rubrik') brott.push('UNDANTAG: ' + m.namn + ' har en Metodträning men står i UTAN_METOD (' + m.trad + ')'); m.utan = true; });
+    if(u.test !== 'kommer' || u.testRad) brott.push('UNDANTAG: sidan har en Test-rad men står i UTAN_METOD');
+  }
   u.moment.forEach(m => {
+    if(m.utan) return;                                    // UTAN_METOD: prövat ovan
     if(m.trad === 'kommer') return;                       // "Kommer senare": inget träd att mäta (godtas)
     if(m.trad !== 'ok') brott.push('TRÄD: ' + m.namn + ' — ' + m.trad);
     else if(!m.lov) brott.push('TRÄD: ' + m.namn + ' — inga klickbara löv');
@@ -207,8 +223,8 @@ SIDOR.forEach(sida => {
   const sedda = {};
   u.lankar.forEach(l => { const g = arGammal(l.href); const n = l.href + '|' + g; if(g && !sedda[n]){ sedda[n] = 1; brott.push('GAMMAL: ' + l.var + ' — "' + l.text + '" → ' + g); } });
   if(u.fel && u.fel.length) brott.push('JS-FEL: ' + u.fel.join(' | '));
-  const lovSum = u.moment.map(m => m.namn.replace(/^\S*\d(?=\D)/, '') + ' ' + (m.trad === 'kommer' ? 'Metodträning: Kommer senare' : m.lov + ' löv')).join(', ');
-  const testSum = Array.isArray(u.test) ? u.test.length + ' test' : 'Test: Kommer senare';
+  const lovSum = u.moment.map(m => m.namn.replace(/^\S*\d(?=\D)/, '') + ' ' + (m.utan ? 'utan Metodträning (undantag: ' + utan.skal + ')' : m.trad === 'kommer' ? 'Metodträning: Kommer senare' : m.lov + ' löv')).join(', ');
+  const testSum = utan ? 'ingen Test-rad' : Array.isArray(u.test) ? u.test.length + ' test' : 'Test: Kommer senare';
   if(brott.length){ fel++; console.log('✗ ' + sida + '  (' + lovSum + '; ' + testSum + ')'); brott.forEach(b => console.log('    ' + b)); }
   else console.log('✓ ' + sida + '  (' + lovSum + '; ' + testSum + ')');
 });
