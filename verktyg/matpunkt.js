@@ -86,7 +86,11 @@ const SKAL = [
    * 2026-11-26: mönstret gäller varje index.html i nytt format, inte bara <x>-nyformat — en momentsida utan gammal
    * sida bredvid (ak7/k4/d1-procent) upptäcks på skalet (niva-las-upp.js), och beviset prövar samma sak här. */
   { verktyg: 'brytning-grind.js', monster: /\/index\.html @\d+x\d+$/, bevis: 'js/motor/arbetsyta/momentsida.js', skal: 'inga uppgifter på momentsidan' },
-  { verktyg: 'notation-grind.js', monster: /\/index\.html @\d+x\d+$/, bevis: 'js/motor/arbetsyta/momentsida.js', skal: 'inga uppgifter på momentsidan' }
+  { verktyg: 'notation-grind.js', monster: /\/index\.html @\d+x\d+$/, bevis: 'js/motor/arbetsyta/momentsida.js', skal: 'inga uppgifter på momentsidan' },
+  /* Keypad-grinden (Joachim 2026-11-30): samma undantag. Grinden namnger momentsidan utan vyn ("…/index.html"), så
+   * mönstret saknar " @<vy>"; beviset är detsamma. Mönstret träffar också gamla sidor (d4, d7 i k3) som heter index.html
+   * och har rutor — `kalla` begränsar raden till sidor som laddar skalet. Uppgiftssidorna (uppgift.html) mäts som förut. */
+  { verktyg: 'keypad-grind.js', monster: /\/index\.html$/, kalla: 'js/motor/arbetsyta/momentsida.js', bevis: 'js/motor/arbetsyta/momentsida.js', skal: 'inga rutor på momentsidan' }
 ];
 
 /* Träffar en SKAL- eller ETIKETT-rad sidan? Med `sida`: samma sökväg. Med `motor`: sidans källa
@@ -99,9 +103,10 @@ function kallaFor(sida){
   if(!(fil in KALLA)) KALLA[fil] = fs.existsSync(path.join(ROOT, fil)) ? fs.readFileSync(path.join(ROOT, fil), 'utf8') : '';
   return KALLA[fil];
 }
-/* `monster` (sidor i nytt format, där adressen bär frågan och vyn) prövas mot hela sidans namn. */
+/* `monster` (sidor i nytt format, där adressen bär frågan och vyn) prövas mot hela sidans namn; med `kalla` dessutom
+   bara sidor vars källa har strängen (som `motor`) — keypad-grindens rad, där mönstret också träffar gamla index.html. */
 function traffar(rad, sida){
-  if(rad.monster) return rad.monster.test(sida);
+  if(rad.monster) return rad.monster.test(sida) && (!rad.kalla || kallaFor(sida).indexOf(rad.kalla) >= 0);
   return rad.sida ? rad.sida === sida : !!(rad.motor && kallaFor(sida).indexOf(rad.motor) >= 0);
 }
 

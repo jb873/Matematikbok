@@ -14,9 +14,10 @@
        det som är kvar söks (rest).
      · Problemlösning och de provlika bladen: typvalet "Vad söks?" som i delkapitel 2 — på gruppen (raderna dolda tills
        valet är rätt) eller på deluppgiftens rad; byta form-uppgifterna har inget typval.
-   BESLUT I BYGGET (Code 2026-11-29, står i rapporten):
-     · "Skriv bråket i hundradelar eller i enklaste form": första rutan godtar varje bråk med rätt värde (formrutan
-       'brak', som moment 1 Blad 2 nr 7 B), eftersom eleven får välja form; facit visar klartextens form.
+   BESLUT (Joachim 2026-11-30):
+     · "Skriv bråket i hundradelar eller i enklaste form": första rutan är moment 1:s formruta efter facits form —
+       hundradelar (hun) när nämnaren är 20, 25, 50 eller 200–1200 (11/20, 121/1100, 13/25, 39/300, 44/400, 63/900),
+       enklaste form (enk) annars (18/72, 11/55, 12/24, 6/12). Ett avskrivet givet bråk godkänns inte.
      · "15 % = ____/100 = ____": formkedjan har ingen ruta med fast nämnare — hundradelsrutan (täljare och nämnare).
      · Byta form loggar som moment 1: mot procentform (proc-tillprocent:rakna) nr 1, 2, 4, 6, 9, 10; från procentform
        (proc-franprocent:rakna) nr 3, 5, 7, 8 (moment 1 Blad 5: procenten i tre former och det som är kvar). Provlika
@@ -29,7 +30,7 @@
 var P = window.BLAD_K4_D1_PROCENT, AD = window.BLAD_K4_D1_ANDELEN, D = window.BLAD_K4_D1_DELEN, H = window.BLAD_K4_D1_HELA;
 var AN = window.SvgAndel;
 if(!P || !AD || !D || !H) return;   // SvgAndel används först när ett dokument ritas
-var Y = P.TYPER, kedja = Y.kedja, br = Y.br, hun = Y.hun, dec = Y.dec, pro = Y.pro, txt = Y.txt, upp = Y.upp,
+var Y = P.TYPER, kedja = Y.kedja, br = Y.br, hun = Y.hun, enk = Y.enk, dec = Y.dec, pro = Y.pro, txt = Y.txt, upp = Y.upp,
     sant = Y.sant, dp = Y.dp, pk = Y.pk, restPro = Y.rest;
 var andel = AD.TYPER.andel, st = D.TYPER.st, h = H.TYPER.h, rest = H.TYPER.rest;
 var TILL = Y.TILL, FRAN = Y.FRAN, ANDELEN = AD.TYPER.ANDELEN, DELEN = D.TYPER.DELEN, HELA = H.TYPER.HELA;
@@ -99,8 +100,8 @@ BLAD['1A'] = function(){ return { titel: TITEL.byta, dokument: dok('1A', 'byta-f
   // [F 996–997, H K2]
   g(R.procentform, TILL, [ kedja('0,43', [pro(43)]), kedja('0,08', [pro(8)]), kedja('0,6', [pro(60)]), kedja('3/4', [pro(75)]) ]),
   // [F 1031–1032, G B4, Moment 1 Test 4–5]
-  g(R.hundradelar, TILL, [ kedja('11/20', [br('55/100'), dec(0.55), pro(55)]), kedja('121/1100', [br('11/100'), dec(0.11), pro(11)]),
-                           kedja('18/72', [br('1/4'), dec(0.25), pro(25)]) ]),
+  g(R.hundradelar, TILL, [ kedja('11/20', [hun('55/100'), dec(0.55), pro(55)]), kedja('121/1100', [hun('11/100'), dec(0.11), pro(11)]),
+                           kedja('18/72', [enk('1/4'), dec(0.25), pro(25)]) ]),
   // [F 994–995, G 4249, Moment 1 blad 5]
   g(R.procenten, FRAN, [ pk(35, '7/20'), pk(8, '2/25'), pk(90, '9/10') ]),
   // [G A4, 4251, F 993, H 5091–5092]
@@ -123,8 +124,8 @@ BLAD['1A'] = function(){ return { titel: TITEL.byta, dokument: dok('1A', 'byta-f
 
 BLAD['1B'] = function(){ return { titel: TITEL.byta, dokument: dok('1B', 'byta-form'), grupper: [
   g(R.procentform, TILL, [ kedja('0,57', [pro(57)]), kedja('0,04', [pro(4)]), kedja('0,9', [pro(90)]), kedja('2/5', [pro(40)]) ]),
-  g(R.hundradelar, TILL, [ kedja('13/25', [br('52/100'), dec(0.52), pro(52)]), kedja('39/300', [br('13/100'), dec(0.13), pro(13)]),
-                           kedja('11/55', [br('1/5'), dec(0.2), pro(20)]) ]),
+  g(R.hundradelar, TILL, [ kedja('13/25', [hun('52/100'), dec(0.52), pro(52)]), kedja('39/300', [hun('13/100'), dec(0.13), pro(13)]),
+                           kedja('11/55', [enk('1/5'), dec(0.2), pro(20)]) ]),
   g(R.procenten, FRAN, [ pk(45, '9/20'), pk(4, '1/25'), pk(30, '3/10') ]),
   g(R.figur, TILL, [ kedja(null, [br('8/25'), dec(0.32), pro(32)], { svg: AN.delStrip(25, upp(8)) }),
                      kedja(null, [br('59/100'), dec(0.59), pro(59)], { svg: AN.delRuta(10, 10, upp(59)) }) ]),
@@ -366,7 +367,7 @@ BLAD['6B'] = function(){ return { titel: TITEL.prov1, dokument: dok('6B', 'prov'
 
 BLAD['7A'] = function(){ return { titel: TITEL.prov2, dokument: dok('7A', 'prov'), grupper: [
   // [G B4, F 1032]
-  g(R.hundradelar, TILL, [ kedja('44/400', [br('11/100'), dec(0.11), pro(11)]), kedja('12/24', [br('1/2'), dec(0.5), pro(50)]) ]),
+  g(R.hundradelar, TILL, [ kedja('44/400', [hun('11/100'), dec(0.11), pro(11)]), kedja('12/24', [enk('1/2'), dec(0.5), pro(50)]) ]),
   // [F 994–995, G 4249]
   g(R.procenten, FRAN, [ pk(64, '16/25') ]),
   // [F 1001, 1012]
@@ -386,7 +387,7 @@ BLAD['7A'] = function(){ return { titel: TITEL.prov2, dokument: dok('7A', 'prov'
 ] }; };
 
 BLAD['7B'] = function(){ return { titel: TITEL.prov2, dokument: dok('7B', 'prov'), grupper: [
-  g(R.hundradelar, TILL, [ kedja('63/900', [br('7/100'), dec(0.07), pro(7)]), kedja('6/12', [br('1/2'), dec(0.5), pro(50)]) ]),
+  g(R.hundradelar, TILL, [ kedja('63/900', [hun('7/100'), dec(0.07), pro(7)]), kedja('6/12', [enk('1/2'), dec(0.5), pro(50)]) ]),
   g(R.procenten, FRAN, [ pk(85, '17/20') ]),
   u({ rubrik: 'En skola har 400 elever. 36 av eleverna spelar schack. Hur många procent av eleverna spelar schack?' }.rubrik, 'andelen', [ an(36, 400, '9/100') ]),
   u({ rubrik: 'Ett par skor kostar 800 kr. På rean är de 56 kr billigare. Hur många procent är rabatten?' }.rubrik, 'andelen', [ an(56, 800, '7/100') ]),

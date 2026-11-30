@@ -13,11 +13,6 @@ Varje punkt säger vad som brister, var det mättes och när.
   med procent delkapitel 2 Problemlösning (momentsidan och uppgiftssidan) varje brott omfattar 7 sidor i stället för 5. 2026-11-29:
   samma 13, nu 10 sidor per brott (Mönster k3 d2 och Plugg till prov k4 d3 i nytt format tillkom).
 
-- [ ] **Keypad-grinden fäller momentsidorna i k3 (V14, noll mätpunkter).** `node verktyg/keypad-grind.js --sida k3`: k3 d1, d2
-  (Mönster, ny 2026-11-29), d3 och d5 i nytt format, alla `index.html` — momentsidan har inga rutor. Brytnings- och
-  notationsgrinden har ett godkänt skäl för momentsidor i `verktyg/matpunkt.js` (SKAL), keypad-grinden inte. Fråga till
-  Joachim: samma skäl för keypad-grinden? Mätt 2026-11-29.
-
 ## Metodträningen
 
 - [ ] **Delens metodträning: två frågor till Joachim.** (1) D3, 50 %: talregeln har ingen nedre gräns för x ("x högst
@@ -27,21 +22,18 @@ Varje punkt säger vad som brister, var det mättes och när.
 
 ## Sidorna
 
-- [ ] **Plugg till prov (procent åk 7, delkapitel 3): byggbeslut att godkänna (2026-11-29).** (1) "Skriv bråket i
-  hundradelar eller i enklaste form" (Plugg Procent och byta form nr 2, Provlikt blad 2 nr 1): första rutan godtar varje
-  bråk med rätt värde, eftersom eleven får välja form — också det givna bråket avskrivet. (2) "15 % = ____/100" och
-  "____ % = ____/100 = 0,07" (byta form nr 6 b och c): formkedjan har ingen ruta med fast nämnare, så hundradelsrutan har
-  två rutor (täljare och nämnare). (3) Byta form loggar som moment 1: nr 1, 2, 4, 6, 9, 10 mot procentform, nr 3, 5, 7, 8
-  från procentform. (4) Momentsidan har ett moment, Plugg till prov, med de sju dokumenten listade med sina namn;
-  Föreläsningar, Metodträning, Dagens träning och Test står som "Kommer senare".
+- [ ] **Plugg till prov (procent åk 7, delkapitel 3): två byggbeslut att godkänna (2026-11-29).** (1) Byta form
+  loggar som moment 1: nr 1, 2, 4, 6, 9, 10 mot procentform, nr 3, 5, 7, 8 från procentform. (2) Momentsidan har ett
+  moment, Plugg till prov, med de sju dokumenten listade med sina namn; Föreläsningar, Metodträning, Dagens träning och
+  Test står som "Kommer senare". (Hundradelar eller enklaste form och "____/100": beslutade av Joachim 2026-11-30.)
 - [ ] **Mönster (k3 d2) i nytt format: kapitelsidan pekar på den gamla sidan.** `ak7/k3/d2-monster-nyformat/` har
   momentsidan och moment 1 Fortsätta talföljder (Blad 1–3, A och B) sedan 2026-11-29; kapitelsidan (`ak7-k3.html`)
   länkar fortfarande `ak7/k3/d2-monster/`. Länken byts när Joachim har tittat. Moment 2–5 står som "Kommer senare".
-- [ ] **Talföljder med kommatecken på andra sidor.** Regeln "Talföljder: utan kommatecken, med ett fast mellanrum"
-  (KONVENTIONER §3, Joachim 2026-11-29) är byggd som tillägg (`rad.tabb`) och gäller i dag bara Mönster. Talföljdsraden
-  med kommatecken står kvar med tal i `blad-k1-d1.js` och `blad-k1-d3.js` (med ", …"), och med uttryck i k3 d1 i nytt
-  format (`blad-k3-d1-tolka.js`, `-typer.js`, `-test.js`, `-metod.js`: "x, x + 1, x + 2"). Fråga till Joachim: ska de
-  byggas om? Notationsgrinden mäter bara talföljder med mellanrummet. 2026-11-29.
+- [x] **Talföljder med kommatecken på andra sidor — BESLUT (Joachim 2026-11-30): byggs om när sidan uppdateras, inte
+  nu (samma princip som valrutorna).** Regeln "Talföljder: utan kommatecken, med ett fast mellanrum" (KONVENTIONER §3)
+  gäller Mönster i dag. Talföljdsraden med kommatecken står kvar med tal i `blad-k1-d1.js` och `blad-k1-d3.js` (med
+  ", …"), och med uttryck i k3 d1 i nytt format (`blad-k3-d1-tolka.js`, `-typer.js`, `-test.js`, `-metod.js`:
+  "x, x + 1, x + 2"); de följer regeln när sidan uppdateras. Stängd som beslut.
 - [ ] **Bladens loggning i k3:s nya format mäts inte av loggningsgrinden.** `loggnings-grind.js` mäter Plugg till prov
   k1 d10, balansmetodens kedja och kapitel 4; k3 d1, d3 och d2 i nytt format (k3-storen) mäts inte. Mönster Blad 1–3 är
   mätta i röken 2026-11-29 (varje ruta och val ger ett försök på alg-talfoljd:resonera, bråket ett).
