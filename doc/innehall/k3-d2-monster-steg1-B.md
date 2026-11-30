@@ -1,3 +1,4 @@
+<!-- ÄNDRING (Joachim 2026-11-30): Blad 2 nr 6 är kvadrater av stickor med diagonaler (5n, [GG 2176]), facit 5   10   15   20   25   30 (+5), i stället för knappar som formar en fyra — doc/innehall/k3-d2-monster-figurfamiljer.md, "Ersättning av knappfyran i variant B, Blad 2 nr 6". -->
 <!-- KÄLLA: mönsterchatten, 2026-11-29. Kontrollräknad av ramverkschatten: alla svar stämmer, och figurerna motsvarar familjerna (kulorRad 2n−1, kvadrater 3n+1, blaRoda 6n−1, knappar4 4n+1, langaSexhorningar 5n+1, trianglar 2n+1). ÄNDRINGAR: inga. PLACERING: doc/innehall/k3-d2-monster-steg1-B.md -->
 
 ---

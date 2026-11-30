@@ -1185,7 +1185,10 @@ function bladHTML(blad){
     // EN DELUPPGIFT = INGEN BOKSTAV. "a)" finns för att man ska kunna säga "tal 4 b"; har gruppen
     // bara en uppgift finns inget att skilja, och bokstaven blir en etikett utan funktion
     // (Joachims granskning 2026-10-04). Figurrader bär inget svar och räknas inte med.
-    var _delar = grupp.rader.filter(function(r){ return r.typ !== 'figur' && r.typ !== 'svgfigur' && !tabellUtanRuta(r); }).length;
+    /* FORTSÄTTNINGSRADEN (rad.forts, TILLÄGG Joachim 2026-11-30, Mönster steg 2 och 3): raden hör till deluppgiften
+       före — "Differens: ▢ ▢ ▢ ▢" under "Antal platser: ▢ …", "Stämmer det? A. Ja B. Nej" under "2n + 9 ger: ▢ ▢ ▢" —
+       och tar ingen egen bokstav. Den räknas inte som en deluppgift. Utan rad.forts som förut. */
+    var _delar = grupp.rader.filter(function(r){ return r.typ !== 'figur' && r.typ !== 'svgfigur' && !tabellUtanRuta(r) && !r.forts; }).length;
     // TYPVALET PÅ GRUPPEN: valet efter rubriken, gruppens rader dolda tills valet är rätt.
     if(grupp.typval) html += '<div class="ovn-rad ovn-typval-rad">' + typvalHtml(grupp.typval) + '</div><div class="ovn-typval-dold" hidden>';
     grupp.rader.forEach(function(rad){
@@ -1198,7 +1201,7 @@ function bladHTML(blad){
       // En figurrad bär inget svar — den hör till uppgiften och ska inte ta en bokstav, annars
       // hoppar deluppgifterna över a) varje gång en figur står först.
       if(rad.typ !== 'figur') radNummer++;
-      var bokstav = _delar <= 1 ? '' : String.fromCharCode(96 + ((radNummer - 1) % 26) + 1); // a, b, c...
+      var bokstav = _delar <= 1 || rad.forts ? '' : String.fromCharCode(96 + ((radNummer - 1) % 26) + 1); // a, b, c...
       // (radtyper ur k1-d10/k3-d7 — plugg till prov — flyttade till kärnan 2026-09-19; kolliderande namn omdöpta)
       if(rad.typ === 'faktor'){
         html += '<div class="ovn-rad" data-rad="' + radNummer + '"'
@@ -2213,16 +2216,22 @@ function bladHTML(blad){
         // text innehåller '__' där luckan ska sitta. FLERA LUCKOR (d3 del 2, "▢ suddgummin och ▢
         // anteckningsböcker"): svar är då en lista, en per lucka, och varje ruta bär sitt eget facit.
         var bitar = rad.text.split('__'), _lsv = [].concat(rad.svar);
+        /* TALFÖLJD I MENINGEN (rad.tabb, TILLÄGG Joachim 2026-11-30, Mönster steg 2 och 3, KONVENTIONER §3 "Talföljder"):
+           "8   11   14   17   Differensen är ▢", "11   ▢   25   32   ▢   46" — tabbtecken i texten blir talföljdens
+           fasta mellanrum och minus blir − (matteUt); rutans facit visas som talet står ("−3", "0,4": data-foljd).
+           Rättningen som förut (data-svar). Utan rad.tabb som förut. */
+        var _lut = rad.tabb ? matteUt : function(x){ return x; };
         if(rad.fraga) html = fragaPaRaden(html, bokstav, brakUt(rad.fraga));
         /* LUCKAN I EN TÄLJARE (tillägg 2026-11-24, metodträningens R2 nr 5 "[□ | 4] + 3 = 8"): direkt efter luckan
            "/<tal>" → luckan står som täljare i ett staplat bråk med talet som nämnare (K-H). Annars som förut. */
         bitar.forEach(function(b, bi){
           var _ln = bi > 0 ? /^\/(\d+)/.exec(b) : null;
           if(_ln) b = b.slice(_ln[0].length);
-          if(b !== '') html += '<span class="ovn-text ovn-num">' + b + '</span>';
+          if(b !== '') html += '<span class="ovn-text ovn-num">' + _lut(b) + '</span>';
           if(bi < bitar.length - 1){
-            var _lin = '<input class="ovn-in lucka" data-svar="' + _lsv[Math.min(bi, _lsv.length - 1)]
-              + '" inputmode="decimal" autocomplete="off">';
+            var _lsvar = _lsv[Math.min(bi, _lsv.length - 1)];
+            var _lin = '<input class="ovn-in lucka" data-svar="' + _lsvar + '"'
+              + (rad.tabb ? ' data-foljd="1" data-visa="' + foljdTal(_lsvar) + '"' : '') + ' inputmode="decimal" autocomplete="off">';
             var _nast = /^\/(\d+)/.exec(bitar[bi + 1] || '');
             html += _nast ? '<span class="ovn-brak ovn-lucka-brak"><span class="ovn-brak-taljare">' + _lin
               + '</span><span class="ovn-brak-strecket"></span><span class="ovn-brak-namnare">' + _nast[1] + '</span></span>' : _lin;

@@ -5,3 +5,7 @@
    lining-nums — siffrorna stod på olika höjd (notationsgrinden: 7,5 px). Figurtexten står därför i bokens
    matematiktypsnitt. De gamla sidorna laddar inte filen. */
 .monster-figur figcaption{font-family:'Source Serif 4',Georgia,serif;font-size:13px;letter-spacing:0;}
+/* UTTRYCK I MATEMATIKTYPSNITTET (Joachim 2026-11-30, Mönster steg 2 och 3): valrutans och para ihops knappar på
+   Mönster-sidorna bär uttryck och talföljder ("A. 3n + 4", "A   11   22   44   88") och står därför i bokens
+   matematiktypsnitt, som uppgiftstexten (.ovn-text), i stället för valrutans Cormorant. */
+.ovn-sheet .valruta-btn{font-family:'Source Serif 4',Georgia,serif;font-size:19px;font-weight:500;}

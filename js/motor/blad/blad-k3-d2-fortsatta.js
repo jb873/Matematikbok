@@ -150,8 +150,9 @@ BLAD['2B'] = function(){ return { titel: TITEL, grupper: [
   g(T.stickor, [ figur('kvadrater'), figurRad([4, 7, 10, 13, 16, 19]) ]),
   // [LL 1006] blå och röda kulor
   g(T.blaRoda, [ figur('blaRoda'), figurRad([5, 11, 17, 23, 29, 35]) ]),
-  // [LL 1007, HH 50] knappar som formar en fyra
-  g(T.knappar, [ figur('knappar4'), figurRad([5, 9, 13, 17, 21, 25]) ]),
+  // [GG 2176] kvadrater av stickor med diagonaler (Joachim 2026-11-30: ersätter knappfyran, som står kvar i A Blad 2
+  // nr 8 — doc/innehall/k3-d2-monster-figurfamiljer.md, "Ersättning av knappfyran i variant B, Blad 2 nr 6")
+  g(T.stickor, [ figur('kvadraterDiagonal'), figurRad([5, 10, 15, 20, 25, 30]) ]),
   // [GG 2160, 2162]
   g(T.para, [ para(['A\t50\t41\t32\t23', 'B\t0,03\t0,3\t3\t30', 'C\t8\t17\t26\t35', 'D\t9 000\t900\t90\t9'],
                    ['1) Addera 9.', '2) Subtrahera 9.', '3) Multiplicera med 10.', '4) Dividera med 10.'], ['2', '3', '1', '4']) ]),

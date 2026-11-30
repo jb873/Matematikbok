@@ -70,6 +70,8 @@
 
 <script src="../../../js/data/k3-taxonomi.js"></script>
 <script src="../../../js/motor/blad/blad-k3-d2-fortsatta.js"></script>
+<script src="../../../js/motor/blad/blad-k3-d2-differensen.js"></script>
+<script src="../../../js/motor/blad/blad-k3-d2-valja.js"></script>
 <script src="../../../js/motor/blad/nivarad.js"></script>
 <script src="../../../js/motor/navram/navram.js"></script>
 <script src="../../../js/motor/arbetsyta/arbetsyta.js"></script>
@@ -82,17 +84,20 @@
 var M = window.Momentsida, el = M.el;
 var TAX = (window.K3_TAXONOMI && window.K3_TAXONOMI.noder) || [];
 var ELEVENS_AR = 7;
-var FORTSATTA = window.BLAD_K3_D2_FORTSATTA;
+var FORTSATTA = window.BLAD_K3_D2_FORTSATTA, DIFFERENSEN = window.BLAD_K3_D2_DIFFERENSEN, VALJA = window.BLAD_K3_D2_VALJA;
+// Ett moment med blad: bladen och spärrens nyckel ur momentets datafil.
+function medBlad(D){ return D ? { bladen: D.MOMENT.blad, niva: { prefix: D.MOMENT.nivaPrefix, id: D.MOMENT.nivaId } } : { bladen: [], kommer: true }; }
+function momentAv(id, titel, D){ var m = { id: id, titel: titel, ar: 7, roll: 'karna' }, b = medBlad(D); for(var k in b) m[k] = b[k]; return m; }
 if(window.Arbetsyta) window.Arbetsyta.retur();
 
-/* ── MOMENTEN (Joachim 2026-11-29): fem moment, märket 7 på alla. Moment 1 Fortsätta talföljder har Blad 1–3 (A och B,
-   doc/innehall/k3-d2-monster-steg1.md och -steg1-B.md); moment 2–5 står som "Kommer senare". Spärren (NivaRad, §3):
-   Blad 1 och 2 alltid öppna, Blad 3 vid 80 % på bladet före. ── */
+/* ── MOMENTEN (Joachim 2026-11-29): fem moment, märket 7 på alla. Moment 1 Fortsätta talföljder (steg 1), moment 2 Hitta
+   differensen (steg 2) och moment 3 Välja korrekt uttryck (steg 3, öppna sedan 2026-11-30) har Blad 1–3 i A och B
+   (doc/innehall/k3-d2-monster-steg1/2/3.md och -B.md); moment 4–5 står som "Kommer senare". Spärren (NivaRad, §3),
+   per moment: Blad 1 och 2 alltid öppna, Blad 3 vid 80 % på bladet före. ── */
 var MOMENT = [
-  { id: 'fortsatta', titel: { titel: 'Fortsätta talföljder' }.titel, ar: 7, roll: 'karna', bladen: FORTSATTA ? FORTSATTA.MOMENT.blad : [],
-    niva: FORTSATTA ? { prefix: FORTSATTA.MOMENT.nivaPrefix, id: FORTSATTA.MOMENT.nivaId } : null },
-  { id: 'differensen', titel: { titel: 'Hitta differensen' }.titel, ar: 7, roll: 'karna', bladen: [], kommer: true },
-  { id: 'valja', titel: { titel: 'Välja korrekt uttryck' }.titel, ar: 7, roll: 'karna', bladen: [], kommer: true },
+  momentAv('fortsatta', { titel: 'Fortsätta talföljder' }.titel, FORTSATTA),
+  momentAv('differensen', { titel: 'Hitta differensen' }.titel, DIFFERENSEN),
+  momentAv('valja', { titel: 'Välja korrekt uttryck' }.titel, VALJA),
   { id: 'skapa', titel: { titel: 'Skapa uttryck' }.titel, ar: 7, roll: 'karna', bladen: [], kommer: true },
   { id: 'rakna', titel: { titel: 'Räkna med uttryck' }.titel, ar: 7, roll: 'karna', bladen: [], kommer: true }
 ];

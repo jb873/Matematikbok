@@ -15,9 +15,11 @@ Varje punkt säger vad som brister, var det mättes och när.
 
 ## Sidorna
 
-- [ ] **Mönster B Blad 2 nr 6 väntar på nya figurfamiljer.** Uppgiften har figurfamiljen "knappar som formar en fyra"
-  (`knappar4`), samma som A. Fler figurfamiljer kommer från mönsterchatten, och nr 6 byts då (Joachim 2026-11-30).
-  Kapitelsidan länkar Mönster i nytt format sedan 2026-11-30.
+- [ ] **Mönster steg 2 "Hitta differensen" loggar inte än: k3-taxonomin har inget löv för differensen (2026-11-30).**
+  Bladen (`blad-k3-d2-differensen.js`) är byggda med `loggarEj` och skälet i datan. Förslag: ett nytt löv under
+  "Mönster" (`alg-monster`), deldomänen `alg-differens` "Hitta differensen" med lövet `alg-differens:resonera`
+  ("Hitta differensen i en talföljd eller mellan figurer", förmåga RESONERA, åk 7 mål, k3d2), mellan "Fortsätta
+  talföljd" och "Välja och skapa uttryck". Steg 3 loggar till "Välja och skapa uttryck" (`alg-monster-uttryck:kommunikation`).
 - [x] **Talföljder med kommatecken på andra sidor — BESLUT (Joachim 2026-11-30): byggs om när sidan uppdateras, inte
   nu (samma princip som valrutorna).** Regeln "Talföljder: utan kommatecken, med ett fast mellanrum" (KONVENTIONER §3)
   gäller Mönster i dag. Talföljdsraden med kommatecken står kvar med tal i `blad-k1-d1.js` och `blad-k1-d3.js` (med

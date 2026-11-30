@@ -36,7 +36,22 @@ const FORLAGAN = {
   kvadrater:         [4, 7, 10],
   trianglar:         [3, 5, 7],
   sexhorningar:      [6, 11, 16],
-  langaSexhorningar: [6, 11, 16]
+  langaSexhorningar: [6, 11, 16],
+  // De tio nya (doc/innehall/k3-d2-monster-figurfamiljer.md, 2026-11-30): figur 1–3 ur familjernas beskrivning.
+  fristaendeTrianglar:    [3, 6, 9],
+  femkronor:              [1, 4, 7],
+  triangelremsa:          [3, 7, 11],
+  kvadraterDiagonal:      [5, 10, 15],
+  fristaendeSexhorningar: [6, 12, 18],
+  langbord:               [8, 14, 20],
+  bordRad:                [4, 6, 8],
+  rosor:                  [6, 10, 14],
+  ram:                    [12, 16, 20],   // totalt; de blå (10, 12, 14) och vita (2, 4, 6) prövas under DELAR
+  knapparVinkel:          [2, 4, 6]
+};
+// DELAR (2026-11-30): familjer med två delmönster — de ritade delarna räknade per färg mot delformeln, n = 1…30.
+const DELAR = {
+  ram: { bla: d => d.filter(q => q.farg !== '#fff').length, vita: d => d.filter(q => q.farg === '#fff').length }
 };
 
 function delarAv(familj, n){
@@ -69,6 +84,14 @@ Object.keys(M.FAMILJER).forEach(namn => {
   else [1, 2, 3].forEach(n => {
     const a = M.figur(namn, n).antal;
     if(a !== forl[n - 1]) brott.push('figur ' + n + ': ritar ' + a + ', dokumentets bild visar ' + forl[n - 1]);
+  });
+
+  // DELAR: delmönstren (blå och vita i ramen) mot delformeln
+  if(DELAR[namn]) Object.keys(DELAR[namn]).forEach(del => {
+    for(let n = 1; n <= 30; n++){
+      const a = DELAR[namn][del](delarAv(namn, n)), v = f.delformel[del](n);
+      if(a !== v){ brott.push('n=' + n + ': ' + a + ' ' + del + ', delformeln ger ' + v); break; }
+    }
   });
 
   // DISTINKT / PUNKTER: ingen del ritad två gånger

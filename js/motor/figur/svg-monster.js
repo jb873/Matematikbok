@@ -25,17 +25,28 @@
 var BLA  = 'var(--blue,#1b4b8a)';
 var GULD = 'var(--gold,#9a7228)';
 var ROD  = 'var(--rod,#c0392b)';
+var BORD = 'var(--paper-dk,#ede6d6)';
+var VIT  = '#fff';
 
 // ── RITARE 1: PUNKTER ──────────────────────────────────────────────────────────────────────
 // punkter = [{ x, y, farg? }] i rutnätsenheter. r = radie i px, steg = enhetens px-avstånd.
+// DEKOR (2026-11-30, de nya familjerna): opts.dekor = det som hör till figuren men inte räknas — bord som rektanglar
+// { x, y, b, h } (övre vänstra hörnet och storleken i rutnätsenheter) och rosor som cirklar { x, y, r, farg }.
 function ritaPunkter(punkter, opts){
   opts = opts || {};
-  var steg = opts.steg || 26, r = opts.r || 10, pad = r + 4;
+  var steg = opts.steg || 26, r = opts.r || 10, pad = r + 4, dekor = opts.dekor || [];
   var xs = punkter.map(function(p){ return p.x; }), ys = punkter.map(function(p){ return p.y; });
+  dekor.forEach(function(d){ if(d.b){ xs.push(d.x, d.x + d.b); ys.push(d.y, d.y + d.h); } else { xs.push(d.x); ys.push(d.y); } });
   var x0 = Math.min.apply(null, xs), y0 = Math.min.apply(null, ys);
   var b = (Math.max.apply(null, xs) - x0) * steg + pad * 2;
   var h = (Math.max.apply(null, ys) - y0) * steg + pad * 2;
-  var kroppar = punkter.map(function(p){
+  var under = dekor.map(function(d){
+    if(d.b) return '<rect x="' + ((d.x - x0) * steg + pad).toFixed(1) + '" y="' + ((d.y - y0) * steg + pad).toFixed(1)
+      + '" width="' + (d.b * steg).toFixed(1) + '" height="' + (d.h * steg).toFixed(1) + '" fill="' + BORD + '" stroke="' + GULD + '" stroke-width="2"/>';
+    return '<circle cx="' + ((d.x - x0) * steg + pad).toFixed(1) + '" cy="' + ((d.y - y0) * steg + pad).toFixed(1)
+      + '" r="' + (d.r || r) + '" fill="' + (d.farg || ROD) + '" stroke="rgba(0,0,0,.25)" stroke-width="1"/>';
+  }).join('');
+  var kroppar = under + punkter.map(function(p){
     return '<circle cx="' + ((p.x - x0) * steg + pad).toFixed(1) + '" cy="' + ((p.y - y0) * steg + pad).toFixed(1)
          + '" r="' + r + '" fill="' + (p.farg || BLA) + '" stroke="rgba(0,0,0,.18)" stroke-width="1"/>';
   }).join('');
@@ -56,6 +67,22 @@ function ritaStickor(segment, opts){
     return '<line x1="' + ((s.x1 - x0) * steg + pad).toFixed(1) + '" y1="' + ((s.y1 - y0) * steg + pad).toFixed(1)
          + '" x2="' + ((s.x2 - x0) * steg + pad).toFixed(1) + '" y2="' + ((s.y2 - y0) * steg + pad).toFixed(1)
          + '" stroke="' + (opts.farg || GULD) + '" stroke-width="' + tj + '" stroke-linecap="round"/>';
+  }).join('');
+  return svgRam(b, h, kroppar, opts);
+}
+
+// ── RITARE 3: RUTOR (2026-11-30, ram av blå rutor runt vita) ──────────────────────────────────
+// rutor = [{ x, y, farg }]: en ruta per rutnätsenhet, övre vänstra hörnet i (x, y).
+function ritaRutor(rutor, opts){
+  opts = opts || {};
+  var steg = opts.steg || 22, pad = 4;
+  var xs = rutor.map(function(q){ return q.x; }), ys = rutor.map(function(q){ return q.y; });
+  var x0 = Math.min.apply(null, xs), y0 = Math.min.apply(null, ys);
+  var b = (Math.max.apply(null, xs) - x0 + 1) * steg + pad * 2;
+  var h = (Math.max.apply(null, ys) - y0 + 1) * steg + pad * 2;
+  var kroppar = rutor.map(function(q){
+    return '<rect x="' + ((q.x - x0) * steg + pad).toFixed(1) + '" y="' + ((q.y - y0) * steg + pad).toFixed(1)
+         + '" width="' + steg + '" height="' + steg + '" fill="' + (q.farg || BLA) + '" stroke="var(--ink-soft,#3d3630)" stroke-width="1.2"/>';
   }).join('');
   return svgRam(b, h, kroppar, opts);
 }
@@ -190,7 +217,108 @@ var FAMILJER = {
 
   // Långa sexhörningar: samma topologi, högre cell  (5n + 1)
   langaSexhorningar: { slag: 'stickor', formel: function(n){ return 5 * n + 1; }, uttryck: '5n + 1',
-    bygg: function(n){ return radAvCeller(sexKanter(0.3, 1.8), function(k){ return { x: k, y: 0 }; }, n); } }
+    bygg: function(n){ return radAvCeller(sexKanter(0.3, 1.8), function(k){ return { x: k, y: 0 }; }, n); } },
+
+  /* ── DE TIO NYA FAMILJERNA (doc/innehall/k3-d2-monster-figurfamiljer.md, mönsterchatten 2026-11-30, kontrollräknade
+     av ramverkschatten). Schematiskt som de befintliga: mynt, rosor och lavendel som cirklar i två färger, bord som
+     rektanglar med platser som prickar. Familj 3 (triangelremsa) och 8 (rosor) ritas efter beskrivningen, inte efter
+     boken. Det som räknas är det som byggs; bord och rosor är dekor (opts.dekor) och räknas inte. ── */
+
+  // 1 Fristående trianglar av stickor: n trianglar som inte rör varandra  (3n)
+  fristaendeTrianglar: { slag: 'stickor', formel: function(n){ return 3 * n; }, uttryck: '3n',
+    bygg: function(n){ return radAvCeller([[0, 0.87, 1, 0.87], [1, 0.87, 0.5, 0], [0.5, 0, 0, 0.87]], function(k){ return { x: k * 1.5, y: 0 }; }, n); } },
+
+  // 2 Femkronor i T-form: 2n − 1 mynt i en rad och n − 1 staplade ovanpå det mittersta  (3n − 2)
+  femkronor: { slag: 'punkter', formel: function(n){ return 3 * n - 2; }, uttryck: '3n − 2',
+    bygg: function(n){
+      var p = [], i;
+      for(i = 0; i < 2 * n - 1; i++) p.push({ x: i, y: n - 1, farg: GULD });
+      for(i = 0; i < n - 1; i++)     p.push({ x: n - 1, y: i, farg: GULD });
+      return p;
+    } },
+
+  // 3 Triangelremsa av stickor: 2n − 1 trianglar, spetsen uppåt, nedåt, uppåt …, som delar sidor  (4n − 1)
+  triangelremsa: { slag: 'stickor', formel: function(n){ return 4 * n - 1; }, uttryck: '4n − 1',
+    bygg: function(n){
+      var segment = [], sedd = {}, H = 0.87;
+      for(var k = 0; k < 2 * n - 1; k++){
+        var x = k * 0.5, hop;
+        if(k % 2 === 0) hop = [{x:x, y:H}, {x:x+1, y:H}, {x:x+0.5, y:0}];   // △ spetsen upp
+        else            hop = [{x:x, y:0}, {x:x+1, y:0}, {x:x+0.5, y:H}];   // ▽ spetsen ned
+        for(var i = 0; i < 3; i++){
+          var a = hop[i], b = hop[(i + 1) % 3];
+          var s = { x1: a.x, y1: a.y, x2: b.x, y2: b.y }, nyckel = kantNyckel(s);
+          if(sedd[nyckel]) continue;
+          sedd[nyckel] = 1; segment.push(s);
+        }
+      }
+      return segment;
+    } },
+
+  // 4 Kvadrater av stickor med diagonaler: n kvadrater i rad; de första n − 1 med kryss, den sista med en diagonal  (5n)
+  kvadraterDiagonal: { slag: 'stickor', formel: function(n){ return 5 * n; }, uttryck: '5n',
+    bygg: function(n){
+      var s = radAvCeller([[0,0, 1,0], [1,0, 1,1], [1,1, 0,1], [0,1, 0,0]], function(k){ return { x: k, y: 0 }; }, n);
+      for(var k = 0; k < n; k++){
+        s.push({ x1: k, y1: 1, x2: k + 1, y2: 0 });
+        if(k < n - 1) s.push({ x1: k, y1: 0, x2: k + 1, y2: 1 });
+      }
+      return s;
+    } },
+
+  // 5 Fristående sexhörningar av stickor: n sexhörningar som inte delar någon sticka  (6n)
+  fristaendeSexhorningar: { slag: 'stickor', formel: function(n){ return 6 * n; }, uttryck: '6n',
+    bygg: function(n){ return radAvCeller(sexKanter(0.25), function(k){ return { x: k * 1.4, y: 0 }; }, n); } },
+
+  // 6 Långbord: n bord ihopsatta på längden; 3 platser på varje långsida per bord och 1 på varje kortände  (6n + 2)
+  langbord: { slag: 'punkter', formel: function(n){ return 6 * n + 2; }, uttryck: '6n + 2', rit: { steg: 22, r: 8 },
+    dekor: function(n){ var d = []; for(var k = 0; k < n; k++) d.push({ x: 3 * k, y: 0, b: 3, h: 1.2 }); return d; },
+    bygg: function(n){
+      var p = [], i;
+      for(i = 0; i < 3 * n; i++){ p.push({ x: i + 0.5, y: -0.6 }); p.push({ x: i + 0.5, y: 1.8 }); }
+      p.push({ x: -0.6, y: 0.6 }); p.push({ x: 3 * n + 0.6, y: 0.6 });
+      return p;
+    } },
+
+  // 7 Bord i rad: n fyrkantiga bord ihopsatta, 1 plats på varje fri sida  (2n + 2)
+  bordRad: { slag: 'punkter', formel: function(n){ return 2 * n + 2; }, uttryck: '2n + 2', rit: { steg: 30, r: 9 },
+    dekor: function(n){ var d = []; for(var k = 0; k < n; k++) d.push({ x: k, y: 0, b: 1, h: 1 }); return d; },
+    bygg: function(n){
+      var p = [], i;
+      for(i = 0; i < n; i++){ p.push({ x: i + 0.5, y: -0.55 }); p.push({ x: i + 0.5, y: 1.55 }); }
+      p.push({ x: -0.55, y: 0.5 }); p.push({ x: n + 0.55, y: 0.5 });
+      return p;
+    } },
+
+  // 8 Rosor med lavendel: n rosor i rad, lavendel i en rad ovanför och en nedanför; grannrosor delar 2 plantor  (4n + 2)
+  rosor: { slag: 'punkter', formel: function(n){ return 4 * n + 2; }, uttryck: '4n + 2', rit: { r: 8 },
+    dekor: function(n){ var d = []; for(var k = 0; k < n; k++) d.push({ x: 2 * k + 1, y: 1, r: 11, farg: ROD }); return d; },
+    bygg: function(n){
+      var p = [], i;
+      for(i = 0; i <= 2 * n; i++){ p.push({ x: i, y: 0, farg: BLA }); p.push({ x: i, y: 2, farg: BLA }); }
+      return p;
+    } },
+
+  // 9 Ram av blå rutor runt vita: 2 · n vita rutor och en ram av blå rutor runt om  (vita 2n, blå 2n + 8, totalt 4n + 8)
+  ram: { slag: 'rutor', formel: function(n){ return 4 * n + 8; }, uttryck: '4n + 8',
+    delformel: { bla: function(n){ return 2 * n + 8; }, blaUttryck: '2n + 8', vita: function(n){ return 2 * n; }, vitaUttryck: '2n' },
+    bygg: function(n){
+      var q = [], x, y;
+      for(y = 0; y < 4; y++) for(x = 0; x < n + 2; x++){
+        var inne = y >= 1 && y <= 2 && x >= 1 && x <= n;
+        q.push({ x: x, y: y, farg: inne ? VIT : BLA });
+      }
+      return q;
+    } },
+
+  // 10 Knappar i vinkel: n + 1 knappar i en rad och n − 1 staplade ovanpå den sista  (2n)
+  knapparVinkel: { slag: 'punkter', formel: function(n){ return 2 * n; }, uttryck: '2n',
+    bygg: function(n){
+      var p = [], i;
+      for(i = 0; i <= n; i++)    p.push({ x: i, y: n - 1 });
+      for(i = 0; i < n - 1; i++) p.push({ x: n, y: i });
+      return p;
+    } }
 };
 
 // Sexhörning med lodräta sidor: vänster och höger kant är lodräta, så grannen delar dem.
@@ -214,8 +342,12 @@ function sexKanter(lut, hojd){
 function figur(familjNamn, n, opts){
   var f = FAMILJER[familjNamn];
   if(!f) return { svg: '', antal: 0, fel: 'okänd familj: ' + familjNamn };
-  var delar = f.bygg(n);
-  var svg = f.slag === 'punkter' ? ritaPunkter(delar, opts) : ritaStickor(delar, opts);
+  // f.rit: familjens egna mått (steg, radie); f.dekor: det som ritas men inte räknas (bord, rosor).
+  var delar = f.bygg(n), o = {}, k;
+  for(k in (f.rit || {})) o[k] = f.rit[k];
+  for(k in (opts || {})) o[k] = opts[k];
+  if(f.dekor) o.dekor = f.dekor(n);
+  var svg = f.slag === 'punkter' ? ritaPunkter(delar, o) : f.slag === 'rutor' ? ritaRutor(delar, o) : ritaStickor(delar, o);
   return { svg: svg, antal: delar.length, slag: f.slag, uttryck: f.uttryck };
 }
 
@@ -230,5 +362,5 @@ function treForsta(familjNamn, opts){
 }
 
 window.SvgMonster = { figur: figur, treForsta: treForsta, FAMILJER: FAMILJER,
-                      ritaPunkter: ritaPunkter, ritaStickor: ritaStickor, radAvCeller: radAvCeller };
+                      ritaPunkter: ritaPunkter, ritaStickor: ritaStickor, ritaRutor: ritaRutor, radAvCeller: radAvCeller };
 })();
