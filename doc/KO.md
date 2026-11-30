@@ -13,18 +13,11 @@ Varje punkt säger vad som brister, var det mättes och när.
   med procent delkapitel 2 Problemlösning (momentsidan och uppgiftssidan) varje brott omfattar 7 sidor i stället för 5. 2026-11-29:
   samma 13, nu 10 sidor per brott (Mönster k3 d2 och Plugg till prov k4 d3 i nytt format tillkom).
 
-## Metodträningen
-
-- [ ] **Delens metodträning: två frågor till Joachim.** (1) D3, 50 %: talregeln har ingen nedre gräns för x ("x högst
-  1 200"), så de nya talen kan ge till exempel 50 % av 2 kr. Byggt som regeln står. (2) D5 nr 3 b och c: stegradens
-  mittrad "4 % = 25/25 = ▢ elever" har svaret 1, och enheten efter rutan är "elever" (klartextens facit: "1 elev").
-  Raden har en enhet för hela raden. 2026-11-27.
-
 ## Sidorna
 
-- [ ] **Mönster (k3 d2) i nytt format: kapitelsidan pekar på den gamla sidan.** `ak7/k3/d2-monster-nyformat/` har
-  momentsidan och moment 1 Fortsätta talföljder (Blad 1–3, A och B) sedan 2026-11-29; kapitelsidan (`ak7-k3.html`)
-  länkar fortfarande `ak7/k3/d2-monster/`. Länken byts när Joachim har tittat. Moment 2–5 står som "Kommer senare".
+- [ ] **Mönster B Blad 2 nr 6 väntar på nya figurfamiljer.** Uppgiften har figurfamiljen "knappar som formar en fyra"
+  (`knappar4`), samma som A. Fler figurfamiljer kommer från mönsterchatten, och nr 6 byts då (Joachim 2026-11-30).
+  Kapitelsidan länkar Mönster i nytt format sedan 2026-11-30.
 - [x] **Talföljder med kommatecken på andra sidor — BESLUT (Joachim 2026-11-30): byggs om när sidan uppdateras, inte
   nu (samma princip som valrutorna).** Regeln "Talföljder: utan kommatecken, med ett fast mellanrum" (KONVENTIONER §3)
   gäller Mönster i dag. Talföljdsraden med kommatecken står kvar med tal i `blad-k1-d1.js` och `blad-k1-d3.js` (med
@@ -39,18 +32,15 @@ Varje punkt säger vad som brister, var det mättes och när.
   format, mätta 2026-11-28 (bladens rubrik och uppgifternas rubriker, uppgiftssidan vid 1366 × 768):
   - k3 d1 Tolka och teckna uttryck: Blad 1A/1B "Per styck och per gång" och Blad 2A/2B "Mer, mindre och delar" (bladets
     rubrik; uppgifterna är lästal). Blad 3 "Blandade uppgifter" namnger ingen typ.
-  - k3 d5 Problemlösning: Blad 1–5, rubriken är typen ("Problemlösning följa instruktion", "… tal som följer
-    varandra", "… flera personer och saker", "… omkrets", "… vinklar"), och varje blad har en enda typ. Blandade
-    uppgifter har ingen typrubrik. KONVENTIONER "Uppgiftssidan (arbetsytan)" säger i dag "Rubriken är typen" — de två
-    reglerna står mot varandra.
   - k3 d3 Parenteser Blad 6 och Negativa termer och tillämpning Blad 3–4: bladets rubrik "Tillämpning" säger att det
     är lästal men inte vilken sort. Fråga till Joachim: räknas den?
 - [ ] **MOMENT OCH BLAD: bladtitlar på momentsidan.** Bladen ska heta bara "Blad 1", "Blad 2" … Titlar står i dag på
-  k3 d1 Tolka och teckna uttryck (Blad 1–3) och k3 d5 Problemlösning (Blad 1–6). Procent har inga sedan 2026-11-29
+  k3 d1 Tolka och teckna uttryck (Blad 1–3); k3 d5 Problemlösning är godkänt undantag (Joachim 2026-11-30, KONVENTIONER
+  MOMENT OCH BLAD). Procent har inga sedan 2026-11-29
   (Delen sedan 2026-11-28). k3 d1
   Prioriteringsregeln och Räkna med uttryck och k3 d3 har inga titlar. Mätt 2026-11-28.
 - [ ] **MOMENT OCH BLAD: blad med en enda uppgiftstyp.** Regeln "inget blad har en enda uppgiftstyp" gäller
-  stegringens blad; k3 d5 Blad 1–5 är byggda per typ; procent moment 2, 3 och 4 är omsorterade (2026-11-28 och
+  stegringens blad; k3 d5 Blad 1–5 (ett blad per sort) är godkänt undantag (Joachim 2026-11-30); procent moment 2, 3 och 4 är omsorterade (2026-11-28 och
   2026-11-29). Inte mätt blad för
   blad i k3 d1 och d3. 2026-11-28.
 - [ ] **Spärren öppnade en gång Det hela 3B utan 80 % på Blad 2 (2026-11-29), gick inte att återskapa.** Undersök om

@@ -306,6 +306,8 @@ var RDL = { hur: { rubrik: 'Hur mycket är …' }.rubrik, tecken: { rubrik: 'Vil
 // Stegraden, bråkraden och valrutan ur Delens bladfil (laddas före den här).
 function DT(){ return window.BLAD_K4_D1_DELEN.TYPER; }
 function st(fraga, hela, procent, steg, enhet){ return DT().st(fraga, hela, procent, steg, enhet); }
+// Mittradens enhet när den är en annan än radens (rad.enhetMitt): "1 elev" (D5 nr 3 b och c).
+function stMitt(r, e){ r.enhetMitt = e; return r; }
 function brD(fraga, hela, procent, brak, enhet){ return DT().br(fraga, hela, procent, brak, enhet); }
 function valD(alt, ratt, fraga, flera){ return DT().val(alt, ratt, fraga, flera); }
 // Talet i frågan som i klartexten: tusental med mellanslag ("1 100 kr").
@@ -334,9 +336,9 @@ function draD2(m){ return function(rnd){
   return { p: p, H: 10 * t, nyckel: p + ' % av ' + (10 * t) };
 }; }
 // D3: p = 25, 75, 20 eller 50 (25 % = 1/4, 75 % = 3/4, 20 % = 1/5, 50 % = 1/2); x delbart med nämnaren. 25 % och
-// 75 %: x/4 = 10–300. 20 %: x/5 = 5–240. 50 %: x högst 1 200. x/nämnaren är högst 50, eller ett jämnt tiotal
+// 75 %: x/4 = 10–300. 20 %: x/5 = 5–240. 50 %: x = 20–1 200 (nedre gränsen Joachim 2026-11-30). x/nämnaren är högst 50, eller ett jämnt tiotal
 // (tillägg 2026-11-27). Mallen bestämmer procenttalet. Svar: täljaren · (x/nämnaren).
-var D3_BRAK = { 25: '1/4', 75: '3/4', 20: '1/5', 50: '1/2' }, D3_Q = { 25: [10, 300], 75: [10, 300], 20: [5, 240], 50: [1, 600] };
+var D3_BRAK = { 25: '1/4', 75: '3/4', 20: '1/5', 50: '1/2' }, D3_Q = { 25: [10, 300], 75: [10, 300], 20: [5, 240], 50: [10, 600] };
 function radD3(x){ return uA(RDL.hur, [ brD({ fraga: x.p + ' % av ' + tusen(x.x) + ' kr?' }.fraga, x.x, x.p, D3_BRAK[x.p], KR) ]); }
 function draD3(m){ return function(rnd){
   var b = D3_Q[m.p], n = +D3_BRAK[m.p].split('/')[1], q = hel(rnd, b[0], b[1]);
@@ -376,8 +378,9 @@ var BANK_D = {
       st({ fraga: 'Hur många minuter hade det gröna laget bollen?' }.fraga, 90, 40, 10, 'min') ]),
     uA({ rubrik: 'En klass har 25 elever. 20 % av eleverna cyklar till skolan, 36 % går och resten åker buss.' }.rubrik, [
       st({ fraga: 'Hur många elever cyklar?' }.fraga, 25, 20, 20, 'elever'),
-      st({ fraga: 'Hur många elever går?' }.fraga, 25, 36, 4, 'elever'),
-      st({ fraga: 'Hur många elever åker buss?' }.fraga, 25, 44, 4, 'elever') ]),
+      // b och c: mittraden "4 % = 25/25 = ▢ elev" har svaret 1 — enheten "elev", som klartextens facit (Joachim 2026-11-30).
+      stMitt(st({ fraga: 'Hur många elever går?' }.fraga, 25, 36, 4, 'elever'), 'elev'),
+      stMitt(st({ fraga: 'Hur många elever åker buss?' }.fraga, 25, 44, 4, 'elever'), 'elev') ]),
     uA({ rubrik: 'En godispåse väger 400 g. 25 % är lakrits, 35 % är geléhjärtan och resten är choklad.' }.rubrik, [
       st({ fraga: 'Hur många gram lakrits finns i påsen?' }.fraga, 400, 25, 25, 'g'),
       st({ fraga: 'Hur många gram geléhjärtan finns i påsen?' }.fraga, 400, 35, 1, 'g'),

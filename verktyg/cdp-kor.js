@@ -109,7 +109,11 @@ function dodaChrome(){
 const DEADLINE = (VANTA ? VANTA_TAK + VANTA_NAD : WAIT) + TIMEOUT + 15000;
 const vakthund = setTimeout(() => { console.error('cdp-kor: vakthund — deadline ' + DEADLINE + ' ms passerad, städar Chrome'); dodaChrome(); try { fs.rmSync(prof, { recursive: true, force: true }); } catch(e){} process.exit(1); }, DEADLINE);
 vakthund.unref && vakthund.unref();
+/* NOLL NÄTVÄG OCH INGET SKRÄP I TEMP (2026-11-30): utan --disable-component-update och --disable-background-networking
+   hämtade varje Chrome-start komponentpaket (CRX, "Cr24…", ~3 MB) till %TEMP% som <guid>.tmp och lämnade dem kvar —
+   mätt 2026-11-30: tiotusentals filer, disken full. Flaggorna stänger komponentuppdateraren och bakgrundsnätet. */
 const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', '--allow-file-access-from-files', '--no-first-run',
+  '--disable-component-update', '--disable-background-networking', '--no-default-browser-check',
   '--remote-debugging-port=' + PORT, '--user-data-dir=' + prof, '--window-size=' + SIZE[0] + ',' + SIZE[1], '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
 
 function getJson(p, method){ return new Promise((res, rej) => { const rq = http.request({ host: '127.0.0.1', port: PORT, path: p, method: method || 'GET' }, r => { let s = ''; r.on('data', d => s += d); r.on('end', () => { try { res(JSON.parse(s)); } catch(e){ rej(e); } }); }); rq.on('error', rej); rq.end(); }); }

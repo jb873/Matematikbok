@@ -34,7 +34,8 @@ const ROOT = path.join(__dirname, '..');
    bort. Joachim 2026-11-26."). Sidorna i nytt format ersätter dem; ingen sida länkar hit. Filerna står kvar orörda — de
    tas bara ur mängderna nedan, och därmed ur varje grinds sidlista. */
 const GAMLA = new Set(['ak7/k3/d1-algebraiska-uttryck/index.html', 'ak7/k3/d3-forenkla-uttryck/index.html',
-  'ak7/k3/d5-problemlosning/index.html']);
+  'ak7/k3/d5-problemlosning/index.html',
+  'ak7/k3/d2-monster/index.html']);   // olänkad sedan 2026-11-30: kapitelsidan pekar på d2-monster-nyformat (Joachim)
 const MOTOR = /blad-karna|ak8-blad-ui|blad-k2-d|blad-k3-d|blad-ak8-d|ProbBlad|AK9_OVA/;
 const MOTORMAPP = ['js/motor/blad', 'js/motor/problemlosning', 'js/motor/ekvationer-balans'];
 

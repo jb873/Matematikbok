@@ -396,7 +396,9 @@ function brakVardeOk(inp){
      rättad på värde, som Resten-raden: ▢ + ▢ (▢ − ▢) är värt svaret, och svaret är rätt; står bara den ena rutan
      ifylld prövas den mot sitt facit (vid + mot vilken som helst av de två termerna). Helheternas stegrader rättas som
      vanligt. Evidensen (loggningen) är kombinationsradens svar — uppgiftens svar, som restens.
-     Data: { typ: 'stegrad', helheter: [{ etikett?, hela, procent, steg, enhet, enhetSvar? }], kombo: { tecken: '+'|'−', a, b, enhet } }. */
+     Data: { typ: 'stegrad', helheter: [{ etikett?, hela, procent, steg, enhet, enhetSvar? }], kombo: { tecken: '+'|'−', a, b, enhet } }.
+   MITTRADENS ENHET (rad.enhetMitt, Joachim 2026-11-30, Delens metodträning D5 nr 3 b och c): enheten efter mittradens
+   ruta när facits värde där kräver en annan form ("4 % = 25/25 = 1 elev"). Utan fältet radens enhet, som förut. */
 var STEG_ORD = { resten: { text: 'Resten' }.text };   // fjärde radens ord (elevtext)
 var STEG_TILLATNA = [1, 2, 4, 5, 10, 20, 25, 50];   // går jämnt upp i 100 (stegens lista, Joachim 2026-11-27)
 function stegRund(v){ return Math.round(v * 1e6) / 1e6; }
@@ -470,7 +472,7 @@ function stegradHtml(rad){
   return '<div class="ovn-stegrad" data-hela="' + H + '" data-procent="' + P + '" data-svar="' + A + '"'
     + ' style="flex-basis:100%;display:flex;flex-direction:column;gap:10px;">'
     + led(txt('100 %') + lik + enh(stegRuta('hel', H), e1))
-    + led(pro(stegRuta('s', s)) + lik + brak(stegRuta('h2', H), stegRuta('d', 100 / s)) + lik + enh(stegRuta('v1', v), e1))
+    + led(pro(stegRuta('s', s)) + lik + brak(stegRuta('h2', H), stegRuta('d', 100 / s)) + lik + enh(stegRuta('v1', v), rad.enhetMitt || e1))
     + led(pro(stegRuta('p', P)) + lik + stegRuta('f', P / s) + txt('·') + stegRuta('v2', v) + lik + enh(stegRuta('svar', A), e2))
     + '</div>';
 }

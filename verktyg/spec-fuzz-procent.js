@@ -296,7 +296,7 @@ if(SABBA === 'regel') MET.REGEL.A1_TAL[20].push(5);         // 5/20 går att fö
                D2 p 20, 30, 40, 60, 70, 80 eller 90; H delbart med 10, t = H/10; t jämnt tiotal 20–120, eller t 3–25
                   (inte 10) och p högst 60; steget 10 %
                D3 p 25, 75, 20 eller 50 med bråket 1/4, 3/4, 1/5, 1/2; x delbart med nämnaren, q = x/nämnaren;
-                  25 %, 75 %: q 10–300; 20 %: q 5–240; 50 %: x högst 1 200; q högst 50 eller ett jämnt tiotal
+                  25 %, 75 %: q 10–300; 20 %: q 5–240; 50 %: x 20–1 200 (nedre gränsen 2026-11-30); q högst 50 eller ett jämnt tiotal
      FACIT     frågan "p % av H kr?" (tusental med mellanslag), enheten kr; stegraden: steget i listan, s · d = 100,
                H/d, p/s och svaret heltal; bråkraden: bråket = p/100 förkortat, (täljaren · x)/nämnaren heltal; loggar
                till lövet Delen i k4
@@ -348,6 +348,7 @@ function regelD(lov, r){
     if((p === 25 || p === 75) && (q < 10 || q > 300)) return 'x/4 = ' + q;
     if(p === 20 && (q < 5 || q > 240)) return 'x/5 = ' + q;
     if(p === 50 && H > 1200) return 'x ' + H + ' över 1 200';
+    if(p === 50 && H < 20) return 'x ' + H + ' under 20';   // nedre gränsen (Joachim 2026-11-30)
     if(q > 50 && q % 10) return 'x/nämnaren = ' + q + ' (högst 50 eller ett jämnt tiotal)';
     return null;
   }

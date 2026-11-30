@@ -1,3 +1,4 @@
+<!-- ÄNDRING (Joachim 2026-11-30): D3, 50 %: x = 20–1 200 (nedre gräns x ≥ 20, x högst 1 200 som förut). D5 nr 3 b och c: enheten efter mittradens ruta är "elev" när svaret är 1, som i facit nedan. -->
 # Procent åk 7 – metodträning, grenen "Delen"
 
 Ett löv per färdighet, D1–D7. Varje löv har talregler överst och därefter 8–10 uppgifter som mallar, med facit. D1–D3 är rena "p % av x" och får nya tal efter banken. D4–D7 har ett sammanhang eller är valuppgifter och har bara författade uppgifter. Facit är räknat för hand och kontrollerat 2026-11-27.
