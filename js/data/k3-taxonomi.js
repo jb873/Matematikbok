@@ -106,10 +106,13 @@ window.K3_TAXONOMI = {
       "id": "alg-talfoljd:resonera", "namn": "Fortsätta talföljd", "parent": "alg-talfoljd", "niva": "lovnod",
       "arskursRelevans": { "ak7": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RESONERA", "generator": null,
       "begrepp": "Hitta mönstret och skriv de tre nästa talen i följden.",
-      "visning": { "utbudslista": "k3d2", "kommer": true }
+      "visning": { "utbudslista": "k3d2", "drillKommer": true }
     },
     /* HITTA DIFFERENSEN (Joachim 2026-12-01): Mönster steg 2 (blad-k3-d2-differensen.js) loggar hit. Lövet syns i
-       kunskapsläget och självskattningen; drillen finns inte än (drillKommer: kortet i navet är dämpat). */
+       kunskapsläget och självskattningen; drillen finns inte än (drillKommer: kortet i navet är dämpat).
+       BYGGDA LÖV VISAS SOM BYGGDA (Joachim 2026-12-01): ett löv som bladen loggar till har drillKommer, inte kommer —
+       Fortsätta talföljd (steg 1), Hitta differensen (steg 2), Välja och skapa uttryck (steg 3 och 4). Räkna med
+       uttryck ur mönster står som kommer tills steg 5 är byggt. */
     {
       "id": "alg-differens", "namn": "Hitta differensen", "parent": "alg-monster", "niva": "deldoman",
       "arskursRelevans": { "ak7": "mal" }, "roll": "karna", "formaga": null, "generator": null,
@@ -132,7 +135,7 @@ window.K3_TAXONOMI = {
       "id": "alg-monster-uttryck:kommunikation", "namn": "Välja och skapa uttryck", "parent": "alg-monster-uttryck", "niva": "lovnod",
       "arskursRelevans": { "ak7": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "KOMMUNIKATION", "generator": null,
       "begrepp": "Beskriv ett mönster med ett uttryck – välj rätt eller skapa eget.",
-      "visning": { "utbudslista": "k3d2", "kommer": true }
+      "visning": { "utbudslista": "k3d2", "drillKommer": true }
     },
     {
       "id": "alg-monster-rakna", "namn": "Räkna med uttryck ur mönster", "parent": "alg-monster", "niva": "deldoman",
