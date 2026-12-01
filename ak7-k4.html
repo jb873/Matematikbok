@@ -15,6 +15,10 @@
 <script src="js/fot/kapitel-fot.js"></script>
 <script>
 // SJUANS KAPITEL 4 PROCENT — kapitelsidan som DATA på den delade renderaren (Joachim 2026-11-26).
+// AVSNITT (Joachims beslut 2026-12-01): delkapitel 1 Procent är uppdelat i avsnitt 1–4, en momentsida per område
+// (js/motor/blad/k4-avsnitt.js; den gamla adressen ak7/k4/d1-procent leder vidare). Avsnitt 5 och 6 är F (kärna i
+// åk 8) och står i strukturen men ritas inte förrän de har en fil (f: true, kapitel-lista.js). Problemlösning och
+// Plugg till prov är avsnitt 7 och 8, på sina gamla adresser.
 // Statusen härleds ur fil; inget status-fält. Delkapitel 1 Procent och 2 Problemlösning (2026-11-28) i nytt format; Plugg till
 // prov har ingen fil än och står tonat ("Kommer senare"). Korten saknar undertext tills Joachim har skrivit den.
 // Foten (Joachim 2026-11-26): som kapitel 2 — Kunskapsläge till kartan och Självskattning till dess flik på
@@ -26,9 +30,14 @@ Kapitelsida.montera({
   titel: '{Procent}',
   ingress: 'Välj ett delkapitel för att komma till dess föreläsningar och övningar.',
   delkapitel: [
-    { nr:1, titel:'Procent', fil:'ak7/k4/d1-procent/index.html', typ:'avsnitt' },
-    { nr:2, titel:'Problemlösning', fil:'ak7/k4/d2-problemlosning/index.html', typ:'avsnitt' },
-    { nr:3, titel:'Plugg till prov', fil:'ak7/k4/d3-pluggtillprov/index.html', typ:'prov' }
+    { nr:1, titel:'Grunder', fil:'ak7/k4/grunder/index.html', typ:'avsnitt' },
+    { nr:2, titel:'Andelen', fil:'ak7/k4/andelen/index.html', typ:'avsnitt' },
+    { nr:3, titel:'Delen', fil:'ak7/k4/delen/index.html', typ:'avsnitt' },
+    { nr:4, titel:'Det hela', fil:'ak7/k4/det-hela/index.html', typ:'avsnitt' },
+    { nr:5, titel:'Förändring', typ:'avsnitt', f:true },
+    { nr:6, titel:'Procentenheter', typ:'avsnitt', f:true },
+    { nr:7, titel:'Problemlösning', fil:'ak7/k4/d2-problemlosning/index.html', typ:'avsnitt' },
+    { nr:8, titel:'Plugg till prov', fil:'ak7/k4/d3-pluggtillprov/index.html', typ:'prov' }
   ],
   fot: {
     kunskapslage:   { href: 'ak7/k4/kunskapslage/index.html', status: 'live' },

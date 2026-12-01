@@ -3,159 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Matematik · Procent · Procent</title>
-<!-- MOMENTSIDAN för kapitel 4 Procent, Del 1 Procent (åk 7) — byggd som referenssidan
-     (ak7/k3/d5-problemlosning-nyformat; doc/KONVENTIONER.md "Arbetssidan — moment-sida, horisont och uppgiftssida").
-     Skalet: js/motor/arbetsyta/momentsida.js. Joachim 2026-11-26: sju moment, moment 1 med Blad 1–5 (variant A). -->
-<link rel="stylesheet" href="../../../fonts/fonts.css">
-<link rel="stylesheet" href="../../../js/motor/blad/ak7-delkapitel-kanon.css">
-<link rel="stylesheet" href="../../../js/motor/navram/navram.css">
-<link rel="stylesheet" href="../../../js/motor/arbetsyta/momentsida.css">
-<style>
-:root{
-  --ink:#12110f; --ink-soft:#3d3630; --ink-faint:#7a6e65;
-  --paper:#f6f1e8; --paper-lt:#faf7f1; --paper-dk:#ede6d6;
-  --navy:#0f1e2e; --navy-mid:#1a3045;
-  --gold:#9a7228; --gold-lt:#c49a40;
-  --blue:#1b4b8a; --blue-lt:#2560a8;
-  --green:#2d6a4f;
-  --serif:'Cormorant Garamond', Georgia, serif;
-  --cinzel:'Cinzel', 'Times New Roman', serif;
-  --body:'Source Serif 4', Georgia, serif;
-}
-/* Momentsidans formgivning (skalet): js/motor/arbetsyta/momentsida.css. */
-</style>
-</head>
-<body>
-
-<nav class="topnav">
-  <div class="nav-brand">Matematik<span class="nav-sep">·</span><span>Åk 7</span></div>
-  <div class="nav-crumbs">
-    <a href="../../../index.html">Matematikbok</a>
-    <span class="crumb-sep">›</span>
-    <a href="../../../ak7.html">Årskurs 7</a>
-    <span class="crumb-sep">›</span>
-    <a href="../../../ak7-k4.html">Kapitel 4</a>
-    <span class="crumb-sep">›</span>
-    <span class="crumb-current">Procent</span>
-  </div>
-</nav>
-
-<div class="nf-topp"><a class="nf-tillbaka" id="nf-tillbaka" href="../../../ak7-k4.html">← Tillbaka</a></div>
-<header class="nf-huvud">
-  <span class="nf-kapitel">Procent</span>
-  <h1>Procent</h1>
-</header>
-
-<div id="navram"></div>
-
-<!-- Vyerna byggs här och flyttas in i ramens ytor (samma mönster som referenssidan). Mina kunskaper: kapitel 4:s
-     kunskapslägessida (karta och självskattning), som kapitel 3:s momentsidor. -->
-<div id="scener" hidden>
-  <div class="nr-scen" id="scen-moment"></div>
-  <div class="nr-mview is-on" id="mv-kunskapslage">
-    <iframe class="nr-karta-frame" id="karta-frame" title="Kunskapsläge" loading="lazy"
-            src="../kunskapslage/index.html?embed=1"></iframe>
-  </div>
-  <div class="nr-mview" id="mv-sjalvskattning">
-    <iframe class="nr-karta-frame" id="sjalv-frame" title="Självskattning" loading="lazy"
-            src="../kunskapslage/index.html?embed=1&amp;tab=sjalv"></iframe>
-  </div>
-</div>
-
-<footer>
-  <div>Digitalt läromedel i matematik</div>
-  <span>Procent</span>
-</footer>
-
-<script src="../../../js/data/k4-taxonomi.js"></script>
-<script src="../../../js/motor/figur/svg-andel.js"></script>
-<script src="../../../js/motor/figur/svg-tallinje.js"></script>
-<script src="../../../js/motor/blad/blad-k4-d1-procent.js"></script>
-<script src="../../../js/motor/blad/blad-k4-d1-test.js"></script>
-<script src="../../../js/motor/blad/blad-k4-d1-andelen.js"></script>
-<script src="../../../js/motor/blad/blad-k4-d1-delen.js"></script>
-<script src="../../../js/motor/blad/blad-k4-d1-hela.js"></script>
-<script src="../../../js/motor/blad/blad-k4-d1-metod.js"></script>
-<script src="../../../js/motor/blad/nivarad.js"></script>
-<script src="../../../js/motor/navram/navram.js"></script>
-<script src="../../../js/motor/arbetsyta/arbetsyta.js"></script>
-<script src="../../../js/motor/arbetsyta/momentsida.js"></script>
+<title>Matematik · Procent</title>
+<!-- DEN GAMLA ADRESSEN till delkapitel 1 Procent (Joachims beslut 2026-12-01): delkapitlet är uppdelat i avsnitt, en
+     momentsida per område (avsnittsfilen K4Avsnitt). Sidan laddar ingen motor och är ingen bladsida. Adressen
+     fortsätter att fungera: ?moment=<id> leder till
+     momentets avsnitt (byta → Grunder, andelen → Andelen, delen → Delen, hela → Det hela), utan moment till Grunder;
+     ?metod= och ?retur= följer med. Uppgiftssidan (uppgift.html bredvid) är kvar och är uppgiftssidan för alla fyra. -->
 <script>
-/* MOMENTSIDAN: skalet (js/motor/arbetsyta/momentsida.js) bär märket, de fällbara sektionerna och ramen; här står
-   delkapitlets innehåll — momenten och bladen. Tillbaka: Arbetsyta.retur (?retur=, annars kapitelsidan). */
 (function(){
-'use strict';
-var M = window.Momentsida, el = M.el;
-var TAX = (window.K4_TAXONOMI && window.K4_TAXONOMI.noder) || [];
-var ELEVENS_AR = 7;
-var BYTA = window.BLAD_K4_D1_PROCENT, ANDEL = window.BLAD_K4_D1_ANDELEN, DELEN = window.BLAD_K4_D1_DELEN, HELA = window.BLAD_K4_D1_HELA;
-/* METODTRÄNING och TEST (KONVENTIONER "Arbetssidan"): sidan lämnar bara datan — trädets löv med bankernas id
-   (blad-k4-d1-metod.js) och de författade testen (blad-k4-d1-test.js). Skalet (momentsida.js) bär resten. */
-var METOD = window.BLAD_K4_D1_METOD ? window.BLAD_K4_D1_METOD.trad() : null;
-var TESTER = window.BLAD_K4_D1_TEST ? window.BLAD_K4_D1_TEST.TESTER : [];
-if(window.Arbetsyta) window.Arbetsyta.retur();
-
-/* ── MOMENTEN (Joachim 2026-11-26): sju moment. 1–4 hör till sjuan (märket 7), 5–7 till åttan (märket F i sjuan).
-   Moment 1 har Blad 1–5 (varianterna A och B), Metodträningen (grenen Procent och byta form, B1–B7) och Test 1;
-   moment 2 Andelen har Blad 1–7 (variant A, version 3 2026-11-29), Test 1 och metodträningens gren Andelen (A1–A7, 2026-11-27), moment 3 Delen Blad 1–7 (version 2 2026-11-28) och moment 4 Det hela Blad 1–7 (version 3 2026-11-29), bladen utan titel, Delen och Det hela också Test 1 och metodträningens grenar Delen (D1–D7) och Det hela (H1–H7, 2026-11-27); moment 5–7 står som "Kommer senare". Föreläsningar och Dagens träning står som "Kommer senare". ── */
-var MOMENT = [
-  { titel: 'Procent och byta form', ar: 7, roll: 'karna', id: 'byta', bladen: BYTA ? BYTA.MOMENT.blad : [],
-    niva: BYTA ? { prefix: BYTA.MOMENT.nivaPrefix, id: BYTA.MOMENT.nivaId } : null },
-  { titel: 'Andelen', ar: 7, roll: 'karna', id: 'andelen', bladen: ANDEL ? ANDEL.MOMENT.blad : [],
-    niva: ANDEL ? { prefix: ANDEL.MOMENT.nivaPrefix, id: ANDEL.MOMENT.nivaId } : null },
-  { titel: 'Delen', ar: 7, roll: 'karna', id: 'delen', bladen: DELEN ? DELEN.MOMENT.blad : [],
-    niva: DELEN ? { prefix: DELEN.MOMENT.nivaPrefix, id: DELEN.MOMENT.nivaId } : null },
-  { titel: 'Det hela', ar: 7, roll: 'karna', id: 'hela', bladen: HELA ? HELA.MOMENT.blad : [],
-    niva: HELA ? { prefix: HELA.MOMENT.nivaPrefix, id: HELA.MOMENT.nivaId } : null },
-  { titel: 'Andel, del och hela med miniräknare', ar: 7, roll: 'fordjupning', id: 'miniraknare', kommer: true },
-  { titel: 'Förändring', ar: 7, roll: 'fordjupning', id: 'forandring', kommer: true },
-  { titel: 'Procentenheter och jämförelser', ar: 7, roll: 'fordjupning', id: 'procentenheter', kommer: true }
-];
-
-var scen = document.getElementById('scen-moment');
-// ELEVTEXT som fält (elevtext-låset ser fältnamnen): länken "Stöd: Byta form" (Joachim 2026-11-28).
-var STOD_TEXT = { nr: { etikett: 'Stöd:' }, namn: { etikett: 'Byta form' } };
-
-function visaMoment(m){
-  scen.innerHTML = '';
-  // Ordning och inträdesläge som referenssidan: Uppgifter ÖPPEN, Föreläsningar "Kommer senare", Metodträning ihopfälld.
-  var S1 = M.sektion(scen, 'Uppgifter');
-  M.sektionKommer(scen, 'Föreläsningar');
-  var S3 = M.metodtraning(scen, METOD);
-  // UPPGIFTER — ett blad per rad. SPÄRREN (NivaRad, §3): ett blad som inte är nått står med 🔒, utan länk.
-  var l1 = el('div', 'nf-lista');
-  // STÖDDOKUMENTET "Byta form" (Joachim 2026-11-28): första raden i alla fyra momenten, aldrig låst. Uppgiftssidan
-  // ?stod=byta-form; ?moment= så att Tillbaka leder till momentet.
-  var stod = el('a', 'nf-blad nf-stod-lank');
-  stod.href = 'uppgift.html?stod=byta-form' + (m.id !== 'byta' ? '&moment=' + m.id : '');
-  stod.appendChild(el('span', 'nf-nr', STOD_TEXT.nr.etikett)); stod.appendChild(el('span', null, STOD_TEXT.namn.etikett));
-  l1.appendChild(stod);
-  m.bladen.forEach(function(b){
-    var oppet = !window.NivaRad || !m.niva || window.NivaRad.nadd(m.niva.prefix, m.niva.id, b.nr);
-    var a = el(oppet && !b.kommer ? 'a' : 'span', 'nf-blad' + (b.kommer ? ' is-kommer' : oppet ? '' : ' is-locked'));
-    if(oppet && !b.kommer) a.href = 'uppgift.html?' + (m.id !== 'byta' ? 'moment=' + m.id + '&' : '') + 'blad=' + b.nr + 'A';
-    else a.setAttribute('aria-disabled', 'true');
-    a.appendChild(el('span', 'nf-nr', 'Blad ' + b.nr)); a.appendChild(el('span', null, b.titel + (oppet || b.kommer ? '' : ' 🔒')));
-    if(b.kommer) a.appendChild(el('span', 'nf-chip soon', 'Kommer senare'));
-    l1.appendChild(a);
-  });
-  S1.body.appendChild(l1);
-  S1.satt(true); if(S3) S3.satt(false);
-}
-
-var moment = MOMENT.map(function(m){
-  // Ett moment utan innehåll än står med samma "Kommer senare" som Dagens träning (inte bara grått).
-  return { titel: M.horisont(m, TAX, ELEVENS_AR) + m.titel + (m.kommer ? '<span class="nf-chip soon">Kommer senare</span>' : ''),
-           id: m.id, kommer: !!m.kommer, valj: m.kommer ? null : function(){ visaMoment(m); } };
-});
-
-// TEST: Joachims författade test (TESTER), listade av skalet och öppnade på uppgiftssidan (?test=<id>).
-M.montera({ vard: document.getElementById('navram'), rubrik: 'Procent', moment: moment, tester: TESTER,
-  mina: [ { titel: 'Kunskapsläge', sub: '', vy: 'mv-kunskapslage' },
-          { titel: 'Självskattning', sub: '', vy: 'mv-sjalvskattning' } ] });
+  var MAPP = { byta: 'grunder', andelen: 'andelen', delen: 'delen', hela: 'det-hela' };
+  var q = new URLSearchParams(location.search), mapp = MAPP[q.get('moment')] || 'grunder', ut = new URLSearchParams();
+  if(q.get('moment') && MAPP[q.get('moment')]) ut.set('moment', q.get('moment'));
+  ['metod', 'retur'].forEach(function(k){ if(q.get(k)) ut.set(k, q.get(k)); });
+  var s = ut.toString();
+  location.replace('../' + mapp + '/index.html' + (s ? '?' + s : ''));
 })();
 </script>
-<script src="../../../js/elevfeedback.js" defer></script>
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+</head>
+<body style="font-family:'Source Serif 4',Georgia,serif;background:#f6f1e8;color:#12110f;padding:24px;">
+<p><a href="../grunder/index.html">Procent · Grunder</a> · <a href="../andelen/index.html">Andelen</a> ·
+   <a href="../delen/index.html">Delen</a> · <a href="../det-hela/index.html">Det hela</a> ·
+   <a href="../../../ak7-k4.html">Kapitel 4</a></p>
 </body>
 </html>

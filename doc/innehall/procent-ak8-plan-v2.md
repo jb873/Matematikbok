@@ -4,9 +4,9 @@ Ersätter inte v1 (procent-ak8-plan.md), som finns kvar för jämförelse. Under
 
 ## Grundregler
 
-**En sida byggs en gång.** Moment 3–5 nedan är samma sidor som sjuans moment 5–7 i kapitel 4 Procent, Del 1 (ak7/k4/d1-procent).
+**En sida byggs en gång.** Moment 3–5 nedan är samma sidor som i sjuans kapitel 4 Procent, som är uppdelat i avsnitt (Joachims beslut 2026-12-01): miniräknaren (moment 3) är ett F-moment i sjuans avsnitt 2 Andelen, 3 Delen och 4 Det hela (blad 1 i Andelen, blad 2 i Delen, blad 3 i Det hela), Förändring (moment 4) är sjuans avsnitt 5 och Procentenheter (moment 5) sjuans avsnitt 6, båda märkta F.
 - I sjuan är de märkta F, och i åttan är de kärna.
-- Momenten heter som i sjuan: "Andel, del och hela med miniräknare", "Förändring", "Procentenheter och jämförelser". I dag står de som "Kommer senare" på sjuans momentsida.
+- Momenten heter som i sjuan: "Andel, del och hela med miniräknare" (F-momentet i avsnitten Andelen, Delen och Det hela), "Förändring" (avsnitt 5) och "Procentenheter och jämförelser" (avsnitt 6). I sjuan visas de inte förrän innehållet finns.
 - Det som redan finns i sjuans kapitel 1, 2 och 4 byggs inte igen. Åttan hänvisar dit.
 
 **Markering:** moment 9 är nians stoff och märks F i åttan. Moment 8 är kärna i åttan.
@@ -22,9 +22,9 @@ Ersätter inte v1 (procent-ak8-plan.md), som finns kvar för jämförelse. Under
 |---|---|---|---|---|
 | 1 | Grundläggande färdigheter | kärna | hänvisar + nytt | stöddokument + 2 nya |
 | 2 | Repetition från åk 7 | kärna | ny | 4 |
-| 3 | Andel, del och hela med miniräknare | kärna (F i åk 7) | sjuans moment 5 | 6 |
-| 4 | Förändring | kärna (F i åk 7) | sjuans moment 6 | 6 |
-| 5 | Procentenheter och jämförelser | kärna (F i åk 7) | sjuans moment 7 | 6 |
+| 3 | Andel, del och hela med miniräknare | kärna (F i åk 7) | F-moment i sjuans avsnitt 2–4 (Andelen blad 1, Delen blad 2, Det hela blad 3) | 6 |
+| 4 | Förändring | kärna (F i åk 7) | sjuans avsnitt 5 Förändring | 6 |
+| 5 | Procentenheter och jämförelser | kärna (F i åk 7) | sjuans avsnitt 6 Procentenheter | 6 |
 | 6 | Förändringsfaktor | kärna | ny | 6 |
 | 7 | Ränta och räntesatser | kärna | ny | 6 |
 | 8 | Procent och ekvationer | kärna | ny | 4 |
@@ -80,7 +80,7 @@ Momentet har fyra nya blad där andelen, delen och det hela blandas från börja
 
 ## Moment 3 – Andel, del och hela med miniräknare
 
-Samma sida som sjuans moment 5. Bygger på v1 moment 2 blad 1–2.
+Samma blad som sjuans F-moment i avsnitten Andelen (blad 1), Delen (blad 2) och Det hela (blad 3). Bygger på v1 moment 2 blad 1–2.
 
 | Blad | Innehåll | Underlag |
 |---|---|---|
@@ -95,7 +95,7 @@ Samma sida som sjuans moment 5. Bygger på v1 moment 2 blad 1–2.
 
 ## Moment 4 – Förändring
 
-Samma sida som sjuans moment 6. Bygger på v1 moment 2 blad 3–4. Andelen = skillnad / ursprungliga, utan förändringsfaktor.
+Samma sida som sjuans avsnitt 5 Förändring. Bygger på v1 moment 2 blad 3–4. Andelen = skillnad / ursprungliga, utan förändringsfaktor.
 
 | Blad | Innehåll | Underlag |
 |---|---|---|
@@ -110,7 +110,7 @@ Samma sida som sjuans moment 6. Bygger på v1 moment 2 blad 3–4. Andelen = ski
 
 ## Moment 5 – Procentenheter och jämförelser
 
-Samma sida som sjuans moment 7. v1 moment 2 blad 5–6 och v1 moment 4 är ihopslagna.
+Samma sida som sjuans avsnitt 6 Procentenheter. v1 moment 2 blad 5–6 och v1 moment 4 är ihopslagna.
 
 **Hur överlappen löstes**
 - Jämföra andelar (v1 moment 2 blad 6) och P5 (v1 moment 4 blad 5) blev ett blad (blad 6).

@@ -104,7 +104,11 @@
       hamta: function(ref){ return window.BLAD_K4_D1_METOD && window.BLAD_K4_D1_METOD.drillKalla(ref); },
       knappsats: function(){ return document.getElementById('ovn-keypad-shared'); },
       krav: ['js/motor/alg-brak.js', 'js/motor/blad/ak8-blad-ui.js'],
-      delkapitel: { namn: 'Procent', adress: 'ak7/k4/d1-procent/index.html', arskurs: 7, kapitel: 4 },
+      // AVSNITTEN (Joachims beslut 2026-12-01): lövets avsnitt — B Grunder, A Andelen, D Delen, H Det hela.
+      delkapitel: function(ref){
+        var a = { B: ['Grunder', 'grunder'], A: ['Andelen', 'andelen'], D: ['Delen', 'delen'], H: ['Det hela', 'det-hela'] }[String(ref || '').charAt(0)] || ['Grunder', 'grunder'];
+        return { namn: a[0], adress: 'ak7/k4/' + a[1] + '/index.html', arskurs: 7, kapitel: 4 };
+      },
       knapprader: '.nf-yta .ovn-kontroll-rad',
       montering: 'nf-mount'
     }

@@ -83,7 +83,8 @@
   if(!FK) return;
   var b = FK.delaBank(q.get('bank')), K = b.K;
   if(!K) return;
-  var D = K.delkapitel || {};
+  // Källans delkapitel: ett objekt, eller en funktion av lövet (procentens avsnitt, Joachim 2026-12-01: A1 → Andelen).
+  var D = (typeof K.delkapitel === 'function' ? K.delkapitel(b.ref) : K.delkapitel) || {};
   // Utan ?retur=: Tillbaka till delkapitlets momentsida. Brödsmulan: årskurs › kapitel › delkapitlet.
   if(!q.get('retur') && D.adress) document.getElementById('nf-tillbaka').href = ROT + D.adress;
   var dk = document.getElementById('fk-delkapitel'); dk.textContent = D.namn || ''; if(D.adress) dk.href = ROT + D.adress;

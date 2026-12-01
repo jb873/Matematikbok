@@ -132,7 +132,7 @@ const UPPTACK = `(async function(){
   await v(2200);
   var lankar = {};
   function samla(){ Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function(a){
-    var h = a.getAttribute('href'); if(/^uppgift\\.html\\?/.test(h)) lankar[h.replace(/[&?]retur=[^&]*/, '')] = 1; }); }
+    var h = a.getAttribute('href'); if(/^(\\.\\.\\/[\\w-]+\\/)?uppgift\\.html\\?/.test(h)) lankar[h.replace(/[&?]retur=[^&]*/, '')] = 1; }); }
   samla();
   var rader = Array.prototype.filter.call(document.querySelectorAll('.nr-rad'), function(b){ return !b.disabled && b.getClientRects().length; });
   for(var i = 0; i < rader.length; i++){ rader[i].click(); await v(350); samla(); }
@@ -166,7 +166,12 @@ function nyformatSidor(){
     }
     if(!u || !u.lankar || !u.lankar.length){ ut.push({ fil: index, fraga: '', upptacktFel: 'inga länkar till uppgiftssidan hittades' }); return; }
     const dir = index.replace(/index\.html$/, '');
-    u.lankar.sort().forEach(h => ut.push({ fil: dir + 'uppgift.html', fraga: h.slice('uppgift.html'.length) }));
+    /* AVSNITT MED EN DELAD UPPGIFTSSIDA (procent åk 7, Joachim 2026-12-01): momentsidan kan länka uppgiftssidan i en
+       mappgranne ("../d1-procent/uppgift.html?…"). Länken följs dit; en sida som flera momentsidor länkar mäts en gång. */
+    u.lankar.sort().forEach(h => {
+      const i = h.indexOf('?'), fil = path.posix.normalize(dir + h.slice(0, i)), fraga = h.slice(i);
+      if(!ut.some(x => x.fil === fil && x.fraga === fraga)) ut.push({ fil: fil, fraga: fraga });
+    });
     (u.banker || []).forEach(b => { banker[b] = 1; });
   }));
   Object.keys(banker).sort().forEach(b => ut.push({ fil: 'js/motor/arbetsyta/drill.html', fraga: '?bank=' + encodeURIComponent(b) }));

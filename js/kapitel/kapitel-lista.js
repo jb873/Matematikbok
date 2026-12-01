@@ -87,7 +87,10 @@ function montera(cfg){
   var grid = document.getElementById(cfg.mount || 'delkapitel-grid');
   if(!grid) return;
   var tax = (typeof cfg.taxonomi === 'function') ? cfg.taxonomi() : cfg.taxonomi;
-  (cfg.delkapitel || []).forEach(function(d){ grid.appendChild(kort(d, tax)); });
+  /* F-AVSNITT UTAN INNEHÅLL VISAS INTE (Joachims beslut 2026-12-01, KONVENTIONER "Avsnitt märkta F"): ett avsnitt med
+     innehåll som är kärna en senare årskurs (f: true) står i kapitlets struktur men ritas först när det har en fil —
+     inget "Kommer senare" för det. Alla andra platser som förut. */
+  (cfg.delkapitel || []).forEach(function(d){ if(d.f && !d.fil) return; grid.appendChild(kort(d, tax)); });
 }
 
 window.KapitelLista = { montera: montera, noderFor: noderFor };

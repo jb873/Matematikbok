@@ -2505,26 +2505,15 @@
   "namn | {}<span class=\"sj-f\" title=\"fördjupning\">F</span>{}"
  ],
  "ak7-k4.html": [
-  "titel | Plugg till prov",
-  "titel | Problemlösning",
-  "titel | Procent",
-  "titel | {Procent}"
- ],
- "ak7/k4/d1-procent/index.html": [
-  "etikett | Byta form",
-  "etikett | Stöd:",
-  "namn | {}Byta form",
-  "rubrik | Procent",
-  "titel | Andel, del och hela med miniräknare",
   "titel | Andelen",
   "titel | Delen",
   "titel | Det hela",
   "titel | Förändring",
-  "titel | Kunskapsläge",
-  "titel | Procent och byta form",
-  "titel | Procentenheter och jämförelser",
-  "titel | Självskattning",
-  "titel | {}<span class=\"nf-chip soon\">Kommer senare</span>{}"
+  "titel | Grunder",
+  "titel | Plugg till prov",
+  "titel | Problemlösning",
+  "titel | Procentenheter",
+  "titel | {Procent}"
  ],
  "js/motor/blad/blad-k4-d1-procent.js": [
   "etikett | blå:",
@@ -3950,5 +3939,21 @@
   "rubrik | Vilket uttryck visar antalet stickor i figur n?",
   "rubrik | Välj rätt uttryck",
   "titel | Välja korrekt uttryck"
+ ],
+ "js/motor/blad/k4-avsnitt.js": [
+  "etikett | Byta form",
+  "etikett | Stöd:",
+  "namn | {}Byta form",
+  "titel | Andelen",
+  "titel | Delen",
+  "titel | Det hela",
+  "titel | Grunder",
+  "titel | Kunskapsläge",
+  "titel | Procent och byta form",
+  "titel | Självskattning",
+  "titel | {}Andelen",
+  "titel | {}Delen",
+  "titel | {}Det hela",
+  "titel | {}Grunder"
  ]
 }

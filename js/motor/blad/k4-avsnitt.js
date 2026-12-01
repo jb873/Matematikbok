@@ -1,0 +1,91 @@
+/* k4-avsnitt.js — PROCENT ÅK 7 I AVSNITT (Joachims beslut 2026-12-01; window.K4Avsnitt). Delkapitel 1 Procent delades
+   upp i fyra avsnitt, en momentsida per område: 1 Grunder (moment Procent och byta form), 2 Andelen, 3 Delen, 4 Det hela.
+   BARA OMSTRUKTURERING: bladen, testen, metodträningen och stöddokumentet är desamma som förut och kommer ur samma
+   datafiler (blad-k4-d1-*.js, blad-k4-stod.js). Uppgiftssidan är densamma för alla fyra: ak7/k4/d1-procent/uppgift.html
+   (?moment=, ?blad=, ?test=, ?stod= som förut), så varje gammal adress till ett blad, ett test eller stöddokumentet
+   fungerar som förut. ELEVERNAS RESULTAT FÖLJER MED utan migrering: spärrens nycklar (NivaRad, <prefix>_naddNiva<n>_<id>
+   ur bladfilernas MOMENT), mastery-loggen (k4-storen, samma noder) och metodträdets färg (lövens id, samma bank-id) och
+   inställning (prefKey) är oförändrade — ingen nyckel bygger på sidans adress.
+   AVSNITT: id → { titel, moment (id i uppgiftssidans MOMENTEN), data (bladfilen), gren (metodträdets kategori), test }.
+   Varje momentsida: <script>K4Avsnitt.montera('andelen')</script>. Uppgiftssidan läser avsnittAv(momentId) för Tillbaka.
+   Ingen nätväg. */
+(function(){
+'use strict';
+var UPPGIFT = '../d1-procent/uppgift.html';
+// ELEVTEXT som fält (elevtext-låset ser fältnamnen).
+var AVSNITT = {
+  grunder:   { titel: { titel: 'Grunder' }.titel, mappnamn: 'grunder', moment: 'byta', momentTitel: { titel: 'Procent och byta form' }.titel,
+               data: 'BLAD_K4_D1_PROCENT', gren: 'nf-k4d1-byta', test: 'test1' },
+  andelen:   { titel: { titel: 'Andelen' }.titel, mappnamn: 'andelen', moment: 'andelen', momentTitel: { titel: 'Andelen' }.titel,
+               data: 'BLAD_K4_D1_ANDELEN', gren: 'nf-k4d1-andelen', test: 'andelen1' },
+  delen:     { titel: { titel: 'Delen' }.titel, mappnamn: 'delen', moment: 'delen', momentTitel: { titel: 'Delen' }.titel,
+               data: 'BLAD_K4_D1_DELEN', gren: 'nf-k4d1-delen', test: 'delen1' },
+  hela:      { titel: { titel: 'Det hela' }.titel, mappnamn: 'det-hela', moment: 'hela', momentTitel: { titel: 'Det hela' }.titel,
+               data: 'BLAD_K4_D1_HELA', gren: 'nf-k4d1-hela', test: 'hela1' }
+};
+var STOD_TEXT = { nr: { etikett: 'Stöd:' }, namn: { etikett: 'Byta form' } };
+
+// Avsnittet för ett moment, ett test eller ett metodlöv (B1 … H7) — uppgiftssidans och drillens Tillbaka.
+function avsnittAv(o){
+  o = o || {};
+  var id = null;
+  Object.keys(AVSNITT).forEach(function(k){
+    var a = AVSNITT[k];
+    if((o.moment && a.moment === o.moment) || (o.test && a.test === o.test)) id = k;
+  });
+  if(!id && o.lov){ var f = { B: 'grunder', A: 'andelen', D: 'delen', H: 'hela' }[String(o.lov).charAt(0)]; if(f) id = f; }
+  return id ? AVSNITT[id] : null;
+}
+// Adressen till avsnittets momentsida, relativt en sida i ak7/k4/<mapp>/ (prefix = '../') eller roten ('ak7/k4/').
+function adress(a, prefix){ return (prefix == null ? '../' : prefix) + a.mappnamn + '/index.html'; }
+
+function montera(id){
+  var A = AVSNITT[id], M = window.Momentsida, el = M.el;
+  var TAX = (window.K4_TAXONOMI && window.K4_TAXONOMI.noder) || [];
+  var DATA = window[A.data];
+  if(window.Arbetsyta) window.Arbetsyta.retur();
+  /* METODTRÄNINGEN: avsnittets gren ur samma träd (blad-k4-d1-metod.js) — samma löv, bank-id och prefKey. */
+  var hela = window.BLAD_K4_D1_METOD ? window.BLAD_K4_D1_METOD.trad() : null, METOD = null;
+  if(hela){
+    METOD = {}; Object.keys(hela).forEach(function(k){ METOD[k] = hela[k]; });
+    METOD.kategorier = hela.kategorier.filter(function(k){ return k.id === A.gren; });
+    METOD.utfalld = [hela.rot.id, A.gren];
+  }
+  var TESTER = (window.BLAD_K4_D1_TEST ? window.BLAD_K4_D1_TEST.TESTER : []).filter(function(t){ return t.id === A.test; });
+  var m = { titel: A.momentTitel, ar: 7, roll: 'karna', id: A.moment, bladen: DATA ? DATA.MOMENT.blad : [],
+            niva: DATA ? { prefix: DATA.MOMENT.nivaPrefix, id: DATA.MOMENT.nivaId } : null };
+  var scen = document.getElementById('scen-moment');
+  function lank(q){ return UPPGIFT + '?' + q; }
+  function visaMoment(){
+    scen.innerHTML = '';
+    // Som förut: Uppgifter ÖPPEN, Föreläsningar "Kommer senare", Metodträning ihopfälld.
+    var S1 = M.sektion(scen, 'Uppgifter');
+    M.sektionKommer(scen, 'Föreläsningar');
+    var S3 = M.metodtraning(scen, METOD);
+    var l1 = el('div', 'nf-lista');
+    // STÖDDOKUMENTET "Byta form" (Joachim 2026-11-28): första raden i alla fyra områdena, aldrig låst.
+    var stod = el('a', 'nf-blad nf-stod-lank');
+    stod.href = lank('stod=byta-form' + (m.id !== 'byta' ? '&moment=' + m.id : ''));
+    stod.appendChild(el('span', 'nf-nr', STOD_TEXT.nr.etikett)); stod.appendChild(el('span', null, STOD_TEXT.namn.etikett));
+    l1.appendChild(stod);
+    // UPPGIFTER — ett blad per rad. SPÄRREN (NivaRad, §3): ett blad som inte är nått står med 🔒, utan länk.
+    m.bladen.forEach(function(b){
+      var oppet = !window.NivaRad || !m.niva || window.NivaRad.nadd(m.niva.prefix, m.niva.id, b.nr);
+      var a = el(oppet && !b.kommer ? 'a' : 'span', 'nf-blad' + (b.kommer ? ' is-kommer' : oppet ? '' : ' is-locked'));
+      if(oppet && !b.kommer) a.href = lank((m.id !== 'byta' ? 'moment=' + m.id + '&' : '') + 'blad=' + b.nr + 'A');
+      else a.setAttribute('aria-disabled', 'true');
+      a.appendChild(el('span', 'nf-nr', 'Blad ' + b.nr)); a.appendChild(el('span', null, b.titel + (oppet || b.kommer ? '' : ' 🔒')));
+      l1.appendChild(a);
+    });
+    S1.body.appendChild(l1);
+    S1.satt(true); if(S3) S3.satt(false);
+  }
+  M.montera({ vard: document.getElementById('navram'), rubrik: A.titel,
+    moment: [ { titel: M.horisont(m, TAX, 7) + m.titel, id: m.id, kommer: false, valj: visaMoment } ],
+    tester: TESTER, testAdress: UPPGIFT + '?test=',
+    mina: [ { titel: 'Kunskapsläge', sub: '', vy: 'mv-kunskapslage' },
+            { titel: 'Självskattning', sub: '', vy: 'mv-sjalvskattning' } ] });
+}
+
+window.K4Avsnitt = { AVSNITT: AVSNITT, avsnittAv: avsnittAv, adress: adress, montera: montera };
+})();

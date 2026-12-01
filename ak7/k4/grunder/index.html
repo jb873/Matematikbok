@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matematik · Procent · Grunder</title>
+<!-- MOMENTSIDAN för kapitel 4 Procent, avsnitt 1 Grunder (åk 7) — Joachims beslut 2026-12-01: delkapitel 1 Procent
+     delat i avsnitt, en momentsida per område. Byggd som delkapitel 1 (KONVENTIONER "Arbetssidan"); innehållet, bladen,
+     testet, metodträningens gren och stöddokumentet är desamma (js/motor/blad/k4-avsnitt.js). Skalet:
+     js/motor/arbetsyta/momentsida.js. -->
+<link rel="stylesheet" href="../../../fonts/fonts.css">
+<link rel="stylesheet" href="../../../js/motor/blad/ak7-delkapitel-kanon.css">
+<link rel="stylesheet" href="../../../js/motor/navram/navram.css">
+<link rel="stylesheet" href="../../../js/motor/arbetsyta/momentsida.css">
+<style>
+:root{
+  --ink:#12110f; --ink-soft:#3d3630; --ink-faint:#7a6e65;
+  --paper:#f6f1e8; --paper-lt:#faf7f1; --paper-dk:#ede6d6;
+  --navy:#0f1e2e; --navy-mid:#1a3045;
+  --gold:#9a7228; --gold-lt:#c49a40;
+  --blue:#1b4b8a; --blue-lt:#2560a8;
+  --green:#2d6a4f;
+  --serif:'Cormorant Garamond', Georgia, serif;
+  --cinzel:'Cinzel', 'Times New Roman', serif;
+  --body:'Source Serif 4', Georgia, serif;
+}
+/* Momentsidans formgivning (skalet): js/motor/arbetsyta/momentsida.css. */
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="nav-brand">Matematik<span class="nav-sep">·</span><span>Åk 7</span></div>
+  <div class="nav-crumbs">
+    <a href="../../../index.html">Matematikbok</a>
+    <span class="crumb-sep">›</span>
+    <a href="../../../ak7.html">Årskurs 7</a>
+    <span class="crumb-sep">›</span>
+    <a href="../../../ak7-k4.html">Kapitel 4</a>
+    <span class="crumb-sep">›</span>
+    <span class="crumb-current">Grunder</span>
+  </div>
+</nav>
+
+<div class="nf-topp"><a class="nf-tillbaka" id="nf-tillbaka" href="../../../ak7-k4.html">← Tillbaka</a></div>
+<header class="nf-huvud">
+  <span class="nf-kapitel">Procent</span>
+  <h1>Grunder</h1>
+</header>
+
+<div id="navram"></div>
+
+<!-- Vyerna byggs här och flyttas in i ramens ytor (samma mönster som referenssidan). Mina kunskaper: kapitel 4:s
+     kunskapslägessida (karta och självskattning), som kapitel 3:s momentsidor. -->
+<div id="scener" hidden>
+  <div class="nr-scen" id="scen-moment"></div>
+  <div class="nr-mview is-on" id="mv-kunskapslage">
+    <iframe class="nr-karta-frame" id="karta-frame" title="Kunskapsläge" loading="lazy"
+            src="../kunskapslage/index.html?embed=1"></iframe>
+  </div>
+  <div class="nr-mview" id="mv-sjalvskattning">
+    <iframe class="nr-karta-frame" id="sjalv-frame" title="Självskattning" loading="lazy"
+            src="../kunskapslage/index.html?embed=1&amp;tab=sjalv"></iframe>
+  </div>
+</div>
+
+<footer>
+  <div>Digitalt läromedel i matematik</div>
+  <span>Procent</span>
+</footer>
+
+<script src="../../../js/data/k4-taxonomi.js"></script>
+<script src="../../../js/motor/figur/svg-andel.js"></script>
+<script src="../../../js/motor/figur/svg-tallinje.js"></script>
+<script src="../../../js/motor/blad/blad-k4-d1-procent.js"></script>
+<script src="../../../js/motor/blad/blad-k4-d1-test.js"></script>
+<script src="../../../js/motor/blad/blad-k4-d1-andelen.js"></script>
+<script src="../../../js/motor/blad/blad-k4-d1-delen.js"></script>
+<script src="../../../js/motor/blad/blad-k4-d1-hela.js"></script>
+<script src="../../../js/motor/blad/blad-k4-d1-metod.js"></script>
+<script src="../../../js/motor/blad/nivarad.js"></script>
+<script src="../../../js/motor/navram/navram.js"></script>
+<script src="../../../js/motor/arbetsyta/arbetsyta.js"></script>
+<script src="../../../js/motor/arbetsyta/momentsida.js"></script>
+<script src="../../../js/motor/blad/k4-avsnitt.js"></script>
+<script>
+/* AVSNITT 1 GRUNDER (Joachim 2026-12-01): momentet, bladen, testet, metodträningens gren och
+   stöddokumentet ur js/motor/blad/k4-avsnitt.js. */
+K4Avsnitt.montera('grunder');
+</script>
+<script src="../../../js/elevfeedback.js" defer></script>
+</body>
+</html>
