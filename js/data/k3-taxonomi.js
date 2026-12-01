@@ -87,14 +87,14 @@ window.K3_TAXONOMI = {
       "visning": { "utbudslista": ["k3d1","alg1"], "grupp": "Algebraiska uttryck", "gruppordning": 0, "radordning": 2, "titel": "Beräkna med uttryck", "etikett": "räkna", "formagaKey": "rakna", "niva": null }
     },
 
-    /* ═══════════════ Del 2 · Mönster (kommer senare) ═══════════════
+    /* ═══════════════ Del 2 · Mönster (implemented sedan 2026-12-01: lövet Hitta differensen syns) ═══════════════
        Öva-mer-området 'monster' finns men alla grupper implemented:false (ak7-k3-ram.html:216-224).
        En oanvänd talföljds-renderare finns i blad-k3-d7.js:209 (utan data). Alla generator:null. */
     {
       "id": "alg-monster", "namn": "Mönster", "parent": null, "niva": "omrade",
       "arskursRelevans": { "ak7": "mal" }, "roll": "karna", "formaga": null, "generator": null,
       "begrepp": "Fortsätta talföljder, välja och skapa uttryck för mönster, och räkna med dem.",
-      "grupp": "algebra", "implemented": false
+      "grupp": "algebra", "implemented": true
     },
     {
       "id": "alg-talfoljd", "namn": "Fortsätta talföljd", "parent": "alg-monster", "niva": "deldoman",
@@ -107,6 +107,20 @@ window.K3_TAXONOMI = {
       "arskursRelevans": { "ak7": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RESONERA", "generator": null,
       "begrepp": "Hitta mönstret och skriv de tre nästa talen i följden.",
       "visning": { "utbudslista": "k3d2", "kommer": true }
+    },
+    /* HITTA DIFFERENSEN (Joachim 2026-12-01): Mönster steg 2 (blad-k3-d2-differensen.js) loggar hit. Lövet syns i
+       kunskapsläget och självskattningen; drillen finns inte än (drillKommer: kortet i navet är dämpat). */
+    {
+      "id": "alg-differens", "namn": "Hitta differensen", "parent": "alg-monster", "niva": "deldoman",
+      "arskursRelevans": { "ak7": "mal" }, "roll": "karna", "formaga": null, "generator": null,
+      "begrepp": "Hitta differensen i en talföljd eller mellan figurer.",
+      "visning": null
+    },
+    {
+      "id": "alg-differens:resonera", "namn": "Hitta differensen", "parent": "alg-differens", "niva": "lovnod",
+      "arskursRelevans": { "ak7": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RESONERA", "generator": null,
+      "begrepp": "Hitta differensen i en talföljd eller mellan figurer.",
+      "visning": { "utbudslista": "k3d2", "drillKommer": true }
     },
     {
       "id": "alg-monster-uttryck", "namn": "Välja och skapa uttryck", "parent": "alg-monster", "niva": "deldoman",

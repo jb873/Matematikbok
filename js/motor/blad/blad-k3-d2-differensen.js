@@ -8,16 +8,15 @@
    mening med rad.tabb ("8   11   14   17   Differensen är ▢"), i alternativ och para ihop ett tabbtecken mellan talen.
    Befintliga svarsformat: rutor (talföljdsraden), lucka i mening, flerval (valrutan), figurerna ur svg-monster.js.
    En fortsättningsrad (rad.forts) hör till deluppgiften före och tar ingen egen bokstav (Blad 2 nr 7: "Differens:").
-   MASTERY: k3-taxonomin har inget löv för differensen (alg-talfoljd:resonera är "Fortsätta talföljd"). Bladen loggar
-   därför inte än (loggarEj med skälet); noden föreslås i rapporten (Joachim 2026-11-30: "låt loggningen vänta").
+   MASTERY: alg-differens:resonera ("Hitta differensen", k3-taxonomin, Joachim 2026-12-01), k3-storen.
    Spärren: NivaRad — Blad 1 och 2 alltid öppna, Blad 3 vid 80 % rätta rutor på Blad 2A eller 2B.
    Ingen nätväg. */
 (function(){
 'use strict';
-var VANTAR = 'väntar på ett löv för differensen i k3-taxonomin (förslag i rapporten 2026-11-30)';
+var NOD = 'alg-differens:resonera';
 function M(){ return window.SvgMonster; }
 function g(rubrik, rader, meningar){
-  var gr = { rubrik: rubrik, loggarEj: VANTAR, rader: rader };
+  var gr = { rubrik: rubrik, logg: NOD, loggStore: 'k3', rader: rader };
   if(meningar) gr.meningar = meningar;
   return gr;
 }

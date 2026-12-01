@@ -13,13 +13,17 @@ Varje punkt säger vad som brister, var det mättes och när.
   med procent delkapitel 2 Problemlösning (momentsidan och uppgiftssidan) varje brott omfattar 7 sidor i stället för 5. 2026-11-29:
   samma 13, nu 10 sidor per brott (Mönster k3 d2 och Plugg till prov k4 d3 i nytt format tillkom).
 
+- [ ] **Koppling-grinden är röd med 1 brott: `alg-forenkla-parentes:problem` (k3 d3).** visning.formagaKey
+  «problemlosning» ≠ id-suffix «problem», så kortet i navet öppnar ingen drill. Samma brott på HEAD d559c02, före
+  2026-12-01 års ändringar. Mätt 2026-12-01 (`verktyg/koppling-grind.js`).
+
 ## Sidorna
 
-- [ ] **Mönster steg 2 "Hitta differensen" loggar inte än: k3-taxonomin har inget löv för differensen (2026-11-30).**
-  Bladen (`blad-k3-d2-differensen.js`) är byggda med `loggarEj` och skälet i datan. Förslag: ett nytt löv under
-  "Mönster" (`alg-monster`), deldomänen `alg-differens` "Hitta differensen" med lövet `alg-differens:resonera`
-  ("Hitta differensen i en talföljd eller mellan figurer", förmåga RESONERA, åk 7 mål, k3d2), mellan "Fortsätta
-  talföljd" och "Välja och skapa uttryck". Steg 3 loggar till "Välja och skapa uttryck" (`alg-monster-uttryck:kommunikation`).
+- [ ] **Mönster i kunskapsläget: två byggda löv står som "KOMMER" (2026-12-01).** Området Mönster är byggt
+  (`implemented: true`) sedan lövet "Hitta differensen" kom till (Joachim 2026-12-01). "Fortsätta talföljd"
+  (`alg-talfoljd:resonera`, steg 1) och "Välja och skapa uttryck" (`alg-monster-uttryck:kommunikation`, steg 3) loggar
+  från bladen men är märkta `visning.kommer`, så kartan visar dem som KOMMER och självskattningen visar dem inte.
+  Fråga till Joachim: ska de visas som "Hitta differensen" (med `drillKommer`, kortet i navet dämpat tills drillen finns)?
 - [x] **Talföljder med kommatecken på andra sidor — BESLUT (Joachim 2026-11-30): byggs om när sidan uppdateras, inte
   nu (samma princip som valrutorna).** Regeln "Talföljder: utan kommatecken, med ett fast mellanrum" (KONVENTIONER §3)
   gäller Mönster i dag. Talföljdsraden med kommatecken står kvar med tal i `blad-k1-d1.js` och `blad-k1-d3.js` (med
