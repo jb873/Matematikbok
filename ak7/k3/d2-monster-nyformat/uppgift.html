@@ -82,6 +82,7 @@
 <script src="../../../js/motor/blad/blad-k3-d2-fortsatta.js"></script>
 <script src="../../../js/motor/blad/blad-k3-d2-differensen.js"></script>
 <script src="../../../js/motor/blad/blad-k3-d2-valja.js"></script>
+<script src="../../../js/motor/blad/blad-k3-d2-skapa.js"></script>
 <script src="../../../js/motor/blad/nivarad.js"></script>
 <script src="../../../js/data/forelasningar.js"></script>
 <script src="../../../js/motor/arbetsyta/arbetsyta.js"></script>
@@ -93,7 +94,8 @@
 (function(){
   var AY = window.Arbetsyta;
   var q = AY.retur();
-  var MOMENTEN = { fortsatta: window.BLAD_K3_D2_FORTSATTA, differensen: window.BLAD_K3_D2_DIFFERENSEN, valja: window.BLAD_K3_D2_VALJA };
+  var MOMENTEN = { fortsatta: window.BLAD_K3_D2_FORTSATTA, differensen: window.BLAD_K3_D2_DIFFERENSEN, valja: window.BLAD_K3_D2_VALJA,
+                   skapa: window.BLAD_K3_D2_SKAPA };
   var momentId = MOMENTEN[q.get('moment')] ? q.get('moment') : 'fortsatta', DATA = MOMENTEN[momentId];
   // Tillbaka utan ?retur=: till momentsidan med DETTA moment öppet.
   if(!q.get('retur')) document.getElementById('nf-tillbaka').href = 'index.html?moment=' + momentId;

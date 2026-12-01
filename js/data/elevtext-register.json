@@ -3612,8 +3612,7 @@
   "titel | Skapa uttryck",
   "titel | Välja korrekt uttryck",
   "titel | {}<span class=\"nf-chip soon\">Kommer senare</span>{}",
-  "titel | {}Räkna med uttryck",
-  "titel | {}Skapa uttryck"
+  "titel | {}Räkna med uttryck"
  ],
  "js/motor/blad/blad-k3-d2-fortsatta.js": [
   "fraga | Börja på 0,5. Öka med 0,25 varje gång.",
@@ -3955,5 +3954,33 @@
   "titel | {}Delen",
   "titel | {}Det hela",
   "titel | {}Grunder"
+ ],
+ "js/motor/blad/blad-k3-d2-skapa.js": [
+  "fraga | Lina: 2n + 2\\tKim: 2 + 2n",
+  "fraga | Lina: 2n − 1\\tKim: −1 + 2n",
+  "fraga | Lina: 3n\\tKim: 2n + 1",
+  "fraga | Lina: 5n\\tKim: 4n + 1",
+  "fraga | Lina: 6n − 1\\tKim: 5n + 1",
+  "fraga | Lina: n + 4\\tKim: 4n",
+  "intro | Skriv uttrycket. n är talets eller figurens nummer.",
+  "rubrik | Blandat",
+  "rubrik | Differensen och tal nummer 0",
+  "rubrik | Ella skriver uttrycket 7n + 61 för talföljden 54\\t47\\t40\\t33. n är talets nummer. Vilket uttryck är rätt?",
+  "rubrik | Elsa skriver att antalet lavendelplantor i figur n är 4n + 6, eftersom figur 1 har 6 lavendelplantor. Skriv rätt uttryck.",
+  "rubrik | Emil skriver att antalet platser i figur n är 6n + 8, eftersom figur 1 har 8 platser. Skriv rätt uttryck.",
+  "rubrik | Figurserier",
+  "rubrik | Hugo skriver uttrycket 6n + 52 för talföljden 46\\t40\\t34\\t28. n är talets nummer. Vilket uttryck är rätt?",
+  "rubrik | I en talföljd är det andra talet 30 och det tredje talet 26. Talföljden fortsätter på samma sätt. Skriv uttrycket. n är talets nummer.",
+  "rubrik | I en talföljd är det andra talet 37 och det tredje talet 32. Talföljden fortsätter på samma sätt. Skriv uttrycket. n är talets nummer.",
+  "rubrik | I ett mönster ökar antalet lika mycket i varje ny figur. Figur 3 har 32 och figur 4 har 36. Skriv uttrycket för figur n.",
+  "rubrik | I ett mönster ökar antalet lika mycket i varje ny figur. Figur 3 har 35 och figur 4 har 41. Skriv uttrycket för figur n.",
+  "rubrik | Jämför med det första talet",
+  "rubrik | Liam skriver uttrycket n + 6 för talföljden 22\\t28\\t34\\t40. n är talets nummer. Vilket uttryck är rätt?",
+  "rubrik | Lina och Kim skriver uttryck för samma figur. Vem har rätt?",
+  "rubrik | Moa skriver uttrycket n + 5 för talföljden 20\\t25\\t30\\t35. n är talets nummer. Vilket uttryck är rätt?",
+  "rubrik | Skriv uttrycket",
+  "rubrik | Vilket uttryck passar talföljden 26\\t23\\t20\\t17?",
+  "rubrik | Vilket uttryck passar talföljden 31\\t27\\t23\\t19?",
+  "titel | Skapa uttryck"
  ]
 }

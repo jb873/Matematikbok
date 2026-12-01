@@ -915,7 +915,9 @@ function bladBokstaver(blad){
   function ta(t){ (String(t == null ? '' : t).match(/[a-zåäö]/g) || []).forEach(function(c){ if(ut.indexOf(c) < 0) ut.push(c); }); }
   ((blad && blad.grupper) || []).forEach(function(gr){ (gr.rader || []).forEach(function(r){
     if(KLICK[r.typ]) return;
-    ta(r.vars); ta(r.svar); (r.accept || []).forEach(ta); (r.facit || []).forEach(ta);
+    // Svaret kan vara en lista med en uttrycksruta som lucka ({ uttryck }, 2026-12-01): uttryckets bokstäver.
+    ta(r.vars); [].concat(r.svar == null ? [] : r.svar).forEach(function(x){ ta(x && typeof x === 'object' ? x.uttryck : x); });
+    (r.accept || []).forEach(ta); (r.facit || []).forEach(ta);
     (r.enhetsbyte || []).forEach(ta);   // stegradens enhetsbyte: enheternas bokstäver (m, k för m och km)
     (r.rutor || []).forEach(function(x){ ta(x.svar); (x.accept || []).forEach(ta); });
   }); });
@@ -2221,7 +2223,11 @@ function bladHTML(blad){
            fasta mellanrum och minus blir − (matteUt); rutans facit visas som talet står ("−3", "0,4": data-foljd).
            Rättningen som förut (data-svar). Utan rad.tabb som förut. */
         var _lut = rad.tabb ? matteUt : function(x){ return x; };
-        if(rad.fraga) html = fragaPaRaden(html, bokstav, brakUt(rad.fraga));
+        /* UTTRYCKSRUTAN SOM LUCKA (TILLÄGG Joachim 2026-12-01, Mönster steg 4): en lucka vars svar är { uttryck, accept? }
+           är bladkärnans uttrycksruta (data-uttryck, variabeln rad.vars): "Differensen är ▢. Tal nummer 0 är ▢. Uttrycket
+           är ▢". Rättningen är uttrycksrutans (KONVENTIONER fall 2 när facit har bokstäver). Med rad.tabb står frågan
+           (talföljden på raden ovanför) också med talföljdens mellanrum. Utan dem som förut. */
+        if(rad.fraga) html = fragaPaRaden(html, bokstav, rad.tabb ? matteUt(rad.fraga) : brakUt(rad.fraga));
         /* LUCKAN I EN TÄLJARE (tillägg 2026-11-24, metodträningens R2 nr 5 "[□ | 4] + 3 = 8"): direkt efter luckan
            "/<tal>" → luckan står som täljare i ett staplat bråk med talet som nämnare (K-H). Annars som förut. */
         bitar.forEach(function(b, bi){
@@ -2230,9 +2236,16 @@ function bladHTML(blad){
           if(b !== '') html += '<span class="ovn-text ovn-num">' + _lut(b) + '</span>';
           if(bi < bitar.length - 1){
             var _lsvar = _lsv[Math.min(bi, _lsv.length - 1)];
-            var _lin = '<input class="ovn-in lucka" data-svar="' + _lsvar + '"'
-              + (rad.tabb ? ' data-foljd="1" data-visa="' + foljdTal(_lsvar) + '"' : '') + ' inputmode="decimal" autocomplete="off">';
+            var _lin = _lsvar && typeof _lsvar === 'object' && _lsvar.uttryck != null
+              ? uttrycksRuta(_lsvar.uttryck, _lsvar.accept || [_lsvar.uttryck], rad.vars || 'n', false, 'lucka')
+              : '<input class="ovn-in lucka" data-svar="' + _lsvar + '"'
+                + (rad.tabb ? ' data-foljd="1" data-visa="' + foljdTal(_lsvar) + '"' : '') + ' inputmode="decimal" autocomplete="off">';
             var _nast = /^\/(\d+)/.exec(bitar[bi + 1] || '');
+            /* SKILJETECKNET STANNAR VID RUTAN (rad.tabb, 2026-12-01): "Differensen är ▢. Tal nummer 0 är ▢." — punkten eller
+               kommat direkt efter rutan står i samma omslutning som rutan, så att raden aldrig bryts mellan dem. */
+            var _skilje = !_nast && rad.tabb ? /^[.,:;!?]/.exec(bitar[bi + 1] || '') : null;
+            if(_skilje){ bitar[bi + 1] = bitar[bi + 1].slice(1); _lin = '<span class="ovn-lucka-hop" style="display:inline-flex;align-items:center;white-space:nowrap;">'
+              + _lin + '<span class="ovn-text ovn-num">' + _skilje[0] + '</span></span>'; }
             html += _nast ? '<span class="ovn-brak ovn-lucka-brak"><span class="ovn-brak-taljare">' + _lin
               + '</span><span class="ovn-brak-strecket"></span><span class="ovn-brak-namnare">' + _nast[1] + '</span></span>' : _lin;
           }
