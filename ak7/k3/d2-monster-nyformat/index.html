@@ -73,6 +73,7 @@
 <script src="../../../js/motor/blad/blad-k3-d2-differensen.js"></script>
 <script src="../../../js/motor/blad/blad-k3-d2-valja.js"></script>
 <script src="../../../js/motor/blad/blad-k3-d2-skapa.js"></script>
+<script src="../../../js/motor/blad/blad-k3-d2-rakna.js"></script>
 <script src="../../../js/motor/blad/nivarad.js"></script>
 <script src="../../../js/motor/navram/navram.js"></script>
 <script src="../../../js/motor/arbetsyta/arbetsyta.js"></script>
@@ -86,23 +87,24 @@ var M = window.Momentsida, el = M.el;
 var TAX = (window.K3_TAXONOMI && window.K3_TAXONOMI.noder) || [];
 var ELEVENS_AR = 7;
 var FORTSATTA = window.BLAD_K3_D2_FORTSATTA, DIFFERENSEN = window.BLAD_K3_D2_DIFFERENSEN, VALJA = window.BLAD_K3_D2_VALJA,
-    SKAPA = window.BLAD_K3_D2_SKAPA;
+    SKAPA = window.BLAD_K3_D2_SKAPA, RAKNA = window.BLAD_K3_D2_RAKNA;
 // Ett moment med blad: bladen och spärrens nyckel ur momentets datafil.
 function medBlad(D){ return D ? { bladen: D.MOMENT.blad, niva: { prefix: D.MOMENT.nivaPrefix, id: D.MOMENT.nivaId } } : { bladen: [], kommer: true }; }
 function momentAv(id, titel, D){ var m = { id: id, titel: titel, ar: 7, roll: 'karna' }, b = medBlad(D); for(var k in b) m[k] = b[k]; return m; }
 if(window.Arbetsyta) window.Arbetsyta.retur();
 
 /* ── MOMENTEN (Joachim 2026-11-29): fem moment, märket 7 på alla. Moment 1 Fortsätta talföljder (steg 1), moment 2 Hitta
-   differensen (steg 2) och moment 3 Välja korrekt uttryck (steg 3, öppna sedan 2026-11-30) och moment 4 Skapa uttryck
-   (steg 4, öppet sedan 2026-12-01) har Blad 1–3 i A och B (doc/innehall/k3-d2-monster-steg1/2/3/4.md och -B.md);
-   moment 5 står som "Kommer senare". Spärren (NivaRad, §3),
+   differensen (steg 2) och moment 3 Välja korrekt uttryck (steg 3, öppna sedan 2026-11-30), moment 4 Skapa uttryck
+   (steg 4, 2026-12-01) och moment 5 Räkna med uttryck (steg 5, 2026-12-02) har Blad 1–3 i A och B
+   (doc/innehall/k3-d2-monster-steg1–5.md och -B.md). Föreläsningar, Metodträning, Dagens träning och Test står som
+   "Kommer senare" tills de är beslutade. Spärren (NivaRad, §3),
    per moment: Blad 1 och 2 alltid öppna, Blad 3 vid 80 % på bladet före. ── */
 var MOMENT = [
   momentAv('fortsatta', { titel: 'Fortsätta talföljder' }.titel, FORTSATTA),
   momentAv('differensen', { titel: 'Hitta differensen' }.titel, DIFFERENSEN),
   momentAv('valja', { titel: 'Välja korrekt uttryck' }.titel, VALJA),
   momentAv('skapa', { titel: 'Skapa uttryck' }.titel, SKAPA),
-  { id: 'rakna', titel: { titel: 'Räkna med uttryck' }.titel, ar: 7, roll: 'karna', bladen: [], kommer: true }
+  momentAv('rakna', { titel: 'Räkna med uttryck' }.titel, RAKNA)
 ];
 
 var scen = document.getElementById('scen-moment');

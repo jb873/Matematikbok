@@ -111,8 +111,8 @@ window.K3_TAXONOMI = {
     /* HITTA DIFFERENSEN (Joachim 2026-12-01): Mönster steg 2 (blad-k3-d2-differensen.js) loggar hit. Lövet syns i
        kunskapsläget och självskattningen; drillen finns inte än (drillKommer: kortet i navet är dämpat).
        BYGGDA LÖV VISAS SOM BYGGDA (Joachim 2026-12-01): ett löv som bladen loggar till har drillKommer, inte kommer —
-       Fortsätta talföljd (steg 1), Hitta differensen (steg 2), Välja och skapa uttryck (steg 3 och 4). Räkna med
-       uttryck ur mönster står som kommer tills steg 5 är byggt. */
+       Fortsätta talföljd (steg 1), Hitta differensen (steg 2), Välja och skapa uttryck (steg 3 och 4), Räkna med
+       uttryck ur mönster (steg 5, 2026-12-02). */
     {
       "id": "alg-differens", "namn": "Hitta differensen", "parent": "alg-monster", "niva": "deldoman",
       "arskursRelevans": { "ak7": "mal" }, "roll": "karna", "formaga": null, "generator": null,
@@ -147,7 +147,7 @@ window.K3_TAXONOMI = {
       "id": "alg-monster-rakna:rakna", "namn": "Räkna med uttryck ur mönster", "parent": "alg-monster-rakna", "niva": "lovnod",
       "arskursRelevans": { "ak7": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
       "begrepp": "Räkna ut en term längre fram med mönstrets uttryck.",
-      "visning": { "utbudslista": "k3d2", "kommer": true }
+      "visning": { "utbudslista": "k3d2", "drillKommer": true }
     },
 
     /* ═══════════════ Del 3 · Förenkla uttryck (sida kommer; MOTOR finns) ═══════════════

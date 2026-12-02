@@ -20,10 +20,6 @@ Varje punkt säger vad som brister, var det mättes och när.
 
 ## Sidorna
 
-- [ ] **Mönster steg 5 väntar på den kontrollräknade filen (2026-12-01).** I Hämtade filer finns bara mönsterchattens
-  utkast `monster-steg5.md` och `monster-steg5-B.md`, inte `k3-d2-monster-steg5.md` och `-steg5-B.md` med rubrikkommentar
-  och PLACERING, och ordern för steg 5 finns inte i Codes session. "Räkna med uttryck ur mönster" står som KOMMER tills
-  steg 5 är byggt (Joachim 2026-12-01).
 - [x] **Talföljder med kommatecken på andra sidor — BESLUT (Joachim 2026-11-30): byggs om när sidan uppdateras, inte
   nu (samma princip som valrutorna).** Regeln "Talföljder: utan kommatecken, med ett fast mellanrum" (KONVENTIONER §3)
   gäller Mönster i dag. Talföljdsraden med kommatecken står kvar med tal i `blad-k1-d1.js` och `blad-k1-d3.js` (med
