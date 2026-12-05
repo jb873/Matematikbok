@@ -191,6 +191,10 @@ Varje punkt säger vad som brister, var det mättes och när.
 - [ ] **F-momentet har ingen metodträning** ("Kommer senare" på avsnittets sida och på åttans moment 3).
 - [ ] **Raden loggar ett försök** (`loggRad`), som procentraden i blad 1.2, inte en evidens per ruta som Andelens rad
   i sjuans moment. Joachims val om det ska vara annorlunda.
+- [ ] **Raden bryts när två besked står i den.** Vid 1366×768 med "Nästan – avrunda först i sista steget" efter både
+  decimal- och procentrutan hamnar procentrutan på nästa rad, med "=" kvar på den första. Utan besked håller raden.
+  Beskeden är motorns och de står likadant i blad 1.2. Där är det inte mätt. Ändras motorn syns det på fler sidor, så
+  det kräver en egen order.
 
 ## Äldre kö (Joachim 2026-11-10/11: "Behåll i kön och gör inte nu")
 
