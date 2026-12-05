@@ -33,11 +33,16 @@ const args = process.argv.slice(2);
 const BARA = (i => i >= 0 ? args[i + 1] : null)(args.indexOf('--sida'));
 const fileUrl = p => 'file:///' + p.replace(/\\/g, '/').replace(/ /g, '%20');
 
-// Kapitelsidorna: en sida per kapitel, den som listar delkapitlen.
-const SIDOR = [
-  'ak7-k1.html', 'ak7-k2.html', 'ak7-k3.html', 'ak7-k4.html',
-  'ak8/k1/index.html', 'ak8/k2/index.html', 'ak9/k1/index.html'
-];
+// Kapitelsidorna: en sida per kapitel, den som listar delkapitlen. UPPTÄCKTA, inte handskrivna (2026-12-04, sidlist-
+// grindens "egen lista"): sjuans ak7-kN.html i roten, och åttans och nians akN/kM/index.html som monterar Kapitelsida.
+const SIDOR = fs.readdirSync(ROOT).filter(f => /^ak7-k\d+\.html$/.test(f)).sort()
+  .concat(['ak8', 'ak9'].reduce((ut, ar) => {
+    const d = path.join(ROOT, ar);
+    if(!fs.existsSync(d)) return ut;
+    return ut.concat(fs.readdirSync(d).filter(k => /^k\d+$/.test(k)).sort((a, b) => +a.slice(1) - +b.slice(1))
+      .map(k => ar + '/' + k + '/index.html')
+      .filter(p => fs.existsSync(path.join(ROOT, p)) && /Kapitelsida\.montera/.test(fs.readFileSync(path.join(ROOT, p), 'utf8'))));
+  }, []));
 // Kapiteldata som inte får bära ett handsatt status-fält.
 const DATA = ['js/data/ak8-k1-bok.js', 'js/data/ak9-k1-bok.js'].concat(SIDOR);
 

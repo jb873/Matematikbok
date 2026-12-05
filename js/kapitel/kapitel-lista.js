@@ -89,8 +89,10 @@ function montera(cfg){
   var tax = (typeof cfg.taxonomi === 'function') ? cfg.taxonomi() : cfg.taxonomi;
   /* F-AVSNITT UTAN INNEHÅLL VISAS INTE (Joachims beslut 2026-12-01, KONVENTIONER "Avsnitt märkta F"): ett avsnitt med
      innehåll som är kärna en senare årskurs (f: true) står i kapitlets struktur men ritas först när det har en fil —
-     inget "Kommer senare" för det. Alla andra platser som förut. */
-  (cfg.delkapitel || []).forEach(function(d){ if(d.f && !d.fil) return; grid.appendChild(kort(d, tax)); });
+     inget "Kommer senare" för det. MOMENT SOM VISAS NÄR DE HAR INNEHÅLL (visasMedFil: true, Joachim 2026-12-04, åttans
+     kapitel 3 Procent): samma regel för ett moment som inte är F — det står i strukturen och ritas först med en fil.
+     Alla andra platser som förut. */
+  (cfg.delkapitel || []).forEach(function(d){ if((d.f || d.visasMedFil) && !d.fil) return; grid.appendChild(kort(d, tax)); });
 }
 
 window.KapitelLista = { montera: montera, noderFor: noderFor };

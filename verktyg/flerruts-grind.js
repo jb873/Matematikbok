@@ -335,6 +335,9 @@ const PROBE7 = `(function(){
       else if(d.prioled !== undefined){ ratt = d.visa; felv = ratt + ' + 1'; }
       else if(d.brakdel !== undefined){ ratt = String(d.visa).split('/')[d.brakdel === 't' ? 0 : 1]; felv = plus1(ratt); }
       else if(d.tlsvar !== undefined){ ratt = String(d.tlsvar).replace('.', ','); felv = plus1(ratt); }
+      /* AVRUNDADE SVAR (2026-12-04, KONVENTIONER §3): en ruta med data-decimaler godtar bara facit med exakt
+         antal decimaler, nolla på slutet med ("30,0"). data-svar är talet (30), facit i rätt form är data-visa. */
+      else if(d.decimaler !== undefined){ ratt = d.visa; felv = plus1(ratt); }
       else { ratt = d.svar; felv = plus1(ratt); }
       inp.value = sist ? ratt : felv;   // fel värde i alla utom sista
       ev(inp, 'input'); }); });
@@ -420,7 +423,8 @@ const PROBE7 = `(function(){
 })()`;
 const BLADSIDOR = Sidor.alla();   // sanningsmängden ur verktyg/sidor.js (V9)
 const SIDOR8 = BLADSIDOR.filter(p => p.indexOf('ak8/k1/') === 0).map(p => [p, PROBE8]);
-const SIDOR7 = BLADSIDOR.filter(p => /^(ak7|ak8\/k2)\//.test(p)).map(p => [p, PROBE7]);
+/* ÅTTANS PROCENT (k3, 2026-12-04) går på sjuans kärna i nytt format, som sjuans k4 — samma prob. */
+const SIDOR7 = BLADSIDOR.filter(p => /^(ak7|ak8\/k[23])\//.test(p)).map(p => [p, PROBE7]);
 /* Gamla d5-sidan (ak7/k3/d5-problemlosning) mättes förut med PROBE_D5. Den är en olänkad gammal sida och mäts inte
    av grindarna (KONVENTIONER, Joachim 2026-11-26; Sidor.GAMLA). PROBE_D5 står kvar men används inte. */
 if(Sidor.lista(args, SIDOR8.concat(SIDOR7).map(x => x[0]))) process.exit(0);

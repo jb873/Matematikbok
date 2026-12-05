@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matematik · Åk 8 · Kapitel 3 · Procent</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../js/kapitel/navsida.css">
+<link rel="stylesheet" href="../../js/fot/kapitel-fot.css">
+</head>
+<body>
+
+<script src="../../js/kapitel/kapitel-lista.js"></script>
+<script src="../../js/kapitel/kapitelsida.js"></script>
+<script src="../../js/fot/kapitel-fot.js"></script>
+<script>
+// ÅTTANS KAPITEL 3 PROCENT — kapitelsidan som DATA på den delade renderaren, i nytt format som sjuans kapitel 4
+// (ak7-k4.html; Joachim 2026-12-04). Momenten ur planen (doc/innehall/procent-ak8-plan-v2.md), i planens ordning.
+// MOMENT 1 OCH 2 VISAS NU (moment 1 sedan 2026-12-04: Byta form och blad 1.1–1.2 i kapitel 1): ett moment utan innehåll står i kapitlets struktur men ritas först när det har en fil
+// (visasMedFil, kapitel-lista.js) — som sjuans F-avsnitt 5–6, inget "Kommer senare" för hela moment. Moment 3–5 blir
+// sjuans sidor (F-momentet i avsnitten Andelen, Delen och Det hela, avsnitt 5 och 6) och får sin fil när de finns.
+// Statusen härleds ur fil; inget status-fält. Korten saknar undertext tills Joachim har skrivit den.
+// Foten som sjuans kapitel 4: Kunskapsläge till kartan och Självskattning till dess flik på åttans kunskapslägessida
+// (ak8/k3/kunskapslage).
+// ELEVTEXT som fält (elevtext-låset ser fältnamnen). Momentens namn ur planen.
+Kapitelsida.montera({
+  arskurs: 8,
+  kapitel: 3,
+  bas: '../../',
+  arskursSida: '../index.html',
+  titel: '{Procent}',
+  ingress: 'Välj ett delkapitel för att komma till dess föreläsningar och övningar.',
+  delkapitel: [
+    { nr: 1, titel: 'Grundläggande färdigheter', fil: 'd1-grundlaggande/index.html', typ: 'avsnitt' },
+    { nr: 2, titel: 'Repetition från åk 7', fil: 'd2-repetition/index.html', typ: 'avsnitt' },
+    { nr: 3, titel: 'Andel, del och hela med miniräknare', typ: 'avsnitt', visasMedFil: true },
+    { nr: 4, titel: 'Förändring', typ: 'avsnitt', visasMedFil: true },
+    { nr: 5, titel: 'Procentenheter och jämförelser', typ: 'avsnitt', visasMedFil: true },
+    { nr: 6, titel: 'Förändringsfaktor', typ: 'avsnitt', visasMedFil: true },
+    { nr: 7, titel: 'Ränta och räntesatser', typ: 'avsnitt', visasMedFil: true },
+    { nr: 8, titel: 'Procent och ekvationer', typ: 'avsnitt', visasMedFil: true },
+    { nr: 9, titel: 'Promille och ppm', typ: 'avsnitt', f: true }
+  ],
+  fot: {
+    kunskapslage:   { href: 'kunskapslage/index.html', status: 'live' },
+    sjalvskattning: { href: 'kunskapslage/index.html?tab=sjalv', status: 'live' }
+  }
+});
+</script>
+
+<script src="../../js/elevfeedback.js" defer></script>
+</body>
+</html>

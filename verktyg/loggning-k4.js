@@ -1,7 +1,8 @@
 /* loggning-k4.js — LOGGNINGSGRINDENS BEN FÖR KAPITEL 4 PROCENT (Joachim 2026-11-28, kön: "Loggningsgrinden mäter inte
    procentsidorna"). Anropas av verktyg/loggnings-grind.js. Mäter kapitel 4:s store (window.MasteryK4).
 
-   SIDORNA hittas på skalet, inte på namnet: uppgiftssidorna i nytt format under ak7/k4 (verktyg/uppgiftssidor.js —
+   SIDORNA hittas på skalet, inte på namnet: uppgiftssidorna i nytt format som laddar k4-storen — ak7/k4 och åttans
+   ak8/k3 (verktyg/uppgiftssidor.js —
    varje moment, blad, variant och test ur sidans egna datafiler) och metodträningens drillar (varje löv med en bank i
    trädet som kapitel 4:s momentsidor visar, BLAD_*_METOD.trad()). Ett nytt blad, test eller löv mäts utan att listan
    här ändras.
@@ -103,7 +104,10 @@ const PROBE = String.raw`new Promise(function(res){
 function kor(opt){
   opt = opt || {};
   const NODER = noder(), US = require('./uppgiftssidor');
-  const sidor = US.sidor().filter(s => s.indexOf('ak7/k4/') === 0).concat(drillar()).filter(s => !opt.bara || s.indexOf(opt.bara) >= 0);
+  /* Uppgiftssidorna som loggar i k4-storen hittas på storen (sidan laddar js/mastery-k4.js), inte på mappen: sjuans
+     ak7/k4 och åttans kapitel 3 Procent (ak8/k3, samma löv, Joachim 2026-12-04). */
+  const k4store = s => { try { return /js\/mastery-k4\.js/.test(fs.readFileSync(path.join(ROOT, s.split('?')[0]), 'utf8')); } catch(e){ return false; } };
+  const sidor = US.sidor().filter(k4store).concat(drillar()).filter(s => !opt.bara || s.indexOf(opt.bara) >= 0);
   const TMP = path.join(os.tmpdir(), 'loggningsgrind-k4-' + process.pid + '.js');
   fs.writeFileSync(TMP, PROBE);
   const PRE = US.preLas("window.__e=[]; window.addEventListener('error', function(e){ window.__e.push(String(e.message)); });"

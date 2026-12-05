@@ -334,7 +334,12 @@ window.BLAD_BRAK_UT = brakUt;
                   form: 48/600 godkänns, 8/100 inte — staplad ruta, bara paret svar godtas
    De staplade rutorna är bråksvarets (brakSvarB): täljare över nämnare, en evidens per bråk (nämnarrutan).
    VALFRITT LED (f.valfri, Joachim 2026-11-26): rutan får lämnas tom — den befintliga regeln "frivilligt mellanled"
-   (data-krav="frivilligt"): tom är den varken fel eller räknad i nämnaren; ifylld rättas den som vanligt. */
+   (data-krav="frivilligt"): tom är den varken fel eller räknad i nämnaren; ifylld rättas den som vanligt.
+   AVRUNDAT SVAR (f.decimaler, BESLUT Joachim 2026-11-27, k1 d8 blad 1.2 "Avrunda miniräknarens svar", 2026-12-04):
+   rutan (decimal eller procent) godkänner bara det korrekt avrundade värdet med exakt f.decimaler decimaler, avslutande
+   nolla inräknad (0,300 och 30,0 %). Fel antal decimaler: beskedet "Avrunda som uppgiften säger". En enhet fel i sista
+   siffran: "Nästan – avrunda först i sista steget". Facit visas med alla decimalerna. Se avrundatBesked.
+   ENHETEN EFTER RUTAN (f.enhet, samma blad: "≈ ▢ kr"): enheten står efter rutan i samma omslutning, som procenttecknet. */
 function formRuta(f){
   var fri = f.valfri ? ' data-krav="frivilligt"' : '';
   if(f.form === 'brak' || f.form === 'enklaste' || f.form === 'hundradelar' || f.form === 'exakt'){
@@ -347,9 +352,28 @@ function formRuta(f){
       + '<input class="ovn-in brak-cell"' + attr + fri + ' data-brakdel="n" data-visa="' + f.svar + '" inputmode="numeric" autocomplete="off" aria-label="nämnare">'
       + '</span>';
   }
-  var ruta = '<input class="ovn-in" data-pform="' + f.form + '" data-svar="' + f.svar + '" data-visa="' + String(f.svar).replace('.', ',')
-    + '"' + fri + ' inputmode="decimal" autocomplete="off">';
-  return f.form === 'procent' ? '<span class="ovn-procentruta">' + ruta + '<span class="ovn-text"> %</span></span>' : ruta;
+  var dec = f.decimaler != null ? ' data-decimaler="' + f.decimaler + '"' : '';
+  var visa = f.decimaler != null ? Number(f.svar).toFixed(f.decimaler) : String(f.svar);
+  var ruta = '<input class="ovn-in" data-pform="' + f.form + '" data-svar="' + f.svar + '" data-visa="' + visa.replace('.', ',')
+    + '"' + dec + fri + ' inputmode="decimal" autocomplete="off">';
+  if(f.form === 'procent') return '<span class="ovn-procentruta">' + ruta + '<span class="ovn-text"> %</span></span>';
+  return f.enhet ? '<span class="ovn-enhetsruta">' + ruta + '<span class="ovn-text"> ' + f.enhet + '</span></span>' : ruta;
+}
+/* AVRUNDAT SVAR (f.decimaler): { ok, besked }. Talet läses som formrutan; antalet decimaler räknas i det eleven skrev. */
+var AVRUNDA_BESKED = {
+  decimaler: { hint: 'Avrunda som uppgiften säger' }.hint,
+  nastan:    { hint: 'Nästan – avrunda först i sista steget' }.hint
+};
+function avrundatBesked(inp){
+  var s = String(inp.value).replace(/(\d)\s+(?=\d)/g, '$1').replace(/−/g, '-').trim();
+  if(inp.dataset.pform === 'procent') s = s.replace(/\s*%$/, '');
+  if(!/^-?\d+(?:[.,]\d+)?$/.test(s)) return { ok: false, besked: null };
+  var d = parseInt(inp.dataset.decimaler, 10), m = s.match(/[.,](\d+)$/), antal = m ? m[1].length : 0;
+  var v = parseFloat(s.replace(',', '.')), facit = parseFloat(inp.dataset.svar), steg = Math.pow(10, -d);
+  if(antal !== d) return { ok: false, besked: AVRUNDA_BESKED.decimaler };
+  if(Math.abs(v - facit) < steg / 1000) return { ok: true, besked: null };
+  if(Math.abs(Math.abs(v - facit) - steg) < steg / 1000) return { ok: false, besked: AVRUNDA_BESKED.nastan };
+  return { ok: false, besked: null };
 }
 // Formrutans rättning: värdet OCH formen. Decimal: ett tal med decimalkomma (eller punkt). Procent: talet, % får stå.
 function formRutaOk(inp){
@@ -423,6 +447,15 @@ function stegradHtml(rad){
   var A = stegRund(H * P / 100), e1 = rad.enhet || '', e2 = rad.enhetSvar || e1, ut;
   if(rad.helheter){
     var K = rad.kombo, Ks = stegRund(K.tecken === '+' ? K.a + K.b : K.a - K.b);
+    /* MELLANLEDSRADEN (k1 d6 blad 1.1 "Decimaltal större än 1", Joachim 2026-12-04): utan helheter och med K.vanster
+       ("2,1 · 0,4") står kombinationsraden ensam på bokstavens rad: 2,1 · 0,4 = ▢ + ▢ = ▢. Samma rättning på värde
+       (KONVENTIONER: mellanled rättas på värde) — delprodukterna i valfri ordning och med valfri uppdelning, så länge
+       ▢ + ▢ är värt produkten. Genvägen (ett led som redan är svaret, med 0 i den andra rutan) underkänns. */
+    if(!rad.helheter.length && K.vanster != null){
+      return '<div class="ovn-tvasteg ovn-stegrad" data-kombo="+" data-mellanrad="1" data-ka="' + K.a + '" data-kb="' + K.b + '" data-svar="' + Ks
+        + '" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">'
+        + txt(matteUt(K.vanster)) + lik + stegRuta('ka', K.a) + txt('+') + stegRuta('kb', K.b) + lik + stegRuta('kc', Ks) + '</div>';
+    }
     ut = '<div class="ovn-tvasteg" style="flex-basis:100%;display:flex;flex-direction:column;gap:16px;">';
     rad.helheter.forEach(function(h){
       // En helhet i det hela (h.spegel, procent moment 4 Blad 6) är en spegelvänd stegrad: procenttalet och delen.
@@ -502,6 +535,7 @@ function stegOk(inp){
     var ka = +sr.dataset.ka, kb = +sr.dataset.kb, plus = sr.dataset.kombo === '+';
     if(r === 'ka' || r === 'kb'){
       if(isNaN(v.ka) || isNaN(v.kb)) return plus ? stegNara(v[r], ka) || stegNara(v[r], kb) : stegNara(v[r], r === 'ka' ? ka : kb);
+      if(sr.dataset.mellanrad && (stegNara(v.ka, 0) || stegNara(v.kb, 0))) return false;   // mellanledsraden: genvägen
       return stegNara(plus ? v.ka + v.kb : v.ka - v.kb, A);
     }
     return stegNara(v.kc, A);
@@ -1154,7 +1188,7 @@ function bladHTML(blad){
       + '</div>';
   }
 
-  var radNummer = 0;
+  var radNummer = 0, bokstavNr = 0;   // bokstavNr: deluppgifternas bokstäver (fortsättningsrader och figurer tar ingen)
   /* PRISLISTERADEN (blad.remsa, Joachim 2026-11-24 — förslaget "prislistan på en rad som följer med"): { varor:
      [[namn, pris], …], tom: sista uppgiften som använder listan, text: valfri rad under }. Listan står på EN rad
      överst och stannar under toppmenyn (position:sticky) medan eleven rullar genom uppgifterna 1–tom; efter den
@@ -1203,7 +1237,10 @@ function bladHTML(blad){
       // En figurrad bär inget svar — den hör till uppgiften och ska inte ta en bokstav, annars
       // hoppar deluppgifterna över a) varje gång en figur står först.
       if(rad.typ !== 'figur') radNummer++;
-      var bokstav = _delar <= 1 || rad.forts ? '' : String.fromCharCode(96 + ((radNummer - 1) % 26) + 1); // a, b, c...
+      /* Bokstaven räknas för sig (2026-12-04, k1 d6 blad 1.1 nr 5): en fortsättningsrad MITT i gruppen ("Rätt svar: ▢"
+         under a), före b)) tar ingen bokstav och flyttar inte heller nästa — förr blev nästa deluppgift c). */
+      if(rad.typ !== 'figur' && !rad.forts) bokstavNr++;
+      var bokstav = _delar <= 1 || rad.forts ? '' : String.fromCharCode(96 + ((bokstavNr - 1) % 26) + 1); // a, b, c...
       // (radtyper ur k1-d10/k3-d7 — plugg till prov — flyttade till kärnan 2026-09-19; kolliderande namn omdöpta)
       if(rad.typ === 'faktor'){
         html += '<div class="ovn-rad" data-rad="' + radNummer + '"'
@@ -1733,7 +1770,10 @@ function bladHTML(blad){
       // räkna om bokstav per grupp
       html += '<div class="ovn-rad" data-rad="' + radNummer + '"'
         + (rad.mellanled === 'nej' ? ' data-mellanled-nej="1"' : '')
-        + (rad.typ === 'uttryck' && rad.efter !== undefined ? ' data-svar-i-meningen="1"' : '') + '>';   // (a)
+        + (rad.typ === 'uttryck' && rad.efter !== undefined ? ' data-svar-i-meningen="1"' : '')   // (a)
+        /* Formkedjan som börjar med sitt tecken ("≈ ▢ kr", k1 d8 blad 1.2): rutan står efter tecknet, inget fritt svar
+           (K-K:s "Svar:" gäller rader utan tecken). */
+        + (rad.typ === 'flerled' && rad.vansterText == null && rad.led && rad.led[0] && rad.led[0].tecken ? ' data-svar-i-meningen="1"' : '') + '>';
       html += lbl(bokstav);
       if(rad.typ === 'uppstallning'){
         // INGEN TYST ÅTERGÅNG (beslut 2026-10-08): kan raden inte ritas som uppställning ska det
@@ -2130,12 +2170,14 @@ function bladHTML(blad){
            "12/16 = 3/4 = 0,75 = 75 %". Varje led är en formruta (formRuta: bråk, enklaste form, hundradelar,
            decimalform, procentform) eller en given text ({ text: '75 %' }). Kedjan börjar med rad.vansterText (givet,
            staplat) eller med första ledet; led.tecken = '≈' i stället för '=' före ledet (tredjedelar). Valfritt:
-           rad.etikett före kedjan ("blå:"), rad.svg — figuren ovanför kedjan. Utan form/text i leden: som förut. */
+           rad.etikett före kedjan ("blå:"), rad.svg — figuren ovanför kedjan. Utan form/text i leden: som förut.
+           TECKNET FÖRE FÖRSTA LEDET (k1 d8 blad 1.2, 2026-12-04: "≈ ▢ kr"): har första ledet ett eget tecken och kedjan
+           ingen vansterText står tecknet före rutan. Utan led.tecken som förut. */
         var _fk = '', _fforst = true;
         if(rad.etikett) _fk += '<span class="ovn-text">' + matteUt(rad.etikett) + '</span>';
         if(rad.vansterText != null){ _fk += '<span class="ovn-text ovn-num">' + matteUt(rad.vansterText) + '</span>'; _fforst = false; }
         rad.led.forEach(function(l){
-          if(!_fforst) _fk += '<span class="ovn-text" style="margin:0 3px;">' + (l.tecken || '=') + '</span>';
+          if(!_fforst || l.tecken) _fk += '<span class="ovn-text" style="margin:0 3px;">' + (l.tecken || '=') + '</span>';
           _fforst = false;
           _fk += l.text != null ? '<span class="ovn-text ovn-num">' + matteUt(l.text) + '</span>' : formRuta(l);
         });
@@ -2146,6 +2188,13 @@ function bladHTML(blad){
         }
         else if(rad.svg) html += '<div style="display:flex;flex-direction:column;gap:10px;"><div class="alg-bild">' + rad.svg + '</div>'
           + '<div class="ovn-formkedja" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">' + _fk + '</div></div>';
+        /* FRÅGAN OVANFÖR KEDJAN (k1 d8 blad 1.2, 2026-12-04: "Miniräknaren visar 0,368421053." och sedan
+           "0,368421053 ≈ ▢ = ▢ %"): frågan på bokstavens rad, kedjan hel på raden under (K-D: bryts strukturerat,
+           aldrig mitt i kedjan). Som typvalets layout, utan valet. */
+        else if(rad.fraga){
+          html = fragaPaRaden(html, bokstav, matteUt(rad.fraga));
+          html += '<div class="ovn-formkedja" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">' + _fk + '</div>';
+        }
         else html += _fk;
       } else if(rad.typ === 'flerled'){
         // Horisontell likhetskedja: uppgift = [insättning] = [förenkling] = [svar]
@@ -2315,7 +2364,7 @@ function bladHTML(blad){
     }
     html += '</div>';
     if(_remsa && gi === _remsaTom - 1) html += '</div>';   // prislisteradens yta slutar efter sista uppgiften som använder den
-    radNummer = 0; // bokstäver räknas om per grupp
+    radNummer = 0; bokstavNr = 0; // bokstäver räknas om per grupp
   });
 
   // räkna om labels per grupp
@@ -2535,6 +2584,15 @@ function bygg_blad(rotEl, blad){
   function vaxRuta(inp){
     if(!inp || !window.AK8_UI || !AK8_UI.vaxMedGolv) return;
     AK8_UI.vaxMedGolv(inp);
+    /* KLIPPT EFTER VÄXTEN (2026-12-04): grow() räknar scrollWidth + 6, men rutan här är border-box med 6 px
+       utfyllnad och 2 px ram per sida, så texten kan stå kvar bortom kanten. MÄTT på k1 d8 Avrunda
+       miniräknarens svar: "12341234" 83 px text, 74 px plats, 9 px klippt. Klipper rutan fortfarande läggs
+       överskottet till, upp till radens tak. En ruta som inte klipper rörs inte. */
+    var over = inp.scrollWidth - inp.clientWidth, w = parseFloat(inp.style.width) || 0;
+    if(over > 0 && w){
+      var tak = AK8_UI.takFor ? AK8_UI.takFor(inp) : w;
+      if(w < tak) inp.style.width = Math.min(w + over + 1, tak) + 'px';
+    }
   }
   // KEDJANS LED: "+ led" visar nästa dolda steg, "− led" gömmer och tömmer det senaste.
   // Svarsrutan och de två obligatoriska leden rörs aldrig — minimum är K-B:s tre steg.
@@ -2975,6 +3033,8 @@ function bygg_blad(rotEl, blad){
       } else if(inp.dataset.pform !== undefined){
         // FORMRUTAN (2026-11-26): decimalform eller procentform — värdet och formen (formRutaOk).
         ok = formRutaOk(inp);
+        // AVRUNDAT SVAR (f.decimaler, BESLUT 2026-11-27): exakt antal decimaler, och de två beskeden.
+        if(inp.dataset.decimaler !== undefined){ var _avr = avrundatBesked(inp); ok = _avr.ok; _besked = _avr.besked; }
       } else if(inp.dataset.brakvarde !== undefined){
         // BRÅK MED VÄRDE (formrutan 'brak', 2026-11-26): likvärdiga bråk godtas (brakVardeOk).
         ok = brakVardeOk(inp);

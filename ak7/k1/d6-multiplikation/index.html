@@ -7,6 +7,8 @@
 <link rel="stylesheet" href="../../../fonts/fonts.css">
 <link rel="stylesheet" href="../../../js/motor/blad/ak7-delkapitel-kanon.css">
 <link rel="stylesheet" href="../../../js/motor/blad/ak7-k1blad-kanon.css">
+<!-- Valrutorna (sant/falskt, flerval) i blad 1.1/1.2: bladkärnans grundstil (2026-12-04). -->
+<link rel="stylesheet" href="../../../js/motor/blad/karna-b-grund.css">
 <link rel="stylesheet" href="../../../js/motor/navram/navram.css">
 <!-- Keypadens formgivning: DELAD fil. Låg förr som en ordagrann kopia här. -->
 <link rel="stylesheet" href="../../../js/motor/keypad.css">
@@ -164,6 +166,9 @@
   <div id="blad-sma" class="blad-mount" hidden><div class="ovn-wrap" id="sheet-sma"></div></div>
   <div id="blad-storasma" class="blad-mount" hidden><div class="ovn-wrap" id="sheet-storasma"></div></div>
   <div id="blad-problem" class="blad-mount" hidden><div class="ovn-wrap" id="sheet-problem"></div></div>
+  <!-- Blad 1.1 Decimaltal större än 1, variant A och B (Joachim 2026-12-04; länkas från procent åk 8, moment 1) -->
+  <div id="blad-decimal-a" class="blad-mount" hidden><div class="ovn-wrap" id="sheet-decimal-a"></div></div>
+  <div id="blad-decimal-b" class="blad-mount" hidden><div class="ovn-wrap" id="sheet-decimal-b"></div></div>
 </section>
 
 <!-- PANEL: FÄRDIGHETSTRÄNING -->
@@ -198,6 +203,10 @@
 <!-- TAXONOMI: delad nodstruktur (en källa, alla vyer) -->
 <script src="../../../js/data/k1-taxonomi.js"></script>
 <script src="../../../js/data/k1-fardiga-test.js"></script>
+<!-- MASTERY-store (k1): blad 1.1 Decimaltal större än 1 loggar mult-rakna:sma (planens BESLUT: kapitel 1 är hemvist).
+     Utan storen är data-logg inert. -->
+<script src="../../../js/mastery-karna.js"></script>
+<script src="../../../js/mastery.js"></script>
 
 <!-- SKAL: blad-nav (Öva) + Färdighetsträning ur taxonomin. Körs efter blad-filen. Motorn orörd. -->
 <!-- NAVIGATIONSRAMEN: delad nivårad + ram + delkapitel-receptet -->
@@ -221,7 +230,9 @@
     {titel:'Stora tal', mount:'stora'},
     {titel:'Små tal', mount:'sma'},
     {titel:'Stora och små tal', mount:'storasma'},
-    {titel:'Problemuppgifter', mount:'problem'}
+    {titel:'Problemuppgifter', mount:'problem'},
+    {titel:'Decimaltal större än 1 A', mount:'decimal-a', grupp:'Decimaltal större än 1', variant:'Variant A'},
+    {titel:'Decimaltal större än 1 B', mount:'decimal-b', grupp:'Decimaltal större än 1', variant:'Variant B'}
   ];
   var navEl=document.getElementById('blad-nav');
   if(navEl){
@@ -268,7 +279,36 @@
   /* NAVIGATIONSRAMEN monteras SIST: receptet speglar #blad-nav, #fardighet-lista och
      filmlistan, så de måste vara byggda först. Sidans logik är oförändrad — varje variant
      i vänsterspalten delegerar klicket till originalknappen. */
-  if(window.NavRamDelkapitel) window.NavRamDelkapitel.montera({ nivaPrefix: 'k1d6' });
+  /* BLAD 1.1 MED VARIANT A OCH B (2026-12-04): de fyra äldre bladen får var sin fasta rubrik med en rad ("varje flik får
+     sin rubrik", Joachim 2026-10-31, som receptets nästlade grupper på d3), och "Decimaltal större än 1" är en egen rubrik med sina
+     två varianter (receptets cfg.uppgifter, "sidor med A/B-varianter"). Klicket delegeras
+     till blad-nav-knappen, som för de andra bladen. */
+  var uppgifter = null;
+  if(window.NavRamDelkapitel && knappar && knappar.length){
+    var grupper = {};
+    uppgifter = [];
+    OVA.forEach(function(b, i){
+      var v = { titel: b.variant || b.titel, kommer: false, valj: function(){ window.NavRamDelkapitel.visaPanel('ova'); knappar[i].click(); } };
+      if(!b.grupp){ uppgifter.push({ rubrik: b.titel, fast: true, varianter: [v] }); return; }
+      if(!grupper[b.grupp]){ grupper[b.grupp] = { rubrik: b.grupp, fast: true, varianter: [] }; uppgifter.push(grupper[b.grupp]); }
+      grupper[b.grupp].varianter.push(v);
+    });
+  }
+  if(window.NavRamDelkapitel) window.NavRamDelkapitel.montera(uppgifter ? { nivaPrefix: 'k1d6', uppgifter: uppgifter } : { nivaPrefix: 'k1d6' });
+
+  /* DJUPLÄNK (2026-12-04, procent åk 8 moment 1 länkar hit): ?blad=<mount> öppnar det bladet — vänsterspaltens rad
+     klickas, så markeringen följer med — och ?retur= (en relativ adress, som Arbetsyta.retur) blir målet för
+     "← Alla delkapitel", så att eleven kommer tillbaka till åttans moment. Utan parametrarna som förut. */
+  (function(){
+    var q = new URLSearchParams(location.search), qb = q.get('blad'), qr = q.get('retur');
+    if(qr && !/^[a-z][a-z0-9+.\-]*:|^\/|^\\/i.test(qr.replace(/[\u0000- ]/g, ''))){
+      var tb = document.querySelector('.hero-back'); if(tb) tb.href = qr;
+    }
+    var bi = qb ? OVA.map(function(b){ return b.mount; }).indexOf(qb) : -1;
+    if(bi < 0) return;
+    var huvud = document.querySelector('#navram .nr-huvud'), rader = huvud ? huvud.querySelectorAll('.nr-rad') : [];
+    if(rader[bi]) rader[bi].click(); else if(knappar && knappar[bi]) knappar[bi].click();
+  })();
 })();
 </script>
 

@@ -12,7 +12,15 @@ Varje punkt säger vad som brister, var det mättes och när.
   HEAD fadf77d, före 2026-11-27 års justeringar. Mätt 2026-11-27 (`verktyg/sidlist-grind.js`). 2026-11-28: samma 13,
   med procent delkapitel 2 Problemlösning (momentsidan och uppgiftssidan) varje brott omfattar 7 sidor i stället för 5. 2026-11-29:
   samma 13, nu 10 sidor per brott (Mönster k3 d2 och Plugg till prov k4 d3 i nytt format tillkom). 2026-12-01: samma 13, nu
-  13 sidor per brott (procentens avsnittssidor Grunder, Andelen, Delen och Det hela tillkom; den gamla d1-sidan leder vidare).
+  13 sidor per brott (procentens avsnittssidor Grunder, Andelen, Delen och Det hela tillkom; den gamla d1-sidan leder vidare). 2026-12-05: samma
+  13, nu 15 sidor per brott (åttans procent moment 2 Repetition från åk 7, momentsidan och uppgiftssidan). Två brott på vägen
+  rättades: kapitelsida-grindens handskrivna sidlista (nu upptäckt på disk) och nämnar- och flerruts-grindens filter, som
+  inte tog med `ak8/k3/` (nu som sjuans k4, se nästa punkt).
+
+- [ ] **Nämnar- och flerruts-grinden mäter inte sidorna i nytt format.** Sidorna står i grindarnas lista men ger noll
+  mätpunkter (`ak7/k4/andelen`, mätt 2026-12-05), och på `ak8/k3/d2-repetition/uppgift.html` räknar nämnar-grinden 12 av
+  104 svarsenheter: raderna är dolda tills typvalet är gjort, och proben gör inga typval (flerruts: 4 rader utan status).
+  Grindarna är röda på de sidorna; proben behöver lära sig typvalet.
 
 - [ ] **Koppling-grinden är röd med 1 brott: `alg-forenkla-parentes:problem` (k3 d3).** visning.formagaKey
   «problemlosning» ≠ id-suffix «problem», så kortet i navet öppnar ingen drill. Samma brott på HEAD d559c02, före
@@ -58,6 +66,41 @@ Varje punkt säger vad som brister, var det mättes och när.
   Tals egenskaper Blad A c och d ("45 = ___ · ___ · 5 (skriv båda)", "90 = 2 · ___ · ___ · 5 (skriv båda)") och Blad B
   c och d ("63 = ___ · ___ · 7", "150 = 2 · 3 · ___ · ___"): likheten pekar på strecken, men rutan står efter
   meningen. Mätt 2026-11-26.
+
+## Procent åk 8 (2026-12-04)
+
+- [ ] **Åttans startsida säger "Kapitel 1 och 2 är öppna; resten byggs under läsåret."** (`ak8/index.html`, hero), men
+  kapitel 3 Procent är öppet sedan 2026-12-04. Förslag till ny lydelse: "Kapitel 1, 2 och 3 är öppna; resten byggs under
+  läsåret." Elevtext — ändras först när Joachim godkänt lydelsen.
+- [ ] **Moment 2 Blad 4 nr 3: rutan som egen rad.** Klartexten har likheten "20 % av 120 = □ % av 80" under rubriken och
+  facit "Rutan: 30". Byggt: likheten står under rubriken, a) och b) med var sitt typval, och sist rutan själv som
+  fortsättningsrad "20 % av 120 = ▢ % av 80" (loggad till Andelen). Fråga: är det rätt form, eller ska rutan stå i
+  likheten under rubriken?
+- [ ] **Åttans kunskapsläge (`ak8/k3/kunskapslage`) har överraden "Kapitel 3 · Plugg till prov"**, som sjuans
+  ("Kapitel 4 · Plugg till prov"). Åttan har inget Plugg till prov än. Fråga: samma överrad, eller "Kapitel 3 · Procent"?
+- [ ] **Kunskapslägets mätare visar "0 av 0"** i både sjuans och åttans procentkarta (inte nytt 2026-12-04; mätt med
+  sådd evidens 2026-12-04: kartan färgas, mätaren räknar inte).
+- [ ] **Moment 1 Grundläggande färdigheter har ingen Metodträning** (`ak8/k3/d1-grundlaggande`, som Plugg till prov:
+  `utanTraning`, undantaget i momentsida-grindens UTAN_METOD). Planen nämner sjuans gren Byta form (B1–B7) under
+  "Byta mellan former". Fråga: ska moment 1 få den grenen som metodträning (som moment 2 har Andelen, Delen och Det hela)?
+- [ ] **Blad 1.1:s löv.** Blad 1.1 Decimaltal större än 1 loggar på `mult-rakna:sma` "Små tal" (k1 d6, åk 8
+  repetition), eftersom kapitel 1 är hemvist och d6 inte har något löv för faktorer större än 1. Fråga: rätt löv, eller
+  ett eget?
+- [ ] **Blad 1.2 loggar två gånger per procentrad.** Decimalrutan och procentrutan loggar var sin evidens på
+  `avr-avrundning:begrepp` (formkedjans vanliga loggning: varje ruta). Fråga: ska bara en av dem (avrundningen,
+  decimalrutan) logga?
+- [ ] **Loggningen i k1 d6 och d8 mäts inte av loggningsgrinden** (`loggnings-grind.js` mäter k1 d10, balansmetoden och
+  kapitel 4). Blad 1.1 och 1.2 är mätta i röken 2026-12-04: 39 försök per blad 1.1 (svarsrutan per mellanledsrad, varje
+  val, varje "Rätt svar"), 60 per blad 1.2.
+- [ ] **Vänsterspalten på k1 d6 och d8: de äldre bladen har fått var sin rubrik.** När blad 1.1 och 1.2 kom in som
+  rubrik med Variant A och B stod de äldre bladen rubriklösa bredvid, och navram-beteende fällde det ("varje flik får sin
+  rubrik", Joachim 2026-10-31). Nu står t.ex. rubriken "Avrundning" med raden "Avrundning" under, som på k3 d3. Fråga: godkänt
+  så, eller ska raden heta något annat (t.ex. "Blad")?
+- [ ] **Stora tal på k1 d6: facit "48000000" klipps** (smalruta-svep, 84 px text i 74 px ruta). Rutan är en fast
+  svarsruta (data-svar), som hålls i sitt mått med avsikt; samma på HEAD a82ed3c. Mätt 2026-12-05.
+- [ ] **Elevtext-låset godkände äldre texter i d6 och d8.** Godkännandet görs per fil, så blad-titlarna "Stora tal",
+  "Små tal", "Stora och små tal", "Problemuppgifter" (d6) och introtexterna i Avrundning och Överslagsräkning (d8), som
+  stod ogodkända sedan förut, godkändes 2026-12-04 tillsammans med blad 1.1 och 1.2 (1233 → 1219 ogodkända).
 
 ## Äldre kö (Joachim 2026-11-10/11: "Behåll i kön och gör inte nu")
 

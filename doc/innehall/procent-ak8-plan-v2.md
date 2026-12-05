@@ -1,3 +1,5 @@
+<!-- KÄLLA: åttans procentchatt, 2026-12-04, utgår från Codes version i repot. Kontrollerad av ramverkschatten 2026-12-04: bara två ändringar mot repot (avrundningen och typvalet står som BESLUT). PLACERING: doc/innehall/procent-ak8-plan-v2.md (ersätter) -->
+
 # Procent åk 8 – plan v2
 
 Ersätter inte v1 (procent-ak8-plan.md), som finns kvar för jämförelse. Underlaget och bokkoderna A–L kommer från procent-laroboksanalys.md.
@@ -59,13 +61,15 @@ Momentet består av stöddokumentet "Byta form" (procent-stod-byta-form.md) och 
 | Blad | Innehåll | Varför |
 |---|---|---|
 | 1.1 Decimaltal större än 1 | Huvudräkning och mellanled med talsorterna var för sig, till exempel 1,1 · 1,1 = 1,1 + 0,11 = 1,21, och 1,2 · 0,8, 0,9 · 0,9. Högst en decimal i varje faktor. | Det är förändringsfaktorns räkning (moment 6, upprepade förändringar). Tal som 1,05 · 1,05 räknas med miniräknare och hör inte hit. |
-| 1.2 Avrunda miniräknarens svar | Läs av miniräknarens visning, avrunda till hundradelar och skriv i procent, eller avrunda till en decimal i procent | Det är andelens sista steg med miniräknare (moment 3). Rättningsregeln behöver beslutas först (se Öppna frågor). |
+| 1.2 Avrunda miniräknarens svar | Läs av miniräknarens visning, avrunda till hundradelar och skriv i procent, eller avrunda till en decimal i procent | Det är andelens sista steg med miniräknare (moment 3). Rättningsregeln är beslutad (se BESLUT om avrundade svar). |
 
 ---
 
 ## Moment 2 – Repetition från åk 7
 
 Momentet har fyra nya blad där andelen, delen och det hela blandas från början. Sjuans blad återanvänds inte. Talen följer sjuans huvudräkningsregler: för det hela ger steget alltid heltal, för delen får 1 % ha högst en decimal.
+
+BESLUT (Joachim 2026-12-02): typvalet "Vad söks?" används på alla fyra bladen och i testet, med samma komponent och regler som sjuans avsnitt Problemlösning: fel val blir rött utan rad, första valet räknas, och valet loggar till Välja metod. Uppgifterna: procent-ak8-moment2-v1.md och procent-ak8-moment2-test1.md.
 
 | Blad | Innehåll |
 |---|---|
@@ -189,10 +193,10 @@ v1 moment 6.
 
 ## Öppna frågor
 
-### Tas upp innan moment 3 byggs: hur avrundade svar med miniräknare rättas
+### BESLUT (Joachim 2026-11-27, bekräftat 2026-12-02): hur avrundade svar med miniräknare rättas
 
-**Regel** (regel 2–5 godkända av Joachim 2026-11-27, regel 1 omskriven; beslutas slutligt när moment 3 byggs):
-1. Varje uppgift säger alltid hur svaret ska avrundas, till exempel "Svara i hela procent", "Avrunda till hela kronor" eller "Avrunda till en decimal". Det finns ingen standardregel, eftersom svaren i moment 3 ofta är kronor, gram eller elever. (Ändrat efter Joachim 2026-11-27.)
+Den tidigare regel 1 (hela procent som standard) är struken.
+1. Varje uppgift säger alltid hur svaret ska avrundas, till exempel "Svara i hela procent", "Avrunda till hela kronor" eller "Avrunda till en decimal". Det finns ingen standardregel, eftersom svaren i moment 3 ofta är kronor, gram eller elever.
 2. Facit är det exakta svaret, avrundat en gång i sista steget.
 3. Bara det korrekt avrundade värdet godkänns.
 4. Ett svar som skiljer en enhet i sista siffran, för att eleven avrundat ett mellanled, godkänns inte. Det får i stället en egen återkoppling: "Nästan – avrunda först i sista steget."

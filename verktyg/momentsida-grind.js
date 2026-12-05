@@ -53,7 +53,9 @@ const SIDOR = ['ak7', 'ak8', 'ak9'].filter(a => fs.existsSync(path.join(ROOT, a)
    grinden fäller. Plugg till prov (Joachim 2026-11-30): bara momentet med de sju dokumenten — inga rader för
    Föreläsningar, Metodträning, Dagens träning och Test ("inget Kommer senare för sådant som inte är planerat"). */
 const UTAN_METOD = [
-  { sida: 'ak7/k4/d3-pluggtillprov/index.html', bevis: 'utanTraning: true', skal: 'Plugg till prov har bara momentet med dokumenten' }
+  { sida: 'ak7/k4/d3-pluggtillprov/index.html', bevis: 'utanTraning: true', skal: 'Plugg till prov har bara momentet med dokumenten' },
+  // Åttans procent moment 1 (Joachim 2026-12-04): bara stöddokumentet och länkarna till blad 1.1–1.2 i kapitel 1.
+  { sida: 'ak8/k3/d1-grundlaggande/index.html', bevis: 'utanTraning: true', skal: 'Grundläggande färdigheter har bara stöddokumentet och länkarna till kapitel 1' }
 ];
 
 // FÖRE sidans skript: konsolfel samlas; ev. injicerat fel. Lagringen töms bara i toppfönstret.

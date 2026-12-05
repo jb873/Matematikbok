@@ -472,6 +472,77 @@ var GRUND_BLAD_PROBLEM = {
 };
 
 // ============================================================
+// BLAD 1.1 DECIMALTAL STÖRRE ÄN 1 (Joachim 2026-12-04), variant A och B
+// ============================================================
+// Källa: doc/innehall/k1-d6-blad-decimaltal-storre-an-1.md, kontrollräknad av ramverkschatten 2026-12-04, ordagrant.
+// Hemvist kapitel 1 d6; länkas från procent åk 8, moment 1 (planens BESLUT 2026-11-27: bladet byggs en gång).
+// MELLANLEDSRADEN "a · b = ▢ + ▢ = ▢" är stegradens kombinationsrad ensam på raden (kombo.vanster, blad-karna-b.js):
+// rättas på värde, delprodukterna i valfri ordning och med valfri uppdelning (KONVENTIONER: mellanled rättas på värde).
+// Facit visar klartextens första uppdelning. Sant/falskt och flerval: valrutan (som procentens sant/falskt).
+// Uppgift 5: valrutan och en fortsättningsrad "Rätt svar: a · b = ▢" (rad.forts, ingen egen bokstav).
+// MASTERY: kapitel 1:s store (js/mastery.js), lövet mult-rakna:sma "Små tal" (d6) — planens BESLUT: kapitel 1 är
+// hemvist och evidensen loggas på kapitel 1:s nod. Mellanledsraden loggar en gång (svarsrutan).
+var BLAD_K1_D6_DECIMAL = (function(){
+  var NOD = 'mult-rakna:sma';
+  var TITEL = { titel: 'Decimaltal större än 1' }.titel;
+  var R = {
+    sorter1: { rubrik: 'Talsorterna var för sig: ett tal större än 1 gånger ett tal mindre än 1' }.rubrik,
+    dela:    { text: 'Dela upp talet som är större än 1 i ental och tiondelar. Multiplicera varje del och lägg ihop.' }.text,
+    sorter2: { rubrik: 'Talsorterna var för sig: båda talen är större än 1' }.rubrik,
+    sant:    { rubrik: 'Räkna inte. Avgör om påståendet är sant eller falskt.' }.rubrik,
+    felet:   { rubrik: 'Hitta felet. Vad har eleven gjort? Skriv sedan det rätta svaret.' }.rubrik
+  };
+  var SF = [{ alt: 'Sant' }.alt, { alt: 'Falskt' }.alt];
+  var FEL = [{ alt: 'A Decimaltecknet står på fel plats.' }.alt, { alt: 'B En delprodukt är fel eller saknas.' }.alt, { alt: 'C Inget är fel.' }.alt];
+  var RATT = { etikett: 'Rätt svar:' }.etikett;
+  // a · b = da + db = produkten
+  function m(vanster, da, db){ return { typ: 'stegrad', helheter: [], kombo: { tecken: '+', vanster: vanster, a: da, b: db } }; }
+  function sf(fraga, ratt){ return { typ: 'valruta', matte: true, fraga: fraga, alt: SF, ratt: [ratt] }; }
+  function val(fraga, alt, ratt){ return { typ: 'valruta', matte: true, fraga: fraga, alt: alt, ratt: [ratt] }; }
+  function fel(fraga, ratt, uttryck, svar){
+    return [ { typ: 'valruta', matte: true, fraga: fraga, alt: FEL, ratt: [FEL['ABC'.indexOf(ratt)]] },
+             { typ: 'enkel', forts: true, vansterText: RATT + ' ' + uttryck + ' =', svar: svar } ];
+  }
+  function g(rubrik, rader, extra){ var gr = { rubrik: rubrik, rader: rader, logg: NOD }; for(var k in extra) gr[k] = extra[k]; return gr; }
+  var A = { titel: TITEL, grupper: [
+    g(R.sorter1, [ m('2,1 · 0,4', 0.8, 0.04), m('1,3 · 0,6', 0.6, 0.18), m('1,4 · 0,5', 0.5, 0.2),
+                   m('3,2 · 0,3', 0.9, 0.06), m('1,6 · 0,7', 0.7, 0.42), m('2,4 · 0,2', 0.4, 0.08) ], { meningar: [R.dela], mellanled: 'kravt' }),
+    g(R.sorter2, [ m('1,5 · 1,3', 1.3, 0.65), m('1,2 · 1,4', 1.4, 0.28), m('2,3 · 1,2', 2.4, 0.36),
+                   m('1,6 · 1,1', 1.1, 0.66), m('1,3 · 1,3', 1.3, 0.39), m('1,4 · 1,5', 1.5, 0.6) ], { mellanled: 'kravt' }),
+    g('', [ m('0,9 · 1,7', 0.9, 0.63), m('2,5 · 1,2', 2.4, 0.6), m('1,8 · 0,5', 0.5, 0.4), m('1,2 · 2,2', 2.2, 0.44),
+            m('0,6 · 2,6', 1.2, 0.36), m('1,7 · 1,1', 1.1, 0.77), m('4,1 · 0,2', 0.8, 0.02), m('1,9 · 1,2', 1.2, 1.08) ], { mellanled: 'kravt' }),
+    g(R.sant, [ sf('8 · 0,7 är mindre än 8.', 'Sant'), sf('1,3 · 1,1 är mindre än 1,3.', 'Falskt'), sf('0,9 · 0,6 är större än 0,9.', 'Falskt'),
+                sf('1,5 · 0,6 är större än 1.', 'Falskt'), sf('2,4 · 1,0 är lika med 2,4.', 'Sant'), sf('2,5 · 0,4 är lika med 1.', 'Sant'),
+                val('Vilken produkt är större än 60?', ['A 60 · 0,9', 'B 60 · 1,1', 'C 60 · 1'], 'B 60 · 1,1'),
+                val('Ett positivt tal multipliceras med 0,8. Vad händer med talet?',
+                    ['A Svaret blir större än talet.', 'B Svaret blir mindre än talet.', 'C Svaret blir lika med talet.'], 'B Svaret blir mindre än talet.'),
+                val('Vilken produkt är mindre än 1?', ['A 1,2 · 0,9', 'B 1,1 · 1,1', 'C 1,4 · 0,7'], 'C 1,4 · 0,7') ]),
+    g(R.felet, [].concat(fel('Ali räknar 1,1 · 1,1 = 12,1.', 'A', '1,1 · 1,1', 1.21), fel('Bea räknar 1,2 · 1,2 = 1,4.', 'B', '1,2 · 1,2', 1.44),
+                         fel('Cia räknar 0,8 · 1,5 = 12.', 'A', '0,8 · 1,5', 1.2), fel('Dan räknar 2,3 · 0,5 = 0,15.', 'B', '2,3 · 0,5', 1.15),
+                         fel('Eva räknar 1,3 · 1,2 = 1,56.', 'C', '1,3 · 1,2', 1.56)))
+  ] };
+  var B = { titel: TITEL, grupper: [
+    g(R.sorter1, [ m('3,1 · 0,4', 1.2, 0.04), m('1,3 · 0,7', 0.7, 0.21), m('2,6 · 0,5', 1, 0.3),
+                   m('2,2 · 0,3', 0.6, 0.06), m('1,7 · 0,6', 0.6, 0.42), m('3,4 · 0,2', 0.6, 0.08) ], { meningar: [R.dela], mellanled: 'kravt' }),
+    g(R.sorter2, [ m('1,5 · 1,2', 1.2, 0.6), m('1,3 · 1,4', 1.4, 0.42), m('2,1 · 1,3', 2.6, 0.13),
+                   m('1,9 · 1,1', 1.1, 0.99), m('1,4 · 1,4', 1.4, 0.56), m('2,2 · 1,1', 2.2, 0.22) ], { mellanled: 'kravt' }),
+    g('', [ m('0,8 · 1,6', 0.8, 0.48), m('2,5 · 1,4', 2.8, 0.7), m('1,6 · 0,5', 0.5, 0.3), m('1,3 · 2,2', 2.2, 0.66),
+            m('0,7 · 2,3', 1.4, 0.21), m('1,8 · 1,1', 1.1, 0.88), m('3,1 · 0,3', 0.9, 0.03), m('1,9 · 1,3', 1.3, 1.17) ], { mellanled: 'kravt' }),
+    g(R.sant, [ sf('6 · 0,8 är mindre än 6.', 'Sant'), sf('1,4 · 1,2 är mindre än 1,4.', 'Falskt'), sf('0,7 · 0,5 är större än 0,7.', 'Falskt'),
+                sf('1,6 · 0,5 är större än 1.', 'Falskt'), sf('3,1 · 1,0 är lika med 3,1.', 'Sant'), sf('0,2 · 5,0 är lika med 1.', 'Sant'),
+                val('Vilken produkt är större än 40?', ['A 40 · 0,8', 'B 40 · 1', 'C 40 · 1,2'], 'C 40 · 1,2'),
+                val('Ett positivt tal multipliceras med 1,3. Vad händer med talet?',
+                    ['A Svaret blir större än talet.', 'B Svaret blir mindre än talet.', 'C Svaret blir lika med talet.'], 'A Svaret blir större än talet.'),
+                val('Vilken produkt är mindre än 1?', ['A 1,3 · 0,8', 'B 1,1 · 0,9', 'C 1,2 · 1,1'], 'B 1,1 · 0,9') ]),
+    g(R.felet, [].concat(fel('Ali räknar 1,3 · 1,1 = 14,3.', 'A', '1,3 · 1,1', 1.43), fel('Bea räknar 1,5 · 1,5 = 2,0.', 'B', '1,5 · 1,5', 2.25),
+                         fel('Cia räknar 0,6 · 1,5 = 9.', 'A', '0,6 · 1,5', 0.9), fel('Dan räknar 2,1 · 0,5 = 0,05.', 'B', '2,1 · 0,5', 1.05),
+                         fel('Eva räknar 1,6 · 1,2 = 1,92.', 'C', '1,6 · 1,2', 1.92)))
+  ] };
+  return { A: A, B: B };
+})();
+window.BLAD_K1_D6_DECIMAL = BLAD_K1_D6_DECIMAL;
+
+// ============================================================
 // ORKESTRERING – vilket blad ska visas?
 // ============================================================
 // Vid första besöket per blad (= sessionen): grundbladet.
@@ -523,3 +594,9 @@ byggSheet('stora',       'A', true);
 byggSheet('sma',         'A', true);
 byggSheet('storasma',    'A', true);
 bygg_blad(document.getElementById('sheet-problem'), GRUND_BLAD_PROBLEM);
+
+// Blad 1.1 Decimaltal större än 1: variant A och B, var sin yta (sidans blad-nav väljer).
+['A', 'B'].forEach(function(v){
+  var el = document.getElementById('sheet-decimal-' + v.toLowerCase());
+  if(el) bygg_blad(el, BLAD_K1_D6_DECIMAL[v]);
+});

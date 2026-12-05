@@ -537,7 +537,9 @@ const PROBE = `(function(){
         if(/=\s*$/.test(intill || '')) return;
         b.brott.push('K-K RITAT STRECK I STALLET FOR RUTA: "' + txt.slice(0, 34) + '" — likheten pekar pa strecket, men rutan star efter meningen');
       });
-      if(harLikhetFore || txt.indexOf('=') >= 0){
+      /* UNGEFÄR LIKA MED (2026-12-04): "≈ ▢ kr" är också en likhet — rutan följer tecknet, som efter "="
+         (KONVENTIONER §3 AVRUNDADE SVAR, k1 d8 Avrunda miniräknarens svar). */
+      if(harLikhetFore || /[=\u2248]/.test(txt)){
         b.svarMedLikhet++;
         return;
       }
