@@ -123,6 +123,12 @@ Den här filen är kontraktet. Varje chatt och varje Code-pass som rör mattebok
 
 **EN BOKSTAV PER DELUPPGIFT, också med fortsättningsrader emellan** (2026-12-04): en fortsättningsrad (`rad.forts`, t.ex. "Rätt svar: ▢" under ett flerval) tar ingen bokstav och flyttar inte nästa deluppgifts bokstav (förr blev raden efter c) i stället för b)).
 
+**PROCENTRADEN ÄR ETT FÖRSÖK (Joachim 2026-12-05, k1 d8 blad 1.2):** procentraden "0,368421053 ≈ ▢ = ▢ %" loggar ett försök, rätt bara om både decimalrutan och procentrutan är rätt; en tom ruta räknas inte som rätt. Funktionen: `rad.loggRad` i bladkärnan (`data-logg-rad` på raden; rutorna loggar inte var för sig, raden loggar efter rättningen, bara första försöket). Rättning och facit per ruta som förut.
+
+**RUTAN VÄXER FÖRBI KLIPPNING (Joachim 2026-12-05, godkänt i efterhand som rättelse):** i bladkärnan (`blad-karna-b.js`, `vaxRuta`) växer en ruta som efter växten (`AK8_UI.vaxMedGolv`) fortfarande klipper sin text med överskottet, upp till radens tak (`AK8_UI.takFor`). En ruta som inte klipper rörs inte, och fasta svarsrutor (data-svar, utanför `BLAD_VAXER`) växer inte. Mätt 2026-12-05: yt-kontrakt i hela boken 409 → 218 brott, smalruta-svep 2098 → 1822. Vaktas av `verktyg/yt-kontrakt.js` och `verktyg/smalruta-svep.js`.
+
+**EN ÄNDRING SOM SYNS PÅ ANDRA SIDOR ÄN ORDERN GÄLLER FRÅGAS FÖRST (Joachim 2026-12-05).** Lagningar på orderns egna sidor och justeringar av grindar görs och rapporteras; en ändring i delad kärna, CSS eller skal som ändrar andra sidor läggs fram som förslag (vad, var det syns, mätt effekt) och väntar på order.
+
 **ETT BLAD BYGGS EN GÅNG OCH LÄNKAS (Joachim 2026-11-27, procent åk 8 moment 1):** blad 1.1 och 1.2 har hemvist i kapitel 1 (d6 och d8, variant A och B, evidensen på kapitel 1:s löv `mult-rakna:sma` och `avr-avrundning:begrepp`), och åttans moment 1 (`ak8/k3/d1-grundlaggande`) länkar dit med `?blad=<yta>` och `?retur=` tillbaka. Sidan som länkas till öppnar bladet i vänsterspalten och leder "← Alla delkapitel" tillbaka till åttan.
 
 ## §4 Texten

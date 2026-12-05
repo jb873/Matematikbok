@@ -414,8 +414,10 @@
     var ENH = { kr: 'kr', g: 'g', elever: 'elever' };
     // Procentraden: visning ≈ decimaltal = procent %. hel = hela procent (hundradelar), annars en decimal (tusendelar).
     // Uppgiftens text (fraga) står på bokstavens rad och kedjan hel på raden under.
+    // LOGGNINGEN (Joachim 2026-12-05): ett försök per procentrad, rätt bara om både decimalrutan och procentrutan är rätt
+    // (rad.loggRad, bladkärnan).
     function pr(fraga, visning, d, p, hel){
-      return { typ: 'flerled', fraga: fraga, vansterText: visning, led: [
+      return { typ: 'flerled', fraga: fraga, vansterText: visning, loggRad: true, led: [
         { tecken: '≈', form: 'decimal', svar: d, decimaler: hel ? 2 : 3 },
         { form: 'procent', svar: p, decimaler: hel ? 0 : 1 } ] };
     }

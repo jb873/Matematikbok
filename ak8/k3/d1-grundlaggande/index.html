@@ -8,8 +8,9 @@
      moment 2 (ak8/k3/d2-repetition) i skalet js/motor/arbetsyta/momentsida.js. Momentet består av stöddokumentet "Byta form"
      och hänvisningar till sidor som redan finns (doc/innehall/procent-ak8-plan-v2.md, moment 1): blad 1.1 Decimaltal
      större än 1 i kapitel 1 d6 och blad 1.2 Avrunda miniräknarens svar i kapitel 1 d8. Varje blad är byggt en gång, med
-     hemvist i kapitel 1 (planens BESLUT 2026-11-27); här står bara länkarna dit, med ?retur= hit. Som Plugg till prov
-     (utanTraning): bara momentet med raderna — ingen Föreläsning, Metodträning eller Test är planerad. -->
+     hemvist i kapitel 1 (planens BESLUT 2026-11-27); här står bara länkarna dit, med ?retur= hit. METODTRÄNING (Joachim
+     2026-12-05): sjuans gren Byta form (B1–B7) ur samma träd som moment 2 (blad-k4-d1-metod.js) — samma löv, bank-id och
+     drillar. Ingen Föreläsning, Dagens träning eller Test är planerad (utanTraning). -->
 <link rel="stylesheet" href="../../../fonts/fonts.css">
 <link rel="stylesheet" href="../../../js/motor/blad/ak7-delkapitel-kanon.css">
 <link rel="stylesheet" href="../../../js/motor/navram/navram.css">
@@ -72,6 +73,13 @@
 </footer>
 
 <script src="../../../js/data/k4-taxonomi.js"></script>
+<script src="../../../js/motor/figur/svg-andel.js"></script>
+<script src="../../../js/motor/figur/svg-tallinje.js"></script>
+<script src="../../../js/motor/blad/blad-k4-d1-procent.js"></script>
+<script src="../../../js/motor/blad/blad-k4-d1-andelen.js"></script>
+<script src="../../../js/motor/blad/blad-k4-d1-delen.js"></script>
+<script src="../../../js/motor/blad/blad-k4-d1-hela.js"></script>
+<script src="../../../js/motor/blad/blad-k4-d1-metod.js"></script>
 <script src="../../../js/motor/navram/navram.js"></script>
 <script src="../../../js/motor/arbetsyta/arbetsyta.js"></script>
 <script src="../../../js/motor/arbetsyta/momentsida.js"></script>
@@ -100,10 +108,21 @@ var RADER = [
 ];
 var MOMENT = [ { titel: T.titel, ar: 8, roll: 'karna', id: 'grundlaggande' } ];
 
+/* METODTRÄNINGEN (Joachim 2026-12-05): sjuans gren Byta form (B1–B7) ur samma träd, som moment 2 länkar Andelen, Delen
+   och Det hela — samma löv, bank-id och inställning (prefKey) som på sjuans avsnittssidor. */
+var GRENAR = ['nf-k4d1-byta'];
+var helaTrad = window.BLAD_K4_D1_METOD ? window.BLAD_K4_D1_METOD.trad() : null, METOD = null;
+if(helaTrad){
+  METOD = {}; Object.keys(helaTrad).forEach(function(k){ METOD[k] = helaTrad[k]; });
+  METOD.kategorier = helaTrad.kategorier.filter(function(k){ return GRENAR.indexOf(k.id) >= 0; });
+  METOD.utfalld = [helaTrad.rot.id].concat(GRENAR);
+}
+
 var scen = document.getElementById('scen-moment');
 function visaMoment(m){
   scen.innerHTML = '';
   var S1 = M.sektion(scen, 'Uppgifter');
+  var S3 = M.metodtraning(scen, METOD);
   var l1 = el('div', 'nf-lista');
   RADER.forEach(function(r, i){
     var a = el('a', 'nf-blad' + (i === 0 ? ' nf-stod-lank' : ''));
@@ -112,12 +131,12 @@ function visaMoment(m){
     l1.appendChild(a);
   });
   S1.body.appendChild(l1);
-  S1.satt(true);
+  S1.satt(true); if(S3) S3.satt(false);
 }
 var moment = MOMENT.map(function(m){
   return { titel: M.horisont(m, TAX, ELEVENS_AR) + m.titel, id: m.id, kommer: false, valj: function(){ visaMoment(m); } };
 });
-// Bara momentet med raderna (som Plugg till prov): ingen rad för Dagens träning och Test (utanTraning: true).
+// Momentet med raderna och Metodträningen; ingen rad för Dagens träning och Test (utanTraning: true — inte planerade).
 M.montera({ vard: document.getElementById('navram'), rubrik: T.titel, moment: moment, tester: [], utanTraning: true,
   mina: [ { titel: 'Kunskapsläge', sub: '', vy: 'mv-kunskapslage' },
           { titel: 'Självskattning', sub: '', vy: 'mv-sjalvskattning' } ] });

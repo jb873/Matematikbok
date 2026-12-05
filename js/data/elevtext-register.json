@@ -4146,33 +4146,19 @@
  ],
  "ak7/k1/d6-multiplikation/index.html": [
   "titel | Decimaltal större än 1 A",
-  "titel | Decimaltal större än 1 B",
-  "titel | Problemuppgifter",
-  "titel | Små tal",
-  "titel | Stora och små tal",
-  "titel | Stora tal"
+  "titel | Decimaltal större än 1 B"
  ],
  "ak7/k1/d8-avrundning/index.html": [
   "etikett | Rätt svar:",
-  "intro | Avrunda talet till den plats som står i uppgiften. Fyll i svaret och tryck på Kontrollera. Bladet är blandat – hela tal och decimaltal om vartannat.",
-  "intro | Gör ett överslag: avrunda först talen, räkna sedan i huvudet. Fyll i ditt överslag och tryck på Kontrollera.",
   "intro | Miniräknaren visar svaret. Du ska inte räkna, bara avrunda som uppgiften säger.",
   "intro | {}Miniräknaren visar svaret. Du ska inte räkna, bara avrunda som uppgiften säger.",
-  "rubrik | Avrunda talet",
   "rubrik | Avrunda till hela tal",
   "rubrik | Avrunda till hundradelar och skriv i procent (hela procent)",
   "rubrik | Avrunda till tusendelar och skriv i procent med en decimal",
-  "rubrik | Gör ett överslag",
   "rubrik | Hitta felet. Vad har eleven gjort? Skriv sedan det rätta svaret.",
   "titel | Avrunda miniräknarens svar",
   "titel | Avrunda miniräknarens svar A",
   "titel | Avrunda miniräknarens svar B",
-  "titel | Avrundning",
-  "titel | Problemlösning",
-  "titel | {}Avrunda miniräknarens svar",
-  "titel | Överslagsräkning",
-  "vansterText | Avrunda båda till närmaste {} och räkna: {} {} {} ≈",
-  "vansterText | Avrunda {} till närmaste {} och räkna: {} · {} ≈",
-  "vansterText | Avrunda {} till närmaste {}:"
+  "titel | {}Avrunda miniräknarens svar"
  ]
 }

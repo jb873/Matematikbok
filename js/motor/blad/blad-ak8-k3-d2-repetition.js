@@ -18,8 +18,8 @@
    uppgiftens val. Uppgiften är en deluppgift: raderna efter den första är fortsättningsrader (rad.forts), så ingen rad
    får en bokstav. Andelens rad bär namnet före kedjan (rad.etikett, som sjuans Andelen Blad 7); stegraden har namnet
    på raden ovanför (rad.fraga). Nr 8 C (1/4 av 88) är en lucka med bråket staplat (rad.tabb, matteUt).
-   Blad 4 nr 3: likheten med rutan står under rubriken (grupp.meningar), a) och b) med var sitt typval, och sist rutan
-   själv som fortsättningsrad "20 % av 120 = ▢ % av 80" (facit: Rutan: 30), loggad till Andelen.
+   Blad 4 nr 3: rutan står i likheten under rubriken, "20 % av 120 = ▢ % av 80" (Joachim 2026-12-05) — en luckrad som
+   fortsättningsrad (ingen bokstav) först i uppgiften, facit 30, loggad till Andelen; sedan a) och b) med var sitt typval.
    Blad 4 nr 4, 5 och 6 och testets nr 8: efter valet uppgiftens eget format (flerval, ringa in), utan svarsrad, som
    sjuans Problemlösning Blad 5. Nr 5 ringa in med valrutan med flera rätt (rad.flera).
    MASTERY (kapitel 4:s store, js/mastery-k4.js — samma löv som sjuan): typvalet loggar sitt första val i "Välja metod"
@@ -139,11 +139,11 @@ BLAD['4A'] = function(){ return { titel: TITEL, dokument: dok('4A', 'tak'), grup
     forts(val(['<', '=', '>'], '<')) ],
     [ { fraga: '30 % av 80  □  20 % av 130' }.fraga ]),
   // [G 84, H avs. 5 uppg. 22] a) 24, b) 30 %, rutan 30
+  // Rutan står i likheten under rubriken (Joachim 2026-12-05), fortsättningsrad utan bokstav, före a) och b).
   ud({ rubrik: 'Fyll i rutan.' }.rubrik, [
+    forts({ typ: 'lucka', text: { text: '20 % av 120 = __ % av 80' }.text, svar: 30, logg: NOD.andelen, loggStore: 'k4' }),
     del('delen', { fraga: 'Hur mycket är 20 % av 120?' }.fraga, de(120, 20, 10)),
-    del('andelen', { fraga: 'Hur många procent av 80 är svaret i a)?' }.fraga, an(24, 80, '3/10')),
-    forts({ typ: 'lucka', text: { text: '20 % av 120 = __ % av 80' }.text, svar: 30, logg: NOD.andelen, loggStore: 'k4' }) ],
-    [ { fraga: '20 % av 120 = □ % av 80' }.fraga ]),
+    del('andelen', { fraga: 'Hur många procent av 80 är svaret i a)?' }.fraga, an(24, 80, '3/10')) ]),
   // [4.3 nr 50] Ali har räknat rätt
   u({ rubrik: '40 % av ett pris är 34 kr. Tre elever räknar ut hela priset.' }.rubrik, 'hela', [
     val(['A Ali', 'B Bo', 'C Cia'], 'A Ali', { fraga: 'Vem har räknat rätt?' }.fraga) ],

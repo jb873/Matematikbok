@@ -1773,7 +1773,8 @@ function bladHTML(blad){
         + (rad.typ === 'uttryck' && rad.efter !== undefined ? ' data-svar-i-meningen="1"' : '')   // (a)
         /* Formkedjan som börjar med sitt tecken ("≈ ▢ kr", k1 d8 blad 1.2): rutan står efter tecknet, inget fritt svar
            (K-K:s "Svar:" gäller rader utan tecken). */
-        + (rad.typ === 'flerled' && rad.vansterText == null && rad.led && rad.led[0] && rad.led[0].tecken ? ' data-svar-i-meningen="1"' : '') + '>';
+        + (rad.typ === 'flerled' && rad.vansterText == null && rad.led && rad.led[0] && rad.led[0].tecken ? ' data-svar-i-meningen="1"' : '')
+        + (rad.loggRad ? ' data-logg-rad="1"' : '') + '>';   // EN EVIDENS PER RAD (rad.loggRad, se rättningen)
       html += lbl(bokstav);
       if(rad.typ === 'uppstallning'){
         // INGEN TYST ÅTERGÅNG (beslut 2026-10-08): kan raden inte ritas som uppställning ska det
@@ -3086,6 +3087,7 @@ function bygg_blad(rotEl, blad){
          && inp.dataset.prioled === undefined            // kedjans led är steg, svarsrutan loggar
          && inp.dataset.brakdel !== 't'                  // staplat svar: EN evidens per bråk (nämnarrutan)
          && stegLoggar(inp)                              // stegraden: en evidens per rad (svarsrutan)
+         && !inp.closest('[data-logg-rad]')              // rad.loggRad: raden loggar en gång, efter loopen
          && String(inp.value).trim() !== ''
          && window.AK8_UI && AK8_UI.loggaForstaForsoket){
         AK8_UI.loggaForstaForsoket(inp, _store, _loggNod, ok);
@@ -3159,6 +3161,18 @@ function bygg_blad(rotEl, blad){
       }
       // Ta bort blink-klassen efter animationen
       setTimeout(function(){ inp.classList.remove('just-checked'); }, 500);
+    });
+    /* EN EVIDENS PER RAD (rad.loggRad, Joachim 2026-12-05, k1 d8 blad 1.2): procentraden "0,368421053 ≈ ▢ = ▢ %" är ETT
+       försök, rätt bara om varje ruta i raden är rätt (en tom ruta är inte rätt). Rutorna loggar inte var för sig (loopen
+       ovan hoppar över dem); raden loggar här, när någon ruta i den är ifylld — och bara första försöket. Utan rad.loggRad
+       som förut. */
+    rotEl.querySelectorAll('[data-logg-rad]').forEach(function(rr){
+      var _ri = [].slice.call(rr.querySelectorAll('input.ovn-in'));
+      if(!_ri.some(function(i){ return String(i.value).trim() !== ''; })) return;
+      var _rok = _ri.every(function(i){ return i.classList.contains('correct'); });
+      var _rg = rr.closest('[data-logg]') || rr.closest('.ovn-grupp'), _rn = _rg && _rg.getAttribute('data-logg');
+      var _rs = (_rg && _rg.getAttribute('data-logg-store') === 'k3') ? window.MasteryK3 : (_rg && _rg.getAttribute('data-logg-store') === 'k4') ? window.MasteryK4 : window.Mastery;
+      if(_rn && window.AK8_UI && AK8_UI.loggaForstaForsoket) AK8_UI.loggaForstaForsoket(rr, _rs, _rn, _rok);
     });
     /* KLICKRUTNÄTEN LOGGAR OCKSÅ (order 2026-10-09). Förr loggade bara rutorna i loopen ovan, så en
        grupp med data-logg men bara valrutnät (delbarhet, primtal, "närmast 2,8") gav ingen evidens alls

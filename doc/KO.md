@@ -15,7 +15,8 @@ Varje punkt säger vad som brister, var det mättes och när.
   13 sidor per brott (procentens avsnittssidor Grunder, Andelen, Delen och Det hela tillkom; den gamla d1-sidan leder vidare). 2026-12-05: samma
   13, nu 15 sidor per brott (åttans procent moment 2 Repetition från åk 7, momentsidan och uppgiftssidan). Två brott på vägen
   rättades: kapitelsida-grindens handskrivna sidlista (nu upptäckt på disk) och nämnar- och flerruts-grindens filter, som
-  inte tog med `ak8/k3/` (nu som sjuans k4, se nästa punkt).
+  inte tog med `ak8/k3/` (nu som sjuans k4, se nästa punkt). 2026-12-05 (senare): samma 13, nu 16 sidor per brott (moment 1
+  Grundläggande färdigheter laddar metodträningens motorfiler och räknas som bladsida).
 
 - [ ] **Nämnar- och flerruts-grinden mäter inte sidorna i nytt format.** Sidorna står i grindarnas lista men ger noll
   mätpunkter (`ak7/k4/andelen`, mätt 2026-12-05), och på `ak8/k3/d2-repetition/uppgift.html` räknar nämnar-grinden 12 av
@@ -69,38 +70,47 @@ Varje punkt säger vad som brister, var det mättes och när.
 
 ## Procent åk 8 (2026-12-04)
 
-- [ ] **Åttans startsida säger "Kapitel 1 och 2 är öppna; resten byggs under läsåret."** (`ak8/index.html`, hero), men
-  kapitel 3 Procent är öppet sedan 2026-12-04. Förslag till ny lydelse: "Kapitel 1, 2 och 3 är öppna; resten byggs under
-  läsåret." Elevtext — ändras först när Joachim godkänt lydelsen.
-- [ ] **Moment 2 Blad 4 nr 3: rutan som egen rad.** Klartexten har likheten "20 % av 120 = □ % av 80" under rubriken och
-  facit "Rutan: 30". Byggt: likheten står under rubriken, a) och b) med var sitt typval, och sist rutan själv som
-  fortsättningsrad "20 % av 120 = ▢ % av 80" (loggad till Andelen). Fråga: är det rätt form, eller ska rutan stå i
-  likheten under rubriken?
-- [ ] **Åttans kunskapsläge (`ak8/k3/kunskapslage`) har överraden "Kapitel 3 · Plugg till prov"**, som sjuans
-  ("Kapitel 4 · Plugg till prov"). Åttan har inget Plugg till prov än. Fråga: samma överrad, eller "Kapitel 3 · Procent"?
+- [x] **Åttans startsida** säger "Kapitel 1, 2 och 3 är öppna; resten byggs under läsåret." (BESLUT Joachim 2026-12-05,
+  ändrat samma dag.)
+- [x] **Moment 2 Blad 4 nr 3:** rutan står i likheten under rubriken, "20 % av 120 = ▢ % av 80", inte på egen rad
+  (BESLUT Joachim 2026-12-05, ändrat samma dag).
+- [x] **Åttans kunskapsläge** har överraden "Kapitel 3 · Procent" (BESLUT Joachim 2026-12-05, ändrat samma dag).
 - [ ] **Kunskapslägets mätare visar "0 av 0"** i både sjuans och åttans procentkarta (inte nytt 2026-12-04; mätt med
   sådd evidens 2026-12-04: kartan färgas, mätaren räknar inte).
-- [ ] **Moment 1 Grundläggande färdigheter har ingen Metodträning** (`ak8/k3/d1-grundlaggande`, som Plugg till prov:
-  `utanTraning`, undantaget i momentsida-grindens UTAN_METOD). Planen nämner sjuans gren Byta form (B1–B7) under
-  "Byta mellan former". Fråga: ska moment 1 få den grenen som metodträning (som moment 2 har Andelen, Delen och Det hela)?
-- [ ] **Blad 1.1:s löv.** Blad 1.1 Decimaltal större än 1 loggar på `mult-rakna:sma` "Små tal" (k1 d6, åk 8
-  repetition), eftersom kapitel 1 är hemvist och d6 inte har något löv för faktorer större än 1. Fråga: rätt löv, eller
-  ett eget?
-- [ ] **Blad 1.2 loggar två gånger per procentrad.** Decimalrutan och procentrutan loggar var sin evidens på
-  `avr-avrundning:begrepp` (formkedjans vanliga loggning: varje ruta). Fråga: ska bara en av dem (avrundningen,
-  decimalrutan) logga?
+- [x] **Moment 1 Grundläggande färdigheter** har sjuans gren Byta form (B1–B7) som Metodträning, länkad som i moment 2
+  (BESLUT Joachim 2026-12-05, byggt samma dag; undantaget i momentsida-grindens UTAN_METOD är borttaget).
+- [x] **Blad 1.1:s löv** `mult-rakna:sma` "Små tal" är rätt, ingen ny nod (BESLUT Joachim 2026-12-05).
+- [x] **Blad 1.2 loggar ett försök per procentrad**, rätt bara om både decimalrutan och procentrutan är rätt (BESLUT
+  Joachim 2026-12-05, byggt samma dag: `rad.loggRad` i bladkärnan).
 - [ ] **Loggningen i k1 d6 och d8 mäts inte av loggningsgrinden** (`loggnings-grind.js` mäter k1 d10, balansmetoden och
-  kapitel 4). Blad 1.1 och 1.2 är mätta i röken 2026-12-04: 39 försök per blad 1.1 (svarsrutan per mellanledsrad, varje
-  val, varje "Rätt svar"), 60 per blad 1.2.
-- [ ] **Vänsterspalten på k1 d6 och d8: de äldre bladen har fått var sin rubrik.** När blad 1.1 och 1.2 kom in som
-  rubrik med Variant A och B stod de äldre bladen rubriklösa bredvid, och navram-beteende fällde det ("varje flik får sin
-  rubrik", Joachim 2026-10-31). Nu står t.ex. rubriken "Avrundning" med raden "Avrundning" under, som på k3 d3. Fråga: godkänt
-  så, eller ska raden heta något annat (t.ex. "Blad")?
+  kapitel 4). Mätt i röken: blad 1.1 39 försök per blad (2026-12-04); blad 1.2 31 försök från rutorna per blad, ett per
+  procentrad (24) och ett per avrundningsruta (7), plus flervalen (2026-12-05).
+- [x] **Vänsterspalten på k1 d6 och d8** med rubrik och rad med samma namn ("Avrundning" / "Avrundning"): godkänt
+  (Joachim 2026-12-05).
 - [ ] **Stora tal på k1 d6: facit "48000000" klipps** (smalruta-svep, 84 px text i 74 px ruta). Rutan är en fast
   svarsruta (data-svar), som hålls i sitt mått med avsikt; samma på HEAD a82ed3c. Mätt 2026-12-05.
-- [ ] **Elevtext-låset godkände äldre texter i d6 och d8.** Godkännandet görs per fil, så blad-titlarna "Stora tal",
-  "Små tal", "Stora och små tal", "Problemuppgifter" (d6) och introtexterna i Avrundning och Överslagsräkning (d8), som
-  stod ogodkända sedan förut, godkändes 2026-12-04 tillsammans med blad 1.1 och 1.2 (1233 → 1219 ogodkända).
+- [ ] **14 äldre elevtexter i k1 d6 och d8 väntar på Joachims läsning** (Joachim 2026-12-05). De godkändes 2026-12-04 av
+  misstag, eftersom godkännandet görs per fil, och är tillbaka som ogodkända i elevtext-låset (1219 → 1233). {} står för
+  tal och ord som sätts in.
+  - `ak7/k1/d6-multiplikation/index.html`, bladens titlar (bladfliken och vänsterspalten):
+    1. "Stora tal"
+    2. "Små tal"
+    3. "Stora och små tal"
+    4. "Problemuppgifter"
+  - `ak7/k1/d8-avrundning/index.html`, bladens titlar:
+    5. "Avrundning"
+    6. "Överslagsräkning"
+    7. "Problemlösning" (bladet är grått, inte byggt)
+  - d8, bladet Avrundning:
+    8. intro: "Avrunda talet till den plats som står i uppgiften. Fyll i svaret och tryck på Kontrollera. Bladet är
+       blandat – hela tal och decimaltal om vartannat."
+    9. rubrik: "Avrunda talet"
+    10. raden: "Avrunda {} till närmaste {}:" (t.ex. "Avrunda 105 till närmaste tiotal:")
+  - d8, bladet Överslagsräkning:
+    11. intro: "Gör ett överslag: avrunda först talen, räkna sedan i huvudet. Fyll i ditt överslag och tryck på Kontrollera."
+    12. rubrik: "Gör ett överslag"
+    13. raden: "Avrunda {} till närmaste {} och räkna: {} · {} ≈"
+    14. raden: "Avrunda båda till närmaste {} och räkna: {} {} {} ≈"
 
 ## Äldre kö (Joachim 2026-11-10/11: "Behåll i kön och gör inte nu")
 
