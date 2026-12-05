@@ -40,6 +40,13 @@ Varje punkt säger vad som brister, var det mättes och när.
 
 ## Repetitionsprovet (order 2026-12-05)
 
+- [ ] **Versionsmärkning för hela boken — förslag, Joachim väljer.** Provsidan har `?v=<filens md5>` på sina 14 länkar
+  (`verktyg/versionsmarkera.js`, kontrolleras i repprov-grind) sedan 2026-12-05. Övriga 104 sidor med lokala skript
+  laddar dem utan märke och kan efter en push köra ny HTML med gamla skript ur cachen (Pages: max-age=600, en vanlig
+  omladdning hämtar bara om sidan). Förslag: samma skript för alla sidor och en egen grind, så att varje ändrad
+  fil märks på varje sida som laddar den. Kostnad: en ändring i en delad fil (t.ex. ak8-blad-ui.js) ändrar många
+  .html i samma commit. Filer som en sida laddar själv (bokskalets innehall/, dynamiska skript) märks inte.
+
 - [x] **Provets 20 uppgifter — byggda ur Repetition-taluppfattning-ak7-v2.docx (Joachim 2026-12-05: "bygg från docs
   filen nu, facit är kontrollerat av chatten som byggde det").** Ordagrant, med innehållsfilens bilder och exempel;
   filen ligger i `doc/innehall/repetition-taluppfattning-ak7/`. Stängd.
