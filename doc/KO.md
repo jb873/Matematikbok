@@ -40,13 +40,14 @@ Varje punkt säger vad som brister, var det mättes och när.
 
 ## Repetitionsprovet (order 2026-12-05)
 
-- [ ] **Versionsmärkning för hela boken — förslag, Joachim väljer.** Provsidan har `?v=<filens md5>` på sina 14 länkar
-  (`verktyg/versionsmarkera.js`, kontrolleras i repprov-grind) sedan 2026-12-05. Övriga 104 sidor med lokala skript
-  laddar dem utan märke och kan efter en push köra ny HTML med gamla skript ur cachen (Pages: max-age=600, en vanlig
-  omladdning hämtar bara om sidan). Förslag: samma skript för alla sidor och en egen grind, så att varje ändrad
-  fil märks på varje sida som laddar den. Kostnad: en ändring i en delad fil (t.ex. ak8-blad-ui.js) ändrar många
-  .html i samma commit. Filer som en sida laddar själv (bokskalets innehall/, dynamiska skript) märks inte.
-
+- [x] **Versionsmärkning för hela boken — BESLUT (Joachim 2026-12-05): ja.** Alla 104 sidor med lokala skript och css
+  (också kapitelsidorna) har `?v=<md5-märke>` på sina 1 367 länkar; `verktyg/versionsmarkera.js` kontrollerar alla sidor
+  och fäller en ändrad fil utan nytt märke (KONVENTIONER §2, VERSIONSMÄRKTA LÄNKAR). Stängd.
+- [ ] **Filer som laddas i kod har inget märke (öppen, Joachims val).** Märket sitter på länkarna i sidornas HTML. Det
+  som en sida laddar i kod har inget: `drill.html` hämtar bankens 16 skript och css från en lista i koden, bokskalet
+  hämtar `innehall/prov.js`, `ovamer-k2-mult-ak8.js` lägger till två blad-css på ak7-k2-ram.html, och css-filernas
+  `@import` följer inte med. En ändring i en sådan fil kan alltså fortfarande blandas med gamla filer vid F5. Förslag
+  om det ska åtgärdas: koden lägger på filens märke ur ett register som versionsmarkera.js skriver, inte för hand.
 - [x] **Provets 20 uppgifter — byggda ur Repetition-taluppfattning-ak7-v2.docx (Joachim 2026-12-05: "bygg från docs
   filen nu, facit är kontrollerat av chatten som byggde det").** Ordagrant, med innehållsfilens bilder och exempel;
   filen ligger i `doc/innehall/repetition-taluppfattning-ak7/`. Stängd.

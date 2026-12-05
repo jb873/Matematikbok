@@ -79,7 +79,7 @@ const PROBE = `(async function(){
   if(SABBA === 'siffror'){
     var tagna = 0;
     Array.prototype.forEach.call(document.styleSheets, function(ss){
-      if(!/fonts\\/fonts\\.css$/.test(ss.href || '')) return;
+      if(!/fonts\\/fonts\\.css(\\?[^#]*)?$/.test(ss.href || '')) return;   // länken bär ?v=<märke>
       try { for(var i = ss.cssRules.length - 1; i >= 0; i--) if(/lining-nums/.test(ss.cssRules[i].cssText)){ ss.deleteRule(i); tagna++; } }
       catch(e){ ut.noter.push('SABBA: fonts.css gick inte att läsa (' + e.message + ')'); }
     });

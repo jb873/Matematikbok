@@ -342,7 +342,7 @@ for (const s of kapSidor) {
 
 // VERSIONSMÄRKNINGEN (Joachim 2026-12-05): provsidans script- och css-länkar bär ?v=<filens märke>, så att en vanlig
 // omladdning aldrig blandar ny HTML med gamla skript ur cachen. Märkena sätts av verktyg/versionsmarkera.js --skriv.
-for (const f of require('./versionsmarkera').kontroll()) fel('VERSIONSMÄRKNINGEN – ' + f + ' (kör node verktyg/versionsmarkera.js --skriv)');
+{ const VM = require('./versionsmarkera'); for (const f of VM.kontroll(VM.provsidor())) fel('VERSIONSMÄRKNINGEN – ' + f + ' (kör node verktyg/versionsmarkera.js --skriv)'); }
 
 varningar.forEach(v => console.log('  varning: ' + v));
 brott.forEach(b => console.log('  ✗ ' + b));

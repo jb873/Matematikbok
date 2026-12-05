@@ -29,8 +29,8 @@ function sidor(){
     const test = /window\.(BLAD_\w+_TEST)\b/.exec(html);
     if(!karta && !test) return;
     const ctx = {}; ctx.window = ctx; ctx.document = {}; vm.createContext(ctx);
-    (html.match(/<script src="[^"]*js\/motor\/blad\/blad-[^"]+\.js"/g) || []).forEach(t => {
-      const fil = path.resolve(path.dirname(path.join(ROOT, sida)), /src="([^"]+)"/.exec(t)[1]);
+    (html.match(/<script src="[^"]*js\/motor\/blad\/blad-[^"?]+\.js(\?[^"]*)?"/g) || []).forEach(t => {   // länken bär ?v=<märke>
+      const fil = path.resolve(path.dirname(path.join(ROOT, sida)), /src="([^"?]+)/.exec(t)[1]);
       try { vm.runInContext(fs.readFileSync(fil, 'utf8'), ctx, { filename: fil }); } catch(e){}
     });
     (karta ? karta[1].match(/(\w+)\s*:\s*window\.(\w+)/g) || [] : []).forEach(par => {

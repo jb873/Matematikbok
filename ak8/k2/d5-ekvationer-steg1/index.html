@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Matematik · Åk 8 · Algebra · Ekvationer steg 1</title>
-<link rel="stylesheet" href="../../../fonts/fonts.css">
-<link rel="stylesheet" href="../../../js/motor/blad/ak7-delkapitel-kanon.css">
-<link rel="stylesheet" href="../../../js/motor/blad/ak7-k1blad-kanon.css">
+<link rel="stylesheet" href="../../../fonts/fonts.css?v=d5d13317">
+<link rel="stylesheet" href="../../../js/motor/blad/ak7-delkapitel-kanon.css?v=3ed76829">
+<link rel="stylesheet" href="../../../js/motor/blad/ak7-k1blad-kanon.css?v=05a871f6">
 <!-- Keypadens formgivning: DELAD fil. Låg förr som en ordagrann kopia här. -->
-<link rel="stylesheet" href="../../../js/motor/keypad.css">
-<link rel="stylesheet" href="../../../js/motor/navram/navram.css">
+<link rel="stylesheet" href="../../../js/motor/keypad.css?v=854b92c9">
+<link rel="stylesheet" href="../../../js/motor/navram/navram.css?v=6ee6b4b0">
 <style>
 /* Sidspecifika + isärdrivna regler (kvar efter css-flytten 2026-09-19). Det delade ligger i ak7-delkapitel-kanon.css + ak7-k1blad-kanon.css, länkade ovan. */
 :root{
@@ -111,7 +111,7 @@
 .valruta-btn:hover{border-color:var(--gold-lt,#c49a40);}
 </style>
 <!-- Balansmetodens kedja: DELAD formgivning (flyttad ur sjuans d4, samma regler där). -->
-<link rel="stylesheet" href="../../../js/motor/ekvationer-balans/ekv-kedja.css">
+<link rel="stylesheet" href="../../../js/motor/ekvationer-balans/ekv-kedja.css?v=30a2c927">
 </head>
 <body>
 
@@ -175,15 +175,15 @@
 </footer>
 
 <!-- MASTERY (k3-store) -->
-<script src="../../../js/mastery-karna.js"></script>
-<script src="../../../js/mastery-k3.js"></script>
+<script src="../../../js/mastery-karna.js?v=9bb61aab"></script>
+<script src="../../../js/mastery-k3.js?v=de52e592"></script>
 
 <!-- MOTOR: delad parser, kedjans rader, den delade rättaren och balansmetodens blad -->
-<script src="../../../js/motor/blad/ak8-blad-ui.js"></script>
-<script src="../../../js/motor/ekvationer-balans/ekv-parser.js"></script>
-<script src="../../../js/motor/ekvationer-balans/ekv-kedja.js"></script>
-<script src="../../../js/motor/ekvationer-balans/ekv-rattare.js"></script>
-<script src="../../../js/data/ak8-ekv1.js"></script>
+<script src="../../../js/motor/blad/ak8-blad-ui.js?v=afb1c451"></script>
+<script src="../../../js/motor/ekvationer-balans/ekv-parser.js?v=807a16b1"></script>
+<script src="../../../js/motor/ekvationer-balans/ekv-kedja.js?v=69b024cd"></script>
+<script src="../../../js/motor/ekvationer-balans/ekv-rattare.js?v=21a6e192"></script>
+<script src="../../../js/data/ak8-ekv1.js?v=63cc0e44"></script>
 <script>
 // Bladen ritas ur DATAN: dokumentets grupper, läget per nivå och sidans regler (js/data/ak8-ekv1.js).
 // NIVÅANTALET kommer ur datan: en yta och ett blad per nivå. Sätts före motorn, som ritar dessa i
@@ -199,13 +199,13 @@
   window.EKV_STEG = EKV_NIVAER.map(function(n){ return { data: AK8_EKV1, niva: +n, mount: 'niva' + n }; });
 })();
 </script>
-<script src="../../../js/motor/ekvationer-balans/ekvationer-balans.js"></script>
+<script src="../../../js/motor/ekvationer-balans/ekvationer-balans.js?v=a44ab8b8"></script>
 
 <!-- TAXONOMI + delade kontrakt -->
-<script src="../../../js/data/k3-taxonomi.js"></script>
-<script src="../../../js/data/forelasningar.js"></script>
-<script src="../../../js/data/k3-fardiga-test.js"></script>
-<script src="../../../js/motor/blad/delkapitel-skal.js"></script>
+<script src="../../../js/data/k3-taxonomi.js?v=a0c74499"></script>
+<script src="../../../js/data/forelasningar.js?v=66f4dec2"></script>
+<script src="../../../js/data/k3-fardiga-test.js?v=df334dc3"></script>
+<script src="../../../js/motor/blad/delkapitel-skal.js?v=98d5af97"></script>
 
 <script>
 // Sidan monteras av det delade skalet. En flik per nivå i datan.
@@ -218,12 +218,12 @@ DelkapitelSkal.montera({
 });
 </script>
 
-<script src="../../../js/motor/keypad-clearance.js"></script>
-<script src="../../../js/elevfeedback.js" defer></script>
+<script src="../../../js/motor/keypad-clearance.js?v=ef61996f"></script>
+<script src="../../../js/elevfeedback.js?v=6ddfcedb" defer></script>
 <!-- NAVIGATIONSRAMEN: delad nivårad + ram + delkapitel-receptet -->
-<script src="../../../js/motor/blad/nivarad.js"></script>
-<script src="../../../js/motor/navram/navram.js"></script>
-<script src="../../../js/motor/navram/navram-delkapitel.js"></script>
+<script src="../../../js/motor/blad/nivarad.js?v=c84c8bdb"></script>
+<script src="../../../js/motor/navram/navram.js?v=35d66bdb"></script>
+<script src="../../../js/motor/navram/navram-delkapitel.js?v=5864a7c7"></script>
 <script>
   /* Monteras SIST — efter allt som rör navigeringen. */
   if(window.NavRamDelkapitel) window.NavRamDelkapitel.montera({

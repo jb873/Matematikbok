@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Matematik · Åk 8 · Negativa tal</title>
-<link rel="stylesheet" href="../../fonts/fonts.css">
-<link rel="stylesheet" href="../../js/motor/blad/ak8-blad-kanon.css">
-<link rel="stylesheet" href="../../js/motor/blad/tecken.css">
+<link rel="stylesheet" href="../../fonts/fonts.css?v=d5d13317">
+<link rel="stylesheet" href="../../js/motor/blad/ak8-blad-kanon.css?v=58e3efd4">
+<link rel="stylesheet" href="../../js/motor/blad/tecken.css?v=1d1f4add">
 <style>
   :root{ --ink:#12110f; --ink-soft:#3d3630; --ink-faint:#7a6e65; --paper:#f7f3ea; --paper-lt:#faf7f1; --paper-dk:#ede6d6; --navy:#0f1e2e; --gold:#9a7228; --gold-lt:#c49a40; --blue:#2f6ea0; --serif:'Source Serif 4',Georgia,serif; --cinzel:'Cinzel','Times New Roman',serif; }
   *{ box-sizing:border-box; } body{ margin:0; background:var(--paper); color:var(--ink); font-family:var(--serif); }
@@ -72,7 +72,7 @@
   .konfetti-lager{ position:fixed; inset:0; pointer-events:none; z-index:9999; overflow:hidden; } .konfetti{ position:absolute; top:-20px; animation:kfall linear forwards; }
   @keyframes kfall{ to{ transform:translateY(105vh) rotate(540deg); opacity:.3; } }
 </style>
-<link rel="stylesheet" href="../../js/motor/blad/ak8-blad-ui.css">
+<link rel="stylesheet" href="../../js/motor/blad/ak8-blad-ui.css?v=58118599">
 </head>
 <body>
 <nav class="topnav">
@@ -124,13 +124,13 @@
 <footer id="del-footer">Digitalt läromedel i matematik · Åk 8 · Kapitel 1</footer>
 
 <!-- Blad-kärnan (fracSpan/fracRuta) + d2-bladen. Motorer orörda (bygg-id: blad-ak8-d2). -->
-<script src="../../js/data/ak8-k1-bok.js"></script>
-<script src="../../js/data/ak8-fardiga-test.js"></script>
-<script src="../../js/motor/blad/blad-karna.js"></script>
-<script src="../../js/motor/figur/svg-tallinje.js"></script>
-<script src="../../js/motor/figur/svg-termometer.js"></script>
-<script src="../../js/motor/blad/ak8-blad-ui.js"></script>
-<script src="../../js/motor/blad/blad-ak8-d2.js"></script>
+<script src="../../js/data/ak8-k1-bok.js?v=fdce5aea"></script>
+<script src="../../js/data/ak8-fardiga-test.js?v=a472322c"></script>
+<script src="../../js/motor/blad/blad-karna.js?v=f49d1480"></script>
+<script src="../../js/motor/figur/svg-tallinje.js?v=6e262404"></script>
+<script src="../../js/motor/figur/svg-termometer.js?v=bd3228b7"></script>
+<script src="../../js/motor/blad/ak8-blad-ui.js?v=afb1c451"></script>
+<script src="../../js/motor/blad/blad-ak8-d2.js?v=b02da5e1"></script>
 <script>
 (function(){
   // Delkapitel-numret är data-drivet ur bok-filen (single-source på nr) — matchar på filnamn.
@@ -167,7 +167,7 @@
   window.addEventListener('message', function(e){ if(!frame || !e || !e.data || typeof e.data.__fardHeight !== 'number') return; frame.style.height = Math.max(320, Math.min(e.data.__fardHeight, 2200)) + 'px'; });
 })();
 </script>
-<script src="../../js/motor/keypad-clearance.js"></script>
-<script src="../../js/elevfeedback.js" defer></script>
+<script src="../../js/motor/keypad-clearance.js?v=ef61996f"></script>
+<script src="../../js/elevfeedback.js?v=6ddfcedb" defer></script>
 </body>
 </html>

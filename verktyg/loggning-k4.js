@@ -35,8 +35,8 @@ function drillar(){
     if(!/js\/motor\/arbetsyta\/momentsida\.js/.test(html)) return;
     const ctx = {}; ctx.window = ctx; ctx.document = { getElementById(){ return null; }, querySelector(){ return null; }, querySelectorAll(){ return []; },
       createElement(){ return { style: {}, setAttribute(){}, appendChild(){} }; } }; vm.createContext(ctx);
-    (html.match(/<script src="[^"]+\.js"/g) || []).forEach(t => {
-      const src = path.resolve(path.dirname(fil), /src="([^"]+)"/.exec(t)[1]);
+    (html.match(/<script src="[^"?]+\.js(\?[^"]*)?"/g) || []).forEach(t => {   // länken bär ?v=<märke>
+      const src = path.resolve(path.dirname(fil), /src="([^"?]+)/.exec(t)[1]);
       if(!/js[\\/](data|motor[\\/](blad|figur|ovamer))[\\/]/.test(src)) return;
       try { vm.runInContext(fs.readFileSync(src, 'utf8'), ctx, { filename: src }); } catch(x){}
     });
