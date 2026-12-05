@@ -15,6 +15,8 @@
      LUCKOR      luckornas tal satta i texten ger en sann likhet (grinden räknar själv: tiondelar, hundradelar, hel)
      ORDNING     facit är talraden (intro) i storleksordning; samma tal i annan ordning är fel
      MELLANLED   innehållsfilens facitkedja (led) rättas som rätt; bara slutsvaret, eller frågan = slutsvaret, är fel
+     ÖVERSLAG    en deluppgift med intervall (överslag) godtar inte det exakta svaret utan ett led med avrundade tal:
+                 "576" och "18 · 32 = 576" är fel, facits överslag (led) är rätt (Joachim 2026-12-05)
      DELENS LÖV  ett löv per del finns, är ett löv och står i samma moment som uppgiftens
      LIKVÄRDIGT  42,50 = 42,5, 1 000 = 1000 och 42.5 godtas; ett avrundat svar med fel antal decimaler godtas inte
      FAKTORTRÄD  starttalet är ett heltal som inte är ett primtal; det rätta trädet rättas som rätt, och trädets
@@ -29,7 +31,8 @@
                                          --sabba lov       en uppgifts tagg blir en nod som inte finns
                                          --sabba lucka     luckornas tal blir tio gånger för stora
                                          --sabba ordning   storleksordningen vänds
-   KÖR:  node verktyg/repprov-grind.js [--sabba primtal|facit|lov|lucka|ordning]
+                                         --sabba overslag  exakt svar utan överslag: överslagens krav tas bort
+   KÖR:  node verktyg/repprov-grind.js [--sabba primtal|facit|lov|lucka|ordning|overslag]
    Exit 1 vid brott. Ingen nätväg, ingen fil ändras. */
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -54,6 +57,7 @@ const fel = (x) => brott.push(x);
 const prov = R.alla();
 if (sabba === 'primtal') { const d = prov.flatMap(p => p.uppgifter.flatMap(u => u.delar)).find(d => d.typ === 'faktortrad'); if (d) d.tal = 17; }
 if (sabba === 'lucka') { const d = prov.flatMap(p => p.uppgifter.flatMap(u => u.delar)).find(d => d.luckor); if (d) d.luckor = d.luckor.map(x => x * 10); }
+if (sabba === 'overslag') prov.forEach(p => p.uppgifter.forEach(u => u.delar.forEach(d => { delete d.overslag; })));
 if (sabba === 'ordning') { const d = prov.flatMap(p => p.uppgifter.flatMap(u => u.delar)).find(d => d.ordning); if (d) d.ordning = d.ordning.slice().reverse(); }
 if (sabba === 'lov') { prov[0].uppgifter[0].lov = 'finns:inte'; }
 
@@ -169,8 +173,8 @@ for (const p of prov) {
       else if (d.mellan) facit = komma(Math.round(((d.mellan[0] + d.mellan[1]) / 2) * 1e9) / 1e9);
       else if (d.svar != null) facit = komma([].concat(d.svar)[0], d.decimaler);
       else { fel(`${var_}: FACIT – deluppgiften har inget facit`); continue; }
-      if (d.mellanled) {
-        // MELLANLED: innehållsfilens kedja är rätt; bara slutsvaret, eller frågan = slutsvaret, är fel
+      if (d.mellanled || d.overslag) {
+        // MELLANLED och ÖVERSLAG: facits kedja (led) är rätt; bara slutsvaret, eller frågan = slutsvaret, är fel
         if (!d.led) fel(`${var_}: MELLANLED – kedjan (led) ur innehållsfilen saknas`);
         else if (R.rattaDel(d, d.led) !== 'ratt') fel(`${var_}: MELLANLED – facitkedjan "${d.led}" rättas inte som rätt`);
         if (R.rattaDel(d, facit) !== 'fel') fel(`${var_}: MELLANLED – bara slutsvaret ${facit} godtas`);
@@ -184,6 +188,13 @@ for (const p of prov) {
       if (v != null && d.svar != null) {
         const ratt = d.decimaler != null ? Math.round(v * 10 ** d.decimaler) / 10 ** d.decimaler : v;
         if (![].concat(d.svar).some(x => Math.abs(x - ratt) < 1e-9)) fel(`${var_}: FACIT – ${d.fraga} ${d.decimaler != null ? '≈' : '='} ${komma(ratt, d.decimaler)}, facit säger ${komma([].concat(d.svar)[0], d.decimaler)}`);
+      }
+      // ÖVERSLAG: det exakta svaret, ensamt eller efter frågan, godtas inte; facits överslag godtas
+      if (v != null && d.intervall) {
+        const exakt = komma(Math.round(v * 1e9) / 1e9);
+        if (R.rattaDel(d, exakt) !== 'fel') fel(`${var_}: ÖVERSLAG – det exakta svaret ${exakt} utan överslag godtas`);
+        if (R.rattaDel(d, d.fraga + ' = ' + exakt) !== 'fel') fel(`${var_}: ÖVERSLAG – "${d.fraga} = ${exakt}" godtas utan avrundade tal`);
+        if (!d.led) fel(`${var_}: ÖVERSLAG – facits överslag (led) saknas`);
       }
       if (v != null && d.intervall && !(v >= d.intervall[0] && v <= d.intervall[1])) fel(`${var_}: FACIT – ${d.fraga} = ${komma(v)} ligger utanför överslagets intervall ${d.intervall.join('–')}`);
       if (v != null) faktaKoll++;
@@ -220,6 +231,20 @@ const likv = [[{ svar: 42.5 }, '42,50', 'ratt'], [{ svar: 42.5 }, '42.5', 'ratt'
   // LUCKORNA och ORDNINGEN: alla rutor rätt; talen, inte uttryck
   [{ luckor: [12, 1.2] }, ['12', '1,2'], 'ratt'], [{ luckor: [12, 1.2] }, ['12', '1,20'], 'ratt'], [{ luckor: [12, 1.2] }, ['12', ''], 'fel'],
   [{ luckor: [12, 1.2] }, ['', ''], 'tom'], [{ luckor: [12, 1.2] }, ['1,2', '12'], 'fel'], [{ luckor: [10] }, ['5 + 5'], 'fel'],
+  // ÖVERSLAGET (Joachim 2026-12-05): ett led med avrundade tal före svaret
+  [{ fraga: '18 · 32', intervall: [500, 700], overslag: true }, '20 · 30 = 600', 'ratt'],
+  [{ fraga: '18 · 32', intervall: [500, 700], overslag: true }, '20 · 30 ≈ 600', 'ratt'],
+  [{ fraga: '18 · 32', intervall: [500, 700], overslag: true }, '576', 'fel'],
+  [{ fraga: '18 · 32', intervall: [500, 700], overslag: true }, '18 · 32 = 576', 'fel'],
+  [{ fraga: '18 · 32', intervall: [500, 700], overslag: true }, '18 · 30 = 540', 'fel'],
+  [{ fraga: '18 · 32', intervall: [500, 700], overslag: true }, '= 600', 'fel'],
+  [{ fraga: '18 · 32', intervall: [500, 700], overslag: true }, '600 = 600', 'fel'],
+  [{ fraga: '18 · 32', intervall: [500, 700], overslag: true }, '20 · 30 = 900', 'fel'],
+  [{ fraga: '2 987 / 5', intervall: [560, 640], overslag: true }, '3 000 / 5 = 600', 'ratt'],
+  [{ fraga: '623 + 875', intervall: [1400, 1600], overslag: true }, '600 + 900 = 1 500', 'ratt'],
+  [{ fraga: '623 + 875', intervall: [1400, 1600], overslag: true }, '623 + 875 = 1 498', 'fel'],
+  [{ fraga: '38 + 26 + 29', intervall: [90, 100], overslag: true }, '40 + 30 + 30 = 100', 'ratt'],
+  [{ fraga: '38 + 26 + 29', intervall: [90, 100], overslag: true }, '38 + 26 + 29 = 93', 'fel'],
   [{ ordning: [1, 2, 3] }, ['1', '2', '3'], 'ratt'], [{ ordning: [1, 2, 3] }, ['1', '3', '2'], 'fel'], [{ svar: 4 }, ['4'], 'fel']];
 for (const [d, s, v] of likv) if (R.rattaDel(d, s) !== v) fel(`LIKVÄRDIGT: ${JSON.stringify(d)} med "${s}" blir ${R.rattaDel(d, s)}, ska vara ${v}`);
 

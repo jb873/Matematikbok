@@ -30,6 +30,10 @@
      { …, mellanled: true }            "Skriv mellanleden": svaret är en kedja där något led före slutsvaret har fler
                                        räknetecken än frågan (47 + 38 = 40 + 30 + 7 + 8 = 70 + 15 = 85). Bara 85, eller
                                        47 + 38 = 85, är fel. led: innehållsfilens facitkedja, som grinden rättar.
+     { …, intervall, overslag: true }  "Gör en överslagsräkning" (Joachim 2026-12-05): ett ensamt svar räcker inte. Före
+                                       svaret står ett led med avrundade tal (20 · 30 = 600): ledet har ett räknetecken,
+                                       och varje tal i det slutar på 0 eller 5 eller har färre värdesiffror än uppgiftens
+                                       tal på samma plats. "576" och "18 · 32 = 576" är fel. led: facits överslag.
      { …, lov: '<löv>' }               delens eget löv (Mult/div: a–d multiplikation, e–h division). Delen loggar där;
                                        ett försök per löv och uppgift. Uppgiftens alla löv står i samma moment.
      likhet: false                     rutan står efter frågan, utan =; tecken: '≈' i stället för =
@@ -154,6 +158,32 @@ function harMellanled(d, svar){
   var fore = led.slice(0, -1), n = antalTecken(d.fraga || '');
   return fore.some(function(l){ return antalTecken(l) > n; });
 }
+/* ÖVERSLAGET (Joachim 2026-12-05): ett led före slutsvaret med avrundade tal. Ett tal är avrundat om det slutar på
+   0 eller 5, eller har färre värdesiffror än uppgiftens tal på samma plats (har ledet inte lika många tal som
+   uppgiften: färre än uppgiftens tal med minst värdesiffror). Ledet ska ha ett räknetecken. */
+function talen(s){ return String(s).replace(/(\d)[\s   ]+(?=\d)/g, '$1').match(/\d+(?:[.,]\d+)?/g) || []; }
+function vardesiffror(t){
+  var d = t.replace(/[.,]/g, '').replace(/^0+/, '');
+  if(!/[.,]/.test(t)) d = d.replace(/0+$/, '');
+  return Math.max(1, d.length);
+}
+function avrundatLed(d, led){
+  if(!antalTecken(led)) return false;
+  var upp = talen(d.fraga || ''), mina = talen(led);
+  if(!mina.length) return false;
+  var minst = upp.length ? Math.min.apply(null, upp.map(vardesiffror)) : Infinity;
+  return mina.every(function(t, i){
+    if(/[05]$/.test(t.replace(/[.,]/g, ''))) return true;
+    var jamfor = upp.length === mina.length ? vardesiffror(upp[i]) : minst;
+    return vardesiffror(t) < jamfor;
+  });
+}
+function harOverslag(d, svar){
+  var led = String(svar).split(/[=≈]/);
+  if(led[0].replace(/[\s   ]/g, '') === '') led = led.slice(1);
+  return led.slice(0, -1).some(function(l){ return avrundatLed(d, l); });
+}
+
 // Flera rutor (luckor, ordning): svaret är en lista, en sträng per ruta
 function rattaRutor(facit, svar){
   var lista = Array.isArray(svar) ? svar : [];
@@ -171,6 +201,7 @@ function rattaDel(d, svar){
   var tal = lasSvar(svar);
   if(!tal) return 'fel';
   if(d.mellanled && !harMellanled(d, svar)) return 'fel';
+  if(d.overslag && !harOverslag(d, svar)) return 'fel';
   if(d.intervall) return tal.varde >= d.intervall[0] - 1e-9 && tal.varde <= d.intervall[1] + 1e-9 ? 'ratt' : 'fel';
   if(d.mellan) return tal.varde > d.mellan[0] + 1e-9 && tal.varde < d.mellan[1] - 1e-9 ? 'ratt' : 'fel';
   var facit = [].concat(d.svar);
@@ -306,7 +337,7 @@ function tidText(ts){
 window.Repprov = {
   registrera: registrera, hamta: hamta, kortTitel: kortTitel, alla: function(){ return Object.keys(PROV).map(hamta); },
   moment: moment, momentAv: momentAv, momentRubrik: momentRubrik, maxPoang: maxPoang, uppgiftPoang: uppgiftPoang, nod: nod, momentNamn: momentNamn,
-  lasTal: lasTal, rattaDel: rattaDel, lovAv: lovAv, uppgiftLov: uppgiftLov, antalRutor: antalRutor, harMellanled: harMellanled, ratta: ratta, farg: farg, tranaMer: tranaMer,
+  lasTal: lasTal, rattaDel: rattaDel, lovAv: lovAv, uppgiftLov: uppgiftLov, antalRutor: antalRutor, harMellanled: harMellanled, harOverslag: harOverslag, ratta: ratta, farg: farg, tranaMer: tranaMer,
   las: las, spara: spara, status: status, starta: starta, sparaSvar: sparaSvar, avsluta: avsluta, tidText: tidText,
   nyckel: nyckel
 };

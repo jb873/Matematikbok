@@ -47,13 +47,10 @@ Varje punkt säger vad som brister, var det mättes och när.
   2026-12-05).** Mitt val i dag: "Tallinjer och decimaltal" = `position:rakna` (1–3), `position:resonera` (4),
   `position:enhet` (5) och `position:begrepp` (6); "Avrundning" = `avr-avrundning:begrepp` (13–17);
   "Överslagsräkning" = `avr-overslag:rakna` (18–20, också 20 "Sätt ut decimaltecknet").
-- [ ] **Uppgift 12 säger "Gör faktorträden i din anteckningsbok." men träden görs på sidan; Joachim väljer lydelse.**
-  Står ordagrant i dag. Mitt förslag: "Primtalsfaktorisera talen. Gör faktorträden." Mätt 2026-12-05.
-- [ ] **Det jag lade till i uppgifterna; Joachim tittar.** Etiketterna "Minsta" och "Största" vid rutorna i 16 (facits
-  ord). "38 + 26 + 29 ≈" före rutan i 19: rutan rättar överslaget (90–100, facit 40 + 30 + 30 = 100), och "ja" står inte
-  i en ruta. Överslagens intervall i 18: a 1 400–1 600, b 500–700, c 12 500–15 000, d 560–640; ett exakt svar inom
-  intervallet godtas också. Mellanleden i 10 och 11: något led före slutsvaret ska ha fler räknetecken än uppgiften,
-  så bara slutsvaret, eller uppgiften = slutsvaret, är fel.
+- [x] **Uppgift 12 — BESLUT (Joachim 2026-12-05): "Primtalsfaktorisera talen. Gör faktorträden."** Byggt. Stängd.
+- [x] **Det jag lade till — GODKÄNT (Joachim 2026-12-05).** "Minsta"/"Största" i 16, "38 + 26 + 29 ≈" i 19, intervallen
+  i 18 och mellanledsregeln i 10–11 (KONVENTIONER REPETITIONSPROV). Överslagen i 18 och 19 kräver nu ett led med
+  avrundade tal före svaret (ÖVERSLAGSREGELN); ett exakt svar ensamt är fel. Stängd.
 - [x] **Momenten i mockupen — BESLUT (Joachim 2026-12-05): ett moment i provet är en grupp av befintliga löv.** Inga
   nya noder. Momentnamnen kommer från mockupen, poängen summeras per moment och varje uppgift loggar på sitt eget löv
   (KONVENTIONER REPETITIONSPROV, MOMENTEN). Byggt: `moment: [{ namn, lov }]` i provets data; repprov-grind prövar
@@ -63,7 +60,7 @@ Varje punkt säger vad som brister, var det mättes och när.
   sabotage 18 → 3 · 5, 5 → 2 · 3 som fel. Stängd.
 - [x] **En tom uppgift — BESLUT (Joachim 2026-12-05): loggas inte, men ger 0 poäng i provet.** Så fungerar provet;
   repprov-grind och kontroll-svepet prövar det. Stängd.
-- [ ] **Ny elevtext att godkänna: 100 mallar i elevtext-låset (1 233 → 1 333), mätt 2026-12-05; Joachim tittar.** Andra
+- [x] **Ny elevtext: 1 333 mallar i elevtext-låset — Joachim godkänner dem själv (2026-12-05).** Stängd här. Andra
   omgången 2026-12-05: +31 mallar, innehållsfilens rubriker och frågor ordagrant och "Exempel" (exempelprovets
   rubriker är borta). Provets ram, 43 mallar
   (`repprov-bok.js` 29, `faktortrad.js` 8, `kapitel-lista.js` 6):

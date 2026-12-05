@@ -52,7 +52,7 @@ function probe(lage){
   function komma(x, dec){ return (dec != null ? Number(x).toFixed(dec) : String(x)).replace('.', ','); }
   function facit(d){
     if(d.luckor || d.ordning) return (d.luckor || d.ordning).map(function(x){ return komma(x); });
-    if(d.mellanled) return d.led || null;
+    if(d.mellanled || d.overslag) return d.led || null;
     if(d.intervall) return komma((d.intervall[0] + d.intervall[1]) / 2);
     if(d.mellan) return komma(Math.round(((d.mellan[0] + d.mellan[1]) / 2) * 1e9) / 1e9);
     if(d.svar != null) return komma([].concat(d.svar)[0], d.decimaler);

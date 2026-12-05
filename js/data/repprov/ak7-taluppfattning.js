@@ -9,7 +9,8 @@
 
    Det som står här men inte i innehållsfilens uppgiftstext: "Minsta" och "Största" i uppgift 16 (facits ord, en
    etikett per ruta) och "38 + 26 + 29" före rutan i uppgift 19 (överslaget rättas, inte "ja").
-   Uppgift 12 säger "Gör faktorträden i din anteckningsbok." men faktorträden görs här (köpunkt till Joachim).
+   Uppgift 12: "Gör faktorträden." i stället för "Gör faktorträden i din anteckningsbok.", eftersom träden görs här
+   (Joachim 2026-12-05). Överslagen (18, 19) kräver ett led med avrundade tal före svaret (overslag, Joachim 2026-12-05).
 
    Varje uppgift är taggad med ett befintligt löv i kapitel 1:s taxonomi (lov) och loggar där; i uppgift 7 och 8
    har delarna egna löv (multiplikation och division). Momenten är mockupens sex, var och ett en grupp av
@@ -75,7 +76,7 @@ Repprov.registrera({
                { fraga: '8 · 34', svar: 272, mellanled: true, led: '8 · 30 + 8 · 4 = 240 + 32 = 272' },
                { fraga: '5 · 3,2', svar: 16, mellanled: true, led: '5 · 3 + 5 · 0,2 = 15 + 1 = 16' },
                { fraga: '3 · 4,6', svar: 13.8, mellanled: true, led: '3 · 4 + 3 · 0,6 = 12 + 1,8 = 13,8' } ] },
-    { nr: 12, lov: 'primtal:metod', rubrik: 'Primtalsfaktorisera talen. Gör faktorträden i din anteckningsbok.',
+    { nr: 12, lov: 'primtal:metod', rubrik: 'Primtalsfaktorisera talen. Gör faktorträden.',
       delar: [ { typ: 'faktortrad', tal: 12 }, { typ: 'faktortrad', tal: 18 }, { typ: 'faktortrad', tal: 40 }, { typ: 'faktortrad', tal: 84 } ] },
 
     // 4  Avrundning
@@ -93,15 +94,15 @@ Repprov.registrera({
     { nr: 17, lov: 'avr-avrundning:begrepp', rubrik: 'Petra ska avrunda 37,46 till ental och skriver 37,46 ≈ 37,5 ≈ 38. Vilket är det rätta svaret?',
       delar: [ { fraga: '', svar: 37, decimaler: 0, likhet: false } ] },
 
-    // 5  Överslagsräkning (intervallen: ett rimligt överslag; facit står i intervallet)
+    // 5  Överslagsräkning (intervallen: ett rimligt överslag; facit står i intervallet; ett led med avrundade tal krävs)
     { nr: 18, lov: 'avr-overslag:rakna', rubrik: 'Gör en överslagsräkning. Avrunda först så att du kan räkna med huvudräkning.',
       exempel: ['31 · 58 ≈ 30 · 60 = 1 800'],
-      delar: [ { fraga: '623 + 875', intervall: [1400, 1600], tecken: '≈', led: '600 + 900 = 1 500' },
-               { fraga: '18 · 32', intervall: [500, 700], tecken: '≈', led: '20 · 30 = 600' },
-               { fraga: '27 · 498', intervall: [12500, 15000], tecken: '≈', led: '30 · 500 = 15 000' },
-               { fraga: '2 987 / 5', intervall: [560, 640], tecken: '≈', led: '3 000 / 5 = 600' } ] },
+      delar: [ { fraga: '623 + 875', intervall: [1400, 1600], tecken: '≈', overslag: true, led: '600 + 900 = 1 500' },
+               { fraga: '18 · 32', intervall: [500, 700], tecken: '≈', overslag: true, led: '20 · 30 = 600' },
+               { fraga: '27 · 498', intervall: [12500, 15000], tecken: '≈', overslag: true, led: '30 · 500 = 15 000' },
+               { fraga: '2 987 / 5', intervall: [560, 640], tecken: '≈', overslag: true, led: '3 000 / 5 = 600' } ] },
     { nr: 19, lov: 'avr-overslag:rakna', rubrik: 'Du har 100 kr. Kan du köpa tre varor som kostar 38 kr, 26 kr och 29 kr? Gör en överslagsräkning.',
-      delar: [ { fraga: '38 + 26 + 29', intervall: [90, 100], tecken: '≈', led: '40 + 30 + 30 = 100' } ] },
+      delar: [ { fraga: '38 + 26 + 29', intervall: [90, 100], tecken: '≈', overslag: true, led: '40 + 30 + 30 = 100' } ] },
     { nr: 20, lov: 'avr-overslag:rakna', rubrik: 'Beräkningarna är inte rätt utförda. Sätt ut decimaltecknet på rätt ställe.',
       delar: [ { fraga: '3 · 4,5 = 135', svar: 13.5, likhet: false }, { fraga: '36,4 / 7 = 520', svar: 5.2, likhet: false } ] }
   ]
