@@ -25,6 +25,7 @@
      SKALAN      fyrfärgsskalan: 100 % grön, ≥ 60 % gul, 34–59 % orange, < 34 % röd
      LOGGNINGEN  avslut loggar ett försök per besvarad uppgift på lövet, utan lövfält (färgar inte trädet)
      KORTET      kapitelsidan som listar provet pekar på en sida som finns, med provets innehållsfil
+     VERSIONSMÄRKNINGEN  provsidans script- och css-länkar bär ?v=<filens md5-märke> (verktyg/versionsmarkera.js)
 
    NEGATIVA PROV (grinden ska bli röd):  --sabba primtal   ett faktorträds starttal blir ett primtal (17)
                                          --sabba facit     en deluppgifts facit blir fel
@@ -338,6 +339,10 @@ for (const s of kapSidor) {
     if (!/js\/repprov\/repprov-karna\.js/.test(html)) fel(`${s}: KORTET – sidan laddar inte repprov-karna.js (kortet ritas inte)`);
   }
 }
+
+// VERSIONSMÄRKNINGEN (Joachim 2026-12-05): provsidans script- och css-länkar bär ?v=<filens märke>, så att en vanlig
+// omladdning aldrig blandar ny HTML med gamla skript ur cachen. Märkena sätts av verktyg/versionsmarkera.js --skriv.
+for (const f of require('./versionsmarkera').kontroll()) fel('VERSIONSMÄRKNINGEN – ' + f + ' (kör node verktyg/versionsmarkera.js --skriv)');
 
 varningar.forEach(v => console.log('  varning: ' + v));
 brott.forEach(b => console.log('  ✗ ' + b));
