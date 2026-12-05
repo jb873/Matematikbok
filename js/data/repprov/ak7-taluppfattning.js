@@ -5,8 +5,11 @@
    fem exempeluppgifter som prövar mekanismen: ett tal mellan två tal, beräkningar, avrundning med decimaler,
    överslag med intervall och faktorträdet. De byts mot innehållsfilens uppgifter ordagrant.
 
-   Varje uppgift är taggad med ett befintligt löv i kapitel 1:s taxonomi (lov). Taggen styr innehållet,
-   poängen per moment och den formativa texten. */
+   Varje uppgift är taggad med ett befintligt löv i kapitel 1:s taxonomi (lov) och loggar där. Momenten är mockupens
+   sex, var och ett en grupp av befintliga löv (Joachim 2026-12-05); poängen summeras per moment. Mult/div,
+   Talsorterna och Primtalsfaktorisering har Joachims löv. De tre andra har de löv exempeluppgifterna använder,
+   plus position:rakna (Tallinje, talföljder & storleksordna) i Tallinjer och decimaltal; de stäms av mot
+   innehållsfilen. */
 Repprov.registrera({
   id: 'ak7-taluppfattning',
   titel: 'Repetition · Taluppfattning åk 7',
@@ -15,6 +18,14 @@ Repprov.registrera({
   store: 'Mastery',
   miniraknare: false,
   sparrTimmar: 24,
+  moment: [
+    { namn: 'Tallinjer och decimaltal', lov: ['position:rakna', 'position:resonera'] },
+    { namn: 'Mult/div med 10, 100, 1000', lov: ['mult-rakna:pow10', 'div-rakna:pow10'] },
+    { namn: 'Talsorterna var för sig', lov: ['add-metoder:talsorterna', 'mult-metoder:talsorterna'] },
+    { namn: 'Avrundning', lov: ['avr-avrundning:begrepp'] },
+    { namn: 'Överslagsräkning', lov: ['avr-overslag:rakna'] },
+    { namn: 'Primtalsfaktorisering', lov: ['primtal:metod', 'primtal:kommunikation'] }
+  ],
   uppgifter: [
     { nr: 1, lov: 'position:resonera', rubrik: 'Skriv ett tal som ligger mellan 0,4 och 0,5.',
       delar: [ { fraga: '', mellan: [0.4, 0.5], likhet: false } ] },

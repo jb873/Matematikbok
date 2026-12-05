@@ -17,6 +17,11 @@
  * Grinden fäller också om en yta med rutor saknar keypad helt — då finns inget att mäta, och
  * tystnad vore ett falskt godkännande (V11/V14).
  *
+ * DOLDA TANGENTER (Joachim 2026-12-05): en tangent som inte syns är också låst. Grinden prövade förut bara de
+ * synliga knapparna, så en keypad där räknesätten var dolda (display: none, hidden, visibility: hidden) gick
+ * igenom som "alla tända" — så slapp repetitionsprovets sifferkeypad igenom. Nu räknas varje .kp-key i den
+ * synliga keypaden; en dold fäller, med sitt namn.
+ *
  * KNAPPARNAS VERKAN (Joachim 2026-10-26): INGEN KNAPP FÅR SKRIVA ETT ORD I EN RUTA. En tänd knapp
  * kan ändå vara fel: i vanliga rutor skrev bråkknappen "frac" och potensknappen "pot", och den
  * här grinden såg det inte, eftersom den bara mätte att knapparna var upplåsta. Nu TRYCKS varje
@@ -29,6 +34,7 @@
  *
  * KÖR:  node verktyg/keypad-grind.js [--sida <delsträng>] [--lista] [--sabba ord]
  *   --sabba ord  potensknappen skriver "pot" igen (i sidan, före mätningen) — negativ verifiering.
+ *   --sabba dold π-tangenten döljs (display: none) i sidan före mätningen — negativ verifiering av DOLDA.
  * Exit 1 vid låst tecken eller fel verkan. Ingen nätväg, ingen fil ändras. */
 'use strict';
 const path = require('path'), fs = require('fs'), os = require('os'), { spawnSync } = require('child_process');
@@ -55,6 +61,7 @@ const PROBE = `(function(){
     var a = document.activeElement; if(a && a.tagName === 'INPUT'){ a.value += 'pot'; }
     e.stopImmediatePropagation(); e.preventDefault();
   }, true);
+  if(${JSON.stringify(SABBA)} === 'dold'){ var _sd = document.createElement('style'); _sd.textContent = '.kp-key[data-key="\\u03c0"]{display:none !important}'; document.head.appendChild(_sd); }
   function synlig(el){ return !!el.offsetParent; }
   var ut = { ytor: [], onerr: window.__onerr || null };
 
@@ -150,7 +157,7 @@ const PROBE = `(function(){
     var rutor = Array.prototype.filter.call(
       document.querySelectorAll('input.ovn-in, input.ak8-in, input.seg-text, input.ak8-exprtxt, input.mult-upp-ans, input.rp-in, input.ft-in'), synlig);
     if(!rutor.length) return;
-    var y = { yta: namn, rutor: rutor.length, knappar: 0, lasta: [], ordrutor: 0, provade: 0, verkan: [], tryck: 0 };
+    var y = { yta: namn, rutor: rutor.length, knappar: 0, lasta: [], dolda: [], ordrutor: 0, provade: 0, verkan: [], tryck: 0 };
 
     var sett = {}, kp = null;
     rutor.forEach(function(inp){
@@ -170,6 +177,12 @@ const PROBE = `(function(){
       });
       var knappar = Array.prototype.filter.call(kp.querySelectorAll('.kp-key'), synlig);
       y.knappar = knappar.length;
+      // DOLDA: varje tangent i den synliga keypaden som inte ritas (display: none, hidden, visibility: hidden)
+      Array.prototype.forEach.call(kp.querySelectorAll('.kp-key'), function(b){
+        if(synlig(b) && getComputedStyle(b).visibility !== 'hidden') return;
+        var nyckel = b.getAttribute('data-key') || b.textContent.trim() || '?';
+        if(y.dolda.indexOf(nyckel) < 0) y.dolda.push(nyckel);
+      });
       knappar.forEach(function(b){
         var skal = last(b);
         if(skal.length){
@@ -224,6 +237,7 @@ fs.writeFileSync(TMP_RP, RP.omslut(PROBE));
 
 let fel = 0, ytor = 0, knappar = 0, tryck = 0;
 const berorda = {};                                            // sidor med fel verkan, för rapporten
+const dolda = {};                                              // sidor med dolda tangenter, för rapporten
 console.log('KEYPAD-GRIND — keypaden är alltid helt upplåst\n');
 
 /* UPPGIFTSSIDORNA I NYTT FORMAT (Joachim 2026-11-27): hittade på skalet (verktyg/uppgiftssidor.js, delad med
@@ -268,7 +282,13 @@ Sidor.blad().concat(UPPG).forEach(sida => {
         + (y.utanKeypad || []).slice(0, 2).join(' · ') + ' — en yta med inmatning ska ha keypad');
       return;
     }
+    if(y.dolda && y.dolda.length){
+      fel += y.dolda.length; dolda[sida] = (dolda[sida] || 0) + y.dolda.length;
+      console.log('✗ ' + sida.replace(/\/index\.html$/, '') + ' · ' + y.yta + ': ' + y.dolda.length
+        + ' tangent(er) DOLDA — en dold tangent är låst\n     ' + y.dolda.slice(0, 12).join(' · '));
+    }
     if(!y.lasta.length){
+      if(y.dolda && y.dolda.length) return;
       console.log('✓ ' + sida.replace(/\/index\.html$/, '') + ' · ' + y.yta + ' (' + y.knappar + ' knappar, alla tända · '
         + y.provade + ' talruttyper' + (y.ordrutor ? ' · ' + y.ordrutor + ' ordruttyper med dold keypad' : '') + ')');
       return;
@@ -285,6 +305,8 @@ fel += MP.granska();
 if(!ytor){ fel++; console.log('\n✗ inga ytor mätta' + (BARA ? ' för --sida ' + BARA : '') + ' — en grind som inte mäter något är inte grön'); }
 if(Object.keys(berorda).length) console.log('\nSidor med fel verkan: ' + Object.keys(berorda).length + '\n  '
   + Object.keys(berorda).map(s => s.replace(/\/index\.html$/, '') + ' (' + berorda[s] + ')').join('\n  '));
+if(Object.keys(dolda).length) console.log('\nSidor med dolda tangenter: ' + Object.keys(dolda).length + '\n  '
+  + Object.keys(dolda).map(s => s.replace(/\/index\.html$/, '') + ' (' + dolda[s] + ')').join('\n  '));
 console.log('\n' + (fel ? '✗ KEYPAD-GRIND RÖD (' + fel + ')' : '✓ KEYPAD-GRIND GRÖN')
   + ' · ' + ytor + ' ytor, ' + knappar + ' knappar prövade, ' + tryck + ' tryckningar');
 process.exit(fel ? 1 : 0);

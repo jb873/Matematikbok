@@ -76,8 +76,9 @@ function bokdata(){
     block: [{ typ: 'repprov-innehall', id: 'rp-innehall' }] }];
   var forra = null, k = 0;
   def.uppgifter.forEach(function(u){
-    if(!forra || forra.lov !== u.lov){
-      forra = { id: 'moment-' + (++k), titel: Repprov.momentNamn(def, u.lov), lov: u.lov, block: [] };
+    var mk = Repprov.momentAv(def, u);
+    if(!forra || forra.lov !== mk){
+      forra = { id: 'moment-' + (++k), titel: Repprov.momentRubrik(def, mk), lov: mk, block: [] };
       avsnitt.push(forra);
     }
     forra.block.push({ typ: 'repprov-uppgift', id: 'rp-u' + u.nr, nr: u.nr });
@@ -91,7 +92,8 @@ function bokdata(){
 function innehall(){
   var mom = [], forra = null;
   def.uppgifter.forEach(function(u){
-    if(!forra || forra.lov !== u.lov){ forra = { lov: u.lov, namn: Repprov.momentNamn(def, u.lov), antal: 0, forsta: u.nr }; mom.push(forra); }
+    var mk2 = Repprov.momentAv(def, u);
+    if(!forra || forra.lov !== mk2){ forra = { lov: mk2, namn: Repprov.momentRubrik(def, mk2), antal: 0, forsta: u.nr }; mom.push(forra); }
     forra.antal++;
   });
   return h('div', { class: 'rp-innehall' },

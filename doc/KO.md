@@ -16,7 +16,8 @@ Varje punkt säger vad som brister, var det mättes och när.
   13, nu 15 sidor per brott (åttans procent moment 2 Repetition från åk 7, momentsidan och uppgiftssidan). Två brott på vägen
   rättades: kapitelsida-grindens handskrivna sidlista (nu upptäckt på disk) och nämnar- och flerruts-grindens filter, som
   inte tog med `ak8/k3/` (nu som sjuans k4, se nästa punkt). 2026-12-05 (senare): samma 13, nu 16 sidor per brott (moment 1
-  Grundläggande färdigheter laddar metodträningens motorfiler och räknas som bladsida).
+  Grundläggande färdigheter laddar metodträningens motorfiler och räknas som bladsida). 2026-12-05 (repetitionsprovet):
+  samma 13, 57 bladsidor; provsidan är en bladsida och mäts av alla verktyg, utan undantag.
 
 - [ ] **Nämnar- och flerruts-grinden mäter inte sidorna i nytt format.** Sidorna står i grindarnas lista men ger noll
   mätpunkter (`ak7/k4/andelen`, mätt 2026-12-05), och på `ak8/k3/d2-repetition/uppgift.html` räknar nämnar-grinden 12 av
@@ -27,26 +28,34 @@ Varje punkt säger vad som brister, var det mättes och när.
   «problemlosning» ≠ id-suffix «problem», så kortet i navet öppnar ingen drill. Samma brott på HEAD d559c02, före
   2026-12-01 års ändringar. Mätt 2026-12-01 (`verktyg/koppling-grind.js`).
 
+- [ ] **Keypad-grinden fäller dolda tangenter — 177 sidor slår, inget rättat (Joachim 2026-12-05: mät först).** Mätt
+  2026-12-05 över hela boken (`verktyg/keypad-grind.js`, 779 ytor). Varje träff är en bokstavstangent som döljs:
+  x y a b c n (302 ytor), a b c n (123), y a b c n (62) och några få till. Inga siffror, räknesätt eller byggknappar är
+  dolda, och utan DOLDA vore grinden grön. Det är knappsatsregeln "Knappsatsen visar bladets egna bokstäver"
+  (Joachim 2026-11-21, `AK8_UI.keypadBokstaver`), som döljer de platser bladet inte har bokstäver till. Procentbladen
+  döljer alla sex. Sidorna är uppgiftssidorna i nytt format: k3 d1 (20), d2 (28) och d3 (52), k4 d1 procent (54), d2 (4)
+  och d3 (14) samt åttans k3 d2 (5). De två reglerna säger emot varandra. Joachim väljer: undanta bokstäverna som
+  bladets data döljer, eller visa alla sex bokstäver.
+
 ## Repetitionsprovet (order 2026-12-05)
 
-- [ ] **Provets 20 uppgifter.** Provet bär fem exempeluppgifter som prövar mekanismen: ett tal mellan, beräkningar,
+- [ ] **Provets 20 uppgifter.** Provet har fem exempeluppgifter som prövar mekanismen: ett tal mellan, beräkningar,
   avrundning med decimaler, överslag med intervall och faktorträdet (`js/data/repprov/ak7-taluppfattning.js`). Kortet
-  på kapitel 3 är öppet med dem. De byts ordagrant mot innehållsfilen när den finns i `doc/innehall/`.
-- [ ] **Momenten i mockupen finns inte som ett löv var.** Varje uppgift taggas med ett löv eller en nod. Tre av mockupens
-  moment motsvarar inget enskilt löv:
-  - "Mult/div med 10, 100, 1000" är två löv: `mult-rakna:pow10` och `div-rakna:pow10`. Ingen nod har bara de två.
-  - "Talsorterna var för sig" är två löv: `add-metoder:talsorterna` och `mult-metoder:talsorterna`.
-  - "Primtalsfaktorisering": faktorträdet loggar på `primtal:metod` ("Bygg faktorträd"), en skriven primtalsfaktorisering
-    på `primtal:kommunikation`.
-
-  Förslag: provets moment får ett eget namn per löv (`momentnamn`, finns). Två löv blir ett moment i provet bara om ett
-  nytt gemensamt löv eller en ny nod läggs i taxonomin. Joachim väljer.
-- [ ] **Faktorträdets regel prövar inte varje uppdelning.** Regeln (KONVENTIONER REPETITIONSPROV) gäller produkten av de
-  markerade primtalen. 18 → 3 och 5, sedan 5 → 2 och 3 rättas därför som rätt (3 · 2 · 3 = 18), fast 3 · 5 inte är 18.
-  Fråga: ska varje uppdelning också stämma?
-- [ ] **En uppgift utan svar loggas inte.** Det följer momentens test, där en tom ruta inte loggas. Fråga: ska en tom
-  uppgift i ett avslutat prov loggas som fel?
-- [ ] **Ny elevtext att godkänna: 63 mallar i elevtext-låset (1 233 → 1 296), mätt 2026-12-05.** Provets ram, 43 mallar
+  på kapitel 3 är öppet med dem. Innehållet kommer som en kontrollräknad md-fil (Joachim 2026-12-05;
+  `Repetition-taluppfattning-ak7-v2.docx` är Joachims underlag och byggs inte). Uppgifterna byts då ordagrant, och
+  momentens löv stäms av mot filen. I dag har tre av mockupens moment de löv som exempeluppgifterna använder. Mitt val:
+  "Tallinjer och decimaltal" = `position:rakna` + `position:resonera`, "Avrundning" = `avr-avrundning:begrepp` och
+  "Överslagsräkning" = `avr-overslag:rakna`.
+- [x] **Momenten i mockupen — BESLUT (Joachim 2026-12-05): ett moment i provet är en grupp av befintliga löv.** Inga
+  nya noder. Momentnamnen kommer från mockupen, poängen summeras per moment och varje uppgift loggar på sitt eget löv
+  (KONVENTIONER REPETITIONSPROV, MOMENTEN). Byggt: `moment: [{ namn, lov }]` i provets data; repprov-grind prövar
+  grupperna. Stängd.
+- [x] **Faktorträdets uppdelningar — BESLUT (Joachim 2026-12-05): varje uppdelning måste stämma.** 18 → 3 · 5 är fel,
+  också om primtalen till sist ger 18. Byggt i `faktortrad.js` och i KONVENTIONER; repprov-grind rättar Joachims
+  sabotage 18 → 3 · 5, 5 → 2 · 3 som fel. Stängd.
+- [x] **En tom uppgift — BESLUT (Joachim 2026-12-05): loggas inte, men ger 0 poäng i provet.** Så fungerar provet;
+  repprov-grind och kontroll-svepet prövar det. Stängd.
+- [ ] **Ny elevtext att godkänna: 69 mallar i elevtext-låset (1 233 → 1 302), mätt 2026-12-05; Joachim tittar.** Provets ram, 43 mallar
   (`repprov-bok.js` 29, `faktortrad.js` 8, `kapitel-lista.js` 6):
   - knappar och rubriker: Starta testet, Fortsätt testet, Visa resultatet, Avsluta provet, Ja, avsluta och rätta,
     Nej, fortsätt, Klart!, Innehåll, Poäng per moment, Repetition, Resultat · {namn};
@@ -58,11 +67,13 @@ Varje punkt säger vad som brister, var det mättes och när.
   - faktorträdet: Tryck på ett tal:, Dela upp, Ta bort delning, Primtal, primtal;
   - kortet: Test, Starta, Fortsätt, Resultat, "{n} uppgifter · {p} p · rättas vid avslut", "Kan göras igen {tid}".
 
+  Momentens namn, 6 mallar, ur mockupen (Tallinjer och decimaltal, Mult/div med 10, 100, 1000, Talsorterna var för sig,
+  Avrundning, Överslagsräkning, Primtalsfaktorisering).
   Exempelprovet, 7 mallar (titel, kortets beskrivning och uppgifternas fem rubriker); de byts med innehållsfilen.
   Bokskalets kopia (`js/bok/bok.js`), 13 mallar från Fysikboken.
   De flesta syns inte i provet (nivånamnen, Djupdykning, Stödbok); "Tillbaka till delkapitlet (Esc)" är Stäng-knappens
   tooltip och leder till kapitelsidan. Kopian ändras inte (KALLA.md).
-- [ ] **Keypaden täcker nederdelen av uppslagets andra sida.** Keypaden är hel och upplåst (KONVENTIONER §3) och
+- [ ] **Keypaden täcker nederdelen av uppslagets andra sida; Joachim tittar.** Keypaden är hel och upplåst (KONVENTIONER §3) och
   för bred för marginalen. Den står därför nederst på den sida i uppslaget som eleven inte skriver i, medan en ruta har
   fokus: cirka 390 × 175 px vid 1366 × 633. Står det en uppgift där, flyttar keypaden när eleven trycker i den. Med 20
   uppgifter kan den täcka text som eleven vill läsa under tiden. Mätt 2026-12-05.

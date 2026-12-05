@@ -6,11 +6,16 @@
    KRÄVS PER PROV
      TAGG        varje uppgift är taggad med en nod som finns i provets taxonomi; ett löv loggas, en nod som inte
                  är ett löv loggas inte (varning: föreslå ett löv)
+     MOMENT      provets moment (moment: [{ namn, lov }]) är grupper av befintliga löv: varje löv finns och är ett löv,
+                 inget löv står i två moment, och varje uppgifts löv står i exakt ett moment (Joachim 2026-12-05).
+                 MOMENTGRUPPEN prövas med ett eget litet prov: två uppgifter på två löv i samma moment ger ett moment
+                 med summerad poäng, och var uppgift loggar på sitt eget löv
      FACIT       varje deluppgift har ett facit (svar, intervall, mellan eller faktorträd), och facit rättas som rätt
                  i provets egen rättning (svaret med sina decimaler, intervallets mitt)
      LIKVÄRDIGT  42,50 = 42,5, 1 000 = 1000 och 42.5 godtas; ett avrundat svar med fel antal decimaler godtas inte
      FAKTORTRÄD  starttalet är ett heltal som inte är ett primtal; det rätta trädet rättas som rätt, och trädets
-                 fyra regler fäller: faktorn 1, 1 markerat som primtal, en gren som slutar omarkerad, fel produkt
+                 regler fäller: faktorn 1, 1 markerat som primtal, en gren som slutar omarkerad, fel produkt, och
+                 en uppdelning som inte stämmer — Joachims sabotage 18 → 3 · 5, 5 → 2 · 3 (primtalen ger 18) är fel
      SKALAN      fyrfärgsskalan: 100 % grön, ≥ 60 % gul, 34–59 % orange, < 34 % röd
      LOGGNINGEN  avslut loggar ett försök per besvarad uppgift på lövet, utan lövfält (färgar inte trädet)
      KORTET      kapitelsidan som listar provet pekar på en sida som finns, med provets innehållsfil
@@ -68,11 +73,27 @@ for (const p of prov) {
   const tax = window[p.taxonomi || 'K1_TAXONOMI'];
   if (!tax) { fel(`${namn}: taxonomin ${p.taxonomi} finns inte`); continue; }
   if (!p.uppgifter || !p.uppgifter.length) fel(`${namn}: provet har inga uppgifter`);
+  if (p.moment) {
+    const sett = {};
+    for (const m of p.moment) {
+      if (!m.namn) fel(`${namn}: MOMENT – ett moment saknar namn`);
+      if (!m.lov || !m.lov.length) fel(`${namn}: MOMENT – "${m.namn}" har inga löv`);
+      for (const l of m.lov || []) {
+        const n = R.nod(p, l);
+        if (!n) fel(`${namn}: MOMENT – "${m.namn}": noden ${l} finns inte i ${p.taxonomi} (inga nya noder)`);
+        else if (n.niva !== 'lovnod') fel(`${namn}: MOMENT – "${m.namn}": ${l} är inte ett löv`);
+        if (sett[l]) fel(`${namn}: MOMENT – ${l} står i både "${sett[l]}" och "${m.namn}"`);
+        sett[l] = m.namn;
+      }
+    }
+  }
   const nr = p.uppgifter.map(u => u.nr);
   if (new Set(nr).size !== nr.length) fel(`${namn}: två uppgifter har samma nummer`);
   for (const u of p.uppgifter) {
     const n = R.nod(p, u.lov);
     if (!n) fel(`${namn} uppgift ${u.nr}: TAGG – noden ${u.lov} finns inte i ${p.taxonomi}`);
+    if (p.moment) { const i = p.moment.filter(m => (m.lov || []).includes(u.lov)).length;
+      if (i !== 1) fel(`${namn} uppgift ${u.nr}: MOMENT – lövet ${u.lov} står i ${i} moment (ska vara exakt ett)`); }
     else if (n.niva !== 'lovnod') varningar.push(`${namn} uppgift ${u.nr}: taggen ${u.lov} är inte ett löv – loggas inte (föreslå ett löv)`);
     if (!u.delar || !u.delar.length) fel(`${namn} uppgift ${u.nr}: inga deluppgifter`);
     for (const d of u.delar || []) {
@@ -91,6 +112,9 @@ for (const p of prov) {
           'sammansatt markerat': { v: String(d.tal), p: false, b: [{ v: String(f[0]), p: true, b: null }, { v: String(d.tal / f[0]), p: true, b: null }] }
         };
         if (f.length === 2) delete neg['sammansatt markerat'];   // d.tal / f[0] är då ett primtal
+        // en uppdelning som inte stämmer, fast primtalen ger starttalet: tal → f0 · (fel tal), som delas i resten
+        if (f.length > 2) neg['uppdelning stämmer inte'] = { v: String(d.tal), p: false, b: [{ v: String(f[0]), p: true, b: null },
+          Object.assign(rattTrad(d.tal / f[0]), { v: String(d.tal / f[0] + 1) })] };
         for (const [k, t] of Object.entries(neg)) if (F.ratta(d.tal, t) !== 'fel') fel(`${var_}: FAKTORTRÄD – "${k}" rättas inte som fel`);
         if (F.ratta(d.tal, { v: String(d.tal), p: false, b: null }) !== 'tom') fel(`${var_}: FAKTORTRÄD – ett orört träd är inte obesvarat`);
         continue;
@@ -124,6 +148,36 @@ const likv = [[{ svar: 42.5 }, '42,50', 'ratt'], [{ svar: 42.5 }, '42.5', 'ratt'
   [{ svar: 13, decimaler: 1 }, '13', 'fel'], [{ svar: 13, decimaler: 1 }, '13,0', 'ratt'], [{ svar: 0.3, decimaler: 3 }, '0,3', 'fel'],
   [{ mellan: [0.4, 0.5] }, '0,45', 'ratt'], [{ mellan: [0.4, 0.5] }, '0,4', 'fel'], [{ intervall: [900, 1100] }, '1 100', 'ratt']];
 for (const [d, s, v] of likv) if (R.rattaDel(d, s) !== v) fel(`LIKVÄRDIGT: ${JSON.stringify(d)} med "${s}" blir ${R.rattaDel(d, s)}, ska vara ${v}`);
+
+// FAKTORTRÄDET, Joachims sabotage (2026-12-05): 18 → 3 · 5, 5 → 2 · 3. Primtalen 3 · 2 · 3 ger 18, men 3 · 5 är inte 18.
+{
+  const sabotage = { v: '18', p: false, b: [{ v: '3', p: true, b: null }, { v: '5', p: false, b: [{ v: '2', p: true, b: null }, { v: '3', p: true, b: null }] }] };
+  if (F.ratta(18, sabotage) !== 'fel') fel('FAKTORTRÄD – 18 → 3 · 5, 5 → 2 · 3 rättas som ' + F.ratta(18, sabotage) + ', ska vara fel (varje uppdelning ska stämma)');
+  if (F.ratta(18, rattTrad(18)) !== 'ratt') fel('FAKTORTRÄD – 18 → 2 · 9, 9 → 3 · 3 rättas inte som rätt');
+}
+
+// MOMENTGRUPPEN: ett eget litet prov, två löv i ett moment
+{
+  const gp = R.registrera({ id: 'grind-momentgrupp', titel: 'Grind', taxonomi: 'K1_TAXONOMI', store: 'GrindStore',
+    moment: [{ namn: 'Mult/div med 10, 100, 1000', lov: ['mult-rakna:pow10', 'div-rakna:pow10'] }, { namn: 'Avrundning', lov: ['avr-avrundning:begrepp'] }],
+    uppgifter: [
+      { nr: 1, lov: 'mult-rakna:pow10', delar: [{ fraga: '10 · 3', svar: 30 }, { fraga: '100 · 3', svar: 300 }] },
+      { nr: 2, lov: 'avr-avrundning:begrepp', delar: [{ fraga: '3,46', svar: 3.5, decimaler: 1 }] },
+      { nr: 3, lov: 'div-rakna:pow10', delar: [{ fraga: '30 : 10', svar: 3 }] }] });
+  const m = R.moment(gp);
+  if (m.length !== 2 || m[0].namn !== 'Mult/div med 10, 100, 1000' || m[0].max !== 3 || m[0].uppgifter.join() !== '1,3')
+    fel('MOMENTGRUPPEN – momenten blir ' + JSON.stringify(m.map(x => [x.namn, x.max, x.uppgifter])) + ', väntat Mult/div (uppgift 1 och 3, 3 p) och Avrundning');
+  const poster = [];
+  window.GrindStore = { loggaForsok: (n, r) => poster.push(n + '=' + r) };
+  R.starta(gp.id, 1000);
+  R.sparaSvar(gp.id, '1-0', '30'); R.sparaSvar(gp.id, '1-1', '300'); R.sparaSvar(gp.id, '3-0', '3');   // uppgift 2 tom
+  const fs_ = R.avsluta(gp.id, 2000);
+  const mm = fs_ && fs_.moment.find(x => x.nod === 'Mult/div med 10, 100, 1000');
+  if (!mm || mm.poang !== 3 || mm.max !== 3) fel('MOMENTGRUPPEN – poängen summeras inte per moment: ' + JSON.stringify(fs_ && fs_.moment));
+  if (poster.join() !== 'mult-rakna:pow10=ratt,div-rakna:pow10=ratt') fel('MOMENTGRUPPEN – loggningen blev ' + poster.join() + ', väntat var uppgift på sitt eget löv (och den tomma inte alls)');
+  if (fs_ && fs_.poang !== 3) fel('MOMENTGRUPPEN – den tomma uppgiften ska ge 0 poäng: totalen blev ' + fs_.poang);
+  localStorage.removeItem(R.nyckel(gp.id)); delete window.GrindStore;
+}
 
 // SKALAN
 for (const [a, f] of [[1, 'gron'], [0.999, 'gul'], [0.6, 'gul'], [0.599, 'orange'], [0.34, 'orange'], [0.339, 'rod'], [0, 'rod'], [2 / 3, 'gul'], [1 / 3, 'rod']])

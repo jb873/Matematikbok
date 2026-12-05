@@ -8,7 +8,8 @@
    PROVETS DATA (Repprov.registrera):
      { id, titel, sub, taxonomi: 'K1_TAXONOMI', store: 'Mastery',          // sub: kortets beskrivning
        miniraknare: false, sparrTimmar: 24, keypadOps: ['−'],
-       momentnamn: { '<nod>': '<namn i provet>' },          // valfritt; annars nodens namn i taxonomin
+       moment: [ { namn, lov: [löv, …] }, … ],              // provets moment: namnet och en grupp befintliga löv
+       momentnamn: { '<nod>': '<namn i provet>' },          // utan moment: valfritt namn per löv (annars taxonomins)
        uppgifter: [ { nr, lov: '<nod i taxonomin>', rubrik, delar: [del, …] }, … ] }   // rubrik: uppgiftens instruktion
    Fälten för elevtext heter som elevtext-låsets fält (titel, sub, rubrik, fraga), så att låset ser dem.
    Bokens titel är titeln utan "Repetition · " ("Taluppfattning åk 7"); kortTitel sätter en annan.
@@ -18,7 +19,10 @@
      { fraga, intervall: [a, b] }      ett tal från a till och med b (överslag)
      { fraga, mellan: [a, b] }         ett tal strängt mellan a och b ("skriv ett tal mellan")
      { typ: 'faktortrad', tal }        faktorträdet (js/repprov/faktortrad.js)
-   poang per del, standard 1. Momenten är uppgifternas löv (eller noder), i den ordning de först står.
+   poang per del, standard 1.
+   MOMENTEN (Joachim 2026-12-05): med `moment` är ett moment en grupp av befintliga löv, i listans ordning, och varje
+   uppgifts löv står i exakt ett moment. Poängen summeras per moment; varje uppgift loggar på sitt eget löv. Ett
+   moment utan uppgift visas inte. Utan `moment` är momenten uppgifternas löv, i den ordning de först står.
 
    LAGRING (bara localStorage, lämnar aldrig enheten): 'repprov.<id>.v1' = { pagaende, forsok: [...] }.
    pagaende = { start, svar: { '<nr>-<del>': värde } }. Varje avslut läggs sist i forsok och sparas för alltid. */
@@ -53,14 +57,32 @@ function momentNamn(def, id){
 function delPoang(d){ return d.poang == null ? 1 : d.poang; }
 function uppgiftPoang(u){ return (u.delar || []).reduce(function(s, d){ return s + delPoang(d); }, 0); }
 
-// Momenten i provets ordning: [{ nod, namn, uppgifter: [nr], max }]
+// Uppgiftens moment: med def.moment gruppens namn (nyckeln), annars uppgiftens löv
+function momentAv(def, u){
+  if(def.moment){
+    for(var i = 0; i < def.moment.length; i++) if((def.moment[i].lov || []).indexOf(u.lov) >= 0) return def.moment[i].namn;
+    return u.lov;   // ett löv utan moment — repprov-grind fäller det
+  }
+  return u.lov;
+}
+function momentRubrik(def, nyckel){
+  if(def.moment) for(var i = 0; i < def.moment.length; i++) if(def.moment[i].namn === nyckel) return def.moment[i].namn;
+  return momentNamn(def, nyckel);
+}
+// Momenten i provets ordning: [{ nod, namn, lov: [...], uppgifter: [nr], max }] (nod = momentets nyckel)
 function moment(def){
   var ut = [], per = {};
+  if(def.moment) def.moment.forEach(function(m){ per[m.namn] = { nod: m.namn, namn: m.namn, lov: (m.lov || []).slice(), uppgifter: [], max: 0 }; });
   def.uppgifter.forEach(function(u){
-    if(!per[u.lov]){ per[u.lov] = { nod: u.lov, namn: momentNamn(def, u.lov), uppgifter: [], max: 0 }; ut.push(per[u.lov]); }
-    per[u.lov].uppgifter.push(u.nr);
-    per[u.lov].max += uppgiftPoang(u);
+    var k = momentAv(def, u);
+    if(!per[k]) per[k] = { nod: k, namn: momentRubrik(def, k), lov: [u.lov], uppgifter: [], max: 0 };
+    per[k].uppgifter.push(u.nr);
+    per[k].max += uppgiftPoang(u);
   });
+  // listans ordning, sedan det som står utanför den; ett moment utan uppgift visas inte
+  var ordning = (def.moment || []).map(function(m){ return m.namn; });
+  def.uppgifter.forEach(function(u){ var k = momentAv(def, u); if(ordning.indexOf(k) < 0) ordning.push(k); });
+  ordning.forEach(function(k){ if(per[k] && per[k].uppgifter.length) ut.push(per[k]); });
   return ut;
 }
 function maxPoang(def){ return def.uppgifter.reduce(function(s, u){ return s + uppgiftPoang(u); }, 0); }
@@ -117,7 +139,8 @@ function ratta(def, svar){
     up.status = !up.besvarade ? 'tom' : (up.ratt === up.antal ? 'ratt' : 'fel');
     res.uppgifter[u.nr] = up;
     res.poang += up.poang; res.max += up.max;
-    perMoment[u.lov].poang += up.poang; perMoment[u.lov].max += up.max;
+    var mk = momentAv(def, u);
+    perMoment[mk].poang += up.poang; perMoment[mk].max += up.max;
   });
   res.moment.forEach(function(m){ m.andel = m.max ? m.poang / m.max : 0; m.farg = farg(m.andel); });
   return res;
@@ -207,7 +230,7 @@ function tidText(ts){
 
 window.Repprov = {
   registrera: registrera, hamta: hamta, kortTitel: kortTitel, alla: function(){ return Object.keys(PROV).map(hamta); },
-  moment: moment, maxPoang: maxPoang, uppgiftPoang: uppgiftPoang, nod: nod, momentNamn: momentNamn,
+  moment: moment, momentAv: momentAv, momentRubrik: momentRubrik, maxPoang: maxPoang, uppgiftPoang: uppgiftPoang, nod: nod, momentNamn: momentNamn,
   lasTal: lasTal, rattaDel: rattaDel, ratta: ratta, farg: farg, tranaMer: tranaMer,
   las: las, spara: spara, status: status, starta: starta, sparaSvar: sparaSvar, avsluta: avsluta, tidText: tidText,
   nyckel: nyckel

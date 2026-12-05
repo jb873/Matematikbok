@@ -7,6 +7,7 @@
    med samma knapp (Dela upp → Ta bort delning, Primtal → bort med markeringen).
 
    RÄTTNINGEN (vid avslut, Faktortrad.ratta): rätt om och endast om
+     varje uppdelning stämmer: barnens produkt är talet ovanför (Joachim 2026-12-05; 18 → 3 · 5 är fel),
      de markerade primtalen multipliceras till starttalet,
      varje markerat tal verkligen är ett primtal (1 är inte ett primtal),
      ingen gren slutar i ett omarkerat eller felmarkerat tal, och
@@ -41,6 +42,9 @@ function ratta(tal, trad){
     var v = rot ? tal : heltal(n.v);
     if(n.b){
       if(n.p) ok = false;                                        // ett uppdelat tal kan inte vara en grens slut
+      // VARJE UPPDELNING STÄMMER (Joachim 2026-12-05): barnens produkt är talet ovanför. 18 → 3 · 5 är fel,
+      // också om primtalen till sist ger 18 (5 → 2 · 3).
+      if(heltal(n.b[0].v) * heltal(n.b[1].v) !== v) ok = false;
       n.b.forEach(function(c){ if(heltal(c.v) === 1) ok = false; gaIgenom(c, false); });
       return;
     }
