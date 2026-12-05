@@ -148,7 +148,7 @@ const PROBE = `(function(){
     // input.mult-upp-ans: uppställningens svarsruta (radtyp 'uppstallning', order 2026-10-07) — en
     // talruta som ska få bladets delade keypad, fast den inte bär .ovn-in.
     var rutor = Array.prototype.filter.call(
-      document.querySelectorAll('input.ovn-in, input.ak8-in, input.seg-text, input.ak8-exprtxt, input.mult-upp-ans'), synlig);
+      document.querySelectorAll('input.ovn-in, input.ak8-in, input.seg-text, input.ak8-exprtxt, input.mult-upp-ans, input.rp-in, input.ft-in'), synlig);
     if(!rutor.length) return;
     var y = { yta: namn, rutor: rutor.length, knappar: 0, lasta: [], ordrutor: 0, provade: 0, verkan: [], tryck: 0 };
 
@@ -215,6 +215,12 @@ const PROBE = `(function(){
 
 const TMP = path.join(os.tmpdir(), 'keypadgrind-' + process.pid + '.js');
 fs.writeFileSync(TMP, PROBE);
+/* REPETITIONSPROVET (2026-12-05): rutorna (input.rp-in, faktorträdets input.ft-in) är låsta tills eleven trycker
+   Starta testet, och syns ett uppslag i taget. Samma prob körs därför efter Starta, på varje uppslag med en uppgift
+   (verktyg/repprov-sidprob.js, omslut). */
+const RP = require('./repprov-sidprob');
+const TMP_RP = path.join(os.tmpdir(), 'keypadgrind-rp-' + process.pid + '.js');
+fs.writeFileSync(TMP_RP, RP.omslut(PROBE));
 
 let fel = 0, ytor = 0, knappar = 0, tryck = 0;
 const berorda = {};                                            // sidor med fel verkan, för rapporten
@@ -229,7 +235,7 @@ Sidor.blad().concat(UPPG).forEach(sida => {
   if(BARA && sida.indexOf(BARA) < 0) return;
   const ny = UPPG.indexOf(sida) >= 0, fil = sida.split('?')[0], fraga = sida.slice(fil.length);
   if(!ny) MP.forsok(sida);
-  const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), fileUrl(path.join(ROOT, fil)) + fraga, TMP,
+  const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), fileUrl(path.join(ROOT, fil)) + fraga, RP.ar(ROOT, fil) ? TMP_RP : TMP,
     '--vanta-pa', 'blad', '--timeout', '60000'].concat(ny ? ['--pre', PRE_LAS, '--viewport', '1366x768'] : []), { encoding: 'utf8', timeout: 120000 });
   let u = null;
   try { u = JSON.parse((r.stdout || '').trim().split('\n').pop()); } catch(e){}

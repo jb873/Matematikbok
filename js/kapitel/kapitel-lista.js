@@ -82,6 +82,38 @@ function kort(d, tax){
   return el;
 }
 
+/* REPETITIONSPROVETS KORT (Joachim 2026-12-05, KONVENTIONER REPETITIONSPROV): sist i listan, efter alla delkapitel.
+   Inget delkapitel: guldkant, "Test" i stället för "Del N" och "Starta" i stället för "Öppet". Antal uppgifter och
+   poäng härleds ur provets data (window.Repprov, js/repprov/repprov-karna.js), aldrig för hand. Under spärren
+   står när testet kan göras igen. t = { prov: '<id>', fil }. Listan kan växa med fler test. */
+// ELEVTEXTEN på testkortet, i fält som elevtext-låset ser
+var TEST_TEXT = { num: { etikett: 'Test' }, meta: { etikett: '{n} uppgifter · {p} p · rättas vid avslut' },
+  sparr: { etikett: 'Kan göras igen {tid}' }, starta: { etikett: 'Starta' }, fortsatt: { etikett: 'Fortsätt' }, resultat: { etikett: 'Resultat' } };
+function testKort(t){
+  var R = window.Repprov, def = R && R.hamta(t.prov);
+  if(!def) return null;
+  var st = R.status(def.id);
+  var badge = (st.sparrad ? TEST_TEXT.resultat : (st.pagaende ? TEST_TEXT.fortsatt : TEST_TEXT.starta)).etikett;
+  var meta = TEST_TEXT.meta.etikett.replace('{n}', def.uppgifter.length).replace('{p}', R.maxPoang(def));
+  var el = document.createElement('a');
+  el.className = 'nav-card is-test';
+  el.href = t.fil;
+  el.setAttribute('data-prov', def.id);
+  el.innerHTML =
+      '<div class="card-stripe" style="background:var(--gold);"></div>'
+    + '<div class="card-body">'
+      + '<div class="card-num">' + TEST_TEXT.num.etikett + '</div>'
+      + '<div class="card-main">'
+        + '<div class="card-title">' + (def.titel || '') + '</div>'
+        + '<div class="card-desc">' + (def.sub || '') + '</div>'
+        + '<div class="card-meta">' + meta + '</div>'
+        + (st.sparrad ? '<div class="card-meta card-sparr">' + TEST_TEXT.sparr.etikett.replace('{tid}', R.tidText(st.kanIgen)) + '</div>' : '')
+      + '</div>'
+      + '<div class="card-badge starta">' + badge + '</div><div class="card-arrow">›</div>'
+    + '</div>';
+  return el;
+}
+
 function montera(cfg){
   cfg = cfg || {};
   var grid = document.getElementById(cfg.mount || 'delkapitel-grid');
@@ -93,7 +125,8 @@ function montera(cfg){
      kapitel 3 Procent): samma regel för ett moment som inte är F — det står i strukturen och ritas först med en fil.
      Alla andra platser som förut. */
   (cfg.delkapitel || []).forEach(function(d){ if((d.f || d.visasMedFil) && !d.fil) return; grid.appendChild(kort(d, tax)); });
+  (cfg.tester || []).forEach(function(t){ var k = testKort(t); if(k) grid.appendChild(k); });
 }
 
-window.KapitelLista = { montera: montera, noderFor: noderFor };
+window.KapitelLista = { montera: montera, noderFor: noderFor, testKort: testKort };
 })();

@@ -18,6 +18,7 @@
      ETIKETT       sektionsetiketten Delkapitel
      KORT          blå vänsterkant, DEL N, och antingen en länk till innehåll
                    eller ett kommer-kort som är tonat, omärkt med pil och utan <a>
+     TESTKORT      ett repetitionsprov (is-test): "Test", guldkant, en länk, sist efter alla delkapitel
      (GRÄNS: grinden ser inte att ett kort BORDE vara dött. Ett kort som pekar på en sida som
       finns men är tom ser likadant ut som ett som pekar på innehåll. Den regeln bärs av datan
       — sidan härleder öppenheten ur innehållet, inte ur ett fält — inte av mätningen här.)
@@ -108,7 +109,20 @@ const PROBE = `(function(){
   var kort = Array.prototype.slice.call(document.querySelectorAll('#delkapitel-grid .nav-card'));
   if(!kort.length) brott.push('KORT: inga delkapitelkort');
   var lankar = [];
+  // REPETITIONSPROVETS KORT (Joachim 2026-12-05, KONVENTIONER REPETITIONSPROV): inget delkapitel. "Test" i stället
+  // för Del N, guldkant, en länk, och sist i listan — efter alla delkapitel.
+  var sistaDel = -1;
+  kort.forEach(function(k, i){ if(!k.classList.contains('is-test')) sistaDel = i; });
   kort.forEach(function(k, i){
+    if(k.classList.contains('is-test')){
+      var tnr = k.querySelector('.card-num'), tst = k.querySelector('.card-stripe');
+      if(!tnr || tnr.textContent.trim() !== 'Test') brott.push('KORT ' + (i + 1) + ': testkortets nummer lyder "' + (tnr ? tnr.textContent.trim() : '(saknas)') + '" (väntat Test)');
+      if(!tst || getComputedStyle(tst).backgroundColor !== 'rgb(154, 114, 40)') brott.push('KORT ' + (i + 1) + ': testkortets vänsterkant är inte guld');
+      if(i < sistaDel) brott.push('KORT ' + (i + 1) + ': testkortet står före ett delkapitel (ska stå sist)');
+      if(k.tagName !== 'A' || !k.getAttribute('href')) brott.push('KORT ' + (i + 1) + ': testkortet är ingen länk');
+      else lankar.push(k.getAttribute('href'));
+      return;
+    }
     var nr = k.querySelector('.card-num');
     if(!nr || !/^Del\\s+\\d+$/.test(nr.textContent.trim()))
       brott.push('KORT ' + (i + 1) + ': numret lyder "' + (nr ? nr.textContent.trim() : '(saknas)') + '" (väntat Del N)');

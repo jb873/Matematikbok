@@ -424,10 +424,14 @@ const PROBE7 = `(function(){
 const BLADSIDOR = Sidor.alla();   // sanningsmängden ur verktyg/sidor.js (V9)
 const SIDOR8 = BLADSIDOR.filter(p => p.indexOf('ak8/k1/') === 0).map(p => [p, PROBE8]);
 /* ÅTTANS PROCENT (k3, 2026-12-04) går på sjuans kärna i nytt format, som sjuans k4 — samma prob. */
-const SIDOR7 = BLADSIDOR.filter(p => /^(ak7|ak8\/k[23])\//.test(p)).map(p => [p, PROBE7]);
+/* REPETITIONSPROVET (2026-12-05) mäts med sin egen prob (verktyg/repprov-sidprob.js): uppgiften är raden, och en
+   uppgift med en fel deluppgift får inte räknas som rätt. */
+const RP = require('./repprov-sidprob');
+const SIDOR_RP = BLADSIDOR.filter(p => RP.ar(ROOT, p));
+const SIDOR7 = BLADSIDOR.filter(p => /^(ak7|ak8\/k[23])\//.test(p) && SIDOR_RP.indexOf(p) < 0).map(p => [p, PROBE7]);
 /* Gamla d5-sidan (ak7/k3/d5-problemlosning) mättes förut med PROBE_D5. Den är en olänkad gammal sida och mäts inte
    av grindarna (KONVENTIONER, Joachim 2026-11-26; Sidor.GAMLA). PROBE_D5 står kvar men används inte. */
-if(Sidor.lista(args, SIDOR8.concat(SIDOR7).map(x => x[0]))) process.exit(0);
+if(Sidor.lista(args, SIDOR8.concat(SIDOR7).map(x => x[0]).concat(SIDOR_RP))) process.exit(0);
 let fel = 0, provade = 0;
 console.log('FLERRUTS-GRIND — sista rutan rätt, övriga fel: raden får inte bli ✓; tallinje/talföljd/hopp visar status per ruta\n');
 SIDOR8.concat(SIDOR7).forEach(([sida, probe]) => {
@@ -455,6 +459,29 @@ SIDOR8.concat(SIDOR7).forEach(([sida, probe]) => {
       + (b.gronFastFel.length ? ' · GRÖN FAST FEL: ' + b.gronFastFel.join(' ; ') : '') + (b.perRutaSaknas.length ? ' · status per ruta saknas: ' + b.perRutaSaknas.slice(0, 3).join(' ; ') : ''));
   });
   try { fs.unlinkSync(tmp); fs.unlinkSync(pre); } catch(e){}
+});
+SIDOR_RP.forEach(sida => {
+  if(BARA && sida.indexOf(BARA) < 0) return;
+  MP.forsok(sida);
+  const tmp = path.join(os.tmpdir(), 'flerruts-rp-' + process.pid + '.js'), pre = path.join(os.tmpdir(), 'flerruts-rppre-' + process.pid + '.js');
+  fs.writeFileSync(tmp, RP.probe('flerruts')); fs.writeFileSync(pre, RP.PRE);
+  const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), fileUrl(path.join(ROOT, sida)), tmp, '--pre', pre, '--vanta-pa', 'laddad', '--timeout', '120000'], { encoding: 'utf8', timeout: 180000 });
+  let u = null; try { u = JSON.parse((r.stdout || '').trim().split('\n').pop()); } catch(e){}
+  try { fs.unlinkSync(tmp); fs.unlinkSync(pre); } catch(e){}
+  if(!u || !u.uppgifter){ fel++; console.log('✗ ' + sida + ': inget svar — ' + (r.stderr || '').trim().split('\n').pop()); return; }
+  const brott = (u.fel || []).slice();
+  if(u.onerr && u.onerr.length) brott.push('JS-fel ' + u.onerr.join(' | '));
+  const rader = u.uppgifter.filter(x => x.delar > 1).length;
+  if(u.ratt != null){
+    if(u.ratt !== u.namnare - u.felfyllda) brott.push('en fel deluppgift per uppgift men ' + u.ratt + ' av ' + u.namnare + ' (väntat ' + (u.namnare - u.felfyllda) + ')');
+    if(u.rattaUppgifter && u.rattaUppgifter.length) brott.push('GRÖN FAST FEL: uppgift ' + u.rattaUppgifter.join(', ') + ' räknas som rätt med en fel deluppgift');
+  }
+  provade += u.felfyllda;
+  fel += brott.length;
+  MP.rakna(sida, u.uppgifter.length);
+  MP.varde(sida, 'prov', { provade: u.felfyllda, rader: rader });
+  console.log((brott.length ? '✗ ' : '✓ ') + sida.replace(/\/index\.html$/, '') + ' · prov: ' + u.felfyllda + '/' + rader + ' uppgifter med flera deluppgifter provade (en fel, resten rätt → ' + u.ratt + '/' + u.namnare + ')'
+    + (brott.length ? '\n     ' + brott.join('\n     ') : ''));
 });
 fel += MP.granska();   // V14: en sida i listan måste ge minst en mätpunkt
 console.log('\n' + (fel ? '✗ FLERRUTS-GRIND RÖD (' + fel + ')' : '✓ FLERRUTS-GRIND GRÖN') + ' · ' + provade + ' rader provade');

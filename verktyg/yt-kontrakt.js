@@ -111,7 +111,7 @@ const PROBE = `(function(){
   // en YTA = ett blad/flik med rutor. Flikarna klickas fram; utan flikar är sidan en yta.
   function rutor(root){
     return Array.prototype.filter.call(
-      root.querySelectorAll('input.ovn-in, input.ak8-in, input.seg-text, input.ak8-exprtxt'), synlig);
+      root.querySelectorAll('input.ovn-in, input.ak8-in, input.seg-text, input.ak8-exprtxt, input.rp-in'), synlig);
   }
   // Samma lista som AK8_UI:s UTTRYCKSRUTOR, plus sjuans data-attribut och kedjans segment.
   function uttrycksruta(i){
@@ -559,6 +559,11 @@ function sidor(){ return Sidor.blad(); }
 
 const TMP = path.join(os.tmpdir(), 'ytkontrakt-' + process.pid + '.js');
 fs.writeFileSync(TMP, PROBE);
+/* REPETITIONSPROVET (2026-12-05): rutorna (input.rp-in) är låsta tills eleven trycker Starta testet och syns ett
+   uppslag i taget — samma prob körs efter Starta på varje uppslag (verktyg/repprov-sidprob.js, omslut). */
+const RP = require('./repprov-sidprob');
+const TMP_RP = path.join(os.tmpdir(), 'ytkontrakt-rp-' + process.pid + '.js');
+fs.writeFileSync(TMP_RP, RP.omslut(PROBE));
 const TMPB = path.join(os.tmpdir(), 'ytbredd-' + process.pid + '.js');
 fs.writeFileSync(TMPB, BREDD_PROBE);
 let fel = 0, ytor = 0, sidorMatta = 0;
@@ -567,7 +572,7 @@ console.log('YT-KONTRAKT — keypad · tecken · autospace · grow · bråk · m
 sidor().forEach(sida => {
   if(BARA && sida.indexOf(BARA) < 0) return;
   MP.forsok(sida);
-  const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), fileUrl(path.join(ROOT, sida)), TMP,
+  const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), fileUrl(path.join(ROOT, sida)), RP.ar(ROOT, sida) ? TMP_RP : TMP,
                                '--vanta-pa', 'blad', '--timeout', '60000'], { encoding: 'utf8', timeout: 120000 });
   let u = null;
   try { u = JSON.parse((r.stdout || '').trim().split('\n').pop()); } catch(e){}
@@ -618,6 +623,7 @@ sidor().forEach(sida => {
 });
 try { fs.unlinkSync(TMP); } catch(e){}
 try { fs.unlinkSync(TMPB); } catch(e){}
+try { fs.unlinkSync(TMP_RP); } catch(e){}
 fel += MP.granska();   // V14: en sida i listan måste ge minst en mätpunkt
 console.log('\n' + (fel ? '✗ YT-KONTRAKT RÖTT (' + fel + ')' : '✓ YT-KONTRAKT GRÖNT') + ' · ' + ytor + ' ytor på ' + sidorMatta + ' sidor');
 process.exit(fel ? 1 : 0);

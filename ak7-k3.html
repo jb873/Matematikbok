@@ -10,6 +10,9 @@
 </head>
 <body>
 
+<!-- REPETITIONSPROVEN (Joachim 2026-12-05): kortet läser provets data och elevens försök (spärren) -->
+<script src="js/repprov/repprov-karna.js"></script>
+<script src="js/data/repprov/ak7-taluppfattning.js"></script>
 <script src="js/kapitel/kapitel-lista.js"></script>
 <script src="js/kapitel/kapitelsida.js"></script>
 <script src="js/fot/kapitel-fot.js"></script>
@@ -31,6 +34,11 @@ Kapitelsida.montera({
     { nr:5, titel:'Problemlösning', sub:'Skapa ekvation från text, problem med tal, vinklar och geometri.', fil:'ak7/k3/d5-problemlosning-nyformat/index.html', typ:'avsnitt' },
     { nr:6, titel:'Fördjupning', sub:'Utmaningar och fördjupande uppgifter för den som vill mer.', fil:null, typ:'fordjupning' },
     { nr:7, titel:'Plugg till prov', sub:'Repetition inför provet – blandade uppgifter på hela kapitlet.', fil:'ak7/k3/d7-pluggtillprov/index.html', typ:'prov' }
+  ],
+  // REPETITIONSPROVEN: sist, efter alla delkapitel. Provets namn, beskrivning, antal uppgifter och poäng står i
+  // provets data (js/data/repprov/). Repetition av kapitel 1.
+  tester: [
+    { prov:'ak7-taluppfattning', fil:'ak7/k3/repetition-taluppfattning/index.html' }
   ],
   // Kapitel-foten — delad modul. Kapitel 3:s fot är en annan fot än k1:s: den lyfter metod- och
   // färdighetsträningen först. Orden låg förr i en handskriven kopia och ligger nu här som data.

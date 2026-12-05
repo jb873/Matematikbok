@@ -1,0 +1,148 @@
+/* repprov.css — repetitionsprovet i bokskalet (Joachim 2026-12-05). Laddas efter js/bok/bok.css.
+   Bokskalets egna regler ändras inte; det här lägger till provets delar och döljer läsbokens hubb.
+   Färgerna: bokens guld (navsida.css --gold), kunskapsträdets fyra färger (karta-motor.js, kantens ton). */
+.repprov-sida {
+  --rp-guld: #9a7228;
+  --rp-skiffer: #3b5266;
+  --rp-rod: #AE3229; --rp-orange: #BE6A16; --rp-gul: #C29A1C; --rp-gron: #4E7D30;
+  --rp-gron-ljus: #e4efda;
+  --rp-kant: #a39373;
+}
+
+/* Läsbokens hubb (delkapitelsidan) syns inte: sidan öppnar boken direkt */
+body.repprov-sida > .hero-banner, body.repprov-sida > main.sida { display: none !important; }
+/* Provet har en nivå: nivåvalet syns inte */
+.repprov-sida .niva, .repprov-sida .topp-niva { display: none !important; }
+/* Bokens rubrik vid avsnittets början: provets sidhuvud bär momentets namn (mockupen) */
+.repprov-sida .avsnittsstart { display: none; }
+/* Bokskalets "Fortsätter på nästa sida" på utfyllnadssidan före resultatet: provet fortsätter inte, resultatet börjar
+   på en vänstersida (bokskalets utfyllnad, b-utfyllnad) */
+.repprov-sida .b-utfyllnad { visibility: hidden; }
+/* Startsidan: bokens egen förteckning döljs, provets innehåll står på sidan bredvid */
+.repprov-sida .innehallssida .innehall-rubrik, .repprov-sida .innehallssida .toc { display: none; }
+
+/* ---------- Startuppslaget ---------- */
+.rp-start { display: flex; flex-direction: column; }
+.rp-intro { margin: .9em 0 0; max-width: 34em; color: var(--black); }
+.rp-upplagg { margin: 1.4em 0 0; font-weight: 700; }
+.rp-raknare { margin: .25em 0 0; color: var(--dampad); }
+.rp-sparr { margin: 1.1em 0 0; padding: .5em .8em; border-left: 3px solid var(--rp-guld); background: rgba(154, 114, 40, .08); }
+.rp-start-fot { margin-top: 2.2em; }
+.rp-knapp {
+  font-family: var(--rubrik); font-size: 1em; letter-spacing: .04em; cursor: pointer;
+  padding: .55em 1.5em; border: 0; border-radius: 4px; background: var(--rp-skiffer); color: #f4ecd6;
+}
+.rp-knapp:hover { filter: brightness(1.12); }
+.rp-knapp-gron { background: #4e7d43; }
+.rp-knapp[aria-disabled="true"] { cursor: default; }
+.rp-knapp[aria-disabled="true"]:hover { filter: none; }
+
+.rp-innehall-rubrik { font-family: var(--rubrik); font-weight: 400; font-size: 1.15em; letter-spacing: .06em;
+  color: var(--rp-guld); margin: 0 0 .8em; }
+.rp-toc { list-style: none; margin: 0; padding: 0; }
+.rp-toc li { display: flex; align-items: baseline; gap: .8em; padding: .45em 0; border-bottom: 1px solid var(--linje); }
+.rp-toc-nr { width: 2.2em; flex: none; color: var(--rp-guld); }
+.rp-toc-namn { flex: 1; }
+.rp-toc-antal { color: var(--dampad); font-size: .9em; }
+
+/* ---------- Uppgifterna: en fri ruta för slutsvaret per deluppgift ---------- */
+.rp-uppgift { margin: 0 0 1.1em; }
+.rp-nr { font-weight: 700; font-size: 1.25em; line-height: 1.1; }
+.rp-instr { margin: .15em 0 .55em; }
+.rp-del { display: flex; align-items: center; gap: .6em; margin: 0 0 .4em; min-height: 2em; }
+.rp-bokstav { width: 1.6em; flex: none; font-weight: 700; color: var(--dampad); }
+.rp-fraga { min-width: 6.5em; white-space: nowrap; }
+.rp-lika { color: var(--dampad); width: 1em; text-align: center; }
+.rp-in {
+  font: inherit; width: 5.4em; height: 1.8em; padding: 0 .4em; box-sizing: border-box; text-align: left;
+  border: 1.5px solid var(--rp-kant); border-radius: 6px; background: #fffdf8; color: var(--black);
+}
+.rp-in:focus { outline: 2px solid var(--fokus); outline-offset: 1px; }
+.rp-in:disabled { background: rgba(255, 253, 248, .55); color: var(--black); -webkit-text-fill-color: var(--black); opacity: 1; }
+.rp-del-trad { display: block; }
+
+/* ---------- Resultatet ---------- */
+.rp-overrad { font-family: var(--rubrik); letter-spacing: .08em; color: var(--rp-guld); margin: 0; }
+.rp-klart { font-family: var(--rubrik); font-weight: 400; font-size: 2em; margin: .2em 0 .4em; }
+.rp-summa { margin: 0 0 .8em; line-height: 1; }
+.rp-summa-tal { font-size: 3.6em; }
+.rp-summa-av { font-family: var(--rubrik); font-size: 1.3em; color: var(--dampad); }
+.rp-trana { margin: 0; max-width: 30em; }
+.rp-trana strong.rp-farg-rod { color: var(--rp-rod); }
+.rp-trana strong.rp-farg-orange { color: var(--rp-orange); }
+.rp-trana strong.rp-farg-gul { color: var(--rp-gul); }
+.rp-staplar { list-style: none; margin: 0; padding: 0; }
+.rp-staplar li { padding: .45em 0 .6em; border-bottom: 1px solid var(--linje); }
+.rp-stapel-rad { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .3em; }
+.rp-stapel { height: .45em; border-radius: 99px; background: rgba(27, 42, 54, .1); overflow: hidden; }
+.rp-stapel-fyll { height: 100%; border-radius: 99px; }
+.rp-staplar .rp-farg-gron { --f: var(--rp-gron); }
+.rp-staplar .rp-farg-gul { --f: var(--rp-gul); }
+.rp-staplar .rp-farg-orange { --f: var(--rp-orange); }
+.rp-staplar .rp-farg-rod { --f: var(--rp-rod); }
+.rp-stapel-tal { color: var(--f); font-weight: 600; }
+.rp-stapel-fyll { background: var(--f); }
+
+/* ---------- Rälen och Avsluta provet ---------- */
+.rp-rail { margin-top: 18px; text-align: center; color: var(--list-dampad); font-size: 12px; line-height: 1.3; }
+.rp-rail-namn { font-family: var(--rubrik); letter-spacing: .04em; color: var(--list-text); opacity: .8; }
+.rp-rail-uppg { margin-top: 8px; }
+.rp-avsluta {
+  font-family: var(--text); font-size: 14px; line-height: 1.2; cursor: pointer; width: 76px; padding: 7px 4px;
+  border: 1.5px solid #c98b80; border-radius: 8px; background: #f6e4df; color: #7a2418;
+}
+.rp-avsluta:hover { background: #fbeeea; }
+.rp-avsluta-ikon { font-size: .8em; }
+.rp-avsluta[hidden] { display: none; }
+.rp-avsluta-topp { width: auto; padding: 4px 10px; font-size: 13px; }
+.bokapp:not(.smal) .rp-avsluta-topp { display: none; }
+
+/* Bekräftelsen */
+.rp-dialog-bakgrund { position: fixed; inset: 0; z-index: 200; background: rgba(20, 22, 26, .55);
+  display: flex; align-items: center; justify-content: center; }
+.rp-dialog-bakgrund[hidden] { display: none; }
+.rp-dialog { max-width: 420px; margin: 16px; padding: 22px 26px 20px; border-radius: 10px; background: var(--papper-ljus);
+  color: var(--black); font-family: var(--text); font-size: 18px; line-height: 1.45; box-shadow: 0 10px 40px rgba(0, 0, 0, .35); }
+.rp-dialog-rubrik { margin: 0 0 .4em; font-weight: 700; font-size: 1.1em; }
+.rp-dialog-text { margin: 0 0 1.1em; }
+.rp-dialog-knappar { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+.rp-dialog-knappar button { font: inherit; font-size: 16px; padding: .45em 1em; border-radius: 6px; cursor: pointer; }
+.rp-dialog-nej { border: 1.5px solid var(--rp-kant); background: transparent; color: var(--black); }
+.rp-dialog-ja { border: 0; background: var(--rp-skiffer); color: #f4ecd6; }
+
+/* Keypaden: hel och upplåst, nederst på uppslagets andra sida (repprov-bok.js sätter left och bottom vid fokus) */
+.rp-keypad { right: auto; width: auto; flex-wrap: nowrap; border-radius: 10px; border: 1px solid #d8ccb0; padding: 6px 8px; }
+.rp-keypad .kp-key { height: 38px; }
+
+/* ---------- Faktorträdet ---------- */
+.ft { position: relative; height: 15.5em; margin: .3em 0 0; user-select: none; }
+.ft-yta { height: 100%; display: flex; justify-content: center; align-items: flex-start; }
+.ft-inne { position: relative; flex: none; }
+.ft-linjer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ft-linjer line { stroke: var(--rp-kant); stroke-width: .07; }
+.ft-nod {
+  position: absolute; width: 2.5em; height: 2.5em; box-sizing: border-box; border-radius: 50%;
+  border: .12em solid var(--rp-kant); background: var(--papper-ljus); display: flex; align-items: center; justify-content: center;
+  font: inherit; font-weight: 700; font-size: 1em; color: var(--black); padding: 0;
+}
+button.ft-nod { cursor: pointer; }
+button.ft-nod:disabled { cursor: default; }
+.ft-in { width: 2em; height: 1.5em; border: 0; background: transparent; text-align: center; font: inherit; font-weight: 700;
+  color: var(--black); padding: 0; -webkit-text-fill-color: var(--black); }
+.ft-in:focus { outline: none; }
+.ft-nod:focus-within, button.ft-nod:focus-visible { box-shadow: 0 0 0 .14em var(--fokus); outline: none; }
+.ft-in:placeholder-shown { background: transparent; }
+.ft-nod.ft-primtal { border-color: var(--rp-gron); background: var(--rp-gron-ljus); color: var(--rp-gron); }
+.ft-nod.ft-primtal .ft-in { color: var(--rp-gron); -webkit-text-fill-color: var(--rp-gron); }
+.ft-etikett { position: absolute; width: 2.5em; text-align: center; color: var(--rp-gron); font-family: var(--text); line-height: 1; }
+.ft-etikett span { font-size: .62em; font-weight: 400; }
+.ft-meny { position: absolute; z-index: 5; transform: translateY(-50%); padding: .5em .7em .6em; border-radius: 8px;
+  background: #222; color: #eee; font-size: .8em; white-space: nowrap; box-shadow: 0 4px 14px rgba(0, 0, 0, .3); }
+.ft-meny[hidden] { display: none; }
+.ft-meny-rubrik { text-align: center; margin-bottom: .4em; color: #ccc; }
+.ft-meny-knappar { display: flex; gap: .4em; }
+.ft-meny button { font: inherit; padding: .3em .7em; border-radius: 6px; cursor: pointer; border: 1px solid #777;
+  background: #3a3733; color: #eee; }
+.ft-meny .ft-prim { border-color: #5b8a4a; background: #2d4a26; }
+.ft-meny .ft-prim.pa { background: #4e7d30; }
+.ft-meny button[hidden] { display: none; }

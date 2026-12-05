@@ -441,10 +441,13 @@ const PROBE_D5 = `(function(){
 const BLADSIDOR = Sidor.alla();   // sanningsmängden ur verktyg/sidor.js (V9)
 const SIDOR8 = BLADSIDOR.filter(p => p.indexOf('ak8/k1/') === 0);
 /* ÅTTANS PROCENT (k3, 2026-12-04) går på sjuans kärna i nytt format, som sjuans k4 — samma prob. */
-const SIDOR7 = BLADSIDOR.filter(p => /^(ak7|ak8\/k[23])\//.test(p));
+/* REPETITIONSPROVET (2026-12-05) mäts med sin egen prob — samma frågor till provets markup (verktyg/repprov-sidprob.js). */
+const RP = require('./repprov-sidprob');
+const SIDOR_RP = BLADSIDOR.filter(p => RP.ar(ROOT, p));
+const SIDOR7 = BLADSIDOR.filter(p => /^(ak7|ak8\/k[23])\//.test(p) && SIDOR_RP.indexOf(p) < 0);
 /* Gamla d5-sidan (ak7/k3/d5-problemlosning) mättes förut med PROBE_D5. Den är en olänkad gammal sida och mäts inte
    av grindarna (KONVENTIONER, Joachim 2026-11-26; Sidor.GAMLA). PROBE_D5 står kvar men används inte. */
-if(Sidor.lista(args, SIDOR8.concat(SIDOR7))) process.exit(0);
+if(Sidor.lista(args, SIDOR8.concat(SIDOR7, SIDOR_RP))) process.exit(0);
 const TMP = path.join(os.tmpdir(), 'namnare-' + process.pid);
 function kor(sida, probe, seed){
   const pf = TMP + '-probe.js', pre = TMP + '-pre.js'; fs.writeFileSync(pf, probe); fs.writeFileSync(pre, PRE(seed));
@@ -502,6 +505,28 @@ SIDOR7.forEach(sida => {
     MP.varde(sida, b.blad, { ratt: b.ratt, namnare: b.namnare });
     console.log((brott.length ? '✗ ' : '✓ ') + sida.replace(/\/index\.html$/, '') + ' · ' + b.blad + ': ' + b.ratt + '/' + b.namnare + ' · synliga ' + (b.synligIn + b.synligGrid + (b.valRader || 0) + (b.paraSelar || 0) + (b.uppst || 0) + (b.formKedjor || 0)) + (b.uppst ? ' (varav ' + b.uppst + ' uppställningar)' : '') + (b.formKedjor ? ' (varav ' + b.formKedjor + ' formkedjor)' : '') + (b.ejTackta ? ' · ej täckta ' + b.ejTackta : '') + (b.namnare === 0 ? ' · TOMT BLAD' : '') + (brott.length ? '\n     ' + brott.join('\n     ') : ''));
   });
+});
+SIDOR_RP.forEach(sida => {
+  if(BARA && sida.indexOf(BARA) < 0) return;
+  MP.forsok(sida);
+  const pf = TMP + '-rp.js', pre = TMP + '-rppre.js'; fs.writeFileSync(pf, RP.probe('namnare')); fs.writeFileSync(pre, RP.PRE);
+  const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), fileUrl(path.join(ROOT, sida)), pf, '--pre', pre, '--vanta-pa', 'laddad', '--timeout', '120000'], { encoding: 'utf8', timeout: 180000 });
+  let u; try { u = JSON.parse((r.stdout || '').trim().split('\n').pop()); } catch(e){ u = { err: ((r.stderr || '') + (r.stdout || '')).trim().split('\n').pop() }; }
+  try { fs.unlinkSync(pf); fs.unlinkSync(pre); } catch(e){}
+  if(!u.uppgifter){ fel++; console.log('✗ ' + sida + ': inget svar — ' + u.err); return; }
+  const brott = (u.fel || []).slice();
+  if(u.onerr && u.onerr.length) brott.push('JS-fel ' + u.onerr.join(' | '));
+  if(u.enheter != null){
+    if(u.namnare > u.enheter) brott.push('NÄMNAREN ' + u.namnare + ' > synliga svarsenheter ' + u.enheter);
+    if(u.dolda) brott.push('DOLDA rutor i visade uppgifter: ' + u.dolda);
+    if(u.ratt !== u.namnare) brott.push('allt fyllt ur facit men ' + u.ratt + ' av ' + u.namnare + ' på resultatsidan');
+    if(u.lagrad !== u.ratt) brott.push('resultatsidan visar ' + u.ratt + ' men försöket sparade ' + u.lagrad);
+  }
+  MP.rakna(sida, u.uppgifter.length);
+  blad++;
+  fel += brott.length;
+  MP.varde(sida, 'prov', { ratt: u.ratt, namnare: u.namnare });
+  console.log((brott.length ? '✗ ' : '✓ ') + sida.replace(/\/index\.html$/, '') + ' · prov: ' + u.ratt + '/' + u.namnare + ' · synliga ' + u.enheter + ' · ' + u.uppgifter.length + ' uppgifter (rättas vid avslut)' + (brott.length ? '\n     ' + brott.join('\n     ') : ''));
 });
 try { fs.unlinkSync(TMP + '-probe.js'); fs.unlinkSync(TMP + '-pre.js'); } catch(e){}
 fel += MP.granska();   // V14: en sida i listan måste ge minst en mätpunkt

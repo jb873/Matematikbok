@@ -27,6 +27,46 @@ Varje punkt säger vad som brister, var det mättes och när.
   «problemlosning» ≠ id-suffix «problem», så kortet i navet öppnar ingen drill. Samma brott på HEAD d559c02, före
   2026-12-01 års ändringar. Mätt 2026-12-01 (`verktyg/koppling-grind.js`).
 
+## Repetitionsprovet (order 2026-12-05)
+
+- [ ] **Provets 20 uppgifter.** Provet bär fem exempeluppgifter som prövar mekanismen: ett tal mellan, beräkningar,
+  avrundning med decimaler, överslag med intervall och faktorträdet (`js/data/repprov/ak7-taluppfattning.js`). Kortet
+  på kapitel 3 är öppet med dem. De byts ordagrant mot innehållsfilen när den finns i `doc/innehall/`.
+- [ ] **Momenten i mockupen finns inte som ett löv var.** Varje uppgift taggas med ett löv eller en nod. Tre av mockupens
+  moment motsvarar inget enskilt löv:
+  - "Mult/div med 10, 100, 1000" är två löv: `mult-rakna:pow10` och `div-rakna:pow10`. Ingen nod har bara de två.
+  - "Talsorterna var för sig" är två löv: `add-metoder:talsorterna` och `mult-metoder:talsorterna`.
+  - "Primtalsfaktorisering": faktorträdet loggar på `primtal:metod` ("Bygg faktorträd"), en skriven primtalsfaktorisering
+    på `primtal:kommunikation`.
+
+  Förslag: provets moment får ett eget namn per löv (`momentnamn`, finns). Två löv blir ett moment i provet bara om ett
+  nytt gemensamt löv eller en ny nod läggs i taxonomin. Joachim väljer.
+- [ ] **Faktorträdets regel prövar inte varje uppdelning.** Regeln (KONVENTIONER REPETITIONSPROV) gäller produkten av de
+  markerade primtalen. 18 → 3 och 5, sedan 5 → 2 och 3 rättas därför som rätt (3 · 2 · 3 = 18), fast 3 · 5 inte är 18.
+  Fråga: ska varje uppdelning också stämma?
+- [ ] **En uppgift utan svar loggas inte.** Det följer momentens test, där en tom ruta inte loggas. Fråga: ska en tom
+  uppgift i ett avslutat prov loggas som fel?
+- [ ] **Ny elevtext att godkänna: 63 mallar i elevtext-låset (1 233 → 1 296), mätt 2026-12-05.** Provets ram, 43 mallar
+  (`repprov-bok.js` 29, `faktortrad.js` 8, `kapitel-lista.js` 6):
+  - knappar och rubriker: Starta testet, Fortsätt testet, Visa resultatet, Avsluta provet, Ja, avsluta och rätta,
+    Nej, fortsätt, Klart!, Innehåll, Poäng per moment, Repetition, Resultat · {namn};
+  - texter: "Ett test för att repetera äldre moment. …" (mockupen), "Är du klar med testet?" och "När du avslutar …"
+    (ordern), "Du behöver träna mer på: " (ordern), "Du kan göra testet igen {tid}.", "Resultatet visas här när du har
+    avslutat testet.", "Du har full poäng på alla moment." (min formulering, för ett prov utan moment under grönt);
+  - rader: "{n} uppgifter · {p} poäng", "Miniräknare: av — huvudräkning" (mockupen), "Miniräknare: på", "{n} uppg",
+    "Uppgift {upg} av {n}", " / {max} poäng";
+  - faktorträdet: Tryck på ett tal:, Dela upp, Ta bort delning, Primtal, primtal;
+  - kortet: Test, Starta, Fortsätt, Resultat, "{n} uppgifter · {p} p · rättas vid avslut", "Kan göras igen {tid}".
+
+  Exempelprovet, 7 mallar (titel, kortets beskrivning och uppgifternas fem rubriker); de byts med innehållsfilen.
+  Bokskalets kopia (`js/bok/bok.js`), 13 mallar från Fysikboken.
+  De flesta syns inte i provet (nivånamnen, Djupdykning, Stödbok); "Tillbaka till delkapitlet (Esc)" är Stäng-knappens
+  tooltip och leder till kapitelsidan. Kopian ändras inte (KALLA.md).
+- [ ] **Keypaden täcker nederdelen av uppslagets andra sida.** Keypaden är hel och upplåst (KONVENTIONER §3) och
+  för bred för marginalen. Den står därför nederst på den sida i uppslaget som eleven inte skriver i, medan en ruta har
+  fokus: cirka 390 × 175 px vid 1366 × 633. Står det en uppgift där, flyttar keypaden när eleven trycker i den. Med 20
+  uppgifter kan den täcka text som eleven vill läsa under tiden. Mätt 2026-12-05.
+
 ## Sidorna
 
 - [x] **Talföljder med kommatecken på andra sidor — BESLUT (Joachim 2026-11-30): byggs om när sidan uppdateras, inte

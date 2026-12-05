@@ -98,7 +98,8 @@ function montera(cfg){
     window.KapitelLista.montera({
       mount: 'delkapitel-grid',
       taxonomi: cfg.taxonomi || null,
-      delkapitel: cfg.delkapitel || []
+      delkapitel: cfg.delkapitel || [],
+      tester: cfg.tester || []        // REPETITIONSPROVEN: sist i listan, efter alla delkapitel (Joachim 2026-12-05)
     });
   }
   if(cfg.fot && window.KapitelFot) window.KapitelFot.montera(cfg.fot);

@@ -168,6 +168,11 @@ h1.hero-title em{font-style:italic;color:var(--gold-lt);}
 .card-badge.open{background:rgba(27,75,138,.1);color:var(--blue);}
 .card-badge.soon{background:var(--paper-dk);color:var(--ink-faint);}
 .card-badge.prov{background:rgba(154,114,40,.12);color:var(--gold);}
+/* Repetitionsprovets kort (kapitel-lista.js testKort, Joachim 2026-12-05): bara kort med klassen is-test */
+.nav-card.is-test .card-num{color:var(--gold);}
+.card-badge.starta{background:rgba(196,154,64,.22);color:var(--gold);font-size:11px;padding:5px 14px;}
+.card-meta{margin-top:6px;font-family:var(--cinzel);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);}
+.card-meta.card-sparr{margin-top:2px;color:var(--gold);}
 .card-niva{
   display:inline-block;font-family:var(--cinzel);font-size:10px;font-weight:600;
   letter-spacing:.06em;padding:2px 8px;border-radius:10px;vertical-align:middle;

@@ -1709,6 +1709,10 @@ function renderTestResult(){
 
   window.ProvbyggarMotor = {
     montera: montera,
-    gen: { numeric: testNumericGen, flerval: testFlervalGen, product: testProductGen, brak: testBrakGen, mellanled: testMellanledGen, mellanledNum: testMellanledNumGen, gp: testGpGen, poly: testPolyGen }
+    gen: { numeric: testNumericGen, flerval: testFlervalGen, product: testProductGen, brak: testBrakGen, mellanled: testMellanledGen, mellanledNum: testMellanledNumGen, gp: testGpGen, poly: testPolyGen },
+    // REPETITIONSPROVET (Joachim 2026-12-05) rättar med provbyggarens rättning: samma gradeSub och isPrime, exporterade.
+    // Additivt — provbyggarens egna sidor anropar dem som förut.
+    gradeSub: gradeSub,
+    isPrime: isPrime
   };
 })();

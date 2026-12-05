@@ -1,0 +1,192 @@
+/* repprov-sidprob.js — REPETITIONSPROVETS SIDA I NÄMNAR- OCH FLERRUTS-GRINDEN (2026-12-05).
+
+   Provsidan laddar det delade rut-UI:t (ak8-blad-ui.js, för keypaden) och är därför en bladsida i
+   sidor.js — med rätta: den har rutor som eleven fyller och som rättas. Men den har inga blad,
+   ingen Kontrollera-knapp och inga ✓/✗ per ruta; den rättas en gång, vid "Avsluta provet". Sjuans
+   och åttans prober mätte därför noll blad på den, och en nolla är ett fynd, inte ett grönt svar.
+
+   I stället för ett undantag (sidlist-grindens undantag får bara minska) ställer proben här
+   SAMMA FRÅGOR till provets egen markup, genom elevens väg i en riktig browser:
+     Starta testet → varje uppgift bläddras fram → varje ruta fylls (faktorträdet byggs med
+     "Dela upp"/"Primtal") → Avsluta provet → Ja, avsluta och rätta → poängen läses på
+     resultatuppslaget.
+
+   LÄGE 'namnare'  — nämnaren (provets maxpoäng) är inte större än de synliga svarsenheterna; inga
+                     dolda rutor i en visad uppgift; allt ifyllt ur facit = full pott på resultatsidan.
+   LÄGE 'flerruts' — i varje uppgift med flera deluppgifter fylls den FÖRSTA fel och resten rätt:
+                     uppgiften får inte räknas som rätt, och poängen ska vara exakt max − antal felfyllda.
+                     (Provet har en ruta per deluppgift; "raden" är uppgiften.)
+
+   LÄGE 'kontroll' — kontroll-svepets fråga (en obesvarad ruta är inte fel): BARA uppgift 1 besvaras, rätt,
+                     och provet avslutas. Varje uppgift bläddras sedan fram igen: ingen tom ruta får en markering
+                     eller ett facit (uppgiftens text är densamma som före avslut), och bara uppgift 1 loggas.
+
+   omslut(PROBE) — för verktyg som mäter rutor och keypad med sin EGEN prob (keypad-grind, yt-kontrakt):
+                     Starta testet, bläddra fram varje uppslag med en uppgift, och kör verktygets prob där.
+                     Resultaten slås ihop (listor läggs efter varandra, tal summeras).
+
+   Facit läses ur provets data (svar, intervall, mellan, faktorträd) — samma tolkning som
+   verktyg/repprov-grind.js, som prövar rättningen i node. */
+'use strict';
+const fs = require('fs'), path = require('path');
+
+// En sida är ett repetitionsprov om den laddar provets bok.
+function ar(rot, sida){
+  try { return /repprov-bok\.js/.test(fs.readFileSync(path.join(rot, sida), 'utf8')); } catch(e){ return false; }
+}
+
+const PRE = `(function(){ window.__onerr = []; window.addEventListener('error', function(e){ window.__onerr.push(e.message + ' @' + (e.filename || '').split('/').pop() + ':' + e.lineno); }); try { localStorage.clear(); } catch(e){} })();`;
+
+function probe(lage){
+  return `(async function(){
+  var LAGE = ${JSON.stringify(lage)};
+  var ut = { onerr: window.__onerr, lage: LAGE, uppgifter: [], fel: [] };
+  function vanta(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  async function tills(f, tak){ var t0 = Date.now(); while(Date.now() - t0 < (tak || 8000)){ var v = f(); if(v) return v; await vanta(50); } return null; }
+  function synlig(el){ if(!el || !el.getBoundingClientRect) return false; var r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+    return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none'; }
+  function komma(x, dec){ return (dec != null ? Number(x).toFixed(dec) : String(x)).replace('.', ','); }
+  function facit(d){
+    if(d.intervall) return komma((d.intervall[0] + d.intervall[1]) / 2);
+    if(d.mellan) return komma(Math.round(((d.mellan[0] + d.mellan[1]) / 2) * 1e9) / 1e9);
+    if(d.svar != null) return komma([].concat(d.svar)[0], d.decimaler);
+    return null;
+  }
+  function felSvar(d){ var f = facit(d); return f == null ? null : komma(Number(f.replace(',', '.')) + 7, d.decimaler); }
+  function primtal(n){ if(n < 2) return false; for(var p = 2; p * p <= n; p++) if(n % p === 0) return false; return true; }
+  function skriv(inp, v){ inp.value = v; inp.dispatchEvent(new Event('input', { bubbles: true })); }
+  function fokus(el){ el.dispatchEvent(new FocusEvent('focus')); el.dispatchEvent(new FocusEvent('focusin', { bubbles: true })); }
+  // Faktorträdet byggs med elevens knappar: dela av den minsta primfaktorn i taget.
+  async function byggTrad(ft, tal){
+    var knapp = function(k){ return ft.querySelector('.ft-meny ' + k); };
+    ft.querySelector('.ft-rot').click(); await vanta(20);
+    if(ft.querySelector('.ft-meny').hidden) return 'menyn öppnas inte på starttalet';
+    async function nod(sti, n){
+      var inp = ft.querySelector('input.ft-in[data-sti="' + sti + '"]');
+      if(sti !== 'r'){ if(!inp) return 'rutan ' + sti + ' saknas'; fokus(inp); await vanta(20); }
+      if(primtal(n)){ knapp('.ft-prim').click(); await vanta(20); return null; }
+      var p = 2; while(n % p) p++;
+      knapp('.ft-dela').click(); await vanta(20);
+      var a = ft.querySelector('input.ft-in[data-sti="' + sti + '0"]'), b = ft.querySelector('input.ft-in[data-sti="' + sti + '1"]');
+      if(!a || !b) return 'Dela upp ger inga två rutor under ' + sti;
+      skriv(a, String(p)); skriv(b, String(n / p));
+      return (await nod(sti + '0', p)) || (await nod(sti + '1', n / p));
+    }
+    return await nod('r', tal);
+  }
+
+  var bok = await tills(function(){ return window.RepprovBok && RepprovBok.prov && document.body.classList.contains('bok-oppen')
+    && document.querySelector('.scen > .uppslag .rp-knapp'); }, 20000);
+  if(!bok){ ut.fel.push('boken öppnas inte, eller Starta testet syns inte'); return ut; }
+  var def = RepprovBok.prov;
+  ut.namnare = Repprov.maxPoang(def);
+  document.querySelector('.scen > .uppslag .rp-knapp').click();
+  if(!(await tills(function(){ return Repprov.las(def.id).pagaende; }, 3000))){ ut.fel.push('Starta testet startar inget prov'); return ut; }
+
+  var enheter = 0, dolda = 0, felfyllda = 0, fore = {};
+  for(var i = 0; i < def.uppgifter.length; i++){
+    var u = def.uppgifter[i];
+    RepprovBok.gaTillPost('rp-u' + u.nr);
+    var el = await tills(function(){ var e = document.querySelector('.scen > .uppslag [data-repprov-uppgift="' + u.nr + '"]'); return e && synlig(e) ? e : null; }, 4000);
+    await vanta(450);   // bladvändningen
+    var rad = { nr: u.nr, delar: u.delar.length, synliga: 0, dolda: 0 };
+    ut.uppgifter.push(rad);
+    if(!el){ ut.fel.push('uppgift ' + u.nr + ' syns aldrig i uppslaget'); continue; }
+    var rutor = [].slice.call(el.querySelectorAll('input.rp-in, .ft'));
+    rutor.forEach(function(r){ var s = synlig(r) && !(r.disabled); if(s) rad.synliga++; else rad.dolda++; });
+    enheter += rad.synliga; dolda += rad.dolda;
+    if(rutor.length !== u.delar.length){ ut.fel.push('uppgift ' + u.nr + ': ' + rutor.length + ' rutor för ' + u.delar.length + ' deluppgifter'); continue; }
+    for(var k = 0; k < u.delar.length; k++){
+      var d = u.delar[k], r = rutor[k];
+      if(LAGE === 'kontroll' && (i > 0 || k > 0)) continue;   // bara en ruta besvaras
+      var fel = LAGE === 'flerruts' && u.delar.length > 1 && k === 0;
+      if(d.typ === 'faktortrad'){
+        var t = await byggTrad(r, d.tal);
+        if(t) ut.fel.push('uppgift ' + u.nr + ': faktorträdet — ' + t);
+      } else {
+        var v = fel ? felSvar(d) : facit(d);
+        if(v == null){ ut.fel.push('uppgift ' + u.nr + d.bokstav + ': inget facit'); continue; }
+        fokus(r); skriv(r, v);
+      }
+      if(fel) felfyllda++;
+    }
+    fore[u.nr] = el.textContent;
+  }
+  ut.enheter = enheter; ut.dolda = dolda; ut.felfyllda = felfyllda;
+
+  var avs = document.querySelector('.rp-avsluta-rail');
+  if(!avs || avs.hidden){ ut.fel.push('Avsluta provet syns inte medan provet pågår'); return ut; }
+  avs.click(); await vanta(50);
+  var dlg = document.querySelector('.rp-dialog-bakgrund');
+  if(!dlg || dlg.hidden){ ut.fel.push('Avsluta provet öppnar ingen bekräftelse'); return ut; }
+  dlg.querySelector('.rp-dialog-ja').click();
+  var summa = await tills(function(){ var e = document.querySelector('.scen > .uppslag .rp-summa-tal'); return e && synlig(e) ? e : null; }, 4000);
+  if(!summa){ ut.fel.push('resultatuppslaget visas inte efter avslut'); return ut; }
+  ut.ratt = +summa.textContent;
+  var senaste = Repprov.status(def.id).senaste;
+  ut.lagrad = senaste ? senaste.poang : null;
+  if(senaste){
+    var res = Repprov.ratta(def, senaste.svar);
+    ut.rattaUppgifter = def.uppgifter.filter(function(u){ return u.delar.length > 1 && res.uppgifter[u.nr].status === 'ratt'; }).map(function(u){ return u.nr; });
+    ut.loggat = (senaste.loggat || []).length;
+  }
+  if(LAGE === 'kontroll'){
+    // Efter avslut: varje uppgift igen. En tom ruta får ingen markering och inget facit.
+    ut.rutor = 0; ut.tomma = 0; ut.markerade = 0; ut.facitPaTom = 0; ut.exempel = [];
+    var MARK = /(^|\s)(correct|wrong|ok|fel|ratt|rp-ratt|rp-fel|ovn-ok|ovn-fel|ovn-mark)(\s|$)/;
+    for(var j = 0; j < def.uppgifter.length; j++){
+      var uj = def.uppgifter[j];
+      RepprovBok.gaTillPost('rp-u' + uj.nr);
+      var ej = await tills(function(){ var e = document.querySelector('.scen > .uppslag [data-repprov-uppgift="' + uj.nr + '"]'); return e && synlig(e) ? e : null; }, 4000);
+      await vanta(300);
+      if(!ej){ ut.fel.push('uppgift ' + uj.nr + ' syns inte efter avslut'); continue; }
+      [].slice.call(ej.querySelectorAll('input.rp-in, .ft')).forEach(function(r){
+        ut.rutor++;
+        var tom = r.tagName === 'INPUT' ? !r.value : !r.querySelector('.ft-in');
+        if(!tom) return;
+        ut.tomma++;
+        var m = [r].concat([].slice.call(r.querySelectorAll('*'))).some(function(x){ return MARK.test(String(x.className && x.className.baseVal != null ? x.className.baseVal : x.className)); })
+          || MARK.test(String(r.parentNode.className || ''));
+        if(m){ ut.markerade++; ut.exempel.push('uppgift ' + uj.nr + ': markerad'); }
+      });
+      if(fore[uj.nr] != null && ej.textContent !== fore[uj.nr]){ ut.facitPaTom++; ut.exempel.push('uppgift ' + uj.nr + ': ny text efter avslut'); }
+    }
+  }
+  ut.onerr = window.__onerr;
+  return ut;
+})()`;
+}
+
+/* Verktygets egen prob, körd på varje uppslag med en uppgift efter "Starta testet". probeUttryck är verktygets
+   prob-text — ett uttryck "(function(){ … })()" — och läggs in ordagrant. */
+function omslut(probeUttryck){
+  return '(async function(){\n'
+    + '  function vanta(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }\n'
+    + '  async function tills(f, tak){ var t0 = Date.now(); while(Date.now() - t0 < (tak || 8000)){ var v = f(); if(v) return v; await vanta(50); } return null; }\n'
+    + '  var en = function(){ return ' + probeUttryck + '; };\n'
+    + '  var ok = await tills(function(){ return window.RepprovBok && RepprovBok.prov && document.body.classList.contains("bok-oppen") && document.querySelector(".scen > .uppslag .rp-knapp"); }, 20000);\n'
+    + '  if(!ok) return { onerr: ["repprov: boken öppnas inte, eller Starta testet syns inte"] };\n'
+    + '  document.querySelector(".scen > .uppslag .rp-knapp").click();\n'
+    + '  await tills(function(){ return Repprov.las(RepprovBok.prov.id).pagaende; }, 3000);\n'
+    + '  var hop = null, sett = {};\n'
+    + '  var upg = RepprovBok.prov.uppgifter;\n'
+    + '  for(var i = 0; i < upg.length; i++){\n'
+    + '    var nr = upg[i].nr;\n'
+    + '    RepprovBok.gaTillPost("rp-u" + nr);\n'
+    + '    await tills(function(){ return document.querySelector(".scen > .uppslag [data-repprov-uppgift=\\"" + nr + "\\"]"); }, 4000);\n'
+    + '    await vanta(450);\n'
+    + '    var syns = [].map.call(document.querySelectorAll(".scen > .uppslag [data-repprov-uppgift]"), function(e){ return e.getAttribute("data-repprov-uppgift"); }).join(",");\n'
+    + '    if(sett[syns]) continue; sett[syns] = 1;\n'
+    + '    var r = await en(), namn = "uppgift " + syns.replace(/,/g, "+");\n'
+    + '    if(!hop){ hop = r; Object.keys(r).forEach(function(k){ if(Array.isArray(r[k])) r[k].forEach(function(x){ if(x && typeof x === "object" && "yta" in x) x.yta = namn; }); }); continue; }\n'
+    + '    Object.keys(r).forEach(function(k){\n'
+    + '      if(Array.isArray(r[k])){ r[k].forEach(function(x){ if(x && typeof x === "object" && "yta" in x) x.yta = namn; }); hop[k] = (hop[k] || []).concat(r[k]); }\n'
+    + '      else if(typeof r[k] === "number") hop[k] = (hop[k] || 0) + r[k];\n'
+    + '      else hop[k] = r[k];\n'
+    + '    });\n'
+    + '  }\n'
+    + '  return hop || {};\n'
+    + '})()';
+}
+
+module.exports = { ar, PRE, probe, omslut };

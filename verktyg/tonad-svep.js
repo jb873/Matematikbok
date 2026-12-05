@@ -60,7 +60,11 @@ const PROBE = `(function(){
       if(Math.abs(faktisk - r.opacity) < 0.001){ ut.levande++; return; }
 
       // skiljer sig — bär elementet en animation som rör opacity?
-      var anim = (e.getAnimations ? e.getAnimations() : []).map(function(a){
+      /* En CSS-ÖVERGÅNG (transition) som pågår vid mätningen är inte mönstret: den slutar på det deklarerade värdet,
+         den slår inte ut det. Repetitionsprovets bok (bokskalets .sidpil, transition .4s) mättes mitt i en sådan (2026-12-05). */
+      var anim = (e.getAnimations ? e.getAnimations() : []).filter(function(a){
+        return !(typeof CSSTransition !== 'undefined' && a instanceof CSSTransition);
+      }).map(function(a){
         var kf = [];
         try { kf = a.effect.getKeyframes().filter(function(k){ return k.opacity !== undefined; }); } catch(x){}
         var t = {};

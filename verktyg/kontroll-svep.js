@@ -168,9 +168,34 @@ fs.writeFileSync(TMP, PROBE);
 let fel = 0, blad = 0, sidorMatta = 0;
 const perArskurs = {};
 console.log('KONTROLL-SVEP — en obesvarad ruta är inte fel\n');
+/* REPETITIONSPROVET (2026-12-05) har ingen Kontrollera: det rättas vid "Avsluta provet". Samma fråga ställs dit
+   (verktyg/repprov-sidprob.js, läge 'kontroll'): bara uppgift 1 besvaras, provet avslutas, och ingen tom ruta får
+   en markering eller ett facit — och bara den besvarade uppgiften loggas. */
+const RP = require('./repprov-sidprob');
+function kontrolleraProv(sida){
+  const pf = path.join(os.tmpdir(), 'kontrollsvep-rp-' + process.pid + '.js'), pre = path.join(os.tmpdir(), 'kontrollsvep-rppre-' + process.pid + '.js');
+  fs.writeFileSync(pf, RP.probe('kontroll')); fs.writeFileSync(pre, RP.PRE);
+  const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), fileUrl(path.join(ROOT, sida)), pf, '--pre', pre,
+                               '--vanta-pa', 'laddad', '--timeout', '120000'], { encoding: 'utf8', timeout: 180000 });
+  let u = null; try { u = JSON.parse((r.stdout || '').trim().split('\n').pop()); } catch(e){}
+  try { fs.unlinkSync(pf); fs.unlinkSync(pre); } catch(e){}
+  if(!u || u.rutor == null){ fel++; console.log('✗ ' + sida + ': inget svar' + (u && u.fel && u.fel.length ? ' — ' + u.fel.join(' ; ') : '')); return; }
+  sidorMatta++;
+  const brott = (u.fel || []).slice();
+  if(u.onerr && u.onerr.length) brott.push('JS-fel ' + u.onerr.join(' | '));
+  if(u.markerade) brott.push(u.markerade + ' tomma rutor markerade');
+  if(u.facitPaTom) brott.push(u.facitPaTom + ' uppgifter fick ny text (facit?) efter avslut');
+  if(u.loggat !== 1) brott.push('en besvarad uppgift men ' + u.loggat + ' loggade');
+  MP.rakna(sida, 1); blad++;
+  MP.varde(sida, 'prov', { rutor: u.rutor, tomma: u.tomma, markerade: u.markerade, facitPaTom: u.facitPaTom });
+  fel += brott.length;
+  console.log((brott.length ? '✗ ' : '✓ ') + sida.replace(/\/index\.html$/, '') + ' · prov (' + u.rutor + ' rutor, ' + u.tomma
+    + ' lämnades tomma, avslutat; ' + u.loggat + ' uppgift loggad)' + (brott.length ? '\n     ' + brott.concat(u.exempel || []).join('\n     ') : ''));
+}
 sidor().forEach(sida => {
   if(BARA && sida.indexOf(BARA) < 0) return;
   MP.forsok(sida);
+  if(RP.ar(ROOT, sida)){ kontrolleraProv(sida); return; }
   const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), fileUrl(path.join(ROOT, sida)), TMP,
                                '--vanta-pa', 'blad', '--timeout', '60000'], { encoding: 'utf8', timeout: 120000 });
   let u = null;

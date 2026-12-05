@@ -1,0 +1,174 @@
+/* repprov-grind.js — REPETITIONSPROVENS FACIT OCH INNEHÅLL (Joachim 2026-12-05, KONVENTIONER REPETITIONSPROV).
+
+   Läser varje prov i js/data/repprov/ med provets egen kärna (js/repprov/repprov-karna.js), faktorträdets rättning
+   (js/repprov/faktortrad.js) och provbyggarens (gradeSub, isPrime). Ingen webbläsare.
+
+   KRÄVS PER PROV
+     TAGG        varje uppgift är taggad med en nod som finns i provets taxonomi; ett löv loggas, en nod som inte
+                 är ett löv loggas inte (varning: föreslå ett löv)
+     FACIT       varje deluppgift har ett facit (svar, intervall, mellan eller faktorträd), och facit rättas som rätt
+                 i provets egen rättning (svaret med sina decimaler, intervallets mitt)
+     LIKVÄRDIGT  42,50 = 42,5, 1 000 = 1000 och 42.5 godtas; ett avrundat svar med fel antal decimaler godtas inte
+     FAKTORTRÄD  starttalet är ett heltal som inte är ett primtal; det rätta trädet rättas som rätt, och trädets
+                 fyra regler fäller: faktorn 1, 1 markerat som primtal, en gren som slutar omarkerad, fel produkt
+     SKALAN      fyrfärgsskalan: 100 % grön, ≥ 60 % gul, 34–59 % orange, < 34 % röd
+     LOGGNINGEN  avslut loggar ett försök per besvarad uppgift på lövet, utan lövfält (färgar inte trädet)
+     KORTET      kapitelsidan som listar provet pekar på en sida som finns, med provets innehållsfil
+
+   NEGATIVA PROV (grinden ska bli röd):  --sabba primtal   ett faktorträds starttal blir ett primtal (17)
+                                         --sabba facit     en deluppgifts facit blir fel
+                                         --sabba lov       en uppgifts tagg blir en nod som inte finns
+   KÖR:  node verktyg/repprov-grind.js [--sabba primtal|facit|lov]
+   Exit 1 vid brott. Ingen nätväg, ingen fil ändras. */
+'use strict';
+const fs = require('fs'), path = require('path');
+const ROT = path.join(__dirname, '..');
+const args = process.argv.slice(2), sabba = args.includes('--sabba') ? args[args.indexOf('--sabba') + 1] : null;
+
+// en minimal sida: localStorage i minnet, inget DOM
+const minne = {};
+global.window = global;
+global.localStorage = { getItem: k => (k in minne ? minne[k] : null), setItem: (k, v) => { minne[k] = String(v); }, removeItem: k => { delete minne[k]; } };
+global.document = { addEventListener() {}, querySelector() { return null; }, getElementById() { return null }, querySelectorAll() { return []; } };
+const las = f => require(path.join(ROT, f));
+['js/data/k1-taxonomi.js', 'js/provbyggare/provbyggar-motor.js', 'js/repprov/repprov-karna.js', 'js/repprov/faktortrad.js'].forEach(las);
+const DATA = path.join(ROT, 'js/data/repprov');
+fs.readdirSync(DATA).filter(f => f.endsWith('.js')).forEach(f => las('js/data/repprov/' + f));
+
+const R = window.Repprov, F = window.Faktortrad, PM = window.ProvbyggarMotor;
+const brott = [], varningar = [];
+const fel = (x) => brott.push(x);
+
+// --sabba: ändra datan i minnet (aldrig på disk)
+const prov = R.alla();
+if (sabba === 'primtal') { const d = prov.flatMap(p => p.uppgifter.flatMap(u => u.delar)).find(d => d.typ === 'faktortrad'); if (d) d.tal = 17; }
+if (sabba === 'facit') { const d = prov.flatMap(p => p.uppgifter.flatMap(u => u.delar)).find(d => d.svar != null); if (d) d.svar = d.svar + 1; }
+if (sabba === 'lov') { prov[0].uppgifter[0].lov = 'finns:inte'; }
+
+// Frågans värde, räknat av grinden själv (oberoende av facit): ett uttryck med tal, · : / + − och parenteser.
+// Allt annat (en mening, ett tal mellan …) räknas inte: null.
+function varde(fraga) {
+  if (!fraga) return null;
+  let t = String(fraga).replace(/(\d)[\s  ](?=\d{3}\b)/g, '$1').replace(/·/g, '*').replace(/:/g, '/').replace(/[−–]/g, '-').replace(/,/g, '.');
+  if (!/^[\d.+\-*/() ]+$/.test(t) || !/\d/.test(t)) return null;
+  try { const v = Function('"use strict";return (' + t + ')')(); return Number.isFinite(v) ? v : null; } catch (e) { return null; }
+}
+const komma = (x, dec) => (dec != null ? Number(x).toFixed(dec) : String(x)).replace('.', ',');
+function primfaktorer(n) { const f = []; for (let p = 2; n > 1; p++) while (n % p === 0) { f.push(p); n /= p; } return f; }
+// ett rätt faktorträd: dela av den minsta primfaktorn i taget
+function rattTrad(tal) {
+  const nod = (v, rot) => { const f = primfaktorer(v); if (f.length === 1) return { v: String(v), p: true, b: null };
+    return { v: String(v), p: false, b: [{ v: String(f[0]), p: true, b: null }, nod(v / f[0])] }; };
+  return nod(tal, true);
+}
+
+let antalDelar = 0, faktaKoll = 0;
+for (const p of prov) {
+  const namn = `${p.id}`;
+  const tax = window[p.taxonomi || 'K1_TAXONOMI'];
+  if (!tax) { fel(`${namn}: taxonomin ${p.taxonomi} finns inte`); continue; }
+  if (!p.uppgifter || !p.uppgifter.length) fel(`${namn}: provet har inga uppgifter`);
+  const nr = p.uppgifter.map(u => u.nr);
+  if (new Set(nr).size !== nr.length) fel(`${namn}: två uppgifter har samma nummer`);
+  for (const u of p.uppgifter) {
+    const n = R.nod(p, u.lov);
+    if (!n) fel(`${namn} uppgift ${u.nr}: TAGG – noden ${u.lov} finns inte i ${p.taxonomi}`);
+    else if (n.niva !== 'lovnod') varningar.push(`${namn} uppgift ${u.nr}: taggen ${u.lov} är inte ett löv – loggas inte (föreslå ett löv)`);
+    if (!u.delar || !u.delar.length) fel(`${namn} uppgift ${u.nr}: inga deluppgifter`);
+    for (const d of u.delar || []) {
+      antalDelar++;
+      const var_ = `${namn} ${u.nr}${d.bokstav || ''}`;
+      if (d.typ === 'faktortrad') {
+        if (!Number.isInteger(d.tal) || d.tal < 4) { fel(`${var_}: FAKTORTRÄD – starttalet ${d.tal} är inte ett heltal ≥ 4`); continue; }
+        if (PM.isPrime(d.tal)) { fel(`${var_}: FAKTORTRÄD – starttalet ${d.tal} är ett primtal`); continue; }
+        if (F.ratta(d.tal, rattTrad(d.tal)) !== 'ratt') fel(`${var_}: FAKTORTRÄD – det rätta trädet rättas inte som rätt`);
+        const f = primfaktorer(d.tal);
+        const neg = {
+          'faktorn 1': { v: String(d.tal), p: false, b: [{ v: '1', p: false, b: null }, rattTrad(d.tal)] },
+          '1 markerat som primtal': { v: String(d.tal), p: false, b: [{ v: '1', p: true, b: null }, rattTrad(d.tal)] },
+          'gren slutar omarkerad': { v: String(d.tal), p: false, b: [{ v: String(f[0]), p: false, b: null }, rattTrad(d.tal / f[0])] },
+          'fel produkt': { v: String(d.tal), p: false, b: [{ v: String(f[0]), p: true, b: null }, { v: String(f[0]), p: true, b: null }] },
+          'sammansatt markerat': { v: String(d.tal), p: false, b: [{ v: String(f[0]), p: true, b: null }, { v: String(d.tal / f[0]), p: true, b: null }] }
+        };
+        if (f.length === 2) delete neg['sammansatt markerat'];   // d.tal / f[0] är då ett primtal
+        for (const [k, t] of Object.entries(neg)) if (F.ratta(d.tal, t) !== 'fel') fel(`${var_}: FAKTORTRÄD – "${k}" rättas inte som fel`);
+        if (F.ratta(d.tal, { v: String(d.tal), p: false, b: null }) !== 'tom') fel(`${var_}: FAKTORTRÄD – ett orört träd är inte obesvarat`);
+        continue;
+      }
+      let facit;
+      if (d.intervall) facit = komma((d.intervall[0] + d.intervall[1]) / 2);
+      else if (d.mellan) facit = komma(Math.round(((d.mellan[0] + d.mellan[1]) / 2) * 1e9) / 1e9);
+      else if (d.svar != null) facit = komma([].concat(d.svar)[0], d.decimaler);
+      else { fel(`${var_}: FACIT – deluppgiften har inget facit`); continue; }
+      if (R.rattaDel(d, facit) !== 'ratt') fel(`${var_}: FACIT – facit "${facit}" rättas inte som rätt`);
+      // FACIT MOT FRÅGAN: där frågan är ett uttryck räknar grinden ut det själv
+      const v = varde(d.fraga);
+      if (v != null && d.svar != null) {
+        const ratt = d.decimaler != null ? Math.round(v * 10 ** d.decimaler) / 10 ** d.decimaler : v;
+        if (![].concat(d.svar).some(x => Math.abs(x - ratt) < 1e-9)) fel(`${var_}: FACIT – ${d.fraga} ${d.decimaler != null ? '≈' : '='} ${komma(ratt, d.decimaler)}, facit säger ${komma([].concat(d.svar)[0], d.decimaler)}`);
+      }
+      if (v != null && d.intervall && !(v >= d.intervall[0] && v <= d.intervall[1])) fel(`${var_}: FACIT – ${d.fraga} = ${komma(v)} ligger utanför överslagets intervall ${d.intervall.join('–')}`);
+      if (v != null) faktaKoll++;
+      if (R.rattaDel(d, '') !== 'tom') fel(`${var_}: ett tomt svar är inte obesvarat`);
+      if (d.mellan && (R.rattaDel(d, komma(d.mellan[0])) !== 'fel' || R.rattaDel(d, komma(d.mellan[1])) !== 'fel')) fel(`${var_}: "mellan" godtar en ände`);
+      if (d.intervall && R.rattaDel(d, komma(d.intervall[1] + 1)) !== 'fel') fel(`${var_}: intervallet godtar ett tal utanför`);
+      if (d.decimaler != null && R.rattaDel(d, komma([].concat(d.svar)[0], d.decimaler + 1)) !== 'fel') fel(`${var_}: ett avrundat svar med en decimal för mycket godtas`);
+      if (d.svar != null && !d.decimaler && R.rattaDel(d, komma([].concat(d.svar)[0] + 1)) !== 'fel') fel(`${var_}: ett fel svar godtas`);
+    }
+  }
+}
+
+// LIKVÄRDIGT (regeln, oberoende av provens data)
+const likv = [[{ svar: 42.5 }, '42,50', 'ratt'], [{ svar: 42.5 }, '42.5', 'ratt'], [{ svar: 1000 }, '1 000', 'ratt'], [{ svar: 1000 }, '1000', 'ratt'],
+  [{ svar: 42.5 }, '10·4,25', 'fel'], [{ svar: 0.5 }, ',5', 'ratt'], [{ svar: -3 }, '−3', 'ratt'],
+  [{ svar: 13, decimaler: 1 }, '13', 'fel'], [{ svar: 13, decimaler: 1 }, '13,0', 'ratt'], [{ svar: 0.3, decimaler: 3 }, '0,3', 'fel'],
+  [{ mellan: [0.4, 0.5] }, '0,45', 'ratt'], [{ mellan: [0.4, 0.5] }, '0,4', 'fel'], [{ intervall: [900, 1100] }, '1 100', 'ratt']];
+for (const [d, s, v] of likv) if (R.rattaDel(d, s) !== v) fel(`LIKVÄRDIGT: ${JSON.stringify(d)} med "${s}" blir ${R.rattaDel(d, s)}, ska vara ${v}`);
+
+// SKALAN
+for (const [a, f] of [[1, 'gron'], [0.999, 'gul'], [0.6, 'gul'], [0.599, 'orange'], [0.34, 'orange'], [0.339, 'rod'], [0, 'rod'], [2 / 3, 'gul'], [1 / 3, 'rod']])
+  if (R.farg(a) !== f) fel(`SKALAN: ${a} blir ${R.farg(a)}, ska vara ${f}`);
+
+// LOGGNINGEN: ett försök per besvarad uppgift, utan lövfält, också om en drill har lämnat window.__aktuellLov kvar
+for (const p of prov) {
+  const poster = [];
+  const gammal = window[p.store || 'Mastery'];
+  window[p.store || 'Mastery'] = { loggaForsok: (n, r) => poster.push({ n, r, lov: window.__aktuellLov || null }) };
+  window.__aktuellLov = 'nf-drill-lov';
+  localStorage.removeItem(R.nyckel(p.id));
+  R.starta(p.id, 1000);
+  const forsta = p.uppgifter[0], d0 = forsta.delar[0];
+  R.sparaSvar(p.id, d0.nyckel, d0.typ === 'faktortrad' ? rattTrad(d0.tal) : '999999');
+  const f = R.avsluta(p.id, 2000);
+  if (poster.length !== (R.nod(p, forsta.lov) && R.nod(p, forsta.lov).niva === 'lovnod' ? 1 : 0)) fel(`${p.id}: LOGGNINGEN – ${poster.length} försök loggade för en besvarad uppgift`);
+  if (poster.some(x => x.lov)) fel(`${p.id}: LOGGNINGEN – försöket fick ett lövfält (färgar metodträningens träd)`);
+  if (window.__aktuellLov !== 'nf-drill-lov') fel(`${p.id}: LOGGNINGEN – window.__aktuellLov återställdes inte`);
+  const st = R.status(p.id, 2000 + 1000);
+  if (!st.sparrad || st.kanIgen !== 2000 + p.sparrTimmar * 3600e3) fel(`${p.id}: SPÄRREN – ${JSON.stringify(st)}`);
+  if (R.starta(p.id, 3000) !== null) fel(`${p.id}: SPÄRREN – provet kunde startas under spärren`);
+  if (R.status(p.id, 2000 + p.sparrTimmar * 3600e3 + 1).sparrad) fel(`${p.id}: SPÄRREN – spärren släpper inte efter ${p.sparrTimmar} h`);
+  if (!f || R.las(p.id).forsok.length !== 1) fel(`${p.id}: avslutet sparades inte i försöksloggen`);
+  window[p.store || 'Mastery'] = gammal; window.__aktuellLov = undefined;
+  localStorage.removeItem(R.nyckel(p.id));
+}
+
+// KORTET: kapitelsidorna som listar ett prov (tester: [{ prov, fil }])
+const kapSidor = fs.readdirSync(ROT).filter(f => /^ak\d-k\d+\.html$/.test(f));
+let kort = 0;
+for (const s of kapSidor) {
+  const html = fs.readFileSync(path.join(ROT, s), 'utf8');
+  const re = /\{\s*prov:\s*'([^']+)',\s*fil:\s*'([^']+)'\s*\}/g; let m;
+  while ((m = re.exec(html))) {
+    kort++;
+    if (!R.hamta(m[1])) fel(`${s}: KORTET – provet ${m[1]} finns inte i js/data/repprov/`);
+    if (!fs.existsSync(path.join(ROT, m[2]))) fel(`${s}: KORTET – ${m[2]} finns inte`);
+    else if (!fs.existsSync(path.join(ROT, path.dirname(m[2]), 'innehall/prov.js'))) fel(`${s}: KORTET – ${path.dirname(m[2])}/innehall/prov.js saknas`);
+    if (!/js\/repprov\/repprov-karna\.js/.test(html)) fel(`${s}: KORTET – sidan laddar inte repprov-karna.js (kortet ritas inte)`);
+  }
+}
+
+varningar.forEach(v => console.log('  varning: ' + v));
+brott.forEach(b => console.log('  ✗ ' + b));
+const rad = `${prov.length} prov, ${antalDelar} deluppgifter (${faktaKoll} räknade mot frågan), ${kort} kort`;
+if (brott.length) { console.log(`✗ REPPROV-GRIND RÖD (${brott.length}) · ${rad}`); process.exit(1); }
+console.log(`✓ REPPROV-GRIND GRÖN · ${rad}`);
