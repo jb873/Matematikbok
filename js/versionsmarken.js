@@ -118,7 +118,7 @@
     "js/motor/blad/blad-k4-d1-andelen.js": "28882e3a",
     "js/motor/blad/blad-k4-d1-delen.js": "8aaac703",
     "js/motor/blad/blad-k4-d1-hela.js": "e662376b",
-    "js/motor/blad/blad-k4-d1-metod.js": "74d18705",
+    "js/motor/blad/blad-k4-d1-metod.js": "93252fe9",
     "js/motor/blad/blad-k4-d1-procent.js": "445668c8",
     "js/motor/blad/blad-k4-d1-test.js": "5c031400",
     "js/motor/blad/blad-k4-d2-problemlosning.js": "784ef243",

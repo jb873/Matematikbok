@@ -1,4 +1,5 @@
 /* blad-k4-d1-metod.js — METODTRÄNINGEN I PROCENT (åk 7, kapitel 4 Del 1): grenen "Procent och byta form" (moment 1)
+   Drillsidan laddar filen i kod, med ?v= ur registret js/versionsmarken.js (KONVENTIONER §2, VERSIONSMÄRKTA LÄNKAR).
    med löven B1–B7 (Joachim 2026-11-26), grenen "Andelen" (moment 2) med löven A1–A7 och grenen "Delen" (moment 3)
    med löven D1–D7 och grenen "Det hela" (moment 4) med löven H1–H7 (2026-11-27, se GRENEN "ANDELEN", GRENEN "DELEN"
    och GRENEN "DET HELA" nedan).
