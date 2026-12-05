@@ -109,10 +109,12 @@
     return { hel: h, t: t, n: n, hasHel: hasHel, num: (isFinite(t) && isFinite(n) && n !== 0 && isFinite(h)) ? h + t / n : NaN, tom: tom };
   }
 
+  // Länkarna bär ?v=<märke> (KONVENTIONER §2, VERSIONSMÄRKTA LÄNKAR): adressen jämförs utan frågedelen, och en ny
+  // länk får sitt märke ur registret js/versionsmarken.js (som sidan laddar före den här filen).
   function lankaCSS(){
     ['js/motor/blad/ak8-blad-kanon.css', 'js/motor/blad/ak8-blad-ui.css'].forEach(function(href){
-      if(document.querySelector('link[href="' + href + '"]')) return;
-      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; document.head.appendChild(l);
+      if([].some.call(document.querySelectorAll('link[rel=stylesheet]'), function(l){ return String(l.getAttribute('href') || '').split('?')[0] === href; })) return;
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = window.Versionsmarke ? window.Versionsmarke(href) : href; document.head.appendChild(l);
     });
   }
 

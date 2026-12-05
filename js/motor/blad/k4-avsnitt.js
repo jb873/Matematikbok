@@ -8,6 +8,9 @@
    inställning (prefKey) är oförändrade — ingen nyckel bygger på sidans adress.
    AVSNITT: id → { titel, moment (id i uppgiftssidans MOMENTEN), data (bladfilen), gren (metodträdets kategori), test }.
    Varje momentsida: <script>K4Avsnitt.montera('andelen')</script>. Uppgiftssidan läser avsnittAv(momentId) för Tillbaka.
+   F-MOMENTET (Joachim 2026-12-05): fMoment { moment (id i uppgiftssidans MOMENTEN), data (bladfilen) } — "Andel, del och
+   hela med miniräknare", F i åk 7 och kärna i åk 8 (åttans moment 3 länkar hit). Står efter avsnittets moment, märkt F,
+   och visas först när bladfilen finns. Samma uppgiftssida; spärren och bladen ur bladfilens MOMENT.
    Ingen nätväg. */
 (function(){
 'use strict';
@@ -17,7 +20,8 @@ var AVSNITT = {
   grunder:   { titel: { titel: 'Grunder' }.titel, mappnamn: 'grunder', moment: 'byta', momentTitel: { titel: 'Procent och byta form' }.titel,
                data: 'BLAD_K4_D1_PROCENT', gren: 'nf-k4d1-byta', test: 'test1' },
   andelen:   { titel: { titel: 'Andelen' }.titel, mappnamn: 'andelen', moment: 'andelen', momentTitel: { titel: 'Andelen' }.titel,
-               data: 'BLAD_K4_D1_ANDELEN', gren: 'nf-k4d1-andelen', test: 'andelen1' },
+               data: 'BLAD_K4_D1_ANDELEN', gren: 'nf-k4d1-andelen', test: 'andelen1',
+               fMoment: { moment: 'andelen_mr', data: 'BLAD_K4_D1_ANDELEN_MR' } },
   delen:     { titel: { titel: 'Delen' }.titel, mappnamn: 'delen', moment: 'delen', momentTitel: { titel: 'Delen' }.titel,
                data: 'BLAD_K4_D1_DELEN', gren: 'nf-k4d1-delen', test: 'delen1' },
   hela:      { titel: { titel: 'Det hela' }.titel, mappnamn: 'det-hela', moment: 'hela', momentTitel: { titel: 'Det hela' }.titel,
@@ -31,7 +35,7 @@ function avsnittAv(o){
   var id = null;
   Object.keys(AVSNITT).forEach(function(k){
     var a = AVSNITT[k];
-    if((o.moment && a.moment === o.moment) || (o.test && a.test === o.test)) id = k;
+    if((o.moment && (a.moment === o.moment || (a.fMoment && a.fMoment.moment === o.moment))) || (o.test && a.test === o.test)) id = k;
   });
   if(!id && o.lov){ var f = { B: 'grunder', A: 'andelen', D: 'delen', H: 'hela' }[String(o.lov).charAt(0)]; if(f) id = f; }
   return id ? AVSNITT[id] : null;
@@ -54,20 +58,27 @@ function montera(id){
   var TESTER = (window.BLAD_K4_D1_TEST ? window.BLAD_K4_D1_TEST.TESTER : []).filter(function(t){ return t.id === A.test; });
   var m = { titel: A.momentTitel, ar: 7, roll: 'karna', id: A.moment, bladen: DATA ? DATA.MOMENT.blad : [],
             niva: DATA ? { prefix: DATA.MOMENT.nivaPrefix, id: DATA.MOMENT.nivaId } : null };
+  // F-MOMENTET: efter avsnittets moment, märkt F (roll ur bladfilen), när bladfilen finns.
+  var FD = A.fMoment ? window[A.fMoment.data] : null;
+  var mf = FD ? { titel: FD.MOMENT.titel, ar: 7, roll: FD.MOMENT.roll || 'fordjupning', id: A.fMoment.moment, bladen: FD.MOMENT.blad, f: true,
+                  niva: { prefix: FD.MOMENT.nivaPrefix, id: FD.MOMENT.nivaId } } : null;
   var scen = document.getElementById('scen-moment');
   function lank(q){ return UPPGIFT + '?' + q; }
-  function visaMoment(){
+  function visaMoment(m){
     scen.innerHTML = '';
-    // Som förut: Uppgifter ÖPPEN, Föreläsningar "Kommer senare", Metodträning ihopfälld.
+    // Som förut: Uppgifter ÖPPEN, Föreläsningar "Kommer senare", Metodträning ihopfälld. F-momentet har ingen
+    // metodträning än ("Kommer senare").
     var S1 = M.sektion(scen, 'Uppgifter');
     M.sektionKommer(scen, 'Föreläsningar');
-    var S3 = M.metodtraning(scen, METOD);
+    var S3 = M.metodtraning(scen, m.f ? null : METOD);
     var l1 = el('div', 'nf-lista');
-    // STÖDDOKUMENTET "Byta form" (Joachim 2026-11-28): första raden i alla fyra områdena, aldrig låst.
-    var stod = el('a', 'nf-blad nf-stod-lank');
-    stod.href = lank('stod=byta-form' + (m.id !== 'byta' ? '&moment=' + m.id : ''));
-    stod.appendChild(el('span', 'nf-nr', STOD_TEXT.nr.etikett)); stod.appendChild(el('span', null, STOD_TEXT.namn.etikett));
-    l1.appendChild(stod);
+    // STÖDDOKUMENTET "Byta form" (Joachim 2026-11-28): första raden i alla fyra områdena, aldrig låst (avsnittets moment).
+    if(!m.f){
+      var stod = el('a', 'nf-blad nf-stod-lank');
+      stod.href = lank('stod=byta-form' + (m.id !== 'byta' ? '&moment=' + m.id : ''));
+      stod.appendChild(el('span', 'nf-nr', STOD_TEXT.nr.etikett)); stod.appendChild(el('span', null, STOD_TEXT.namn.etikett));
+      l1.appendChild(stod);
+    }
     // UPPGIFTER — ett blad per rad. SPÄRREN (NivaRad, §3): ett blad som inte är nått står med 🔒, utan länk.
     m.bladen.forEach(function(b){
       var oppet = !window.NivaRad || !m.niva || window.NivaRad.nadd(m.niva.prefix, m.niva.id, b.nr);
@@ -81,7 +92,8 @@ function montera(id){
     S1.satt(true); if(S3) S3.satt(false);
   }
   M.montera({ vard: document.getElementById('navram'), rubrik: A.titel,
-    moment: [ { titel: M.horisont(m, TAX, 7) + m.titel, id: m.id, kommer: false, valj: visaMoment } ],
+    moment: [m].concat(mf ? [mf] : []).map(function(x){
+      return { titel: M.horisont(x, TAX, 7) + x.titel, id: x.id, kommer: false, valj: function(){ visaMoment(x); } }; }),
     tester: TESTER, testAdress: UPPGIFT + '?test=',
     mina: [ { titel: 'Kunskapsläge', sub: '', vy: 'mv-kunskapslage' },
             { titel: 'Självskattning', sub: '', vy: 'mv-sjalvskattning' } ] });

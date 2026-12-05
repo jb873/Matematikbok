@@ -1,6 +1,6 @@
 /* ak8-blad-ui.css — DELAD CSS för åk8 Öva-blad (d1–d4). Länkas EFTER sidans inline <style>
    så gemensamma regler vinner. Använder sidans palett-variabler (--paper-dk, --gold, --navy…). */
-@import url('../keypad.css');   /* keypadens tre lägen: delad fil */
+@import url('../keypad.css?v=854b92c9');   /* keypadens tre lägen: delad fil */
 
 
 /* ── uppgifts-numrering ── */

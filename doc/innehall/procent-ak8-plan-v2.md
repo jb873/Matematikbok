@@ -1,4 +1,4 @@
-<!-- KÄLLA: åttans procentchatt, 2026-12-04, utgår från Codes version i repot. Kontrollerad av ramverkschatten 2026-12-04: bara två ändringar mot repot (avrundningen och typvalet står som BESLUT). PLACERING: doc/innehall/procent-ak8-plan-v2.md (ersätter) -->
+<!-- KÄLLA: åttans procentchatt, 2026-12-05, utgår från repots version (commit bf7796c). Enda ändringen: moment 3:s struktur (BESLUT Joachim 2026-12-05) i grundregeln, i översiktstabellen och i avsnittet Moment 3. PLACERING: doc/innehall/procent-ak8-plan-v2.md (ersätter; den förra versionen finns kvar i historiken) -->
 
 # Procent åk 8 – plan v2
 
@@ -6,7 +6,7 @@ Ersätter inte v1 (procent-ak8-plan.md), som finns kvar för jämförelse. Under
 
 ## Grundregler
 
-**En sida byggs en gång.** Moment 3–5 nedan är samma sidor som i sjuans kapitel 4 Procent, som är uppdelat i avsnitt (Joachims beslut 2026-12-01): miniräknaren (moment 3) är ett F-moment i sjuans avsnitt 2 Andelen, 3 Delen och 4 Det hela (blad 1 i Andelen, blad 2 i Delen, blad 3 i Det hela), Förändring (moment 4) är sjuans avsnitt 5 och Procentenheter (moment 5) sjuans avsnitt 6, båda märkta F.
+**En sida byggs en gång.** Moment 3–5 nedan är samma sidor som i sjuans kapitel 4 Procent, som är uppdelat i avsnitt (Joachims beslut 2026-12-01): miniräknaren (moment 3) är ett F-moment i sjuans avsnitt 2 Andelen, 3 Delen och 4 Det hela (tre blad i vart och ett av avsnitten, se Moment 3), Förändring (moment 4) är sjuans avsnitt 5 och Procentenheter (moment 5) sjuans avsnitt 6, båda märkta F.
 - I sjuan är de märkta F, och i åttan är de kärna.
 - Momenten heter som i sjuan: "Andel, del och hela med miniräknare" (F-momentet i avsnitten Andelen, Delen och Det hela), "Förändring" (avsnitt 5) och "Procentenheter och jämförelser" (avsnitt 6). I sjuan visas de inte förrän innehållet finns.
 - Det som redan finns i sjuans kapitel 1, 2 och 4 byggs inte igen. Åttan hänvisar dit.
@@ -24,7 +24,7 @@ Ersätter inte v1 (procent-ak8-plan.md), som finns kvar för jämförelse. Under
 |---|---|---|---|---|
 | 1 | Grundläggande färdigheter | kärna | hänvisar + nytt | stöddokument + 2 nya |
 | 2 | Repetition från åk 7 | kärna | ny | 4 |
-| 3 | Andel, del och hela med miniräknare | kärna (F i åk 7) | F-moment i sjuans avsnitt 2–4 (Andelen blad 1, Delen blad 2, Det hela blad 3) | 6 |
+| 3 | Andel, del och hela med miniräknare | kärna (F i åk 7) | F-moment i sjuans avsnitt 2–4 (Andelen, Delen, Det hela) + ett eget blandat blad | 3 per område + 1 |
 | 4 | Förändring | kärna (F i åk 7) | sjuans avsnitt 5 Förändring | 6 |
 | 5 | Procentenheter och jämförelser | kärna (F i åk 7) | sjuans avsnitt 6 Procentenheter | 6 |
 | 6 | Förändringsfaktor | kärna | ny | 6 |
@@ -84,16 +84,23 @@ BESLUT (Joachim 2026-12-02): typvalet "Vad söks?" används på alla fyra bladen
 
 ## Moment 3 – Andel, del och hela med miniräknare
 
-Samma blad som sjuans F-moment i avsnitten Andelen (blad 1), Delen (blad 2) och Det hela (blad 3). Bygger på v1 moment 2 blad 1–2.
+**BESLUT (Joachim 2026-12-05):** moment 3 byggs som ett F-moment "med miniräknare" i vart och ett av sjuans avsnitt Andelen, Delen och Det hela. Det är samma sidor i åk 7 (F) och åk 8 (kärna).
+- Varje F-moment har tre blad i variant A och B, enligt stegringen (MOMENT OCH BLAD):
+  - Blad 1 metod: sorterad start med metodrubriker, sedan blandat.
+  - Blad 2: lästal blandade.
+  - Blad 3: ökad svårighet (flera steg, jämföra, hitta felet).
+- Det som tidigare var blad 4 (byta enhet och tid, större tal) och blad 5 (flera steg, det hela via resten, procentuell fördelning) fördelas in i Blad 2 och 3 där de passar.
+- Åttans moment 3 länkar till de tre F-momenten och får ett eget blandat blad med typvalet "Vad söks?" (tidigare blad 6). Det skrivs sist.
+- Ett område i taget: Andelen först. Delen och Det hela görs efter att Andelen är kontrollerad.
+- Varje uppgift säger hur svaret avrundas (BESLUT om avrundade svar). Talen kräver miniräknare men ger rimliga svar.
+- Bygger på v1 moment 2 blad 1–2.
 
-| Blad | Innehåll | Underlag |
-|---|---|---|
-| 1 | Andelen med miniräknare, avrunda till hela procent | J 852–857, L blå 14–16, K 4214 och 4226 |
-| 2 | Delen med miniräknare (decimalform · det hela) | L 10–14, J 800–807, I 2096 |
-| 3 | Det hela med miniräknare (delen / decimalform) | J 887–889, K 4507–4514 (utan ekvation) |
-| 4 | Byta enhet och tid, större tal | I 2054, H avs. 4:11–12, J 880 |
-| 5 | Lästal i flera steg: det hela via resten, procentuell fördelning | J Problem 7, J 849–851, L röd 1–2 och 7–8, K 4518–4519 |
-| 6 | Problemlösning blandat, eleven väljer metod | J 845, I 2108, K 4521 och 4526 |
+| Sida | Blad | Innehåll | Underlag | Fil |
+|---|---|---|---|---|
+| Andelen (sjuans avsnitt 2), F-moment | 1–3 | 1 hela procent, en decimal, blandat · 2 lästal i ett steg, byta enhet och tid, större tal · 3 det hela först, delen är resten, andelen ändras, procentuell fördelning, jämföra, hitta felet | J 852–857, L blå 14–16, K 4214 och 4226, I 2054, H avs. 4:11–12, J 880, J 849–851, L röd 1–2 och 7–8 | ak8-procent-moment3-andelen.md (svarsraden är ett FÖRSLAG som Joachim godkänner) |
+| Delen (sjuans avsnitt 3), F-moment | 1–3 | decimalform · det hela, lästal, flera steg | L 10–14, J 800–807, I 2096 | – |
+| Det hela (sjuans avsnitt 4), F-moment | 1–3 | delen / decimalform, lästal, det hela via resten | J 887–889, K 4507–4514 (utan ekvation), J Problem 7, K 4518–4519 | – |
+| Åttans moment 3 | 1 | blandat med typvalet "Vad söks?", eleven väljer metod | J 845, I 2108, K 4521 och 4526 | – |
 
 ---
 

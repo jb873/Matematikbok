@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="../../../js/motor/blad/ak7-delkapitel-kanon.css?v=3ed76829">
 <link rel="stylesheet" href="../../../js/motor/blad/ak7-k1blad-kanon.css?v=05a871f6">
 <link rel="stylesheet" href="../../../js/motor/keypad.css?v=854b92c9">
-<link rel="stylesheet" href="../../../js/motor/arbetsyta/arbetsyta.css?v=74df3f86">
+<link rel="stylesheet" href="../../../js/motor/arbetsyta/arbetsyta.css?v=c44f5219">
 <style>
 :root{
   --ink:#12110f; --ink-soft:#3d3630; --ink-faint:#7a6e65;
@@ -70,8 +70,9 @@
 <script src="../../../js/mastery.js?v=00162d51"></script>
 <script src="../../../js/mastery-k3.js?v=de52e592"></script>
 <script src="../../../js/motor/arbetsyta/arbetsyta.js?v=86fe90de"></script>
+<script src="../../../js/versionsmarken.js?v=c80fbc53"></script>   <!-- registret: bankfilernas ?v= (KONVENTIONER §2) -->
 <script>window.FK_EGEN_SIDA = true;</script>
-<script src="../../../js/motor/ovamer/k3-forfattad-kalla.js?v=221535d4"></script>
+<script src="../../../js/motor/ovamer/k3-forfattad-kalla.js?v=93d91977"></script>
 <script>
 (function(){
   var ROT = '../../../', FK = window.ForfattadKalla, AY = window.Arbetsyta;
@@ -110,7 +111,7 @@
   (K.css || []).forEach(function(h){
     var finns = [].some.call(document.querySelectorAll('link[rel=stylesheet]'), function(l){ return utanV(l) === ROT + h; });
     if(finns) return;
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = ROT + h;
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = FK.marke(ROT + h);   // ?v= ur registret
     if(skal) skal.parentNode.insertBefore(l, skal); else document.head.appendChild(l);
   });
   FK.laddaSkript((K.krav || []).concat(K.skript || []).map(function(s){ return ROT + s; }), function(ok){

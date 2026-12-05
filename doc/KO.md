@@ -43,11 +43,15 @@ Varje punkt säger vad som brister, var det mättes och när.
 - [x] **Versionsmärkning för hela boken — BESLUT (Joachim 2026-12-05): ja.** Alla 104 sidor med lokala skript och css
   (också kapitelsidorna) har `?v=<md5-märke>` på sina 1 367 länkar; `verktyg/versionsmarkera.js` kontrollerar alla sidor
   och fäller en ändrad fil utan nytt märke (KONVENTIONER §2, VERSIONSMÄRKTA LÄNKAR). Stängd.
-- [ ] **Filer som laddas i kod har inget märke (öppen, Joachims val).** Märket sitter på länkarna i sidornas HTML. Det
-  som en sida laddar i kod har inget: `drill.html` hämtar bankens 16 skript och css från en lista i koden, bokskalet
-  hämtar `innehall/prov.js`, `ovamer-k2-mult-ak8.js` lägger till två blad-css på ak7-k2-ram.html, och css-filernas
-  `@import` följer inte med. En ändring i en sådan fil kan alltså fortfarande blandas med gamla filer vid F5. Förslag
-  om det ska åtgärdas: koden lägger på filens märke ur ett register som versionsmarkera.js skriver, inte för hand.
+- [x] **Filer som laddas i kod — BESLUT (Joachim 2026-12-05): ja, enligt förslaget.** `--skriv` skriver registret
+  `js/versionsmarken.js` (205 filer → märke); drillens bankfiler, ramens bank-läge och blad-css från
+  ovamer-k2-mult-ak8.js får `?v=` ur registret, och css-filernas tre `@import` är märkta i css-filen. Grinden
+  kontrollerar registret, `@import` och att registret laddas före koden; en ändrad bankfil utan nytt märke fäller.
+  F5-prov på Pages med en ändrad bankfil: drillen fick den nya filen (KONVENTIONER §2). Stängd.
+- [ ] **Provsidans `innehall/prov.js` laddas utan märke (öppen, kvar som den är).** bok.js laddar den och ändras inte
+  (byte-identisk med Fysikbokens). Filen är bara stubben `Bok.niva('prov', RepprovBok.bokdata())`; innehållet står i
+  märkta filer, och repprov-grind (PROVSTUBBEN) fäller om stubben får eget innehåll. Ett nytt bokskal med innehåll i
+  `innehall/` (texter, nivåer) blandas fortfarande vid F5; ska det märkas behövs ett beslut om bok.js.
 - [x] **Provets 20 uppgifter — byggda ur Repetition-taluppfattning-ak7-v2.docx (Joachim 2026-12-05: "bygg från docs
   filen nu, facit är kontrollerat av chatten som byggde det").** Ordagrant, med innehållsfilens bilder och exempel;
   filen ligger i `doc/innehall/repetition-taluppfattning-ak7/`. Stängd.
@@ -177,6 +181,16 @@ Varje punkt säger vad som brister, var det mättes och när.
     12. rubrik: "Gör ett överslag"
     13. raden: "Avrunda {} till närmaste {} och räkna: {} · {} ≈"
     14. raden: "Avrunda båda till närmaste {} och räkna: {} {} {} ≈"
+
+## Procent: Andel, del och hela med miniräknare (order 2026-12-05)
+
+- [ ] **Delen och Det hela med miniräknare** väntar på innehållsfiler. Åttans moment 3 visar bara Andelen tills de finns.
+  I Hämtade filer ligger `ak8-procent-moment3-delen.md` och `procent-ak8-plan-v2-moment3-b.md` (2026-12-05 16:49). De
+  är inte använda, eftersom ordern nämnde `procent-ak8-plan-v2-moment3.md`.
+- [ ] **Åttans eget blandade blad i moment 3** med typvalet "Vad söks?" skrivs sist (planen).
+- [ ] **F-momentet har ingen metodträning** ("Kommer senare" på avsnittets sida och på åttans moment 3).
+- [ ] **Raden loggar ett försök** (`loggRad`), som procentraden i blad 1.2, inte en evidens per ruta som Andelens rad
+  i sjuans moment. Joachims val om det ska vara annorlunda.
 
 ## Äldre kö (Joachim 2026-11-10/11: "Behåll i kön och gör inte nu")
 

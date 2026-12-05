@@ -1,4 +1,4 @@
-@import url('tillbaka.css');   /* ← Tillbaka: delad med momentsidan (momentsida.css importerar samma fil) */
+@import url('tillbaka.css?v=3386d47a');   /* ← Tillbaka: delad med momentsidan (momentsida.css importerar samma fil) */
 /* arbetsyta.css — UPPGIFTSSIDANS SKAL (doc/KONVENTIONER.md "Uppgiftssidan (arbetsytan)"), delat av alla
  uppgiftssidor i det nya formatet. Utbrutet ordagrant ur ak7/k3/d5-problemlosning-nyformat/uppgift.html
  (Joachim 2026-11-21: "bara en flytt"). Färgens tokens (:root) står kvar i varje sida, som på delkapitelsidorna.

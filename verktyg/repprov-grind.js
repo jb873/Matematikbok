@@ -26,6 +26,8 @@
      LOGGNINGEN  avslut loggar ett försök per besvarad uppgift på lövet, utan lövfält (färgar inte trädet)
      KORTET      kapitelsidan som listar provet pekar på en sida som finns, med provets innehållsfil
      VERSIONSMÄRKNINGEN  provsidans script- och css-länkar bär ?v=<filens md5-märke> (verktyg/versionsmarkera.js)
+     PROVSTUBBEN innehall/prov.js bredvid provsidan laddas av bok.js utan märke (bok.js ändras inte). Därför är filen
+                 bara stubben Bok.niva('prov', RepprovBok.bokdata()) (och en kommentar): innehållet står i märkta filer
 
    NEGATIVA PROV (grinden ska bli röd):  --sabba primtal   ett faktorträds starttal blir ett primtal (17)
                                          --sabba facit     en deluppgifts facit blir fel
@@ -342,7 +344,14 @@ for (const s of kapSidor) {
 
 // VERSIONSMÄRKNINGEN (Joachim 2026-12-05): provsidans script- och css-länkar bär ?v=<filens märke>, så att en vanlig
 // omladdning aldrig blandar ny HTML med gamla skript ur cachen. Märkena sätts av verktyg/versionsmarkera.js --skriv.
-{ const VM = require('./versionsmarkera'); for (const f of VM.kontroll(VM.provsidor())) fel('VERSIONSMÄRKNINGEN – ' + f + ' (kör node verktyg/versionsmarkera.js --skriv)'); }
+{ const VM = require('./versionsmarkera'); for (const f of VM.kontroll(VM.provsidor())) fel('VERSIONSMÄRKNINGEN – ' + f + ' (kör node verktyg/versionsmarkera.js --skriv)');
+  // PROVSTUBBEN (Joachim 2026-12-05): bok.js laddar innehall/prov.js utan märke, så filen får inte bära eget innehåll
+  for (const s of VM.provsidor()) {
+    const stubbe = path.join(__dirname, '..', path.dirname(s), 'innehall', 'prov.js');
+    const kod = fs.existsSync(stubbe) ? fs.readFileSync(stubbe, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '').replace(/\s+/g, '') : null;
+    if (kod === null) fel('PROVSTUBBEN – ' + s + ': innehall/prov.js saknas');
+    else if (kod !== "Bok.niva('prov',RepprovBok.bokdata());") fel('PROVSTUBBEN – ' + s + ': innehall/prov.js ska bara vara Bok.niva(\'prov\', RepprovBok.bokdata()) (filen laddas utan versionsmärke)');
+  } }
 
 varningar.forEach(v => console.log('  varning: ' + v));
 brott.forEach(b => console.log('  ✗ ' + b));

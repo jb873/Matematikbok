@@ -124,12 +124,15 @@
       ? (k.mall.talregel ? window.NyaTal.medTalregel(k) : window.NyaTal.medNasta(k)) : k; };
   });
 
-  function laddaCss(href){ var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; document.head.appendChild(l); }
+  /* VERSIONSMÄRKNINGEN (KONVENTIONER §2, VERSIONSMÄRKTA LÄNKAR; Joachim 2026-12-05): en fil som laddas här får sitt
+     ?v=<märke> ur registret js/versionsmarken.js, som sidan laddar före den här filen. Utan registret: adressen som den är. */
+  function marke(adress){ return window.Versionsmarke ? window.Versionsmarke(adress) : adress; }
+  function laddaCss(href){ var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = marke(href); document.head.appendChild(l); }
   function laddaSkript(lista, klar){
     var i = 0;
     (function nasta(){
       if(i >= lista.length) return klar(true);
-      var s = document.createElement('script'); s.src = lista[i++];
+      var s = document.createElement('script'); s.src = marke(lista[i++]);
       s.onload = nasta; s.onerror = function(){ klar(false); };
       document.body.appendChild(s);
     })();
@@ -140,7 +143,7 @@
     var kallId = p > 0 ? bank.slice(0, p) : bank, ref = p > 0 ? bank.slice(p + 1) : '';
     return { kallId: kallId, ref: ref, K: KALLOR[kallId] || null };
   }
-  window.ForfattadKalla = { KALLOR: KALLOR, delaBank: delaBank, laddaCss: laddaCss, laddaSkript: laddaSkript };
+  window.ForfattadKalla = { KALLOR: KALLOR, delaBank: delaBank, laddaCss: laddaCss, laddaSkript: laddaSkript, marke: marke };
   if(window.FK_EGEN_SIDA) return;                     // drillsidan: registret räcker
 
   var q; try { q = new URLSearchParams(location.search); } catch(e){ return; }

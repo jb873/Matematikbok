@@ -16,7 +16,8 @@
 <script>
 // ÅTTANS KAPITEL 3 PROCENT — kapitelsidan som DATA på den delade renderaren, i nytt format som sjuans kapitel 4
 // (ak7-k4.html; Joachim 2026-12-04). Momenten ur planen (doc/innehall/procent-ak8-plan-v2.md), i planens ordning.
-// MOMENT 1 OCH 2 VISAS NU (moment 1 sedan 2026-12-04: Byta form och blad 1.1–1.2 i kapitel 1): ett moment utan innehåll står i kapitlets struktur men ritas först när det har en fil
+// MOMENT 1–3 VISAS NU (moment 1 sedan 2026-12-04: Byta form och blad 1.1–1.2 i kapitel 1; moment 3 sedan 2026-12-05: sjuans F-moment
+// med miniräknare i avsnittet Andelen): ett moment utan innehåll står i kapitlets struktur men ritas först när det har en fil
 // (visasMedFil, kapitel-lista.js) — som sjuans F-avsnitt 5–6, inget "Kommer senare" för hela moment. Moment 3–5 blir
 // sjuans sidor (F-momentet i avsnitten Andelen, Delen och Det hela, avsnitt 5 och 6) och får sin fil när de finns.
 // Statusen härleds ur fil; inget status-fält. Korten saknar undertext tills Joachim har skrivit den.
@@ -33,7 +34,7 @@ Kapitelsida.montera({
   delkapitel: [
     { nr: 1, titel: 'Grundläggande färdigheter', fil: 'd1-grundlaggande/index.html', typ: 'avsnitt' },
     { nr: 2, titel: 'Repetition från åk 7', fil: 'd2-repetition/index.html', typ: 'avsnitt' },
-    { nr: 3, titel: 'Andel, del och hela med miniräknare', typ: 'avsnitt', visasMedFil: true },
+    { nr: 3, titel: 'Andel, del och hela med miniräknare', fil: 'd3-miniraknare/index.html', typ: 'avsnitt' },
     { nr: 4, titel: 'Förändring', typ: 'avsnitt', visasMedFil: true },
     { nr: 5, titel: 'Procentenheter och jämförelser', typ: 'avsnitt', visasMedFil: true },
     { nr: 6, titel: 'Förändringsfaktor', typ: 'avsnitt', visasMedFil: true },

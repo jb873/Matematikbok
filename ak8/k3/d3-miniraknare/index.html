@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matematik · Procent · Andel, del och hela med miniräknare</title>
+<!-- MOMENTSIDAN för åttans kapitel 3 Procent, moment 3 Andel, del och hela med miniräknare (Joachim 2026-12-05) —
+     byggd som moment 1 (ak8/k3/d1-grundlaggande) i skalet js/motor/arbetsyta/momentsida.js. Momentet är F-momentet "med
+     miniräknare" i sjuans avsnitt Andelen, Delen och Det hela (doc/innehall/procent-ak8-plan-v2.md, moment 3): samma
+     blad, F i åk 7 och kärna här. Varje blad är byggt en gång (js/motor/blad/blad-k4-d1-andelen-mr.js, sjuans
+     uppgiftssida); här står länkarna dit, med ?retur= hit, och spärren ur samma NivaRad-nycklar som på sjuans sida.
+     Bara det som finns visas: Andelen nu, Delen och Det hela när de är byggda. Åttans eget blandade blad med typvalet
+     "Vad söks?" skrivs sist. Ingen Föreläsning, Dagens träning eller Test är planerad (utanTraning); Metodträningen
+     "Kommer senare". -->
+<link rel="stylesheet" href="../../../fonts/fonts.css?v=d5d13317">
+<link rel="stylesheet" href="../../../js/motor/blad/ak7-delkapitel-kanon.css?v=3ed76829">
+<link rel="stylesheet" href="../../../js/motor/navram/navram.css?v=6ee6b4b0">
+<link rel="stylesheet" href="../../../js/motor/arbetsyta/momentsida.css?v=366c3675">
+<style>
+:root{
+  --ink:#12110f; --ink-soft:#3d3630; --ink-faint:#7a6e65;
+  --paper:#f6f1e8; --paper-lt:#faf7f1; --paper-dk:#ede6d6;
+  --navy:#0f1e2e; --navy-mid:#1a3045;
+  --gold:#9a7228; --gold-lt:#c49a40;
+  --blue:#1b4b8a; --blue-lt:#2560a8;
+  --green:#2d6a4f;
+  --serif:'Cormorant Garamond', Georgia, serif;
+  --cinzel:'Cinzel', 'Times New Roman', serif;
+  --body:'Source Serif 4', Georgia, serif;
+}
+/* Momentsidans formgivning (skalet): js/motor/arbetsyta/momentsida.css. */
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="nav-brand">Matematik<span class="nav-sep">·</span><span>Åk 8</span></div>
+  <div class="nav-crumbs">
+    <a href="../../../index.html">Matematikbok</a>
+    <span class="crumb-sep">›</span>
+    <a href="../../index.html">Årskurs 8</a>
+    <span class="crumb-sep">›</span>
+    <a href="../index.html">Kapitel 3</a>
+    <span class="crumb-sep">›</span>
+    <span class="crumb-current">Andel, del och hela med miniräknare</span>
+  </div>
+</nav>
+
+<div class="nf-topp"><a class="nf-tillbaka" id="nf-tillbaka" href="../index.html">← Tillbaka</a></div>
+<header class="nf-huvud">
+  <span class="nf-kapitel">Procent</span>
+  <h1>Andel, del och hela med miniräknare</h1>
+</header>
+
+<div id="navram"></div>
+
+<!-- Vyerna byggs här och flyttas in i ramens ytor (samma mönster som sjuans kapitel 4). Mina kunskaper: åttans
+     kunskapslägessida för kapitel 3 (karta och självskattning, kapitel 4:s store med åttans scope). -->
+<div id="scener" hidden>
+  <div class="nr-scen" id="scen-moment"></div>
+  <div class="nr-mview is-on" id="mv-kunskapslage">
+    <iframe class="nr-karta-frame" id="karta-frame" title="Kunskapsläge" loading="lazy"
+            src="../kunskapslage/index.html?embed=1"></iframe>
+  </div>
+  <div class="nr-mview" id="mv-sjalvskattning">
+    <iframe class="nr-karta-frame" id="sjalv-frame" title="Självskattning" loading="lazy"
+            src="../kunskapslage/index.html?embed=1&amp;tab=sjalv"></iframe>
+  </div>
+</div>
+
+<footer>
+  <div>Digitalt läromedel i matematik</div>
+  <span>Procent</span>
+</footer>
+
+<script src="../../../js/data/k4-taxonomi.js?v=7ce213fd"></script>
+<script src="../../../js/motor/blad/blad-k4-d1-procent.js?v=445668c8"></script>
+<script src="../../../js/motor/blad/blad-k4-d1-andelen-mr.js?v=b9003b3d"></script>
+<script src="../../../js/motor/blad/nivarad.js?v=c84c8bdb"></script>
+<script src="../../../js/motor/navram/navram.js?v=35d66bdb"></script>
+<script src="../../../js/motor/arbetsyta/arbetsyta.js?v=86fe90de"></script>
+<script src="../../../js/motor/arbetsyta/momentsida.js?v=0fcb6490"></script>
+<script>
+/* MOMENTSIDAN: skalet (js/motor/arbetsyta/momentsida.js) bär märket, de fällbara sektionerna och ramen; här står
+   momentets innehåll — sjuans F-moment med miniräknare, ett område i taget. Tillbaka: Arbetsyta.retur (?retur=, annars
+   kapitelsidan). */
+(function(){
+'use strict';
+var M = window.Momentsida, el = M.el;
+var TAX = (window.K4_TAXONOMI && window.K4_TAXONOMI.noder) || [];
+var ELEVENS_AR = 8;
+if(window.Arbetsyta) window.Arbetsyta.retur();
+/* Elevtext i fält (elevtext-låset). Bladen heter "Blad 1" … som på sjuans sida (KONVENTIONER, MOMENT OCH BLAD), med
+   områdets namn efter, eftersom Delen och Det hela får egna blad i samma moment. */
+var T = { titel: { titel: 'Andel, del och hela med miniräknare' }.titel, blad: { etikett: 'Blad' }.etikett,
+          andelen: { etikett: 'Andelen' }.etikett };
+/* OMRÅDENA: sjuans F-moment på uppgiftssidan (?moment=). Bara de som finns visas (bladfilen laddad). Retur: adressen hit
+   sett från uppgiftssidan (tre nivåer upp till roten). Bladen öppnas i variant A; B väljs i uppgiftssidans växel. */
+var HIT = '../../../ak8/k3/d3-miniraknare/index.html', UPPGIFT = '../../../ak7/k4/d1-procent/uppgift.html';
+var OMRADEN = [ { namn: T.andelen, moment: 'andelen_mr', data: window.BLAD_K4_D1_ANDELEN_MR } ].filter(function(o){ return o.data; });
+var MOMENT = [ { titel: T.titel, ar: 8, roll: 'karna', id: 'miniraknare' } ];
+var scen = document.getElementById('scen-moment');
+function visaMoment(m){
+  scen.innerHTML = '';
+  var S1 = M.sektion(scen, 'Uppgifter');
+  M.metodtraning(scen, null);
+  var l1 = el('div', 'nf-lista');
+  OMRADEN.forEach(function(o){
+    var MO = o.data.MOMENT;
+    // SPÄRREN (NivaRad, §3): samma nycklar som på sjuans sida — ett blad som inte är nått står med 🔒, utan länk.
+    MO.blad.forEach(function(b){
+      var oppet = !window.NivaRad || window.NivaRad.nadd(MO.nivaPrefix, MO.nivaId, b.nr);
+      var a = el(oppet ? 'a' : 'span', 'nf-blad' + (oppet ? '' : ' is-locked'));
+      if(oppet) a.href = UPPGIFT + '?moment=' + o.moment + '&blad=' + b.nr + 'A&retur=' + encodeURIComponent(HIT);
+      else a.setAttribute('aria-disabled', 'true');
+      a.appendChild(el('span', 'nf-nr', T.blad + ' ' + b.nr)); a.appendChild(el('span', null, o.namn + (oppet ? '' : ' 🔒')));
+      l1.appendChild(a);
+    });
+  });
+  S1.body.appendChild(l1);
+  S1.satt(true);
+}
+var moment = MOMENT.map(function(m){
+  return { titel: M.horisont(m, TAX, ELEVENS_AR) + m.titel, id: m.id, kommer: false, valj: function(){ visaMoment(m); } };
+});
+// Momentet med bladen; ingen rad för Dagens träning och Test (utanTraning: true — inte planerade).
+M.montera({ vard: document.getElementById('navram'), rubrik: T.titel, moment: moment, tester: [], utanTraning: true,
+  mina: [ { titel: 'Kunskapsläge', sub: '', vy: 'mv-kunskapslage' },
+          { titel: 'Självskattning', sub: '', vy: 'mv-sjalvskattning' } ] });
+})();
+</script>
+<script src="../../../js/elevfeedback.js?v=6ddfcedb" defer></script>
+</body>
+</html>
