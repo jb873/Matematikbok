@@ -1,4 +1,6 @@
 /* keypad-clearance.js — EN mekanism för bottenutrymme mot den fasta knappsatsen.
+   Sidorna laddar filen med ?v=<filens märke>: kör node verktyg/versionsmarkera.js --skriv efter en ändring här
+   (KONVENTIONER, VERSIONSMÄRKTA LÄNKAR).
    ────────────────────────────────────────────────────────────────────────────────────────────────
    PROBLEMET: knappsatsen (.keypad ELLER .ovn-keypad) är position:fixed;bottom:0 och täcker sidans
    SISTA element — t.ex. Kontrollera — om sidan saknar utrymme nedtill. Det finns TRE keypad-system
