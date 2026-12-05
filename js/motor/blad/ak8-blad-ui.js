@@ -557,6 +557,9 @@
     if(lista.length > knappar.length) throw new Error('KNAPPSATSEN: bladet har ' + lista.length + ' bokstäver (' + lista.join(' ') + '), knappsatsen ' + knappar.length + ' platser');
     // Rättaren läser samma bokstäver (Joachim 2026-11-24): förenkla-rättaren (AlgBrak) tolkar bladets egna variabler.
     if(window.AlgBrak && window.AlgBrak.bokstaver) window.AlgBrak.bokstaver(lista);
+    // Bladets bokstäver står kvar på knappsatsen: keypad-grinden godtar en dold bokstavsplats bara efter dem
+    // (Joachim 2026-12-05: en bokstav som bladets data döljer är rätt; allt annat dolt fäller)
+    kp.setAttribute('data-bokstaver', lista.join(''));
     Array.prototype.forEach.call(knappar, function(b, i){
       var v = lista[i]; b.style.display = v ? '' : 'none';
       if(v){ b.setAttribute('data-key', v); b.textContent = v; }

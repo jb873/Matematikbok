@@ -60,6 +60,31 @@ body.repprov-sida > .hero-banner, body.repprov-sida > main.sida { display: none 
 .rp-in:focus { outline: 2px solid var(--fokus); outline-offset: 1px; }
 .rp-in:disabled { background: rgba(255, 253, 248, .55); color: var(--black); -webkit-text-fill-color: var(--black); opacity: 1; }
 .rp-del-trad { display: block; }
+.rp-del-mening .rp-fraga { white-space: normal; }
+/* En lång kedja (Skriv mellanleden): rutan växer och krymps aldrig av raden; får den inte plats bredvid frågan står den
+   på raden under, och den blir aldrig bredare än sidan */
+.rp-del { flex-wrap: wrap; }
+.rp-del > .rp-in { flex-shrink: 0; max-width: 100%; }
+/* Innehållsfilens uppgifter (2026-12-05): tallinjens bild, talraden, delar på en rad, luckorna och exempelrutan */
+.rp-bild { display: block; width: 100%; max-width: 27em; height: auto; margin: .1em 0 .6em; }
+.rp-taltrad { display: flex; flex-wrap: wrap; gap: .3em 2em; margin: 0 0 .6em; font-variant-numeric: lining-nums tabular-nums; }
+.rp-radvis .rp-delar { display: flex; flex-wrap: wrap; gap: 0 1.8em; }
+.rp-radvis .rp-fraga { min-width: 0; font-weight: 700; }
+/* Luckorna står i texten och radbryts som text, mellan orden */
+.rp-del-luckor { align-items: baseline; }
+.rp-lucktext { display: block; line-height: 2.5; }
+.rp-lucktext .rp-in { width: 2.7em; vertical-align: middle; margin: 0 .15em; }
+.rp-del-ordning .rp-lucktext .rp-in { width: 3.4em; margin: 0 .8em 0 0; }
+.rp-uppgift.rp-fortsatt { margin-top: -.4em; }
+.rp-exempel { margin: 0 0 1.1em; padding: .45em .9em .55em; border-left: 3px solid var(--rp-guld); background: rgba(154, 114, 40, .07); }
+.rp-exempel-rubrik { margin: 0 0 .2em; font-weight: 700; }
+.rp-exempel-rad { margin: .15em 0; font-variant-numeric: lining-nums tabular-nums; }
+/* Staplade bråk (K-H): bladens regler (provbyggar-motor.css), som provets sida inte laddar */
+.repprov-sida .ovn-brak { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 5px; line-height: 1.15; }
+.repprov-sida .ovn-brak-taljare, .repprov-sida .ovn-brak-namnare { padding: 0 7px 1px; font-feature-settings: 'tnum'; white-space: nowrap; display: inline-block; line-height: 1.25; }
+.repprov-sida .ovn-brak-namnare { padding: 1px 7px 0; }
+.repprov-sida .ovn-brak-strecket { height: 2px; background: currentColor; width: 100%; min-width: 22px; border-radius: 1px; }
+.repprov-sida .ovn-brak .rp-in { height: 1.55em; margin: 1px 0; }
 
 /* ---------- Resultatet ---------- */
 .rp-overrad { font-family: var(--rubrik); letter-spacing: .08em; color: var(--rp-guld); margin: 0; }
@@ -134,6 +159,8 @@ button.ft-nod:disabled { cursor: default; }
 .ft-in:placeholder-shown { background: transparent; }
 .ft-nod.ft-primtal { border-color: var(--rp-gron); background: var(--rp-gron-ljus); color: var(--rp-gron); }
 .ft-nod.ft-primtal .ft-in { color: var(--rp-gron); -webkit-text-fill-color: var(--rp-gron); }
+.ft-borja { position: absolute; left: 0; right: 0; top: 2.9em; margin: 0; text-align: center; font-size: .9em; color: var(--dampad); }
+.ft-borja[hidden] { display: none; }
 .ft-etikett { position: absolute; width: 2.5em; text-align: center; color: var(--rp-gron); font-family: var(--text); line-height: 1; }
 .ft-etikett span { font-size: .62em; font-weight: 400; }
 .ft-meny { position: absolute; z-index: 5; transform: translateY(-50%); padding: .5em .7em .6em; border-radius: 8px;

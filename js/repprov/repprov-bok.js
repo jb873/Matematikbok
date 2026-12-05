@@ -15,7 +15,8 @@
 'use strict';
 
 var def = null, cfg = null, app = null, startEl = null, resV = null, resH = null;
-var uppgiftEl = {};          // nr → { el, rutor: [{ del, inp | trad }] }
+var uppgiftEl = {};          // blockets id → { el, rutor: [{ del, inps: [input, …] | trad }] }
+var postAv = {}, poster = []; // delens nyckel → blockets id; blocken med uppgifter i bokens ordning
 var avslutaKnappar = [], railText = null, dialog = null;
 
 function h(tag, attr){
@@ -61,12 +62,15 @@ var TEXT = {
   allaGrona:  { intro: 'Du har full poäng på alla moment.' },
   ingetRes:   { intro: 'Resultatet visas här när du har avslutat testet.' },
   tranaKnapp: { titel: 'Träna på detta i dagens uppgift →' },
-  perMoment:  { rubrik: 'Poäng per moment' }
+  perMoment:  { rubrik: 'Poäng per moment' },
+  exempelRuta: { rubrik: 'Exempel' }
 };
 function fyll(t, v){ return String(t).replace(/\{(\w+)\}/g, function(m, k){ return v && v[k] != null ? v[k] : m; }); }
 var ROMERSK = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
-// Talen i texten med tunt mellanrum i tusental och · för multiplikation står som i datan (innehållsfilen)
-function mattext(s){ return String(s == null ? '' : s); }
+// Talen i texten står som i datan (innehållsfilen); tusentalens mellanrum blir hårda, så att "1 000" inte bryts.
+// Mellanrummen kring tecknen och de staplade bråken (K-G, K-H) sätter bladens AK8_UI.mattextUt, se mt().
+function mattext(s){ return String(s == null ? '' : s).replace(/(\d) (?=\d{3}(?!\d))/g, '$1 '); }
+function mt(el){ if(el && window.AK8_UI && AK8_UI.mattextUt) AK8_UI.mattextUt(el); return el; }
 
 /* ---------- Bokens innehåll ---------- */
 
@@ -75,13 +79,22 @@ function bokdata(){
   var avsnitt = [{ id: 'provets-innehall', titel: 'Innehåll', numrerad: false,
     block: [{ typ: 'repprov-innehall', id: 'rp-innehall' }] }];
   var forra = null, k = 0;
+  postAv = {}; poster = [];
   def.uppgifter.forEach(function(u){
     var mk = Repprov.momentAv(def, u);
     if(!forra || forra.lov !== mk){
       forra = { id: 'moment-' + (++k), titel: Repprov.momentRubrik(def, mk), lov: mk, block: [] };
       avsnitt.push(forra);
     }
-    forra.block.push({ typ: 'repprov-uppgift', id: 'rp-u' + u.nr, nr: u.nr });
+    // Flera faktorträd står ett per block, så att bokskalet kan vända sida mellan dem (ett träd är högt)
+    var trad = u.delar.filter(function(d){ return d.typ === 'faktortrad'; }).length > 1;
+    var alla = u.delar.map(function(d, i){ return i; });
+    (trad ? alla.map(function(i){ return [i]; }) : [alla]).forEach(function(g, j){
+      var id = 'rp-u' + u.nr + (j ? '-' + j : '');
+      g.forEach(function(i){ postAv[u.delar[i].nyckel] = id; });
+      poster.push({ id: id, nr: u.nr, nycklar: g.map(function(i){ return u.delar[i].nyckel; }) });
+      forra.block.push({ typ: 'repprov-uppgift', id: id, nr: u.nr, delar: g });
+    });
   });
   avsnitt.push({ id: 'resultat', titel: 'Resultat', numrerad: false, till: 'vanster',
     block: [{ typ: 'repprov-resultat-vanster', id: 'rp-res-v' }, { typ: 'sidbrytning' }, { typ: 'repprov-resultat-hoger', id: 'rp-res-h' }] });
@@ -106,35 +119,98 @@ function innehall(){
     })));
 }
 
+/* Svarsrutan växer med innehållet (K-E): bladens grow (AK8_UI.vaxMedGolv, CSS-måttet som golv). Provets ruta har
+   border-box med inre marginal, och grow räknar med bladens rutor — det som ändå sticker ut läggs till, så att
+   inget av svaret klipps. En ruta som inte syns mäts inte (den växer när uppslaget visas). */
+function vaxa(inp){
+  if(!window.AK8_UI || !inp.getBoundingClientRect().width) return;
+  AK8_UI.vaxMedGolv(inp);
+  for(var i = 0; i < 2 && inp.scrollWidth > inp.clientWidth; i++)
+    inp.style.width = Math.ceil(inp.getBoundingClientRect().width + inp.scrollWidth - inp.clientWidth + 2) + 'px';
+}
+
+// En svarsruta. Som bladens uttrycksrutor (AK8_UI): mellanrum kring räknetecken och =, och rutan växer med
+// innehållet (K-E), med sitt CSS-mått som golv. spara: delens svar (en sträng, eller en lista för flera rutor).
+function ruta(d, etikett, spara){
+  var inp = h('input', { type: 'text', class: 'rp-in', inputmode: 'decimal', autocomplete: 'off', disabled: true,
+    'aria-label': etikett, 'data-nyckel': d.nyckel });
+  inp.addEventListener('input', function(){
+    if(window.AK8_UI) AK8_UI.autoSpace(inp);
+    vaxa(inp);
+    spara();
+  });
+  return inp;
+}
+
+/* LUCKORNA (innehållsfilens ☐): texten med en ruta för varje ☐. Ett bråkstreck med en ruta på ena sidan står
+   staplat som bladens bråk (K-H, "65 / ☐" och "☐ / 100"); mattextUt staplar bara tal. */
+function lucktext(s, ny){
+  var DEL = '(☐|\\d+(?:[  ]\\d{3})*(?:,\\d+)?)';
+  var re = new RegExp(DEL + '\\s*/\\s*' + DEL, 'g'), ut = [], sist = 0, m;
+  var bit = function(t){ t.split('☐').forEach(function(x, i){ if(i) ut.push(ny()); if(x) ut.push(document.createTextNode(mattext(x))); }); };
+  var led = function(x){ return x === '☐' ? ny() : document.createTextNode(mattext(x)); };
+  while((m = re.exec(s))){
+    if(m[1] !== '☐' && m[2] !== '☐') continue;   // två tal: mattextUt staplar det
+    bit(s.slice(sist, m.index));
+    ut.push(h('span', { class: 'ovn-brak' }, h('span', { class: 'ovn-brak-taljare' }, led(m[1])),
+      h('span', { class: 'ovn-brak-strecket' }), h('span', { class: 'ovn-brak-namnare' }, led(m[2]))));
+    sist = m.index + m[0].length;
+  }
+  bit(s.slice(sist));
+  return ut;
+}
+
+function delEl(d, rutor){
+  var bokstav = d.bokstav && h('span', { class: 'rp-bokstav', text: d.bokstav + ')' });
+  if(d.typ === 'faktortrad'){
+    var t = Faktortrad.skapa({ tal: d.tal, lasta: true, onAndring: function(v){ Repprov.sparaSvar(def.id, d.nyckel, v); } });
+    rutor.push({ del: d, trad: t });
+    return h('div', { class: 'rp-del rp-del-trad', 'data-nyckel': d.nyckel }, bokstav,
+      d.fraga && mt(h('span', { class: 'rp-fraga', text: mattext(d.fraga) })), t.el);
+  }
+  var etikett = (d.bokstav ? d.bokstav + ') ' : d.fraga && d.fraga.length < 12 ? d.fraga + ' ' : '') + 'svar';
+  // Flera rutor: en per ☐ (luckor), eller en per tal (ordning). Svaret sparas som en lista.
+  if(d.luckor || d.ordning){
+    var inps = [];
+    var spara = function(){ Repprov.sparaSvar(def.id, d.nyckel, inps.map(function(i){ return i.value.trim(); })); };
+    var ny = function(){ var i = ruta(d, etikett + ' ' + (inps.length + 1), spara); inps.push(i); return i; };
+    var innehall = d.ordning ? d.ordning.map(function(){ return ny(); }) : lucktext(d.fraga, ny);
+    rutor.push({ del: d, inps: inps, lista: true });
+    return h('div', { class: 'rp-del rp-del-luckor' + (d.ordning ? ' rp-del-ordning' : ''), 'data-nyckel': d.nyckel }, bokstav,
+      mt(h('span', { class: 'rp-lucktext' }, innehall)));
+  }
+  var inp = ruta(d, etikett, function(){ Repprov.sparaSvar(def.id, d.nyckel, inp.value.trim()); });
+  rutor.push({ del: d, inps: [inp] });
+  // Ett uttryck står med = (eller tecken) före rutan; en mening ("Skriv ett tal mellan …") står med rutan efter
+  var mening = d.likhet === false || /[.?:]\s*$/.test(d.fraga || '');
+  return h('div', { class: 'rp-del' + (mening ? ' rp-del-mening' : ''), 'data-nyckel': d.nyckel }, bokstav,
+    d.fraga && mt(h('span', { class: 'rp-fraga', text: mattext(d.fraga) })),
+    !mening && h('span', { class: 'rp-lika', text: d.tecken || '=' }),
+    inp, d.enhet && h('span', { class: 'rp-enhet', text: d.enhet }));
+}
+
+// Ett block med en uppgift, eller en del av den (data.delar: delarnas index; faktorträden står ett per block).
+// Numret, instruktionen, talraden och bilden står i uppgiftens första block.
 function uppgift(data){
   var u = def.uppgifter.filter(function(x){ return x.nr === data.nr; })[0];
+  var idx = data.delar || u.delar.map(function(d, i){ return i; }), forst = idx[0] === 0;
   var rutor = [];
-  var el = h('div', { class: 'rp-uppgift', 'data-repprov-uppgift': u.nr },
-    h('div', { class: 'rp-nr', text: String(u.nr) }),
-    u.rubrik && h('p', { class: 'rp-instr', text: u.rubrik }),
-    u.delar.map(function(d){
-      if(d.typ === 'faktortrad'){
-        var t = Faktortrad.skapa({ tal: d.tal, lasta: true, onAndring: function(v){ Repprov.sparaSvar(def.id, d.nyckel, v); } });
-        rutor.push({ del: d, trad: t });
-        return h('div', { class: 'rp-del rp-del-trad' },
-          d.bokstav && h('span', { class: 'rp-bokstav', text: d.bokstav + ')' }),
-          d.fraga && h('span', { class: 'rp-fraga', text: mattext(d.fraga) }),
-          t.el);
-      }
-      var inp = h('input', { type: 'text', class: 'rp-in', inputmode: 'decimal', autocomplete: 'off', disabled: true,
-        'aria-label': (d.bokstav ? d.bokstav + ') ' : '') + 'svar', 'data-nyckel': d.nyckel });
-      inp.addEventListener('input', function(){ Repprov.sparaSvar(def.id, d.nyckel, inp.value.trim()); });
-      rutor.push({ del: d, inp: inp });
-      // Ett uttryck står med = före rutan; en mening ("Skriv ett tal mellan …") står med rutan efter
-      var mening = d.likhet === false || /[.?:]\s*$/.test(d.fraga || '');
-      return h('div', { class: 'rp-del' + (mening ? ' rp-del-mening' : '') },
-        d.bokstav && h('span', { class: 'rp-bokstav', text: d.bokstav + ')' }),
-        d.fraga && h('span', { class: 'rp-fraga', text: mattext(d.fraga) }),
-        !mening && h('span', { class: 'rp-lika', text: d.tecken || '=' }),
-        inp, d.enhet && h('span', { class: 'rp-enhet', text: d.enhet }));
-    }));
-  uppgiftEl[u.nr] = { el: el, rutor: rutor };
+  // exempelrutan står i uppgiftens första block, så att den aldrig hamnar på en annan sida än uppgiften
+  var el = h('div', { class: 'rp-uppgift' + (u.radvis ? ' rp-radvis' : '') + (forst ? '' : ' rp-fortsatt'), 'data-repprov-uppgift': u.nr },
+    forst && u.exempel && exempel(u),
+    forst && h('div', { class: 'rp-nr', text: String(u.nr) }),
+    forst && u.rubrik && mt(h('p', { class: 'rp-instr', text: mattext(u.rubrik) })),
+    forst && u.intro && h('p', { class: 'rp-taltrad' }, u.intro.trim().split(/\s{2,}/).map(function(t){ return h('span', { text: mattext(t) }); })),
+    forst && u.bild && h('img', { class: 'rp-bild', src: u.bild, alt: '' }),
+    h('div', { class: 'rp-delar' }, idx.map(function(i){ return delEl(u.delar[i], rutor); })));
+  uppgiftEl[data.id || ('rp-u' + u.nr)] = { el: el, rutor: rutor };
   return el;
+}
+
+// Exempelrutan före uppgiften (innehållsfilens "Exempel")
+function exempel(u){
+  return mt(h('div', { class: 'rp-exempel' }, h('p', { class: 'rp-exempel-rubrik', text: TEXT.exempelRuta.rubrik }),
+    (u.exempel || []).map(function(r){ return h('p', { class: 'rp-exempel-rad', text: mattext(r) }); })));
 }
 
 /* ---------- Startuppslaget (vänstersidan) och resultatet ---------- */
@@ -199,10 +275,13 @@ function ritaRutor(){
   var s = Repprov.las(def.id), st = Repprov.status(def.id);
   var svar = s.pagaende ? s.pagaende.svar : (st.senaste ? st.senaste.svar : {});
   var oppen = !!s.pagaende;
-  Object.keys(uppgiftEl).forEach(function(nr){
-    uppgiftEl[nr].rutor.forEach(function(r){
+  Object.keys(uppgiftEl).forEach(function(k){
+    uppgiftEl[k].rutor.forEach(function(r){
       var v = svar[r.del.nyckel];
-      if(r.inp){ r.inp.value = v == null ? '' : v; r.inp.disabled = !oppen; }
+      if(r.inps){
+        var lista = r.lista ? (Array.isArray(v) ? v : []) : [v];
+        r.inps.forEach(function(inp, i){ inp.value = lista[i] == null ? '' : lista[i]; inp.disabled = !oppen; vaxa(inp); });
+      }
       else { r.trad.satt(v || null); r.trad.lasa(!oppen); }
     });
   });
@@ -215,7 +294,8 @@ function ritaRutor(){
 function ritaRail(){
   if(!railText) return;
   var vis = [].slice.call(document.querySelectorAll('.scen > .uppslag [data-repprov-uppgift]'))
-    .map(function(e){ return +e.getAttribute('data-repprov-uppgift'); });
+    .map(function(e){ return +e.getAttribute('data-repprov-uppgift'); })
+    .filter(function(nr, i, a){ return a.indexOf(nr) === i; });   // en uppgift i flera block (faktorträden) räknas en gång
   var n = def.uppgifter.length;
   railText.querySelector('.rp-rail-uppg').textContent = vis.length
     ? fyll(TEXT.railUppg.etikett, { upg: vis.length > 1 ? Math.min.apply(null, vis) + '–' + Math.max.apply(null, vis) : vis[0], n: n }) : '';
@@ -318,6 +398,8 @@ function byggRam(){
     var sida = scen.querySelector(':scope > .uppslag .innehallssida .sidinnehall');
     if(sida && startEl.parentNode !== sida) sida.appendChild(startEl);
     ritaRail();
+    // ett sparat svar på ett uppslag som inte syntes kunde inte mätas: rutorna växer när uppslaget visas
+    if(window.AK8_UI) [].forEach.call(scen.querySelectorAll(':scope > .uppslag .rp-in'), function(i){ if(i.value) vaxa(i); });
   }).observe(scen, { childList: true, subtree: true });
 }
 
@@ -356,5 +438,6 @@ function oppna(c){
 window.RepprovBok = { oppna: oppna, TEXT: TEXT, bokdata: function(){ return bokdata(); }, gaTillPost: gaTillPost,
   // för grinden och röken
   get prov(){ return def; }, gaTillSida: gaTillSida, avslutaNu: avsluta, startaNu: starta,
+  postFor: function(nyckel){ return postAv[nyckel]; }, poster: function(){ return poster.slice(); },
   ritaOm: function(){ ritaRutor(); ritaStart(); ritaResultat(); ritaRail(); } };
 })();

@@ -21,6 +21,11 @@
  * synliga knapparna, så en keypad där räknesätten var dolda (display: none, hidden, visibility: hidden) gick
  * igenom som "alla tända" — så slapp repetitionsprovets sifferkeypad igenom. Nu räknas varje .kp-key i den
  * synliga keypaden; en dold fäller, med sitt namn.
+ * BLADETS BOKSTÄVER (Joachim 2026-12-05): regeln från 2026-11-21 ("Knappsatsen visar bladets egna bokstäver",
+ * AK8_UI.keypadBokstaver) gäller. En bokstavsplats som bladets keypadBokstaver döljer är rätt och fäller inte:
+ * funktionen skriver bladets bokstäver på keypaden (data-bokstaver), och en dold .varkey godtas bara på en plats
+ * efter dem. De synliga bokstavsplatserna ska bära just bladets bokstäver. Alla andra dolda tangenter — siffror,
+ * räknesätt, byggknappar, och bokstäver som döljs utan att bladets data säger det — fäller.
  *
  * KNAPPARNAS VERKAN (Joachim 2026-10-26): INGEN KNAPP FÅR SKRIVA ETT ORD I EN RUTA. En tänd knapp
  * kan ändå vara fel: i vanliga rutor skrev bråkknappen "frac" och potensknappen "pot", och den
@@ -35,6 +40,9 @@
  * KÖR:  node verktyg/keypad-grind.js [--sida <delsträng>] [--lista] [--sabba ord]
  *   --sabba ord  potensknappen skriver "pot" igen (i sidan, före mätningen) — negativ verifiering.
  *   --sabba dold π-tangenten döljs (display: none) i sidan före mätningen — negativ verifiering av DOLDA.
+ *   --sabba siffra  sjuan döljs (display: none) — en dold siffra fäller, också på blad som döljer bokstäver.
+ *   --sabba bokstav x döljs utan att bladets data säger det — fäller där x är en av bladets bokstäver eller bladet
+ *                   inte anger några (keypadBokstaver anropas inte).
  * Exit 1 vid låst tecken eller fel verkan. Ingen nätväg, ingen fil ändras. */
 'use strict';
 const path = require('path'), fs = require('fs'), os = require('os'), { spawnSync } = require('child_process');
@@ -61,6 +69,8 @@ const PROBE = `(function(){
     var a = document.activeElement; if(a && a.tagName === 'INPUT'){ a.value += 'pot'; }
     e.stopImmediatePropagation(); e.preventDefault();
   }, true);
+  if(${JSON.stringify(SABBA)} === 'siffra'){ var _ss = document.createElement('style'); _ss.textContent = '.kp-key[data-key="7"]{display:none !important}'; document.head.appendChild(_ss); }
+  if(${JSON.stringify(SABBA)} === 'bokstav'){ var _sb = document.createElement('style'); _sb.textContent = '.kp-key.varkey[data-key="x"]{display:none !important}'; document.head.appendChild(_sb); }
   if(${JSON.stringify(SABBA)} === 'dold'){ var _sd = document.createElement('style'); _sd.textContent = '.kp-key[data-key="\\u03c0"]{display:none !important}'; document.head.appendChild(_sd); }
   function synlig(el){ return !!el.offsetParent; }
   var ut = { ytor: [], onerr: window.__onerr || null };
@@ -178,8 +188,18 @@ const PROBE = `(function(){
       var knappar = Array.prototype.filter.call(kp.querySelectorAll('.kp-key'), synlig);
       y.knappar = knappar.length;
       // DOLDA: varje tangent i den synliga keypaden som inte ritas (display: none, hidden, visibility: hidden)
+      // BLADETS BOKSTÄVER: en bokstavsplats efter bladets bokstäver (data-bokstaver, keypadBokstaver) får vara dold
+      var bok = kp.getAttribute('data-bokstaver'), vk = Array.prototype.slice.call(kp.querySelectorAll('.kp-key.varkey'));
       Array.prototype.forEach.call(kp.querySelectorAll('.kp-key'), function(b){
-        if(synlig(b) && getComputedStyle(b).visibility !== 'hidden') return;
+        var i = vk.indexOf(b);
+        if(synlig(b) && getComputedStyle(b).visibility !== 'hidden'){
+          if(bok != null && i >= 0 && b.getAttribute('data-key') !== bok.charAt(i)){
+            var fn = 'bokstavsplats ' + (i + 1) + ' visar ' + b.getAttribute('data-key') + ', bladet har ' + (bok.charAt(i) || 'ingen');
+            if(y.dolda.indexOf(fn) < 0) y.dolda.push(fn);
+          }
+          return;
+        }
+        if(bok != null && i >= bok.length){ y.bladetsBokstaver = (y.bladetsBokstaver || 0) + 1; return; }
         var nyckel = b.getAttribute('data-key') || b.textContent.trim() || '?';
         if(y.dolda.indexOf(nyckel) < 0) y.dolda.push(nyckel);
       });
@@ -238,6 +258,7 @@ fs.writeFileSync(TMP_RP, RP.omslut(PROBE));
 let fel = 0, ytor = 0, knappar = 0, tryck = 0;
 const berorda = {};                                            // sidor med fel verkan, för rapporten
 const dolda = {};                                              // sidor med dolda tangenter, för rapporten
+let bladets = 0;                                               // ytor där bladets keypadBokstaver döljer bokstavsplatser
 console.log('KEYPAD-GRIND — keypaden är alltid helt upplåst\n');
 
 /* UPPGIFTSSIDORNA I NYTT FORMAT (Joachim 2026-11-27): hittade på skalet (verktyg/uppgiftssidor.js, delad med
@@ -289,7 +310,9 @@ Sidor.blad().concat(UPPG).forEach(sida => {
     }
     if(!y.lasta.length){
       if(y.dolda && y.dolda.length) return;
-      console.log('✓ ' + sida.replace(/\/index\.html$/, '') + ' · ' + y.yta + ' (' + y.knappar + ' knappar, alla tända · '
+      if(y.bladetsBokstaver) bladets++;
+      console.log('✓ ' + sida.replace(/\/index\.html$/, '') + ' · ' + y.yta + ' (' + y.knappar + ' knappar, alla tända'
+        + (y.bladetsBokstaver ? ' · bladets bokstäver' : '') + ' · '
         + y.provade + ' talruttyper' + (y.ordrutor ? ' · ' + y.ordrutor + ' ordruttyper med dold keypad' : '') + ')');
       return;
     }
@@ -305,6 +328,7 @@ fel += MP.granska();
 if(!ytor){ fel++; console.log('\n✗ inga ytor mätta' + (BARA ? ' för --sida ' + BARA : '') + ' — en grind som inte mäter något är inte grön'); }
 if(Object.keys(berorda).length) console.log('\nSidor med fel verkan: ' + Object.keys(berorda).length + '\n  '
   + Object.keys(berorda).map(s => s.replace(/\/index\.html$/, '') + ' (' + berorda[s] + ')').join('\n  '));
+if(bladets) console.log('\n' + bladets + ' ytor visar bladets egna bokstäver (keypadBokstaver) — rätt, fäller inte');
 if(Object.keys(dolda).length) console.log('\nSidor med dolda tangenter: ' + Object.keys(dolda).length + '\n  '
   + Object.keys(dolda).map(s => s.replace(/\/index\.html$/, '') + ' (' + dolda[s] + ')').join('\n  '));
 console.log('\n' + (fel ? '✗ KEYPAD-GRIND RÖD (' + fel + ')' : '✓ KEYPAD-GRIND GRÖN')

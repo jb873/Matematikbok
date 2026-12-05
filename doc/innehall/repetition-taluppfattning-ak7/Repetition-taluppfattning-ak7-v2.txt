@@ -1,0 +1,75 @@
+Repetition – Taluppfattning åk 7
+1  Tallinjer och decimaltal
+1  Vilka tal pekar pilarna på?
+ [BILD media/image1.png] 
+2  Vilka tal pekar pilarna på?
+ [BILD media/image2.png] 
+3  Skriv talen i storleksordning. Börja med det minsta.
+1,1      1,09      1,123      1,019      1,089
+4  Skriv ett tal som ligger mellan
+a)  4,9 och 5 b)  0,11 och 0,12
+5  Vad ska stå i rutan?
+a)  7 tiondelar + 5 tiondelar = ☐ tiondelar = ☐
+b)  1 hel − 6 hundradelar = ☐ hundradelar = ☐
+6  Räkna över talsorterna.
+a)  29,94 + 0,1 b)  8 − 0,01 c)  4,98 + 0,03 d)  6,05 − 0,1
+e)  Skriv talet som är en tiondel större än 9,96.
+f)  Skriv talet som är en hundradel mindre än 5.
+2  Multiplicera och dividera med 10, 100 och 1 000
+7  Beräkna.
+a)  10 · 4,25 b)  100 · 0,98 c)  1 000 · 0,789 d)  100 · 6,05
+e)  408 / 10 f)  39,5 / 100 g)  85 / 1 000 h)  2,3 / 100
+8  Vad ska stå i rutan?
+a)  ☐ · 4,5 = 45 b)  543 = ☐ · 100 c)  65 / ☐ = 6,5 d)  ☐ / 100 = 2,05
+9  Vera säger att 10 · 6,75 = 60,75. Vilket är det rätta svaret?
+3  Talsorterna var för sig och primtalsfaktorisering
+Exempel
+46 + 37 = 40 + 30 + 6 + 7 = 70 + 13 = 83
+6 · 23 = 6 · 20 + 6 · 3 = 120 + 18 = 138
+10  Räkna med talsorterna var för sig. Skriv mellanleden.
+a)  47 + 38 b)  156 + 237 c)  3,6 + 2,7
+11  Räkna med talsorterna var för sig. Skriv mellanleden.
+a)  4 · 27 b)  8 · 34 c)  5 · 3,2 d)  3 · 4,6
+12  Primtalsfaktorisera talen. Gör faktorträden i din anteckningsbok.
+a)  12 b)  18 c)  40 d)  84
+4  Avrundning
+13  Avrunda 38 450 till
+a)  tiotusental b)  tusental c)  hundratal
+14  Avrunda 2,365 till
+a)  en decimal b)  två decimaler c)  ental
+15  Avrunda 0,875897 till två decimaler.
+16  Du ska avrunda till tiotal. Skriv det minsta och det största heltalet som avrundas till 70.
+17  Petra ska avrunda 37,46 till ental och skriver 37,46 ≈ 37,5 ≈ 38. Vilket är det rätta svaret?
+5  Överslagsräkning
+Exempel
+31 · 58 ≈ 30 · 60 = 1 800
+18  Gör en överslagsräkning. Avrunda först så att du kan räkna med huvudräkning.
+a)  623 + 875 b)  18 · 32 c)  27 · 498 d)  2 987 / 5
+19  Du har 100 kr. Kan du köpa tre varor som kostar 38 kr, 26 kr och 29 kr? Gör en överslagsräkning.
+20  Beräkningarna är inte rätt utförda. Sätt ut decimaltecknet på rätt ställe.
+a)  3 · 4,5 = 135 b)  36,4 / 7 = 520
+Facit
+Likvärdiga svar godkänns, till exempel ett annat tal mellan två tal eller ett annat rimligt överslag.
+1  A = 2,2   B = 2,6   C = 2,9
+2  A = 0,94   B = 1,02   C = 1,08
+3  1,019   1,089   1,09   1,1   1,123
+4  a) till exempel 4,95   b) till exempel 0,115
+5  a) 12 tiondelar = 1,2   b) 94 hundradelar = 0,94
+6  a) 30,04   b) 7,99   c) 5,01   d) 5,95   e) 10,06   f) 4,99
+7  a) 42,5   b) 98   c) 789   d) 605   e) 40,8   f) 0,395   g) 0,085   h) 0,023
+8  a) 10   b) 5,43   c) 10   d) 205
+9  67,5
+10  a) 40 + 30 + 7 + 8 = 70 + 15 = 85
+  b) 100 + 200 + 50 + 30 + 6 + 7 = 300 + 80 + 13 = 393
+  c) 3 + 2 + 0,6 + 0,7 = 5 + 1,3 = 6,3
+11  a) 4 · 20 + 4 · 7 = 80 + 28 = 108   b) 8 · 30 + 8 · 4 = 240 + 32 = 272
+  c) 5 · 3 + 5 · 0,2 = 15 + 1 = 16   d) 3 · 4 + 3 · 0,6 = 12 + 1,8 = 13,8
+12  a) 12 = 2 · 2 · 3   b) 18 = 2 · 3 · 3   c) 40 = 2 · 2 · 2 · 5   d) 84 = 2 · 2 · 3 · 7
+13  a) 40 000   b) 38 000   c) 38 500
+14  a) 2,4   b) 2,37   c) 2
+15  0,88
+16  Minsta 65, största 74
+17  37 (avrunda direkt från 37,46, inte i två steg)
+18  a) 600 + 900 = 1 500   b) 20 · 30 = 600   c) 30 · 500 = 15 000   d) 3 000 / 5 = 600
+19  40 + 30 + 30 = 100. Alla priser är avrundade uppåt, så pengarna räcker (exakt 93 kr).
+20  a) 13,5   b) 5,2

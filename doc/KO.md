@@ -28,24 +28,32 @@ Varje punkt säger vad som brister, var det mättes och när.
   «problemlosning» ≠ id-suffix «problem», så kortet i navet öppnar ingen drill. Samma brott på HEAD d559c02, före
   2026-12-01 års ändringar. Mätt 2026-12-01 (`verktyg/koppling-grind.js`).
 
-- [ ] **Keypad-grinden fäller dolda tangenter — 177 sidor slår, inget rättat (Joachim 2026-12-05: mät först).** Mätt
-  2026-12-05 över hela boken (`verktyg/keypad-grind.js`, 779 ytor). Varje träff är en bokstavstangent som döljs:
-  x y a b c n (302 ytor), a b c n (123), y a b c n (62) och några få till. Inga siffror, räknesätt eller byggknappar är
-  dolda, och utan DOLDA vore grinden grön. Det är knappsatsregeln "Knappsatsen visar bladets egna bokstäver"
-  (Joachim 2026-11-21, `AK8_UI.keypadBokstaver`), som döljer de platser bladet inte har bokstäver till. Procentbladen
-  döljer alla sex. Sidorna är uppgiftssidorna i nytt format: k3 d1 (20), d2 (28) och d3 (52), k4 d1 procent (54), d2 (4)
-  och d3 (14) samt åttans k3 d2 (5). De två reglerna säger emot varandra. Joachim väljer: undanta bokstäverna som
-  bladets data döljer, eller visa alla sex bokstäver.
+- [x] **Keypad-grinden och dolda bokstäver — BESLUT (Joachim 2026-12-05): bladets bokstäver gäller.** En bokstavsplats
+  som bladets `keypadBokstaver` döljer är rätt; alla andra dolda tangenter fäller (KONVENTIONER, "Keypaden är alltid
+  helt upplåst"). `keypadBokstaver` skriver bladets bokstäver på keypaden (`data-bokstaver`), och grinden godtar en dold
+  bokstavsplats bara efter dem. Hela boken 2026-12-05: 784 ytor, 504 med bladets bokstäver, ingen dold tangent.
+  `--sabba siffra` (7 dold), `--sabba dold` (π) och `--sabba bokstav` (x dold utan bladets data) fäller. Stängd.
+- [ ] **Keypad-grinden är röd med 4: nians sidor utan mätpunkter (V14).** `ak9/k1/rakna-med-brak-akr9-ova.html`,
+  `rakna-med-brak-fordjupning.html`, `rakna-med-brak-ova.html` och `tal-och-berakna-ova.html` står som "känd röd —
+  väntar genomgång" i `verktyg/matpunkt.js` (nians struktur inte genomtänkt än). Samma 4 före beslutet ovan. Mätt
+  2026-12-05.
 
 ## Repetitionsprovet (order 2026-12-05)
 
-- [ ] **Provets 20 uppgifter.** Provet har fem exempeluppgifter som prövar mekanismen: ett tal mellan, beräkningar,
-  avrundning med decimaler, överslag med intervall och faktorträdet (`js/data/repprov/ak7-taluppfattning.js`). Kortet
-  på kapitel 3 är öppet med dem. Innehållet kommer som en kontrollräknad md-fil (Joachim 2026-12-05;
-  `Repetition-taluppfattning-ak7-v2.docx` är Joachims underlag och byggs inte). Uppgifterna byts då ordagrant, och
-  momentens löv stäms av mot filen. I dag har tre av mockupens moment de löv som exempeluppgifterna använder. Mitt val:
-  "Tallinjer och decimaltal" = `position:rakna` + `position:resonera`, "Avrundning" = `avr-avrundning:begrepp` och
-  "Överslagsräkning" = `avr-overslag:rakna`.
+- [x] **Provets 20 uppgifter — byggda ur Repetition-taluppfattning-ak7-v2.docx (Joachim 2026-12-05: "bygg från docs
+  filen nu, facit är kontrollerat av chatten som byggde det").** Ordagrant, med innehållsfilens bilder och exempel;
+  filen ligger i `doc/innehall/repetition-taluppfattning-ak7/`. Stängd.
+- [ ] **Momentens löv för Tallinjer, Avrundning och Överslagsräkning stäms av mot md-filen när den kommer (Joachim
+  2026-12-05).** Mitt val i dag: "Tallinjer och decimaltal" = `position:rakna` (1–3), `position:resonera` (4),
+  `position:enhet` (5) och `position:begrepp` (6); "Avrundning" = `avr-avrundning:begrepp` (13–17);
+  "Överslagsräkning" = `avr-overslag:rakna` (18–20, också 20 "Sätt ut decimaltecknet").
+- [ ] **Uppgift 12 säger "Gör faktorträden i din anteckningsbok." men träden görs på sidan; Joachim väljer lydelse.**
+  Står ordagrant i dag. Mitt förslag: "Primtalsfaktorisera talen. Gör faktorträden." Mätt 2026-12-05.
+- [ ] **Det jag lade till i uppgifterna; Joachim tittar.** Etiketterna "Minsta" och "Största" vid rutorna i 16 (facits
+  ord). "38 + 26 + 29 ≈" före rutan i 19: rutan rättar överslaget (90–100, facit 40 + 30 + 30 = 100), och "ja" står inte
+  i en ruta. Överslagens intervall i 18: a 1 400–1 600, b 500–700, c 12 500–15 000, d 560–640; ett exakt svar inom
+  intervallet godtas också. Mellanleden i 10 och 11: något led före slutsvaret ska ha fler räknetecken än uppgiften,
+  så bara slutsvaret, eller uppgiften = slutsvaret, är fel.
 - [x] **Momenten i mockupen — BESLUT (Joachim 2026-12-05): ett moment i provet är en grupp av befintliga löv.** Inga
   nya noder. Momentnamnen kommer från mockupen, poängen summeras per moment och varje uppgift loggar på sitt eget löv
   (KONVENTIONER REPETITIONSPROV, MOMENTEN). Byggt: `moment: [{ namn, lov }]` i provets data; repprov-grind prövar
@@ -55,7 +63,9 @@ Varje punkt säger vad som brister, var det mättes och när.
   sabotage 18 → 3 · 5, 5 → 2 · 3 som fel. Stängd.
 - [x] **En tom uppgift — BESLUT (Joachim 2026-12-05): loggas inte, men ger 0 poäng i provet.** Så fungerar provet;
   repprov-grind och kontroll-svepet prövar det. Stängd.
-- [ ] **Ny elevtext att godkänna: 69 mallar i elevtext-låset (1 233 → 1 302), mätt 2026-12-05; Joachim tittar.** Provets ram, 43 mallar
+- [ ] **Ny elevtext att godkänna: 100 mallar i elevtext-låset (1 233 → 1 333), mätt 2026-12-05; Joachim tittar.** Andra
+  omgången 2026-12-05: +31 mallar, innehållsfilens rubriker och frågor ordagrant och "Exempel" (exempelprovets
+  rubriker är borta). Provets ram, 43 mallar
   (`repprov-bok.js` 29, `faktortrad.js` 8, `kapitel-lista.js` 6):
   - knappar och rubriker: Starta testet, Fortsätt testet, Visa resultatet, Avsluta provet, Ja, avsluta och rätta,
     Nej, fortsätt, Klart!, Innehåll, Poäng per moment, Repetition, Resultat · {namn};

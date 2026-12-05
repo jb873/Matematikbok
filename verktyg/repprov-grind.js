@@ -10,8 +10,12 @@
                  inget löv står i två moment, och varje uppgifts löv står i exakt ett moment (Joachim 2026-12-05).
                  MOMENTGRUPPEN prövas med ett eget litet prov: två uppgifter på två löv i samma moment ger ett moment
                  med summerad poäng, och var uppgift loggar på sitt eget löv
-     FACIT       varje deluppgift har ett facit (svar, intervall, mellan eller faktorträd), och facit rättas som rätt
-                 i provets egen rättning (svaret med sina decimaler, intervallets mitt)
+     FACIT       varje deluppgift har ett facit (svar, intervall, mellan, luckor, ordning eller faktorträd), och facit
+                 rättas som rätt i provets egen rättning (svaret med sina decimaler, intervallets mitt)
+     LUCKOR      luckornas tal satta i texten ger en sann likhet (grinden räknar själv: tiondelar, hundradelar, hel)
+     ORDNING     facit är talraden (intro) i storleksordning; samma tal i annan ordning är fel
+     MELLANLED   innehållsfilens facitkedja (led) rättas som rätt; bara slutsvaret, eller frågan = slutsvaret, är fel
+     DELENS LÖV  ett löv per del finns, är ett löv och står i samma moment som uppgiftens
      LIKVÄRDIGT  42,50 = 42,5, 1 000 = 1000 och 42.5 godtas; ett avrundat svar med fel antal decimaler godtas inte
      FAKTORTRÄD  starttalet är ett heltal som inte är ett primtal; det rätta trädet rättas som rätt, och trädets
                  regler fäller: faktorn 1, 1 markerat som primtal, en gren som slutar omarkerad, fel produkt, och
@@ -23,7 +27,9 @@
    NEGATIVA PROV (grinden ska bli röd):  --sabba primtal   ett faktorträds starttal blir ett primtal (17)
                                          --sabba facit     en deluppgifts facit blir fel
                                          --sabba lov       en uppgifts tagg blir en nod som inte finns
-   KÖR:  node verktyg/repprov-grind.js [--sabba primtal|facit|lov]
+                                         --sabba lucka     luckornas tal blir tio gånger för stora
+                                         --sabba ordning   storleksordningen vänds
+   KÖR:  node verktyg/repprov-grind.js [--sabba primtal|facit|lov|lucka|ordning]
    Exit 1 vid brott. Ingen nätväg, ingen fil ändras. */
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -47,8 +53,12 @@ const fel = (x) => brott.push(x);
 // --sabba: ändra datan i minnet (aldrig på disk)
 const prov = R.alla();
 if (sabba === 'primtal') { const d = prov.flatMap(p => p.uppgifter.flatMap(u => u.delar)).find(d => d.typ === 'faktortrad'); if (d) d.tal = 17; }
-if (sabba === 'facit') { const d = prov.flatMap(p => p.uppgifter.flatMap(u => u.delar)).find(d => d.svar != null); if (d) d.svar = d.svar + 1; }
+if (sabba === 'lucka') { const d = prov.flatMap(p => p.uppgifter.flatMap(u => u.delar)).find(d => d.luckor); if (d) d.luckor = d.luckor.map(x => x * 10); }
+if (sabba === 'ordning') { const d = prov.flatMap(p => p.uppgifter.flatMap(u => u.delar)).find(d => d.ordning); if (d) d.ordning = d.ordning.slice().reverse(); }
 if (sabba === 'lov') { prov[0].uppgifter[0].lov = 'finns:inte'; }
+
+// --sabba facit: den första del vars fråga grinden kan räkna (tallinjens A, B, C står bara i bilden)
+if (sabba === 'facit') { const d = prov.flatMap(p => p.uppgifter.flatMap(u => u.delar)).find(d => d.svar != null && varde(d.fraga) != null); if (d) d.svar = d.svar + 1; }
 
 // Frågans värde, räknat av grinden själv (oberoende av facit): ett uttryck med tal, · : / + − och parenteser.
 // Allt annat (en mening, ett tal mellan …) räknas inte: null.
@@ -99,6 +109,41 @@ for (const p of prov) {
     for (const d of u.delar || []) {
       antalDelar++;
       const var_ = `${namn} ${u.nr}${d.bokstav || ''}`;
+      if (d.lov) {
+        const dn = R.nod(p, d.lov);
+        if (!dn) fel(`${var_}: DELENS LÖV – noden ${d.lov} finns inte`);
+        else if (dn.niva !== 'lovnod') fel(`${var_}: DELENS LÖV – ${d.lov} är inte ett löv`);
+        if (p.moment) { const mu = p.moment.find(m => m.lov.includes(u.lov)), md = p.moment.find(m => m.lov.includes(d.lov));
+          if (!md || mu !== md) fel(`${var_}: DELENS LÖV – ${d.lov} står inte i uppgiftens moment`); }
+      }
+      if (d.luckor || d.ordning) {
+        const lista = (d.luckor || d.ordning).map(x => komma(x));
+        if (R.rattaDel(d, lista) !== 'ratt') fel(`${var_}: FACIT – luckorna ${lista.join(' ; ')} rättas inte som rätt`);
+        if (R.rattaDel(d, lista.map(() => '')) !== 'tom' || R.rattaDel(d, undefined) !== 'tom') fel(`${var_}: tomma rutor är inte obesvarade`);
+        const ettFel = lista.slice(); ettFel[ettFel.length - 1] = komma((d.luckor || d.ordning)[lista.length - 1] + 1);
+        if (R.rattaDel(d, ettFel) !== 'fel') fel(`${var_}: ett fel i sista rutan godtas`);
+        if (lista.length > 1 && R.rattaDel(d, lista.slice(0, -1)) !== 'fel') fel(`${var_}: en tom ruta bland ifyllda godtas`);
+        if (d.luckor) {
+          // LUCKOR: sätt talen i texten och räkna varje led (ord för talsorterna blir tal)
+          if ((d.fraga.match(/☐/g) || []).length !== d.luckor.length) fel(`${var_}: LUCKOR – ${d.luckor.length} tal för ${(d.fraga.match(/☐/g) || []).length} rutor`);
+          let i = 0;
+          const t = d.fraga.replace(/☐/g, () => '(' + String(d.luckor[i++]).replace('.', ',') + ')')
+            .replace(/(\([^)]*\)|\d+(?:,\d+)?)\s*tiondelar/g, '($1 / 10)').replace(/(\([^)]*\)|\d+(?:,\d+)?)\s*hundradelar/g, '($1 / 100)')
+            .replace(/(\d+)\s*hel(a)?\b/g, '$1');
+          const led = t.split('=').map(x => varde(x.trim()));
+          if (led.some(v => v == null)) fel(`${var_}: LUCKOR – grinden kan inte räkna "${t}"`);
+          else if (led.some(v => Math.abs(v - led[0]) > 1e-9)) fel(`${var_}: LUCKOR – "${t}" är inte en sann likhet`);
+          else faktaKoll++;
+        } else {
+          // ORDNING: talraden i storleksordning
+          const rad = String(u.intro || '').trim().split(/\s{2,}/).map(x => Number(x.replace(/\s/g, '').replace(',', '.')));
+          const sorterad = rad.slice().sort((a, b) => a - b);
+          if (sorterad.join() !== d.ordning.join()) fel(`${var_}: ORDNING – facit ${d.ordning.join(' ; ')} är inte talraden ${rad.join(' ; ')} i storleksordning`);
+          else faktaKoll++;
+          if (R.rattaDel(d, rad.map(x => komma(x))) !== 'fel' && rad.join() !== sorterad.join()) fel(`${var_}: ORDNING – talraden i sin egen ordning godtas`);
+        }
+        continue;
+      }
       if (d.typ === 'faktortrad') {
         if (!Number.isInteger(d.tal) || d.tal < 4) { fel(`${var_}: FAKTORTRÄD – starttalet ${d.tal} är inte ett heltal ≥ 4`); continue; }
         if (PM.isPrime(d.tal)) { fel(`${var_}: FAKTORTRÄD – starttalet ${d.tal} är ett primtal`); continue; }
@@ -124,7 +169,16 @@ for (const p of prov) {
       else if (d.mellan) facit = komma(Math.round(((d.mellan[0] + d.mellan[1]) / 2) * 1e9) / 1e9);
       else if (d.svar != null) facit = komma([].concat(d.svar)[0], d.decimaler);
       else { fel(`${var_}: FACIT – deluppgiften har inget facit`); continue; }
-      if (R.rattaDel(d, facit) !== 'ratt') fel(`${var_}: FACIT – facit "${facit}" rättas inte som rätt`);
+      if (d.mellanled) {
+        // MELLANLED: innehållsfilens kedja är rätt; bara slutsvaret, eller frågan = slutsvaret, är fel
+        if (!d.led) fel(`${var_}: MELLANLED – kedjan (led) ur innehållsfilen saknas`);
+        else if (R.rattaDel(d, d.led) !== 'ratt') fel(`${var_}: MELLANLED – facitkedjan "${d.led}" rättas inte som rätt`);
+        if (R.rattaDel(d, facit) !== 'fel') fel(`${var_}: MELLANLED – bara slutsvaret ${facit} godtas`);
+        if (R.rattaDel(d, d.fraga + ' = ' + facit) !== 'fel') fel(`${var_}: MELLANLED – "${d.fraga} = ${facit}" godtas utan mellanled`);
+      } else {
+        if (R.rattaDel(d, facit) !== 'ratt') fel(`${var_}: FACIT – facit "${facit}" rättas inte som rätt`);
+        if (d.led && R.rattaDel(d, d.led) !== 'ratt') fel(`${var_}: FACIT – innehållsfilens kedja "${d.led}" rättas inte som rätt`);
+      }
       // FACIT MOT FRÅGAN: där frågan är ett uttryck räknar grinden ut det själv
       const v = varde(d.fraga);
       if (v != null && d.svar != null) {
@@ -137,7 +191,7 @@ for (const p of prov) {
       if (d.mellan && (R.rattaDel(d, komma(d.mellan[0])) !== 'fel' || R.rattaDel(d, komma(d.mellan[1])) !== 'fel')) fel(`${var_}: "mellan" godtar en ände`);
       if (d.intervall && R.rattaDel(d, komma(d.intervall[1] + 1)) !== 'fel') fel(`${var_}: intervallet godtar ett tal utanför`);
       if (d.decimaler != null && R.rattaDel(d, komma([].concat(d.svar)[0], d.decimaler + 1)) !== 'fel') fel(`${var_}: ett avrundat svar med en decimal för mycket godtas`);
-      if (d.svar != null && !d.decimaler && R.rattaDel(d, komma([].concat(d.svar)[0] + 1)) !== 'fel') fel(`${var_}: ett fel svar godtas`);
+      if (d.svar != null && !d.decimaler && !d.mellanled && R.rattaDel(d, komma([].concat(d.svar)[0] + 1)) !== 'fel') fel(`${var_}: ett fel svar godtas`);
     }
   }
 }
@@ -146,7 +200,27 @@ for (const p of prov) {
 const likv = [[{ svar: 42.5 }, '42,50', 'ratt'], [{ svar: 42.5 }, '42.5', 'ratt'], [{ svar: 1000 }, '1 000', 'ratt'], [{ svar: 1000 }, '1000', 'ratt'],
   [{ svar: 42.5 }, '10·4,25', 'fel'], [{ svar: 0.5 }, ',5', 'ratt'], [{ svar: -3 }, '−3', 'ratt'],
   [{ svar: 13, decimaler: 1 }, '13', 'fel'], [{ svar: 13, decimaler: 1 }, '13,0', 'ratt'], [{ svar: 0.3, decimaler: 3 }, '0,3', 'fel'],
-  [{ mellan: [0.4, 0.5] }, '0,45', 'ratt'], [{ mellan: [0.4, 0.5] }, '0,4', 'fel'], [{ intervall: [900, 1100] }, '1 100', 'ratt']];
+  [{ mellan: [0.4, 0.5] }, '0,45', 'ratt'], [{ mellan: [0.4, 0.5] }, '0,4', 'fel'], [{ intervall: [900, 1100] }, '1 100', 'ratt'],
+  // KEDJAN (Joachim 2026-12-05): ett svar får visa vägen; slutsvaret är sista ledet, och ett = står mellan lika värden
+  [{ intervall: [900, 1100] }, '50 · 20 = 1000', 'ratt'], [{ intervall: [900, 1100] }, '50·20=1000', 'ratt'],
+  [{ intervall: [900, 1100] }, '50 · 20 ≈ 1000', 'ratt'], [{ intervall: [900, 1100] }, '= 1000', 'ratt'],
+  [{ intervall: [900, 1100] }, '50 · 20 = 900', 'fel'], [{ intervall: [900, 1100] }, '49 · 21 = 1000', 'fel'],
+  [{ intervall: [900, 1100] }, '50 · 20 = 1000 = x', 'fel'], [{ svar: 42.5 }, '10 · 4,25 = 42,5', 'ratt'],
+  [{ svar: 42.5 }, '10 · 4,25 = 42,50', 'ratt'], [{ svar: 42.5 }, '10 · 4,25 = 425', 'fel'],
+  [{ svar: 3.8, decimaler: 1 }, '3,846 ≈ 3,8', 'ratt'], [{ svar: 3.8, decimaler: 1 }, '3,846 ≈ 3,80', 'fel'],
+  [{ svar: 3.8, decimaler: 1 }, '3,846 = 3,8', 'fel'],
+  // MELLANLEDEN: ett led före slutsvaret med fler räknetecken än frågan
+  [{ fraga: '47 + 38', svar: 85, mellanled: true }, '40 + 30 + 7 + 8 = 70 + 15 = 85', 'ratt'],
+  [{ fraga: '47 + 38', svar: 85, mellanled: true }, '= 40 + 30 + 7 + 8 = 85', 'ratt'],
+  [{ fraga: '47 + 38', svar: 85, mellanled: true }, '85', 'fel'], [{ fraga: '47 + 38', svar: 85, mellanled: true }, '47 + 38 = 85', 'fel'],
+  [{ fraga: '47 + 38', svar: 85, mellanled: true }, '38 + 47 = 85', 'fel'], [{ fraga: '47 + 38', svar: 85, mellanled: true }, '70 + 15 = 85', 'fel'],
+  [{ fraga: '47 + 38', svar: 85, mellanled: true }, '40 + 30 + 7 + 8 = 70 + 15 = 86', 'fel'],
+  [{ fraga: '4 · 27', svar: 108, mellanled: true }, '4 · 20 + 4 · 7 = 80 + 28 = 108', 'ratt'],
+  [{ fraga: '4 · 27', svar: 108, mellanled: true }, '4 · 20 + 4 · 7 = 80 + 27 = 108', 'fel'],
+  // LUCKORNA och ORDNINGEN: alla rutor rätt; talen, inte uttryck
+  [{ luckor: [12, 1.2] }, ['12', '1,2'], 'ratt'], [{ luckor: [12, 1.2] }, ['12', '1,20'], 'ratt'], [{ luckor: [12, 1.2] }, ['12', ''], 'fel'],
+  [{ luckor: [12, 1.2] }, ['', ''], 'tom'], [{ luckor: [12, 1.2] }, ['1,2', '12'], 'fel'], [{ luckor: [10] }, ['5 + 5'], 'fel'],
+  [{ ordning: [1, 2, 3] }, ['1', '2', '3'], 'ratt'], [{ ordning: [1, 2, 3] }, ['1', '3', '2'], 'fel'], [{ svar: 4 }, ['4'], 'fel']];
 for (const [d, s, v] of likv) if (R.rattaDel(d, s) !== v) fel(`LIKVÄRDIGT: ${JSON.stringify(d)} med "${s}" blir ${R.rattaDel(d, s)}, ska vara ${v}`);
 
 // FAKTORTRÄDET, Joachims sabotage (2026-12-05): 18 → 3 · 5, 5 → 2 · 3. Primtalen 3 · 2 · 3 ger 18, men 3 · 5 är inte 18.
@@ -177,6 +251,25 @@ for (const [d, s, v] of likv) if (R.rattaDel(d, s) !== v) fel(`LIKVÄRDIGT: ${JS
   if (poster.join() !== 'mult-rakna:pow10=ratt,div-rakna:pow10=ratt') fel('MOMENTGRUPPEN – loggningen blev ' + poster.join() + ', väntat var uppgift på sitt eget löv (och den tomma inte alls)');
   if (fs_ && fs_.poang !== 3) fel('MOMENTGRUPPEN – den tomma uppgiften ska ge 0 poäng: totalen blev ' + fs_.poang);
   localStorage.removeItem(R.nyckel(gp.id)); delete window.GrindStore;
+}
+
+// LÖV PER DEL: en uppgift med delar på två löv loggar ett försök per löv; en tom del loggar inte sitt löv
+{
+  const lp = R.registrera({ id: 'grind-lovperdel', titel: 'Grind', taxonomi: 'K1_TAXONOMI', store: 'GrindStore',
+    moment: [{ namn: 'Mult/div med 10, 100, 1000', lov: ['mult-rakna:pow10', 'div-rakna:pow10'] }],
+    uppgifter: [{ nr: 1, lov: 'mult-rakna:pow10', delar: [{ fraga: '10 · 3', svar: 30 }, { fraga: '100 · 3', svar: 300 },
+      { fraga: '30 / 10', svar: 3, lov: 'div-rakna:pow10' }, { fraga: '300 / 100', svar: 3, lov: 'div-rakna:pow10' }] },
+      { nr: 2, lov: 'mult-rakna:pow10', delar: [{ fraga: '10 · 5', svar: 50 }, { fraga: '50 / 10', svar: 5, lov: 'div-rakna:pow10' }] }] });
+  const poster = [];
+  window.GrindStore = { loggaForsok: (n, r) => poster.push(n + '=' + r) };
+  R.starta(lp.id, 1000);
+  R.sparaSvar(lp.id, '1-0', '30'); R.sparaSvar(lp.id, '1-1', '300'); R.sparaSvar(lp.id, '1-2', '3'); R.sparaSvar(lp.id, '1-3', '4');
+  R.sparaSvar(lp.id, '2-0', '50');   // 2-1 tom: divisionens löv loggas inte för uppgift 2
+  const f = R.avsluta(lp.id, 2000);
+  if (poster.join() !== 'mult-rakna:pow10=ratt,div-rakna:pow10=fel,mult-rakna:pow10=ratt')
+    fel('LÖV PER DEL – loggningen blev ' + poster.join() + ', väntat mult=rätt, div=fel (uppgift 1) och mult=rätt (uppgift 2)');
+  if (!f || f.poang !== 4 || f.max !== 6) fel('LÖV PER DEL – poängen blev ' + (f && f.poang) + '/' + (f && f.max) + ', väntat 4/6');
+  localStorage.removeItem(R.nyckel(lp.id)); delete window.GrindStore;
 }
 
 // SKALAN
@@ -223,6 +316,6 @@ for (const s of kapSidor) {
 
 varningar.forEach(v => console.log('  varning: ' + v));
 brott.forEach(b => console.log('  ✗ ' + b));
-const rad = `${prov.length} prov, ${antalDelar} deluppgifter (${faktaKoll} räknade mot frågan), ${kort} kort`;
+const rad = `${prov.filter(p => !/^grind-/.test(p.id)).length} prov, ${antalDelar} deluppgifter (${faktaKoll} räknade mot frågan), ${kort} kort`;
 if (brott.length) { console.log(`✗ REPPROV-GRIND RÖD (${brott.length}) · ${rad}`); process.exit(1); }
 console.log(`✓ REPPROV-GRIND GRÖN · ${rad}`);

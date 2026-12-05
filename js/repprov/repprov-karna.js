@@ -11,6 +11,12 @@
        moment: [ { namn, lov: [löv, …] }, … ],              // provets moment: namnet och en grupp befintliga löv
        momentnamn: { '<nod>': '<namn i provet>' },          // utan moment: valfritt namn per löv (annars taxonomins)
        uppgifter: [ { nr, lov: '<nod i taxonomin>', rubrik, delar: [del, …] }, … ] }   // rubrik: uppgiftens instruktion
+   Uppgiften kan också ha (innehållsfilen 2026-12-05):
+     intro (en rad)                    en rad under instruktionen (talen som ska ordnas); talen står med luft emellan
+     bild (en fil)                     en bild under instruktionen, sökväg från provets sida (tallinjen)
+     exempel (en lista med rader)      en exempelruta före uppgiften (som innehållsfilens "Exempel")
+     utanBokstav: true                 delarna har inga a) b) (A, B, C på tallinjen; Minsta och Största)
+     radvis: true                      delarna står på en rad
    Fälten för elevtext heter som elevtext-låsets fält (titel, sub, rubrik, fraga), så att låset ser dem.
    Bokens titel är titeln utan "Repetition · " ("Taluppfattning åk 7"); kortTitel sätter en annan.
    En del är en fri ruta för slutsvaret (inga mellanled, ingen kontrollknapp):
@@ -19,6 +25,14 @@
      { fraga, intervall: [a, b] }      ett tal från a till och med b (överslag)
      { fraga, mellan: [a, b] }         ett tal strängt mellan a och b ("skriv ett tal mellan")
      { typ: 'faktortrad', tal }        faktorträdet (js/repprov/faktortrad.js)
+     { fraga: '… ☐ …', luckor: [a, …] } en ruta i stället för varje ☐; alla luckor rätt = delen rätt (talen, utan kedja)
+     { ordning: [a, …] }               lika många rutor som tal: talen i den ordningen (storleksordning)
+     { …, mellanled: true }            "Skriv mellanleden": svaret är en kedja där något led före slutsvaret har fler
+                                       räknetecken än frågan (47 + 38 = 40 + 30 + 7 + 8 = 70 + 15 = 85). Bara 85, eller
+                                       47 + 38 = 85, är fel. led: innehållsfilens facitkedja, som grinden rättar.
+     { …, lov: '<löv>' }               delens eget löv (Mult/div: a–d multiplikation, e–h division). Delen loggar där;
+                                       ett försök per löv och uppgift. Uppgiftens alla löv står i samma moment.
+     likhet: false                     rutan står efter frågan, utan =; tecken: '≈' i stället för =
    poang per del, standard 1.
    MOMENTEN (Joachim 2026-12-05): med `moment` är ett moment en grupp av befintliga löv, i listans ordning, och varje
    uppgifts löv står i exakt ett moment. Poängen summeras per moment; varje uppgift loggar på sitt eget löv. Ett
@@ -37,7 +51,7 @@ function registrera(def){
   def.sparrTimmar = def.sparrTimmar == null ? 24 : def.sparrTimmar;
   def.miniraknare = !!def.miniraknare;
   (def.uppgifter || []).forEach(function(u){
-    (u.delar || []).forEach(function(d, i){ d.nyckel = u.nr + '-' + i; d.bokstav = u.delar.length > 1 ? 'abcdefghijklmnop'.charAt(i) : ''; });
+    (u.delar || []).forEach(function(d, i){ d.nyckel = u.nr + '-' + i; d.bokstav = u.delar.length > 1 && !u.utanBokstav ? 'abcdefghijklmnop'.charAt(i) : ''; });
   });
   PROV[def.id] = def;
   return def;
@@ -55,6 +69,11 @@ function momentNamn(def, id){
   return n ? ((n.visning && n.visning.titel) || n.namn) : id;
 }
 function delPoang(d){ return d.poang == null ? 1 : d.poang; }
+function lovAv(u, d){ return (d && d.lov) || u.lov; }
+// Uppgiftens löv i den ordning de först står (en uppgift med löv per del har flera)
+function uppgiftLov(u){ var ut = []; (u.delar || []).forEach(function(d){ var l = lovAv(u, d); if(ut.indexOf(l) < 0) ut.push(l); }); if(!ut.length) ut.push(u.lov); return ut; }
+// Antalet rutor i en del (luckor och ordning har flera; faktorträdet räknas som en)
+function antalRutor(d){ return d.luckor ? d.luckor.length : d.ordning ? d.ordning.length : 1; }
 function uppgiftPoang(u){ return (u.delar || []).reduce(function(s, d){ return s + delPoang(d); }, 0); }
 
 // Uppgiftens moment: med def.moment gruppens namn (nyckeln), annars uppgiftens löv
@@ -99,12 +118,59 @@ function lasTal(s){
 }
 var lika = function(a, b){ return Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(a), Math.abs(b)); };
 
+// Ett leds värde: tal, · × * : / + − och parenteser. Allt annat (en bokstav, en mening) är inget värde: null.
+function raknaLed(s){
+  var t = String(s).replace(/[\s   ]/g, '').replace(/[−–—]/g, '-').replace(/[·×*]/g, '*').replace(/[:÷]/g, '/').replace(/,/g, '.');
+  if(!t || !/^[\d.+\-*/()]+$/.test(t) || !/\d/.test(t)) return null;
+  try { var v = Function('"use strict";return (' + t + ')')(); return typeof v === 'number' && isFinite(v) ? v : null; }
+  catch(e){ return null; }
+}
+/* ELEVENS SVAR, OCKSÅ SOM EN KEDJA (Joachim 2026-12-05: "50 · 20 = 1000" på överslaget rättades fel). Ett svar
+   får visa vägen: "50 · 20 = 1000", "= 1000", "50 · 20 ≈ 1000". Slutsvaret är det sista ledet och rättas som förut.
+   Varje led före det ska gå att räkna, och ett = ska stå mellan lika värden (≈ får stå mellan olika). En kedja
+   som inte håller ("50 · 20 = 900") är fel, också om slutsvaret ligger rätt. Utan = eller ≈: bara talet. */
+function lasSvar(s){
+  var str = String(s);
+  if(!/[=≈]/.test(str)) return lasTal(str);
+  var led = str.split(/([=≈])/);
+  if(led[0].replace(/[\s   ]/g, '') === '') led = led.slice(2);   // "= 1000": ett inledande tecken utan led
+  var sista = lasTal(led[led.length - 1]);
+  if(!sista) return null;
+  var varden = [];
+  for(var i = 0; i < led.length; i += 2){ var v = raknaLed(led[i]); if(v == null) return null; varden.push(v); }
+  for(var k = 1; k < led.length; k += 2) if(led[k] === '=' && !lika(varden[(k - 1) / 2], varden[(k + 1) / 2])) return null;
+  return sista;
+}
+
+// Räknetecknen i ett led (förtecknet först räknas inte)
+function antalTecken(s){
+  var t = String(s).replace(/[\s   ]/g, '').replace(/[−–—]/g, '-').replace(/^-/, '');
+  return (t.match(/[+\-·×*:÷/]/g) || []).length;
+}
+// MELLANLEDEN: något led före slutsvaret har fler räknetecken än frågan
+function harMellanled(d, svar){
+  var led = String(svar).split(/[=≈]/);
+  if(led[0].replace(/[\s   ]/g, '') === '') led = led.slice(1);
+  var fore = led.slice(0, -1), n = antalTecken(d.fraga || '');
+  return fore.some(function(l){ return antalTecken(l) > n; });
+}
+// Flera rutor (luckor, ordning): svaret är en lista, en sträng per ruta
+function rattaRutor(facit, svar){
+  var lista = Array.isArray(svar) ? svar : [];
+  if(!lista.some(function(v){ return v != null && String(v).trim() !== ''; })) return 'tom';
+  for(var i = 0; i < facit.length; i++){ var t = lasTal(lista[i]); if(!t || !lika(t.varde, facit[i])) return 'fel'; }
+  return 'ratt';
+}
+
 // En dels status: 'ratt', 'fel' eller 'tom' (inte besvarad).
 function rattaDel(d, svar){
   if(d.typ === 'faktortrad') return window.Faktortrad ? window.Faktortrad.ratta(d.tal, svar) : 'tom';
-  if(svar == null || String(svar).trim() === '') return 'tom';
-  var tal = lasTal(svar);
+  if(d.luckor) return rattaRutor(d.luckor, svar);
+  if(d.ordning) return rattaRutor(d.ordning, svar);
+  if(svar == null || Array.isArray(svar) || String(svar).trim() === '') return Array.isArray(svar) ? 'fel' : 'tom';
+  var tal = lasSvar(svar);
   if(!tal) return 'fel';
+  if(d.mellanled && !harMellanled(d, svar)) return 'fel';
   if(d.intervall) return tal.varde >= d.intervall[0] - 1e-9 && tal.varde <= d.intervall[1] + 1e-9 ? 'ratt' : 'fel';
   if(d.mellan) return tal.varde > d.mellan[0] + 1e-9 && tal.varde < d.mellan[1] - 1e-9 ? 'ratt' : 'fel';
   var facit = [].concat(d.svar);
@@ -127,16 +193,21 @@ function ratta(def, svar){
   var perMoment = {};
   moment(def).forEach(function(m){ perMoment[m.nod] = { nod: m.nod, namn: m.namn, poang: 0, max: 0 }; res.moment.push(perMoment[m.nod]); });
   def.uppgifter.forEach(function(u){
-    var up = { poang: 0, max: 0, ratt: 0, besvarade: 0, antal: u.delar.length };
+    var up = { poang: 0, max: 0, ratt: 0, besvarade: 0, antal: u.delar.length, lov: {} };
+    uppgiftLov(u).forEach(function(l){ up.lov[l] = { ratt: 0, besvarade: 0, antal: 0 }; });
     u.delar.forEach(function(d){
-      var st = rattaDel(d, svar[d.nyckel]);
+      var st = rattaDel(d, svar[d.nyckel]), pl = up.lov[lovAv(u, d)];
       res.delar[d.nyckel] = st;
       up.max += delPoang(d);
-      if(st === 'ratt'){ up.poang += delPoang(d); up.ratt++; }
-      if(st !== 'tom') up.besvarade++;
+      pl.antal++;
+      if(st === 'ratt'){ up.poang += delPoang(d); up.ratt++; pl.ratt++; }
+      if(st !== 'tom'){ up.besvarade++; pl.besvarade++; }
     });
-    // uppgiftens försök: rätt om alla delar är rätta; tom om ingen del är besvarad (då loggas inget)
-    up.status = !up.besvarade ? 'tom' : (up.ratt === up.antal ? 'ratt' : 'fel');
+    // uppgiftens försök: rätt om alla delar är rätta; tom om ingen del är besvarad (då loggas inget).
+    // Med löv per del: samma sak för varje löv (delarna på lövet)
+    var status = function(x){ return !x.besvarade ? 'tom' : (x.ratt === x.antal ? 'ratt' : 'fel'); };
+    up.status = status(up);
+    Object.keys(up.lov).forEach(function(l){ up.lov[l] = status(up.lov[l]); });
     res.uppgifter[u.nr] = up;
     res.poang += up.poang; res.max += up.max;
     var mk = momentAv(def, u);
@@ -190,11 +261,12 @@ function starta(id, nu){
 function sparaSvar(id, key, varde){
   var s = las(id);
   if(!s.pagaende) return;
-  if(varde == null || varde === '') delete s.pagaende.svar[key]; else s.pagaende.svar[key] = varde;
+  var tom = varde == null || varde === '' || (Array.isArray(varde) && !varde.some(function(v){ return v; }));
+  if(tom) delete s.pagaende.svar[key]; else s.pagaende.svar[key] = varde;
   spara(id, s);
 }
 
-/* AVSLUT: rättas, loggas och sparas. Ett försök per uppgift på uppgiftens löv, som momentens test: samma post
+/* AVSLUT: rättas, loggas och sparas. Ett försök per uppgift och löv (löv per del: ett försök per löv), som momentens test: samma post
    (Mastery.loggaForsok, 'ratt'/'fel') i samma store. En uppgift utan svar loggas inte (som en tom ruta i testen).
    Lövfältet sätts inte: provet färgar inte metodträningens träd (window.__aktuellLov är tomt under loggningen).
    En nod som inte är ett löv loggas inte; grinden säger till om en sådan tagg. */
@@ -207,10 +279,13 @@ function avsluta(id, nu){
   var lov = window.__aktuellLov; window.__aktuellLov = null;
   try {
     def.uppgifter.forEach(function(u){
-      var up = res.uppgifter[u.nr], n = nod(def, u.lov);
-      if(up.status === 'tom' || !n || n.niva !== 'lovnod' || !store || !store.loggaForsok) return;
-      store.loggaForsok(u.lov, up.status);
-      loggade.push([u.lov, up.status]);
+      var up = res.uppgifter[u.nr];
+      uppgiftLov(u).forEach(function(l){
+        var st = up.lov[l], n = nod(def, l);
+        if(st === 'tom' || !n || n.niva !== 'lovnod' || !store || !store.loggaForsok) return;
+        store.loggaForsok(l, st);
+        loggade.push([l, st]);
+      });
     });
   } finally { window.__aktuellLov = lov; }
   var forsok = { start: s.pagaende.start, slut: nu, svar: s.pagaende.svar, poang: res.poang, max: res.max,
@@ -231,7 +306,7 @@ function tidText(ts){
 window.Repprov = {
   registrera: registrera, hamta: hamta, kortTitel: kortTitel, alla: function(){ return Object.keys(PROV).map(hamta); },
   moment: moment, momentAv: momentAv, momentRubrik: momentRubrik, maxPoang: maxPoang, uppgiftPoang: uppgiftPoang, nod: nod, momentNamn: momentNamn,
-  lasTal: lasTal, rattaDel: rattaDel, ratta: ratta, farg: farg, tranaMer: tranaMer,
+  lasTal: lasTal, rattaDel: rattaDel, lovAv: lovAv, uppgiftLov: uppgiftLov, antalRutor: antalRutor, harMellanled: harMellanled, ratta: ratta, farg: farg, tranaMer: tranaMer,
   las: las, spara: spara, status: status, starta: starta, sparaSvar: sparaSvar, avsluta: avsluta, tidText: tidText,
   nyckel: nyckel
 };

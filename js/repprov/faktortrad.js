@@ -1,6 +1,7 @@
 /* faktortrad.js — FAKTORTRÄDET I REPETITIONSPROVET (window.Faktortrad), Joachim 2026-12-05.
 
-   Interaktivt och utan vägledning. Trädet visar starttalet. Eleven trycker på ett tal och väljer:
+   Interaktivt och utan vägledning. Trädet visar starttalet, och under det "Tryck på talet för att börja." tills eleven
+   har delat upp eller markerat starttalet (Joachim 2026-12-05). Eleven trycker på ett tal och väljer:
      Dela upp  två tomma rutor snett under talet; linjerna går från mitten av talet ovanför till mitten av talet under
      Primtal   talet får en grön ring
    Inget förhindras: eleven får markera vad som helst som primtal (också 1) och dela upp i 1 · n. Ett val görs om
@@ -22,7 +23,8 @@
 
 // ELEVTEXTEN, i fält som elevtext-låset ser
 var TEXT = { meny: { rubrik: 'Tryck på ett tal:' }, dela: { titel: 'Dela upp' }, taBort: { titel: 'Ta bort delning' },
-  primtal: { titel: 'Primtal' }, etikett: { etikett: 'primtal' }, faktor: { etikett: 'Faktor' }, rot: { etikett: 'Starttalet {n}' } };
+  primtal: { titel: 'Primtal' }, etikett: { etikett: 'primtal' }, faktor: { etikett: 'Faktor' }, rot: { etikett: 'Starttalet {n}' },
+  borja: { intro: 'Tryck på talet för att börja.' } };   // under starttalet tills eleven har börjat (Joachim 2026-12-05)
 var MAX_DJUP = 6;               // en kedja av 1 · n tar slut någonstans; djupare än så går inte att dela
 var DX = 3.1, DY = 3.7, D = 2.5; // avstånd i sidled och höjdled, cirkelns diameter (em)
 var HOJD = 15.5, BREDD = 24;    // ytan trädet ritas i (em); ett större träd krymps in
@@ -70,7 +72,9 @@ function skapa(opt){
   meny.setAttribute('role', 'group');
   meny.innerHTML = '<div class="ft-meny-rubrik">' + TEXT.meny.rubrik + '</div>'
     + '<div class="ft-meny-knappar"><button type="button" class="ft-dela"></button><button type="button" class="ft-prim">' + TEXT.primtal.titel + '</button></div>';
-  el.appendChild(yta); el.appendChild(meny);
+  // KOM IGÅNG (Joachim 2026-12-05): en rad under starttalet tills eleven har delat upp eller markerat det
+  var borja = document.createElement('p'); borja.className = 'ft-borja'; borja.textContent = TEXT.borja.intro;
+  el.appendChild(yta); el.appendChild(borja); el.appendChild(meny);
   var vald = null;   // noden menyn gäller
 
   function andrat(){ if(opt.onAndring) opt.onAndring(kopia(rot)); }
@@ -138,6 +142,7 @@ function skapa(opt){
       p.el = nod;
     });
     yta.appendChild(inne);
+    borja.hidden = last || !!(rot.b || rot.p);
     if(fokusSti){
       var f = yta.querySelector('input[data-sti="' + fokusSti + '"]') || yta.querySelector('.ft-nod[data-sti="' + fokusSti + '"]');
       if(f) f.focus({ preventScroll: true });
