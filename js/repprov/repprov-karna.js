@@ -52,6 +52,8 @@ var TIMME = 3600 * 1000;
 
 function registrera(def){
   if(!def || !def.id) throw new Error('Repprov.registrera: provet saknar id');
+  // Provsidan laddar den här filen med ?v=<filens märke> (verktyg/versionsmarkera.js): en ändrad fil får en ny adress,
+  // så att en vanlig omladdning aldrig kör ny HTML med en gammal kärna ur cachen (Joachim 2026-12-05)
   def.sparrTimmar = def.sparrTimmar == null ? 24 : def.sparrTimmar;
   def.miniraknare = !!def.miniraknare;
   (def.uppgifter || []).forEach(function(u){
