@@ -43,10 +43,10 @@ Varje punkt säger vad som brister, var det mättes och när.
 - [x] **Provets 20 uppgifter — byggda ur Repetition-taluppfattning-ak7-v2.docx (Joachim 2026-12-05: "bygg från docs
   filen nu, facit är kontrollerat av chatten som byggde det").** Ordagrant, med innehållsfilens bilder och exempel;
   filen ligger i `doc/innehall/repetition-taluppfattning-ak7/`. Stängd.
-- [ ] **Momentens löv för Tallinjer, Avrundning och Överslagsräkning stäms av mot md-filen när den kommer (Joachim
-  2026-12-05).** Mitt val i dag: "Tallinjer och decimaltal" = `position:rakna` (1–3), `position:resonera` (4),
-  `position:enhet` (5) och `position:begrepp` (6); "Avrundning" = `avr-avrundning:begrepp` (13–17);
-  "Överslagsräkning" = `avr-overslag:rakna` (18–20, också 20 "Sätt ut decimaltecknet").
+- [x] **Momentens löv — AVSTÄMDA (Joachim 2026-12-05).** Ingen md-fil kommer: provet är byggt från Joachims docx,
+  och facit är kontrollräknat av ramverkschatten. Löven är avstämda mot K1_TAXONOMI: Tallinjer och decimaltal =
+  `position:rakna` (1–3), `position:resonera` (4), `position:enhet` (5), `position:begrepp` (6); Avrundning =
+  `avr-avrundning:begrepp` (enda lövet); Överslagsräkning = `avr-overslag:rakna` (enda lövet). Stängd.
 - [x] **Uppgift 12 — BESLUT (Joachim 2026-12-05): "Primtalsfaktorisera talen. Gör faktorträden."** Byggt. Stängd.
 - [x] **Det jag lade till — GODKÄNT (Joachim 2026-12-05).** "Minsta"/"Största" i 16, "38 + 26 + 29 ≈" i 19, intervallen
   i 18 och mellanledsregeln i 10–11 (KONVENTIONER REPETITIONSPROV). Överslagen i 18 och 19 kräver nu ett led med
