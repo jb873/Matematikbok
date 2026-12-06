@@ -327,20 +327,55 @@ for (const p of prov) {
   localStorage.removeItem(R.nyckel(p.id));
 }
 
-// KORTET: kapitelsidorna som listar ett prov (tester: [{ prov, fil }])
+// KORTET OCH SAMLINGSSIDAN (Joachim 2026-12-06): kapitelsidan har ett kort, "Repetition" (repetition: '<samlingssidan>'),
+// och samlingssidan listar kapitlets repetitioner (repetitioner: [{ prov, fil }]). Varje listat prov är registrerat, dess
+// datafil laddas av samlingssidan, och provsidan finns med innehall/prov.js. Raderna räknas av RepprovSamling.rader.
+las('js/repprov/repprov-samling.js');
+const RS = window.RepprovSamling;
 const kapSidor = fs.readdirSync(ROT).filter(f => /^ak\d-k\d+\.html$/.test(f));
-let kort = 0;
+let kort = 0, samlingsrader = 0;
 for (const s of kapSidor) {
   const html = fs.readFileSync(path.join(ROT, s), 'utf8');
-  const re = /\{\s*prov:\s*'([^']+)',\s*fil:\s*'([^']+)'\s*\}/g; let m;
-  while ((m = re.exec(html))) {
-    kort++;
-    if (!R.hamta(m[1])) fel(`${s}: KORTET – provet ${m[1]} finns inte i js/data/repprov/`);
-    if (!fs.existsSync(path.join(ROT, m[2]))) fel(`${s}: KORTET – ${m[2]} finns inte`);
-    else if (!fs.existsSync(path.join(ROT, path.dirname(m[2]), 'innehall/prov.js'))) fel(`${s}: KORTET – ${path.dirname(m[2])}/innehall/prov.js saknas`);
-    if (!/js\/repprov\/repprov-karna\.js/.test(html)) fel(`${s}: KORTET – sidan laddar inte repprov-karna.js (kortet ritas inte)`);
+  if (/\{\s*prov:\s*'[^']+',\s*fil:\s*'[^']+'\s*\}/.test(html)) fel(`${s}: KORTET – kapitelsidan listar ett prov; repetitionerna listas på samlingssidan (repetition: '<samlingssidan>')`);
+  const m = /\brepetition:\s*'([^']+)'/.exec(html);
+  if (!m) continue;
+  kort++;
+  const samling = m[1], sp = path.join(ROT, samling);
+  if (!fs.existsSync(sp)) { fel(`${s}: KORTET – samlingssidan ${samling} finns inte`); continue; }
+  const sh = fs.readFileSync(sp, 'utf8');
+  if (!/js\/repprov\/repprov-karna\.js/.test(sh) || !/js\/repprov\/repprov-samling\.js/.test(sh)) fel(`${samling}: SAMLINGSSIDAN – laddar inte repprov-karna.js och repprov-samling.js`);
+  const re = /\{\s*prov:\s*'([^']+)',\s*fil:\s*'([^']+)'\s*\}/g; let r; const lista = [];
+  while ((r = re.exec(sh))) {
+    lista.push({ prov: r[1], fil: r[2] });
+    if (!R.hamta(r[1])) { fel(`${samling}: SAMLINGSSIDAN – provet ${r[1]} finns inte i js/data/repprov/`); continue; }
+    if (!new RegExp('js/data/repprov/' + r[1] + '\.js').test(sh)) fel(`${samling}: SAMLINGSSIDAN – laddar inte js/data/repprov/${r[1]}.js (raden ritas inte)`);
+    const pf = path.join(path.dirname(sp), r[2]);
+    if (!fs.existsSync(pf)) fel(`${samling}: SAMLINGSSIDAN – ${r[2]} finns inte`);
+    else if (!fs.existsSync(path.join(path.dirname(pf), 'innehall/prov.js'))) fel(`${samling}: SAMLINGSSIDAN – ${path.dirname(r[2])}/innehall/prov.js saknas`);
+  }
+  if (!lista.length) fel(`${samling}: SAMLINGSSIDAN – listar ingen repetition (kortet leder in i tomrum)`);
+  // RADERNA: namnet och en knapp; under spärren en kort rad. Bara repetitioner med innehåll.
+  for (const l of lista) {
+    const def = R.hamta(l.prov); if (!def) continue;
+    localStorage.removeItem(R.nyckel(def.id));
+    const T0 = new Date(2026, 11, 5, 14, 32).getTime(), slut = T0, nu = T0 + 3600e3;
+    const ny = RS.rader([l], nu)[0];
+    if (!ny || ny.knapp !== 'Starta' || ny.sparr || ny.namn !== R.namn(def)) fel(`${samling}: RADEN ${l.prov} före första försöket – ${JSON.stringify(ny)}`);
+    R.spara(def.id, { pagaende: null, forsok: [{ start: slut - 60e3, slut: slut, svar: {}, poang: 0, max: 1, moment: [], loggat: [] }] });
+    const sp2 = RS.rader([l], nu)[0], vantat = 'Kan göras igen ' + R.tidKort(slut + def.sparrTimmar * 3600e3);
+    if (!sp2 || sp2.knapp !== 'Resultat' || sp2.sparr !== vantat) fel(`${samling}: RADEN ${l.prov} under spärren – ${JSON.stringify(sp2)} (väntat Resultat, "${vantat}")`);
+    const ef = RS.rader([l], slut + def.sparrTimmar * 3600e3 + 1)[0];
+    if (!ef || ef.knapp !== 'Starta' || ef.sparr) fel(`${samling}: RADEN ${l.prov} efter spärren – ${JSON.stringify(ef)}`);
+    localStorage.removeItem(R.nyckel(def.id));
+    samlingsrader++;
   }
 }
+// BARA REPETITIONER MED INNEHÅLL: ett prov som inte finns eller saknar uppgifter ger ingen rad
+if (RS.rader([{ prov: 'finns-inte', fil: 'x' }]).length) fel('SAMLINGSSIDAN – ett prov som inte finns gav en rad ("Kommer senare" ska inte visas)');
+R.registrera({ id: 'grind-tomt', namn: 'Tomt', titel: 'Tomt', uppgifter: [] });
+if (RS.rader([{ prov: 'grind-tomt', fil: 'x' }]).length) fel('SAMLINGSSIDAN – ett prov utan uppgifter gav en rad');
+// DEN KORTA TIDEN: "sön 6 dec 14.32"
+if (R.tidKort(new Date(2026, 11, 6, 14, 32).getTime()) !== 'sön 6 dec 14.32') fel('TIDEN – ' + R.tidKort(new Date(2026, 11, 6, 14, 32).getTime()) + ' (väntat "sön 6 dec 14.32")');
 
 // VERSIONSMÄRKNINGEN (Joachim 2026-12-05): provsidans script- och css-länkar bär ?v=<filens märke>, så att en vanlig
 // omladdning aldrig blandar ny HTML med gamla skript ur cachen. Märkena sätts av verktyg/versionsmarkera.js --skriv.
@@ -355,6 +390,6 @@ for (const s of kapSidor) {
 
 varningar.forEach(v => console.log('  varning: ' + v));
 brott.forEach(b => console.log('  ✗ ' + b));
-const rad = `${prov.filter(p => !/^grind-/.test(p.id)).length} prov, ${antalDelar} deluppgifter (${faktaKoll} räknade mot frågan), ${kort} kort`;
+const rad = `${prov.filter(p => !/^grind-/.test(p.id)).length} prov, ${antalDelar} deluppgifter (${faktaKoll} räknade mot frågan), ${kort} kort, ${samlingsrader} rader på samlingssidan`;
 if (brott.length) { console.log(`✗ REPPROV-GRIND RÖD (${brott.length}) · ${rad}`); process.exit(1); }
 console.log(`✓ REPPROV-GRIND GRÖN · ${rad}`);

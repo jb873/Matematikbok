@@ -99,7 +99,7 @@ function montera(cfg){
       mount: 'delkapitel-grid',
       taxonomi: cfg.taxonomi || null,
       delkapitel: cfg.delkapitel || [],
-      tester: cfg.tester || []        // REPETITIONSPROVEN: sist i listan, efter alla delkapitel (Joachim 2026-12-05)
+      repetition: cfg.repetition || null   // REPETITION: ett kort sist i listan, till samlingssidan (Joachim 2026-12-06)
     });
   }
   if(cfg.fot && window.KapitelFot) window.KapitelFot.montera(cfg.fot);

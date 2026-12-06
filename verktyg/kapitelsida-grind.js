@@ -18,7 +18,8 @@
      ETIKETT       sektionsetiketten Delkapitel
      KORT          blå vänsterkant, DEL N, och antingen en länk till innehåll
                    eller ett kommer-kort som är tonat, omärkt med pil och utan <a>
-     TESTKORT      ett repetitionsprov (is-test): "Test", guldkant, en länk, sist efter alla delkapitel
+     TESTKORT      repetitionen (is-test): "Test", guldkant, bara namnet "Repetition", en länk (till samlingssidan),
+                   sist efter alla delkapitel
      (GRÄNS: grinden ser inte att ett kort BORDE vara dött. Ett kort som pekar på en sida som
       finns men är tom ser likadant ut som ett som pekar på innehåll. Den regeln bärs av datan
       — sidan härleder öppenheten ur innehållet, inte ur ett fält — inte av mätningen här.)
@@ -119,6 +120,10 @@ const PROBE = `(function(){
       if(!tnr || tnr.textContent.trim() !== 'Test') brott.push('KORT ' + (i + 1) + ': testkortets nummer lyder "' + (tnr ? tnr.textContent.trim() : '(saknas)') + '" (väntat Test)');
       if(!tst || getComputedStyle(tst).backgroundColor !== 'rgb(154, 114, 40)') brott.push('KORT ' + (i + 1) + ': testkortets vänsterkant är inte guld');
       if(i < sistaDel) brott.push('KORT ' + (i + 1) + ': testkortet står före ett delkapitel (ska stå sist)');
+      // BARA NAMNET (Joachim 2026-12-06): "Repetition", ingen beskrivning, inget om uppgifter, poäng, rättning eller spärr
+      var tti = k.querySelector('.card-title');
+      if(!tti || tti.textContent.trim() !== 'Repetition') brott.push('KORT ' + (i + 1) + ': testkortets namn lyder "' + (tti ? tti.textContent.trim() : '(saknas)') + '" (väntat Repetition)');
+      if(k.querySelector('.card-desc, .card-meta, .card-badge')) brott.push('KORT ' + (i + 1) + ': testkortet har mer än namnet (beskrivning, rad eller badge)');
       if(k.tagName !== 'A' || !k.getAttribute('href')) brott.push('KORT ' + (i + 1) + ': testkortet är ingen länk');
       else lankar.push(k.getAttribute('href'));
       return;

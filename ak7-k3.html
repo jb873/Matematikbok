@@ -5,16 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Matematik · Kapitel 3</title>
 <link rel="stylesheet" href="fonts/fonts.css?v=d5d13317">
-<link rel="stylesheet" href="js/kapitel/navsida.css?v=392e1d31">
+<link rel="stylesheet" href="js/kapitel/navsida.css?v=549584db">
 <link rel="stylesheet" href="js/fot/kapitel-fot.css?v=def10a4b">
 </head>
 <body>
 
-<!-- REPETITIONSPROVEN (Joachim 2026-12-05): kortet läser provets data och elevens försök (spärren) -->
-<script src="js/repprov/repprov-karna.js?v=a3bcbd8a"></script>
-<script src="js/data/repprov/ak7-taluppfattning.js?v=502ad4ed"></script>
-<script src="js/kapitel/kapitel-lista.js?v=2525e732"></script>
-<script src="js/kapitel/kapitelsida.js?v=86be68e1"></script>
+<script src="js/kapitel/kapitel-lista.js?v=28fe611e"></script>
+<script src="js/kapitel/kapitelsida.js?v=d1718785"></script>
 <script src="js/fot/kapitel-fot.js?v=75341eb4"></script>
 <script>
 // SJUANS KAPITEL 3 — kapitelsidan som DATA på den delade renderaren (order 2026-09-29).
@@ -35,11 +32,9 @@ Kapitelsida.montera({
     { nr:6, titel:'Fördjupning', sub:'Utmaningar och fördjupande uppgifter för den som vill mer.', fil:null, typ:'fordjupning' },
     { nr:7, titel:'Plugg till prov', sub:'Repetition inför provet – blandade uppgifter på hela kapitlet.', fil:'ak7/k3/d7-pluggtillprov/index.html', typ:'prov' }
   ],
-  // REPETITIONSPROVEN: sist, efter alla delkapitel. Provets namn, beskrivning, antal uppgifter och poäng står i
-  // provets data (js/data/repprov/). Repetition av kapitel 1.
-  tester: [
-    { prov:'ak7-taluppfattning', fil:'ak7/k3/repetition-taluppfattning/index.html' }
-  ],
+  // REPETITION: ett kort, sist efter alla delkapitel, som öppnar samlingssidan med kapitlets repetitioner
+  // (Joachim 2026-12-06). Repetitionerna och deras data listas där.
+  repetition: 'ak7/k3/repetition/index.html',
   // Kapitel-foten — delad modul. Kapitel 3:s fot är en annan fot än k1:s: den lyfter metod- och
   // färdighetsträningen först. Orden låg förr i en handskriven kopia och ligger nu här som data.
   fot: {

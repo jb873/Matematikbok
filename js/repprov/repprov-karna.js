@@ -2,11 +2,11 @@
 
    Ett repetitionsprov är ett test på kapitelsidan, i bokskalet (js/bok/), som rättas när eleven avslutar det.
    Den här filen har ingen DOM: provens data, rättningen, spärren, försöksloggen och loggningen till Mastery.
-   Bokens uppslag ritas av js/repprov/repprov-bok.js, och kapitelsidans kort av js/kapitel/kapitel-lista.js.
+   Bokens uppslag ritas av js/repprov/repprov-bok.js, och samlingssidans rader av js/repprov/repprov-samling.js.
    Båda läser härifrån. Se KONVENTIONER, REPETITIONSPROV.
 
    PROVETS DATA (Repprov.registrera):
-     { id, titel, sub, taxonomi: 'K1_TAXONOMI', store: 'Mastery',          // sub: kortets beskrivning
+     { id, namn, titel, sub, taxonomi: 'K1_TAXONOMI', store: 'Mastery',    // namn: raden på samlingssidan ("Taluppfattning")
        miniraknare: false, sparrTimmar: 24, keypadOps: ['−'],
        moment: [ { namn, lov: [löv, …] }, … ],              // provets moment: namnet och en grupp befintliga löv
        momentnamn: { '<nod>': '<namn i provet>' },          // utan moment: valfritt namn per löv (annars taxonomins)
@@ -329,6 +329,16 @@ function avsluta(id, nu){
   return forsok;
 }
 
+// Samma tid kort, för samlingssidans rad (Joachim 2026-12-06): "sön 6 dec 14.32"
+var DAG_KORT = ['sön', 'mån', 'tis', 'ons', 'tors', 'fre', 'lör'];
+var MANAD_KORT = ['jan', 'feb', 'mars', 'apr', 'maj', 'juni', 'juli', 'aug', 'sep', 'okt', 'nov', 'dec'];
+function tidKort(ts){
+  var d = new Date(ts), p = function(n){ return (n < 10 ? '0' : '') + n; };
+  return DAG_KORT[d.getDay()] + ' ' + d.getDate() + ' ' + MANAD_KORT[d.getMonth()] + ' ' + p(d.getHours()) + '.' + p(d.getMinutes());
+}
+// Repetitionens namn på samlingssidan ("Taluppfattning"): fältet namn, annars bokens titel
+function namn(def){ return def.namn || kortTitel(def); }
+
 // Tiden då provet kan göras igen, i ord: "lördag 6 december kl. 11.42"
 function tidText(ts){
   var d = new Date(ts), p = function(n){ return (n < 10 ? '0' : '') + n; };
@@ -340,7 +350,7 @@ window.Repprov = {
   registrera: registrera, hamta: hamta, kortTitel: kortTitel, alla: function(){ return Object.keys(PROV).map(hamta); },
   moment: moment, momentAv: momentAv, momentRubrik: momentRubrik, maxPoang: maxPoang, uppgiftPoang: uppgiftPoang, nod: nod, momentNamn: momentNamn,
   lasTal: lasTal, rattaDel: rattaDel, lovAv: lovAv, uppgiftLov: uppgiftLov, antalRutor: antalRutor, harMellanled: harMellanled, harOverslag: harOverslag, ratta: ratta, farg: farg, tranaMer: tranaMer,
-  las: las, spara: spara, status: status, starta: starta, sparaSvar: sparaSvar, avsluta: avsluta, tidText: tidText,
+  las: las, spara: spara, status: status, starta: starta, sparaSvar: sparaSvar, avsluta: avsluta, tidText: tidText, tidKort: tidKort, namn: namn,
   nyckel: nyckel
 };
 })();

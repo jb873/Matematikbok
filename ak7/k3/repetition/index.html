@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matematik · Kapitel 3 · Repetition</title>
+<link rel="stylesheet" href="../../../fonts/fonts.css?v=d5d13317">
+<link rel="stylesheet" href="../../../js/kapitel/navsida.css?v=549584db">
+</head>
+<body>
+<!-- SAMLINGSSIDAN FÖR KAPITLETS REPETITIONER (Joachim 2026-12-06). Kapitel 3:s kort "Repetition" leder hit. En rad per
+     repetition: en datafil i js/data/repprov/ (laddas här) och en provsida. Bara repetitioner med innehåll visas.
+     Se js/repprov/repprov-samling.js och KONVENTIONER, REPETITIONSPROV. -->
+<script src="../../../js/repprov/repprov-karna.js?v=e32490b8"></script>
+<script src="../../../js/data/repprov/ak7-taluppfattning.js?v=6d3689d6"></script>
+<script src="../../../js/repprov/repprov-samling.js?v=9f3e3ab4"></script>
+<script>
+RepprovSamling.montera({
+  arskurs: 7,
+  kapitel: 3,
+  bas: '../../../',
+  kapitelsida: 'ak7-k3.html',
+  // Kapitlets repetitioner, en per område, i listans ordning. Namnet står i provets data (namn).
+  repetitioner: [
+    { prov:'ak7-taluppfattning', fil:'../repetition-taluppfattning/index.html' }
+  ]
+});
+</script>
+<script src="../../../js/elevfeedback.js?v=6ddfcedb" defer></script>
+</body>
+</html>

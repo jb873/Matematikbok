@@ -17,6 +17,7 @@
    befintliga löv (Joachim 2026-12-05), i innehållsfilens ordning; poängen summeras per moment. */
 Repprov.registrera({
   id: 'ak7-taluppfattning',
+  namn: 'Taluppfattning',
   titel: 'Repetition · Taluppfattning åk 7',
   sub: 'Tallinjer, mult/div med 10–100–1000, talsorterna var för sig, avrundning, överslag och primtalsfaktorisering.',
   taxonomi: 'K1_TAXONOMI',

@@ -112,6 +112,9 @@ h1.hero-title em{font-style:italic;color:var(--gold-lt);}
   max-width:920px;margin:0 auto;padding:0 28px 56px;
   display:flex;flex-direction:column;gap:12px;
 }
+/* En lista utan sektionsetikett (samlingssidan för repetitioner, js/repprov/repprov-samling.js): samma luft ovanför
+   första kortet som etiketten ger på kapitelsidan */
+.card-grid.utan-etikett{padding-top:72px;}
 .nav-card{
   display:flex;background:var(--paper-lt);
   border:1px solid var(--paper-dk);border-radius:4px;overflow:hidden;
