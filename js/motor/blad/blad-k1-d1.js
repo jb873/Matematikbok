@@ -256,10 +256,10 @@ var EGEN_B = {
   ]
 };
 var EGEN_VARIANTER = { A:EGEN_A, B:EGEN_B };
-// ---- STORLEK OCH ORDNING: två stenciler (A lättare, B svårare, B låses upp efter A) ----
+// ---- STORLEK OCH ORDNING: två stenciler (A lättare, B svårare). I nytt format Blad 1 och Blad 2, båda öppna (§3); meningen om upplåsning struken ur introt (Joachim 2026-12-06) ----
 var STORLEK_A = {
   titel:'Storlek och ordning – Stencil A',
-  intro:'Träna på tiohopp, tallinjer, tiondelar och talföljder. Skriv decimaltal med komma. Tryck sedan på Kontrollera. Klara minst 80 % för att låsa upp Stencil B.',
+  intro:'Träna på tiohopp, tallinjer, tiondelar och talföljder. Skriv decimaltal med komma. Tryck sedan på Kontrollera.',
   grupper:[
     {rubrik:'Gör tre 10-hopp framåt för varje tal', rader:[
       {typ:'talfoljd', termer:[980, null, null, null],  facit:[null,990,1000,1010]},

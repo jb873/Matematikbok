@@ -140,18 +140,20 @@ Varje punkt säger vad som brister, var det mättes och när.
   finns.
 - [ ] **B2: Test står som "Kommer senare"** tills "<momentet>, Test 1" är författat. Repetitionsprovet Taluppfattning
   täcker kapitlet under tiden.
-- [ ] **B5: lövtaggningen för d1 ligger i Hämtade filer (`k1-lovtaggning.md`), väntar på Joachims godkännande.** d1:s
-  blad loggar inget förrän dess. Tre rader är märkta osäker (Räkna i positionssystemet grupp 4 och 7, Tals egenskaper
-  grupp 5).
-- [ ] **d1, introtexten på Storlek och ordning Blad 1** säger "Klara minst 80 % för att låsa upp Stencil B." Det är
-  inte sant längre: Blad 2 är öppet (§3). Förslag till ny lydelse (meningen stryks): "Träna på tiohopp, tallinjer,
-  tiondelar och talföljder. Skriv decimaltal med komma. Tryck sedan på Kontrollera." Väntar på Joachim.
-- [ ] **d1, talföljdsrutan klipper facit.** Talföljderna har ritats utan kommatecken sedan flytten (rad.tabb, KONVENTIONER
-  §3), och facit visas då med tusentalen åtskilda ("1 000", 47 px i en ruta som ger 44). Smalruta-svepets mätning
-  2026-12-06: den gamla sidan klippte 12 (ovn-foljd-in 10, "10015"; ovn-in 2, "1999,999"); uppgiftssidorna klipper
-  48 (ovn-foljd-in 44, ovn-in 4). Rutan är kärnans fasta 60 px (`karna-b-talfoljd.css`), samma på Mönster. Förslag:
-  låt talföljdsrutan växa med innehållet, som ordningsrutan. Det är en kärnändring som syns på Mönster, och väntar
-  därför på Joachim.
+- [x] **B5: lövtaggningen för d1 godkänd (Joachim 2026-12-06)** med en ändring: Tals egenskaper grupp 5 →
+  primtal:kommunikation; Räkna i positionssystemet grupp 4 och 7 behåller rakneträning:rakna. Listan gäller hela d1,
+  också Storlek och ordning Blad 1 (som saknade kryssrutan). Byggt samma dag: `LOGG` i `blad-k1-d1-moment.js`.
+- [ ] **d1:s loggning mäts inte av loggningsgrinden** (som k3:s nya format, se "Bladens loggning i k3:s nya format").
+  Mätt i röken 2026-12-06.
+- [x] **d1, introtexten på Storlek och ordning Blad 1:** meningen "Klara minst 80 % för att låsa upp Stencil B." struken
+  (Joachim 2026-12-06, ändrat samma dag).
+- [x] **Talföljdsrutan växer förbi klippning (Joachim 2026-12-06: regeln från 2026-12-05 gäller den också, i k1 och i
+  Mönster).** `.ovn-in.ovn-foljd-in` står i bladkärnans `BLAD_VAXER`; 60 px är golv. Smalruta-svepets mätning före och
+  efter, d1:s åtta uppgiftsadresser och Mönsters trettio: 72 → 4 (talföljdsrutan 68 → 0; kvar är "1999,999" i den
+  fasta ovn-in-rutan på Storlek och ordning Blad 2, samma som på den gamla sidan). Hela boken: 1810 → 1810 (bokens
+  talföljdsrutor rymdes redan). Mönster steg 1–5, Blad 1–3 A och B, rökt vid 1366 × 768 och 1366 × 633.
+- [ ] **"1999,999" klipps i den fasta svarsrutan** på d1 Storlek och ordning Blad 2 (79 px text, 74 px plats); fasta
+  svarsrutor (data-svar) växer inte enligt regeln. Samma på den gamla sidan.
 - [ ] **Svepen mäter inte uppgiftssidorna i nytt format.** `verktyg/sidor.js` `blad()` öppnar delkapitlens index.html.
   Sedan flytten är d1:s index.html en momentsida utan rutor, så smalruta- och brytningssvepen mäter inte längre d1:s
   blad (samma som k3:s uppgiftssidor). Mätningen ovan gjordes med en kopia av svepet med d1:s sex uppgiftsadresser.
