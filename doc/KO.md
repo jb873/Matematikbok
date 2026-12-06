@@ -96,6 +96,18 @@ Varje punkt säger vad som brister, var det mättes och när.
   för bred för marginalen. Den står därför nederst på den sida i uppslaget som eleven inte skriver i, medan en ruta har
   fokus: cirka 390 × 175 px vid 1366 × 633. Står det en uppgift där, flyttar keypaden när eleven trycker i den. Med 20
   uppgifter kan den täcka text som eleven vill läsa under tiden. Mätt 2026-12-05.
+- [x] **Mindre text och en samlingssida (order 2026-12-06) — byggd.** Kapitelsidans kort heter bara "Repetition" (guldkant,
+  Test) och öppnar `ak7/k3/repetition/`, som listar kapitlets repetitioner ur sin data (`repetitioner: [{ prov, fil }]`,
+  en datafil per repetition). Raden har namnet (`namn` i provets data) och en knapp; under spärren "Kan göras igen sön
+  6 dec 14.32". Provsidans Stäng/Esc leder nu till samlingssidan. Kortets gamla rad (antal, poäng, "rättas vid avslut")
+  och provets `sub` visas inte längre; `sub` står kvar i datan. KONVENTIONER REPETITIONSPROV är ändrad. Stängd.
+- [ ] **"Fortsätt" på samlingssidans rad när provet är påbörjat (öppen, Joachim avgör).** Ordern nämner "Starta" och
+  "Resultat". Raden visar "Fortsätt" när eleven har startat utan att avsluta, som kortet och startuppslaget gjorde förut.
+  Ska den stå "Starta" även då?
+- [ ] **Elevtext: 10 nya mallar från samlingssidan (Joachim godkänner med `--uppdatera`).** `repprov-samling.js`:
+  Repetition, ← Kapitel {n}, Starta, Fortsätt, Resultat, "Kan göras igen {tid}" och sidans ram (Matematikbok,
+  Årskurs {n}, Kapitel {n}, Åk {n}, Digitalt läromedel i matematik); `kapitel-lista.js`: Repetition; provets data:
+  Taluppfattning. Elevtext-låset står på 1 711 nya mallar.
 
 ## Sidorna
 
