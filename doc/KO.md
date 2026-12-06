@@ -109,10 +109,14 @@ Varje punkt säger vad som brister, var det mättes och när.
   en datafil per repetition). Raden har namnet (`namn` i provets data) och en knapp; under spärren "Kan göras igen sön
   6 dec 14.32". Provsidans Stäng/Esc leder nu till samlingssidan. Kortets gamla rad (antal, poäng, "rättas vid avslut")
   och provets `sub` visas inte längre; `sub` står kvar i datan. KONVENTIONER REPETITIONSPROV är ändrad. Stängd.
-- [ ] **"Fortsätt" på samlingssidans rad när provet är påbörjat (öppen, Joachim avgör).** Ordern nämner "Starta" och
-  "Resultat". Raden visar "Fortsätt" när eleven har startat utan att avsluta, som kortet och startuppslaget gjorde förut.
-  Ska den stå "Starta" även då?
-- [ ] **Elevtext: 10 nya mallar från samlingssidan (Joachim godkänner med `--uppdatera`).** `repprov-samling.js`:
+- [x] **"Fortsätt" på samlingssidans rad — BESLUT (Joachim 2026-12-06): ja, för ett prov som är påbörjat men inte
+  avslutat.** Eleven kommer tillbaka till sina sparade svar; rättningen sker fortfarande bara vid avslut. Prövat i
+  webbläsaren (1366×768 och 1366×633): Starta, skriv 4,7 i 1 a, samlingssidan visar "Fortsätt", provsidan "Fortsätt
+  testet", rutan har 4,7 och är öppen, inget försök loggat. repprov-grind prövar raden i läget påbörjat. KONVENTIONER
+  REPETITIONSPROV. Stängd.
+- [ ] **Elevtext: alla 1 711 ogodkända mallar i en fil, per sida (Joachim godkänner sida för sida).**
+  `elevtexter-att-godkanna.md` i Hämtade filer (2026-12-06): 86 rubriker, nyast först, med fil, rad och
+  `--uppdatera`-kommandot per fil. Låset är inte ändrat. Bland dem 10 nya mallar från samlingssidan: `repprov-samling.js`:
   Repetition, ← Kapitel {n}, Starta, Fortsätt, Resultat, "Kan göras igen {tid}" och sidans ram (Matematikbok,
   Årskurs {n}, Kapitel {n}, Åk {n}, Digitalt läromedel i matematik); `kapitel-lista.js`: Repetition; provets data:
   Taluppfattning. Elevtext-låset står på 1 711 nya mallar.

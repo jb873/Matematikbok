@@ -361,6 +361,10 @@ for (const s of kapSidor) {
     const T0 = new Date(2026, 11, 5, 14, 32).getTime(), slut = T0, nu = T0 + 3600e3;
     const ny = RS.rader([l], nu)[0];
     if (!ny || ny.knapp !== 'Starta' || ny.sparr || ny.namn !== R.namn(def)) fel(`${samling}: RADEN ${l.prov} före första försöket – ${JSON.stringify(ny)}`);
+    // PÅBÖRJAT MEN INTE AVSLUTAT (Joachim 2026-12-06): "Fortsätt", ingen spärrad
+    R.spara(def.id, { pagaende: { start: slut - 60e3, svar: {} }, forsok: [] });
+    const pb = RS.rader([l], nu)[0];
+    if (!pb || pb.knapp !== 'Fortsätt' || pb.sparr) fel(`${samling}: RADEN ${l.prov} påbörjad – ${JSON.stringify(pb)} (väntat Fortsätt)`);
     R.spara(def.id, { pagaende: null, forsok: [{ start: slut - 60e3, slut: slut, svar: {}, poang: 0, max: 1, moment: [], loggat: [] }] });
     const sp2 = RS.rader([l], nu)[0], vantat = 'Kan göras igen ' + R.tidKort(slut + def.sparrTimmar * 3600e3);
     if (!sp2 || sp2.knapp !== 'Resultat' || sp2.sparr !== vantat) fel(`${samling}: RADEN ${l.prov} under spärren – ${JSON.stringify(sp2)} (väntat Resultat, "${vantat}")`);
