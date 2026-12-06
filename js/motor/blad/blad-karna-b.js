@@ -445,6 +445,39 @@ function stegradHtml(rad){
     + t + '</span><span class="ovn-brak-strecket"></span><span class="ovn-brak-namnare" style="padding:3px 4px 0;">' + n + '</span></span>'; }
   function led(c){ return '<div class="ovn-stegled" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">' + c + '</div>'; }
   var A = stegRund(H * P / 100), e1 = rad.enhet || '', e2 = rad.enhetSvar || e1, ut;
+  if(rad.mr && rad.spegel){
+    /* DET HELAS RAD MED MINIRÄKNARE (rad.spegel + rad.mr, Joachim 2026-12-05, sjuans avsnitt Det hela, F-momentet "Andel,
+       del och hela med miniräknare" — samma radtyp, ingen ny): den spegelvända stegradens första rad och raden med ▢/▢
+       (staplad), med 100 % och ≈; mittraden och raden "100 % = ▢ · ▢" faller bort.
+           ▢ % = ▢ kr
+           100 % = ▢/▢ ≈ ▢ kr          (23 % = 186 kr, 100 % = 186/0,23 ≈ 809 kr)
+           Resten = ▢ − ▢ = ▢ kr      (d.rest: krävs; d.restTom: står tom — som i sjuans Det hela)
+       Täljaren är delen (stegOk: 'h2'), nämnaren en formruta för decimalform (0,23 godkänns; 23 och 23/100 underkänns),
+       svaret en formruta med decimaler och enhet (avrundningsregeln). Utan d.decimaler är raden exakt: "=" och det hela
+       utan avrundning (Blad 3: "Räkna exakt", talen går jämnt ut). Stegens lista gäller inte (stegMittTom: falskt).
+       Flera delar ("Butik A:", "Butik B:") står under varandra, med etiketten ovanför, i samma rad (ett försök, loggRad).
+       Data: { typ: 'stegrad', spegel: true, mr: [{ etikett?, procent, del, decimaler?, enhet?, enhetSvar?, rest?, restTom?,
+       enhetRest? }], fraga?, loggRad? }. */
+    var ungH = '<span class="ovn-text" style="margin:0 3px;">≈</span>';
+    function tomR(roll){ return '<input class="ovn-in" data-steg="' + roll + '" data-visa="" data-krav="frivilligt" inputmode="decimal" autocomplete="off">'; }
+    ut = '<div class="ovn-tvasteg ovn-mr" style="flex-basis:100%;display:flex;flex-direction:column;gap:16px;">';
+    rad.mr.forEach(function(d){
+      var Pd = d.procent, Dd = d.del, Hd = stegRund(100 * Dd / Pd), Rd = stegRund(Hd - Dd), f1 = d.enhet || '', f2 = d.enhetSvar || f1, avrH = d.decimaler != null;
+      ut += '<div style="display:flex;flex-direction:column;gap:10px;">'
+        + (d.etikett ? '<span class="ovn-text ovn-steg-etikett">' + matteUt(d.etikett) + '</span>' : '')
+        + '<div class="ovn-stegrad" data-spegel="1" data-mr="1" data-procent="' + Pd + '" data-del="' + Dd + '" data-svar="' + Hd + '"'
+        + (d.rest ? ' data-rest="' + Rd + '"' : '') + (d.restTom ? ' data-resttom="1"' : '') + ' style="display:flex;flex-direction:column;gap:10px;">'
+        + led(pro(stegRuta('p', Pd)) + lik + enh(stegRuta('del', Dd), f1))
+        + led(txt('100 %') + lik + brak(stegRuta('h2', Dd), formRuta({ form: 'decimal', svar: stegRund(Pd / 100) })) + (avrH ? ungH : lik)
+              + formRuta(avrH ? { form: 'decimal', svar: stegAvrunda(Hd, d.decimaler), decimaler: d.decimaler, enhet: f2 }
+                              : { form: 'decimal', svar: Hd, enhet: f2 }))
+        + (d.rest ? led(txt(STEG_ORD.resten) + lik + stegRuta('ra', Hd) + txt('−') + stegRuta('rb', Dd) + lik + enh(stegRuta('rc', Rd), d.enhetRest || f2))
+          : d.restTom ? led(txt(STEG_ORD.resten) + lik + tomR('ra') + txt('−') + tomR('rb') + lik + enh(tomR('rc'), d.enhetRest || f2)) : '')
+        + '</div></div>';
+    });
+    return ut + '</div>';
+  }
+  if(rad.mr) return stegMrHtml(rad, lik, txt);
   if(rad.helheter){
     var K = rad.kombo, Ks = stegRund(K.tecken === '+' ? K.a + K.b : K.a - K.b);
     /* MELLANLEDSRADEN (k1 d6 blad 1.1 "Decimaltal större än 1", Joachim 2026-12-04): utan helheter och med K.vanster
@@ -509,6 +542,49 @@ function stegradHtml(rad){
     + led(pro(stegRuta('p', P)) + lik + stegRuta('f', P / s) + txt('·') + stegRuta('v2', v) + lik + enh(stegRuta('svar', A), e2))
     + '</div>';
 }
+/* DELENS RAD MED MINIRÄKNARE (rad.mr, Joachim 2026-12-05, sjuans avsnitt Delen, F-momentet "Andel, del och hela med
+   miniräknare" — samma radtyp, ingen ny): stegradens tredje rad ensam, med decimalformen som faktor.
+       ETT STEG    ▢ % = ▢ · ▢ ≈ ▢ kr           (17 % = 0,17 · 386 ≈ 66 kr)
+       TVÅ STEG    Kläder: ▢ % = ▢ · ▢ = ▢ kr    exakta rader, en per del
+                   Spel:   ▢ % = ▢ · ▢ = ▢ kr
+                   ▢ + ▢ ≈ ▢ kr                  kombinationsraden med ≈ (eller ▢ − ▢ ≈ ▢)
+   Rutorna är formrutor (formRuta) och rättas på värde: procenttalet; decimalformen (formen 'decimal': 0,17 och 0,125
+   godkänns, 17 och 17/100 underkänns); det hela; svaret. Faktorerna står i fast ordning, decimalform · det hela.
+   Stegradens krav på steg och faktor (STEGENS LISTA) gäller inte. En rad med h.decimaler har ≈ före svaret, och svaret
+   rättas enligt avrundningsregeln (formrutans decimaler, avrundatBesked: "Nästan – avrunda först i sista steget",
+   "Avrunda som uppgiften säger"); utan h.decimaler är raden exakt: "=" och produkten utan avrundning.
+   KOMBINATIONSRADEN (rad.kombo) är tvåstegets, rättad på värde som förut (stegOk: ▢ + ▢ är värt den exakta summan,
+   termerna i valfri ordning vid +, en ensam term mot sitt facit). Med kombo.decimaler står ≈ före svaret, och svaret är
+   en formruta med avrundningsregeln. Rundas delarna först blir summan en enhet fel: "Nästan".
+   Data: { typ: 'stegrad', fraga?, loggRad?, mr: [{ etikett?, procent, hela, decimaler?, enhet? }],
+           kombo?: { tecken: '+'|'−', a, b, decimaler, enhet? } }. Loggningen: rad.loggRad (ett försök per rad). */
+function stegAvrunda(x, d){ var k = Math.pow(10, d); return Math.round(stegRund(x * k)) / k; }
+function stegMrHtml(rad, lik, txt){
+  var ung = '<span class="ovn-text" style="margin:0 3px;">≈</span>';
+  var ut = '<div class="ovn-tvasteg ovn-mr" style="flex-basis:100%;display:flex;flex-direction:column;gap:14px;">';
+  rad.mr.forEach(function(h){
+    var prod = stegRund(h.procent * h.hela / 100), avr = h.decimaler != null;
+    ut += '<div class="ovn-mr-rad" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">'
+      + (h.etikett ? '<span class="ovn-text">' + matteUt(h.etikett) + '</span>' : '')
+      + formRuta({ form: 'procent', svar: h.procent }) + lik
+      + formRuta({ form: 'decimal', svar: stegRund(h.procent / 100) }) + txt('·')
+      + formRuta({ form: 'decimal', svar: h.hela }) + (avr ? ung : lik)
+      + formRuta(avr ? { form: 'decimal', svar: stegAvrunda(prod, h.decimaler), decimaler: h.decimaler, enhet: h.enhet }
+                     : { form: 'decimal', svar: prod, enhet: h.enhet })
+      + '</div>';
+  });
+  var K = rad.kombo;
+  if(K){
+    var Ks = stegRund(K.tecken === '+' ? K.a + K.b : K.a - K.b), Kavr = K.decimaler != null;
+    ut += '<div class="ovn-stegrad" data-kombo="' + (K.tecken === '+' ? '+' : '-') + '" data-ka="' + K.a + '" data-kb="' + K.b
+      + '" data-svar="' + Ks + '" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">'
+      + stegRuta('ka', K.a) + txt(K.tecken === '+' ? '+' : '−') + stegRuta('kb', K.b) + (Kavr ? ung : lik)
+      + formRuta(Kavr ? { form: 'decimal', svar: stegAvrunda(Ks, K.decimaler), decimaler: K.decimaler, enhet: K.enhet }
+                      : { form: 'decimal', svar: Ks, enhet: K.enhet })
+      + '</div>';
+  }
+  return ut + '</div>';
+}
 function stegLas(sr){ var o = {}; sr.querySelectorAll('[data-steg]').forEach(function(i){ o[i.dataset.steg] = stegTal(i.value); }); return o; }
 function stegGiltigt(s, P){ return STEG_TILLATNA.indexOf(s) >= 0 && stegNara(P / s, Math.round(P / s)); }
 // Tredje raden får stå tom när steget (giltigt) redan är det sökta procenttalet. Sätts på raden före rättningen.
@@ -522,7 +598,7 @@ function stegTredjeTom(sr){
 var STEG_TREDJE = { p: 1, f: 1, v2: 1, svar: 1 }, STEG_MITT = { s: 1, h2: 1, d: 1, v1: 1 };
 // SPEGELVÄND: mittraden får stå tom när det givna procenttalet redan är ett steg.
 function stegMittTom(sr){
-  if(!sr.dataset.spegel) return false;
+  if(!sr.dataset.spegel || sr.dataset.mr) return false;   // Det helas rad med miniräknare har ingen mittrad
   var P = +sr.dataset.procent;
   return stegGiltigt(P, P) && [].every.call(sr.querySelectorAll('[data-steg="s"],[data-steg="h2"],[data-steg="d"],[data-steg="v1"]'),
     function(i){ return String(i.value).trim() === ''; });
@@ -3167,7 +3243,9 @@ function bygg_blad(rotEl, blad){
        ovan hoppar över dem); raden loggar här, när någon ruta i den är ifylld — och bara första försöket. Utan rad.loggRad
        som förut. */
     rotEl.querySelectorAll('[data-logg-rad]').forEach(function(rr){
-      var _ri = [].slice.call(rr.querySelectorAll('input.ovn-in'));
+      /* En ruta som får stå tom (data-krav=frivilligt: Resten-raden som står tom, ett valfritt led) och står tom räknas
+         inte: raden är rätt när de övriga rutorna är rätta (Det hela med miniräknare, 2026-12-05). Ifylld räknas den. */
+      var _ri = [].slice.call(rr.querySelectorAll('input.ovn-in')).filter(function(i){ return !(i.dataset.krav === 'frivilligt' && String(i.value).trim() === ''); });
       if(!_ri.some(function(i){ return String(i.value).trim() !== ''; })) return;
       var _rok = _ri.every(function(i){ return i.classList.contains('correct'); });
       var _rg = rr.closest('[data-logg]') || rr.closest('.ovn-grupp'), _rn = _rg && _rg.getAttribute('data-logg');

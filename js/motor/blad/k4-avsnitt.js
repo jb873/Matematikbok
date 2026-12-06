@@ -23,9 +23,11 @@ var AVSNITT = {
                data: 'BLAD_K4_D1_ANDELEN', gren: 'nf-k4d1-andelen', test: 'andelen1',
                fMoment: { moment: 'andelen_mr', data: 'BLAD_K4_D1_ANDELEN_MR' } },
   delen:     { titel: { titel: 'Delen' }.titel, mappnamn: 'delen', moment: 'delen', momentTitel: { titel: 'Delen' }.titel,
-               data: 'BLAD_K4_D1_DELEN', gren: 'nf-k4d1-delen', test: 'delen1' },
+               data: 'BLAD_K4_D1_DELEN', gren: 'nf-k4d1-delen', test: 'delen1',
+               fMoment: { moment: 'delen_mr', data: 'BLAD_K4_D1_DELEN_MR' } },
   hela:      { titel: { titel: 'Det hela' }.titel, mappnamn: 'det-hela', moment: 'hela', momentTitel: { titel: 'Det hela' }.titel,
-               data: 'BLAD_K4_D1_HELA', gren: 'nf-k4d1-hela', test: 'hela1' }
+               data: 'BLAD_K4_D1_HELA', gren: 'nf-k4d1-hela', test: 'hela1',
+               fMoment: { moment: 'hela_mr', data: 'BLAD_K4_D1_HELA_MR' } }
 };
 var STOD_TEXT = { nr: { etikett: 'Stöd:' }, namn: { etikett: 'Byta form' } };
 

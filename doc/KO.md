@@ -184,17 +184,21 @@ Varje punkt säger vad som brister, var det mättes och när.
 
 ## Procent: Andel, del och hela med miniräknare (order 2026-12-05)
 
-- [ ] **Delen och Det hela med miniräknare** väntar på innehållsfiler. Åttans moment 3 visar bara Andelen tills de finns.
-  I Hämtade filer ligger `ak8-procent-moment3-delen.md` och `procent-ak8-plan-v2-moment3-b.md` (2026-12-05 16:49). De
-  är inte använda, eftersom ordern nämnde `procent-ak8-plan-v2-moment3.md`.
+- [x] **Delen och Det hela med miniräknare.** Stängd 2026-12-05 (kväll): byggda efter ordrarna med
+  `ak8-procent-moment3-delen-kontrollerad.md` och `ak8-procent-moment3-hela-kontrollerad.md`. Planen är
+  `procent-ak8-plan-v2-moment3-c.md`. Åttans moment 3 visar alla tre områdena.
 - [ ] **Åttans eget blandade blad i moment 3** med typvalet "Vad söks?" skrivs sist (planen).
-- [ ] **F-momentet har ingen metodträning** ("Kommer senare" på avsnittets sida och på åttans moment 3).
-- [ ] **Raden loggar ett försök** (`loggRad`), som procentraden i blad 1.2, inte en evidens per ruta som Andelens rad
-  i sjuans moment. Joachims val om det ska vara annorlunda.
-- [ ] **Raden bryts när två besked står i den.** Vid 1366×768 med "Nästan – avrunda först i sista steget" efter både
-  decimal- och procentrutan hamnar procentrutan på nästa rad, med "=" kvar på den första. Utan besked håller raden.
-  Beskeden är motorns och de står likadant i blad 1.2. Där är det inte mätt. Ändras motorn syns det på fler sidor, så
-  det kräver en egen order.
+- [ ] **F-momentet har ingen metodträning** ("Kommer senare" på avsnittens sidor och på åttans moment 3).
+- [x] **Raden loggar ett försök** (`loggRad`). BESLUT Joachim 2026-12-05: redan beslutat för blad 1.2, och det gäller
+  här. Raden loggas rätt bara om alla rutor är rätt. Stängd. En Resten-rad som får stå tom och står tom räknas inte
+  (Det hela).
+- [ ] **Raden bryts när två besked står i den.** Joachim: ändra inget än. Mätt vid 1366×768: Andelens rad och blad 1.2
+  bryts likadant (procentrutan på nästa rad). Bilderna ligger i Hämtade filer: `besked-fore.png` (så ser det ut nu) och
+  `besked-forslag.png` (beskeden under raden, vart och ett under sin ruta; bara i bilden, inte i koden). Joachim väljer.
+- [ ] **`brakUt` läser bara heltal.** "289 / 0,34" blir bråket 289/0 följt av ",34". I Delen och Det hela med
+  miniräknare skrivs de bråken därför i datan (`delat()`, KONVENTIONER). Andra texter i boken har samma mönster, till
+  exempel "8/0,1" i `blad-ak8-d1.js` och "8 / 0,5" i `blad-k1-d10.js`. Det är inte undersökt om de går genom
+  `brakUt`. En rättelse av `brakUt` kan synas på fler sidor, så den kräver en egen order.
 
 ## Äldre kö (Joachim 2026-11-10/11: "Behåll i kön och gör inte nu")
 

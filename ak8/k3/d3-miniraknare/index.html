@@ -9,7 +9,7 @@
      miniräknare" i sjuans avsnitt Andelen, Delen och Det hela (doc/innehall/procent-ak8-plan-v2.md, moment 3): samma
      blad, F i åk 7 och kärna här. Varje blad är byggt en gång (js/motor/blad/blad-k4-d1-andelen-mr.js, sjuans
      uppgiftssida); här står länkarna dit, med ?retur= hit, och spärren ur samma NivaRad-nycklar som på sjuans sida.
-     Bara det som finns visas: Andelen nu, Delen och Det hela när de är byggda. Åttans eget blandade blad med typvalet
+     Alla tre områdena finns (Delen och Det hela sedan 2026-12-05 kväll); bara det som finns visas. Åttans eget blandade blad med typvalet
      "Vad söks?" skrivs sist. Ingen Föreläsning, Dagens träning eller Test är planerad (utanTraning); Metodträningen
      "Kommer senare". -->
 <link rel="stylesheet" href="../../../fonts/fonts.css?v=d5d13317">
@@ -76,6 +76,8 @@
 <script src="../../../js/data/k4-taxonomi.js?v=7ce213fd"></script>
 <script src="../../../js/motor/blad/blad-k4-d1-procent.js?v=445668c8"></script>
 <script src="../../../js/motor/blad/blad-k4-d1-andelen-mr.js?v=b9003b3d"></script>
+<script src="../../../js/motor/blad/blad-k4-d1-delen-mr.js?v=ae8f0102"></script>
+<script src="../../../js/motor/blad/blad-k4-d1-hela-mr.js?v=0fa496d0"></script>
 <script src="../../../js/motor/blad/nivarad.js?v=c84c8bdb"></script>
 <script src="../../../js/motor/navram/navram.js?v=35d66bdb"></script>
 <script src="../../../js/motor/arbetsyta/arbetsyta.js?v=86fe90de"></script>
@@ -93,11 +95,14 @@ if(window.Arbetsyta) window.Arbetsyta.retur();
 /* Elevtext i fält (elevtext-låset). Bladen heter "Blad 1" … som på sjuans sida (KONVENTIONER, MOMENT OCH BLAD), med
    områdets namn efter, eftersom Delen och Det hela får egna blad i samma moment. */
 var T = { titel: { titel: 'Andel, del och hela med miniräknare' }.titel, blad: { etikett: 'Blad' }.etikett,
-          andelen: { etikett: 'Andelen' }.etikett };
+          andelen: { etikett: 'Andelen' }.etikett, delen: { etikett: 'Delen' }.etikett,
+          hela: { etikett: 'Det hela' }.etikett };
 /* OMRÅDENA: sjuans F-moment på uppgiftssidan (?moment=). Bara de som finns visas (bladfilen laddad). Retur: adressen hit
    sett från uppgiftssidan (tre nivåer upp till roten). Bladen öppnas i variant A; B väljs i uppgiftssidans växel. */
 var HIT = '../../../ak8/k3/d3-miniraknare/index.html', UPPGIFT = '../../../ak7/k4/d1-procent/uppgift.html';
-var OMRADEN = [ { namn: T.andelen, moment: 'andelen_mr', data: window.BLAD_K4_D1_ANDELEN_MR } ].filter(function(o){ return o.data; });
+var OMRADEN = [ { namn: T.andelen, moment: 'andelen_mr', data: window.BLAD_K4_D1_ANDELEN_MR },
+                { namn: T.delen, moment: 'delen_mr', data: window.BLAD_K4_D1_DELEN_MR },
+                { namn: T.hela, moment: 'hela_mr', data: window.BLAD_K4_D1_HELA_MR } ].filter(function(o){ return o.data; });
 var MOMENT = [ { titel: T.titel, ar: 8, roll: 'karna', id: 'miniraknare' } ];
 var scen = document.getElementById('scen-moment');
 function visaMoment(m){
