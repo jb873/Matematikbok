@@ -40,7 +40,8 @@ Varje punkt säger vad som brister, var det mättes och när.
 - [ ] **Delkapitel-grinden är röd med 4 fel, alla om testen och `alg-samla:rakna`.** `ak7/k3/d3-forenkla-uttryck`:
   testet "Förenkla uttryck · täcker 1 färdighet" har 0 frågor (ingen testgenerator för `alg-samla:rakna`).
   `ak8/k2/d1-algebraiska-uttryck`: Test 1, 2 och 3 täcker inte `alg-samla:rakna`. Samma 4 på den orörda utcheckningen
-  3d0606c, alltså gamla. Mätt 2026-12-06 med grinden ensam (`verktyg/delkapitel-grind.js`, 14 min per körning). Ett
+  3d0606c, alltså gamla. Står kvar tills k3 d3 tas upp (Joachim 2026-12-06). Mätt 2026-12-06 med grinden ensam
+  (`verktyg/delkapitel-grind.js`, 14 min per körning; loggarna i `verktyg/grindlogg/`). Ett
   femte fel i nattens körning (8 h, samtidigt med andra grindar och andra sessioners servrar) kom inte tillbaka när
   grinden kördes ensam: det var samtidighet. Antalet kända skulder varierar mellan körningar (9, 10, 11), eftersom
   drillens upprepningskontroll är slumpad (`div-rakna/storasma`, 7 av 8 distinkta).

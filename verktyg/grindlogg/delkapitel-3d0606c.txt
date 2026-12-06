@@ -1,0 +1,303 @@
+delkapitel-grind · 11 sidor i ak8/k1 · 13 i algebrakapitlen
+
+■ addsub-brak.html
+   ✓ föreläsning: ingen panel (ok — gäller bara sidor med fliken)
+   ✓ blad: kanon-css länkad
+   ✓ blad: inga inline blad-regler
+   ✓ blad runtime: .ovn-sheet + h2 renderade (80 celler)
+   ✓ drill brak-add/rakna: 8/8 distinkta
+   ✓ drill brak-sub/rakna: 8/8 distinkta
+   ✓ drill brak-blandad/rakna: 8/8 distinkta
+
+■ berakningar.html
+   ✓ föreläsning: ingen panel (ok — gäller bara sidor med fliken)
+   ✓ blad: kanon-css länkad
+   ✓ blad: inga inline blad-regler
+   ✓ blad runtime: .ovn-sheet + h2 renderade (32 celler)
+   ~ SKULD drill mult-rakna/pow10: upprepning (4/8 distinkta) — känd skuld, egen order
+   ✓ drill div-rakna/pow10: 8/8 distinkta
+   ✓ drill mult-rakna/sma: 8/8 distinkta
+   ~ SKULD drill div-rakna/sma: upprepning (6/8 distinkta) — känd skuld, egen order
+   ✓ drill mult-rakna/stora: 8/8 distinkta
+   ✓ drill div-rakna/stora: 8/8 distinkta
+   ✓ drill mult-rakna/storasma: 8/8 distinkta
+   ✓ drill div-rakna/storasma: 8/8 distinkta
+
+■ div-brak.html
+   ✓ föreläsning: ingen panel (ok — gäller bara sidor med fliken)
+   ✓ blad: kanon-css länkad
+   ✓ blad: inga inline blad-regler
+   ✓ blad runtime: .ovn-sheet + h2 renderade (38 celler)
+   ✓ drill brak-div-bh/rakna: 8/8 distinkta
+   ✓ drill brak-div-hb/rakna: 8/8 distinkta
+   ✓ drill brak-div-bb/rakna: 8/8 distinkta
+
+■ grunder.html
+   ✓ föreläsning: ingen panel (ok — gäller bara sidor med fliken)
+   ✓ blad: kanon-css länkad
+   ✓ blad: inga inline blad-regler
+   ✓ blad runtime: .ovn-sheet + h2 renderade (33 celler)
+   ! varn drill position/begrepp: harness-form ej stödd av grinden (ingen kontrollknapp vid steg 0) — ej bedömd
+   ! varn drill utvecklad/metod: omgång < 8 (6) — annan harness-form, ej bedömd
+   ! varn drill primtal/begrepp: harness-form ej stödd av grinden (ingen kontrollknapp vid steg 0) — ej bedömd
+   ✓ drill primtal/rakna: 8/8 distinkta
+   ! varn drill primtal/metod: harness-form ej stödd av grinden (ingen kontrollknapp vid steg 0) — ej bedömd
+   ! varn drill delbarhet/rakna: harness-form ej stödd av grinden (ingen kontrollknapp vid steg 0) — ej bedömd
+   ! varn drill position/rakna: harness-form ej stödd av grinden (ingen kontrollknapp vid steg 0) — ej bedömd
+   ! varn drill position/resonera: harness-form ej stödd av grinden (ingen kontrollknapp vid steg 0) — ej bedömd
+   ! varn drill add-rakna/rakna: harness-form ej stödd av grinden (ingen kontrollknapp vid steg 0) — ej bedömd
+   ! varn drill sub-rakna/rakna: harness-form ej stödd av grinden (ingen kontrollknapp vid steg 0) — ej bedömd
+
+■ grundpotenser.html
+   ✓ föreläsning: ingen panel (ok — gäller bara sidor med fliken)
+   ✓ blad: kanon-css länkad
+   ✓ blad: inga inline blad-regler
+   ✓ blad runtime: .ovn-sheet + h2 renderade (184 celler)
+   ✓ drill gp-rakna/skriva: 8/8 distinkta
+   ✓ drill gp-rakna/multdiv: 8/8 distinkta
+   ✓ drill gp-rakna/addsub: 8/8 distinkta
+   ✓ drill gp-rakna/losut: 8/8 distinkta
+
+■ kvadratrotter.html
+   ✓ föreläsning: panelen tom i källan
+   ✓ föreläsning: monteras via AK8_FOREL.renderForelFlik
+   ✓ blad: kanon-css länkad
+   ✓ blad: inga inline blad-regler
+   ✓ blad runtime: .ovn-sheet + h2 renderade (74 celler)
+   ✓ drill kvadrat-area/rakna: 8/8 distinkta
+   ✓ drill kvadrat-rakna/rakna: 8/8 distinkta
+   ✓ drill kvadrat-skala/rakna: 8/8 distinkta
+   ✓ drill rot-sida/rakna: 8/8 distinkta
+   ✓ drill rot-berakna/rakna: 8/8 distinkta
+   ✓ drill rot-uppskatta/rakna: 8/8 distinkta
+   ✓ drill rot-decimal/rakna: 8/8 distinkta
+   ✓ drill rot-narmevarde/rakna: 8/8 distinkta
+
+■ mult-brak.html
+   ✓ föreläsning: ingen panel (ok — gäller bara sidor med fliken)
+   ✓ blad: kanon-css länkad
+   ✓ blad: inga inline blad-regler
+   ✓ blad runtime: .ovn-sheet + h2 renderade (88 celler)
+   ✓ drill brak-mult-rakna/rakna: 8/8 distinkta
+   ✓ drill brak-mult-rakna/rakna: 8/8 distinkta
+   ✓ drill brak-mult-forkorta/rakna: 8/8 distinkta
+   ✓ drill brak-mult-rakna/rakna: 8/8 distinkta
+   ✓ drill brak-mult-rakna/rakna: 8/8 distinkta
+   ✓ drill brak-mult-forkorta/rakna: 8/8 distinkta
+   ✓ drill brak-mult-rakna/rakna: 8/8 distinkta
+   ✓ drill brak-mult-forkorta/rakna: 8/8 distinkta
+
+■ negativa-tal.html
+   ✓ föreläsning: ingen panel (ok — gäller bara sidor med fliken)
+   ✓ blad: kanon-css länkad
+   ✓ blad: inga inline blad-regler
+   ✓ blad runtime: .ovn-sheet + h2 renderade (61 celler)
+   ! varn drill neg-begrepp/begrepp: harness-form ej stödd av grinden (ingen kontrollknapp vid steg 0) — ej bedömd
+   ! varn drill neg-rakna/addsub: omgång < 8 (6) — annan harness-form, ej bedömd
+   ! varn drill neg-rakna/multdiv: harness-form ej stödd av grinden (ingen kontrollknapp vid steg 0) — ej bedömd
+
+■ potenser.html
+   ✓ föreläsning: ingen panel (ok — gäller bara sidor med fliken)
+   ✓ blad: kanon-css länkad
+   ✓ blad: inga inline blad-regler
+   ✓ blad runtime: .ovn-sheet + h2 renderade (105 celler)
+   ✓ drill pot-begrepp/skriva: 8/8 distinkta
+   ✓ drill pot-begrepp/evaluera: 8/8 distinkta
+   ✓ drill pot-addsub/rakna: 8/8 distinkta
+   ✓ drill pot-multdiv/rakna: 8/8 distinkta
+   ✓ drill pot-multdiv/losut: 8/8 distinkta
+   ✓ drill pot-multdiv/resonera: 8/8 distinkta
+
+■ rakna-med-brak.html
+   ✓ föreläsning: ingen panel (ok — gäller bara sidor med fliken)
+   ✓ blad: kanon-css länkad
+   ✓ blad: inga inline blad-regler
+   ✓ blad runtime: .ovn-sheet + h2 renderade (144 celler)
+   ✓ drill andel-figur/rakna: 8/8 distinkta
+   ✓ drill andel-tallinje/begrepp: 8/8 distinkta
+   ✓ drill andel-hela/resonera: 8/8 distinkta
+   ✓ drill brak-blandad/rakna: 8/8 distinkta
+   ✓ drill brak-forlanga/rakna: 8/8 distinkta
+   ✓ drill brak-forkorta/rakna: 8/8 distinkta
+   ✓ drill brak-jmf-ordna/resonera: 8/8 distinkta
+   ✓ drill brak-jmf-lika/begrepp: 8/8 distinkta
+
+■ tiopotenser.html
+   ✓ föreläsning: ingen panel (ok — gäller bara sidor med fliken)
+   ✓ blad: kanon-css länkad
+   ✓ blad: inga inline blad-regler
+   ✓ blad runtime: .ovn-sheet + h2 renderade (84 celler)
+   ✓ drill tio-rakna/skriva: 8/8 distinkta
+   ✓ drill tio-rakna/evaluera: 8/8 distinkta
+   ✓ drill tio-rakna/rakna: 8/8 distinkta
+   ✓ drill tio-rakna/addsub: 8/8 distinkta
+   ✓ drill tio-rakna/losut: 8/8 distinkta
+
+■ TEST (ak8-k1-ram.html, färdiga test per delkapitel)
+   ✓ test dk5 "Addition och subtraktion, blad 1" (6 frågor, 24 delfrågor): alla noder, en fråga per generator
+   ✓ test dk2 "Multiplikation och division med 10, 100 och 1000" (2 frågor, 8 delfrågor): alla noder, en fråga per generator
+   ✓ test dk2 "Multiplicera och dividera med små tal" (4 frågor, 16 delfrågor): alla noder, en fråga per generator
+   ✓ test dk2 "Multiplicera och dividera med stora tal" (2 frågor, 8 delfrågor): alla noder, en fråga per generator
+   ✓ test dk2 "Multiplicera och dividera med stora och små tal" (3 frågor, 12 delfrågor): alla noder, en fråga per generator
+   ✓ test dk7 "Division, blad 1" (6 frågor, 18 delfrågor): alla noder, en fråga per generator, alla tal ∈ öva
+   ✓ test dk1 "Tiosystemet" (8 frågor, 27 delfrågor): alla noder, en fråga per generator
+   ✓ test dk1 "Räkna i positionssystemet" (6 frågor, 22 delfrågor): alla noder, en fråga per generator
+   ✓ test dk10 "Grundpotenser" (6 frågor, 23 delfrågor): alla noder, en fråga per generator
+   ✓ test dk11 "Kvadratrötter" (8 frågor, 31 delfrågor): alla noder, en fråga per generator, alla tal ∈ öva
+   ✓ test dk6 "Multiplikation, blad 1" (2 frågor, 8 delfrågor): alla noder, en fråga per generator, alla tal ∈ öva
+   ✓ test dk3 "Grunder" (2 frågor, 7 delfrågor): alla noder, en fråga per generator
+   ✓ test dk3 "Addition och subtraktion" (4 frågor, 15 delfrågor): alla noder, en fråga per generator
+   ✓ test dk3 "Multiplikation och division" (3 frågor, 12 delfrågor): alla noder, en fråga per generator
+   ✓ test dk8 "Potenser grund" (6 frågor, 22 delfrågor): alla noder, en fråga per generator
+   ✓ test dk8 "Multiplikation och division" (2 frågor, 8 delfrågor): alla noder, en fråga per generator
+   ✓ test dk8 "Prioriteringsregeln med potenser" (2 frågor, 8 delfrågor): alla noder, en fråga per generator
+   ✓ test dk4 "Grunder i bråk" (9 frågor, 34 delfrågor): alla noder, en fråga per generator
+   ✓ test dk9 "Tiopotenser" (6 frågor, 23 delfrågor): alla noder, en fråga per generator
+
+■ ak7/k3/d1-algebraiska-uttryck
+   ✓ föreläsning: panelen tom i källan
+   ✓ blad: kanon-css länkad (ak7-k1blad-kanon.css + ak7-delkapitel-kanon.css)
+   ✓ blad: inga nya page-only blad-regler inline
+   ~ SKULD blad: 4 kända inline-regler från css-flytten (.ovn-grupp-rubrik .ovn-in .ovn-ordna-in .ovn-foljd-in) — flyttas till kanon i egen order
+   ✓ föreläsning: monteras via registret ("ak7-k3-d1")
+   ✓ blad runtime: "Skriva uttryck" · ovn-sheet · 18 rutor
+   ✓ blad runtime: "Tolka uttryck" · ovn-sheet · 13 rutor
+   ✓ blad runtime: "Beräkna med uttryck" · ovn-sheet · 37 rutor
+   ✓ drill "Tolka uttryck" › Vad har personen köpt?: 6/6 distinkta
+   ✓ drill "Tolka uttryck" › Sätt in värdet: 6/6 distinkta
+   ✓ drill "Tolka uttryck" › Skriv ett eget uttryck: 6/6 distinkta
+   ✓ drill "Skriva uttryck" › Textuppgifter: 6/6 distinkta
+   ✓ drill "Skriva uttryck" › Geometriska figurer: 6/6 distinkta
+   ✓ drill "Skriva uttryck" › Sträckor: 6/6 distinkta
+   ✓ drill "Beräkna med uttryck" › hela drillen: 6/6 distinkta
+   ✓ test "Algebraiska uttryck · täcker 3 färdigheter" (7 frågor): alla noder, en fråga per generator
+
+■ ak7/k3/d1-algebraiska-uttryck-nyformat
+   ✓ hoppas: ingen DelkapitelSkal (sidan har en annan form, t.ex. plugg till prov)
+
+■ ak7/k3/d2-monster
+   ✓ föreläsning: panelen tom i källan
+   ✓ blad: kanon-css länkad (ak7-k1blad-kanon.css + ak7-delkapitel-kanon.css)
+   ✓ blad: inga nya page-only blad-regler inline
+   ~ SKULD blad: 4 kända inline-regler från css-flytten (.ovn-grupp-rubrik .ovn-in .ovn-ordna-in .ovn-foljd-in) — flyttas till kanon i egen order
+   ! varn föreläsning: nyckeln "ak7-k3-d2" saknas i registret (ytan blir ärligt tom ändå — lägg in den som [])
+   ✓ blad runtime: "Nivå 1" · ovn-sheet · 43 rutor
+   ✓ blad runtime: "Nivå 2" · ovn-sheet · 41 rutor
+   ✓ drillar: 4 dämpade kort (kommer) — leder inte in i tomrum
+   ✓ test: inget färdigt test för sidan
+
+■ ak7/k3/d2-monster-nyformat
+   ✓ hoppas: ingen DelkapitelSkal (sidan har en annan form, t.ex. plugg till prov)
+
+■ ak7/k3/d3-forenkla-uttryck
+   ✓ föreläsning: panelen tom i källan
+   ✓ blad: kanon-css länkad (ak7-k1blad-kanon.css + ak7-delkapitel-kanon.css)
+   ✓ blad: inga nya page-only blad-regler inline
+   ~ SKULD blad: 4 kända inline-regler från css-flytten (.ovn-grupp-rubrik .ovn-in .ovn-ordna-in .ovn-foljd-in) — flyttas till kanon i egen order
+   ✓ föreläsning: monteras via registret ("ak7-k3-d3")
+   ✓ blad runtime: "Blad A" · ovn-sheet · 19 rutor
+   ✓ blad runtime: "Blad B" · ovn-sheet · 20 rutor
+   ✓ blad runtime: "Blad C" · ovn-sheet · 35 rutor
+   ✓ drillar: 1 dämpade kort (kommer) — leder inte in i tomrum
+   ✓ drill "Förenkla uttryck" › En variabel: 6/6 distinkta
+   ✓ drill "Förenkla uttryck" › Två variabler: 6/6 distinkta
+   ✓ drill "Förenkla uttryck" › Figurens omkrets: 6/6 distinkta
+   ✓ drill "Förenkla uttryck" › Med division: 6/6 distinkta
+   ✗ FEL  test "Förenkla uttryck · täcker 1 färdighet": testet har 0 frågor (eleven ser "Ditt test – 0 frågor") — ingen testgenerator för alg-samla:rakna
+
+■ ak7/k3/d3-forenkla-uttryck-nyformat
+   ✓ hoppas: ingen DelkapitelSkal (sidan har en annan form, t.ex. plugg till prov)
+
+■ ak7/k3/d4-ekvationer
+   ✓ föreläsning: panelen tom i källan
+   ✓ blad: kanon-css länkad (ak7-k1blad-kanon.css + ak7-delkapitel-kanon.css)
+   ✓ blad: inga nya page-only blad-regler inline
+   ~ SKULD blad: 4 kända inline-regler från css-flytten (.ovn-grupp-rubrik .ovn-in .ovn-ordna-in .ovn-foljd-in) — flyttas till kanon i egen order
+   ✓ föreläsning: monteras via registret ("ak7-k3-d4")
+   ✓ blad runtime: "En operation" · eq-kort · 12 rutor
+   ✓ blad runtime: "Två operationer" · eq-kort · 12 rutor
+   ✓ blad runtime: "Variabel i båda leden" · eq-kort · 12 rutor
+   ✓ drillar: 2 dämpade kort (kommer) — leder inte in i tomrum
+   ✓ test: inget färdigt test för sidan
+
+■ ak7/k3/d5-problemlosning
+   ✓ föreläsning: panelen tom i källan
+   ✓ blad: kanon-css länkad (ak7-k1blad-kanon.css + ak7-delkapitel-kanon.css)
+   ✓ blad: inga nya page-only blad-regler inline
+   ~ SKULD blad: 4 kända inline-regler från css-flytten (.ovn-grupp-rubrik .ovn-in .ovn-ordna-in .ovn-foljd-in) — flyttas till kanon i egen order
+   ✓ föreläsning: monteras via registret ("ak7-k3-d5")
+   ✓ blad runtime: "Följa en instruktion" · prob-kort · 28 rutor
+   ✓ blad runtime: "Personer eller delar" · prob-kort · 60 rutor
+   ✓ blad runtime: "Tal som följer på varandra" · prob-kort · 50 rutor
+   ✓ blad runtime: "Vinklar" · prob-kort · 50 rutor
+   ✓ blad runtime: "Omkrets" · prob-kort · 41 rutor
+   ✓ drillar: 5 dämpade kort (kommer) — leder inte in i tomrum
+   ✓ test: inget färdigt test för sidan
+
+■ ak7/k3/d5-problemlosning-nyformat
+   ✓ hoppas: ingen DelkapitelSkal (sidan har en annan form, t.ex. plugg till prov)
+
+■ ak7/k3/d7-pluggtillprov
+   ✓ hoppas: ingen DelkapitelSkal (sidan har en annan form, t.ex. plugg till prov)
+
+■ ak8/k2/d1-algebraiska-uttryck
+   ✓ föreläsning: panelen tom i källan
+   ✓ blad: kanon-css länkad (ak7-k1blad-kanon.css + ak7-delkapitel-kanon.css)
+   ✓ blad: inga nya page-only blad-regler inline
+   ~ SKULD blad: 4 kända inline-regler från css-flytten (.ovn-grupp-rubrik .ovn-in .ovn-ordna-in .ovn-foljd-in) — flyttas till kanon i egen order
+   ! varn föreläsning: nyckeln "ak8-k2-d1" saknas i registret (ytan blir ärligt tom ändå — lägg in den som [])
+   ✓ blad runtime: "Tolka uttryck › Blad 1" · ovn-sheet · 8 rutor
+   ✓ blad runtime: "Tolka uttryck › Blad 2" · ovn-sheet · 5 rutor
+   ✓ blad runtime: "Skriva uttryck › Blad 1" · ovn-sheet · 5 rutor
+   ✓ blad runtime: "Skriva uttryck › Blad 2" · ovn-sheet · 9 rutor
+   ✓ blad runtime: "Skriva uttryck › Blad 3" · ovn-sheet · 10 rutor
+   ✓ blad runtime: "Beräkna med uttryck › Blad 1" · ovn-sheet · 18 rutor
+   ✓ blad runtime: "Beräkna med uttryck › Blad 2" · ovn-sheet · 16 rutor
+   ✓ blad runtime: "Förenkla uttryck › Blad 1" · ovn-sheet · 13 rutor
+   ✓ blad runtime: "Förenkla uttryck › Blad 2" · ovn-sheet · 14 rutor
+   ✓ blad runtime: "Förenkla uttryck › Blad 3" · ovn-sheet · 19 rutor
+   ✓ drillar: 1 dämpade kort (kommer) — leder inte in i tomrum
+   ✓ drill "Tolka uttryck" › Vad har personen köpt?: 6/6 distinkta
+   ✓ drill "Tolka uttryck" › Sätt in värdet: 6/6 distinkta
+   ✓ drill "Tolka uttryck" › Skriv ett eget uttryck: 6/6 distinkta
+   ✓ drill "Skriva uttryck" › Textuppgifter: 6/6 distinkta
+   ✓ drill "Skriva uttryck" › Geometriska figurer: 6/6 distinkta
+   ✓ drill "Skriva uttryck" › Sträckor: 6/6 distinkta
+   ✓ drill "Beräkna med uttryck" › hela drillen: 6/6 distinkta
+   ✓ drill "Förenkla uttryck" › En variabel: 6/6 distinkta
+   ✓ drill "Förenkla uttryck" › Två variabler: 6/6 distinkta
+   ✓ drill "Förenkla uttryck" › Figurens omkrets: 6/6 distinkta
+   ✓ drill "Förenkla uttryck" › Med division: 6/6 distinkta
+   ✗ FEL  test "Test 1 · en variabel · täcker 4 färdigheter": noder EJ täckta: alg-samla:rakna
+   ✗ FEL  test "Test 2 · två variabler · täcker 4 färdigheter": noder EJ täckta: alg-samla:rakna
+   ✗ FEL  test "Test 3 · sammansatta uttryck · täcker 4 färdigheter": noder EJ täckta: alg-samla:rakna
+
+■ ak8/k2/d3-parentes
+   ✓ föreläsning: panelen tom i källan
+   ✓ blad: kanon-css länkad (ak7-k1blad-kanon.css + ak7-delkapitel-kanon.css)
+   ✓ blad: inga nya page-only blad-regler inline
+   ~ SKULD blad: 4 kända inline-regler från css-flytten (.ovn-grupp-rubrik .ovn-in .ovn-ordna-in .ovn-foljd-in) — flyttas till kanon i egen order
+   ! varn föreläsning: nyckeln "ak8-k2-d3" saknas i registret (ytan blir ärligt tom ändå — lägg in den som [])
+   ✓ blad runtime: "Minus eller plus framför parentes › Nivå 1" · ovn-sheet · 65 rutor
+   ✓ blad runtime: "Minus eller plus framför parentes › Nivå 2" · ovn-sheet · 57 rutor
+   ✓ blad runtime: "Minus eller plus framför parentes › Nivå 3" · ovn-sheet · 32 rutor
+   ✓ blad runtime: "Multiplikation med parentes › Nivå 1" · ovn-sheet · 26 rutor
+   ✓ blad runtime: "Multiplikation med parentes › Nivå 2" · ovn-sheet · 24 rutor
+   ✓ blad runtime: "Multiplikation med parentes › Nivå 3" · ovn-sheet · 44 rutor
+   ✓ blad runtime: "Multiplikation med parentes › Fördjupning" · ovn-sheet · 30 rutor
+   ✓ drillar: 6 dämpade kort (kommer) — leder inte in i tomrum
+   ✓ test: inget färdigt test för sidan
+
+■ ak8/k2/d5-ekvationer-steg1
+   ✓ föreläsning: panelen tom i källan
+   ✓ blad: kanon-css länkad (ak7-k1blad-kanon.css + ak7-delkapitel-kanon.css)
+   ✓ blad: inga nya page-only blad-regler inline
+   ~ SKULD blad: 4 kända inline-regler från css-flytten (.ovn-grupp-rubrik .ovn-in .ovn-ordna-in .ovn-foljd-in) — flyttas till kanon i egen order
+   ! varn föreläsning: nyckeln "ak8-k2-d5" saknas i registret (ytan blir ärligt tom ändå — lägg in den som [])
+   ✓ blad runtime: "Nivå 1" · eq-kort · 18 rutor
+   ✓ blad runtime: "Nivå 2" · eq-kort · 18 rutor
+   ✓ blad runtime: "Nivå 3" · eq-kort · 26 rutor
+   ✓ drillar: 3 dämpade kort (kommer) — leder inte in i tomrum
+   ✓ test: inget färdigt test för sidan
+
+✗ GRIND RÖD — 4 fel · 16 varningar · 10 kända skulder

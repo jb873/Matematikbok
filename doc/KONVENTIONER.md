@@ -12,6 +12,8 @@ En konvention som bara finns som en kopia i en redan byggd fil ärvs inte. Näst
 
 Grindarna körs **en i taget** — parallell körning ger CDP-timeouts.
 
+**TUNGA GRINDAR, EN I TAGET, MED SPARAD LOGG (Joachim 2026-12-06).** De tunga grindarna (`delkapitel`, `notation`, `keypad`, `loggning`, `sidlist`) körs en i taget, aldrig samtidigt med varandra eller med andra sessioners servrar. Varje körning sparar hela utskriften i `verktyg/grindlogg/<grind>-<commit>.txt` (grindens namn utan "-grind", commit som sju tecken; en körning på en utcheckning av en äldre commit får den commitens namn), inte i Temp, så att ett avvikande utslag kan spåras. Ett utslag som avviker från HEAD körs alltid om ensamt innan det rapporteras som fel. Skälet: delkapitel-grinden gav 5 fel i en körning på 8 timmar, samtidigt med andra grindar och andra sessioners servrar. Ensam gav den 4 fel, samma som HEAD, och utskriften från den första körningen fanns inte kvar.
+
 Olänkade gamla sidor mäts inte av grindarna; de står kvar som arkiv tills de tas bort. Joachim 2026-11-26.
 
 **Kolumnen "Vad vaktar den" är ärlig.** Står det ett verktyg finns ett prov som fäller när regeln bryts. Står det `—` finns ingen mätning, och regeln bärs bara av att någon minns den. **En tom cell är en TODO, inte ett klartecken.** Den ska skava.
