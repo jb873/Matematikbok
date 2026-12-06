@@ -123,6 +123,19 @@ Varje punkt säger vad som brister, var det mättes och när.
   Årskurs {n}, Kapitel {n}, Åk {n}, Digitalt läromedel i matematik); `kapitel-lista.js`: Repetition; provets data:
   Taluppfattning. Elevtext-låset står på 1 711 nya mallar.
 
+## Kapitel 1 åk 7 i nytt format (Joachim 2026-12-06)
+
+- [ ] **Steg 1 levererat: `doc/k1-migrering-forslag.md` (kopia i Hämtade filer). Väntar på Joachims ja och på
+  besluten B1–B6** innan d1 flyttas som mall (steg 2):
+  - B1: metodträningen, där alla 72 löv har generatordrillar och ingen bank;
+  - B2: testen, som är provbyggartest;
+  - B3: blad som genereras (d8 Avrundning och Överslag, d2 Addition);
+  - B4: negativa tal och prioriteringsregeln, som redan finns i k3 i nytt format;
+  - B5: lövtaggar på bladen, där de flesta k1-blad inte loggar i dag;
+  - B6: blad med en enda typ och bladtitlar.
+- [ ] **Beställningar till en innehållschatt, per delkapitel**, står i förslaget under "Det som saknas". Ingen är
+  skickad.
+
 ## Sidorna
 
 - [x] **Talföljder med kommatecken på andra sidor — BESLUT (Joachim 2026-11-30): byggs om när sidan uppdateras, inte
