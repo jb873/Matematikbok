@@ -115,8 +115,10 @@ Varje punkt säger vad som brister, var det mättes och när.
   testet", rutan har 4,7 och är öppen, inget försök loggat. repprov-grind prövar raden i läget påbörjat. KONVENTIONER
   REPETITIONSPROV. Stängd.
 - [ ] **Elevtext: alla 1 711 ogodkända mallar i en fil, per sida (Joachim godkänner sida för sida).**
-  `elevtexter-att-godkanna.md` i Hämtade filer (2026-12-06): 86 rubriker, nyast först, med fil, rad och
-  `--uppdatera`-kommandot per fil. Låset är inte ändrat. Bland dem 10 nya mallar från samlingssidan: `repprov-samling.js`:
+  `elevtexter-att-godkanna.md` i Hämtade filer (2026-12-06): 86 rubriker, nyast först, med fil, rad och en
+  kryssruta "- [ ] Godkänd" per rubrik (inga kommandon i filen, Joachim 2026-12-06). Joachim kryssar och kommenterar;
+  på "godkänn elevtexterna" körs `verktyg/elevtext-lista.js --godkann`, kommentarerna förs in här som ändringar att
+  göra och en ny fil läggs i Hämtade filer (KONVENTIONER §4). Låset är inte ändrat. Bland dem 10 nya mallar från samlingssidan: `repprov-samling.js`:
   Repetition, ← Kapitel {n}, Starta, Fortsätt, Resultat, "Kan göras igen {tid}" och sidans ram (Matematikbok,
   Årskurs {n}, Kapitel {n}, Åk {n}, Digitalt läromedel i matematik); `kapitel-lista.js`: Repetition; provets data:
   Taluppfattning. Elevtext-låset står på 1 711 nya mallar.
