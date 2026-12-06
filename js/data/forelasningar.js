@@ -23,6 +23,15 @@
     'kvadratrotter': [],
     // SJUAN (order 2026-09-23): nycklar på formen 'ak7-kN-dM'. Tom lista = ärligt tom yta, ingen
     // prosa på sidan. k3/d1 bar en kvarglömd kopia som lovade filmer om NEGATIVA TAL — fel ämne.
+    // k1 Del 1 Positionssystem (kapitel 1 i nytt format, 2026-12-06): flyttade ordagrant ur blad-k1-d1.js.
+    'ak7-k1-d1': [
+      { id: 'QUrodq8ZHmM', titel: 'Begreppskunskap' },
+      { id: 'NsSyKd5ndAE', titel: 'Positionssystemet' },
+      { id: 'pq7sXrQpnPo', titel: 'Delbarhetsregler' },
+      { id: 'rNdzIREh0bc', titel: 'Primtalsfaktorisera med faktorträd' },
+      { id: 'sn23QGLVN2g', titel: 'Talföljder' },
+      { id: 'AVcsB9Tf7_k', titel: 'Räkna i positionssystemet' }
+    ],
     'ak7-k3-d1': [],
     'ak7-k3-d3': [],
     'ak7-k3-d4': [],

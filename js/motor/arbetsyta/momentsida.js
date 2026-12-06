@@ -100,7 +100,8 @@ var TRAD_SIDA = (function(){
 })();
 var AKTUELLT = null, METOD_SEK = null;   // momentet som visas och dess Metodträning-sektion
 function metodtraning(scen, data){
-  var harBank = !!(data && (data.kategorier || []).some(function(k){ return (k.lov || []).some(function(l){ return !!l.bank; }); }));
+  // Ett löv med drill (generatordrillen, tillfälligt undantag B1 för kapitel 1, Joachim 2026-12-06) räknas som klickbart.
+  var harBank = !!(data && (data.kategorier || []).some(function(k){ return (k.lov || []).some(function(l){ return !!(l.bank || l.drill); }); }));
   if(!harBank){ sektionKommer(scen, 'Metodträning'); METOD_SEK = null; return null; }
   var sek = sektion(scen, 'Metodträning', function(body){
     var trad = el('iframe', 'nf-trad'); trad.title = 'Metodträning';

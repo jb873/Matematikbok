@@ -45,7 +45,9 @@
   var D = null;
   try { D = window.frameElement && window.frameElement.__metod; } catch(e){}
   if(!D || !window.KartaMotor) return;
-  var AR = D.arskursRelevans || { ak7: 'mal' }, NODER = [];
+  var AR = D.arskursRelevans || { ak7: 'mal' }, NODER = [], DRILL = {};
+  // ELEVTEXT som fält: generatordrillens väg tillbaka (B1), samma ord som uppgiftssidans Tillbaka.
+  var TEXT = { tillbaka: { etikett: '← Tillbaka' }.etikett };
   NODER.push({ id: D.rot.id, namn: D.rot.namn, parent: null, niva: 'omrade', arskursRelevans: AR, roll: 'karna',
                formaga: null, generator: null, grupp: 'algebra', implemented: true });
   (D.kategorier || []).forEach(function(k){
@@ -56,6 +58,9 @@
       var n = { id: l.id, namn: l.namn, parent: k.id, niva: 'lovnod', arskursRelevans: AR, roll: l.roll || 'karna',
                 formaga: l.formaga || 'PROBLEM', generator: null, nod: l.nod };
       if(l.bank) n.bank = l.bank;   // utan bank: lövet står utan länk (kartans regel)
+      /* TILLFÄLLIGT UNDANTAG (KONVENTIONER METODTRÄNING, Joachim 2026-12-06, B1): ett löv utan bank med drill =
+         { sida, ko, formaga, maxniva } öppnar dagens generatordrill tills banken finns (kapitel 1). */
+      else if(l.drill){ n.generator = 'drill'; DRILL[l.id] = l.drill; }
       NODER.push(n);
     });
   });
@@ -103,6 +108,17 @@
   function lankar(){
     var r = returRel();
     Array.prototype.forEach.call(document.querySelectorAll('a.lov-lank[href]'), function(a){
+      // B1: ett löv med generatordrill → ramens drill (?ko=&formaga=, maxniva som förut) i hela fönstret, med
+      // ramens eget retur-kontrakt (retur = momentsidan med samma moment och Metodträning utfälld).
+      var dr = DRILL[a.getAttribute('data-nodid')];
+      if(dr){
+        var ra = null; try { ra = window.parent && window.parent.Momentsida && window.parent.Momentsida.returAdress(); } catch(e){}
+        var hd = ROT + dr.sida + '?ko=' + encodeURIComponent(dr.ko) + '&formaga=' + encodeURIComponent(dr.formaga)
+          + (dr.maxniva ? '&maxniva=' + dr.maxniva : '') + (ra ? '&retur=' + encodeURIComponent(ra) + '&retur_txt=' + encodeURIComponent(TEXT.tillbaka) : '');
+        if(a.href !== hd) a.setAttribute('href', hd);
+        if(a.target !== '_top') a.target = '_top';
+        return;
+      }
       var u; try { u = new URL(a.getAttribute('href'), location.href); } catch(e){ return; }
       var bank = u.searchParams.get('bank'); if(!bank) return;
       // ?lov=: lövets id följer med till drillen, som skriver det på varje försök (trädets färg, 2026-11-27).

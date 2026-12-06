@@ -1,117 +1,11 @@
-/* FAMILJ A · ARBETSSIDANS MOTOR — ak7-k1-d1-positionssystem.html
-   Byte-identiskt utbrutet (hela scriptet, logik orörd). Egen generation. */
-// ---- FLIKVÄXLING ----
-var tabRow = document.getElementById('tab-row');
-tabRow.querySelectorAll('.tab-btn').forEach(function(btn){
-  btn.addEventListener('click', function(){
-    var id = btn.dataset.tab;
-    tabRow.querySelectorAll('.tab-btn').forEach(function(b){
-      b.classList.toggle('is-active', b === btn);
-    });
-    document.querySelectorAll('.tab-panel').forEach(function(p){
-      p.classList.toggle('is-active', p.dataset.panel === id);
-    });
-    window.scrollTo({top:0, behavior:'smooth'});
-  });
-});
-
-// ---- FÖRELÄSNINGAR ----
-// id = YouTube-videons id. Tumnagel hämtas automatiskt från YouTube.
-var FORELASNINGAR = [
-  {id:'QUrodq8ZHmM', titel:'Begreppskunskap', tag:'Föreläsning'},
-  {id:'NsSyKd5ndAE', titel:'Positionssystemet', tag:'Föreläsning'},
-  {id:'pq7sXrQpnPo', titel:'Delbarhetsregler', tag:'Föreläsning'},
-  {id:'rNdzIREh0bc', titel:'Primtalsfaktorisera med faktorträd', tag:'Föreläsning'},
-  {id:'sn23QGLVN2g', titel:'Talföljder', tag:'Föreläsning'},
-  {id:'AVcsB9Tf7_k', titel:'Räkna i positionssystemet', tag:'Föreläsning'},
-];
-
-var lectureList = document.getElementById('lecture-list');
-var player = document.getElementById('lecture-player');
-var frame = document.getElementById('lecture-frame');
-var ytLink = document.getElementById('lecture-yt-link');
-var aktivKort = null;
-
-FORELASNINGAR.forEach(function(f){
-  var card = document.createElement('div');
-  card.className = 'lecture-card';
-  card.innerHTML =
-      '<div class="lecture-thumb">'
-        + '<div class="lecture-play"><span>▶</span></div>'
-      + '</div>'
-    + '<div class="lecture-meta">'
-      + '<div class="lecture-title">' + f.titel + '</div>'
-      + '<div class="lecture-tag">' + f.tag + '</div>'
-    + '</div>'
-    + '<div class="lecture-state" data-state>Spela film</div>';
-  card.addEventListener('click', function(){
-    if(aktivKort === card){
-      // klick på samma kort igen -> stäng
-      stopPlayer();
-      return;
-    }
-    if(aktivKort){
-      aktivKort.classList.remove('is-playing');
-      aktivKort.querySelector('[data-state]').textContent = 'Spela film';
-    }
-    aktivKort = card;
-    card.classList.add('is-playing');
-    card.querySelector('[data-state]').textContent = 'Spelas nu';
-    // origin/widget_referrer hjälper YouTube känna igen domänen och
-    // undvika "fel 153". location.origin är tomt vid file://-visning –
-    // då hoppar vi över parametern så inbäddningen inte bryts.
-    var origin = (location.origin && location.origin.indexOf('http') === 0)
-      ? '&origin=' + encodeURIComponent(location.origin)
-        + '&widget_referrer=' + encodeURIComponent(location.origin)
-      : '';
-    frame.innerHTML = '<iframe src="https://www.youtube.com/embed/' + f.id
-      + '?rel=0&playsinline=1&enablejsapi=1' + origin + '" title="' + f.titel
-      + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
-    ytLink.href = 'https://youtu.be/' + f.id;
-    player.classList.add('is-open');
-    // flytta spelaren direkt under det klickade kortet
-    card.insertAdjacentElement('afterend', player);
-    player.scrollIntoView({behavior:'smooth', block:'center'});
-  });
-  lectureList.appendChild(card);
-});
-
-if(FORELASNINGAR.length === 0){
-  lectureList.innerHTML = '<div class="placeholder-note" style="padding:24px;">'
-    + '<span class="pn-icon">📽️</span>'
-    + '<span>Föreläsningar om negativa tal läggs in här när länkarna är klara.</span>'
-  + '</div>';
-}
-
-function stopPlayer(){
-  if(aktivKort){
-    aktivKort.classList.remove('is-playing');
-    aktivKort.querySelector('[data-state]').textContent = 'Spela film';
-    aktivKort = null;
-  }
-  player.classList.remove('is-open');
-  frame.innerHTML = '';
-}
-
-// ============================================================
-// ÖVNINGSMOTOR – ligger i den delade kärnan blad-karna-b.js
-// (heltals-släkten; laddas FÖRE denna fil). Här finns bara bladets
-// egna generatorer och uppgiftsdata. Radtyper: se kärnan.
-// ============================================================
-// ============================================================
-// UPPGIFTSDATA – negativa tal
-// ============================================================
-
-// --- 1 · BEGREPP OCH FÖRSTÅELSE ---
-// ============================================================
-// ÖVNINGSBLAD – Algebraiska uttryck (kapitel 3, del 1)
-// ============================================================
-
-// --- SKRIVA UTTRYCK (platshållare – byggs härnäst) ---
-// --- SKRIVA UTTRYCK ---
-// ============================================================
-// ÖVNINGSBLAD – Positionssystem och talförståelse (kapitel 1, del 1)
-// ============================================================
+/* blad-k1-d1.js — UPPGIFTSDATAN för k1 Del 1 Positionssystem och talförståelse (åk 7): Tiosystemet A/B, Tals
+   egenskaper A/B, Storlek och ordning A (lättare) och B (svårare), Räkna i positionssystemet A/B. Ordagrant som förut.
+   DELAD 2026-12-06 (kapitel 1 i nytt format, d1 som mall; Joachim 2026-12-06, "flytta och dela"): filen var den gamla
+   sidans motor. Sidans egen kod (flikväxlingen, föreläsningslistan, byggena i #sheet-* och knapparna Stencil A/B med
+   80 %-låset) hörde till den gamla sidan och följde inte med; filmerna står nu i föreläsningsregistret
+   (js/data/forelasningar.js, 'ak7-k1-d1'). Kvar är bara datan, under samma namn (TIO_*, EGEN_*, STORLEK_*, POSRAK_*,
+   *_VARIANTER), som verktyg/test-tacker-ova.js och js/data/ova-koppling.js läser. Momenten och bladen i nytt format:
+   blad-k1-d1-moment.js. Radtyperna: bladkärnan blad-karna-b.js. Ingen nätväg. */
 
 // ---- TIOSYSTEMET: två varianter (Blad A / Blad B) ----
 var TIO_A = {
@@ -256,11 +150,6 @@ var TIO_B = {
   ]
 };
 
-// platshållare för övriga tre flikar
-function platshallare(namn){
-  return {titel:namn, intro:'Det här avsnittet byggs härnäst.',
-    grupper:[{rubrik:'Kommer snart', rader:[{typ:'ordtext', fraga:'Uppgifter läggs in här.', svar:'', accept:['']}]}]};
-}
 var EGEN_A = {
   titel:'Tals egenskaper – Blad A', stegvis:true,
   intro:'Träna på jämna och udda tal, delbarhet, primtal, sammansatta tal och faktorisering. Markera alla tal som stämmer, eller skriv svaret. Tryck sedan på Kontrollera.',
@@ -367,7 +256,6 @@ var EGEN_B = {
   ]
 };
 var EGEN_VARIANTER = { A:EGEN_A, B:EGEN_B };
-function byggEgenskaper(variant){ bygg_blad(document.getElementById('sheet-egenskaper'), EGEN_VARIANTER[variant] || EGEN_A); }
 // ---- STORLEK OCH ORDNING: två stenciler (A lättare, B svårare, B låses upp efter A) ----
 var STORLEK_A = {
   titel:'Storlek och ordning – Stencil A',
@@ -460,21 +348,6 @@ var STORLEK_B = {
   ]
 };
 
-// Stencil-låsning: B låses upp när A klarats till minst 80 %
-var STORLEK_LAST_UPP = false;
-STORLEK_A.onResultat = function(ratt, totalt){
-  if(!STORLEK_LAST_UPP && totalt>0 && (ratt/totalt) >= 0.8){
-    STORLEK_LAST_UPP = true;
-    var bB = document.getElementById('stencil-btn-B');
-    bB.disabled = false; bB.classList.remove('is-locked'); bB.textContent = 'Stencil B';
-    var info = document.getElementById('stencil-info');
-    info.textContent = 'Bra jobbat! Stencil B är upplåst.';
-    info.classList.add('klar');
-  }
-};
-function byggStorlek(stencil){
-  bygg_blad(document.getElementById('sheet-storlek'), stencil==='B' ? STORLEK_B : STORLEK_A);
-}
 var POSRAK_A = {
   titel:'Räkna i positionssystemet – Blad A', stegvis:true,
   intro:'Träna på huvudräkning med tiondelar och hundradelar, platsövergångar och tal som ligger mittemellan. Skriv decimaltal med komma. Tryck sedan på Kontrollera.',
@@ -599,37 +472,5 @@ var POSRAK_B = {
   ]
 };
 var POSRAK_VARIANTER = { A:POSRAK_A, B:POSRAK_B };
-function byggPosrak(variant){ bygg_blad(document.getElementById('sheet-positionsrakning'), POSRAK_VARIANTER[variant] || POSRAK_A); }
 
-// ============================================================
-// Bygg upp bladen
-// ============================================================
 var TIO_VARIANTER = { A:TIO_A, B:TIO_B };
-function byggTiosystemet(variant){
-  bygg_blad(document.getElementById('sheet-tiosystemet'), TIO_VARIANTER[variant] || TIO_A);
-}
-byggTiosystemet('A');
-byggEgenskaper('A');
-byggStorlek('A');
-byggPosrak('A');
-
-// variantväxling
-// Stencil-knappar (A/B med lås)
-document.querySelectorAll('[data-stencil]').forEach(function(btn){
-  btn.addEventListener('click', function(){
-    if(btn.disabled) return;
-    document.querySelectorAll('[data-stencil]').forEach(function(b){ b.classList.remove('is-active'); });
-    btn.classList.add('is-active');
-    byggStorlek(btn.dataset.stencil);
-  });
-});
-document.querySelectorAll('.variant-btn[data-sheet]').forEach(function(btn){
-  btn.addEventListener('click', function(){
-    document.querySelectorAll('.variant-btn[data-sheet="'+btn.dataset.sheet+'"]').forEach(function(b){ b.classList.remove('is-active'); });
-    btn.classList.add('is-active');
-    if(btn.dataset.sheet==='tiosystemet') byggTiosystemet(btn.dataset.variant);
-    if(btn.dataset.sheet==='egenskaper') byggEgenskaper(btn.dataset.variant);
-    if(btn.dataset.sheet==='positionsrakning') byggPosrak(btn.dataset.variant);
-  });
-});
-

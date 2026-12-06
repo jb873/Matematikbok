@@ -56,6 +56,20 @@ const UTAN_METOD = [
   { sida: 'ak7/k4/d3-pluggtillprov/index.html', bevis: 'utanTraning: true', skal: 'Plugg till prov har bara momentet med dokumenten' },
 ];
 
+/* TILLFÄLLIGT UNDANTAG B1 (KONVENTIONER METODTRÄNING, Joachim 2026-12-06): på kapitel 1:s momentsidor öppnar ett löv
+   utan bank dagens generatordrill i ramen (ak7-k1-ram.html?ko=…&formaga=…) tills banken finns. Beviset står i sidan
+   (den laddar delkapitlets momentfil); ett sådant löv godtas bara på de listade sidorna och bara som ?ko=&formaga= till
+   ramen (aldrig ?view=, provbyggaren eller färdiga test). Ett löv med bank mäts som förut. */
+const GENERATORDRILL = [
+  { sida: 'ak7/k1/d1-positionssystem/index.html', bevis: 'blad-k1-d1-moment.js', ram: 'ak7-k1-ram.html' },
+];
+function arGeneratordrill(sida, href){
+  const g = GENERATORDRILL.filter(x => x.sida === sida)[0]; if(!g) return false;
+  let u; try { u = new URL(href); } catch(e){ return false; }
+  return decodeURIComponent(u.pathname).endsWith('/' + g.ram) && !!u.searchParams.get('ko') && !!u.searchParams.get('formaga')
+    && !u.searchParams.get('view') && !u.searchParams.get('bank');
+}
+
 // FÖRE sidans skript: konsolfel samlas; ev. injicerat fel. Lagringen töms bara i toppfönstret.
 const PRE = `(function(){
   window.__fel = [];
@@ -202,7 +216,7 @@ SIDOR.forEach(sida => {
     if(m.trad === 'kommer') return;                       // "Kommer senare": inget träd att mäta (godtas)
     if(m.trad !== 'ok') brott.push('TRÄD: ' + m.namn + ' — ' + m.trad);
     else if(!m.lov) brott.push('TRÄD: ' + m.namn + ' — inga klickbara löv');
-    m.lovLankar.forEach(h => { let q; try { q = new URL(h).searchParams.get('bank'); } catch(e){} if(!q) brott.push('TRÄD: ' + m.namn + ' — ett löv öppnar inte en författad bank: ' + h); });
+    m.lovLankar.forEach(h => { let q; try { q = new URL(h).searchParams.get('bank'); } catch(e){} if(!q && !arGeneratordrill(sida, h)) brott.push('TRÄD: ' + m.namn + ' — ett löv öppnar inte en författad bank: ' + h); });
     if(m.klick){
       if(!m.klick.navApi) brott.push('KLICK: webbläsaren saknar Navigation API — klicket kan inte mätas');
       else if(m.klick.ruta || m.klick.rutanBytt) brott.push('KLICK: ' + m.namn + ' — "' + m.klick.lov + '" laddar något i trädets ruta (' + (m.klick.ruta || 'rutan bytte sida') + ')');
@@ -221,7 +235,9 @@ SIDOR.forEach(sida => {
     });
   }
   const sedda = {};
-  u.lankar.forEach(l => { const g = arGammal(l.href); const n = l.href + '|' + g; if(g && !sedda[n]){ sedda[n] = 1; brott.push('GAMMAL: ' + l.var + ' — "' + l.text + '" → ' + g); } });
+  const gd = GENERATORDRILL.filter(x => x.sida === sida)[0];
+  if(gd && fs.readFileSync(path.join(ROOT, sida), 'utf8').indexOf(gd.bevis) < 0) brott.push('UNDANTAG B1: sidan laddar inte ' + gd.bevis);
+  u.lankar.forEach(l => { const g = arGeneratordrill(sida, l.href) ? null : arGammal(l.href); const n = l.href + '|' + g; if(g && !sedda[n]){ sedda[n] = 1; brott.push('GAMMAL: ' + l.var + ' — "' + l.text + '" → ' + g); } });
   if(u.fel && u.fel.length) brott.push('JS-FEL: ' + u.fel.join(' | '));
   const lovSum = u.moment.map(m => m.namn.replace(/^\S*\d(?=\D)/, '') + ' ' + (m.utan ? 'utan Metodträning (undantag: ' + utan.skal + ')' : m.trad === 'kommer' ? 'Metodträning: Kommer senare' : m.lov + ' löv')).join(', ');
   const testSum = utan ? 'ingen Test-rad' : Array.isArray(u.test) ? u.test.length + ' test' : 'Test: Kommer senare';

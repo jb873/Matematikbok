@@ -125,14 +125,36 @@ Varje punkt säger vad som brister, var det mättes och när.
 
 ## Kapitel 1 åk 7 i nytt format (Joachim 2026-12-06)
 
-- [ ] **Steg 1 levererat: `doc/k1-migrering-forslag.md` (kopia i Hämtade filer). Väntar på Joachims ja och på
-  besluten B1–B6** innan d1 flyttas som mall (steg 2):
-  - B1: metodträningen, där alla 72 löv har generatordrillar och ingen bank;
-  - B2: testen, som är provbyggartest;
-  - B3: blad som genereras (d8 Avrundning och Överslag, d2 Addition);
-  - B4: negativa tal och prioriteringsregeln, som redan finns i k3 i nytt format;
-  - B5: lövtaggar på bladen, där de flesta k1-blad inte loggar i dag;
-  - B6: blad med en enda typ och bladtitlar.
+- [x] **Steg 1, förslaget `doc/k1-migrering-forslag.md`: besluten B1–B6 tagna (Joachim 2026-12-06)**, inskrivna i
+  KONVENTIONER (stycket "KAPITEL 1 I NYTT FORMAT" under TEST och undantaget under METODTRÄNING).
+- [x] **Steg 2, d1 Positionssystem som mall: flyttad 2026-12-06.** Momentsidan står på den gamla adressen
+  (`ak7/k1/d1-positionssystem/`); uppgiftssidan är `uppgift.html` bredvid. Fyra moment (Tiosystemet, Storlek och
+  ordning, Räkna i positionssystemet, Tals egenskaper), uppgifterna ordagrant. Nästa delkapitel flyttas på Joachims
+  order.
+- [ ] **B6, mellanläge:** blad med en enda uppgiftstyp flyttas ordagrant, utan titel. De ska bli metodträningens
+  banker när blandade blad enligt stegringen är skrivna.
+- [ ] **B3: d2 Addition och d8 Avrundning och Överslag flyttas sist**, först när deras blad är skrivna (inget fryses
+  ur en generator). Den gamla sidan gäller för dem tills dess.
+- [ ] **B1, tillfälligt undantag:** varje löv utan bank öppnar dagens generatordrill (d1: 19 löv). Löven får ingen
+  färg av drillen, eftersom drillens försök inte bär något lov-fält; trädet står rött ("inga försök") tills banken
+  finns.
+- [ ] **B2: Test står som "Kommer senare"** tills "<momentet>, Test 1" är författat. Repetitionsprovet Taluppfattning
+  täcker kapitlet under tiden.
+- [ ] **B5: lövtaggningen för d1 ligger i Hämtade filer (`k1-lovtaggning.md`), väntar på Joachims godkännande.** d1:s
+  blad loggar inget förrän dess. Tre rader är märkta osäker (Räkna i positionssystemet grupp 4 och 7, Tals egenskaper
+  grupp 5).
+- [ ] **d1, introtexten på Storlek och ordning Blad 1** säger "Klara minst 80 % för att låsa upp Stencil B." Det är
+  inte sant längre: Blad 2 är öppet (§3). Förslag till ny lydelse (meningen stryks): "Träna på tiohopp, tallinjer,
+  tiondelar och talföljder. Skriv decimaltal med komma. Tryck sedan på Kontrollera." Väntar på Joachim.
+- [ ] **d1, talföljdsrutan klipper facit.** Talföljderna har ritats utan kommatecken sedan flytten (rad.tabb, KONVENTIONER
+  §3), och facit visas då med tusentalen åtskilda ("1 000", 47 px i en ruta som ger 44). Smalruta-svepets mätning
+  2026-12-06: den gamla sidan klippte 12 (ovn-foljd-in 10, "10015"; ovn-in 2, "1999,999"); uppgiftssidorna klipper
+  48 (ovn-foljd-in 44, ovn-in 4). Rutan är kärnans fasta 60 px (`karna-b-talfoljd.css`), samma på Mönster. Förslag:
+  låt talföljdsrutan växa med innehållet, som ordningsrutan. Det är en kärnändring som syns på Mönster, och väntar
+  därför på Joachim.
+- [ ] **Svepen mäter inte uppgiftssidorna i nytt format.** `verktyg/sidor.js` `blad()` öppnar delkapitlens index.html.
+  Sedan flytten är d1:s index.html en momentsida utan rutor, så smalruta- och brytningssvepen mäter inte längre d1:s
+  blad (samma som k3:s uppgiftssidor). Mätningen ovan gjordes med en kopia av svepet med d1:s sex uppgiftsadresser.
 - [ ] **Beställningar till en innehållschatt, per delkapitel**, står i förslaget under "Det som saknas". Ingen är
   skickad.
 
@@ -175,7 +197,8 @@ Varje punkt säger vad som brister, var det mättes och när.
 - [ ] **4 brott i k1 d1.** Brytningsgrinden, K-K RITAT STRECK I STÄLLET FÖR RUTA, på `ak7/k1/d1-positionssystem`,
   Tals egenskaper Blad A c och d ("45 = ___ · ___ · 5 (skriv båda)", "90 = 2 · ___ · ___ · 5 (skriv båda)") och Blad B
   c och d ("63 = ___ · ___ · 7", "150 = 2 · 3 · ___ · ___"): likheten pekar på strecken, men rutan står efter
-  meningen. Mätt 2026-11-26.
+  meningen. Mätt 2026-11-26. Sedan flytten 2026-12-06 står raderna ordagrant på `uppgift.html?moment=egen&blad=1A`
+  och `1B`, som brytningsgrinden inte öppnar (se "Svepen mäter inte uppgiftssidorna i nytt format").
 
 ## Procent åk 8 (2026-12-04)
 
