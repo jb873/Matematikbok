@@ -162,8 +162,10 @@ function svarBrakHTML(svar){
 }
 
 function bladHTML(blad){
+  /* BLAD UTAN TITEL (blad.utanTitel, TILLÄGG nattens order punkt 5, Joachim 2026-12-07): bladen i det nya formatet
+     har ingen titel (KONVENTIONER). Utan fältet som förut — åttans sidor sätter det inte. */
   var html = '<div class="ovn-sheet">'
-    + '<h2>' + blad.titel + '</h2>'
+    + (blad.utanTitel ? '' : '<h2>' + blad.titel + '</h2>')
     + (blad.intro ? '<p class="ovn-intro">' + blad.intro + '</p>' : '');
 
   if(blad.tvaNivaer){
@@ -190,7 +192,11 @@ function bladHTML(blad){
   function lbl(bok){ return bok ? '<span class="ovn-label">' + bok + ')</span>' : ''; }
   blad.grupper.forEach(function(grupp, gi){
     // data-mellanled: kravet står i DATAN, inte i rubriktexten (se mellanled-grind).
-    html += '<div class="ovn-grupp"' + (grupp.mellanled ? ' data-mellanled="' + grupp.mellanled + '"' : '') + '>';
+    /* LOGGNINGEN (grupp.logg / rad.logg, TILLÄGG nattens order punkt 5): som bladkärnan b — data-logg på gruppen, eller
+       på raden när deluppgifterna har var sitt löv. Rättningen loggar en besvarad ruta på närmaste data-logg. Utan
+       fälten loggas ingenting (åttans sidor). */
+    html += '<div class="ovn-grupp"' + (grupp.logg ? ' data-logg="' + grupp.logg + '"' : '')
+      + (grupp.mellanled ? ' data-mellanled="' + grupp.mellanled + '"' : '') + '>';
     html += '<div class="ovn-grupp-rubrik">' + (gi+1) + '. ' + grupp.rubrik + '</div>';
     var radNummer = 0;
     /* K-A: en deluppgift får ingen bokstav. Bokstaven skiljer deluppgifter åt, och har gruppen
@@ -199,6 +205,13 @@ function bladHTML(blad){
       return r.typ !== 'figur' && r.typ !== 'svgfigur' && r.typ !== 'bild';
     }).length;
     grupp.rader.forEach(function(rad){
+      var _radStart = html.length;
+      ritaRad(rad);
+      // radens egen nod: på radens yttersta element (alla radtyper börjar med "<div ")
+      if(rad.logg && html.slice(_radStart, _radStart + 5) === '<div ')
+        html = html.slice(0, _radStart) + '<div data-logg="' + rad.logg + '" ' + html.slice(_radStart + 5);
+    });
+    function ritaRad(rad){
       radNummer++;
       var bokstav = _delar <= 1 ? '' : String.fromCharCode(96 + radNummer);
 
@@ -325,7 +338,7 @@ function bladHTML(blad){
         if(bitar[1] !== undefined) html += '<span class="ovn-text ovn-num">' + bitar[1] + '</span>';
       }
       html += '</div>';
-    });
+    }
     html += '</div>';
   });
 
@@ -403,6 +416,15 @@ function bygg_blad(rotEl, blad){
     return m;
   }
 
+  /* LOGGNINGEN (TILLÄGG nattens order punkt 5, som bladkärnan b): en besvarad svarsruta loggas som försök på närmaste
+     data-logg (raden först, gruppen sedan), i k1-storen. Första försöket per ruta (AK8_UI.loggaForstaForsoket).
+     Enhetsrutan och förlängningens hundradelsled är steg i samma uppgift — svarsrutan bär loggen. Utan data-logg
+     loggas ingenting (åttans sidor). */
+  function logga(inp, ok){
+    var el = inp && inp.closest('[data-logg]');
+    if(el && window.AK8_UI && AK8_UI.loggaForstaForsoket) AK8_UI.loggaForstaForsoket(inp, window.Mastery, el.getAttribute('data-logg'), ok);
+  }
+
   rotEl.querySelector('[data-action="kontroll"]').addEventListener('click', function(){
     var ratt = 0, totalt = 0;
 
@@ -421,6 +443,7 @@ function bygg_blad(rotEl, blad){
       }
       else ok = jamforTal(inp.value, parseFloat(inp.dataset.svar));
       totalt++;
+      if(!inp.dataset.enhet) logga(inp, ok);
       var mk = marker(ok);
       if(ok){ inp.classList.add('correct','just-checked'); ratt++; inp.insertAdjacentElement('afterend', mk); }
       else {
@@ -462,6 +485,7 @@ function bygg_blad(rotEl, blad){
         // blandad form: heltal + bråk
         ok = lika(helIn, cH) && lika(tIn, cT) && lika(nIn, cN);
       }
+      logga(nIn || helIn, ok);   // EN evidens per bråksvar
       var mk = marker(ok);
       var ankare = row.querySelector('.brak-svar');
       if(ok){
@@ -495,6 +519,7 @@ function bygg_blad(rotEl, blad){
       if(decIn) totalt++;
       if(decIn && String(decIn.value).trim() !== ''){
         var decOk = jamforTal(decIn.value, cDec);
+        logga(decIn, decOk);
         if(decOk){ ratt++; decIn.classList.add('correct','just-checked'); decIn.insertAdjacentElement('afterend', marker(true)); }
         else {
           decIn.classList.add('wrong','just-checked');
@@ -509,6 +534,7 @@ function bygg_blad(rotEl, blad){
       if(boxar2.length){
         totalt++;
         var brakOk = lika(helIn, cH) && lika(tIn, cT) && lika(nIn, cN);
+        if(boxar2.some(function(b){ return String(b.value).trim() !== ''; })) logga(nIn || helIn, brakOk);
         var ankare2 = row.querySelector('.brak-svar');
         if(brakOk){ ratt++; boxar2.forEach(function(b){ b.classList.add('correct','just-checked'); }); ankare2.insertAdjacentElement('afterend', marker(true)); }
         else {
@@ -545,6 +571,7 @@ function bygg_blad(rotEl, blad){
       if(decIn) totalt++;
       if(decIn && String(decIn.value).trim() !== ''){
         var decOk = jamforTal(decIn.value, cDec);
+        logga(decIn, decOk);   // svarsrutan bär loggen (hundradelsledet är ett steg)
         if(decOk){ ratt++; decIn.classList.add('correct','just-checked'); decIn.insertAdjacentElement('afterend', marker(true)); }
         else {
           decIn.classList.add('wrong','just-checked');
@@ -571,6 +598,8 @@ function bygg_blad(rotEl, blad){
       sam.classList.add('delvis');
       sam.textContent = 'Du fick ' + ratt + ' av ' + totalt + ' rätt. Titta på de rödmarkerade rutorna och försök igen.';
     }
+    // Valfri callback (TILLÄGG nattens order punkt 5, som bladkärnan b): uppgiftssidans spärr (NivaRad).
+    if(typeof blad.onResultat === 'function') blad.onResultat(ratt, totalt);
 
     // Nivå 1 -> nivå 2 låses upp vid högst 2 fel
     /* Nästa steg låses upp vid högst två fel. Generaliserat från "nivå 1 → nivå 2" till

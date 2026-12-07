@@ -160,6 +160,9 @@ Varje punkt säger vad som brister, var det mättes och när.
   division med negativa tal, märkt F i åk 7 (Blad 1–4), i A och B ur `doc/innehall/k1-d3-negativa-tal.md` (v2;
   `blad-k1-d3-moment.js`). Reglerna som metodrubriker i den sorterade starten, decimalgruppen på `neg-rakna:multdiv`.
   `blad-k1-d3.js` laddas inte längre av sidorna och står kvar.
+  **d4: stängt 2026-12-08** (nattens order punkt 5): Moment 1 Bråkform och decimalform och Moment 2 Tiondelar och
+  hundradelar med Blad 1–4 i A och B ur `doc/innehall/k1-d4-brak-decimal.md` (`blad-k1-d4-moment.js`). Grundbladet
+  delat på Blad 1A (nivå 1) och 2A (nivå 2). `blad-k1d4.js` laddas inte längre av sidorna och står kvar.
 - [ ] **B3: d2 Addition och d8 Avrundning och Överslag flyttas sist**, först när deras blad är skrivna (inget fryses
   ur en generator). Den gamla sidan gäller för dem tills dess. **d2: stängt 2026-12-07** (nattens order punkt 3): de
   genererade bladen är ersatta av skrivna blad, Moment 1–4 (Addition och subtraktion, Multiplikation, Division,
@@ -174,6 +177,40 @@ Varje punkt säger vad som brister, var det mättes och när.
   drillen. Momentsida-grindens `GENERATORDRILL` godtar länken. **d2 (2026-12-07, nattens order punkt 3):** Dela upp
   i faktorer (`mult-metoder:faktorer`) har bank (`blad-k1-d2-metod.js`, källan `k1d2`, 8 uppgifter och nya tal efter
   filens talregler); de andra 36 löven öppnar generatordrillen som förut (trädet byggs ur taxonomins `visning`).
+  **d4: stängt 2026-12-08** (nattens order punkt 5): alla fyra löven (`bd-vaxla:rakna`, `bd-tillbrak:rakna`,
+  `bd-hundra:rakna`, `bd-forlang:rakna`) har bank (`blad-k1-d4-metod.js`, källan `k1d4`, 8 uppgifter och nya tal
+  efter filens talregler).
+- [ ] **d4 ritas med den äldre bråkkärnan (`blad-karna.js`), inte bladkärnan b** (nattens order punkt 5, 2026-12-08).
+  Ordern bad först pröva bladkärnan b med befintliga delar. Den bär bråk → decimal, decimal → bråk i enklaste form och
+  "▢/5 = 0,4" (spegelvänt), men saknar två format som bladen har: **blandad form som svar** ("2,5 = 2 1/2", "7/4 = 1,75
+  = 1 3/4") och **ett bråk med given nämnare i en kedja** ("9/60 = ▢/100 = ▢", "0,4 = ▢/5"); procentens formruta för
+  hundradelar har två tomma rutor, så nämnaren 100 står inte. Bråkkärnan har alla format i filens avsnitt 0.
+  **Tillägg i `blad-karna.js`**, som åttans nio sidor inte sätter (de ritas som förut): `blad.utanTitel` (ingen
+  rubrik), `grupp.logg`/`rad.logg` (loggning i k1-storen, en evidens per svar; enhetsrutan och hundradelsledet
+  loggar inte) och `blad.onResultat` (NivaRad). Uppgiftssidan och drillen visar EN delad knappsats
+  (`#ovn-keypad-shared`) i stället för bladets egen. **De strukna typerna** (flerval, teckenruta, ordna, tallinje,
+  sant/falskt) blir inte möjliga i bråkkärnan. I bladkärnan b finns alla fem; där behövs två nya delar: en formruta
+  för blandad form och ett bråk med given nämnare i formkedjan. Fråga till Joachim: ska d4 flyttas till bladkärnan b
+  med de två delarna, så att typerna kan komma tillbaka?
+- [ ] **d4: de blandade uppgifterna står utan rubrik** (Moment 1 Blad 1 uppgift 3 och Blad 2 uppgift 4, bara "3." och
+  "4."): ordern strök introts mening som rubrik. Moment 2 Blad 2 uppgift 4 behåller sin egen rubrik ("Skriv
+  decimaltalet i bråkform och förläng bråket till hundradelar"), som inte är introts mening.
+- [ ] **d4: bråkkärnans enhetsruta jämför ordagrant** (m, kg, h, dl, km): "timmar" för h eller "meter" för m godtas
+  inte. Bladkärnan b har en synonymtabell (`jamforEnhet`). Inte ändrat.
+- [ ] **d4: teorikortet** (tallinjen med bråk och decimaltal på den gamla sidan) visas inte längre. Momentsidan länkar
+  procentens stöddokument "Byta form" som första rad under Uppgifter i båda momenten (ordern: inget nytt
+  stöddokument); Tillbaka leder till d4.
+- [ ] **d4: elevernas resultat.** Den gamla sidan loggade inga försök och hade bara nycklarna `k1d4_besokt_*`,
+  `k1d4_klar_*`, `k1d4_niva_*` och `k1d4_naddNiva2_*` (nivå 2 på Bråk ↔ decimal och Tiondelar & hundradelar). De nya
+  bladen använder NivaRad med prefixet `k1d4` (`k1d4_naddNiva<n>_brakdec|hundra`); Blad 1 och 2 är alltid öppna, så
+  ingen nivå går förlorad. De gamla nycklarna står kvar orörda.
+- [ ] **Ny elevtext i d4 (2026-12-08), väntar på godkännande i elevtextlistan:** bladens rubriker och lästal ur
+  filen, metodträningens namn (Bråk → decimal, Decimal → bråk, Tiondelar och hundradelar, Förläng till hundradelar)
+  och bankernas rubriker (bladens rubrik för samma typ, eftersom filen bara har uppgiften).
+- [ ] **d4: de tunga grindarna** (loggningsgrinden, smalruta-svepet och momentsida-grinden på d4) körs efter
+  grindkedjan, en i taget; resultatet står i morgonrapporten. Röken: 16 blad × 2 storlekar gröna (facit rätt överallt,
+  fel svar underkänns, loggade rutor = nya försök, ingen överfyllnad), de fyra drillarna (bank + nya tal) och
+  stödlänken.
 - [ ] **`mult-begrepp:metod` "Faktorträd"** har inget delkapitel och gör samma sak som `primtal:metod`; ingen bank.
   Innehållschattens förslag (2026-12-07): dölj lövet. Lövet står inte i d1:s träd. Fråga till Joachim: dölja det i
   kartan och kunskapsläget?

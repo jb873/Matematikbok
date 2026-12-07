@@ -46,6 +46,8 @@
     ],
     // k1 Del 3 Negativa tal (nattens order punkt 4, 2026-12-07): inga filmer i dag.
     'ak7-k1-d3': [],
+    // k1 Del 4 Bråkform och decimalform (nattens order punkt 5, 2026-12-07): inga filmer i dag.
+    'ak7-k1-d4': [],
     'ak7-k3-d1': [],
     'ak7-k3-d3': [],
     'ak7-k3-d4': [],

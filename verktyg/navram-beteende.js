@@ -279,7 +279,7 @@ const MASTE_HA_RAM = [
   // ak7/k1/d1-positionssystem: i nytt format sedan 2026-12-06 (momentsida-grind och uppgift-grind mäter den).
   // ak7/k1/d2-fyraraknesatt: likaså sedan 2026-12-07 (nattens order punkt 3).
   // ak7/k1/d3-negativa-tal: likaså sedan 2026-12-07 (nattens order punkt 4).
-  'ak7/k1/d4-brak-decimal',
+  // ak7/k1/d4-brak-decimal: likaså sedan 2026-12-08 (nattens order punkt 5).
   'ak7/k1/d5-tiopotenser', 'ak7/k1/d6-multiplikation', 'ak7/k1/d7-division', 'ak7/k1/d8-avrundning',
   'ak7/k1/d10-pluggtillprov', 'ak8/k2/d1-algebraiska-uttryck', 'ak8/k2/d3-parentes',
   'ak7/k2/d2-byta-form', 'ak7/k2/d3-forlanga-forkorta', 'ak7/k2/d4-jamfora-brak', 'ak7/k2/d5-addsub-brak', 'ak7/k2/d6-multiplikation-brak', 'ak7/k2/d7-division-brak', 'ak7/k2/d1-andel-antal'   // bråk-migreringen 2026-10-09
