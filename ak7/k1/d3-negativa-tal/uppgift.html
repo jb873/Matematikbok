@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matematik · Taluppfattning · Negativa tal</title>
+<!-- UPPGIFTSSIDAN för k1 Del 3 Negativa tal i det nya formatet (doc/KONVENTIONER.md "Uppgiftssidan (arbetsytan)"; d1
+     som mall). Ett blad per sida, Blad A/B som växel: ?moment=negativa|multdiv&blad=1A … Moment 1 med Blad 1–5 och
+     Moment 2 med Blad 1–4 i A och B (nattens order punkt 4, Joachim 2026-12-07): blad-k1-d3-moment.js, ordagrant ur
+     doc/innehall/k1-d3-negativa-tal.md. Bladet ritas av bladkärnan (blad-karna-b.js). Spärren: NivaRad (§3).
+     Skalet: js/motor/arbetsyta/. -->
+<link rel="stylesheet" href="../../../fonts/fonts.css?v=d5d13317">
+<link rel="stylesheet" href="../../../js/motor/blad/ak7-delkapitel-kanon.css?v=3ed76829">
+<link rel="stylesheet" href="../../../js/motor/blad/ak7-k1blad-kanon.css?v=05a871f6">
+<link rel="stylesheet" href="../../../js/motor/blad/karna-b-grund.css?v=2787c6b3">
+<link rel="stylesheet" href="../../../js/motor/blad/karna-b-talfoljd.css?v=106d0a89">
+<link rel="stylesheet" href="../../../js/motor/blad/karna-b-ordna.css?v=c1db8b4f">
+<link rel="stylesheet" href="../../../js/motor/blad/tecken.css?v=1d1f4add">
+<link rel="stylesheet" href="../../../js/motor/keypad.css?v=854b92c9">
+<link rel="stylesheet" href="../../../js/motor/arbetsyta/arbetsyta.css?v=c44f5219">
+<style>
+:root{
+  --ink:#12110f; --ink-soft:#3d3630; --ink-faint:#7a6e65;
+  --paper:#f6f1e8; --paper-lt:#faf7f1; --paper-dk:#ede6d6;
+  --navy:#0f1e2e; --navy-mid:#1a3045;
+  --gold:#9a7228; --gold-lt:#c49a40;
+  --blue:#1b4b8a; --blue-lt:#2560a8;
+  --green:#2d6a4f;
+  --serif:'Cormorant Garamond', Georgia, serif;
+  --cinzel:'Cinzel', 'Times New Roman', serif;
+  --body:'Source Serif 4', Georgia, serif;
+  --c-rakna:#16a34a;
+  --success:#16a34a; --success-bg:#dcfce7;
+  --error:#dc2626;   --error-bg:#fee2e2;
+  --bg-warm:#f3ecdd;
+  --mono:'Source Serif 4',Georgia,serif;
+  --rod:#b23b2e; --rod-lt:#c0392b;
+  --las:#9a9388;
+}
+/* Skalets formgivning (arbetsytan): arbetsyta.css. Bladkärnans: karna-b-grund.css + typfilerna. */
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="nav-brand">Matematik<span class="nav-sep">·</span><span>Åk 7</span></div>
+  <div class="nav-crumbs">
+    <a href="../../../index.html">Matematikbok</a>
+    <span class="crumb-sep">›</span>
+    <a href="../../../ak7.html">Årskurs 7</a>
+    <span class="crumb-sep">›</span>
+    <a href="../../../ak7-k1.html">Kapitel 1</a>
+    <span class="crumb-sep">›</span>
+    <a href="index.html">Negativa tal</a>
+  </div>
+</nav>
+
+<div class="nf-topp"><a class="nf-tillbaka" id="nf-tillbaka" href="index.html">← Tillbaka</a></div>
+<main class="nf-yta" id="nf-yta">
+  <!-- Blad A/B som växel (kanonens bladnavigering) + "Föreläsning"; filmen fälls ut överst, under raden. -->
+  <div class="nf-verktyg" id="nf-verktyg">
+    <div class="blad-nav" id="nf-bladnav" role="tablist" aria-label="Bladets varianter"></div>
+    <button type="button" class="blad-nav-btn nf-genomgang" id="nf-genomgang" aria-expanded="false" hidden>Föreläsning</button>
+  </div>
+  <section class="nf-film" id="nf-film" hidden></section>
+</main>
+
+<footer>
+  <div>Digitalt läromedel i matematik</div>
+  <span>Negativa tal</span>
+</footer>
+
+<!-- MASTERY (k1-storen). Varje grupp — i de blandade uppgifterna varje rad — loggar på sitt löv (källans lövtaggar ‹…›). -->
+<script src="../../../js/mastery-karna.js?v=9bb61aab"></script>
+<script src="../../../js/mastery.js?v=cbd38426"></script>
+<!-- MOTOR: bladkärnan och dess UI -->
+<script src="../../../js/motor/blad/ak8-blad-ui.js?v=afb1c451"></script>
+<script src="../../../js/motor/blad/blad-karna-b.js?v=b065c226"></script>
+<script src="../../../js/motor/blad/blad-k1-d3-moment.js?v=53d57b2d"></script>
+<script src="../../../js/motor/blad/nivarad.js?v=c84c8bdb"></script>
+<script src="../../../js/data/forelasningar.js?v=1a143185"></script>
+<script src="../../../js/motor/arbetsyta/arbetsyta.js?v=86fe90de"></script>
+
+<script>
+/* ── VAD SOM VISAS: ?moment=<id>&blad=<nr><variant>, t.ex. ?moment=multdiv&blad=2A. Utan moment: Negativa tal.
+   Bladen kommer ur datafilen; sidan väljer bara vilket. Skalet (Arbetsyta) bär Tillbaka, växeln, Föreläsning och
+   placeringen av knappsatsen och knappraden. ── */
+(function(){
+  var AY = window.Arbetsyta;
+  var q = AY.retur();
+  var MOMENTEN = { negativa: window.BLAD_K1_D3_NEGATIVA, multdiv: window.BLAD_K1_D3_MULTDIV };
+  var momentId = MOMENTEN[q.get('moment')] ? q.get('moment') : 'negativa', DATA = MOMENTEN[momentId];
+  // Tillbaka utan ?retur=: till momentsidan med DETTA moment öppet.
+  if(!q.get('retur')) document.getElementById('nf-tillbaka').href = 'index.html?moment=' + momentId;
+  var yta = document.getElementById('nf-yta'), nav = document.getElementById('nf-bladnav');
+  if(!DATA || !window.bygg_blad) return;
+  var m = /^(\d)([A-Za-z])?$/.exec(q.get('blad') || '') || [];
+  var MO = DATA.MOMENT;
+  var info = MO.blad.filter(function(b){ return String(b.nr) === m[1]; })[0] || MO.blad[0];
+  var start = (m[2] || 'A').toUpperCase(), data = {}, NR = window.NivaRad;
+  /* SPÄRREN (NivaRad, KONVENTIONER §3): Blad 1 och 2 alltid öppna, Blad 3 och 4 vid 80 % rätt på bladet före. En
+     direktlänk till ett låst blad går tillbaka till momentsidan. */
+  if(NR && MO.nivaPrefix && !NR.nadd(MO.nivaPrefix, MO.nivaId, info.nr)){ location.replace(document.getElementById('nf-tillbaka').href); return; }
+  // Alla moment har A och B. Bokstaven bara vid flera varianter (K-A).
+  var varianter = MO.varianter;
+  if(varianter.length < 2) nav.hidden = true;
+  document.title = 'Matematik · Taluppfattning · ' + MO.titel + ' · Blad ' + info.nr;
+  AY.vaxel({ nav: nav, yta: yta, varianter: varianter, start: start,
+    id: function(b){ return 'sheet-' + momentId + '-' + info.nr + b; },
+    rita: function(mnt, b){
+      data[b] = DATA.blad(info.nr + b);
+      // Varje Kontrollera: rätta rutor av alla → NivaRad, som låser upp nästa blad när kravet nås (80 % på rutor).
+      data[b].onResultat = function(ratt, totalt){
+        if(NR && MO.nivaPrefix) NR.klarade(MO.nivaPrefix, MO.nivaId, info.nr, MO.blad.length, ratt, totalt, MO.nivaKrav);
+      };
+      window.bygg_blad(mnt, data[b]);
+    },
+    vidVisa: function(b){
+      window.NF_BLAD = info.nr + b;
+      var kp = document.getElementById('ovn-keypad-shared');
+      if(kp && window.AK8_UI && AK8_UI.keypadBokstaver) AK8_UI.keypadBokstaver(kp, window.bladBokstaver(data[b]));
+      try { var r = q.get('retur'); history.replaceState(null, '', '?moment=' + momentId + '&blad=' + info.nr + b + (r ? '&retur=' + encodeURIComponent(r) : '')); } catch(e){}
+    } });
+  /* FÖRELÄSNING: ingen film per blad — filmerna står på momentsidan. */
+  AY.film({ knapp: document.getElementById('nf-genomgang'), yta: document.getElementById('nf-film'), video: null });
+  var kp = document.getElementById('ovn-keypad-shared');
+  if(kp) AY.placera({ keypad: kp, knapprader: '.nf-yta .ovn-kontroll-rad' });
+})();
+</script>
+
+<script src="../../../js/motor/keypad-clearance.js?v=3acb2b62"></script>
+<script src="../../../js/elevfeedback.js?v=6ddfcedb" defer></script>
+</body>
+</html>

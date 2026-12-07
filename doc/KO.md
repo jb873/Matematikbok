@@ -156,6 +156,10 @@ Varje punkt säger vad som brister, var det mättes och när.
   banker när blandade blad enligt stegringen är skrivna. **d1: stängt 2026-12-07** ("byt till de nya bladen"): Moment
   1–4 med Blad 1–4 i A och B ur `doc/innehall/k1-d1-positionssystem.md`; `blad-k1-d1.js` laddas inte längre av sidorna
   och står kvar för verktygen (`ova-koppling.js`, `test-tacker-ova.js`).
+  **d3: stängt 2026-12-07** (nattens order punkt 4): Moment 1 Negativa tal (Blad 1–5) och Moment 2 Multiplikation och
+  division med negativa tal, märkt F i åk 7 (Blad 1–4), i A och B ur `doc/innehall/k1-d3-negativa-tal.md` (v2;
+  `blad-k1-d3-moment.js`). Reglerna som metodrubriker i den sorterade starten, decimalgruppen på `neg-rakna:multdiv`.
+  `blad-k1-d3.js` laddas inte längre av sidorna och står kvar.
 - [ ] **B3: d2 Addition och d8 Avrundning och Överslag flyttas sist**, först när deras blad är skrivna (inget fryses
   ur en generator). Den gamla sidan gäller för dem tills dess. **d2: stängt 2026-12-07** (nattens order punkt 3): de
   genererade bladen är ersatta av skrivna blad, Moment 1–4 (Addition och subtraktion, Multiplikation, Division,
@@ -200,6 +204,17 @@ Varje punkt säger vad som brister, var det mättes och när.
 - [ ] **`js/motor/blad/blad-k1-d2.js` laddas inte längre av d2:s sidor** (som `blad-k1-d1.js`); filen står kvar.
   Den gamla sidans inbäddade lästal (Problemlösning, 24 lästal) och Öva-flikarna visas inte. d2:s 9 filmer står nu i
   `js/data/forelasningar.js` (`ak7-k1-d2`), ordagrant.
+- [ ] **d3 metodträning (2026-12-07, nattens order punkt 4):** Begrepp och förståelse (`neg-begrepp:begrepp`) har den
+  nya banken (8 uppgifter, nya tal efter filens fem former; källan `k1d3`). Räknelöven länkar k3 d3:s N1–N4
+  (`neg-rakna:addsub`) och N5 (`neg-rakna:multdiv`, grenen märkt F), källan `k3d3` (B4). Drillens "till delkapitlet"
+  i k3d3-källan pekar på k3 d3 Förenkla uttryck; Tillbaka (retur) leder till k1 d3. Bankens rubriker är bladens
+  rubriker för samma typ (filen har bara uppgiften) — väntar på godkännande i elevtextlistan.
+- [ ] **d3, omskrivningsrutan vid dubbelt minus** ("8 − (−6) = ▢", Moment 1 Blad 3 och 5): bladkärnan lägger en
+  omskrivningsruta före svaret (FAS2, rättas på värde), som på den gamla d3-sidan. Källan har en ruta. Inte ändrat.
+- [ ] **Lästal utan enhet** (d3 Moment 1 Blad 4 uppgift 4, hissen: facit −2): bladkärnans lästalsrad ritar ingen
+  enhetsruta när radens enhet är tom (tillägg i `blad-karna-b.js`, 2026-12-07; ingen annan rad har tom enhet).
+- [ ] **d3 "Sätt in < eller >"** (Blad 1 uppgift 6 och metodträningen) har två val, < och >; "Sätt in <, > eller ="
+  (Blad 5) har tre. Enligt rubrikerna i filen.
 - [ ] **B2: Test står som "Kommer senare"** tills "<momentet>, Test 1" är författat. Repetitionsprovet Taluppfattning
   täcker kapitlet under tiden.
 - [x] **B5: lövtaggningen för d1 godkänd (Joachim 2026-12-06)** med en ändring: Tals egenskaper grupp 5 →

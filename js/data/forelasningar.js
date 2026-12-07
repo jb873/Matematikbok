@@ -44,6 +44,8 @@
       { id: 'm0UE9P8Dd6o', titel: 'Multiplikation – talsorterna var för sig' },
       { id: 'HxK0qilpKqw', titel: 'Division – kort division' }
     ],
+    // k1 Del 3 Negativa tal (nattens order punkt 4, 2026-12-07): inga filmer i dag.
+    'ak7-k1-d3': [],
     'ak7-k3-d1': [],
     'ak7-k3-d3': [],
     'ak7-k3-d4': [],

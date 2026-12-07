@@ -150,6 +150,26 @@
       delkapitel: { namn: 'Fyra räknesätt', adress: 'ak7/k1/d2-fyraraknesatt/index.html', arskurs: 7, kapitel: 1 },
       knapprader: '.nf-yta .ovn-kontroll-rad',
       montering: 'nf-mount'
+    },
+    /* Kapitel 1 Del 3 Negativa tal åk7, metodträningens bank (js/motor/blad/blad-k1-d3-metod.js, nattens order punkt 4,
+       Joachim 2026-12-07): referens = lövet ('neg-begrepp-begrepp'). Bladkärnans rader som Blad 1 (lucka, ordna, talföljd,
+       teckenrutan, ruta), nya tal efter filens talregler (NyaTal.medTalregel). Räknelöven länkar k3 d3:s N1–N5 (källan k3d3).
+       Mastery: k1-storen (mastery.js), på lövets nod. */
+    'k1d3': {
+      css: ['js/motor/blad/ak7-delkapitel-kanon.css', 'js/motor/blad/ak7-k1blad-kanon.css', 'js/motor/blad/karna-b-grund.css',
+            'js/motor/blad/karna-b-talfoljd.css', 'js/motor/blad/karna-b-ordna.css', 'js/motor/blad/tecken.css', 'js/motor/keypad.css'],
+      stil: ':root{--navy:#0f1e2e;--navy-mid:#1a3045;--blue:#1b4b8a;--blue-lt:#2560a8;--green:#2d6a4f;'
+          + "--body:'Source Serif 4',Georgia,serif;--c-rakna:#16a34a;--rod:#b23b2e;--rod-lt:#c0392b;--las:#9a9388;}"
+          + ".fk-drill{--mono:'Source Serif 4',Georgia,serif;}"
+          + '.fk-drill .fk-d3-blad{max-width:900px;margin:18px auto 0;padding:0 28px;}',
+      skript: ['js/mastery.js', 'js/motor/blad/blad-karna-b.js', 'js/motor/ovamer/nya-tal.js', 'js/motor/blad/blad-k1-d3-moment.js',
+               'js/motor/blad/blad-k1-d3-metod.js'],
+      hamta: function(ref){ return window.BLAD_K1_D3_METOD && window.BLAD_K1_D3_METOD.drillKalla(ref); },
+      knappsats: function(){ return document.getElementById('ovn-keypad-shared'); },
+      krav: ['js/motor/blad/ak8-blad-ui.js'],
+      delkapitel: { namn: 'Negativa tal', adress: 'ak7/k1/d3-negativa-tal/index.html', arskurs: 7, kapitel: 1 },
+      knapprader: '.nf-yta .ovn-kontroll-rad',
+      montering: 'nf-mount'
     }
   };
   /* NYA TAL EFTER BANKEN (KONVENTIONER, METODTRÄNING; Joachim 2026-11-25): ett löv som bär `mall` (mallarna, lövets

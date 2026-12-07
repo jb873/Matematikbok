@@ -3,15 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Matematik · Negativa tal</title>
+<title>Matematik · Taluppfattning · Negativa tal</title>
+<!-- MOMENTSIDAN för k1 Del 3 Negativa tal i det nya formatet (nattens order punkt 4, Joachim 2026-12-07; d1 som mall).
+     Samma adress som den gamla sidan, så kapitelsidans kort leder hit. Skalet: js/motor/arbetsyta/momentsida.js.
+     Momenten och bladen: js/motor/blad/blad-k1-d3-moment.js; metodträningen: js/motor/blad/blad-k1-d3-metod.js
+     (Begrepp med egen bank; räknelöven länkar k3 d3:s N1–N5, beslut B4). Uppgiftssidan: uppgift.html. -->
 <link rel="stylesheet" href="../../../fonts/fonts.css?v=d5d13317">
 <link rel="stylesheet" href="../../../js/motor/blad/ak7-delkapitel-kanon.css?v=3ed76829">
-<link rel="stylesheet" href="../../../js/motor/blad/ak7-k1blad-kanon.css?v=05a871f6">
 <link rel="stylesheet" href="../../../js/motor/navram/navram.css?v=6ee6b4b0">
-<!-- Keypadens formgivning: DELAD fil. Låg förr som en ordagrann kopia här. -->
-<link rel="stylesheet" href="../../../js/motor/keypad.css?v=854b92c9">
+<link rel="stylesheet" href="../../../js/motor/arbetsyta/momentsida.css?v=366c3675">
 <style>
-/* Sidspecifika + isärdrivna regler (kvar efter css-flytten 2026-09-19). Det delade ligger i ak7-delkapitel-kanon.css + ak7-k1blad-kanon.css, länkade ovan. */
 :root{
   --ink:#12110f; --ink-soft:#3d3630; --ink-faint:#7a6e65;
   --paper:#f6f1e8; --paper-lt:#faf7f1; --paper-dk:#ede6d6;
@@ -19,103 +20,11 @@
   --gold:#9a7228; --gold-lt:#c49a40;
   --blue:#1b4b8a; --blue-lt:#2560a8;
   --green:#2d6a4f;
-
   --serif:'Cormorant Garamond', Georgia, serif;
   --cinzel:'Cinzel', 'Times New Roman', serif;
   --body:'Source Serif 4', Georgia, serif;
 }
-/* Variabler som motorns CSS refererar till (.ovn-in, .ovn-sammanf.delvis, .ovn-in.enhet.correct m.fl.) men som saknades
-   i den här sidfamiljen — bråksidorna fick dem 2025, k1-sidorna aldrig: .ovn-in hade INGEN kant här (border: none).
-   Samma block som i bråksidorna. Rättat 2026-09-20. */
-:root{
-  --c-rakna:#16a34a;
-  --success:#16a34a; --success-bg:#dcfce7;
-  --error:#dc2626;   --error-bg:#fee2e2;
-  --bg-warm:#f3ecdd;
-  --mono:'Source Serif 4',Georgia,serif;
-  --rod:#b23b2e; --rod-lt:#c0392b;
-  --las:#9a9388;
-}
-
-.placeholder-note{
-  display:flex;gap:13px;align-items:flex-start;
-  background:var(--paper-dk);border-radius:5px;padding:15px 17px;
-  font-size:13px;color:var(--ink-soft);line-height:1.6;
-}
-.placeholder-note .pn-icon{font-size:17px;flex-shrink:0;}
-/* ── FLIKRAD (delkapitlets undersidor) ── */.tab-row{
-  max-width:920px;margin:0 auto;padding:28px 28px 0;
-  display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;
-  border-bottom:1px solid var(--paper-dk);
-  -webkit-overflow-scrolling:touch;
-}
-.tab-btn{
-  flex-shrink:0;
-  font-family:var(--cinzel);font-size:12px;font-weight:500;letter-spacing:.06em;
-  color:var(--ink-faint);background:none;border:none;cursor:pointer;
-  padding:13px 17px;border-bottom:3px solid transparent;
-  transition:color .15s, border-color .15s;white-space:nowrap;
-}
-@keyframes panelIn{from{opacity:0}to{opacity:1}}
-@keyframes fadeUp{
-  from{opacity:0;transform:translateY(18px)}
-  to{opacity:1;transform:translateY(0)}
-}
-.ovn-grupp-rubrik{
-  font-family:'Source Serif 4',Georgia,serif;
-  font-size:21px;font-weight:700;
-  color:var(--ink);margin-bottom:14px;
-  letter-spacing:-.005em;
-}
-.ovn-in{
-  width:90px;height:42px;text-align:center;
-  font-family:'Source Serif 4',Georgia,serif;font-size:20px;font-weight:600;
-  border:2px solid var(--c-rakna);border-radius:6px;
-  background:#fff;color:var(--c-rakna);outline:none;padding:0 6px;
-  font-feature-settings:'tnum';
-  transition:background .2s, border-color .2s, color .2s;
-}
-/* Pulserande blink när rättning sker */@keyframes ovn-pulse{
-  0%   { transform:scale(1);   }
-  40%  { transform:scale(1.08);}
-  100% { transform:scale(1);   }
-}
-@keyframes ovn-mark-in{
-  from{ transform:scale(0); opacity:0; }
-  to  { transform:scale(1); opacity:1; }
-}
-/* Delad keypad (AK8_UI-markup + kontext-gråning) — migrerad från egen .ovn-keypad. ALLTID fixed
-   nedtill (in-flow-på-desktop var drift); keypad-clearance.js sätter mätt body-padding (ej hårdkodad 230px).
-   VIKTIGT: använder den UNIVERSELLA nav-paletten (--paper-lt, --ink, --gold, --navy, --serif m.fl.) som
-   finns i VARJE delkapitel-sidas :root — INTE öva-blad-paletten (--bg-card, --line, --bg-warm), som saknas
-   här och gav transparent bakgrund + osynliga knappar. Reglerna speglar ak8-blad-ui.css .keypad-blocket.
-   OBS: skriv ALDRIG en asterisk direkt följd av snedstreck i CSS-kommentarer — den sekvensen stänger
-   kommentaren i förtid och slukar nästa regel (här .keypad). Räkna upp variabelnamnen i klartext. */
-.kp-kbrakbtn{color:var(--navy);}
-.kp-kbrak{display:inline-flex;flex-direction:column;align-items:center;line-height:1;gap:1.5px;}
-.kp-kbrak-f{width:13px;height:7px;border:1.4px solid currentColor;border-radius:2px;}
-.kp-kbrak-l{width:18px;height:2.5px;background:currentColor;}
-@keyframes konfetti-fall{
-  0%   { transform:translateY(0) rotate(0deg);   opacity:1; }
-  100% { transform:translateY(110vh) rotate(720deg); opacity:1; }
-}
-@media print{
-  .topnav,.hero,.tab-row,.lecture-list,.lecture-player,footer,
-    .ovn-keypad,.ovn-kontroll-rad,.ovn-skriv-ut,
-    .konfetti-lager,.ovn-mark{display:none !important;}
-}
-.ovn-ordna-in{width:56px;text-align:center;}
-.ovn-foljd-in{width:60px;text-align:center;}
-.blad-nav-btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--cinzel,'Cinzel');font-size:12.5px;letter-spacing:.03em;color:var(--ink-soft,#3d3630);background:var(--paper-lt,#faf7f1);border:1px solid var(--paper-dk,#ede6d6);border-radius:8px;padding:9px 15px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,box-shadow .15s;}
-.blad-nav-btn:hover{border-color:var(--gold-lt,#c49a40);color:var(--ink,#12110f);}
-.blad-nav-nr{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;flex-shrink:0;background:var(--paper-dk,#ede6d6);color:var(--ink-faint,#7a6e65);font-family:var(--cinzel,'Cinzel');font-size:11px;font-weight:600;transition:background .15s,color .15s;}
-.blad-nav-btn.is-active{background:var(--navy,#0f1e2e);border-color:var(--navy,#0f1e2e);color:#fff;box-shadow:0 3px 10px rgba(15,30,46,.18);}
-.blad-nav-btn.is-active .blad-nav-nr{background:var(--gold-lt,#c49a40);color:var(--navy,#0f1e2e);}
-.fard-skill-titel{font-family:var(--serif,'Cormorant Garamond');font-size:15.5px;font-weight:500;color:var(--ink,#12110f);line-height:1.25;}
-/* ── TEST + tomt problem-blad ── */.test-note{max-width:920px;margin:24px auto;padding:28px;background:var(--paper-lt,#faf7f1);border:1px solid var(--paper-dk,#ede6d6);border-left:4px solid var(--gold,#9a7228);border-radius:6px;text-align:center;color:var(--ink-soft,#3d3630);}
-.test-note h3{font-family:var(--serif,'Cormorant Garamond');font-size:22px;font-weight:500;color:var(--ink,#12110f);margin-bottom:8px;}
-.test-note p{font-size:14px;line-height:1.6;max-width:480px;margin:0 auto 16px;}
-.test-note a{display:inline-block;font-family:var(--cinzel,'Cinzel');font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--navy,#0f1e2e);padding:10px 20px;border-radius:5px;text-decoration:none;}
+/* Momentsidans formgivning (skalet): js/motor/arbetsyta/momentsida.css. */
 </style>
 </head>
 <body>
@@ -133,204 +42,100 @@
   </div>
 </nav>
 
-<header class="hero">
-  <div class="hero-eyebrow">Delkapitel 3 · Kapitel 1</div>
-  <h1 class="hero-title">Negativa <em>tal</em></h1>
-  <p class="hero-desc">Välj en flik för att se föreläsningar eller arbeta med övningar. Övningsbladen går att fylla i digitalt eller skriva ut.</p>
-  <a class="hero-back" href="../../../ak7-k1.html">← Alla delkapitel</a>
+<div class="nf-topp"><a class="nf-tillbaka" id="nf-tillbaka" href="../../../ak7-k1.html">← Tillbaka</a></div>
+<header class="nf-huvud">
+  <span class="nf-kapitel">Taluppfattning</span>
+  <h1>Negativa tal</h1>
 </header>
 
-<!-- FLIKRAD (val-rad) — flik-växlingen wireas av blad-k1-d3.js via #tab-row -->
-<div class="tab-row" id="tab-row">
-  <button class="tab-btn" data-tab="forelasningar">Föreläsning</button>
-  <button class="tab-btn is-active" data-tab="ova">Öva</button>
-  <button class="tab-btn" data-tab="fardighet">Färdighetsträning</button>
-  <button class="tab-btn" data-tab="fordjupning">Fördjupning</button>
-  <button class="tab-btn" data-tab="test">Test</button>
-</div>
-
-<!-- NAVIGATIONSRAMEN ritas hit (lagerväxlare + två spalter). Flikraden ovan
-     göms av navram-delkapitel.js men står KVAR — motorfilen läser #tab-row. -->
 <div id="navram"></div>
 
-<!-- PANEL: FÖRELÄSNING (blad-filen renderar #lecture-list) -->
-<section class="tab-panel" data-panel="forelasningar">
-  <div class="lecture-list" id="lecture-list"></div>
-  <div class="lecture-player" id="lecture-player">
-    <div class="lecture-frame" id="lecture-frame"></div>
-    <a class="lecture-yt-link" id="lecture-yt-link" href="#" target="_blank" rel="noopener">
-      Filmen startar inte? Öppna den på YouTube ↗
-    </a>
+<!-- Vyerna byggs här och flyttas in i ramens ytor (samma mönster som referenssidan). Mina kunskaper: kapitel 1:s
+     kunskapslägessida (karta och självskattning), som förut. -->
+<div id="scener" hidden>
+  <div class="nr-scen" id="scen-moment"></div>
+  <div class="nr-mview is-on" id="mv-kunskapslage">
+    <iframe class="nr-karta-frame" id="karta-frame" title="Kunskapsläge" loading="lazy"
+            src="../kunskapslage/index.html?embed=1"></iframe>
   </div>
-</section>
-
-<!-- PANEL: ÖVA — blad-nav + ett helt blad i taget. Bladen renderas av blad-k1-d3.js in i sheet-* -->
-<section class="tab-panel is-active" data-panel="ova">
-  <div class="blad-nav" id="blad-nav" role="tablist" aria-label="Delkapitlets blad"></div>
-  <div id="blad-begrepp" class="blad-mount" hidden><div class="ovn-wrap" id="sheet-begrepp"></div></div>
-  <div id="blad-rakna1" class="blad-mount" hidden><div class="ovn-wrap" id="sheet-rakna1"></div></div>
-  <div id="blad-rakna2" class="blad-mount" hidden><div class="ovn-wrap" id="sheet-rakna2"></div></div>
-</section>
-
-<!-- PANEL: FÄRDIGHETSTRÄNING -->
-<section class="tab-panel" data-panel="fardighet">
-  <div class="fard-layout">
-    <div class="fard-lista" id="fardighet-lista" role="tablist" aria-label="Färdigheter"></div>
-    <div class="fard-scen" id="fard-scen">
-      <div class="fard-tom" id="fard-tom"><p>Välj en färdighet till vänster</p></div>
-      <iframe class="fard-frame" id="fard-frame" title="Färdighetsdrill" loading="lazy"></iframe>
-    </div>
+  <div class="nr-mview" id="mv-sjalvskattning">
+    <iframe class="nr-karta-frame" id="sjalv-frame" title="Självskattning" loading="lazy"
+            src="../kunskapslage/index.html?embed=1&amp;tab=sjalv"></iframe>
   </div>
-</section>
-
-<!-- PANEL: FÖRDJUPNING — två blad vid sidan av varandra (blad-nav wireas i skalet nedan) -->
-<section class="tab-panel" data-panel="fordjupning">
-  <div class="blad-nav" id="fordj-nav" role="tablist" aria-label="Fördjupningsblad"></div>
-  <div id="fblad-allmant" class="blad-mount"><div class="ovn-wrap" id="sheet-fordjupning"></div></div>
-  <div id="fblad-multdiv" class="blad-mount" hidden><div class="ovn-wrap" id="sheet-negmultdiv"></div></div>
-</section>
-
-<!-- PANEL: TEST (delens eget prov — blad-filen renderar sheet-test) -->
-<section class="tab-panel" data-panel="test">
-  <div class="ovn-wrap" id="sheet-test"></div>
-  <div class="test-note">
-    <p>Vill du testa negativa tal tillsammans med resten av kapitlet? Bygg ett eget prov i kapitlets provbyggare.</p>
-    <a href="../../../ak7-k1-ram.html?view=test-config&del=d3">Till kapitlets provbyggare →</a>
-  </div>
-</section>
+</div>
 
 <footer>
   <div>Digitalt läromedel i matematik</div>
-  <span>Delkapitel 3</span>
+  <span>Negativa tal</span>
 </footer>
 
-<!-- Delad keypad-motor (AK8_UI): keypadHTML + bindKeypad + kontext-gråning. Måste laddas FÖRE
-     blad-filen (den kör bygg_blad→keypadHTML vid load). CSS är inline ovan (d3:s palett). -->
-<script src="../../../js/motor/blad/ak8-blad-ui.js?v=afb1c451"></script>
-<script src="../../../js/motor/blad/blad-karna-b.js?v=88917197"></script>
-<script src="../../../js/motor/blad/blad-k1-d3.js?v=e6af6ced"></script>
-
-<!-- TAXONOMI: delad nodstruktur (en källa, alla vyer) -->
 <script src="../../../js/data/k1-taxonomi.js?v=c6d4143e"></script>
-<script src="../../../js/data/k1-fardiga-test.js?v=b3733c0a"></script>
-<!-- MASTERY-store (k1): fördjupningsbladets grupp 1–3 loggar neg-rakna:multdiv -->
-<script src="../../../js/mastery-karna.js?v=9bb61aab"></script>
-<script src="../../../js/mastery.js?v=cbd38426"></script>
-
-<!-- SKAL: blad-nav (Öva) + Färdighetsträning ur taxonomin. Körs efter blad-filen
-     (bladen redan auto-renderade in i sheet-*). Motorn/blad-filen orörd. -->
-<!-- NAVIGATIONSRAMEN: delad nivårad + ram + delkapitel-receptet -->
+<script src="../../../js/data/forelasningar.js?v=1a143185"></script>
+<script src="../../../js/motor/blad/blad-k1-d3-moment.js?v=53d57b2d"></script>
+<script src="../../../js/motor/blad/blad-k1-d3-metod.js?v=60f95b66"></script>
 <script src="../../../js/motor/blad/nivarad.js?v=c84c8bdb"></script>
 <script src="../../../js/motor/navram/navram.js?v=35d66bdb"></script>
-<script src="../../../js/motor/navram/navram-delkapitel.js?v=5864a7c7"></script>
-
+<script src="../../../js/motor/arbetsyta/arbetsyta.js?v=86fe90de"></script>
+<script src="../../../js/motor/arbetsyta/momentsida.js?v=5c6ab64f"></script>
 <script>
+/* MOMENTSIDAN: skalet (momentsida.js) bär märket, de fällbara sektionerna och ramen; här står delkapitlets innehåll —
+   momenten och bladen. Tillbaka: Arbetsyta.retur (?retur=, annars kapitelsidan). */
 (function(){
-  var RAM='../../../ak7-k1-ram.html';
+'use strict';
+var M = window.Momentsida, el = M.el;
+var TAX = (window.K1_TAXONOMI && window.K1_TAXONOMI.noder) || [];
+var ELEVENS_AR = 7;
+/* METODTRÄNING: Begrepp och förståelse med sin författade bank; räknelöven länkar k3 d3:s banker N1–N4 och N5 (B4,
+   blad-k1-d3-metod.js). TEST (B2): inga författade test → skalet visar "Kommer senare". */
+var METOD = window.BLAD_K1_D3_METOD ? window.BLAD_K1_D3_METOD.trad() : null;
+if(window.Arbetsyta) window.Arbetsyta.retur();
 
-  // Bygg Färdighetsträningens grupper/rader ur taxonomi-noderna (window.K1_TAXONOMI).
-  // Lövnoder med visning för utbudslistan grupperas på visning.grupp. Samma som d1/d2.
-  function fardighetUrTaxonomi(utbudslistaId){
-    var t = window.K1_TAXONOMI, noder = (t && t.noder) || [];
-    var rader = noder.filter(function(n){
-      return n.niva === 'lovnod' && n.visning && n.visning.utbudslista === utbudslistaId;
-    });
-    var grupper = {};
-    rader.forEach(function(n){
-      var v = n.visning;
-      if(!grupper[v.grupp]) grupper[v.grupp] = { rubrik: v.grupp, ordning: v.gruppordning, rader: [] };
-      grupper[v.grupp].rader.push(n);
-    });
-    return Object.keys(grupper).map(function(k){ return grupper[k]; })
-      .sort(function(a, b){ return a.ordning - b.ordning; })
-      .map(function(gr){
-        gr.rader.sort(function(a, b){ return a.visning.radordning - b.visning.radordning; });
-        return { ko: gr.rubrik, drills: gr.rader.map(function(n){
-          var v = n.visning;
-          return { titel: (v.titel || n.namn), formaga: v.etikett, ko: n.id.split(':')[0],
-                   formagaKey: v.formagaKey || undefined, niva: v.niva || undefined, kommer: !!v.kommer };
-        }) };
-      });
-  }
+/* ── MOMENTEN: Negativa tal (Blad 1–5) och Multiplikation och division med negativa tal, märkt F i åk 7 (Blad 1–4),
+   i A och B (doc/innehall/k1-d3-negativa-tal.md; B6 stängt för d3). ── */
+var MOMENT = [
+  { id: 'negativa', data: window.BLAD_K1_D3_NEGATIVA, roll: 'karna' },
+  { id: 'multdiv',  data: window.BLAD_K1_D3_MULTDIV,  roll: 'fordjupning' }
+].map(function(m){ return { id: m.id, titel: m.data ? m.data.MOMENT.titel : m.id, ar: 7, roll: m.roll,
+                            bladen: m.data ? m.data.MOMENT.blad : [],
+                            niva: m.data ? { prefix: m.data.MOMENT.nivaPrefix, id: m.data.MOMENT.nivaId } : null }; });
 
-  // ── ÖVA: blad-nav över de tre färdiga bladen (blad-filen har redan renderat dem) ──
-  var OVA=[
-    {titel:'Begrepp och förståelse', mount:'begrepp'},
-    {titel:'Räkna med negativa tal', mount:'rakna1'},
-    {titel:'Räkna vidare',           mount:'rakna2'}
-  ];
-  var navEl=document.getElementById('blad-nav');
-  if(navEl){
-    var mounts=[], knappar=[];
-    function visa(i){ OVA.forEach(function(b,j){ if(mounts[j]) mounts[j].hidden=(j!==i); if(knappar[j]){ var on=(j===i); knappar[j].classList.toggle('is-active',on); knappar[j].setAttribute('aria-selected',on?'true':'false'); } }); }
-    OVA.forEach(function(b,i){
-      mounts[i]=document.getElementById('blad-'+b.mount);
-      var btn=document.createElement('button'); btn.type='button'; btn.className='blad-nav-btn'; btn.setAttribute('role','tab'); btn.title=b.titel;
-      btn.innerHTML='<span class="blad-nav-nr">'+(i+1)+'</span>'+b.titel;
-      btn.onclick=function(){ visa(i); };
-      navEl.appendChild(btn); knappar[i]=btn;
-    });
-    visa(0);
-  }
+var scen = document.getElementById('scen-moment');
 
-  // ── FÖRDJUPNING: två blad vid sidan av varandra (befintligt + Joachims mult/div) ──
-  var FORDJ=[
-    {titel:'Teckenregler & prioritering', mount:'fblad-allmant'},
-    {titel:'Division som bråk · decimaltal', mount:'fblad-multdiv'}
-  ];
-  var fNavEl=document.getElementById('fordj-nav');
-  if(fNavEl){
-    var fMounts=[], fKnappar=[];
-    function fVisa(i){ FORDJ.forEach(function(b,j){ if(fMounts[j]) fMounts[j].hidden=(j!==i); if(fKnappar[j]){ var on=(j===i); fKnappar[j].classList.toggle('is-active',on); fKnappar[j].setAttribute('aria-selected',on?'true':'false'); } }); }
-    FORDJ.forEach(function(b,i){
-      fMounts[i]=document.getElementById(b.mount);
-      var btn=document.createElement('button'); btn.type='button'; btn.className='blad-nav-btn'; btn.setAttribute('role','tab'); btn.title=b.titel;
-      btn.innerHTML='<span class="blad-nav-nr">'+(i+1)+'</span>'+b.titel;
-      btn.onclick=function(){ fVisa(i); };
-      fNavEl.appendChild(btn); fKnappar[i]=btn;
-    });
-    fVisa(0);
-  }
-
-  // ── FÄRDIGHETSTRÄNING ur taxonomin (utbudslista 'd3'), deep-link till metod-ramen (embed) ──
-  var fardEl=document.getElementById('fardighet-lista'), frame=document.getElementById('fard-frame'), scen=document.getElementById('fard-scen');
-  if(fardEl){
-    var alla=[];
-    function oppna(btn,p){
-      alla.forEach(function(b){ b.classList.remove('is-active'); b.setAttribute('aria-selected','false'); });
-      btn.classList.add('is-active'); btn.setAttribute('aria-selected','true');
-      var fk=p.formagaKey||p.formaga, url=RAM+'?ko='+encodeURIComponent(p.ko)+'&formaga='+encodeURIComponent(fk)+'&embed=1';
-      if(p.niva&&p.niva<3) url+='&maxniva='+p.niva;
-      if(frame){ frame.style.height=''; frame.src=url; } if(scen) scen.classList.add('har-drill');
-    }
-    fardighetUrTaxonomi('d3').forEach(function(g){
-      var gr=document.createElement('div'); gr.className='fard-grupp';
-      var rub=document.createElement('div'); rub.className='fard-ko'; rub.textContent=g.ko; gr.appendChild(rub);
-      g.drills.forEach(function(p){
-        var b=document.createElement('button'); b.type='button'; b.className='fard-skill'; b.setAttribute('role','tab');
-        if(p.kommer){ b.classList.add('is-kommer'); b.disabled=true; b.setAttribute('aria-disabled','true'); }   // visning.kommer: platsen syns, men leder inte in i tomrum
-        b.innerHTML='<span class="fard-skill-titel">'+p.titel+'</span><span class="fard-skill-formaga">'+p.formaga+'</span>';
-        b.onclick=function(){ oppna(b,p); };
-        gr.appendChild(b); alla.push(b);
-      });
-      fardEl.appendChild(gr);
-    });
-  }
-  // Auto-höjd: drillen (ram i embed) postar sin innehållshöjd → iframen växer.
-  window.addEventListener('message', function(e){
-    if(!frame || !e || !e.data || typeof e.data.__fardHeight !== 'number') return;
-    if(e.source !== frame.contentWindow) return;
-    frame.style.height = Math.max(320, Math.min(e.data.__fardHeight, 2200)) + 'px';
+function visaMoment(m){
+  scen.innerHTML = '';
+  // Uppgifter ÖPPEN, Föreläsningar och Metodträning ihopfällda; filmerna och trädet är desamma under alla moment.
+  var S1 = M.sektion(scen, 'Uppgifter'), S2 = M.sektion(scen, 'Föreläsningar'), S3 = M.metodtraning(scen, METOD);
+  // UPPGIFTER — ett blad per rad, "Blad 1" … utan titel; Blad A/B väljs med växeln på uppgiftssidan. SPÄRREN (NivaRad,
+  // §3) — ett blad som inte är nått står med 🔒, utan länk.
+  var l1 = el('div', 'nf-lista');
+  m.bladen.forEach(function(b){
+    var oppet = !window.NivaRad || !m.niva || window.NivaRad.nadd(m.niva.prefix, m.niva.id, b.nr);
+    var a = el(oppet ? 'a' : 'span', 'nf-blad' + (oppet ? '' : ' is-locked'));
+    if(oppet) a.href = 'uppgift.html?moment=' + m.id + '&blad=' + b.nr + 'A';
+    else a.setAttribute('aria-disabled', 'true');
+    a.appendChild(el('span', 'nf-nr', 'Blad ' + b.nr)); a.appendChild(el('span', null, b.titel + (oppet ? '' : ' 🔒')));
+    l1.appendChild(a);
   });
+  S1.body.appendChild(l1);
+  // FÖRELÄSNINGAR — föreläsningsmodulens egen yta (js/data/forelasningar.js, nyckeln ak7-k1-d3); YouTube laddas först
+  // när eleven klickar play.
+  S2.body.parentNode.classList.add('nf-forel');
+  var p2 = el('div'); S2.body.appendChild(p2);
+  if(window.FOREL) window.FOREL.renderFlik(p2, 'ak7-k1-d3');
+  S1.satt(true); S2.satt(false); if(S3) S3.satt(false);
+}
 
-  /* NAVIGATIONSRAMEN monteras SIST: receptet speglar #blad-nav, #fardighet-lista och
-     filmlistan, så de måste vara byggda först. Sidans logik är oförändrad — varje variant
-     i vänsterspalten delegerar klicket till originalknappen. */
-  if(window.NavRamDelkapitel) window.NavRamDelkapitel.montera({ nivaPrefix: 'k1d3' });
+var moment = MOMENT.map(function(m){
+  return { titel: M.horisont(m, TAX, ELEVENS_AR) + m.titel, id: m.id, kommer: false, valj: function(){ visaMoment(m); } };
+});
+
+M.montera({
+  vard: document.getElementById('navram'), rubrik: 'Negativa tal', moment: moment, tester: [],
+  mina: [ { titel: 'Kunskapsläge', sub: '', vy: 'mv-kunskapslage' },
+          { titel: 'Självskattning', sub: '', vy: 'mv-sjalvskattning' } ]
+});
 })();
 </script>
-
-<script src="../../../js/motor/keypad-clearance.js?v=3acb2b62"></script>
 <script src="../../../js/elevfeedback.js?v=6ddfcedb" defer></script>
 </body>
 </html>

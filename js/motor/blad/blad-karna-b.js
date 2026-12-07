@@ -1572,9 +1572,13 @@ function bladHTML(blad){
         html += '<span class="prob-label">Svar:</span>';
         html += '<input class="ovn-in" data-svar="' + rad.svar + '" '
           + 'inputmode="decimal" autocomplete="off">';
+        /* rad.enhet === '' (TILLÄGG 2026-12-07, k1 d3): lästalet har ingen enhet i facit ("På vilken våning står
+           hissen nu?" → −2) — ingen enhetsruta. Alla andra lästal som förut. */
+        if(rad.enhet !== ''){
         html += '<span class="prob-label">Enhet:</span>';   // namnet står FRAMFÖR rutan, inte i den
         html += '<input class="ovn-in enhet" data-enhet="' + rad.enhet + '" '
           + 'inputmode="text" autocomplete="off">';
+        }
         html += '</div>';
         html += '</div>';
         return;
