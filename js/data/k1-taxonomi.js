@@ -1272,6 +1272,18 @@ window.K1_TAXONOMI = {
       "visning": { "utbudslista": "d2", "grupp": "Multiplikation", "gruppordning": 2, "radordning": 2.3, "etikett": "metod", "formagaKey": "dubbla", "niva": 1 }
     },
     {
+      "id": "mult-metoder:kompensation",
+      "namn": "Kompensationsmetoden",
+      "parent": "mult-metoder",
+      "niva": "lovnod",
+      "arskursRelevans": { "ak7": "mal" },
+      "nivamodell": "nytt", "roll": "breddning",
+      "formaga": "METOD",
+      "generator": "renderMultMetoder",
+      "begrepp": "Räkna med ett runt tal och kompensera: 19·6 = 20·6 − 1·6.",
+      "visning": { "utbudslista": "d2", "grupp": "Multiplikation", "gruppordning": 2, "radordning": 2.35, "etikett": "metod", "formagaKey": "kompensation", "niva": 1 }
+    },
+    {
       "id": "mult-metoder:faktorer",
       "namn": "Dela upp i faktorer",
       "parent": "mult-metoder",
@@ -1280,7 +1292,7 @@ window.K1_TAXONOMI = {
       "nivamodell": "nytt", "roll": "breddning",
       "formaga": "METOD",
       "generator": "renderMultMetoder",
-      "begrepp": "Dela upp en faktor: 19·8 = 20·8 − 1·8.",
+      "begrepp": "Dela upp en faktor i faktorer: 25·16 = 25·4·4 = 100·4.",
       "visning": { "utbudslista": "d2", "grupp": "Multiplikation", "gruppordning": 2, "radordning": 2.4, "etikett": "metod", "formagaKey": "faktorer", "niva": 1 }
     },
     {

@@ -62,6 +62,7 @@ const UTAN_METOD = [
    ramen (aldrig ?view=, provbyggaren eller färdiga test). Ett löv med bank mäts som förut. */
 const GENERATORDRILL = [
   { sida: 'ak7/k1/d1-positionssystem/index.html', bevis: 'blad-k1-d1-moment.js', ram: 'ak7-k1-ram.html' },
+  { sida: 'ak7/k1/d2-fyraraknesatt/index.html', bevis: 'blad-k1-d2-metod.js', ram: 'ak7-k1-ram.html' },
 ];
 function arGeneratordrill(sida, href){
   const g = GENERATORDRILL.filter(x => x.sida === sida)[0]; if(!g) return false;

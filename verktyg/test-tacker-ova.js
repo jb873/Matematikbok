@@ -21,8 +21,8 @@ const args = process.argv.slice(2);
 const opt = (n, d) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : d; };
 const N = parseInt(opt('--n', '20'), 10);
 // d1 är borta ur listan sedan 2026-12-06: d1 är i nytt format och länkar inga provbyggartest (B2, Joachim 2026-12-06);
-// Test står som "Kommer senare" tills "<momentet>, Test 1" är författat.
-const DEL_DIR = { d2: 'd2-fyraraknesatt', d3: 'd3-negativa-tal', d4: 'd4-brak-decimal',
+// Test står som "Kommer senare" tills "<momentet>, Test 1" är författat. d2 likaså sedan 2026-12-07 (nattens order punkt 3).
+const DEL_DIR = { d3: 'd3-negativa-tal', d4: 'd4-brak-decimal',
   d5: 'd5-tiopotenser', d6: 'd6-multiplikation', d7: 'd7-division', d8: 'd8-avrundning' };
 const DELAR = opt('--del', null) ? [opt('--del')] : Object.keys(DEL_DIR);
 const fileUrl = p => 'file:///' + p.replace(/\\/g, '/').replace(/ /g, '%20');

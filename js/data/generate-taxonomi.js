@@ -226,7 +226,12 @@ const EXTRA_NODER = [
     begrepp:'Dubbla den ena faktorn och halvera den andra.', visning:null },
   { id:'mult-metoder:faktorer', namn:'Dela upp i faktorer', parent:'mult-metoder', niva:'lovnod',
     arskursRelevans:{ ak7:'mal' }, roll:'breddning', formaga:'METOD', generator:'renderMultMetoder',
-    begrepp:'Dela upp en faktor: 19·8 = 20·8 − 1·8.', visning:null },
+    begrepp:'Dela upp en faktor i faktorer: 25·16 = 25·4·4 = 100·4.', visning:null },
+  // Kompensationsmetoden (Joachim 2026-12-07, nattens order 3): eget löv efter dubbla och halvera; drillen
+  // (metod-mult.js, kompensation) loggar hit. Förr loggade den på mult-metoder:faktorer.
+  { id:'mult-metoder:kompensation', namn:'Kompensationsmetoden', parent:'mult-metoder', niva:'lovnod',
+    arskursRelevans:{ ak7:'mal' }, roll:'breddning', formaga:'METOD', generator:'renderMultMetoder',
+    begrepp:'Räkna med ett runt tal och kompensera: 19·6 = 20·6 − 1·6.', visning:null },
   { id:'mult-metoder:termer', namn:'Dela upp i termer (dubbelparentes)', parent:'mult-metoder', niva:'lovnod',
     arskursRelevans:{ ak7:'mal' }, roll:'breddning', formaga:'METOD', generator:'renderMultMetoder',
     begrepp:'Dela upp båda faktorerna i termer: 31·19 = (30+1)(20−1).', visning:null }

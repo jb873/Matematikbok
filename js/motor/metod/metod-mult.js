@@ -544,9 +544,10 @@ function renderMultMetoder(body, startMetod){
     if(id === 'uppstallning'){ renderUppstallningMult(body, back); return; }
     if(id === 'uppstallning-fler'){ renderUppstallningMult(body, back, {variant:'fler'}); return; }
     const cfg = ENRADS[id];
-    // scoreKey = NODENS formagaKey (taxonomin): kompensation → mult-metoder:faktorer, dubbelparentes → mult-metoder:termer.
-    // Förr id rakt av → de två noderna fick aldrig evidens (svep 2026-09-19).
-    cfg.scoreKey = ({ kompensation:'faktorer', dubbelparentes:'termer' })[id] || id;
+    // scoreKey = NODENS formagaKey (taxonomin): dubbelparentes → mult-metoder:termer; kompensation → mult-metoder:kompensation
+    // (eget löv sedan 2026-12-07, nattens order 3; förr mult-metoder:faktorer). Förr id rakt av → noderna fick aldrig
+    // evidens (svep 2026-09-19).
+    cfg.scoreKey = ({ dubbelparentes:'termer' })[id] || id;
     renderEnradsMetod(body, cfg, back);
   }
 

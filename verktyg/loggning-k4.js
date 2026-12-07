@@ -111,7 +111,14 @@ const PROBE = String.raw`new Promise(function(res){
       if(i.dataset.min !== undefined && i.dataset.max !== undefined && rad){ var lo = parseFloat(i.dataset.min), hi = parseFloat(i.dataset.max),
         pr = [].slice.call(rad.querySelectorAll('input[data-min]')), x = lo + (hi - lo) * (pr.indexOf(i) ? 0.75 : 0.5);
         return skriv(i, String(Math.round(x * 1e6) / 1e6).replace('.', ',')); }
+      // d2:s rutor (2026-12-07): mellanledet (första godkända formen), enheten, dela upp i termer (två termer med rätt summa),
+      // två tal (talet på rutans plats). Räkneytans siffror fylls efteråt.
+      if(i.dataset.mellan && i.dataset.svar === undefined && i.dataset.visa === undefined) return skriv(i, i.dataset.mellan.split('|')[0]);
+      if(i.dataset.enhet) return skriv(i, i.dataset.enhet);
+      if(i.dataset.term !== undefined){ var T = parseFloat(i.dataset.term), h = Math.floor(T / 2); return skriv(i, h + ' + ' + (T - h)); }
+      if(i.dataset.tvatal !== undefined) return skriv(i, i.dataset.tvatal.split(',')[+i.dataset.pos].replace('.', ','));
       skriv(i, facitAv(i)); });
+    [].forEach.call(m.querySelectorAll('.ovn-uppst .mult-upp-ans'), function(c){ if(c.offsetParent) skriv(c, c.dataset.expect); });
     [].forEach.call(m.querySelectorAll('.ovn-ftrad'), function(d){ if(d.__ft && d.offsetParent) d.__ft.satt(tradAv(parseInt(d.dataset.ftrad, 10))); });
     [].forEach.call(m.querySelectorAll('.valruta-grid:not(.ovn-typval-grid)'), function(g){ if(!g.offsetParent) return; var r = dek(g.dataset.ratt).split('|');
       [].forEach.call(g.querySelectorAll('.valruta-btn'), function(b){ if(r.indexOf(dek(b.dataset.val)) >= 0) b.click(); }); });

@@ -32,6 +32,18 @@
       { id: 'sn23QGLVN2g', titel: 'Talföljder' },
       { id: 'AVcsB9Tf7_k', titel: 'Räkna i positionssystemet' }
     ],
+    // k1 Del 2 Fyra räknesätt (nattens order punkt 3, 2026-12-07): flyttade ordagrant ur blad-k1-d2.js.
+    'ak7-k1-d2': [
+      { id: 'rG9H3F7CqH4', titel: 'Addition – uppställning' },
+      { id: 'qsf2Cw-IGKk', titel: 'Addition – talsorterna var för sig' },
+      { id: 'u7ERXjYMzKM', titel: 'Addition – flytta över' },
+      { id: 'miO9qToMH1c', titel: 'Subtraktion – uppställning' },
+      { id: 'yw2V8DiskeA', titel: 'Subtraktion – öka och minska lika' },
+      { id: 'DaK1pfgXxvo', titel: 'Subtraktion – addition bakifrån' },
+      { id: 'SMIh6rSfEN0', titel: 'Multiplikation – uppställning' },
+      { id: 'm0UE9P8Dd6o', titel: 'Multiplikation – talsorterna var för sig' },
+      { id: 'HxK0qilpKqw', titel: 'Division – kort division' }
+    ],
     'ak7-k3-d1': [],
     'ak7-k3-d3': [],
     'ak7-k3-d4': [],

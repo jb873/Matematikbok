@@ -2602,6 +2602,7 @@ const FORMAGOR = {
   'flytta-over':       {label:'Flytta över',               tagClass:'tag-metod', pillClass:'p-metod'},   // nod add-metoder:flytta-over (2026-09-20)
   'uppstallning-stora':{label:'Uppställning · större tal',  tagClass:'tag-metod', pillClass:'p-metod'},
   dubbla:              {label:'Dubbla och halvera',         tagClass:'tag-metod', pillClass:'p-metod'},
+  kompensation:        {label:'Kompensationsmetoden',       tagClass:'tag-metod', pillClass:'p-metod'},
   faktorer:            {label:'Dela upp i faktorer',        tagClass:'tag-metod', pillClass:'p-metod'},
   termer:              {label:'Dela upp i termer',          tagClass:'tag-metod', pillClass:'p-metod'},
   // Potenser (åk8): drill-kategorier
@@ -5326,7 +5327,11 @@ const OVNING_RENDERS = {
     'uppstallning-stora': (b)=> renderUppstallningMult(b, ()=> renderMultMetoder(b), {variant:'fler'}),  // båda faktorerna >10 = flersiffrig multiplikator
     talsorterna:  (b)=> renderMultMetoder(b, 'talsorterna'),
     dubbla:       (b)=> renderMultMetoder(b, 'dubbla'),
-    faktorer:     (b)=> renderMultMetoder(b, 'kompensation'),     // "dela upp i faktorer" 19·8 = 20·8 − 1·8 = kompensation
+    // Kompensationsmetoden har eget löv sedan 2026-12-07 (nattens order 3) och loggar dit. "Dela upp i faktorer"
+    // (25·16 = 25·4·4) har ingen ramdrill; lövets bank står i d2:s metodträning. Kortet öppnar kompensationsdrillen som
+    // förut (ändringen av kortet ligger i KO).
+    kompensation: (b)=> renderMultMetoder(b, 'kompensation'),
+    faktorer:     (b)=> renderMultMetoder(b, 'kompensation'),
     termer:       (b)=> renderMultMetoder(b, 'dubbelparentes')    // "dela upp i termer" 31·19 = (30+1)(20−1)
   },
   // Del 3 - Beräkningar (aggregat) + per-kategori-deeplinkar (Del 5/6 loggar till egen nod)
@@ -9406,7 +9411,7 @@ function repSkippaPanel(){
 <script src="js/motor/metod/metod-addsub.js?v=022d918d"></script>
 <script src="js/motor/metod/rekord.js?v=6cf6dfeb"></script>
 <script src="js/motor/metod/uppstallning-yta.js?v=901036bc"></script>  <!-- uppställningens yta, delad med öva-bladen -->
-<script src="js/motor/metod/metod-mult.js?v=89d2e83c"></script>
+<script src="js/motor/metod/metod-mult.js?v=690cd949"></script>
 <script src="js/motor/metod/metod-div.js?v=73052a39"></script>
 <script src="js/motor/metod/metod-prioritering.js?v=7660160f"></script>
 <script src="js/motor/metod/metod-negativa.js?v=172c61ba"></script>
@@ -9418,11 +9423,11 @@ function repSkippaPanel(){
 <script src="js/motor/potens/tio-prefix-drill.js?v=3cccf0dd"></script>
 <script src="js/motor/kvrot/kvrot-drill.js?v=d3606d47"></script>
 <!-- Taxonomin (bok-delkapitel via visning.utbudslista) — provbyggaren driver väljaren ur den, som kartan/delkapitel-sidorna. -->
-<script src="js/data/k1-taxonomi.js?v=649c8135"></script>
+<script src="js/data/k1-taxonomi.js?v=c6d4143e"></script>
 <script src="js/data/k1-fardiga-test.js?v=b3733c0a"></script>
 <!-- Mastery-loggning (elev-lokal, localStorage). Observerar getTutorScore; rör ej drill-logik. -->
 <script src="js/mastery-karna.js?v=9bb61aab"></script>
-<script src="js/mastery.js?v=00162d51"></script>
+<script src="js/mastery.js?v=cbd38426"></script>
 <!-- Engångs-migreringar av mastery-loggen (idempotent, localStorage). Efter mastery.js. -->
 <script src="js/mastery-migrering.js?v=4d284a6f"></script>
 <script src="js/motor/keypad-clearance.js?v=3acb2b62"></script>

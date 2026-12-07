@@ -3,15 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Matematik · De fyra räknesätten</title>
+<title>Matematik · Taluppfattning · Fyra räknesätt</title>
+<!-- MOMENTSIDAN för k1 Del 2 Fyra räknesätt i det nya formatet (nattens order punkt 3, Joachim 2026-12-07; d1 som
+     mall). Samma adress som den gamla sidan, så kapitelsidans kort leder hit. Skalet: js/motor/arbetsyta/momentsida.js.
+     Momenten och bladen: js/motor/blad/blad-k1-d2-moment.js; metodträningen: js/motor/blad/blad-k1-d2-metod.js (banken
+     för Dela upp i faktorer, de andra löven ramens drill, undantaget B1). Uppgiftssidan: uppgift.html. -->
 <link rel="stylesheet" href="../../../fonts/fonts.css?v=d5d13317">
-<link rel="stylesheet" href="../../../js/motor/blad/ak8-blad-ui.css?v=898991e4">
 <link rel="stylesheet" href="../../../js/motor/blad/ak7-delkapitel-kanon.css?v=3ed76829">
-<link rel="stylesheet" href="../../../js/motor/blad/ak7-k1blad-kanon.css?v=05a871f6">
 <link rel="stylesheet" href="../../../js/motor/navram/navram.css?v=6ee6b4b0">
-<link rel="stylesheet" href="../../../js/motor/metod/uppstallning.css?v=b80f7850">
+<link rel="stylesheet" href="../../../js/motor/arbetsyta/momentsida.css?v=366c3675">
 <style>
-/* Sidspecifika + isärdrivna regler (kvar efter css-flytten 2026-09-19). Det delade ligger i ak7-delkapitel-kanon.css + ak7-k1blad-kanon.css, länkade ovan. */
 :root{
   --ink:#12110f; --ink-soft:#3d3630; --ink-faint:#7a6e65;
   --paper:#f6f1e8; --paper-lt:#faf7f1; --paper-dk:#ede6d6;
@@ -19,120 +20,11 @@
   --gold:#9a7228; --gold-lt:#c49a40;
   --blue:#1b4b8a; --blue-lt:#2560a8;
   --green:#2d6a4f;
-
   --serif:'Cormorant Garamond', Georgia, serif;
   --cinzel:'Cinzel', 'Times New Roman', serif;
   --body:'Source Serif 4', Georgia, serif;
 }
-/* Variabler som motorns CSS refererar till (.ovn-in, .ovn-sammanf.delvis, .ovn-in.enhet.correct m.fl.) men som saknades
-   i den här sidfamiljen — bråksidorna fick dem 2025, k1-sidorna aldrig: .ovn-in hade INGEN kant här (border: none).
-   Samma block som i bråksidorna. Rättat 2026-09-20. */
-:root{
-  --c-rakna:#16a34a;
-  --success:#16a34a; --success-bg:#dcfce7;
-  --error:#dc2626;   --error-bg:#fee2e2;
-  --bg-warm:#f3ecdd;
-  --mono:'Source Serif 4',Georgia,serif;
-  --rod:#b23b2e; --rod-lt:#c0392b;
-  --las:#9a9388;
-}
-
-.placeholder-note{
-  display:flex;gap:13px;align-items:flex-start;
-  background:var(--paper-dk);border-radius:5px;padding:15px 17px;
-  font-size:13px;color:var(--ink-soft);line-height:1.6;
-}
-.placeholder-note .pn-icon{font-size:17px;flex-shrink:0;}
-/* ── FLIKRAD (delkapitlets undersidor) ── */.tab-row{
-  max-width:920px;margin:0 auto;padding:28px 28px 0;
-  display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;
-  border-bottom:1px solid var(--paper-dk);
-  -webkit-overflow-scrolling:touch;
-}
-.tab-btn{
-  flex-shrink:0;
-  font-family:var(--cinzel);font-size:12px;font-weight:500;letter-spacing:.06em;
-  color:var(--ink-faint);background:none;border:none;cursor:pointer;
-  padding:13px 17px;border-bottom:3px solid transparent;
-  transition:color .15s, border-color .15s;white-space:nowrap;
-}
-@keyframes panelIn{from{opacity:0}to{opacity:1}}
-@keyframes fadeUp{
-  from{opacity:0;transform:translateY(18px)}
-  to{opacity:1;transform:translateY(0)}
-}
-.ovn-grupp-rubrik{
-  font-family:'Source Serif 4',Georgia,serif;
-  font-size:21px;font-weight:700;
-  color:var(--ink);margin-bottom:14px;
-  letter-spacing:-.005em;
-}
-.ovn-in{
-  width:90px;height:42px;text-align:center;
-  font-family:'Source Serif 4',Georgia,serif;font-size:20px;font-weight:600;
-  border:2px solid var(--c-rakna);border-radius:6px;
-  background:#fff;color:var(--c-rakna);outline:none;padding:0 6px;
-  font-feature-settings:'tnum';
-  transition:background .2s, border-color .2s, color .2s;
-}
-/* Pulserande blink när rättning sker */@keyframes ovn-pulse{
-  0%   { transform:scale(1);   }
-  40%  { transform:scale(1.08);}
-  100% { transform:scale(1);   }
-}
-@keyframes ovn-mark-in{
-  from{ transform:scale(0); opacity:0; }
-  to  { transform:scale(1); opacity:1; }
-}
-@keyframes konfetti-fall{
-  0%   { transform:translateY(0) rotate(0deg);   opacity:1; }
-  100% { transform:translateY(110vh) rotate(720deg); opacity:1; }
-}
-@media print{
-  .topnav,.hero,.tab-row,.lecture-list,.lecture-player,footer,
-    .ovn-keypad,.ovn-kontroll-rad,.ovn-skriv-ut,
-    .konfetti-lager,.ovn-mark{display:none !important;}
-}
-/* Anteckningsblock – interaktiv uppställning */.ova-upp-rad{flex-wrap:wrap}
-.ova-upp-toggle{margin-left:10px;font-size:13px;padding:6px 12px;border:1px solid var(--c-metod,#8a5a2b);color:var(--c-metod,#8a5a2b);background:transparent;border-radius:8px;cursor:pointer}
-.ova-upp-toggle:hover{background:rgba(138,90,43,.08)}
-.ova-upp-block{margin:6px 0 18px 34px;padding:16px 18px;max-width:560px;background:repeating-linear-gradient(#fffdf7,#fffdf7 27px,#e7d9c3 28px);border:1px solid var(--paper-dk,#ede6d6);border-radius:10px}
-.uppb{display:inline-block;font-family:var(--mono,monospace);margin-bottom:10px}
-.uppb-row{display:flex;justify-content:flex-end;align-items:center;gap:2px;min-height:36px}
-.uppb-opcell{width:26px;text-align:center;font-size:22px;color:var(--c-metod,#8a5a2b);font-weight:700}
-.uppb-cell{width:36px;display:flex;align-items:center;justify-content:center}
-.uppb-dot{width:10px;text-align:center;font-size:22px;font-weight:700;color:var(--c-metod,#8a5a2b)}
-.uppb-dig{font-size:24px;color:var(--ink,#222)}
-.uppb-dig.faint{color:transparent}
-.uppb-dig.borrowable{cursor:pointer;border-radius:4px;padding:0 3px}
-.uppb-dig.borrowable:hover{background:rgba(138,90,43,.12)}
-.uppb-dig.struck{text-decoration:line-through;color:#c0392b}
-.uppb-line{height:2px;background:var(--ink,#222);margin:3px 0;width:100%}
-.uppb-ans{width:34px;height:38px;text-align:center;font-family:var(--mono,monospace);font-size:22px;font-weight:600;border:2px solid var(--c-metod,#8a5a2b);border-radius:6px;background:#fff;color:var(--ink,#222);outline:none;padding:0}
-.uppb-ans.correct{border-color:#16a34a;background:#e8f5e9;color:#16a34a}
-.uppb-ans.wrong{border-color:#c0392b;background:#fdeaea;color:#c0392b}
-.uppb-mem-in{width:26px;height:26px;text-align:center;font-family:var(--mono,monospace);font-size:15px;border:1.5px solid #c0392b;border-radius:5px;background:#fff;color:#c0392b;outline:none;padding:0}
-.uppb-mem-in.struck{text-decoration:line-through;opacity:.6}
-.uppb-ten{font-size:14px;color:#c0392b;font-weight:700}
-.uppb-ctrls{display:flex;align-items:center;gap:10px;margin:4px 0 10px}
-.uppb-btn{font-size:13px;padding:6px 12px;border:1px solid var(--c-metod,#8a5a2b);color:var(--c-metod,#8a5a2b);background:transparent;border-radius:8px;cursor:pointer}
-.uppb-btn.is-active{background:var(--c-metod,#8a5a2b);color:#fff}
-.uppb-btn:disabled{opacity:.4;cursor:default}
-.uppb-hint{font-size:12px;color:var(--ink-soft,#666);font-style:italic}
-.uppb-keypad{display:grid;grid-template-columns:repeat(3,44px);gap:6px}
-.uppb-key{height:44px;font-family:var(--mono,monospace);font-size:19px;border:1px solid var(--line,#ccc);border-radius:8px;background:#fff;color:var(--ink,#222);cursor:pointer}
-.uppb-key:hover{background:#f3ede2}
-.uppb-key.util{color:var(--ink-soft,#666)}
-.blad-nav-btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--cinzel,'Cinzel');font-size:12.5px;letter-spacing:.03em;color:var(--ink-soft,#3d3630);background:var(--paper-lt,#faf7f1);border:1px solid var(--paper-dk,#ede6d6);border-radius:8px;padding:9px 15px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,box-shadow .15s;}
-.blad-nav-btn:hover{border-color:var(--gold-lt,#c49a40);color:var(--ink,#12110f);}
-.blad-nav-nr{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;flex-shrink:0;background:var(--paper-dk,#ede6d6);color:var(--ink-faint,#7a6e65);font-family:var(--cinzel,'Cinzel');font-size:11px;font-weight:600;transition:background .15s,color .15s;}
-.blad-nav-btn.is-active{background:var(--navy,#0f1e2e);border-color:var(--navy,#0f1e2e);color:#fff;box-shadow:0 3px 10px rgba(15,30,46,.18);}
-.blad-nav-btn.is-active .blad-nav-nr{background:var(--gold-lt,#c49a40);color:var(--navy,#0f1e2e);}
-.fard-skill-titel{font-family:var(--serif,'Cormorant Garamond');font-size:15.5px;font-weight:500;color:var(--ink,#12110f);line-height:1.25;}
-/* ── TEST + tomt problem-blad ── */.test-note{max-width:920px;margin:24px auto;padding:28px;background:var(--paper-lt,#faf7f1);border:1px solid var(--paper-dk,#ede6d6);border-left:4px solid var(--gold,#9a7228);border-radius:6px;text-align:center;color:var(--ink-soft,#3d3630);}
-.test-note h3{font-family:var(--serif,'Cormorant Garamond');font-size:22px;font-weight:500;color:var(--ink,#12110f);margin-bottom:8px;}
-.test-note p{font-size:14px;line-height:1.6;max-width:480px;margin:0 auto 16px;}
-.test-note a{display:inline-block;font-family:var(--cinzel,'Cinzel');font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--navy,#0f1e2e);padding:10px 20px;border-radius:5px;text-decoration:none;}
+/* Momentsidans formgivning (skalet): js/motor/arbetsyta/momentsida.css. */
 </style>
 </head>
 <body>
@@ -146,599 +38,105 @@
     <span class="crumb-sep">›</span>
     <a href="../../../ak7-k1.html">Kapitel 1</a>
     <span class="crumb-sep">›</span>
-    <span class="crumb-current">De fyra räknesätten</span>
+    <span class="crumb-current">Fyra räknesätt</span>
   </div>
 </nav>
 
-<header class="hero">
-  <div class="hero-eyebrow">Delkapitel 2 · Kapitel 1</div>
-  <h1 class="hero-title">De fyra <em>räknesätten</em></h1>
-  <p class="hero-desc">Välj en flik för att se föreläsningar eller arbeta med övningar. Övningsbladen går att fylla i digitalt eller skriva ut.</p>
-  <a class="hero-back" href="../../../ak7-k1.html">← Alla delkapitel</a>
+<div class="nf-topp"><a class="nf-tillbaka" id="nf-tillbaka" href="../../../ak7-k1.html">← Tillbaka</a></div>
+<header class="nf-huvud">
+  <span class="nf-kapitel">Taluppfattning</span>
+  <h1>Fyra räknesätt</h1>
 </header>
 
-<!-- FLIKRAD (val-rad) — flik-växlingen wireas av blad-k1-d2.js via #tab-row -->
-<div class="tab-row" id="tab-row">
-  <button class="tab-btn" data-tab="forelasningar">Föreläsning</button>
-  <button class="tab-btn is-active" data-tab="ova">Öva</button>
-  <button class="tab-btn" data-tab="fardighet">Färdighetsträning</button>
-  <button class="tab-btn" data-tab="test">Test</button>
-</div>
-
-<!-- NAVIGATIONSRAMEN ritas hit (lagerväxlare + två spalter). Flikraden ovan
-     göms av navram-delkapitel.js men står KVAR — motorfilen läser #tab-row. -->
 <div id="navram"></div>
 
-<!-- PANEL: FÖRELÄSNING (blad-filen renderar #lecture-list) -->
-<section class="tab-panel" data-panel="forelasningar">
-  <div class="lecture-list" id="lecture-list"></div>
-  <div class="lecture-player" id="lecture-player">
-    <div class="lecture-frame" id="lecture-frame"></div>
-    <a class="lecture-yt-link" id="lecture-yt-link" href="#" target="_blank" rel="noopener">
-      Filmen startar inte? Öppna den på YouTube ↗
-    </a>
+<!-- Vyerna byggs här och flyttas in i ramens ytor (samma mönster som referenssidan). Mina kunskaper: kapitel 1:s
+     kunskapslägessida (karta och självskattning), som förut. -->
+<div id="scener" hidden>
+  <div class="nr-scen" id="scen-moment"></div>
+  <div class="nr-mview is-on" id="mv-kunskapslage">
+    <iframe class="nr-karta-frame" id="karta-frame" title="Kunskapsläge" loading="lazy"
+            src="../kunskapslage/index.html?embed=1"></iframe>
   </div>
-</section>
-
-<!-- PANEL: ÖVA — blad-nav + ett helt blad i taget. Addition/Subtraktion delas ur BLAD_ADDSUB -->
-<section class="tab-panel is-active" data-panel="ova">
-  <div class="blad-nav" id="blad-nav" role="tablist" aria-label="Delkapitlets blad"></div>
-  <div id="blad-addition" class="blad-mount" hidden><div class="ovn-wrap" id="sheet-addition"></div></div>
-  <div id="blad-subtraktion" class="blad-mount" hidden><div class="ovn-wrap" id="sheet-subtraktion"></div></div>
-  <div id="blad-mult" class="blad-mount" hidden><div class="ovn-wrap" id="sheet-mult"></div></div>
-  <div id="blad-div" class="blad-mount" hidden><div class="ovn-wrap" id="sheet-div"></div></div>
-  <div id="blad-prio" class="blad-mount" hidden><div class="ovn-wrap" id="sheet-prio"></div></div>
-  <div id="blad-problem" class="blad-mount" hidden><div class="ovn-wrap" id="sheet-problem"></div></div>
-  <!-- dummy: blad-filens auto-render (sheet-addsub) landar här dolt; skalet splittar det -->
-  <div class="ovn-wrap" id="sheet-addsub" hidden></div>
-</section>
-
-<!-- PANEL: FÄRDIGHETSTRÄNING -->
-<section class="tab-panel" data-panel="fardighet">
-  <div class="fard-layout">
-    <div class="fard-lista" id="fardighet-lista" role="tablist" aria-label="Färdigheter"></div>
-    <div class="fard-scen" id="fard-scen">
-      <div class="fard-tom" id="fard-tom"><p>Välj en färdighet till vänster</p></div>
-      <iframe class="fard-frame" id="fard-frame" title="Färdighetsdrill" loading="lazy"></iframe>
-    </div>
+  <div class="nr-mview" id="mv-sjalvskattning">
+    <iframe class="nr-karta-frame" id="sjalv-frame" title="Självskattning" loading="lazy"
+            src="../kunskapslage/index.html?embed=1&amp;tab=sjalv"></iframe>
   </div>
-</section>
-
-<!-- PANEL: TEST -->
-<section class="tab-panel" data-panel="test">
-  <div class="test-note">
-    <h3>Delens test byggs</h3>
-    <p>Det här delkapitlet har ännu inget eget prov. Träna riktat i Färdighetsträningen, eller testa dig via kapitlets provbyggare.</p>
-    <a href="../../../ak7-k1-ram.html?view=test-config&del=d2">Till kapitlets provbyggare →</a>
-  </div>
-</section>
+</div>
 
 <footer>
   <div>Digitalt läromedel i matematik</div>
-  <span>Delkapitel 2</span>
+  <span>Fyra räknesätt</span>
 </footer>
 
-<script src="../../../js/motor/blad/ak8-blad-ui.js?v=afb1c451"></script>
-<!-- UPPSTÄLLNINGENS YTA (delad med Metodträningen): Multiplikation-bladets uppställningsrader
-     (radtyp 'uppstallning') ritas och rättas av den. Laddas före kärnan, som ritar raderna. -->
-<script src="../../../js/motor/metod/uppstallning-yta.js?v=901036bc"></script>
-<!-- MASTERY-store (k1): uppställningsgrupperna loggar mult-metoder:uppstallning(-stora). Utan
-     storen är data-logg inert — gruppen bär noden men ingenting skrivs. -->
-<script src="../../../js/mastery-karna.js?v=9bb61aab"></script>
-<script src="../../../js/mastery.js?v=00162d51"></script>
-<script src="../../../js/motor/blad/blad-karna-b.js?v=88917197"></script>
-<script src="../../../js/motor/blad/blad-k1-d2.js?v=e8e42ae4"></script>
-
-<!-- TAXONOMI: delad nodstruktur (en källa, alla vyer) -->
-<script src="../../../js/data/k1-taxonomi.js?v=649c8135"></script>
-<script src="../../../js/data/k1-fardiga-test.js?v=b3733c0a"></script>
-
-<!-- SKAL: blad-nav (Öva) + add/sub-split + Färdighetsträning. Körs efter blad-filen
-     (BLAD_*, bygg_blad definierade; auto-render klar). Motorn/blad-filen orörd. -->
-<!-- NAVIGATIONSRAMEN: delad nivårad + ram + delkapitel-receptet -->
+<script src="../../../js/data/k1-taxonomi.js?v=c6d4143e"></script>
+<script src="../../../js/data/forelasningar.js?v=fb433d5a"></script>
+<script src="../../../js/motor/blad/blad-k1-d2-moment.js?v=fa8169fe"></script>
+<script src="../../../js/motor/blad/blad-k1-d2-metod.js?v=b6800e54"></script>
 <script src="../../../js/motor/blad/nivarad.js?v=c84c8bdb"></script>
 <script src="../../../js/motor/navram/navram.js?v=35d66bdb"></script>
-<script src="../../../js/motor/navram/navram-delkapitel.js?v=5864a7c7"></script>
-
+<script src="../../../js/motor/arbetsyta/arbetsyta.js?v=86fe90de"></script>
+<script src="../../../js/motor/arbetsyta/momentsida.js?v=5c6ab64f"></script>
 <script>
+/* MOMENTSIDAN: skalet (momentsida.js) bär märket, de fällbara sektionerna och ramen; här står delkapitlets innehåll —
+   momenten och bladen. Tillbaka: Arbetsyta.retur (?retur=, annars kapitelsidan). */
 (function(){
-  var RAM='../../../ak7-k1-ram.html';
+'use strict';
+var M = window.Momentsida, el = M.el;
+var TAX = (window.K1_TAXONOMI && window.K1_TAXONOMI.noder) || [];
+var ELEVENS_AR = 7;
+/* METODTRÄNING: delkapitlets 37 löv ur K1_TAXONOMI. Dela upp i faktorer har sin författade bank; de andra 36 öppnar
+   ramens drill (undantaget B1, blad-k1-d2-metod.js). TEST (B2): inga författade test → skalet visar "Kommer senare". */
+var METOD = window.BLAD_K1_D2_METOD ? window.BLAD_K1_D2_METOD.trad() : null;
+if(window.Arbetsyta) window.Arbetsyta.retur();
 
-  // Bygg Färdighetsträningens grupper/rader ur taxonomi-noderna (window.K1_TAXONOMI, se
-  // fardighetUrTaxonomi). Lövnoder med visning för utbudslistan grupperas på visning.grupp.
-  function fardighetUrTaxonomi(utbudslistaId){
-    var t = window.K1_TAXONOMI, noder = (t && t.noder) || [];
-    var rader = noder.filter(function(n){
-      return n.niva === 'lovnod' && n.visning && n.visning.utbudslista === utbudslistaId;
-    });
-    var grupper = {};
-    rader.forEach(function(n){
-      var v = n.visning;
-      if(!grupper[v.grupp]) grupper[v.grupp] = { rubrik: v.grupp, ordning: v.gruppordning, rader: [] };
-      grupper[v.grupp].rader.push(n);
-    });
-    return Object.keys(grupper).map(function(k){ return grupper[k]; })
-      .sort(function(a, b){ return a.ordning - b.ordning; })
-      .map(function(gr){
-        gr.rader.sort(function(a, b){ return a.visning.radordning - b.visning.radordning; });
-        return { ko: gr.rubrik, drills: gr.rader.map(function(n){
-          var v = n.visning;
-          return { titel: (v.titel || n.namn), formaga: v.etikett, ko: n.id.split(':')[0],
-                   formagaKey: v.formagaKey || undefined, niva: v.niva || undefined, kommer: !!v.kommer };
-        }) };
-      });
-  }
-  // ── ÖVA: blad-nav. Addition/Subtraktion delas ur BLAD_ADDSUB (grupper efter beslut 5/4) ──
-  var addsub = window.BLAD_ADDSUB || {intro:'',grupper:[]};
-  var addG=[0,1,3,4,6].map(function(i){return addsub.grupper[i];}).filter(Boolean);   // Beräkna·Vilka tal·Talsorterna·Flytta över·Flytta över(2)
-  // Egna "Vilket tal saknas?"-luckor för subtraktion (motorn orörd – byggs i skalet)
-  function subRi(lo,hi){ return lo+Math.floor(Math.random()*(hi-lo+1)); }
-  function subDstr(sI,dec){ if(dec===0) return String(sI); var s=String(sI).padStart(dec+1,'0'); return (s.slice(0,-dec)||'0')+','+s.slice(-dec); }
-  function subLuckaHel(){                                     // två heltal
-    var a=subRi(41,98), x=subRi(11,a-11);                    // a − __ = a−x
-    var b=subRi(13,49), d=subRi(11,89);                      // __ − b = d  → m=b+d
-    return {rubrik:'Vilket tal saknas?', rader:[
-      {typ:'lucka', text:a+' − __ = '+(a-x), svar:x},
-      {typ:'lucka', text:'__ − '+b+' = '+d, svar:b+d}
-    ]};
-  }
-  function subLuckaDec(){                                     // tre decimaltal, inget tal > hundratal
-    function A(){ var aT=subRi(300,1990), xT=subRi(21,aT-21); return {typ:'lucka', text:subDstr(aT,1)+' − __ = '+subDstr(aT-xT,1), svar:xT/10}; }
-    function B(){ var bT=subRi(50,900), dT=subRi(50,900); return {typ:'lucka', text:'__ − '+subDstr(bT,1)+' = '+subDstr(dT,1), svar:(bT+dT)/10}; }
-    return {rubrik:'Vilket tal saknas?', rader:[A(), B(), A()]};
-  }
-  // Uppställning · Addition bakifrån · [ny heltals-lucka] · Öka&minska · [decimal-lucka ersätter motorns index 8]
-  var subG=[ addsub.grupper[2], addsub.grupper[5], subLuckaHel(), addsub.grupper[7], subLuckaDec() ].filter(Boolean);
+/* ── MOMENTEN: fyra moment med Blad 1–4 i A och B (doc/innehall/k1-d2-fyra-raknesatt.md; B3 löst för d2). ── */
+var MOMENT = [
+  { id: 'addsub', data: window.BLAD_K1_D2_ADDSUB },
+  { id: 'mult',   data: window.BLAD_K1_D2_MULT },
+  { id: 'div',    data: window.BLAD_K1_D2_DIV },
+  { id: 'prio',   data: window.BLAD_K1_D2_PRIO }
+].map(function(m){ return { id: m.id, titel: m.data ? m.data.MOMENT.titel : m.id, ar: 7, roll: 'karna',
+                            bladen: m.data ? m.data.MOMENT.blad : [],
+                            niva: m.data ? { prefix: m.data.MOMENT.nivaPrefix, id: m.data.MOMENT.nivaId } : null }; });
 
-  // ── Egen Öva-vy för Addition: metod-rader visar mellanled ("visa på mellanled", inte bara svar).
-  //    Motorn (blad-k1-d2.js) rörs inte; återanvänder dess CSS + globala jamforTal/visaKonfetti. ──
-  // Mellanled-format per metod (utifrån gruppens rubrik):
-  //  sum  = N rutor som summeras till svaret (talsorterna, flytta över, addition bakifrån)
-  //  diff = 2 rutor vars skillnad blir svaret (öka och minska lika: 642 − 400 = 242)
-  //  none = ingen mellanled, bara svar (uppställning – görs på papper)
-  function metodSpec(grupp, rad){
-    var rub=(grupp.rubrik||'').toLowerCase();
-    if(rub.indexOf('talsorterna')>=0){
-      var nums=(rad.vansterText.match(/[0-9]+(?:[.,][0-9]+)?/g)||[]).map(function(x){return x.replace(',','.');});
-      var intDig=1, dec=0;
-      nums.forEach(function(s){ var p=s.split('.'); intDig=Math.max(intDig,(p[0].replace(/^0+/,'')||'0').length); if(p[1]) dec=Math.max(dec,p[1].length); });
-      return {typ:'sum', antal:intDig+dec, op:'+'};
-    }
-    if(rub.indexOf('öka och minska')>=0) return {typ:'diff', antal:2, op:'−'};
-    if(rub.indexOf('uppställning')>=0)   return {typ:'none'};
-    return {typ:'sum', antal:2, op:'+'};   // flytta över, addition bakifrån – två termer/steg
-  }
+var scen = document.getElementById('scen-moment');
 
-  // Tolka "419 + 145 =" → {a,b,op,dec}. Hanterar tusenmellanslag och komma-decimaler.
-  function parseUpp(vansterText){
-    var s = String(vansterText).replace(/\s/g,'').replace(/=$/,'');
-    var m = s.match(/^([\d.,]+)([+−\-])([\d.,]+)$/);
-    if(!m) return null;
-    function decs(t){ var i=t.indexOf(','); if(i<0) i=t.indexOf('.'); return i<0?0:(t.length-i-1); }
-    return { a: parseFloat(m[1].replace(',','.')), b: parseFloat(m[3].replace(',','.')),
-             op: (m[2]==='+' ? '+' : '−'), dec: Math.max(decs(m[1]), decs(m[3])) };
-  }
-
-  // Interaktivt uppställnings-"anteckningsblock". op '+'|'−'. Rättas via .check().
-  function byggUppstBlock(mount, a, b, op, dec){
-    var scale = Math.pow(10, dec);
-    var aI = Math.round(a*scale), bI = Math.round(b*scale);
-    var ansI = op==='+' ? (aI+bI) : (aI-bI);
-    var opSign = op==='+' ? '+' : '−';
-    function intDigs(x){ return String(Math.floor(x/scale)).length; }
-    var total = Math.max(intDigs(aI), intDigs(bI), intDigs(ansI), 1) + dec;
-    function dgt(x,p){ return Math.floor(x/Math.pow(10,p))%10; }
-    function hasP(x,p){ return Math.floor(x/Math.pow(10,p))>0 || p===0; }
-    var cols=[];
-    for(var p=total-1;p>=0;p--){ cols.push({t:'d',p:p}); if(dec>0 && p===dec) cols.push({t:'dot'}); }
-    var lanMode=false, nastaMinne=1;
-
-    var h='<div class="uppb">';
-    h+='<div class="uppb-row"><div class="uppb-opcell"></div>'+cols.map(function(c){ return c.t==='dot'?'<div class="uppb-dot"></div>':'<div class="uppb-cell" data-mem="'+c.p+'"></div>'; }).join('')+'</div>';
-    h+='<div class="uppb-row"><div class="uppb-opcell"></div>'+cols.map(function(c){
-      if(c.t==='dot') return '<div class="uppb-dot pt">,</div>';
-      var d=hasP(aI,c.p)?dgt(aI,c.p):null;
-      return d===null?'<div class="uppb-cell"></div>':'<div class="uppb-cell"><span class="uppb-dig'+(op==='−'?' borrowable':'')+'" data-ap="'+c.p+'">'+d+'</span></div>';
-    }).join('')+'</div>';
-    h+='<div class="uppb-row"><div class="uppb-opcell op">'+opSign+'</div>'+cols.map(function(c){
-      if(c.t==='dot') return '<div class="uppb-dot pt">,</div>';
-      var d=hasP(bI,c.p)?dgt(bI,c.p):null;
-      return '<div class="uppb-cell">'+(d===null?'':'<span class="uppb-dig">'+d+'</span>')+'</div>';
-    }).join('')+'</div>';
-    h+='<div class="uppb-line"></div>';
-    h+='<div class="uppb-row"><div class="uppb-opcell"></div>'+cols.map(function(c){
-      return c.t==='dot'?'<div class="uppb-dot pt">,</div>':'<div class="uppb-cell"><input class="uppb-ans" data-p="'+c.p+'" inputmode="numeric" maxlength="1"></div>';
-    }).join('')+'</div>';
-    h+='</div>';
-    h+='<div class="uppb-ctrls">'
-      +(op==='+'?'<button type="button" class="uppb-btn" data-act="minne">↑ Lägg till minnessiffra</button>'
-                :'<button type="button" class="uppb-btn" data-act="lan">↖ Lån</button>')
-      +'<span class="uppb-hint" data-hint></span></div>';
-    h+='<div class="uppb-keypad">'+['7','8','9','4','5','6','1','2','3'].map(function(k){return '<button type="button" class="uppb-key" data-k="'+k+'">'+k+'</button>';}).join('')
-      +'<button type="button" class="uppb-key" data-k="0">0</button><button type="button" class="uppb-key util" data-k="back">⌫</button></div>';
-    mount.innerHTML = h;
-
-    var ansEls = Array.prototype.slice.call(mount.querySelectorAll('.uppb-ans')).sort(function(x,y){return parseInt(x.dataset.p)-parseInt(y.dataset.p);});
-    var active = ansEls[0]||null;
-    mount.addEventListener('focusin', function(e){ if(e.target.tagName==='INPUT') active=e.target; });
-    ansEls.forEach(function(inp,i){ inp.addEventListener('input', function(){ inp.value=inp.value.replace(/[^0-9]/g,''); inp.classList.remove('correct','wrong'); if(inp.value && i<ansEls.length-1) ansEls[i+1].focus(); }); });
-    mount.querySelectorAll('.uppb-key').forEach(function(btn){ btn.addEventListener('mousedown', function(e){ e.preventDefault();
-      if(!active||active.disabled) active=ansEls[0]; if(!active) return;
-      if(btn.dataset.k==='back') active.value=active.value.slice(0,-1); else active.value=btn.dataset.k;
-      active.dispatchEvent(new Event('input',{bubbles:true})); active.focus();
-    }); });
-    var minneBtn = mount.querySelector('[data-act="minne"]');
-    if(minneBtn) minneBtn.onclick = function(){
-      if(nastaMinne>total-1) return;
-      var cell=mount.querySelector('[data-mem="'+nastaMinne+'"]'); if(!cell) return;
-      cell.innerHTML='<input class="uppb-mem-in" inputmode="numeric" maxlength="1">';
-      var mi=cell.querySelector('input');
-      mi.addEventListener('input', function(){ mi.value=mi.value.replace(/[^0-9]/g,''); });
-      mi.addEventListener('click', function(){ if(mi.value.trim()!=='' && document.activeElement!==mi) mi.classList.toggle('struck'); });
-      mi.addEventListener('dblclick', function(){ mi.classList.toggle('struck'); });
-      nastaMinne++; if(nastaMinne>total-1) minneBtn.disabled=true; mi.focus();
-    };
-    var lanBtn = mount.querySelector('[data-act="lan"]'), hint=mount.querySelector('[data-hint]');
-    if(lanBtn){
-      lanBtn.onclick=function(){ lanMode=!lanMode; lanBtn.classList.toggle('is-active',lanMode); if(hint) hint.textContent=lanMode?'Klicka på siffran du lånar av':''; };
-      mount.querySelectorAll('.borrowable').forEach(function(el){ el.addEventListener('click', function(){
-        if(!lanMode) return;
-        var p=parseInt(el.dataset.ap); el.classList.toggle('struck');
-        var recv=mount.querySelector('[data-mem="'+(p-1)+'"]');
-        if(recv) recv.innerHTML = el.classList.contains('struck') ? '<span class="uppb-ten">10</span>' : '';
-        lanMode=false; lanBtn.classList.remove('is-active'); if(hint) hint.textContent='';
-      }); });
-    }
-    setTimeout(function(){ if(ansEls[0]) ansEls[0].focus(); }, 30);
-
-    return { check: function(){
-      var allRight=true;
-      ansEls.forEach(function(inp){
-        var p=parseInt(inp.dataset.p), exp=dgt(ansI,p);
-        var posExists=Math.floor(ansI/Math.pow(10,p))>0||p===0;
-        var val=inp.value===''?-1:parseInt(inp.value);
-        inp.classList.remove('correct','wrong');
-        if(!posExists && (inp.value===''||val===0)){/*ok*/}
-        else if(val===exp) inp.classList.add('correct');
-        else { inp.classList.add('wrong'); allRight=false; }
-      });
-      return allRight;
-    } };
-  }
-
-  function bygg_ova_metod(rotEl, blad){
-    var h='<div class="ovn-sheet"><h2>'+blad.titel+'</h2>';
-    h+='<div class="ovn-exempel" style="font-size:13px;">Visa <strong>mellanledet</strong> för metoden och skriv svaret. Alla korrekta mellanled godtas.</div>';
-    (blad.grupper||[]).forEach(function(grupp,gi){
-      // data-mellanled: kravet står i DATAN, inte i rubriktexten (verktyg/mellanled-grind.js).
-      h+='<div class="ovn-grupp"'+(grupp.mellanled?' data-mellanled="'+grupp.mellanled+'"':'')+'><div class="ovn-grupp-rubrik">'+(gi+1)+'. '+grupp.rubrik+'</div>';
-      var bok=96;
-      (grupp.rader||[]).forEach(function(rad){
-        bok++; var L=String.fromCharCode(bok)+')';
-        if(rad.typ==='enkel'){
-          var spec=metodSpec(grupp,rad);
-          if(spec.typ==='none'){
-            var pu=parseUpp(rad.vansterText);
-            h+='<div class="ovn-rad ova-upp-rad"><span class="ovn-label">'+L+'</span>'
-              +'<span class="ovn-text ovn-num">'+rad.vansterText+'</span>'
-              +'<input class="ovn-in ova-svar" data-svar="'+rad.svar+'" inputmode="decimal" autocomplete="off" style="width:100px;">'
-              +(pu?'<button type="button" class="ova-upp-toggle" data-a="'+pu.a+'" data-b="'+pu.b+'" data-op="'+pu.op+'" data-dec="'+pu.dec+'">Räkna här ▾</button>':'')
-              +'</div>'
-              +(pu?'<div class="ova-upp-block" hidden></div>':'');
-          } else {
-            var boxar='';
-            for(var bi=0;bi<spec.antal;bi++){
-              boxar += (bi>0?'<span class="ovn-text ova-plus">'+spec.op+'</span>':'')
-                + '<input class="ovn-in ova-mellan-box" inputmode="decimal" autocomplete="off" style="width:60px;text-align:left;">';
-            }
-            h+='<div class="ovn-rad ova-metod-rad"><span class="ovn-label">'+L+'</span>'
-              +'<span class="ovn-text ovn-num">'+rad.vansterText+'</span>'
-              +'<span class="ova-mellan-grupp" data-svar="'+rad.svar+'" data-antal="'+spec.antal+'" data-typ="'+spec.typ+'" style="display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;">'+boxar+'</span>'
-              +'<span class="ovn-text">=</span>'
-              +'<input class="ovn-in ova-slutsvar" data-svar="'+rad.svar+'" inputmode="decimal" autocomplete="off" style="width:84px;"></div>';
-          }
-        } else if(rad.typ==='lucka'){
-          var bitar=String(rad.text).split('__');
-          h+='<div class="ovn-rad"><span class="ovn-label">'+L+'</span>'
-            +'<span class="ovn-text" style="min-width:160px;">'+(bitar[0]||'')
-            +'<input class="ovn-in ova-svar" data-svar="'+rad.svar+'" inputmode="decimal" autocomplete="off" style="width:90px;margin:0 4px;">'
-            +(bitar[1]||'')+'</span></div>';
-        } else if(rad.typ==='text'){
-          h+='<div class="ovn-rad"><span class="ovn-label">'+L+'</span>'
-            +'<span class="ovn-text" style="flex:1;min-width:160px;">'+rad.fraga+'</span>'
-            +'<input class="ovn-in bred ova-svar" data-svar="'+rad.svar+'" inputmode="decimal" autocomplete="off"></div>';
-        } else if(rad.typ==='term'){
-          var tn=rad.antal||2, tboxar='';
-          for(var ti=0;ti<tn;ti++){
-            tboxar += (ti>0?'<span class="ovn-text ova-plus">+</span>':'')
-              + '<input class="ovn-in ova-term-box" inputmode="decimal" autocomplete="off" style="width:60px;text-align:left;">';
-          }
-          h+='<div class="ovn-rad ova-term-rad"><span class="ovn-label">'+L+'</span>'
-            +'<span class="ovn-text" style="min-width:150px;">'+rad.fraga+'</span>'
-            +'<span class="ova-term-grupp" data-summa="'+rad.summa+'" data-antal="'+tn+'" style="display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;">'+tboxar+'</span></div>';
-        } else if(rad.typ==='tvatal'){
-          h+='<div class="ovn-rad"><span class="ovn-label">'+L+'</span>'
-            +'<span class="ovn-text" style="flex:1;min-width:160px;">'+rad.fraga+'</span>'
-            +'<input class="ovn-in ova-tvatal" data-tal="'+rad.tal.join(',')+'" inputmode="decimal" autocomplete="off" style="width:80px;"> <span class="ovn-text">och</span> '
-            +'<input class="ovn-in ova-tvatal" data-tal="'+rad.tal.join(',')+'" inputmode="decimal" autocomplete="off" style="width:80px;"></div>';
-        }
-      });
-      h+='</div>';
-    });
-    h+='<div class="ovn-wrap" style="padding-top:0;">';
-    // DELAD AK8_UI-keypad (migrerad från inline .ovn-keypad).
-    h+=AK8_UI.keypadHTML();
-    h+='<div class="ovn-kontroll-rad"><button type="button" class="ovn-kontroll" data-action="kontroll">Kontrollera</button><button type="button" class="ovn-aterstall" data-action="reset">Börja om</button>'+(blad.genererare?'<button type="button" class="ovn-aterstall" data-action="nyttblad">↻ Nytt blad</button>':'')+'</div>';
-    h+='<div class="ovn-sammanf" data-sammanf style="display:none;"></div></div></div>';
-    rotEl.innerHTML=h;
-
-    // "Räkna här" – fäll ut anteckningsblocket (byggs vid första öppning)
-    rotEl.querySelectorAll('.ova-upp-toggle').forEach(function(btn){
-      var block=btn.parentElement.nextElementSibling;
-      if(!block || !block.classList.contains('ova-upp-block')) return;
-      btn.addEventListener('click', function(){
-        if(block.hidden){
-          block.hidden=false;
-          if(!block.dataset.built){
-            block._inst=byggUppstBlock(block, parseFloat(btn.dataset.a), parseFloat(btn.dataset.b), btn.dataset.op, parseInt(btn.dataset.dec,10));
-            block.dataset.built='1';
-          }
-          btn.textContent='Dölj ▴';
-        } else { block.hidden=true; btn.textContent='Räkna här ▾'; }
-      });
-    });
-
-    var inputs=Array.from(rotEl.querySelectorAll('.ovn-in')); var fokus=0;
-    inputs.forEach(function(inp,i){
-      inp.addEventListener('focus',function(){fokus=i;});
-      
-      inp.addEventListener('input',function(){
-        if(inp.classList.contains('ova-mellan-box')) inp.style.width=Math.max(60, inp.value.length*13+22)+'px';
-        var row=inp.closest('.ovn-rad');
-        if(row){ row.querySelectorAll('.ovn-mark,.ovn-fasit').forEach(function(x){x.remove();}); row.querySelectorAll('.ovn-in').forEach(function(x){x.classList.remove('correct','wrong');}); }
-      });
-    });
-    if(window.AK8_UI && AK8_UI.bindKeypad) AK8_UI.bindKeypad(rotEl);
-    function markera(inp,ok,facit){
-      // OBESVARAD RUTA RÄTTAS INTE: ingen färg, inget kryss, inget facit. Den är redan räknad i
-      // nämnaren av anroparen — uppgiften finns kvar att göra.
-      if(String(inp.value).trim()==='') return;
-      var mark=document.createElement('span'); mark.className='ovn-mark '+(ok?'ok':'fel'); mark.textContent=ok?'✓':'✗';
-      inp.classList.add(ok?'correct':'wrong'); inp.insertAdjacentElement('afterend',mark);
-      if(!ok&&facit!=null){ var f=document.createElement('span'); f.className='ovn-fasit'; f.textContent='rätt svar: '+facit; mark.insertAdjacentElement('afterend',f); }
-    }
-    function markEfter(el,ok,facit){
-      var mark=document.createElement('span'); mark.className='ovn-mark '+(ok?'ok':'fel'); mark.textContent=ok?'✓':'✗';
-      el.insertAdjacentElement('afterend',mark);
-      if(!ok&&facit!=null){ var f=document.createElement('span'); f.className='ovn-fasit'; f.textContent=facit; mark.insertAdjacentElement('afterend',f); }
-    }
-    rotEl.querySelector('[data-action="kontroll"]').addEventListener('click',function(){
-      var ratt=0,totalt=0;
-      rotEl.querySelectorAll('.ovn-mark,.ovn-fasit').forEach(function(x){x.remove();});
-      inputs.forEach(function(inp){ inp.classList.remove('correct','wrong'); });
-      rotEl.querySelectorAll('.ovn-rad').forEach(function(row){
-        if(row.classList.contains('ova-metod-rad')){
-          var grp=row.querySelector('.ova-mellan-grupp');
-          var boxes=Array.from(grp.querySelectorAll('.ova-mellan-box'));
-          var svar=parseFloat(grp.dataset.svar);
-          var vals=boxes.map(function(b){return parseFloat(String(b.value).replace(',','.'));});
-          var allNum=vals.every(function(v){return !isNaN(v);});
-          var mOk, facitTxt;
-          if(grp.dataset.typ==='diff'){
-            // två rutor vars skillnad ska bli svaret (och b≠0 så det är ett verkligt mellanled)
-            mOk = allNum && boxes.length===2 && vals[1]!==0 && Math.abs((vals[0]-vals[1])-svar)<1e-6;
-            facitTxt='rätt svar: a − b ska bli '+String(svar).replace('.',',');
-          } else {
-            var sum=vals.reduce(function(a,v){return a+(isNaN(v)?0:v);},0);
-            var noDump=!vals.some(function(v){return Math.abs(v-svar)<1e-6;});   // inte bara svaret i en ruta
-            mOk = allNum && Math.abs(sum-svar)<1e-6 && (boxes.length<2||noDump);
-            facitTxt='rätt svar: summan ska bli '+String(svar).replace('.',',');
-          }
-          // Mellanledet är EN enhet. Är hela gruppen tom är den obesvarad — inte fel.
-          if(boxes.some(function(b){ return String(b.value).trim()!==''; })){
-            boxes.forEach(function(b){ b.classList.add(mOk?'correct':'wrong'); });
-            markEfter(grp,mOk, mOk?null:facitTxt);
-          }
-          totalt++; if(mOk)ratt++;
-          var sInp=row.querySelector('.ova-slutsvar');
-          var sOk=jamforTal(sInp.value,svar); markera(sInp,sOk,sOk?null:String(svar).replace('.',',')); totalt++; if(sOk)ratt++;
-        } else if(row.classList.contains('ova-term-rad')){
-          var tgrp=row.querySelector('.ova-term-grupp');
-          var tboxes=Array.from(tgrp.querySelectorAll('.ova-term-box'));
-          var tsumma=parseFloat(tgrp.dataset.summa);
-          var tvals=tboxes.map(function(b){return parseFloat(String(b.value).replace(',','.'));});
-          var tallNum=tvals.every(function(v){return !isNaN(v);});
-          var tsum=tvals.reduce(function(a,v){return a+(isNaN(v)?0:v);},0);
-          var tnoDump=!tvals.some(function(v){return Math.abs(v-tsumma)<1e-6;});
-          var tOk=tallNum && Math.abs(tsum-tsumma)<1e-6 && (tboxes.length<2||tnoDump);
-          // Termgruppen är EN enhet. Är hela gruppen tom är den obesvarad — inte fel.
-          if(tboxes.some(function(b){ return String(b.value).trim()!==''; })){
-            tboxes.forEach(function(b){ b.classList.add(tOk?'correct':'wrong'); });
-            markEfter(tgrp,tOk, tOk?null:'ska summeras till '+String(tsumma).replace('.',','));
-          }
-          totalt++; if(tOk)ratt++;
-        } else {
-          row.querySelectorAll('.ovn-in').forEach(function(inp){
-            var ok=false, facit=null; totalt++;
-            if(inp.classList.contains('ova-term')){
-              var malS=parseFloat(inp.dataset.term), malA=parseInt(inp.dataset.antal,10);
-              var termer=String(inp.value).replace(/−/g,'-').replace(/\s/g,'').split('+');
-              var s2=0,giltig=true; if(termer.length!==malA)giltig=false;
-              termer.forEach(function(t){var v=parseFloat(t.replace(',','.')); if(isNaN(v))giltig=false; else s2+=v;});
-              ok=giltig&&Math.abs(s2-malS)<1e-9; facit=ok?null:'summan ska bli '+String(malS).replace('.',',');
-            } else if(inp.classList.contains('ova-tvatal')){
-              var mal=inp.dataset.tal.split(',').map(function(x){return parseFloat(x);});
-              var vv=parseFloat(String(inp.value).replace(',','.'));
-              ok=!isNaN(vv)&&mal.some(function(m){return Math.abs(m-vv)<1e-9;}); facit=ok?null:inp.dataset.tal.split(',').join(' och ');
-            } else {
-              var mal2=parseFloat(inp.dataset.svar); ok=jamforTal(inp.value,mal2); facit=ok?null:String(mal2).replace('.',',');
-            }
-            if(ok)ratt++; markera(inp,ok,facit);
-          });
-        }
-      });
-      // Rätta även öppnade anteckningsblock (siffra för siffra)
-      rotEl.querySelectorAll('.ova-upp-block').forEach(function(bl){ if(!bl.hidden && bl._inst) bl._inst.check(); });
-      var sam=rotEl.querySelector('[data-sammanf]'); sam.style.display='block'; sam.classList.remove('ok','delvis');
-      if(ratt===totalt){ sam.classList.add('ok'); sam.innerHTML='<div class="ovn-sammanf-icon">✓</div>Alla rätt! ('+ratt+' av '+totalt+')'; if(typeof visaKonfetti==='function') visaKonfetti(); }
-      else { sam.classList.add('delvis'); sam.innerHTML=ratt+' av '+totalt+' rätt. Rätta de röda och försök igen.'; }
-    });
-    rotEl.querySelector('[data-action="reset"]').addEventListener('click',function(){
-      inputs.forEach(function(inp){ inp.value=''; inp.classList.remove('correct','wrong'); if(inp.classList.contains('ova-mellan-box')) inp.style.width='60px'; });
-      rotEl.querySelectorAll('.ovn-mark,.ovn-fasit').forEach(function(x){x.remove();});
-      var sam=rotEl.querySelector('[data-sammanf]'); sam.style.display='none';
-    });
-    var nyttBladBtn=rotEl.querySelector('[data-action="nyttblad"]');
-    if(nyttBladBtn) nyttBladBtn.addEventListener('click',function(){
-      bygg_ova_metod(rotEl, {titel:blad.titel, intro:blad.intro, grupper:blad.genererare(), genererare:blad.genererare});
-    });
-  }
-
-  // Genererar ett addition-övningsblad med nya, liknande tal (metod-anpassade).
-  function genAddBlad(){
-    function ri(lo,hi){ return lo+Math.floor(Math.random()*(hi-lo+1)); }
-    function dstr(sI,dec){ if(dec===0) return String(sI); var s=String(sI).padStart(dec+1,'0'); return (s.slice(0,-dec)||'0')+','+s.slice(-dec); }
-    function talsort(){ var a=ri(112,989),b=ri(112,989); return {typ:'enkel',vansterText:a+' + '+b+' =',svar:a+b}; }
-    function flyttaHel(){ for(var i=0;i<200;i++){ var x=ri(20,89),g=10-(x%10); if(g<1||g>3)continue; var y=ri(20,89); if(y%10<g||y%10===0)continue; return {typ:'enkel',vansterText:x+' + '+y+' =',svar:x+y}; } return {typ:'enkel',vansterText:'28 + 34 =',svar:62}; }
-    function flyttaStor(){ for(var i=0;i<200;i++){ var x=ri(120,889),g=10-(x%10); if(g<1||g>3)continue; var y=ri(120,889); if(y%10<g||y%10===0)continue; return {typ:'enkel',vansterText:x+' + '+y+' =',svar:x+y}; } return {typ:'enkel',vansterText:'128 + 234 =',svar:362}; }
-    function flyttaDec(){ for(var i=0;i<200;i++){ var xI=ri(21,89),g=10-(xI%10); if(g<1||g>3)continue; var yI=ri(21,89); if(yI%10<g||yI%10===0)continue; return {typ:'enkel',vansterText:dstr(xI,1)+' + '+dstr(yI,1)+' =',svar:(xI+yI)/10}; } return {typ:'enkel',vansterText:'4,8 + 3,5 =',svar:8.3}; }
-    function delaupp(n){ var summa=ri(n*4+2, n*9); return {typ:'term',fraga:'Dela upp '+summa+' i '+(n===2?'två':'tre')+' termer',summa:summa,antal:n}; }
-    function tvatal(){ var t1=ri(8,20),t2=ri(2,t1-2); return {typ:'tvatal',fraga:'Summan av två tal är '+(t1+t2)+' och differensen är '+(t1-t2)+'. Vilka är talen?',tal:[t1,t2]}; }
-    function txtDiff(){ var a=ri(24,60),b=ri(3,15); return {typ:'text',fraga:'Differensen mellan '+a+' och '+b,svar:a-b}; }
-    function txtSum(){ var a=ri(20,60),b=ri(3,15); return {typ:'text',fraga:'Summan av '+a+' och '+b,svar:a+b}; }
-    function saknasHelA(){ var a=ri(31,98),b=ri(31,98); return {typ:'lucka',text:a+' + __ = '+(a+b),svar:b}; }
-    function saknasHelB(){ var a=ri(31,98),b=ri(31,98); return {typ:'lucka',text:'__ + '+b+' = '+(a+b),svar:a}; }
-    function decPar(){ var aI,bI; do{ aI=ri(11,98); bI=ri(11,98); }while(aI%10===0||bI%10===0||(aI+bI)%10===0); return {aI:aI,bI:bI}; }
-    function saknasDecA(){ var p=decPar(); return {typ:'lucka',text:dstr(p.aI,1)+' + __ = '+dstr(p.aI+p.bI,1),svar:p.bI/10}; }
-    function saknasDecB(){ var p=decPar(); return {typ:'lucka',text:'__ + '+dstr(p.bI,1)+' = '+dstr(p.aI+p.bI,1),svar:p.aI/10}; }
-    return [
-      {rubrik:'Beräkna', rader:[txtDiff(), txtSum()]},
-      {rubrik:'Vilka tal?', rader:[delaupp(2), tvatal(), delaupp(3)]},
-      {rubrik:'Beräkna med talsorterna var för sig', mellanled:'kravt', rader:[talsort(), talsort(), talsort()]},
-      {rubrik:'Vilket tal saknas?', rader:[saknasHelA(), saknasHelB()]},
-      {rubrik:'Beräkna med metoden flytta över', rader:[flyttaHel(), flyttaStor(), flyttaDec()]},
-      {rubrik:'Vilket tal saknas?', rader:[saknasDecA(), saknasDecB()]},
-      {rubrik:'Beräkna med metoden flytta över', rader:[flyttaDec(), flyttaHel(), flyttaStor()]}
-    ];
-  }
-
-  var OVA=[
-    {titel:'Addition', mount:'addition', bygg:function(el){ bygg_ova_metod(el,{titel:'Addition',grupper:genAddBlad(),genererare:genAddBlad}); }},
-    {titel:'Subtraktion', mount:'subtraktion', bygg:function(el){ bygg_ova_metod(el,{titel:'Subtraktion',intro:addsub.intro,grupper:subG}); }},
-    {titel:'Multiplikation', mount:'mult'},          // redan auto-renderad av blad-filen
-    {titel:'Division', mount:'div'},
-    {titel:'Prioriteringsregeln', mount:'prio'},
-    {titel:'Problemlösning', mount:'problem', tom:true}
-  ];
-  var navEl=document.getElementById('blad-nav');
-  if(navEl){
-    var mounts=[], knappar=[];
-    function visa(i){ OVA.forEach(function(b,j){ if(mounts[j]) mounts[j].hidden=(j!==i); if(knappar[j]){ var on=(j===i); knappar[j].classList.toggle('is-active',on); knappar[j].setAttribute('aria-selected',on?'true':'false'); } }); }
-    OVA.forEach(function(b,i){
-      var sheet=document.getElementById('sheet-'+b.mount);
-      if(sheet){
-        if(b.bygg) b.bygg(sheet);                                                       // rendera splittat blad (sheet sitter i trädet)
-        else if(b.tom) sheet.innerHTML='<div class="blad-tom"><h3>Kommer snart</h3><p>Problemlösnings-bladet byggs. Träna problemlösning i Färdighetsträningen så länge.</p></div>';
-      }
-      mounts[i]=document.getElementById('blad-'+b.mount);
-      var btn=document.createElement('button'); btn.type='button'; btn.className='blad-nav-btn'; btn.setAttribute('role','tab'); btn.title=b.titel;
-      btn.innerHTML='<span class="blad-nav-nr">'+(i+1)+'</span>'+b.titel;
-      btn.onclick=function(){ visa(i); };
-      navEl.appendChild(btn); knappar[i]=btn;
-    });
-    visa(0);
-  }
-  // ── FÄRDIGHETSTRÄNING: 5 kunskapsområden, deep-link till metod-ramen (embed) ──
-  // FÄRDIGHETSTRÄNING byggs ur taxonomin (window.K1_TAXONOMI, utbudslista 'd2') via
-  // fardighetUrTaxonomi() ovan – i stället för en hårdkodad array. En källa, alla vyer.
-  var fardEl=document.getElementById('fardighet-lista'), frame=document.getElementById('fard-frame'), scen=document.getElementById('fard-scen');
-  if(fardEl){
-    var alla=[];
-    function oppna(btn,p){
-      alla.forEach(function(b){ b.classList.remove('is-active'); b.setAttribute('aria-selected','false'); });
-      btn.classList.add('is-active'); btn.setAttribute('aria-selected','true');
-      var fk=p.formagaKey||p.formaga, url=RAM+'?ko='+encodeURIComponent(p.ko)+'&formaga='+encodeURIComponent(fk)+'&embed=1';
-      if(p.niva&&p.niva<3) url+='&maxniva='+p.niva;
-      if(frame){ frame.style.height=''; frame.src=url; } if(scen) scen.classList.add('har-drill');
-    }
-    fardighetUrTaxonomi('d2').forEach(function(g){
-      var gr=document.createElement('div'); gr.className='fard-grupp';
-      var rub=document.createElement('div'); rub.className='fard-ko'; rub.textContent=g.ko; gr.appendChild(rub);
-      g.drills.forEach(function(p){
-        var b=document.createElement('button'); b.type='button'; b.className='fard-skill'; b.setAttribute('role','tab');
-        if(p.kommer){ b.classList.add('is-kommer'); b.disabled=true; b.setAttribute('aria-disabled','true'); }   // visning.kommer: platsen syns, men leder inte in i tomrum
-        b.innerHTML='<span class="fard-skill-titel">'+p.titel+'</span><span class="fard-skill-formaga">'+p.formaga+'</span>';
-        b.onclick=function(){ oppna(b,p); };
-        gr.appendChild(b); alla.push(b);
-      });
-      fardEl.appendChild(gr);
-    });
-  }
-  // Auto-höjd: drillen (ram i embed) postar sin innehållshöjd → iframen växer till hela
-  // drillen så inget behöver scrollas internt. Skalat till just fard-frame via e.source.
-  window.addEventListener('message', function(e){
-    if(!frame || !e || !e.data || typeof e.data.__fardHeight !== 'number') return;
-    if(e.source !== frame.contentWindow) return;
-    frame.style.height = Math.max(320, Math.min(e.data.__fardHeight, 2200)) + 'px';
+function visaMoment(m){
+  scen.innerHTML = '';
+  // Uppgifter ÖPPEN, Föreläsningar och Metodträning ihopfällda; filmerna och trädet är desamma under alla moment.
+  var S1 = M.sektion(scen, 'Uppgifter'), S2 = M.sektion(scen, 'Föreläsningar'), S3 = M.metodtraning(scen, METOD);
+  // UPPGIFTER — ett blad per rad, "Blad 1" … utan titel; Blad A/B väljs med växeln på uppgiftssidan. SPÄRREN (NivaRad,
+  // §3) — ett blad som inte är nått står med 🔒, utan länk.
+  var l1 = el('div', 'nf-lista');
+  m.bladen.forEach(function(b){
+    var oppet = !window.NivaRad || !m.niva || window.NivaRad.nadd(m.niva.prefix, m.niva.id, b.nr);
+    var a = el(oppet ? 'a' : 'span', 'nf-blad' + (oppet ? '' : ' is-locked'));
+    if(oppet) a.href = 'uppgift.html?moment=' + m.id + '&blad=' + b.nr + 'A';
+    else a.setAttribute('aria-disabled', 'true');
+    a.appendChild(el('span', 'nf-nr', 'Blad ' + b.nr)); a.appendChild(el('span', null, b.titel + (oppet ? '' : ' 🔒')));
+    l1.appendChild(a);
   });
+  S1.body.appendChild(l1);
+  // FÖRELÄSNINGAR — föreläsningsmodulens egen yta (js/data/forelasningar.js, nyckeln ak7-k1-d2); YouTube laddas först
+  // när eleven klickar play.
+  S2.body.parentNode.classList.add('nf-forel');
+  var p2 = el('div'); S2.body.appendChild(p2);
+  if(window.FOREL) window.FOREL.renderFlik(p2, 'ak7-k1-d2');
+  S1.satt(true); S2.satt(false); if(S3) S3.satt(false);
+}
 
-  /* NAVIGATIONSRAMEN monteras SIST: receptet speglar #blad-nav, #fardighet-lista och
-     filmlistan, så de måste vara byggda först. Sidans logik är oförändrad — varje variant
-     i vänsterspalten delegerar klicket till originalknappen. */
-  if(window.NavRamDelkapitel) window.NavRamDelkapitel.montera({ nivaPrefix: 'k1d2' });
+var moment = MOMENT.map(function(m){
+  return { titel: M.horisont(m, TAX, ELEVENS_AR) + m.titel, id: m.id, kommer: false, valj: function(){ visaMoment(m); } };
+});
+
+M.montera({
+  vard: document.getElementById('navram'), rubrik: 'Fyra räknesätt', moment: moment, tester: [],
+  mina: [ { titel: 'Kunskapsläge', sub: '', vy: 'mv-kunskapslage' },
+          { titel: 'Självskattning', sub: '', vy: 'mv-sjalvskattning' } ]
+});
 })();
 </script>
-
-<!-- Problem-Öva-blad (fyra räknesätt, lästal). Innehåll bor HÄR i sidan (blad-filen under
-     js/motor/ orörd); global bygg_blad överskuggar blad-filens GRUND_BLAD_TOM-stub i sheet-problem.
-     Moderat nivå (sen sexa / tidig sjua): korta enstegs-lästal + enstaka tvåstegs, vänliga tal,
-     vardagsnära. Numeriskt facit (data-svar) → självrättas som övriga blad. Joachim kalibrerar. -->
-<script>
-(function(){
-  var PROBLEM_BLAD_D2 = {
-    titel: 'Problemlösning – de fyra räknesätten',
-    intro: 'Läs uppgiften, skriv din uträkning i rutan och fyll i svaret med rätt enhet. Tryck sedan på Kontrollera. Varje blad har alla fyra räknesätten.',
-    grupper: [
-      {rubrik:'Blad 1', rader:[
-        {typ:'problem', fraga:'På en skola går 128 elever i årskurs 7 och 115 elever i årskurs 8. Hur många elever är det tillsammans? <em>Svara i antal elever (st).</em>', svar:243, enhet:'st'},
-        {typ:'problem', fraga:'En buss har 54 sittplatser. 37 av dem är upptagna. Hur många platser är lediga? <em>Svara i antal (st).</em>', svar:17, enhet:'st'},
-        {typ:'problem', fraga:'En kartong rymmer 8 burkar. Hur många burkar är det i 7 kartonger? <em>Svara i antal burkar (st).</em>', svar:56, enhet:'st'},
-        {typ:'problem', fraga:'72 pennor delas lika i 6 lådor. Hur många pennor blir det i varje låda? <em>Svara i antal (st).</em>', svar:12, enhet:'st'},
-        {typ:'problem', fraga:'Anna sparar 45 kr i januari och 68 kr i februari. Hur mycket har hon sparat totalt? <em>Svara i kronor (kr).</em>', svar:113, enhet:'kr'},
-        {typ:'problem', fraga:'Ett lag tränar 3 gånger i veckan, 90 minuter varje gång. Hur många minuter tränar de på en vecka? <em>Svara i minuter (min).</em>', svar:270, enhet:'min'}
-      ]},
-      {rubrik:'Blad 2', rader:[
-        {typ:'problem', fraga:'Ett paket mjölk kostar 14 kr. Du betalar med en 50-lapp. Hur mycket får du tillbaka? <em>Svara i kronor (kr).</em>', svar:36, enhet:'kr'},
-        {typ:'problem', fraga:'I en biosalong finns 12 rader med 9 stolar i varje. Hur många stolar finns det? <em>Svara i antal stolar (st).</em>', svar:108, enhet:'st'},
-        {typ:'problem', fraga:'En sträcka på 96 km delas i 4 lika långa etapper. Hur lång är varje etapp? <em>Svara i kilometer (km).</em>', svar:24, enhet:'km'},
-        {typ:'problem', fraga:'Ett bibliotek lånade ut 156 böcker på måndagen och 138 på tisdagen. Hur många böcker lånades ut totalt? <em>Svara i antal (st).</em>', svar:294, enhet:'st'},
-        {typ:'problem', fraga:'En vattentank rymmer 200 liter. 85 liter har använts. Hur mycket vatten finns kvar? <em>Svara i liter (l).</em>', svar:115, enhet:'l'},
-        {typ:'problem', fraga:'45 elever delas in i grupper med 5 elever i varje. Hur många grupper blir det? <em>Svara i antal grupper (st).</em>', svar:9, enhet:'st'}
-      ]},
-      {rubrik:'Blad 3', rader:[
-        {typ:'problem', fraga:'En godispåse innehåller 6 kolor. Hur många kolor är det i 9 påsar? <em>Svara i antal (st).</em>', svar:54, enhet:'st'},
-        {typ:'problem', fraga:'På en cykeltur åker Ali 17 km före lunch och 23 km efter lunch. Hur långt cyklar han totalt? <em>Svara i kilometer (km).</em>', svar:40, enhet:'km'},
-        {typ:'problem', fraga:'En klass har 250 kr i klasskassan. De köper bollar för 175 kr. Hur mycket finns kvar? <em>Svara i kronor (kr).</em>', svar:75, enhet:'kr'},
-        {typ:'problem', fraga:'84 äpplen packas i påsar med 7 äpplen i varje. Hur många påsar behövs? <em>Svara i antal påsar (st).</em>', svar:12, enhet:'st'},
-        {typ:'problem', fraga:'En förpackning väger 250 gram. Hur mycket väger 4 förpackningar? <em>Svara i gram (g).</em>', svar:1000, enhet:'g'},
-        {typ:'problem', fraga:'Ett flygplan flyger på 900 meters höjd och sjunker sedan 350 meter. På vilken höjd är planet nu? <em>Svara i meter (m).</em>', svar:550, enhet:'m'}
-      ]},
-      {rubrik:'Blad 4', rader:[
-        {typ:'problem', fraga:'I en simhall simmar 34 barn och 28 vuxna. Hur många personer simmar totalt? <em>Svara i antal (st).</em>', svar:62, enhet:'st'},
-        {typ:'problem', fraga:'Tre pizzor delas i 8 bitar var. Alla bitarna delas sedan lika mellan 6 personer. Hur många bitar får var och en? <em>Svara i antal bitar (st).</em>', svar:4, enhet:'st'},
-        {typ:'problem', fraga:'En affär säljer läsk i backar med 24 flaskor. Hur många flaskor är det i 5 backar? <em>Svara i antal flaskor (st).</em>', svar:120, enhet:'st'},
-        {typ:'problem', fraga:'Ett fullsatt tåg har 320 platser. Vid en station stiger 145 personer av. Hur många är kvar ombord? <em>Svara i antal (st).</em>', svar:175, enhet:'st'},
-        {typ:'problem', fraga:'Elin läser 48 sidor på lördagen och 57 sidor på söndagen. Hur många sidor läser hon under helgen? <em>Svara i antal sidor (st).</em>', svar:105, enhet:'st'},
-        {typ:'problem', fraga:'Varje elev behöver 3 pennor. Hur många pennor behövs till 25 elever? <em>Svara i antal (st).</em>', svar:75, enhet:'st'}
-      ]}
-    ]
-  };
-  var el = document.getElementById('sheet-problem');
-  if(el && typeof bygg_blad === 'function') bygg_blad(el, PROBLEM_BLAD_D2);
-})();
-</script>
-
-<script src="../../../js/motor/keypad-clearance.js?v=3acb2b62"></script>
 <script src="../../../js/elevfeedback.js?v=6ddfcedb" defer></script>
 </body>
 </html>

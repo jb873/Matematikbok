@@ -65,5 +65,29 @@
   }
   migreraFantomhinkar();
 
-  window.Mastery = Object.assign(M, { migreraFantomhinkar: migreraFantomhinkar, FANTOM_MIGRATION: FANTOM_MIGRATION });
+  // ── ENGÅNGSFLYTT: KOMPENSATIONSMETODENS EVIDENS (Joachim 2026-12-07, nattens order 3) ─────────────────────────────
+  // Drillen kompensation (metod-mult.js) loggade förr på mult-metoder:faktorer; sedan 2026-12-07 har metoden eget löv,
+  // mult-metoder:kompensation. Det som redan ligger på faktorer kommer därför från kompensationen och flyttas dit:
+  // försöken, lärd-golvet och drillräknarna. Körs en gång per enhet (flaggan), före all ny loggning — "Dela upp i
+  // faktorer" får sina första egna försök efter flytten.
+  var KOMP_FLAGGA = 'k1.migr.kompensation.v1';
+  function flyttaKompensation(){
+    try {
+      if(localStorage.getItem(KOMP_FLAGGA)) return;
+      var F = 'mult-metoder:faktorer', K = 'mult-metoder:kompensation';
+      var m = lasMatris(), lard = lasLard();
+      if(m[F] && m[F].length){ m[K] = (m[K] || []).concat(m[F]); delete m[F]; sparMatris(m); }
+      if(lard[F]){ lard[K] = true; delete lard[F]; localStorage.setItem(LARD_KEY, JSON.stringify(lard)); }
+      var raw = localStorage.getItem(SCORE_KEY_MIGR), tut = raw ? (JSON.parse(raw) || {}) : {};
+      var mm = tut['mult-metoder'];
+      if(mm && mm.faktorer){ var d = mm.kompensation = mm.kompensation || { total: 0, correct: 0 };
+        d.total = (d.total || 0) + (mm.faktorer.total || 0); d.correct = (d.correct || 0) + (mm.faktorer.correct || 0);
+        delete mm.faktorer; localStorage.setItem(SCORE_KEY_MIGR, JSON.stringify(tut)); }
+      localStorage.setItem(KOMP_FLAGGA, '1');
+    } catch(e){}
+  }
+  flyttaKompensation();
+
+  window.Mastery = Object.assign(M, { migreraFantomhinkar: migreraFantomhinkar, FANTOM_MIGRATION: FANTOM_MIGRATION,
+                                      flyttaKompensation: flyttaKompensation });
 })();

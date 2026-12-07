@@ -157,14 +157,19 @@ Varje punkt säger vad som brister, var det mättes och när.
   1–4 med Blad 1–4 i A och B ur `doc/innehall/k1-d1-positionssystem.md`; `blad-k1-d1.js` laddas inte längre av sidorna
   och står kvar för verktygen (`ova-koppling.js`, `test-tacker-ova.js`).
 - [ ] **B3: d2 Addition och d8 Avrundning och Överslag flyttas sist**, först när deras blad är skrivna (inget fryses
-  ur en generator). Den gamla sidan gäller för dem tills dess.
+  ur en generator). Den gamla sidan gäller för dem tills dess. **d2: stängt 2026-12-07** (nattens order punkt 3): de
+  genererade bladen är ersatta av skrivna blad, Moment 1–4 (Addition och subtraktion, Multiplikation, Division,
+  Prioriteringsregeln) med Blad 1–4 i A och B ur `doc/innehall/k1-d2-fyra-raknesatt.md` (`blad-k1-d2-moment.js`).
+  Kvar: d8.
 - [ ] **B1, tillfälligt undantag:** varje löv utan bank öppnar dagens generatordrill. Löven får ingen
   färg av drillen, eftersom drillens försök inte bär något lov-fält; trädet står rött ("inga försök") tills banken
   finns. **d1: stängt 2026-12-07** — 18 löv har bank (`blad-k1-d1-metod.js`, källan `k1d1`; 11 löv med nya tal
   efter banken). Bygg faktorträd (`primtal:metod`) öppnar enligt v3 den befintliga drillen (metodträningens
   vägledande faktorträd i `ak7-k1-ram.html`, ko=primtal, formaga=metod) med filens åtta träd först (`&forst=`,
   `metod-faktortrad.js`; utan parametern som förut). Drillens försök bär inget lov-fält, så lövet får ingen färg av
-  drillen. Momentsida-grindens `GENERATORDRILL` godtar länken.
+  drillen. Momentsida-grindens `GENERATORDRILL` godtar länken. **d2 (2026-12-07, nattens order punkt 3):** Dela upp
+  i faktorer (`mult-metoder:faktorer`) har bank (`blad-k1-d2-metod.js`, källan `k1d2`, 8 uppgifter och nya tal efter
+  filens talregler); de andra 36 löven öppnar generatordrillen som förut (trädet byggs ur taxonomins `visning`).
 - [ ] **`mult-begrepp:metod` "Faktorträd"** har inget delkapitel och gör samma sak som `primtal:metod`; ingen bank.
   Innehållschattens förslag (2026-12-07): dölj lövet. Lövet står inte i d1:s träd. Fråga till Joachim: dölja det i
   kartan och kunskapsläget?
@@ -176,6 +181,25 @@ Varje punkt säger vad som brister, var det mättes och när.
 - [ ] **"Vilka är talen? ▢ och ▢"** (Räkna i positionssystemet Blad 4A/4B uppgift 4) godtar bara 0,4 och 0,6 (0,8 och
   1,2) i den ordningen. Bladkärnans `tvatal` (valfri ordning) rättar varje ruta för sig och godtar "0,4 och 0,4", så
   den är inte bytt. Fråga till Joachim: valfri ordning med en rättning av paret?
+- [ ] **d2: metodträningsfilen har banker för alla 37 löv** (`doc/innehall/k1-d2-metodtraning.md`), men ordern gav
+  d2 bara bankerna för Dela upp i faktorer. De andra 36 är inte byggda. Väntar på order.
+- [ ] **Ramens kort "Dela upp i faktorer"** (`ak7-k1-ram.html`, ko=mult-metoder, formaga=faktorer) öppnar
+  kompensationsdrillen som förut. Drillen loggar nu till det nya lövet `mult-metoder:kompensation`, så kortet ger
+  inte längre evidens på faktorer. Ramen har ingen drill för 25 · 16 = 25 · 4 · 4. Förslag: kortet öppnar lövets bank
+  (drill.html?bank=k1d2:mult-metoder-faktorer) eller döljs. Ändringen syns i kartan och kunskapsläget (sidor utanför
+  ordern), så den är inte gjord.
+- [ ] **Ny och ändrad elevtext i d2 (2026-12-07), väntar på godkännande i elevtextlistan:** lövet
+  `mult-metoder:kompensation` "Kompensationsmetoden" med begreppet "Räkna med ett runt tal och kompensera: 19·6 = 20·6
+  − 1·6."; `mult-metoder:faktorer` fick begreppet "Dela upp en faktor i faktorer: 25·16 = 25·4·4 = 100·4." (förut
+  "Dela upp en faktor: 19·8 = 20·8 − 1·8.", som beskrev kompensationen). Bankens rubrik "Beräkna genom att dela upp i
+  faktorer" är bladens rubrik för samma typ (filen har bara uppgiften).
+- [ ] **Smalruta-svepet, d2 (2026-12-07): 1 rött på 0,1 px.** Avskriftsrutan "(4 + 6) · 3" (Prioriteringsregeln Blad 2,
+  1536 × 864): tom ruta 96 px (inre 80 px), texten 80,1 px. Svepet avrundar texten uppåt till 81 px; rutan växer bara
+  när texten går förbi kanten (scrollWidth), så den växer inte. Ingen synlig klippning. Grinden och kärnan är inte
+  ändrade. Mellanleden i flerled och mellan växer (`BLAD_VAXER`).
+- [ ] **`js/motor/blad/blad-k1-d2.js` laddas inte längre av d2:s sidor** (som `blad-k1-d1.js`); filen står kvar.
+  Den gamla sidans inbäddade lästal (Problemlösning, 24 lästal) och Öva-flikarna visas inte. d2:s 9 filmer står nu i
+  `js/data/forelasningar.js` (`ak7-k1-d2`), ordagrant.
 - [ ] **B2: Test står som "Kommer senare"** tills "<momentet>, Test 1" är författat. Repetitionsprovet Taluppfattning
   täcker kapitlet under tiden.
 - [x] **B5: lövtaggningen för d1 godkänd (Joachim 2026-12-06)** med en ändring: Tals egenskaper grupp 5 →
