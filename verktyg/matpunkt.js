@@ -90,7 +90,20 @@ const SKAL = [
   /* Keypad-grinden (Joachim 2026-11-30): samma undantag. Grinden namnger momentsidan utan vyn ("…/index.html"), så
    * mönstret saknar " @<vy>"; beviset är detsamma. Mönstret träffar också gamla sidor (d4, d7 i k3) som heter index.html
    * och har rutor — `kalla` begränsar raden till sidor som laddar skalet. Uppgiftssidorna (uppgift.html) mäts som förut. */
-  { verktyg: 'keypad-grind.js', monster: /\/index\.html$/, kalla: 'js/motor/arbetsyta/momentsida.js', bevis: 'js/motor/arbetsyta/momentsida.js', skal: 'inga rutor på momentsidan' }
+  { verktyg: 'keypad-grind.js', monster: /\/index\.html$/, kalla: 'js/motor/arbetsyta/momentsida.js', bevis: 'js/motor/arbetsyta/momentsida.js', skal: 'inga rutor på momentsidan' },
+  /* Kontroll-, flerruts-, nämnare- och navram-beteende-grinden (Joachim 2026-12-07, nattens order 1a): samma undantag
+   * som keypad-grinden, samma form (sidan namnges utan vyn; `kalla` begränsar raden till sidor som laddar skalet). */
+  { verktyg: 'kontroll-svep.js', monster: /\/index\.html$/, kalla: 'js/motor/arbetsyta/momentsida.js', bevis: 'js/motor/arbetsyta/momentsida.js', skal: 'inga uppgifter på momentsidan' },
+  { verktyg: 'flerruts-grind.js', monster: /\/index\.html$/, kalla: 'js/motor/arbetsyta/momentsida.js', bevis: 'js/motor/arbetsyta/momentsida.js', skal: 'inga rutor på momentsidan' },
+  { verktyg: 'namnare-grind.js', monster: /\/index\.html$/, kalla: 'js/motor/arbetsyta/momentsida.js', bevis: 'js/motor/arbetsyta/momentsida.js', skal: 'inga uppgifter på momentsidan' },
+  { verktyg: 'navram-beteende.js', monster: /\/index\.html$/, kalla: 'js/motor/arbetsyta/momentsida.js', bevis: 'js/motor/arbetsyta/momentsida.js', skal: 'inga uppgifter på momentsidan (uppgifterna står på uppgiftssidan)' },
+  /* REPETITIONSPROVET (nattens order 1b, 2026-12-07): sidan står i Sidor.alla() därför att den laddar ak8-blad-ui.js,
+   * men den är ett prov i bokskalet. Uppgifterna ritas av provets kärna (rp-*) först efter "Starta testet", och
+   * det finns inga blad, rader eller .ovn-rutor för notationens och brytningens enhet. Grinden kände inte igen
+   * formatet; sidan saknar inget. Provets facit och innehåll mäts av repprov-grind.js. Att notationen och
+   * brytningen inte mäter provets egen rendering står i KO. */
+  { verktyg: 'notation-grind.js', motor: 'js/repprov/repprov-karna.js', bevis: 'js/repprov/repprov-karna.js', skal: 'repetitionsprov i bokskalet: inga blad på sidan, uppgifterna ritas av provets kärna efter Starta (facit: repprov-grind.js)' },
+  { verktyg: 'brytning-grind.js', motor: 'js/repprov/repprov-karna.js', bevis: 'js/repprov/repprov-karna.js', skal: 'repetitionsprov i bokskalet: inga blad på sidan, uppgifterna ritas av provets kärna efter Starta (facit: repprov-grind.js)' }
 ];
 
 /* Träffar en SKAL- eller ETIKETT-rad sidan? Med `sida`: samma sökväg. Med `motor`: sidans källa

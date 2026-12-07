@@ -315,6 +315,10 @@ console.log('NAVRAM-BETEENDE — varje variant byter yta, nivåraden speglar dat
 Sidor.blad().forEach(sida => {
   if(BARA && sida.indexOf(BARA) < 0) return;
   MP.forsok(sida);
+  /* MOMENTSIDAN I NYTT FORMAT (Joachim 2026-12-07, nattens order 1a): inga uppgifter på sidan — de står på
+     uppgiftssidan. Samma undantag som brytnings- och keypad-grinden (matpunkt.js SKAL); sidan mäts inte här. */
+  if(/\/index\.html$/.test(sida) && /js\/motor\/arbetsyta\/momentsida\.js/.test(fs.readFileSync(path.join(ROOT, sida), 'utf8'))){
+    console.log('· ' + sida.replace(/\/index\.html$/, '') + ': momentsida i nytt format — inga uppgifter på sidan (undantag)'); return; }
   const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), fileUrl(path.join(ROOT, sida)), TMP,
     '--vanta-pa', 'laddad', '--timeout', '60000'], { encoding: 'utf8', timeout: 120000 });
   let u = null;

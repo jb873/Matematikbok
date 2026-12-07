@@ -21,9 +21,16 @@ const path = require('path'), fs = require('fs'), os = require('os'), vm = requi
 const ROOT = path.resolve(__dirname, '..');
 const fileUrl = p => 'file:///' + p.replace(/\\/g, '/').replace(/ /g, '%20');
 
+/* STORARNA (nattens order 1c, 2026-12-07): benet mäter nu VARJE uppgiftssida i nytt format, inte bara kapitel 4:s.
+   Gruppens data-logg-store väljer storen som kärnan (blad-karna-b.js): "k4" → MasteryK4, "k3" → MasteryK3, inget →
+   Mastery (k1). Noden prövas mot sin stores taxonomi. */
+const STORAR = { '': { tax: 'js/data/k1-taxonomi.js', namn: 'K1_TAXONOMI' }, k3: { tax: 'js/data/k3-taxonomi.js', namn: 'K3_TAXONOMI' },
+                 k4: { tax: 'js/data/k4-taxonomi.js', namn: 'K4_TAXONOMI' } };
 function noder(){
-  const w = {}; vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'js/data/k4-taxonomi.js'), 'utf8'), { window: w });
-  return new Set(w.K4_TAXONOMI.noder.map(n => n.id));
+  const ut = {};
+  Object.keys(STORAR).forEach(k => { const w = {}; vm.runInNewContext(fs.readFileSync(path.join(ROOT, STORAR[k].tax), 'utf8'), { window: w });
+    ut[k] = new Set(w[STORAR[k].namn].noder.map(n => n.id)); });
+  return ut;
 }
 // Momentsidorna i kapitel 4 (skalet: momentsida.js) och drillarna i deras träd.
 function drillar(){
@@ -55,13 +62,16 @@ const PROBE = String.raw`new Promise(function(res){
     for(var t = 0; t < 60 && !(rot() && rot().querySelector('[data-action="kontroll"]')); t++) await vanta(100);
     var m = rot();
     if(!m) return res({ FEL: 'inget blad' });
-    if(!window.MasteryK4) return res({ ingenStore: true });
+    var ST = { '': window.Mastery, k3: window.MasteryK3, k4: window.MasteryK4 };
+    if(!ST[''] && !ST.k3 && !ST.k4) return res({ ingenStore: true });
     var SABBA = window.__SABBA || null;
-    if(SABBA === 'tyst') MasteryK4.loggaForsok = function(){};
-    if(SABBA === 'dubbel'){ var o = MasteryK4.loggaForsok; MasteryK4.loggaForsok = function(){ o.apply(this, arguments); o.apply(this, arguments); }; }
+    Object.keys(ST).forEach(function(k){ var S = ST[k]; if(!S || !S.loggaForsok) return;
+      if(SABBA === 'tyst') S.loggaForsok = function(){};
+      if(SABBA === 'dubbel'){ var o = S.loggaForsok; S.loggaForsok = function(){ o.apply(this, arguments); o.apply(this, arguments); }; } });
     if(SABBA === 'nod'){ var g0 = m.querySelector('.ovn-grupp[data-logg]'); if(g0) g0.setAttribute('data-logg', 'finns-inte:rakna'); }
     function dek(s){ try { return decodeURIComponent(s); } catch(e){ return s; } }
-    function rakna(){ var x = MasteryK4.lasMatris() || {}, n = {}; Object.keys(x).forEach(function(k){ (x[k] || []).forEach(function(p){ var y = k + '|' + p.resultat; n[y] = (n[y] || 0) + 1; }); }); return n; }
+    function rakna(){ var n = {}; Object.keys(ST).forEach(function(s){ if(!ST[s] || !ST[s].lasMatris) return; var x = ST[s].lasMatris() || {};
+      Object.keys(x).forEach(function(k){ (x[k] || []).forEach(function(p){ var y = s + '·' + k + '|' + p.resultat; n[y] = (n[y] || 0) + 1; }); }); }); return n; }
     function skillnad(a, b){ var d = {}; Object.keys(b).forEach(function(k){ var x = b[k] - (a[k] || 0); if(x) d[k] = x; }); return d; }
     function nodAv(el){ var g = el.closest('[data-logg]'); return g ? { nod: g.getAttribute('data-logg'), store: g.getAttribute('data-logg-store') || '' } : null; }
     // DATA
@@ -69,7 +79,11 @@ const PROBE = String.raw`new Promise(function(res){
     [].forEach.call(m.querySelectorAll('.ovn-grupp'), function(g, gi){
       var r = (g.querySelector('.ovn-grupp-rubrik') || {}).textContent || '';
       ut.data.push({ grupp: (gi + 1) + ' ' + r.replace(/\s+/g, ' ').trim().slice(0, 40), logg: g.getAttribute('data-logg'), store: g.getAttribute('data-logg-store'),
-                     loggarEj: g.hasAttribute('data-loggar-ej') ? g.getAttribute('data-loggar-ej') : null });
+                     loggarEj: g.hasAttribute('data-loggar-ej') ? g.getAttribute('data-loggar-ej') : null,
+                     // RADENS EGEN NOD (kärnan (e), d1:s lövtaggning): gruppen utan logg är hel om varje svarsenhet har en rad med nod.
+                     radLogg: g.querySelectorAll('[data-logg]').length,
+                     enheterUtanRad: [].filter.call(g.querySelectorAll('.ovn-in, .valruta-grid, .ovn-tecken, .ovn-ftrad'), function(e){
+                       var n = e.closest('[data-logg]'); return !(n && g.contains(n)); }).length });
     });
     var enheter = [].slice.call(m.querySelectorAll('.ovn-in, .valruta-grid, .ovn-tecken'));
     ut.enheter = enheter.length;
@@ -80,12 +94,25 @@ const PROBE = String.raw`new Promise(function(res){
     [].forEach.call(m.querySelectorAll('.ovn-typval-grid'), function(g){ var r = dek(g.dataset.ratt);
       var b = [].filter.call(g.querySelectorAll('.valruta-btn'), function(x){ return dek(x.dataset.val) === r; })[0]; if(b) b.click(); });
     await vanta(150);
+    function skriv(i, x){ i.value = x; i.dispatchEvent(new Event('input', { bubbles: true })); }
+    function primf(n){ var f = [], d = 2; while(n > 1){ while(n % d === 0){ f.push(d); n /= d; } d++; } return f; }
+    function tradAv(n){ var f = primf(n); if(f.length === 1) return { v: String(n), p: true, b: null };
+      return { v: String(n), p: false, b: [ { v: String(f[0]), p: true, b: null }, tradAv(n / f[0]) ] }; }
     function facitAv(i){ var d = i.dataset; if(d.brakdel != null){ var p = String(d.visa).split('/'); return d.brakdel === 't' ? p[0] : p[1]; }
       if(d.pform != null) return d.visa; if(d.visa0 || d.visa) return d.visa0 || d.visa;
       // Tomt facit (data-visa="", Resten-raden som ska stå tom, 2026-11-29): rutan lämnas tom, som eleven gör.
       if(d.visa === '' && d.svar === undefined) return '';
       return String(d.svar).replace('.', ','); }
-    [].forEach.call(m.querySelectorAll('.ovn-in'), function(i){ if(i.offsetParent === null) return; i.value = facitAv(i); i.dispatchEvent(new Event('input', { bubbles: true })); });
+    // d1:s rutor (2026-12-07): faktorparet (första paret i radens data-parvisa), intervallet (ett tal inuti), faktorträdet.
+    [].forEach.call(m.querySelectorAll('.ovn-in'), function(i){ if(i.offsetParent === null) return;
+      var rad = i.closest('.ovn-rad');
+      if(i.dataset.faktorpar !== undefined && rad){ var par = [].slice.call(rad.querySelectorAll('input[data-faktorpar]')),
+        pp = (rad.dataset.parvisa || '').split(',')[0].split('·').map(function(x){ return x.trim(); }); return skriv(i, pp[par.indexOf(i)]); }
+      if(i.dataset.min !== undefined && i.dataset.max !== undefined && rad){ var lo = parseFloat(i.dataset.min), hi = parseFloat(i.dataset.max),
+        pr = [].slice.call(rad.querySelectorAll('input[data-min]')), x = lo + (hi - lo) * (pr.indexOf(i) ? 0.75 : 0.5);
+        return skriv(i, String(Math.round(x * 1e6) / 1e6).replace('.', ',')); }
+      skriv(i, facitAv(i)); });
+    [].forEach.call(m.querySelectorAll('.ovn-ftrad'), function(d){ if(d.__ft && d.offsetParent) d.__ft.satt(tradAv(parseInt(d.dataset.ftrad, 10))); });
     [].forEach.call(m.querySelectorAll('.valruta-grid:not(.ovn-typval-grid)'), function(g){ if(!g.offsetParent) return; var r = dek(g.dataset.ratt).split('|');
       [].forEach.call(g.querySelectorAll('.valruta-btn'), function(b){ if(r.indexOf(dek(b.dataset.val)) >= 0) b.click(); }); });
     [].forEach.call(m.querySelectorAll('.ovn-tecken'), function(s){ var r = dek(s.dataset.ratt); var c = [].filter.call(s.querySelectorAll('.ak8-chip'), function(x){ return x.dataset.val === r; })[0]; if(c) c.click(); });
@@ -94,7 +121,7 @@ const PROBE = String.raw`new Promise(function(res){
     var efter1 = rakna(); kn.click(); await vanta(300); var efter2 = rakna();
     // Väntat: varje enhet som bär data-loggat (första försöket loggat) — ett försök 'ratt' till sin nod.
     var vant = {};
-    [].forEach.call(m.querySelectorAll('[data-loggat]'), function(e){ var n = nodAv(e); if(n) vant[n.nod + '|ratt'] = (vant[n.nod + '|ratt'] || 0) + 1; });
+    [].forEach.call(m.querySelectorAll('[data-loggat]'), function(e){ var n = nodAv(e); if(n){ var y = n.store + '·' + n.nod + '|ratt'; vant[y] = (vant[y] || 0) + 1; } });
     ut.live = { nya: skillnad(fore, efter1), andraTrycket: skillnad(efter1, efter2), vant: vant };
     res(Object.assign(ut, { jsFel: window.__e || [] }));
   })().catch(function(e){ res({ FEL: e.message }); });
@@ -104,17 +131,16 @@ const PROBE = String.raw`new Promise(function(res){
 function kor(opt){
   opt = opt || {};
   const NODER = noder(), US = require('./uppgiftssidor');
-  /* Uppgiftssidorna som loggar i k4-storen hittas på storen (sidan laddar js/mastery-k4.js), inte på mappen: sjuans
-     ak7/k4 och åttans kapitel 3 Procent (ak8/k3, samma löv, Joachim 2026-12-04). */
-  const k4store = s => { try { return /js\/mastery-k4\.js/.test(fs.readFileSync(path.join(ROOT, s.split('?')[0]), 'utf8')); } catch(e){ return false; } };
-  const sidor = US.sidor().filter(k4store).concat(drillar()).filter(s => !opt.bara || s.indexOf(opt.bara) >= 0);
+  /* Uppgiftssidorna: varje uppgiftssida i nytt format (verktyg/uppgiftssidor.js, hittad på skalet) — sedan nattens
+     order 1c (2026-12-07) alla, inte bara de som laddar k4-storen; d1 Positionssystem och kapitel 3:s algebra med. */
+  const sidor = US.sidor().concat(drillar()).filter(s => !opt.bara || s.indexOf(opt.bara) >= 0);
   const TMP = path.join(os.tmpdir(), 'loggningsgrind-k4-' + process.pid + '.js');
   fs.writeFileSync(TMP, PROBE);
   const PRE = US.preLas("window.__e=[]; window.addEventListener('error', function(e){ window.__e.push(String(e.message)); });"
     + (opt.sabba ? ' window.__SABBA=' + JSON.stringify(opt.sabba) + ';' : ''), { utanTypval: true });   // proben gör typvalet själv
   let fel = 0, matta = 0, forsok = 0;
-  console.log('\nKAPITEL 4 PROCENT — uppgiftssidorna och drillarna loggar i k4-storen (hittade på skalet: ' + sidor.length + ' sidor)' + (opt.sabba ? ' · SABOTAGE: ' + opt.sabba : ''));
-  if(!sidor.length){ fel++; console.log('✗ inga procentsidor hittades — benet mäter ingenting'); }
+  console.log('\nUPPGIFTSSIDORNA I NYTT FORMAT — uppgiftssidorna och kapitel 4:s drillar loggar i sin store (hittade på skalet: ' + sidor.length + ' sidor)' + (opt.sabba ? ' · SABOTAGE: ' + opt.sabba : ''));
+  if(!sidor.length){ fel++; console.log('✗ inga uppgiftssidor hittades — benet mäter ingenting'); }
   sidor.forEach(sida => {
     const fil = sida.split('?')[0], fraga = sida.slice(fil.length);
     const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), fileUrl(path.join(ROOT, fil)) + fraga, TMP, '--pre', PRE, '--vanta-pa', 'laddad',
@@ -122,21 +148,23 @@ function kor(opt){
     let u = null; try { u = JSON.parse((r.stdout || '').trim().split('\n').filter(l => l.trim().startsWith('{')).pop()); } catch(e){}
     const kort = sida.replace(/^ak7\/k4\//, '').replace(/^js\/motor\/arbetsyta\//, '');
     if(!u || u.FEL){ fel++; console.log('✗ ' + kort + ': ' + (u ? u.FEL : 'inget svar')); return; }
-    if(u.ingenStore){ fel++; console.log('✗ ' + kort + ': sidan laddar ingen k4-store (window.MasteryK4) — ingenting kan loggas'); return; }
+    if(u.ingenStore){ fel++; console.log('✗ ' + kort + ': sidan laddar ingen store (Mastery, MasteryK3, MasteryK4) — ingenting kan loggas'); return; }
     let b = 0;
     const brott = t => { b++; fel++; console.log('✗ ' + kort + ': ' + t); };
     if(u.jsFel && u.jsFel.length) brott('JS-fel: ' + u.jsFel.slice(0, 3).join(' | '));
     // DATA
     u.data.forEach(g => {
-      if(!g.logg && g.loggarEj === null) return brott('DATA grupp ' + g.grupp + ': varken data-logg eller data-loggar-ej');
+      if(!g.logg && g.loggarEj === null && !(g.radLogg && !g.enheterUtanRad))
+        return brott('DATA grupp ' + g.grupp + ': varken data-logg eller data-loggar-ej' + (g.radLogg ? ' (' + g.enheterUtanRad + ' svarsenheter utan radens nod)' : ''));
       if(g.loggarEj !== null && !g.loggarEj.trim()) brott('DATA grupp ' + g.grupp + ': loggarEj utan skäl');
-      if(g.logg && !NODER.has(g.logg)) brott('DATA grupp ' + g.grupp + ': noden "' + g.logg + '" finns inte i k4-taxonomin');
-      if(g.logg && g.store !== 'k4') brott('DATA grupp ' + g.grupp + ': noden "' + g.logg + '" loggar inte i k4-storen (data-logg-store="' + (g.store || '') + '")');
+      const st = g.store || '';
+      if(g.logg && !NODER[st]) brott('DATA grupp ' + g.grupp + ': okänd store data-logg-store="' + st + '"');
+      else if(g.logg && !NODER[st].has(g.logg)) brott('DATA grupp ' + g.grupp + ': noden "' + g.logg + '" finns inte i ' + (st || 'k1') + '-taxonomin');
     });
     if(u.utanNod) brott('DATA ' + u.utanNod + ' svarsenheter utan nod ovanför sig');
     Object.keys(u.enhetNoder).forEach(k => { const [n, s] = k.split('|');
-      if(!NODER.has(n)) brott('DATA en svarsenhet loggar till "' + n + '", som inte finns i k4-taxonomin');
-      else if(s !== 'k4') brott('DATA en svarsenhet med noden "' + n + '" loggar inte i k4-storen'); });
+      if(!NODER[s || '']) brott('DATA en svarsenhet med noden "' + n + '" har okänd store "' + s + '"');
+      else if(!NODER[s || ''].has(n)) brott('DATA en svarsenhet loggar till "' + n + '", som inte finns i ' + (s || 'k1') + '-taxonomin'); });
     // LIVE
     const L = u.live, nycklar = new Set(Object.keys(L.vant).concat(Object.keys(L.nya)));
     if(!Object.keys(L.vant).length) brott('LIVE inga loggade enheter efter rättningen — grinden kan inte mäta loggningen');
@@ -146,7 +174,7 @@ function kor(opt){
     if(!b) console.log('✓ ' + kort + ': ' + u.data.length + ' grupper → ' + Object.keys(L.nya).map(k => k.replace('|ratt', '') + ' +' + L.nya[k]).join(', '));
   });
   try { fs.unlinkSync(TMP); fs.unlinkSync(PRE); } catch(e){}
-  console.log('  kapitel 4: ' + matta + ' sidor mätta, ' + forsok + ' försök');
+  console.log('  uppgiftssidorna i nytt format: ' + matta + ' sidor mätta, ' + forsok + ' försök');
   return fel;
 }
 module.exports = { kor: kor, drillar: drillar };

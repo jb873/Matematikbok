@@ -1899,8 +1899,9 @@ function bladHTML(blad){
         }
         /* rad.bred (TILLÄGG 2026-12-07, k1 d1): den breda rutan för ett långt svar ("1999,999"), som ryms utan att rutan
            växer (fasta svarsrutor växer inte). Klassen ovn-langsvar, inte bred: AK8_UI tar bort bred från en ruta vars
-           facit mäts smalare än golvet + 10 px, och en fast ruta får då inte plats. Utan som förut. */
-        html += '<input class="ovn-in' + (rad.bred ? ' ovn-langsvar' : '') + '" data-svar="' + rad.svar
+           facit mäts smalare än golvet + 10 px, och en fast ruta får då inte plats. Bredden följer facit (nattens order
+           1d, 2026-12-07): --facit-ch = facits antal tecken (karna-b-grund.css). Utan som förut. */
+        html += '<input class="ovn-in' + (rad.bred ? ' ovn-langsvar" style="--facit-ch:' + String(rad.svar).length : '') + '" data-svar="' + rad.svar
           + '" inputmode="decimal" autocomplete="off">';
       } else if(rad.typ === 'intervall'){
         // Skriv tal strikt mellan min och max. Två rutor som standard, en ruta om enkelt:true.
@@ -2350,7 +2351,7 @@ function bladHTML(blad){
         /* rad.ensam och rad.bred (TILLÄGG 2026-12-07, k1 d1 lästal): ensam = frågan står i rubriken, raden är rutan och
            enheten; bred = den breda rutan (ett stort tal, "150 000 000 km", ryms utan att rutan växer). Utan som förut. */
         if(!rad.ensam) html += '<span class="ovn-text" style="flex:1;min-width:160px;">' + brakUt(rad.fraga) + '</span>';
-        html += '<span class="ovn-enhetsruta"><input class="ovn-in' + (rad.bred ? ' ovn-langsvar' : '') + '" data-svar="' + rad.svar
+        html += '<span class="ovn-enhetsruta"><input class="ovn-in' + (rad.bred ? ' ovn-langsvar" style="--facit-ch:' + String(rad.svar).length : '') + '" data-svar="' + rad.svar
           + '" inputmode="decimal" autocomplete="off"><span class="ovn-text"> ' + rad.enhet + '</span></span>';
       } else if(rad.typ === 'text'){
         if(!rad.ensam) html += '<span class="ovn-text" style="flex:1;min-width:160px;">' + brakUt(rad.fraga) + '</span>';   // rad.ensam: se ovan

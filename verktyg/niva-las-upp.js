@@ -130,13 +130,15 @@ const nyPre = require('./typval-visa').snutt + `
 const UPPTACK = `(async function(){
   var v = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); };
   await v(2200);
-  var lankar = {};
+  var lankar = {}, andra = {};
   function samla(){ Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function(a){
-    var h = a.getAttribute('href'); if(/^(\\.\\.\\/[\\w-]+\\/)?uppgift\\.html\\?/.test(h)) lankar[h.replace(/[&?]retur=[^&]*/, '')] = 1; }); }
+    var h = a.getAttribute('href').replace(/[&?]retur=[^&]*/, '');
+    if(/^(\\.\\.\\/)*([\\w-]+\\/)*uppgift\\.html\\?/.test(h)) lankar[h] = 1;
+    else if(/^(\\.\\.\\/)+([\\w-]+\\/)+index\\.html\\?blad=/.test(h)) andra[h] = 1; }); }
   samla();
   var rader = Array.prototype.filter.call(document.querySelectorAll('.nr-rad'), function(b){ return !b.disabled && b.getClientRects().length; });
   for(var i = 0; i < rader.length; i++){ rader[i].click(); await v(350); samla(); }
-  return { lankar: Object.keys(lankar), banker: window.__nfBanker || [], fel: window.__fel || [] };
+  return { lankar: Object.keys(lankar), andra: Object.keys(andra), banker: window.__nfBanker || [], fel: window.__fel || [] };
 })()`;
 let _cache = null;
 function nyformatSidor(){
@@ -159,15 +161,20 @@ function nyformatSidor(){
   ['ak7', 'ak8', 'ak9'].filter(a => fs.existsSync(path.join(ROOT, a))).forEach(a => hitta(a).sort().forEach(index => {
     ut.push({ fil: index, fraga: '' });
     let u = null;
-    for(let forsok = 0; forsok < 2 && !(u && u.lankar && u.lankar.length); forsok++){   // regel 9: en tappad fil körs om
+    const harLankar = u => !!(u && ((u.lankar && u.lankar.length) || (u.andra && u.andra.length)));
+    for(let forsok = 0; forsok < 2 && !harLankar(u); forsok++){   // regel 9: en tappad fil körs om
       const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), fileUrl(path.join(ROOT, index)), tmp + '-upptack.js',
         '--pre', tmp + '-pre.js', '--viewport', NY_VYER[0], '--timeout', '90000'], { encoding: 'utf8', timeout: 150000 });
       try { u = JSON.parse((r.stdout || '').trim().split('\n').pop()); } catch(e){ u = null; }
     }
-    if(!u || !u.lankar || !u.lankar.length){ ut.push({ fil: index, fraga: '', upptacktFel: 'inga länkar till uppgiftssidan hittades' }); return; }
+    if(!harLankar(u)){ ut.push({ fil: index, fraga: '', upptacktFel: 'inga länkar till uppgiftssidan hittades' }); return; }
     const dir = index.replace(/index\.html$/, '');
     /* AVSNITT MED EN DELAD UPPGIFTSSIDA (procent åk 7, Joachim 2026-12-01): momentsidan kan länka uppgiftssidan i en
-       mappgranne ("../d1-procent/uppgift.html?…"). Länken följs dit; en sida som flera momentsidor länkar mäts en gång. */
+       mappgranne ("../d1-procent/uppgift.html?…"). Länken följs dit; en sida som flera momentsidor länkar mäts en gång.
+       DJUPA LÄNKAR (nattens order 1b, 2026-12-07): åttans k3 d1/d3 länkar sjuans blad över årskursen
+       ("../../../ak7/k4/d1-procent/uppgift.html?…"). Mönstret godtar nu varje relativ väg till en uppgift.html, och
+       vägen normaliseras från momentsidans mapp. En länk till en GAMMAL bladsida ("../../../ak7/k1/d6-multiplikation/
+       index.html?blad=decimal-a") räknas som funnen men mäts inte här: den gamla sidan står i grindens egen lista. */
     u.lankar.sort().forEach(h => {
       const i = h.indexOf('?'), fil = path.posix.normalize(dir + h.slice(0, i)), fraga = h.slice(i);
       if(!ut.some(x => x.fil === fil && x.fraga === fraga)) ut.push({ fil: fil, fraga: fraga });

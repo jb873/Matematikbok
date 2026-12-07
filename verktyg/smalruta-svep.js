@@ -157,18 +157,30 @@ const PROBE = `(function(){
 // Sidmängden bor i verktyg/sidor.js — EN upptäckare för alla svep (V9). Här låg förut en
 // ordagrann kopia av samma readdir-funktion; fyra verktyg bar var sin.
 function sidor(){ return Sidor.blad(); }
+/* NYTT FORMAT (nattens order 1c, Joachim 2026-12-07): uppgiftssidorna och drillarna i nytt format mäts också, d1 med.
+   Listan är upptäckarens (verktyg/niva-las-upp.js: momentsidan öppnas, varje länk till uppgiftssidan samlas,
+   spärren upplåst med NivaRad:s egna nycklar). Momentsidorna själva har inga rutor och hoppas över; varianterna
+   (Blad A/B) stegas av probens flikstegning som på de gamla sidorna. */
+const NY = require('./niva-las-upp');
+function nyaSidor(){ return NY.nyformatSidor().filter(s => s.fraga || s.upptacktFel); }
 
 const TMP = path.join(os.tmpdir(), 'smalruta-' + process.pid + '.js');
-fs.writeFileSync(TMP, PROBE);
+const TMP_PRE = path.join(os.tmpdir(), 'smalruta-pre-' + process.pid + '.js');
+fs.writeFileSync(TMP, PROBE); fs.writeFileSync(TMP_PRE, NY.nyPre);
 let fel = 0, typer = {}, sidorMatta = 0;
 console.log('SMALRUTE-SVEP — måttet ska vara ett golv, inte ett tak · mätt vid ' + VYER.join(' och ')
   + (SABBA ? '  [SABBA: ' + SABBA + ']' : '') + '\n');
-sidor().forEach(sida => {
+const JOBB = sidor().map(s => ({ sida: s, url: fileUrl(path.join(ROOT, s)), pre: [] }))
+  .concat(nyaSidor().map(s => ({ sida: s.fil + s.fraga, url: fileUrl(path.join(ROOT, s.fil)) + s.fraga, pre: ['--pre', TMP_PRE],
+                                 upptacktFel: s.upptacktFel })));
+JOBB.forEach(j => {
+  const sida = j.sida;
   if(BARA && sida.indexOf(BARA) < 0) return;
+  if(j.upptacktFel){ fel++; console.log('✗ ' + sida + ': ' + j.upptacktFel); return; }
   sidorMatta++;
   VYER.forEach(vy => {
-  const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), fileUrl(path.join(ROOT, sida)), TMP,
-                               '--vanta-pa', 'blad', '--timeout', '60000', '--viewport', vy], { encoding: 'utf8', timeout: 120000 });
+  const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), j.url, TMP].concat(j.pre).concat(
+                               ['--vanta-pa', 'blad', '--timeout', '60000', '--viewport', vy]), { encoding: 'utf8', timeout: 120000 });
   let u = null;
   try { u = JSON.parse((r.stdout || '').trim().split('\n').pop()); } catch(e){}
   if(!u){ console.log('? ' + sida + ' (' + vy + '): inget svar'); return; }
@@ -186,7 +198,7 @@ sidor().forEach(sida => {
   });
   });
 });
-try { fs.unlinkSync(TMP); } catch(e){}
+try { fs.unlinkSync(TMP); fs.unlinkSync(TMP_PRE); } catch(e){}
 
 // En ruta som inte växte kan vara två helt olika saker: den rymde texten ändå (bra), eller den
 // kunde inte växa fast den behövde (ett fast mått som klipper vid nästa tecken). Skilj dem åt —
