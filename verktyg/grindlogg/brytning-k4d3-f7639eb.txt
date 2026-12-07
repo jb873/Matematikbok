@@ -1,0 +1,36 @@
+BRYTNING-GRIND — K-D strukturerad brytning · K-E korta rutor som växer · K-F strecket mellan huvuduppgifter
+
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=1A @1366x768 · Plugg Procent och byta form: 25 rader, 10 uppgifter, 51 rutor, 21 bokstäver, 15=/4 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=1A @1366x768 · Plugg Procent och byta form: 25 rader, 10 uppgifter, 51 rutor, 21 bokstäver, 15=/4 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=1A @1536x864 · Plugg Procent och byta form: 25 rader, 10 uppgifter, 51 rutor, 21 bokstäver, 15=/4 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=1A @1536x864 · Plugg Procent och byta form: 25 rader, 10 uppgifter, 51 rutor, 21 bokstäver, 15=/4 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=2A @1366x768 · Plugg Andelen: 17 rader, 10 uppgifter, 96 rutor, 11 bokstäver, 16=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=2A @1366x768 · Plugg Andelen: 17 rader, 10 uppgifter, 96 rutor, 11 bokstäver, 16=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=2A @1536x864 · Plugg Andelen: 17 rader, 10 uppgifter, 96 rutor, 11 bokstäver, 16=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=2A @1536x864 · Plugg Andelen: 17 rader, 10 uppgifter, 96 rutor, 11 bokstäver, 16=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=3A @1366x768 · Plugg Delen: 15 rader, 10 uppgifter, 132 rutor, 8 bokstäver, 13=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=3A @1366x768 · Plugg Delen: 15 rader, 10 uppgifter, 132 rutor, 8 bokstäver, 13=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=3A @1536x864 · Plugg Delen: 15 rader, 10 uppgifter, 132 rutor, 8 bokstäver, 13=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=3A @1536x864 · Plugg Delen: 15 rader, 10 uppgifter, 132 rutor, 8 bokstäver, 13=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=4A @1366x768 · Plugg Det hela: 15 rader, 10 uppgifter, 120 rutor, 8 bokstäver, 13=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=4A @1366x768 · Plugg Det hela: 15 rader, 10 uppgifter, 120 rutor, 8 bokstäver, 13=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=4A @1536x864 · Plugg Det hela: 15 rader, 10 uppgifter, 120 rutor, 8 bokstäver, 13=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=4A @1536x864 · Plugg Det hela: 15 rader, 10 uppgifter, 120 rutor, 8 bokstäver, 13=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=5A @1366x768 · Plugg Problemlösning: 21 rader, 10 uppgifter, 93 rutor, 3 bokstäver, 11=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=5A @1366x768 · Plugg Problemlösning: 21 rader, 10 uppgifter, 93 rutor, 3 bokstäver, 11=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=5A @1536x864 · Plugg Problemlösning: 21 rader, 10 uppgifter, 93 rutor, 3 bokstäver, 11=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=5A @1536x864 · Plugg Problemlösning: 21 rader, 10 uppgifter, 93 rutor, 3 bokstäver, 11=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=6A @1366x768 · Provlikt blad 1: 18 rader, 9 uppgifter, 79 rutor, 7 bokstäver, 13=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=6A @1366x768 · Provlikt blad 1: 18 rader, 9 uppgifter, 79 rutor, 7 bokstäver, 13=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=6A @1536x864 · Provlikt blad 1: 18 rader, 9 uppgifter, 79 rutor, 7 bokstäver, 13=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=6A @1536x864 · Provlikt blad 1: 18 rader, 9 uppgifter, 79 rutor, 7 bokstäver, 13=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=7A @1366x768 · Provlikt blad 2: 17 rader, 9 uppgifter, 73 rutor, 2 bokstäver, 10=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=7A @1366x768 · Provlikt blad 2: 17 rader, 9 uppgifter, 73 rutor, 2 bokstäver, 10=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=7A @1536x864 · Provlikt blad 2: 17 rader, 9 uppgifter, 73 rutor, 2 bokstäver, 10=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=7A @1536x864 · Provlikt blad 2: 17 rader, 9 uppgifter, 73 rutor, 2 bokstäver, 10=/0 fria svar
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 168 anmälda mätvärden blev verkliga värden
+
+✓ BRYTNING-GRIND GRÖN · 28 blad, 512 rader, 272 uppgifter, 2576 rutor

@@ -17,7 +17,8 @@ Varje punkt säger vad som brister, var det mättes och när.
   rättades: kapitelsida-grindens handskrivna sidlista (nu upptäckt på disk) och nämnar- och flerruts-grindens filter, som
   inte tog med `ak8/k3/` (nu som sjuans k4, se nästa punkt). 2026-12-05 (senare): samma 13, nu 16 sidor per brott (moment 1
   Grundläggande färdigheter laddar metodträningens motorfiler och räknas som bladsida). 2026-12-05 (repetitionsprovet):
-  samma 13, 57 bladsidor; provsidan är en bladsida och mäts av alla verktyg, utan undantag.
+  samma 13, 57 bladsidor; provsidan är en bladsida och mäts av alla verktyg, utan undantag. 2026-12-07: samma 13, nu 18
+  sidor per brott (k1 d1:s uppgiftssida tillkom; `verktyg/grindlogg/sidlist-f7639eb.txt`).
 
 - [ ] **Nämnar- och flerruts-grinden mäter inte sidorna i nytt format.** Sidorna står i grindarnas lista men ger noll
   mätpunkter (`ak7/k4/andelen`, mätt 2026-12-05), och på `ak8/k3/d2-repetition/uppgift.html` räknar nämnar-grinden 12 av
@@ -36,7 +37,8 @@ Varje punkt säger vad som brister, var det mättes och när.
 - [ ] **Keypad-grinden är röd med 4: nians sidor utan mätpunkter (V14).** `ak9/k1/rakna-med-brak-akr9-ova.html`,
   `rakna-med-brak-fordjupning.html`, `rakna-med-brak-ova.html` och `tal-och-berakna-ova.html` står som "känd röd —
   väntar genomgång" i `verktyg/matpunkt.js` (nians struktur inte genomtänkt än). Samma 4 före beslutet ovan. Mätt
-  2026-12-05. 2026-12-06: samma 4 efter Delen och Det hela med miniräknare; godkänt av Joachim som kända.
+  2026-12-05. 2026-12-06: samma 4 efter Delen och Det hela med miniräknare; godkänt av Joachim som kända. 2026-12-07:
+  samma 4 efter k1 d1 i nytt format (`verktyg/grindlogg/keypad-f7639eb.txt`); d1:s uppgiftssida mäts, utan brott.
 - [ ] **Delkapitel-grinden är röd med 4 fel, alla om testen och `alg-samla:rakna`.** `ak7/k3/d3-forenkla-uttryck`:
   testet "Förenkla uttryck · täcker 1 färdighet" har 0 frågor (ingen testgenerator för `alg-samla:rakna`).
   `ak8/k2/d1-algebraiska-uttryck`: Test 1, 2 och 3 täcker inte `alg-samla:rakna`. Samma 4 på den orörda utcheckningen
@@ -44,7 +46,17 @@ Varje punkt säger vad som brister, var det mättes och när.
   (`verktyg/delkapitel-grind.js`, 14 min per körning; loggarna i `verktyg/grindlogg/`). Ett
   femte fel i nattens körning (8 h, samtidigt med andra grindar och andra sessioners servrar) kom inte tillbaka när
   grinden kördes ensam: det var samtidighet. Antalet kända skulder varierar mellan körningar (9, 10, 11), eftersom
-  drillens upprepningskontroll är slumpad (`div-rakna/storasma`, 7 av 8 distinkta).
+  drillens upprepningskontroll är slumpad (`div-rakna/storasma`, 7 av 8 distinkta). 2026-12-07: samma 4 fel, 16
+  varningar och 11 kända skulder efter k1 d1 i nytt format (`delkapitel-f7639eb.txt`).
+
+- [ ] **Åttans k3 momentsidor d1 och d3 och samlingssidan Repetition fälls av notation-, figur- och brytningsgrinden**
+  (mätt 2026-12-07, ingen körning av de tre på basen 8785632). `ak8/k3/d1-grundlaggande/index.html` och
+  `ak8/k3/d3-miniraknare/index.html`: "inga länkar till uppgiftssidan hittades", båda storlekarna, 4 brott i varje
+  grind. `ak7/k3/repetition-taluppfattning/index.html`: V14 "NOLL mätpunkter, utan skäl och utan etikett" i notation-
+  och brytningsgrinden. Ingen av sidorna ändrades i d1-flytten (bara versionsmärket). Notation-grinden röd med 9: de
+  4 åttan, repetitionen och nians 4 kända. Loggarna: `verktyg/grindlogg/notation-f7639eb.txt`, `figur-e92e549.txt`,
+  `brytning-e92e549.txt`. Brytningsgrindens timeout på `ak7/k4/d3-pluggtillprov/uppgift.html?blad=5A` (Chrome svarade
+  inte) kom inte tillbaka när sidan kördes ensam (`brytning-k4d3-f7639eb.txt`, grön).
 
 ## Repetitionsprovet (order 2026-12-05)
 

@@ -1,0 +1,357 @@
+FIGUR-GRIND — en figur utan formgivning är inte oformad, den är svart
+
+✓ ak7/k1/d10-pluggtillprov (14 figurer, 14 ritade · 106 ytor · 328 linjer · 90 texter)
+✓ ak7/k2/d1-andel-antal (20 figurer, 20 ritade · 70 ytor · 120 linjer · 30 texter)
+✓ ak8/k1/grunder.html (6 figurer, 6 ritade · 30 ytor · 107 linjer · 41 texter)
+✓ ak8/k1/kvadratrotter.html (4 figurer, 4 ritade · 4 ytor · 0 linjer · 4 texter)
+✓ ak8/k1/negativa-tal.html (7 figurer, 7 ritade · 35 ytor · 124 linjer · 41 texter)
+✓ ak8/k1/potenser.html (3 figurer, 3 ritade · 3 ytor · 0 linjer · 6 texter)
+✓ ak8/k1/rakna-med-brak.html (6 figurer, 6 ritade · 25 ytor · 43 linjer · 18 texter)
+✓ ak8/k2/d1-algebraiska-uttryck (9 figurer, 9 ritade · 6 ytor · 23 linjer · 24 texter)
+✓ ak8/k2/d3-parentes (27 figurer, 27 ritade · 29 ytor · 27 linjer · 101 texter)
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=storlek&blad=1A @1366x768 (4 figurer, 4 ritade · 28 ytor · 50 linjer · 21 texter)
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=storlek&blad=1A @1536x864 (4 figurer, 4 ritade · 28 ytor · 50 linjer · 21 texter)
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=storlek&blad=2A @1366x768 (2 figurer, 2 ritade · 14 ytor · 24 linjer · 12 texter)
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=storlek&blad=2A @1536x864 (2 figurer, 2 ritade · 14 ytor · 24 linjer · 12 texter)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?blad=2A @1366x768 (6 figurer, 6 ritade · 4 ytor · 37 linjer · 15 texter)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?blad=2A @1536x864 (6 figurer, 6 ritade · 4 ytor · 37 linjer · 15 texter)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?blad=3A @1366x768 (6 figurer, 6 ritade · 7 ytor · 17 linjer · 17 texter)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?blad=3A @1536x864 (6 figurer, 6 ritade · 7 ytor · 17 linjer · 17 texter)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test1 @1366x768 (1 figurer, 1 ritade · 1 ytor · 0 linjer · 2 texter)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test1 @1536x864 (1 figurer, 1 ritade · 1 ytor · 0 linjer · 2 texter)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test2 @1366x768 (2 figurer, 2 ritade · 1 ytor · 6 linjer · 5 texter)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test2 @1536x864 (2 figurer, 2 ritade · 1 ytor · 6 linjer · 5 texter)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test3 @1366x768 (1 figurer, 1 ritade · 1 ytor · 8 linjer · 2 texter)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test3 @1536x864 (1 figurer, 1 ritade · 1 ytor · 8 linjer · 2 texter)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test4 @1366x768 (1 figurer, 1 ritade · 1 ytor · 8 linjer · 2 texter)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test4 @1536x864 (1 figurer, 1 ritade · 1 ytor · 8 linjer · 2 texter)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test5 @1366x768 (2 figurer, 2 ritade · 3 ytor · 0 linjer · 6 texter)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test5 @1536x864 (2 figurer, 2 ritade · 3 ytor · 0 linjer · 6 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=1A @1366x768 (24 figurer, 24 ritade · 72 ytor · 117 linjer · 0 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=1A @1536x864 (24 figurer, 24 ritade · 72 ytor · 117 linjer · 0 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=2A @1366x768 (30 figurer, 30 ritade · 216 ytor · 54 linjer · 0 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=2A @1536x864 (30 figurer, 30 ritade · 216 ytor · 54 linjer · 0 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=3A @1366x768 (6 figurer, 6 ritade · 0 ytor · 54 linjer · 0 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=3A @1536x864 (6 figurer, 6 ritade · 0 ytor · 54 linjer · 0 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=fortsatta&blad=2A @1366x768 (30 figurer, 30 ritade · 117 ytor · 132 linjer · 0 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=fortsatta&blad=2A @1536x864 (30 figurer, 30 ritade · 117 ytor · 132 linjer · 0 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=fortsatta&blad=3A @1366x768 (6 figurer, 6 ritade · 0 ytor · 36 linjer · 0 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=fortsatta&blad=3A @1536x864 (6 figurer, 6 ritade · 0 ytor · 36 linjer · 0 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=1A @1366x768 (48 figurer, 48 ritade · 207 ytor · 207 linjer · 0 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=1A @1536x864 (48 figurer, 48 ritade · 207 ytor · 207 linjer · 0 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=2A @1366x768 (36 figurer, 36 ritade · 180 ytor · 93 linjer · 0 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=2A @1536x864 (36 figurer, 36 ritade · 180 ytor · 93 linjer · 0 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=3A @1366x768 (18 figurer, 18 ritade · 234 ytor · 0 linjer · 0 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=3A @1536x864 (18 figurer, 18 ritade · 234 ytor · 0 linjer · 0 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=1A @1366x768 (36 figurer, 36 ritade · 147 ytor · 153 linjer · 0 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=1A @1536x864 (36 figurer, 36 ritade · 147 ytor · 153 linjer · 0 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=2A @1366x768 (24 figurer, 24 ritade · 156 ytor · 42 linjer · 0 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=2A @1536x864 (24 figurer, 24 ritade · 156 ytor · 42 linjer · 0 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=3A @1366x768 (36 figurer, 36 ritade · 303 ytor · 81 linjer · 0 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=3A @1536x864 (36 figurer, 36 ritade · 303 ytor · 81 linjer · 0 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=valja&blad=2A @1366x768 (36 figurer, 36 ritade · 186 ytor · 123 linjer · 0 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=valja&blad=2A @1536x864 (36 figurer, 36 ritade · 186 ytor · 123 linjer · 0 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=valja&blad=3A @1366x768 (30 figurer, 30 ritade · 144 ytor · 105 linjer · 0 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=valja&blad=3A @1536x864 (30 figurer, 30 ritade · 144 ytor · 105 linjer · 0 texter)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=1A @1366x768 (2 figurer, 2 ritade · 4 ytor · 44 linjer · 42 texter)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=1A @1536x864 (2 figurer, 2 ritade · 4 ytor · 44 linjer · 42 texter)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=6A @1366x768 (4 figurer, 4 ritade · 11 ytor · 0 linjer · 22 texter)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=6A @1536x864 (4 figurer, 4 ritade · 11 ytor · 0 linjer · 22 texter)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=samma&blad=1A @1366x768 (6 figurer, 6 ritade · 6 ytor · 0 linjer · 14 texter)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=samma&blad=1A @1536x864 (6 figurer, 6 ritade · 6 ytor · 0 linjer · 14 texter)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=1A @1366x768 (6 figurer, 6 ritade · 6 ytor · 0 linjer · 14 texter)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=1A @1536x864 (6 figurer, 6 ritade · 6 ytor · 0 linjer · 14 texter)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=3A @1366x768 (6 figurer, 6 ritade · 5 ytor · 15 linjer · 17 texter)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=3A @1536x864 (6 figurer, 6 ritade · 5 ytor · 15 linjer · 17 texter)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=5A @1366x768 (6 figurer, 6 ritade · 9 ytor · 0 linjer · 20 texter)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=5A @1536x864 (6 figurer, 6 ritade · 9 ytor · 0 linjer · 20 texter)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=3A @1366x768 (7 figurer, 7 ritade · 15 ytor · 12 linjer · 35 texter)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=3A @1536x864 (7 figurer, 7 ritade · 15 ytor · 12 linjer · 35 texter)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=4A @1366x768 (7 figurer, 7 ritade · 16 ytor · 0 linjer · 36 texter)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=4A @1536x864 (7 figurer, 7 ritade · 16 ytor · 0 linjer · 36 texter)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test1 @1366x768 (2 figurer, 2 ritade · 2 ytor · 0 linjer · 5 texter)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test1 @1536x864 (2 figurer, 2 ritade · 2 ytor · 0 linjer · 5 texter)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test3 @1366x768 (2 figurer, 2 ritade · 2 ytor · 0 linjer · 5 texter)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test3 @1536x864 (2 figurer, 2 ritade · 2 ytor · 0 linjer · 5 texter)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test4 @1366x768 (3 figurer, 3 ritade · 9 ytor · 0 linjer · 18 texter)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test4 @1536x864 (3 figurer, 3 ritade · 9 ytor · 0 linjer · 18 texter)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test5 @1366x768 (1 figurer, 1 ritade · 1 ytor · 0 linjer · 2 texter)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test5 @1536x864 (1 figurer, 1 ritade · 1 ytor · 0 linjer · 2 texter)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test6 @1366x768 (1 figurer, 1 ritade · 1 ytor · 0 linjer · 2 texter)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test6 @1536x864 (1 figurer, 1 ritade · 1 ytor · 0 linjer · 2 texter)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test7 @1366x768 (1 figurer, 1 ritade · 1 ytor · 0 linjer · 2 texter)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test7 @1536x864 (1 figurer, 1 ritade · 1 ytor · 0 linjer · 2 texter)
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=4A @1366x768 (2 figurer, 2 ritade · 90 ytor · 0 linjer · 0 texter)
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=4A @1536x864 (2 figurer, 2 ritade · 90 ytor · 0 linjer · 0 texter)
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=1A @1366x768 (6 figurer, 6 ritade · 260 ytor · 0 linjer · 0 texter)
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=1A @1536x864 (6 figurer, 6 ritade · 260 ytor · 0 linjer · 0 texter)
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=6A @1366x768 (2 figurer, 2 ritade · 9 ytor · 0 linjer · 0 texter)
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=6A @1536x864 (2 figurer, 2 ritade · 9 ytor · 0 linjer · 0 texter)
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=3A @1366x768 (2 figurer, 2 ritade · 0 ytor · 6 linjer · 2 texter)
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=3A @1536x864 (2 figurer, 2 ritade · 0 ytor · 6 linjer · 2 texter)
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=4A @1366x768 (2 figurer, 2 ritade · 120 ytor · 0 linjer · 0 texter)
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=4A @1536x864 (2 figurer, 2 ritade · 120 ytor · 0 linjer · 0 texter)
+✓ ak7/k4/d1-procent/uppgift.html?test=delen1 @1366x768 (1 figurer, 1 ritade · 0 ytor · 3 linjer · 1 texter)
+✓ ak7/k4/d1-procent/uppgift.html?test=delen1 @1536x864 (1 figurer, 1 ritade · 0 ytor · 3 linjer · 1 texter)
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=3A @1366x768 (4 figurer, 4 ritade · 8 ytor · 12 linjer · 16 texter)
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=3A @1536x864 (4 figurer, 4 ritade · 8 ytor · 12 linjer · 16 texter)
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=4A @1366x768 (2 figurer, 2 ritade · 0 ytor · 18 linjer · 8 texter)
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=4A @1536x864 (2 figurer, 2 ritade · 0 ytor · 18 linjer · 8 texter)
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=5A @1366x768 (4 figurer, 4 ritade · 120 ytor · 0 linjer · 2 texter)
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=5A @1536x864 (4 figurer, 4 ritade · 120 ytor · 0 linjer · 2 texter)
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=7A @1366x768 (2 figurer, 2 ritade · 4 ytor · 6 linjer · 8 texter)
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=7A @1536x864 (2 figurer, 2 ritade · 4 ytor · 6 linjer · 8 texter)
+✓ ak7/k4/d1-procent/uppgift.html?test=hela1 @1366x768 (1 figurer, 1 ritade · 2 ytor · 3 linjer · 4 texter)
+✓ ak7/k4/d1-procent/uppgift.html?test=hela1 @1536x864 (1 figurer, 1 ritade · 2 ytor · 3 linjer · 4 texter)
+✓ ak7/k4/d1-procent/uppgift.html?blad=1A @1366x768 (12 figurer, 12 ritade · 438 ytor · 13 linjer · 6 texter)
+✓ ak7/k4/d1-procent/uppgift.html?blad=1A @1536x864 (12 figurer, 12 ritade · 438 ytor · 13 linjer · 6 texter)
+✓ ak7/k4/d1-procent/uppgift.html?blad=5A @1366x768 (2 figurer, 2 ritade · 200 ytor · 0 linjer · 0 texter)
+✓ ak7/k4/d1-procent/uppgift.html?blad=5A @1536x864 (2 figurer, 2 ritade · 200 ytor · 0 linjer · 0 texter)
+✓ ak7/k4/d1-procent/uppgift.html?test=test1 @1366x768 (2 figurer, 2 ritade · 105 ytor · 0 linjer · 0 texter)
+✓ ak7/k4/d1-procent/uppgift.html?test=test1 @1536x864 (2 figurer, 2 ritade · 105 ytor · 0 linjer · 0 texter)
+✗ ak8/k3/d1-grundlaggande/index.html @1366x768: inga länkar till uppgiftssidan hittades
+✗ ak8/k3/d1-grundlaggande/index.html @1536x864: inga länkar till uppgiftssidan hittades
+✗ ak8/k3/d3-miniraknare/index.html @1366x768: inga länkar till uppgiftssidan hittades
+✗ ak8/k3/d3-miniraknare/index.html @1536x864: inga länkar till uppgiftssidan hittades
+   drill k3d1:K1: 12 blad gångna (12 i banken) · A B C D E F G H I J K L · inga figurer
+   drill k3d1:K1: 12 blad gångna (12 i banken) · A B C D E F G H I J K L · inga figurer
+   drill k3d1:K2: 11 blad gångna (11 i banken) · A B C D E F G H I J K · inga figurer
+   drill k3d1:K2: 11 blad gångna (11 i banken) · A B C D E F G H I J K · inga figurer
+   drill k3d1:K3: 10 blad gångna (10 i banken) · A B C D E F G H I J · inga figurer
+   drill k3d1:K3: 10 blad gångna (10 i banken) · A B C D E F G H I J · inga figurer
+   drill k3d1:K4: 10 blad gångna (10 i banken) · A B C D E F G H I J · inga figurer
+   drill k3d1:K4: 10 blad gångna (10 i banken) · A B C D E F G H I J · inga figurer
+   drill k3d1:K5: 10 blad gångna (10 i banken) · A B C D E F G H I J
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AK5 @1366x768 (10 figurer, 10 ritade · 4 ytor · 83 linjer · 25 texter)
+   drill k3d1:K5: 10 blad gångna (10 i banken) · A B C D E F G H I J
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AK5 @1536x864 (10 figurer, 10 ritade · 4 ytor · 83 linjer · 25 texter)
+   drill k3d1:K6: 10 blad gångna (10 i banken) · A B C D E F G H I J · inga figurer
+   drill k3d1:K6: 10 blad gångna (10 i banken) · A B C D E F G H I J · inga figurer
+   drill k3d1:K7: 10 blad gångna (10 i banken) · A B C D E F G H I J
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AK7 @1366x768 (10 figurer, 10 ritade · 10 ytor · 0 linjer · 24 texter)
+   drill k3d1:K7: 10 blad gångna (10 i banken) · A B C D E F G H I J
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AK7 @1536x864 (10 figurer, 10 ritade · 10 ytor · 0 linjer · 24 texter)
+   drill k3d1:R1: 24 blad gångna (14 i banken + 10 nya) · A B C D E F G H I J K L M N 15 16 17 18 19 20 21 22 23 24 · inga figurer
+   drill k3d1:R1: 24 blad gångna (14 i banken + 10 nya) · A B C D E F G H I J K L M N 15 16 17 18 19 20 21 22 23 24 · inga figurer
+   drill k3d1:R2: 12 blad gångna (12 i banken) · A B C D E F G H I J K L · inga figurer
+   drill k3d1:R2: 12 blad gångna (12 i banken) · A B C D E F G H I J K L · inga figurer
+   drill k3d1:R3: 22 blad gångna (12 i banken + 10 nya) · A B C D E F G H I J K L 13 14 15 16 17 18 19 20 21 22 · inga figurer
+   drill k3d1:R3: 22 blad gångna (12 i banken + 10 nya) · A B C D E F G H I J K L 13 14 15 16 17 18 19 20 21 22 · inga figurer
+   drill k3d1:R4: 22 blad gångna (12 i banken + 10 nya) · A B C D E F G H I J K L 13 14 15 16 17 18 19 20 21 22 · inga figurer
+   drill k3d1:R4: 22 blad gångna (12 i banken + 10 nya) · A B C D E F G H I J K L 13 14 15 16 17 18 19 20 21 22 · inga figurer
+   drill k3d1:R5: 22 blad gångna (12 i banken + 10 nya) · A B C D E F G H I J K L 13 14 15 16 17 18 19 20 21 22 · inga figurer
+   drill k3d1:R5: 22 blad gångna (12 i banken + 10 nya) · A B C D E F G H I J K L 13 14 15 16 17 18 19 20 21 22 · inga figurer
+   drill k3d1:R6: 10 blad gångna (10 i banken) · A B C D E F G H I J · inga figurer
+   drill k3d1:R6: 10 blad gångna (10 i banken) · A B C D E F G H I J · inga figurer
+   drill k3d1:T1: 10 blad gångna (10 i banken) · A B C D E F G H I J · inga figurer
+   drill k3d1:T1: 10 blad gångna (10 i banken) · A B C D E F G H I J · inga figurer
+   drill k3d1:T2: 10 blad gångna (10 i banken) · A B C D E F G H I J · inga figurer
+   drill k3d1:T2: 10 blad gångna (10 i banken) · A B C D E F G H I J · inga figurer
+   drill k3d1:T3: 10 blad gångna (10 i banken) · A B C D E F G H I J
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AT3 @1366x768 (4 figurer, 4 ritade · 8 ytor · 0 linjer · 16 texter)
+   drill k3d1:T3: 10 blad gångna (10 i banken) · A B C D E F G H I J
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AT3 @1536x864 (4 figurer, 4 ritade · 8 ytor · 0 linjer · 16 texter)
+   drill k3d1:T4: 10 blad gångna (10 i banken) · A B C D E F G H I J · inga figurer
+   drill k3d1:T4: 10 blad gångna (10 i banken) · A B C D E F G H I J · inga figurer
+   drill k3d1:T5: 8 blad gångna (8 i banken) · A B C D E F G H · inga figurer
+   drill k3d1:T5: 8 blad gångna (8 i banken) · A B C D E F G H · inga figurer
+   drill k3d1:T6: 10 blad gångna (10 i banken) · A B C D E F G H I J · inga figurer
+   drill k3d1:T6: 10 blad gångna (10 i banken) · A B C D E F G H I J · inga figurer
+   drill k3d3:F1: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:F1: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:F2: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:F2: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:F3: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:F3: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:F4: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:F4: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:F5: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:F5: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:F6: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:F6: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:M1: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:M1: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:M2: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:M2: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:M3: 11 blad gångna (11 i banken) · A B C D E F G H I J K
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AM3 @1366x768 (11 figurer, 11 ritade · 11 ytor · 0 linjer · 28 texter)
+   drill k3d3:M3: 11 blad gångna (11 i banken) · A B C D E F G H I J K
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AM3 @1536x864 (11 figurer, 11 ritade · 11 ytor · 0 linjer · 28 texter)
+   drill k3d3:M4: 11 blad gångna (11 i banken) · A B C D E F G H I J K
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AM4 @1366x768 (5 figurer, 5 ritade · 18 ytor · 0 linjer · 36 texter)
+   drill k3d3:M4: 11 blad gångna (11 i banken) · A B C D E F G H I J K
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AM4 @1536x864 (5 figurer, 5 ritade · 18 ytor · 0 linjer · 36 texter)
+   drill k3d3:M5: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:M5: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:N1: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:N1: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:N2: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:N2: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:N3: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:N3: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:N4: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:N4: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:N5: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:N5: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:P1: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:P1: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:P2: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:P2: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:P3: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:P3: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:P4: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:P4: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:P5: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:P5: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:P6: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:P6: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:P7: 11 blad gångna (11 i banken) · A B C D E F G H I J K
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AP7 @1366x768 (5 figurer, 5 ritade · 12 ytor · 0 linjer · 25 texter)
+   drill k3d3:P7: 11 blad gångna (11 i banken) · A B C D E F G H I J K
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AP7 @1536x864 (5 figurer, 5 ritade · 12 ytor · 0 linjer · 25 texter)
+   drill k3d3:S1: 8 blad gångna (8 i banken) · A B C D E F G H · inga figurer
+   drill k3d3:S1: 8 blad gångna (8 i banken) · A B C D E F G H · inga figurer
+   drill k3d3:S2: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:S2: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:S3: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:S3: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:S4: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:S4: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:S5: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:S5: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:S6: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k3d3:S6: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k4d1:A1: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k4d1:A1: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k4d1:A2: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k4d1:A2: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k4d1:A3: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k4d1:A3: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k4d1:A4: 8 blad gångna (8 i banken) · A B C D E F G H · inga figurer
+   drill k4d1:A4: 8 blad gångna (8 i banken) · A B C D E F G H · inga figurer
+   drill k4d1:A5: 8 blad gångna (8 i banken) · A B C D E F G H · inga figurer
+   drill k4d1:A5: 8 blad gångna (8 i banken) · A B C D E F G H · inga figurer
+   drill k4d1:A6: 9 blad gångna (9 i banken) · A B C D E F G H I · inga figurer
+   drill k4d1:A6: 9 blad gångna (9 i banken) · A B C D E F G H I · inga figurer
+   drill k4d1:A7: 8 blad gångna (8 i banken) · A B C D E F G H · inga figurer
+   drill k4d1:A7: 8 blad gångna (8 i banken) · A B C D E F G H · inga figurer
+   drill k4d1:B1: 10 blad gångna (10 i banken) · A B C D E F G H I J
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AB1 @1366x768 (10 figurer, 10 ritade · 321 ytor · 0 linjer · 0 texter)
+   drill k4d1:B1: 10 blad gångna (10 i banken) · A B C D E F G H I J
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AB1 @1536x864 (10 figurer, 10 ritade · 321 ytor · 0 linjer · 0 texter)
+   drill k4d1:B2: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k4d1:B2: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k4d1:B3: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k4d1:B3: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k4d1:B4: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k4d1:B4: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k4d1:B5: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k4d1:B5: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k4d1:B6: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k4d1:B6: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k4d1:B7: 10 blad gångna (10 i banken) · A B C D E F G H I J
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AB7 @1366x768 (2 figurer, 2 ritade · 120 ytor · 0 linjer · 0 texter)
+   drill k4d1:B7: 10 blad gångna (10 i banken) · A B C D E F G H I J
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AB7 @1536x864 (2 figurer, 2 ritade · 120 ytor · 0 linjer · 0 texter)
+   drill k4d1:D1: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k4d1:D1: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k4d1:D2: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k4d1:D2: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k4d1:D3: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k4d1:D3: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k4d1:D4: 8 blad gångna (8 i banken) · A B C D E F G H · inga figurer
+   drill k4d1:D4: 8 blad gångna (8 i banken) · A B C D E F G H · inga figurer
+   drill k4d1:D5: 5 blad gångna (5 i banken) · A B C D E · inga figurer
+   drill k4d1:D5: 5 blad gångna (5 i banken) · A B C D E · inga figurer
+   drill k4d1:D6: 8 blad gångna (8 i banken) · A B C D E F G H
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AD6 @1366x768 (3 figurer, 3 ritade · 22 ytor · 5 linjer · 4 texter)
+   drill k4d1:D6: 8 blad gångna (8 i banken) · A B C D E F G H
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AD6 @1536x864 (3 figurer, 3 ritade · 22 ytor · 5 linjer · 4 texter)
+   drill k4d1:D7: 8 blad gångna (8 i banken) · A B C D E F G H · inga figurer
+   drill k4d1:D7: 8 blad gångna (8 i banken) · A B C D E F G H · inga figurer
+   drill k4d1:H1: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k4d1:H1: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k4d1:H2: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k4d1:H2: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k4d1:H3: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k4d1:H3: 20 blad gångna (10 i banken + 10 nya) · A B C D E F G H I J 11 12 13 14 15 16 17 18 19 20 · inga figurer
+   drill k4d1:H4: 8 blad gångna (8 i banken) · A B C D E F G H · inga figurer
+   drill k4d1:H4: 8 blad gångna (8 i banken) · A B C D E F G H · inga figurer
+   drill k4d1:H5: 8 blad gångna (8 i banken) · A B C D E F G H · inga figurer
+   drill k4d1:H5: 8 blad gångna (8 i banken) · A B C D E F G H · inga figurer
+   drill k4d1:H6: 8 blad gångna (8 i banken) · A B C D E F G H
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AH6 @1366x768 (8 figurer, 8 ritade · 23 ytor · 30 linjer · 26 texter)
+   drill k4d1:H6: 8 blad gångna (8 i banken) · A B C D E F G H
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AH6 @1536x864 (8 figurer, 8 ritade · 23 ytor · 30 linjer · 26 texter)
+   drill k4d1:H7: 8 blad gångna (8 i banken) · A B C D E F G H · inga figurer
+   drill k4d1:H7: 8 blad gångna (8 i banken) · A B C D E F G H · inga figurer
+   drill prob-ak7:delar/1: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:delar/1: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:delar/2: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:delar/2: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:delar/3: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:delar/3: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:delar/4: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:delar/4: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:delar/5: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:delar/5: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:delar/6: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:delar/6: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:foljd/1: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:foljd/1: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:foljd/2: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:foljd/2: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:foljd/3: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:foljd/3: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:foljd/4: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:foljd/4: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:foljd/5: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:foljd/5: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:foljd/6: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:foljd/6: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:instruktion/1: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:instruktion/1: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:instruktion/2: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:instruktion/2: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:instruktion/3: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:instruktion/3: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:instruktion/4: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:instruktion/4: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:instruktion/5: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:instruktion/5: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:instruktion/6: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:instruktion/6: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:omkrets/1: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:omkrets/1: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:omkrets/2: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:omkrets/2: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:omkrets/3: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:omkrets/3: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:omkrets/4: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:omkrets/4: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:omkrets/5: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:omkrets/5: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:omkrets/6: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:omkrets/6: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:vinklar/1: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:vinklar/1: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:vinklar/2: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:vinklar/2: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:vinklar/3: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:vinklar/3: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:vinklar/4: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:vinklar/4: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:vinklar/5: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:vinklar/5: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:vinklar/6: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+   drill prob-ak7:vinklar/6: 14 blad gångna (4 i banken + 10 nya) · A B C D E F G H I J K L M N · inga figurer
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 2252 anmälda mätvärden blev verkliga värden
+  · etiketten för ak9/k1/rakna-med-brak-akr9-ova.html behövs inte för DEN HÄR grinden — sidan ger 1 mätpunkter här. Delad lista: pröva de andra grindarna före du tar bort den.
+  · etiketten för ak9/k1/rakna-med-brak-fordjupning.html behövs inte för DEN HÄR grinden — sidan ger 1 mätpunkter här. Delad lista: pröva de andra grindarna före du tar bort den.
+  · etiketten för ak9/k1/rakna-med-brak-ova.html behövs inte för DEN HÄR grinden — sidan ger 1 mätpunkter här. Delad lista: pröva de andra grindarna före du tar bort den.
+  · etiketten för ak9/k1/tal-och-berakna-ova.html behövs inte för DEN HÄR grinden — sidan ger 1 mätpunkter här. Delad lista: pröva de andra grindarna före du tar bort den.
+
+✗ FIGUR-GRIND RÖD (4) · 129 sidor med figurer, 1198 figurer, 8338 ytor, 3966 linjer, 1449 texter

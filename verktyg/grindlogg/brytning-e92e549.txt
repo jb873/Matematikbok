@@ -1,0 +1,986 @@
+BRYTNING-GRIND — K-D strukturerad brytning · K-E korta rutor som växer · K-F strecket mellan huvuduppgifter
+
+✓ ak7/k1/d10-pluggtillprov · Talsystem – tiosystemet: 25 rader, 12 uppgifter, 19 rutor, 19 bokstäver, 9=/10 fria svar
+✓ ak7/k1/d10-pluggtillprov · Talsystem – tallinjer: 0 rader, 0 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d10-pluggtillprov · Talsystem – jobba med tal: 37 rader, 11 uppgifter, 30 rutor, 37 bokstäver, 8=/24 fria svar
+✓ ak7/k1/d10-pluggtillprov · Metoder i de fyra räknesätten: 24 rader, 8 uppgifter, 21 rutor, 24 bokstäver, 21=/0 fria svar
+✓ ak7/k1/d10-pluggtillprov · …division med 10, 100 och 1000: 12 rader, 4 uppgifter, 12 rutor, 12 bokstäver, 12=/0 fria svar
+✓ ak7/k1/d10-pluggtillprov · …ivision med stora och små tal: 21 rader, 7 uppgifter, 21 rutor, 21 bokstäver, 21=/0 fria svar
+✓ ak7/k1/d10-pluggtillprov · Prioriteringsregeln: 8 rader, 3 uppgifter, 16 rutor, 8 bokstäver, 8=/0 fria svar
+✓ ak7/k1/d10-pluggtillprov · Delbarhet: 4 rader, 4 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d10-pluggtillprov · Faktorisera: 0 rader, 0 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d10-pluggtillprov · : 12 rader, 6 uppgifter, 0 rutor, 8 bokstäver, 8=/0 fria svar
+✓ ak7/k1/d10-pluggtillprov · Bråk och decimaltal: 20 rader, 5 uppgifter, 24 rutor, 20 bokstäver, 4=/0 fria svar
+✓ ak7/k1/d10-pluggtillprov · Negativa tal: 9 rader, 3 uppgifter, 9 rutor, 9 bokstäver, 9=/0 fria svar
+✓ ak7/k1/d10-pluggtillprov · Avrundning: 19 rader, 6 uppgifter, 19 rutor, 19 bokstäver, 9=/10 fria svar
+✓ ak7/k1/d10-pluggtillprov · Överslagsräkning: 23 rader, 8 uppgifter, 23 rutor, 23 bokstäver, 23=/0 fria svar
+✓ ak7/k1/d10-pluggtillprov · Lästal: 0 rader, 1 uppgifter, 16 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d10-pluggtillprov · Talsystem – tiosystemet: 25 rader, 12 uppgifter, 19 rutor, 19 bokstäver, 9=/10 fria svar
+✓ ak7/k1/d10-pluggtillprov · Talsystem – tallinjer: 0 rader, 0 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d10-pluggtillprov · Talsystem – jobba med tal: 37 rader, 11 uppgifter, 30 rutor, 37 bokstäver, 8=/24 fria svar
+✓ ak7/k1/d10-pluggtillprov · K-U 1366x768: 3 uppställningar, hela
+✓ ak7/k1/d10-pluggtillprov · K-U 1536x864: 3 uppställningar, hela
+✓ ak7/k1/d2-fyraraknesatt · Addition: 18 rader, 7 uppgifter, 15 rutor, 18 bokstäver, 13=/2 fria svar
+✓ ak7/k1/d2-fyraraknesatt · Subtraktion: 15 rader, 5 uppgifter, 15 rutor, 15 bokstäver, 15=/0 fria svar
+✓ ak7/k1/d2-fyraraknesatt · Multiplikation: 17 rader, 4 uppgifter, 9 rutor, 17 bokstäver, 9=/0 fria svar
+✓ ak7/k1/d2-fyraraknesatt · Division: 20 rader, 5 uppgifter, 20 rutor, 20 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d2-fyraraknesatt · Prioriteringsregeln: 12 rader, 3 uppgifter, 12 rutor, 12 bokstäver, 12=/0 fria svar
+✓ ak7/k1/d2-fyraraknesatt · …lösning – de fyra räknesätten: 0 rader, 4 uppgifter, 24 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d2-fyraraknesatt · K-U 1366x768: 8 uppställningar, hela
+✓ ak7/k1/d2-fyraraknesatt · K-U 1536x864: 8 uppställningar, hela
+✓ ak7/k1/d3-negativa-tal · Begrepp och förståelse: 9 rader, 5 uppgifter, 21 rutor, 7 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d3-negativa-tal · Räkna med negativa tal: 15 rader, 4 uppgifter, 15 rutor, 15 bokstäver, 12=/0 fria svar
+✓ ak7/k1/d3-negativa-tal · Räkna vidare: 15 rader, 4 uppgifter, 15 rutor, 15 bokstäver, 12=/0 fria svar
+✓ ak7/k1/d3-negativa-tal · Fördjupning: 20 rader, 5 uppgifter, 20 rutor, 20 bokstäver, 20=/0 fria svar
+✓ ak7/k1/d3-negativa-tal · …– stående bråk och decimaltal: 18 rader, 4 uppgifter, 18 rutor, 18 bokstäver, 9=/0 fria svar
+✓ ak7/k1/d4-brak-decimal · Bråk ↔ decimal: 15 rader, 2 uppgifter, 7 rutor, 15 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d4-brak-decimal · Bråk ↔ decimal nytt 1: 16 rader, 2 uppgifter, 7 rutor, 16 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d4-brak-decimal · Bråk ↔ decimal nytt 2: 18 rader, 2 uppgifter, 8 rutor, 18 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d4-brak-decimal · Bråk ↔ decimal nytt 3: 16 rader, 2 uppgifter, 7 rutor, 16 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d4-brak-decimal · Tiondelar & hundradelar: 14 rader, 2 uppgifter, 0 rutor, 14 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d4-brak-decimal · Tiondelar & hundradelar nytt 1: 14 rader, 2 uppgifter, 0 rutor, 14 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d4-brak-decimal · Tiondelar & hundradelar nytt 2: 14 rader, 2 uppgifter, 0 rutor, 14 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d4-brak-decimal · Tiondelar & hundradelar nytt 3: 13 rader, 2 uppgifter, 0 rutor, 13 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d5-tiopotenser · …likation med 10, 100 och 1000: 11 rader, 3 uppgifter, 11 rutor, 11 bokstäver, 7=/0 fria svar
+✓ ak7/k1/d5-tiopotenser · …likation med 10, 100 oc nytt 1: 11 rader, 3 uppgifter, 11 rutor, 11 bokstäver, 7=/0 fria svar
+✓ ak7/k1/d5-tiopotenser · …likation med 10, 100 oc nytt 2: 11 rader, 3 uppgifter, 11 rutor, 11 bokstäver, 7=/0 fria svar
+✓ ak7/k1/d5-tiopotenser · …likation med 10, 100 oc nytt 3: 11 rader, 3 uppgifter, 11 rutor, 11 bokstäver, 7=/0 fria svar
+✓ ak7/k1/d5-tiopotenser · Division med 10, 100 och 1000: 16 rader, 4 uppgifter, 16 rutor, 16 bokstäver, 8=/0 fria svar
+✓ ak7/k1/d5-tiopotenser · Division med 10, 100 och nytt 1: 12 rader, 3 uppgifter, 12 rutor, 12 bokstäver, 8=/0 fria svar
+✓ ak7/k1/d5-tiopotenser · Division med 10, 100 och nytt 2: 12 rader, 3 uppgifter, 12 rutor, 12 bokstäver, 8=/0 fria svar
+✓ ak7/k1/d5-tiopotenser · Division med 10, 100 och nytt 3: 12 rader, 3 uppgifter, 12 rutor, 12 bokstäver, 8=/0 fria svar
+✓ ak7/k1/d6-multiplikation · Multiplikation med stora tal: 10 rader, 3 uppgifter, 10 rutor, 10 bokstäver, 7=/0 fria svar
+✓ ak7/k1/d6-multiplikation · Multiplikation med stora nytt 1: 10 rader, 3 uppgifter, 10 rutor, 10 bokstäver, 7=/0 fria svar
+✓ ak7/k1/d6-multiplikation · Multiplikation med stora nytt 2: 10 rader, 3 uppgifter, 10 rutor, 10 bokstäver, 7=/0 fria svar
+✓ ak7/k1/d6-multiplikation · Multiplikation med stora nytt 3: 10 rader, 3 uppgifter, 10 rutor, 10 bokstäver, 7=/0 fria svar
+✓ ak7/k1/d6-multiplikation · Multiplikation med små tal: 12 rader, 3 uppgifter, 12 rutor, 12 bokstäver, 12=/0 fria svar
+✓ ak7/k1/d6-multiplikation · Multiplikation med små t nytt 1: 12 rader, 3 uppgifter, 12 rutor, 12 bokstäver, 12=/0 fria svar
+✓ ak7/k1/d6-multiplikation · Multiplikation med små t nytt 2: 12 rader, 3 uppgifter, 12 rutor, 12 bokstäver, 12=/0 fria svar
+✓ ak7/k1/d6-multiplikation · Multiplikation med små t nytt 3: 12 rader, 3 uppgifter, 12 rutor, 12 bokstäver, 12=/0 fria svar
+✓ ak7/k1/d6-multiplikation · …ikation med stora och små tal: 7 rader, 2 uppgifter, 7 rutor, 7 bokstäver, 7=/0 fria svar
+✓ ak7/k1/d6-multiplikation · …ikation med stora och s nytt 1: 7 rader, 2 uppgifter, 7 rutor, 7 bokstäver, 7=/0 fria svar
+✓ ak7/k1/d6-multiplikation · …ikation med stora och s nytt 2: 7 rader, 2 uppgifter, 7 rutor, 7 bokstäver, 7=/0 fria svar
+✓ ak7/k1/d6-multiplikation · …ikation med stora och s nytt 3: 7 rader, 2 uppgifter, 7 rutor, 7 bokstäver, 7=/0 fria svar
+✓ ak7/k1/d6-multiplikation · Problemuppgifter: 0 rader, 1 uppgifter, 4 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d6-multiplikation · Decimaltal större än 1: 39 rader, 5 uppgifter, 65 rutor, 34 bokstäver, 25=/0 fria svar
+✓ ak7/k1/d6-multiplikation · Decimaltal större än 1: 39 rader, 5 uppgifter, 65 rutor, 34 bokstäver, 25=/0 fria svar
+✓ ak7/k1/d7-division · Division med stora tal: 11 rader, 3 uppgifter, 11 rutor, 11 bokstäver, 7=/0 fria svar
+✓ ak7/k1/d7-division · Division med stora tal nytt 1: 7 rader, 2 uppgifter, 7 rutor, 7 bokstäver, 7=/0 fria svar
+✓ ak7/k1/d7-division · Division med stora tal nytt 2: 7 rader, 2 uppgifter, 7 rutor, 7 bokstäver, 7=/0 fria svar
+✓ ak7/k1/d7-division · Division med stora tal nytt 3: 7 rader, 2 uppgifter, 7 rutor, 7 bokstäver, 7=/0 fria svar
+✓ ak7/k1/d7-division · Division med små tal: 17 rader, 4 uppgifter, 17 rutor, 17 bokstäver, 15=/0 fria svar
+✓ ak7/k1/d7-division · Division med små tal nytt 1: 10 rader, 2 uppgifter, 10 rutor, 10 bokstäver, 10=/0 fria svar
+✓ ak7/k1/d7-division · Division med små tal nytt 2: 10 rader, 2 uppgifter, 10 rutor, 10 bokstäver, 10=/0 fria svar
+✓ ak7/k1/d7-division · Division med små tal nytt 3: 10 rader, 2 uppgifter, 10 rutor, 10 bokstäver, 10=/0 fria svar
+✓ ak7/k1/d7-division · …med små tal – med förlä niva 1: 12 rader, 3 uppgifter, 60 rutor, 12 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d7-division · …med små tal – med förlä niva 2: 8 rader, 2 uppgifter, 24 rutor, 8 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d7-division · …med små tal – med förlä niva 3: 5 rader, 2 uppgifter, 28 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d7-division · Lästal – division: 0 rader, 1 uppgifter, 7 rutor, 6 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d8-avrundning · Avrundning: 12 rader, 1 uppgifter, 12 rutor, 12 bokstäver, 0=/12 fria svar
+✓ ak7/k1/d8-avrundning · Överslagsräkning: 10 rader, 1 uppgifter, 10 rutor, 10 bokstäver, 10=/0 fria svar
+✓ ak7/k1/d8-avrundning · Avrunda miniräknarens svar: 36 rader, 5 uppgifter, 55 rutor, 31 bokstäver, 31=/0 fria svar
+✓ ak7/k1/d8-avrundning · Avrunda miniräknarens svar: 36 rader, 5 uppgifter, 55 rutor, 31 bokstäver, 31=/0 fria svar
+✓ ak7/k2/d1-andel-antal · Andel och antal: 0 rader, 12 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal – nivå 1 niva 1: 12 rader, 2 uppgifter, 6 rutor, 12 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal – nivå 1  nytt 1: 12 rader, 2 uppgifter, 6 rutor, 12 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal – nivå 1  nytt 2: 12 rader, 2 uppgifter, 6 rutor, 12 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal – nivå 1  nytt 3: 12 rader, 2 uppgifter, 6 rutor, 12 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal – nivå 2 niva 2: 12 rader, 2 uppgifter, 6 rutor, 12 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal – nivå 2  nytt 1: 12 rader, 2 uppgifter, 6 rutor, 12 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal – nivå 2  nytt 2: 12 rader, 2 uppgifter, 6 rutor, 12 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal – nivå 2  nytt 3: 12 rader, 2 uppgifter, 6 rutor, 12 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d2-byta-form · …ad form och bråkform –  niva 1: 8 rader, 2 uppgifter, 0 rutor, 8 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d2-byta-form · …ad form och bråkform –  nytt 1: 8 rader, 2 uppgifter, 0 rutor, 8 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d2-byta-form · …ad form och bråkform –  nytt 2: 8 rader, 2 uppgifter, 0 rutor, 8 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d2-byta-form · …ad form och bråkform –  nytt 3: 8 rader, 2 uppgifter, 0 rutor, 8 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d2-byta-form · …ad form och bråkform –  niva 2: 11 rader, 3 uppgifter, 0 rutor, 11 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d2-byta-form · …ad form och bråkform –  nytt 1: 11 rader, 3 uppgifter, 0 rutor, 11 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d2-byta-form · …ad form och bråkform –  nytt 2: 11 rader, 3 uppgifter, 0 rutor, 11 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d2-byta-form · …ad form och bråkform –  nytt 3: 11 rader, 3 uppgifter, 0 rutor, 11 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d2-byta-form · Räkna med former – nivå  niva 1: 9 rader, 3 uppgifter, 12 rutor, 9 bokstäver, 9=/0 fria svar
+✓ ak7/k2/d2-byta-form · Räkna med former – nivå  nytt 1: 9 rader, 3 uppgifter, 12 rutor, 9 bokstäver, 9=/0 fria svar
+✓ ak7/k2/d2-byta-form · Räkna med former – nivå  nytt 2: 9 rader, 3 uppgifter, 12 rutor, 9 bokstäver, 9=/0 fria svar
+✓ ak7/k2/d2-byta-form · Räkna med former – nivå  nytt 3: 9 rader, 3 uppgifter, 12 rutor, 9 bokstäver, 9=/0 fria svar
+✓ ak7/k2/d2-byta-form · Räkna med former – nivå  niva 2: 9 rader, 3 uppgifter, 18 rutor, 9 bokstäver, 9=/0 fria svar
+✓ ak7/k2/d2-byta-form · Räkna med former – nivå  nytt 1: 9 rader, 3 uppgifter, 18 rutor, 9 bokstäver, 9=/0 fria svar
+✓ ak7/k2/d2-byta-form · Räkna med former – nivå  nytt 2: 9 rader, 3 uppgifter, 18 rutor, 9 bokstäver, 9=/0 fria svar
+✓ ak7/k2/d2-byta-form · Räkna med former – nivå  nytt 3: 9 rader, 3 uppgifter, 18 rutor, 9 bokstäver, 9=/0 fria svar
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga – nivå 1 niva 1: 15 rader, 5 uppgifter, 15 rutor, 15 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga – nivå 1 niva 1 nytt 1: 15 rader, 5 uppgifter, 15 rutor, 15 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga – nivå 1 niva 1 nytt 2: 15 rader, 5 uppgifter, 15 rutor, 15 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga – nivå 1 niva 1 nytt 3: 15 rader, 5 uppgifter, 15 rutor, 15 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga – nivå 2 niva 2: 8 rader, 3 uppgifter, 20 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga – nivå 2 niva 2 nytt 1: 8 rader, 3 uppgifter, 20 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga – nivå 2 niva 2 nytt 2: 8 rader, 3 uppgifter, 20 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga – nivå 2 niva 2 nytt 3: 8 rader, 3 uppgifter, 20 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta – nivå 1 niva 1: 13 rader, 5 uppgifter, 18 rutor, 12 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta – nivå 1 niva 1 nytt 1: 13 rader, 5 uppgifter, 18 rutor, 12 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta – nivå 1 niva 1 nytt 2: 13 rader, 5 uppgifter, 18 rutor, 12 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta – nivå 1 niva 1 nytt 3: 13 rader, 5 uppgifter, 18 rutor, 12 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta – nivå 2 niva 2: 7 rader, 2 uppgifter, 17 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta – nivå 2 niva 2 nytt 1: 7 rader, 2 uppgifter, 17 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta – nivå 2 niva 2 nytt 2: 7 rader, 2 uppgifter, 17 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta – nivå 2 niva 2 nytt 3: 7 rader, 2 uppgifter, 17 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d3-forlanga-forkorta · K-L 1366x768: 120 kedjor, var och en på en rad
+✓ ak7/k2/d3-forlanga-forkorta · K-L 1536x864: 120 kedjor, var och en på en rad
+✓ ak7/k2/d4-jamfora-brak · Jämföra bråk: 22 rader, 8 uppgifter, 0 rutor, 23 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d5-addsub-brak · …traktion med bråk – Stencil 1: 15 rader, 6 uppgifter, 43 rutor, 21 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d5-addsub-brak · …traktion med bråk – Ste nytt 1: 15 rader, 6 uppgifter, 43 rutor, 21 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d5-addsub-brak · …traktion med bråk – Ste nytt 2: 15 rader, 6 uppgifter, 43 rutor, 21 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d5-addsub-brak · …traktion med bråk – Ste nytt 3: 15 rader, 6 uppgifter, 43 rutor, 21 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna –  niva 1: 8 rader, 2 uppgifter, 112 rutor, 8 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna –  nytt 1: 8 rader, 2 uppgifter, 112 rutor, 8 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna –  nytt 2: 8 rader, 2 uppgifter, 112 rutor, 8 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna –  nytt 3: 8 rader, 2 uppgifter, 112 rutor, 8 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna –  niva 2: 7 rader, 2 uppgifter, 122 rutor, 7 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna –  nytt 1: 7 rader, 2 uppgifter, 122 rutor, 7 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna –  nytt 2: 7 rader, 2 uppgifter, 122 rutor, 7 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna –  nytt 3: 7 rader, 2 uppgifter, 122 rutor, 7 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d5-addsub-brak · …kna med blandad form –  niva 1: 7 rader, 2 uppgifter, 3 rutor, 7 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d5-addsub-brak · …kna med blandad form –  nytt 1: 10 rader, 3 uppgifter, 3 rutor, 10 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d5-addsub-brak · …kna med blandad form –  nytt 2: 10 rader, 3 uppgifter, 3 rutor, 10 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d5-addsub-brak · …kna med blandad form –  nytt 3: 10 rader, 3 uppgifter, 3 rutor, 10 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d5-addsub-brak · …kna med blandad form –  niva 2: 6 rader, 2 uppgifter, 3 rutor, 6 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d5-addsub-brak · …kna med blandad form –  nytt 1: 7 rader, 2 uppgifter, 3 rutor, 7 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d5-addsub-brak · …kna med blandad form –  nytt 2: 7 rader, 2 uppgifter, 3 rutor, 7 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d5-addsub-brak · …kna med blandad form –  nytt 3: 7 rader, 2 uppgifter, 3 rutor, 7 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d5-addsub-brak · K-L 1366x768: 76 kedjor, var och en på en rad
+✓ ak7/k2/d5-addsub-brak · K-L 1536x864: 76 kedjor, var och en på en rad
+✓ ak7/k2/d6-multiplikation-brak · …h andel av ett antal –  niva 1: 8 rader, 2 uppgifter, 44 rutor, 8 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · …h andel av ett antal –  nytt 1: 7 rader, 2 uppgifter, 38 rutor, 7 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · …h andel av ett antal –  nytt 2: 7 rader, 2 uppgifter, 38 rutor, 7 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · …h andel av ett antal –  nytt 3: 7 rader, 2 uppgifter, 38 rutor, 7 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · … och andel – blad 2 (sv niva 2: 6 rader, 2 uppgifter, 33 rutor, 6 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · … och andel – blad 2 (sv nytt 1: 7 rader, 2 uppgifter, 38 rutor, 7 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · … och andel – blad 2 (sv nytt 2: 7 rader, 2 uppgifter, 38 rutor, 7 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · … och andel – blad 2 (sv nytt 3: 7 rader, 2 uppgifter, 38 rutor, 7 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 1 niva 1: 7 rader, 2 uppgifter, 42 rutor, 7 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 1 niv nytt 1: 5 rader, 1 uppgifter, 30 rutor, 5 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 1 niv nytt 2: 5 rader, 1 uppgifter, 30 rutor, 5 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 1 niv nytt 3: 5 rader, 1 uppgifter, 30 rutor, 5 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 2 (sv niva 2: 13 rader, 3 uppgifter, 42 rutor, 13 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 2 (sv nytt 1: 5 rader, 1 uppgifter, 30 rutor, 5 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 2 (sv nytt 2: 5 rader, 1 uppgifter, 30 rutor, 5 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 2 (sv nytt 3: 5 rader, 1 uppgifter, 30 rutor, 5 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad 1 niva 1: 6 rader, 2 uppgifter, 0 rutor, 6 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad 1 niva  nytt 1: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad 1 niva  nytt 2: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad 1 niva  nytt 3: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad 2 (tre  niva 2: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad 2 (tre  nytt 1: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad 2 (tre  nytt 2: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad 2 (tre  nytt 3: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · …ltiplikation med blanda niva 1: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · …ltiplikation med blanda nytt 1: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · …ltiplikation med blanda nytt 2: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · …ltiplikation med blanda nytt 3: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · …on med blandad form – s niva 2: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · …on med blandad form – s nytt 1: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · …on med blandad form – s nytt 2: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · …on med blandad form – s nytt 3: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · K-L 1366x768: 134 kedjor, var och en på en rad
+✓ ak7/k2/d6-multiplikation-brak · K-L 1536x864: 134 kedjor, var och en på en rad
+✓ ak7/k2/d7-division-brak · Division med bråk: 48 rader, 6 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d4-ekvationer · En operation: 6 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d4-ekvationer · Två operationer: 6 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d4-ekvationer · Variabel i båda leden: 6 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d7-pluggtillprov · Prioriteringsregeln: 12 rader, 4 uppgifter, 12 rutor, 0 bokstäver, 12=/0 fria svar
+✓ ak7/k3/d7-pluggtillprov · Negativa tal: 12 rader, 4 uppgifter, 12 rutor, 12 bokstäver, 12=/0 fria svar
+✓ ak7/k3/d7-pluggtillprov · Multiplikation och division: 14 rader, 4 uppgifter, 14 rutor, 14 bokstäver, 14=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html · Procent och byta form: 19 rader, 7 uppgifter, 46 rutor, 19 bokstäver, 8=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html · Procent och byta form: 19 rader, 7 uppgifter, 46 rutor, 19 bokstäver, 8=/0 fria svar
+✓ ak8/k1/addsub-brak.html · …tion och subtraktion med bråk: 20 rader, 6 uppgifter, 0 rutor, 0 bokstäver, 20=/0 fria svar
+✓ ak8/k1/addsub-brak.html · …subtraktion med bråk – blad 2: 13 rader, 5 uppgifter, 0 rutor, 0 bokstäver, 13=/0 fria svar
+✓ ak8/k1/berakningar.html · …division med 10, 100 och 1000: 16 rader, 4 uppgifter, 0 rutor, 0 bokstäver, 16=/0 fria svar
+✓ ak8/k1/berakningar.html · …cera och dividera med små tal: 16 rader, 4 uppgifter, 0 rutor, 16 bokstäver, 16=/0 fria svar
+✓ ak8/k1/berakningar.html · …ra och dividera med stora tal: 12 rader, 4 uppgifter, 0 rutor, 0 bokstäver, 12=/0 fria svar
+✓ ak8/k1/berakningar.html · …ividera med stora och små tal: 12 rader, 4 uppgifter, 0 rutor, 12 bokstäver, 12=/0 fria svar
+✓ ak8/k1/div-brak.html · Division med bråk: 15 rader, 5 uppgifter, 0 rutor, 0 bokstäver, 9=/0 fria svar
+✓ ak8/k1/div-brak.html · Division med bråk – blad 2: 13 rader, 5 uppgifter, 0 rutor, 0 bokstäver, 10=/0 fria svar
+✓ ak8/k1/grunder.html · Tiosystemet: 17 rader, 8 uppgifter, 0 rutor, 14 bokstäver, 4=/6 fria svar
+✓ ak8/k1/grunder.html · Räkna i positionssystemet: 33 rader, 11 uppgifter, 0 rutor, 0 bokstäver, 23=/7 fria svar
+✓ ak8/k1/grunder.html · Storlek och ordning: 21 rader, 11 uppgifter, 0 rutor, 16 bokstäver, 3=/8 fria svar
+✓ ak8/k1/grundpotenser.html · Grundpotenser: 38 rader, 11 uppgifter, 0 rutor, 38 bokstäver, 38=/0 fria svar
+✓ ak8/k1/kvadratrotter.html · Kvadratrötter: 35 rader, 9 uppgifter, 0 rutor, 0 bokstäver, 23=/8 fria svar
+✓ ak8/k1/kvadratrotter.html · Kvadratrötter nytt 1: 35 rader, 9 uppgifter, 0 rutor, 0 bokstäver, 23=/8 fria svar
+✓ ak8/k1/kvadratrotter.html · Kvadratrötter nytt 2: 35 rader, 9 uppgifter, 0 rutor, 0 bokstäver, 23=/8 fria svar
+✓ ak8/k1/kvadratrotter.html · Kvadratrötter nytt 3: 35 rader, 9 uppgifter, 0 rutor, 0 bokstäver, 23=/8 fria svar
+✓ ak8/k1/mult-brak.html · Multiplikation med bråk: 22 rader, 6 uppgifter, 0 rutor, 0 bokstäver, 22=/0 fria svar
+✓ ak8/k1/mult-brak.html · …tiplikation med bråk – blad 2: 9 rader, 3 uppgifter, 0 rutor, 0 bokstäver, 9=/0 fria svar
+✓ ak8/k1/negativa-tal.html · Grunder: 24 rader, 13 uppgifter, 0 rutor, 18 bokstäver, 2=/9 fria svar
+✓ ak8/k1/negativa-tal.html · Addition och subtraktion: 50 rader, 14 uppgifter, 0 rutor, 50 bokstäver, 36=/7 fria svar
+✓ ak8/k1/negativa-tal.html · Multiplikation och division: 48 rader, 14 uppgifter, 0 rutor, 48 bokstäver, 41=/0 fria svar
+✓ ak8/k1/potenser.html · Potenser grund: 36 rader, 11 uppgifter, 0 rutor, 34 bokstäver, 34=/0 fria svar
+✓ ak8/k1/potenser.html · …: multiplikation och division: 25 rader, 8 uppgifter, 0 rutor, 24 bokstäver, 19=/5 fria svar
+✓ ak8/k1/potenser.html · …oriteringsregeln med potenser: 10 rader, 3 uppgifter, 0 rutor, 0 bokstäver, 10=/0 fria svar
+✓ ak8/k1/rakna-med-brak.html · Räkna med bråk: 43 rader, 12 uppgifter, 0 rutor, 37 bokstäver, 9=/0 fria svar
+✓ ak8/k1/tiopotenser.html · Tiopotenser: 31 rader, 10 uppgifter, 0 rutor, 26 bokstäver, 23=/4 fria svar
+✓ ak8/k2/d1-algebraiska-uttryck · Tolka uttryck – blad 1: 8 rader, 4 uppgifter, 8 rutor, 8 bokstäver, 4=/4 fria svar · 4 bild-uppgifter
+✓ ak8/k2/d1-algebraiska-uttryck · Tolka uttryck – blad 1 nytt 1: 8 rader, 4 uppgifter, 8 rutor, 8 bokstäver, 4=/4 fria svar · 4 bild-uppgifter
+✓ ak8/k2/d1-algebraiska-uttryck · Tolka uttryck – blad 1 nytt 2: 8 rader, 4 uppgifter, 8 rutor, 8 bokstäver, 4=/4 fria svar · 4 bild-uppgifter
+✓ ak8/k2/d1-algebraiska-uttryck · Tolka uttryck – blad 1 nytt 3: 8 rader, 4 uppgifter, 8 rutor, 8 bokstäver, 4=/4 fria svar · 4 bild-uppgifter
+✓ ak8/k2/d1-algebraiska-uttryck · Tolka uttryck – blad 2: 5 rader, 2 uppgifter, 5 rutor, 5 bokstäver, 1=/4 fria svar · 1 bild-uppgifter
+✓ ak8/k2/d1-algebraiska-uttryck · Tolka uttryck – blad 2 nytt 1: 5 rader, 2 uppgifter, 5 rutor, 5 bokstäver, 1=/4 fria svar · 1 bild-uppgifter
+✓ ak8/k2/d1-algebraiska-uttryck · Tolka uttryck – blad 2 nytt 2: 5 rader, 2 uppgifter, 5 rutor, 5 bokstäver, 1=/4 fria svar · 1 bild-uppgifter
+✓ ak8/k2/d1-algebraiska-uttryck · Tolka uttryck – blad 2 nytt 3: 5 rader, 2 uppgifter, 5 rutor, 5 bokstäver, 1=/4 fria svar · 1 bild-uppgifter
+✓ ak8/k2/d1-algebraiska-uttryck · Skriva uttryck – blad 1: 8 rader, 3 uppgifter, 5 rutor, 8 bokstäver, 0=/5 fria svar
+✓ ak8/k2/d1-algebraiska-uttryck · Skriva uttryck – blad 1 nytt 1: 8 rader, 3 uppgifter, 5 rutor, 8 bokstäver, 0=/5 fria svar
+✓ ak8/k2/d1-algebraiska-uttryck · Skriva uttryck – blad 1 nytt 2: 8 rader, 3 uppgifter, 5 rutor, 8 bokstäver, 0=/5 fria svar
+✓ ak8/k2/d1-algebraiska-uttryck · Skriva uttryck – blad 1 nytt 3: 8 rader, 3 uppgifter, 5 rutor, 8 bokstäver, 0=/5 fria svar
+✓ ak8/k2/d1-algebraiska-uttryck · Skriva uttryck – blad 2: 9 rader, 3 uppgifter, 9 rutor, 9 bokstäver, 3=/6 fria svar
+✓ ak8/k2/d1-algebraiska-uttryck · Skriva uttryck – blad 2 nytt 1: 9 rader, 3 uppgifter, 9 rutor, 9 bokstäver, 3=/6 fria svar
+✓ ak8/k2/d1-algebraiska-uttryck · Skriva uttryck – blad 2 nytt 2: 9 rader, 3 uppgifter, 9 rutor, 9 bokstäver, 3=/6 fria svar
+✓ ak8/k2/d1-algebraiska-uttryck · Skriva uttryck – blad 2 nytt 3: 9 rader, 3 uppgifter, 9 rutor, 9 bokstäver, 3=/6 fria svar
+✓ ak8/k2/d1-algebraiska-uttryck · Skriva uttryck – blad 3: 8 rader, 3 uppgifter, 10 rutor, 8 bokstäver, 3=/5 fria svar
+✓ ak8/k2/d1-algebraiska-uttryck · Skriva uttryck – blad 3 nytt 1: 8 rader, 3 uppgifter, 10 rutor, 8 bokstäver, 3=/5 fria svar
+✓ ak8/k2/d1-algebraiska-uttryck · Skriva uttryck – blad 3 nytt 2: 8 rader, 3 uppgifter, 10 rutor, 8 bokstäver, 3=/5 fria svar
+✓ ak8/k2/d1-algebraiska-uttryck · Skriva uttryck – blad 3 nytt 3: 8 rader, 3 uppgifter, 10 rutor, 8 bokstäver, 3=/5 fria svar
+✓ ak8/k2/d1-algebraiska-uttryck · Beräkna med uttryck – blad 1: 6 rader, 3 uppgifter, 18 rutor, 6 bokstäver, 6=/0 fria svar
+✓ ak8/k2/d1-algebraiska-uttryck · Beräkna med uttryck – bl nytt 1: 6 rader, 3 uppgifter, 18 rutor, 6 bokstäver, 6=/0 fria svar
+✓ ak8/k2/d1-algebraiska-uttryck · Beräkna med uttryck – bl nytt 2: 6 rader, 3 uppgifter, 18 rutor, 6 bokstäver, 6=/0 fria svar
+✓ ak8/k2/d1-algebraiska-uttryck · Beräkna med uttryck – bl nytt 3: 6 rader, 3 uppgifter, 18 rutor, 6 bokstäver, 6=/0 fria svar
+✓ ak8/k2/d1-algebraiska-uttryck · Beräkna med uttryck – blad 2: 6 rader, 3 uppgifter, 16 rutor, 6 bokstäver, 5=/1 fria svar · 1 bild-uppgifter
+✓ ak8/k2/d1-algebraiska-uttryck · Beräkna med uttryck – bl nytt 1: 6 rader, 3 uppgifter, 16 rutor, 6 bokstäver, 5=/1 fria svar · 1 bild-uppgifter
+✓ ak8/k2/d1-algebraiska-uttryck · Beräkna med uttryck – bl nytt 2: 6 rader, 3 uppgifter, 16 rutor, 6 bokstäver, 5=/1 fria svar · 1 bild-uppgifter
+✓ ak8/k2/d1-algebraiska-uttryck · Beräkna med uttryck – bl nytt 3: 6 rader, 3 uppgifter, 16 rutor, 6 bokstäver, 5=/1 fria svar · 1 bild-uppgifter
+✓ ak8/k2/d1-algebraiska-uttryck · Förenkla uttryck – blad 1: 13 rader, 3 uppgifter, 13 rutor, 13 bokstäver, 13=/0 fria svar
+✓ ak8/k2/d1-algebraiska-uttryck · Förenkla uttryck – blad  nytt 1: 13 rader, 3 uppgifter, 13 rutor, 13 bokstäver, 13=/0 fria svar
+✓ ak8/k2/d1-algebraiska-uttryck · Förenkla uttryck – blad  nytt 2: 13 rader, 3 uppgifter, 13 rutor, 13 bokstäver, 13=/0 fria svar
+✓ ak8/k2/d1-algebraiska-uttryck · Förenkla uttryck – blad  nytt 3: 13 rader, 3 uppgifter, 13 rutor, 13 bokstäver, 13=/0 fria svar
+✓ ak8/k2/d1-algebraiska-uttryck · Förenkla uttryck – blad 2: 12 rader, 3 uppgifter, 14 rutor, 12 bokstäver, 12=/0 fria svar
+✓ ak8/k2/d1-algebraiska-uttryck · Förenkla uttryck – blad  nytt 1: 12 rader, 3 uppgifter, 14 rutor, 12 bokstäver, 12=/0 fria svar
+✓ ak8/k2/d1-algebraiska-uttryck · Förenkla uttryck – blad  nytt 2: 12 rader, 3 uppgifter, 14 rutor, 12 bokstäver, 12=/0 fria svar
+✓ ak8/k2/d1-algebraiska-uttryck · Förenkla uttryck – blad  nytt 3: 12 rader, 3 uppgifter, 14 rutor, 12 bokstäver, 12=/0 fria svar
+✓ ak8/k2/d1-algebraiska-uttryck · Förenkla uttryck – blad 3: 10 rader, 5 uppgifter, 17 rutor, 8 bokstäver, 4=/2 fria svar
+✓ ak8/k2/d1-algebraiska-uttryck · Förenkla uttryck – blad  nytt 1: 10 rader, 5 uppgifter, 17 rutor, 8 bokstäver, 4=/2 fria svar
+✓ ak8/k2/d1-algebraiska-uttryck · Förenkla uttryck – blad  nytt 2: 10 rader, 5 uppgifter, 17 rutor, 8 bokstäver, 4=/2 fria svar
+✓ ak8/k2/d1-algebraiska-uttryck · Förenkla uttryck – blad  nytt 3: 10 rader, 5 uppgifter, 17 rutor, 8 bokstäver, 4=/2 fria svar
+✓ ak8/k2/d3-parentes · …lus framför parentes – nivå 1: 33 rader, 14 uppgifter, 43 rutor, 25 bokstäver, 23=/0 fria svar
+✓ ak8/k2/d3-parentes · …lus framför parentes – nivå 2: 25 rader, 10 uppgifter, 33 rutor, 21 bokstäver, 23=/0 fria svar
+✓ ak8/k2/d3-parentes · …lus framför parentes – nivå 3: 11 rader, 8 uppgifter, 22 rutor, 6 bokstäver, 9=/0 fria svar
+✓ ak8/k2/d3-parentes · …ikation med parentes – nivå 1: 19 rader, 7 uppgifter, 20 rutor, 17 bokstäver, 12=/0 fria svar
+✓ ak8/k2/d3-parentes · …ikation med parentes – nivå 2: 13 rader, 7 uppgifter, 17 rutor, 10 bokstäver, 8=/0 fria svar
+✓ ak8/k2/d3-parentes · …ikation med parentes – nivå 3: 19 rader, 9 uppgifter, 36 rutor, 18 bokstäver, 15=/0 fria svar
+✓ ak8/k2/d3-parentes · …on med parentes – fördjupning: 13 rader, 5 uppgifter, 15 rutor, 11 bokstäver, 13=/0 fria svar
+✓ ak8/k2/d5-ekvationer-steg1 · blad 1: 9 rader, 3 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak8/k2/d5-ekvationer-steg1 · blad 2: 9 rader, 3 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak8/k2/d5-ekvationer-steg1 · blad 3: 13 rader, 4 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✗ ak7/k1/d1-positionssystem/uppgift.html?moment=egen&blad=1A @1366x768 · Tals egenskaper: 24 rader, 11 uppgifter, 17 rutor, 19 bokstäver, 11=/6 fria svar
+     K-K RITAT STRECK I STALLET FOR RUTA: "c)45 = ___ · ___ · 5 (skriv båda)" — likheten pekar pa strecket, men rutan star efter meningen
+     K-K RITAT STRECK I STALLET FOR RUTA: "d)90 = 2 · ___ · ___ · 5 (skriv bå" — likheten pekar pa strecket, men rutan star efter meningen
+✗ ak7/k1/d1-positionssystem/uppgift.html?moment=egen&blad=1A @1366x768 · Tals egenskaper: 24 rader, 11 uppgifter, 17 rutor, 19 bokstäver, 11=/6 fria svar
+     K-K RITAT STRECK I STALLET FOR RUTA: "c)63 = ___ · ___ · 7 (skriv båda)" — likheten pekar pa strecket, men rutan star efter meningen
+     K-K RITAT STRECK I STALLET FOR RUTA: "d)150 = 2 · 3 · ___ · ___ (skriv b" — likheten pekar pa strecket, men rutan star efter meningen
+✗ ak7/k1/d1-positionssystem/uppgift.html?moment=egen&blad=1A @1536x864 · Tals egenskaper: 24 rader, 11 uppgifter, 17 rutor, 19 bokstäver, 11=/6 fria svar
+     K-K RITAT STRECK I STALLET FOR RUTA: "c)45 = ___ · ___ · 5 (skriv båda)" — likheten pekar pa strecket, men rutan star efter meningen
+     K-K RITAT STRECK I STALLET FOR RUTA: "d)90 = 2 · ___ · ___ · 5 (skriv bå" — likheten pekar pa strecket, men rutan star efter meningen
+✗ ak7/k1/d1-positionssystem/uppgift.html?moment=egen&blad=1A @1536x864 · Tals egenskaper: 24 rader, 11 uppgifter, 17 rutor, 19 bokstäver, 11=/6 fria svar
+     K-K RITAT STRECK I STALLET FOR RUTA: "c)63 = ___ · ___ · 7 (skriv båda)" — likheten pekar pa strecket, men rutan star efter meningen
+     K-K RITAT STRECK I STALLET FOR RUTA: "d)150 = 2 · 3 · ___ · ___ (skriv b" — likheten pekar pa strecket, men rutan star efter meningen
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=posrak&blad=1A @1366x768 · Räkna i positionssystemet: 33 rader, 11 uppgifter, 30 rutor, 33 bokstäver, 6=/24 fria svar
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=posrak&blad=1A @1366x768 · Räkna i positionssystemet: 33 rader, 11 uppgifter, 30 rutor, 33 bokstäver, 6=/24 fria svar
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=posrak&blad=1A @1536x864 · Räkna i positionssystemet: 33 rader, 11 uppgifter, 30 rutor, 33 bokstäver, 6=/24 fria svar
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=posrak&blad=1A @1536x864 · Räkna i positionssystemet: 33 rader, 11 uppgifter, 30 rutor, 33 bokstäver, 6=/24 fria svar
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=storlek&blad=1A @1366x768 · Storlek och ordning: 20 rader, 9 uppgifter, 51 rutor, 19 bokstäver, 4=/3 fria svar
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=storlek&blad=1A @1536x864 · Storlek och ordning: 20 rader, 9 uppgifter, 51 rutor, 19 bokstäver, 4=/3 fria svar
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=storlek&blad=2A @1366x768 · Storlek och ordning: 13 rader, 7 uppgifter, 28 rutor, 10 bokstäver, 2=/8 fria svar
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=storlek&blad=2A @1536x864 · Storlek och ordning: 13 rader, 7 uppgifter, 28 rutor, 10 bokstäver, 2=/8 fria svar
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=tio&blad=1A @1366x768 · Tiosystemet: 42 rader, 11 uppgifter, 42 rutor, 42 bokstäver, 11=/31 fria svar
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=tio&blad=1A @1366x768 · Tiosystemet: 42 rader, 11 uppgifter, 42 rutor, 42 bokstäver, 11=/31 fria svar
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=tio&blad=1A @1536x864 · Tiosystemet: 42 rader, 11 uppgifter, 42 rutor, 42 bokstäver, 11=/31 fria svar
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=tio&blad=1A @1536x864 · Tiosystemet: 42 rader, 11 uppgifter, 42 rutor, 42 bokstäver, 11=/31 fria svar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?blad=1A @1366x768 · Per styck och per gång: 12 rader, 8 uppgifter, 10 rutor, 8 bokstäver, 1=/7 fria svar · 2 luckmeningar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?blad=1A @1366x768 · Per styck och per gång: 11 rader, 8 uppgifter, 10 rutor, 6 bokstäver, 2=/4 fria svar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?blad=1A @1536x864 · Per styck och per gång: 12 rader, 8 uppgifter, 10 rutor, 8 bokstäver, 1=/7 fria svar · 2 luckmeningar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?blad=1A @1536x864 · Per styck och per gång: 11 rader, 8 uppgifter, 10 rutor, 6 bokstäver, 2=/4 fria svar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?blad=2A @1366x768 · Mer, mindre och delar: 13 rader, 8 uppgifter, 11 rutor, 5 bokstäver, 1=/4 fria svar · 3 luckmeningar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?blad=2A @1366x768 · Mer, mindre och delar: 17 rader, 8 uppgifter, 13 rutor, 12 bokstäver, 1=/5 fria svar · 5 luckmeningar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?blad=2A @1536x864 · Mer, mindre och delar: 13 rader, 8 uppgifter, 11 rutor, 5 bokstäver, 1=/4 fria svar · 3 luckmeningar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?blad=2A @1536x864 · Mer, mindre och delar: 17 rader, 8 uppgifter, 13 rutor, 12 bokstäver, 1=/5 fria svar · 5 luckmeningar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?blad=3A @1366x768 · Blandade uppgifter: 18 rader, 8 uppgifter, 8 rutor, 11 bokstäver, 2=/2 fria svar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?blad=3A @1366x768 · Blandade uppgifter: 19 rader, 8 uppgifter, 13 rutor, 15 bokstäver, 2=/3 fria svar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?blad=3A @1536x864 · Blandade uppgifter: 18 rader, 8 uppgifter, 8 rutor, 11 bokstäver, 2=/2 fria svar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?blad=3A @1536x864 · Blandade uppgifter: 19 rader, 8 uppgifter, 13 rutor, 15 bokstäver, 2=/3 fria svar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=prio&blad=1A @1366x768 · Prioriteringsregeln: 12 rader, 4 uppgifter, 30 rutor, 12 bokstäver, 9=/0 fria svar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=prio&blad=1A @1366x768 · Prioriteringsregeln: 12 rader, 4 uppgifter, 30 rutor, 12 bokstäver, 9=/0 fria svar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=prio&blad=1A @1536x864 · Prioriteringsregeln: 12 rader, 4 uppgifter, 30 rutor, 12 bokstäver, 9=/0 fria svar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=prio&blad=1A @1536x864 · Prioriteringsregeln: 12 rader, 4 uppgifter, 30 rutor, 12 bokstäver, 9=/0 fria svar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=prio&blad=2A @1366x768 · Prioriteringsregeln: 12 rader, 4 uppgifter, 28 rutor, 12 bokstäver, 10=/0 fria svar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=prio&blad=2A @1366x768 · Prioriteringsregeln: 12 rader, 4 uppgifter, 28 rutor, 12 bokstäver, 10=/0 fria svar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=prio&blad=2A @1536x864 · Prioriteringsregeln: 12 rader, 4 uppgifter, 28 rutor, 12 bokstäver, 10=/0 fria svar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=prio&blad=2A @1536x864 · Prioriteringsregeln: 12 rader, 4 uppgifter, 28 rutor, 12 bokstäver, 10=/0 fria svar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=rakna&blad=1A @1366x768 · Räkna med uttryck: 15 rader, 5 uppgifter, 45 rutor, 15 bokstäver, 15=/0 fria svar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=rakna&blad=1A @1366x768 · Räkna med uttryck: 15 rader, 5 uppgifter, 45 rutor, 15 bokstäver, 15=/0 fria svar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=rakna&blad=1A @1536x864 · Räkna med uttryck: 15 rader, 5 uppgifter, 45 rutor, 15 bokstäver, 15=/0 fria svar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=rakna&blad=1A @1536x864 · Räkna med uttryck: 15 rader, 5 uppgifter, 45 rutor, 15 bokstäver, 15=/0 fria svar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=rakna&blad=2A @1366x768 · Räkna med uttryck: 15 rader, 5 uppgifter, 36 rutor, 15 bokstäver, 12=/0 fria svar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=rakna&blad=2A @1366x768 · Räkna med uttryck: 15 rader, 5 uppgifter, 36 rutor, 15 bokstäver, 12=/0 fria svar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=rakna&blad=2A @1536x864 · Räkna med uttryck: 15 rader, 5 uppgifter, 36 rutor, 15 bokstäver, 12=/0 fria svar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=rakna&blad=2A @1536x864 · Räkna med uttryck: 15 rader, 5 uppgifter, 36 rutor, 15 bokstäver, 12=/0 fria svar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test1 @1366x768 · Test 1: 19 rader, 8 uppgifter, 31 rutor, 16 bokstäver, 8=/4 fria svar · 3 luckmeningar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test1 @1536x864 · Test 1: 19 rader, 8 uppgifter, 31 rutor, 16 bokstäver, 8=/4 fria svar · 3 luckmeningar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test2 @1366x768 · Test 2: 20 rader, 8 uppgifter, 36 rutor, 16 bokstäver, 11=/4 fria svar · 3 luckmeningar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test2 @1536x864 · Test 2: 20 rader, 8 uppgifter, 36 rutor, 16 bokstäver, 11=/4 fria svar · 3 luckmeningar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test3 @1366x768 · Test 3: 17 rader, 8 uppgifter, 28 rutor, 14 bokstäver, 7=/1 fria svar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test3 @1536x864 · Test 3: 17 rader, 8 uppgifter, 28 rutor, 14 bokstäver, 7=/1 fria svar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test4 @1366x768 · Test 4: 18 rader, 8 uppgifter, 29 rutor, 16 bokstäver, 9=/1 fria svar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test4 @1536x864 · Test 4: 18 rader, 8 uppgifter, 29 rutor, 16 bokstäver, 9=/1 fria svar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test5 @1366x768 · Test 5: 19 rader, 8 uppgifter, 24 rutor, 15 bokstäver, 8=/1 fria svar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test5 @1536x864 · Test 5: 19 rader, 8 uppgifter, 24 rutor, 15 bokstäver, 8=/1 fria svar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test6 @1366x768 · Test 6: 21 rader, 8 uppgifter, 34 rutor, 20 bokstäver, 8=/6 fria svar · 5 luckmeningar
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test6 @1536x864 · Test 6: 21 rader, 8 uppgifter, 34 rutor, 20 bokstäver, 8=/6 fria svar · 5 luckmeningar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=1A @1366x768 · Hitta differensen: 26 rader, 5 uppgifter, 34 rutor, 22 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=1A @1366x768 · Hitta differensen: 26 rader, 5 uppgifter, 34 rutor, 22 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=1A @1536x864 · Hitta differensen: 26 rader, 5 uppgifter, 34 rutor, 22 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=1A @1536x864 · Hitta differensen: 26 rader, 5 uppgifter, 34 rutor, 22 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=2A @1366x768 · Hitta differensen: 24 rader, 8 uppgifter, 34 rutor, 16 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=2A @1366x768 · Hitta differensen: 24 rader, 8 uppgifter, 34 rutor, 16 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=2A @1536x864 · Hitta differensen: 24 rader, 8 uppgifter, 34 rutor, 16 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=2A @1536x864 · Hitta differensen: 24 rader, 8 uppgifter, 34 rutor, 16 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=3A @1366x768 · Hitta differensen: 14 rader, 8 uppgifter, 14 rutor, 9 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=3A @1366x768 · Hitta differensen: 14 rader, 8 uppgifter, 14 rutor, 9 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=3A @1536x864 · Hitta differensen: 14 rader, 8 uppgifter, 14 rutor, 9 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=3A @1536x864 · Hitta differensen: 14 rader, 8 uppgifter, 14 rutor, 9 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=fortsatta&blad=1A @1366x768 · Fortsätta talföljder: 22 rader, 5 uppgifter, 66 rutor, 22 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=fortsatta&blad=1A @1366x768 · Fortsätta talföljder: 22 rader, 5 uppgifter, 66 rutor, 22 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=fortsatta&blad=1A @1536x864 · Fortsätta talföljder: 22 rader, 5 uppgifter, 66 rutor, 22 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=fortsatta&blad=1A @1536x864 · Fortsätta talföljder: 22 rader, 5 uppgifter, 66 rutor, 22 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=fortsatta&blad=2A @1366x768 · Fortsätta talföljder: 19 rader, 8 uppgifter, 50 rutor, 9 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=fortsatta&blad=2A @1366x768 · Fortsätta talföljder: 19 rader, 8 uppgifter, 50 rutor, 9 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=fortsatta&blad=2A @1536x864 · Fortsätta talföljder: 19 rader, 8 uppgifter, 50 rutor, 9 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=fortsatta&blad=2A @1536x864 · Fortsätta talföljder: 19 rader, 8 uppgifter, 50 rutor, 9 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=fortsatta&blad=3A @1366x768 · Fortsätta talföljder: 16 rader, 8 uppgifter, 36 rutor, 11 bokstäver, 0=/2 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=fortsatta&blad=3A @1366x768 · Fortsätta talföljder: 16 rader, 8 uppgifter, 36 rutor, 11 bokstäver, 0=/2 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=fortsatta&blad=3A @1536x864 · Fortsätta talföljder: 16 rader, 8 uppgifter, 36 rutor, 11 bokstäver, 0=/2 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=fortsatta&blad=3A @1536x864 · Fortsätta talföljder: 16 rader, 8 uppgifter, 36 rutor, 11 bokstäver, 0=/2 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=1A @1366x768 · Räkna med uttryck: 30 rader, 5 uppgifter, 46 rutor, 22 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=1A @1366x768 · Räkna med uttryck: 30 rader, 5 uppgifter, 46 rutor, 22 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=1A @1536x864 · Räkna med uttryck: 30 rader, 5 uppgifter, 46 rutor, 22 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=1A @1536x864 · Räkna med uttryck: 30 rader, 5 uppgifter, 46 rutor, 22 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=2A @1366x768 · Räkna med uttryck: 21 rader, 8 uppgifter, 16 rutor, 14 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=2A @1366x768 · Räkna med uttryck: 21 rader, 8 uppgifter, 16 rutor, 14 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=2A @1536x864 · Räkna med uttryck: 21 rader, 8 uppgifter, 16 rutor, 14 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=2A @1536x864 · Räkna med uttryck: 21 rader, 8 uppgifter, 16 rutor, 14 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=3A @1366x768 · Räkna med uttryck: 19 rader, 8 uppgifter, 23 rutor, 9 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=3A @1366x768 · Räkna med uttryck: 19 rader, 8 uppgifter, 23 rutor, 9 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=3A @1536x864 · Räkna med uttryck: 19 rader, 8 uppgifter, 23 rutor, 9 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=3A @1536x864 · Räkna med uttryck: 19 rader, 8 uppgifter, 23 rutor, 9 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=1A @1366x768 · Skapa uttryck: 28 rader, 5 uppgifter, 50 rutor, 22 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=1A @1366x768 · Skapa uttryck: 28 rader, 5 uppgifter, 50 rutor, 22 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=1A @1536x864 · Skapa uttryck: 28 rader, 5 uppgifter, 50 rutor, 22 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=1A @1536x864 · Skapa uttryck: 28 rader, 5 uppgifter, 50 rutor, 22 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=2A @1366x768 · Skapa uttryck: 19 rader, 8 uppgifter, 20 rutor, 10 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=2A @1366x768 · Skapa uttryck: 19 rader, 8 uppgifter, 20 rutor, 10 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=2A @1536x864 · Skapa uttryck: 19 rader, 8 uppgifter, 20 rutor, 10 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=2A @1536x864 · Skapa uttryck: 19 rader, 8 uppgifter, 20 rutor, 10 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=3A @1366x768 · Skapa uttryck: 17 rader, 8 uppgifter, 9 rutor, 9 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=3A @1366x768 · Skapa uttryck: 17 rader, 8 uppgifter, 9 rutor, 9 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=3A @1536x864 · Skapa uttryck: 17 rader, 8 uppgifter, 9 rutor, 9 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=3A @1536x864 · Skapa uttryck: 17 rader, 8 uppgifter, 9 rutor, 9 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=valja&blad=1A @1366x768 · Välja korrekt uttryck: 20 rader, 5 uppgifter, 23 rutor, 20 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=valja&blad=1A @1366x768 · Välja korrekt uttryck: 20 rader, 5 uppgifter, 23 rutor, 20 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=valja&blad=1A @1536x864 · Välja korrekt uttryck: 20 rader, 5 uppgifter, 23 rutor, 20 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=valja&blad=1A @1536x864 · Välja korrekt uttryck: 20 rader, 5 uppgifter, 23 rutor, 20 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=valja&blad=2A @1366x768 · Välja korrekt uttryck: 12 rader, 8 uppgifter, 8 rutor, 2 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=valja&blad=2A @1366x768 · Välja korrekt uttryck: 12 rader, 8 uppgifter, 8 rutor, 2 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=valja&blad=2A @1536x864 · Välja korrekt uttryck: 12 rader, 8 uppgifter, 8 rutor, 2 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=valja&blad=2A @1536x864 · Välja korrekt uttryck: 12 rader, 8 uppgifter, 8 rutor, 2 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=valja&blad=3A @1366x768 · Välja korrekt uttryck: 10 rader, 8 uppgifter, 0 rutor, 3 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=valja&blad=3A @1366x768 · Välja korrekt uttryck: 10 rader, 8 uppgifter, 0 rutor, 3 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=valja&blad=3A @1536x864 · Välja korrekt uttryck: 10 rader, 8 uppgifter, 0 rutor, 3 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=valja&blad=3A @1536x864 · Välja korrekt uttryck: 10 rader, 8 uppgifter, 0 rutor, 3 bokstäver, 0=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=1A @1366x768 · Negativa tal: 13 rader, 4 uppgifter, 18 rutor, 12 bokstäver, 3=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=1A @1366x768 · Negativa tal: 13 rader, 4 uppgifter, 18 rutor, 12 bokstäver, 3=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=1A @1536x864 · Negativa tal: 13 rader, 4 uppgifter, 18 rutor, 12 bokstäver, 3=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=1A @1536x864 · Negativa tal: 13 rader, 4 uppgifter, 18 rutor, 12 bokstäver, 3=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=2A @1366x768 · Negativa tal: 12 rader, 4 uppgifter, 15 rutor, 12 bokstäver, 3=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=2A @1366x768 · Negativa tal: 12 rader, 4 uppgifter, 15 rutor, 12 bokstäver, 3=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=2A @1536x864 · Negativa tal: 12 rader, 4 uppgifter, 15 rutor, 12 bokstäver, 3=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=2A @1536x864 · Negativa tal: 12 rader, 4 uppgifter, 15 rutor, 12 bokstäver, 3=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=3A @1366x768 · Negativa tal: 12 rader, 4 uppgifter, 21 rutor, 12 bokstäver, 6=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=3A @1366x768 · Negativa tal: 12 rader, 4 uppgifter, 21 rutor, 12 bokstäver, 6=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=3A @1536x864 · Negativa tal: 12 rader, 4 uppgifter, 21 rutor, 12 bokstäver, 6=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=3A @1536x864 · Negativa tal: 12 rader, 4 uppgifter, 21 rutor, 12 bokstäver, 6=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=1A @1366x768 · Plus framför parentes: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=1A @1366x768 · Plus framför parentes: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=1A @1536x864 · Plus framför parentes: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=1A @1536x864 · Plus framför parentes: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2A @1366x768 · Minus framför parentes: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2A @1366x768 · Minus framför parentes: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2A @1536x864 · Minus framför parentes: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2A @1536x864 · Minus framför parentes: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3A @1366x768 · …er med plus och minus framför: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3A @1366x768 · …er med plus och minus framför: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3A @1536x864 · …er med plus och minus framför: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3A @1536x864 · …er med plus och minus framför: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=4A @1366x768 · Siffra framför parentes: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=4A @1366x768 · Siffra framför parentes: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=4A @1536x864 · Siffra framför parentes: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=4A @1536x864 · Siffra framför parentes: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5A @1366x768 · …r med siffra framför, blandat: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5A @1366x768 · …r med siffra framför, blandat: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5A @1536x864 · …r med siffra framför, blandat: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5A @1536x864 · …r med siffra framför, blandat: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=6A @1366x768 · Tillämpning: 10 rader, 5 uppgifter, 18 rutor, 8 bokstäver, 9=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=6A @1366x768 · Tillämpning: 11 rader, 5 uppgifter, 20 rutor, 10 bokstäver, 10=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=6A @1536x864 · Tillämpning: 10 rader, 5 uppgifter, 18 rutor, 8 bokstäver, 9=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=6A @1536x864 · Tillämpning: 11 rader, 5 uppgifter, 20 rutor, 10 bokstäver, 10=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=samma&blad=1A @1366x768 · Upprepad addition: 14 rader, 5 uppgifter, 18 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=samma&blad=1A @1366x768 · Upprepad addition: 14 rader, 5 uppgifter, 18 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=samma&blad=1A @1536x864 · Upprepad addition: 14 rader, 5 uppgifter, 18 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=samma&blad=1A @1536x864 · Upprepad addition: 14 rader, 5 uppgifter, 18 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=samma&blad=2A @1366x768 · Plus och minus: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=samma&blad=2A @1366x768 · Plus och minus: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=samma&blad=2A @1536x864 · Plus och minus: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=samma&blad=2A @1536x864 · Plus och minus: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=samma&blad=3A @1366x768 · Gånger och delat: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=samma&blad=3A @1366x768 · Gånger och delat: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=samma&blad=3A @1536x864 · Gånger och delat: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=samma&blad=3A @1536x864 · Gånger och delat: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=1A @1366x768 · …riabeltermer och siffertermer: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 8=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=1A @1366x768 · …riabeltermer och siffertermer: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 8=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=1A @1536x864 · …riabeltermer och siffertermer: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 8=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=1A @1536x864 · …riabeltermer och siffertermer: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 8=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=2A @1366x768 · …riabeltermer och siffertermer: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=2A @1366x768 · …riabeltermer och siffertermer: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=2A @1536x864 · …riabeltermer och siffertermer: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=2A @1536x864 · …riabeltermer och siffertermer: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=3A @1366x768 · Två variabler: 14 rader, 5 uppgifter, 20 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=3A @1366x768 · Två variabler: 14 rader, 5 uppgifter, 20 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=3A @1536x864 · Två variabler: 14 rader, 5 uppgifter, 20 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=3A @1536x864 · Två variabler: 14 rader, 5 uppgifter, 20 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=4A @1366x768 · Två variabler: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=4A @1366x768 · Två variabler: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=4A @1536x864 · Två variabler: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=4A @1536x864 · Två variabler: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=5A @1366x768 · Två variabler och siffertermer: 14 rader, 5 uppgifter, 20 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=5A @1366x768 · Två variabler och siffertermer: 14 rader, 5 uppgifter, 20 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=5A @1536x864 · Två variabler och siffertermer: 14 rader, 5 uppgifter, 20 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=5A @1536x864 · Två variabler och siffertermer: 14 rader, 5 uppgifter, 20 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=6A @1366x768 · Två variabler och siffertermer: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=6A @1366x768 · Två variabler och siffertermer: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=6A @1536x864 · Två variabler och siffertermer: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=6A @1536x864 · Två variabler och siffertermer: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=1A @1366x768 · Negativa x-termer: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=1A @1366x768 · Negativa x-termer: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=1A @1536x864 · Negativa x-termer: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=1A @1536x864 · Negativa x-termer: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=2A @1366x768 · Decimaltal: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=2A @1366x768 · …imaltal och negativa x-termer: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=2A @1536x864 · Decimaltal: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=2A @1536x864 · …imaltal och negativa x-termer: 14 rader, 5 uppgifter, 17 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=3A @1366x768 · Tillämpning: 14 rader, 5 uppgifter, 20 rutor, 11 bokstäver, 10=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=3A @1366x768 · Tillämpning: 12 rader, 5 uppgifter, 20 rutor, 11 bokstäver, 10=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=3A @1536x864 · Tillämpning: 14 rader, 5 uppgifter, 20 rutor, 11 bokstäver, 10=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=3A @1536x864 · Tillämpning: 12 rader, 5 uppgifter, 20 rutor, 11 bokstäver, 10=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=4A @1366x768 · Tillämpning: 12 rader, 5 uppgifter, 21 rutor, 11 bokstäver, 10=/1 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=4A @1366x768 · Tillämpning: 12 rader, 5 uppgifter, 21 rutor, 11 bokstäver, 10=/1 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=4A @1536x864 · Tillämpning: 12 rader, 5 uppgifter, 21 rutor, 11 bokstäver, 10=/1 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=4A @1536x864 · Tillämpning: 12 rader, 5 uppgifter, 21 rutor, 11 bokstäver, 10=/1 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test1 @1366x768 · Test 1: 22 rader, 8 uppgifter, 24 rutor, 22 bokstäver, 16=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test1 @1536x864 · Test 1: 22 rader, 8 uppgifter, 24 rutor, 22 bokstäver, 16=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test2 @1366x768 · Test 2: 23 rader, 8 uppgifter, 38 rutor, 23 bokstäver, 8=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test2 @1536x864 · Test 2: 23 rader, 8 uppgifter, 38 rutor, 23 bokstäver, 8=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test3 @1366x768 · Test 3: 19 rader, 8 uppgifter, 21 rutor, 17 bokstäver, 13=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test3 @1536x864 · Test 3: 19 rader, 8 uppgifter, 21 rutor, 17 bokstäver, 13=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test4 @1366x768 · Test 4: 22 rader, 8 uppgifter, 29 rutor, 20 bokstäver, 17=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test4 @1536x864 · Test 4: 22 rader, 8 uppgifter, 29 rutor, 20 bokstäver, 17=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test5 @1366x768 · Test 5: 22 rader, 8 uppgifter, 27 rutor, 22 bokstäver, 16=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test5 @1536x864 · Test 5: 22 rader, 8 uppgifter, 27 rutor, 22 bokstäver, 16=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test6 @1366x768 · Test 6: 22 rader, 8 uppgifter, 27 rutor, 22 bokstäver, 18=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test6 @1536x864 · Test 6: 22 rader, 8 uppgifter, 27 rutor, 22 bokstäver, 18=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test7 @1366x768 · Test 7: 22 rader, 8 uppgifter, 27 rutor, 22 bokstäver, 19=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test7 @1536x864 · Test 7: 22 rader, 8 uppgifter, 27 rutor, 22 bokstäver, 19=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test8 @1366x768 · Test 8: 22 rader, 8 uppgifter, 27 rutor, 22 bokstäver, 19=/0 fria svar
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test8 @1536x864 · Test 8: 22 rader, 8 uppgifter, 27 rutor, 22 bokstäver, 19=/0 fria svar
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?blandade=1 @1366x768 · Blad 6A · Blandade uppgifter: 44 rader, 8 uppgifter, 74 rutor, 8 bokstäver, 30=/8 fria svar
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?blandade=1 @1366x768 · Blad 6B · Blandade uppgifter: 44 rader, 8 uppgifter, 74 rutor, 8 bokstäver, 30=/8 fria svar
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?blandade=1 @1536x864 · Blad 6A · Blandade uppgifter: 44 rader, 8 uppgifter, 74 rutor, 8 bokstäver, 30=/8 fria svar
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?blandade=1 @1536x864 · Blad 6B · Blandade uppgifter: 44 rader, 8 uppgifter, 74 rutor, 8 bokstäver, 30=/8 fria svar
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?test=test1 @1366x768 · Test 1: 34 rader, 6 uppgifter, 57 rutor, 6 bokstäver, 23=/6 fria svar
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?test=test1 @1536x864 · Test 1: 34 rader, 6 uppgifter, 57 rutor, 6 bokstäver, 23=/6 fria svar
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?test=test2 @1366x768 · Test 2: 35 rader, 6 uppgifter, 58 rutor, 6 bokstäver, 23=/7 fria svar
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?test=test2 @1536x864 · Test 2: 35 rader, 6 uppgifter, 58 rutor, 6 bokstäver, 23=/7 fria svar
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=delar&blad=A @1366x768 · …ning flera personer och saker A: 36 rader, 6 uppgifter, 60 rutor, 6 bokstäver, 24=/6 fria svar
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=delar&blad=A @1366x768 · …ning flera personer och saker B: 36 rader, 6 uppgifter, 60 rutor, 6 bokstäver, 24=/6 fria svar
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=delar&blad=A @1536x864 · …ning flera personer och saker A: 36 rader, 6 uppgifter, 60 rutor, 6 bokstäver, 24=/6 fria svar
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=delar&blad=A @1536x864 · …ning flera personer och saker B: 36 rader, 6 uppgifter, 60 rutor, 6 bokstäver, 24=/6 fria svar
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=foljd&blad=A @1366x768 · …sning tal som följer varandra A: 36 rader, 6 uppgifter, 60 rutor, 6 bokstäver, 24=/6 fria svar
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=foljd&blad=A @1366x768 · …sning tal som följer varandra B: 36 rader, 6 uppgifter, 60 rutor, 6 bokstäver, 24=/6 fria svar
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=foljd&blad=A @1536x864 · …sning tal som följer varandra A: 36 rader, 6 uppgifter, 60 rutor, 6 bokstäver, 24=/6 fria svar
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=foljd&blad=A @1536x864 · …sning tal som följer varandra B: 36 rader, 6 uppgifter, 60 rutor, 6 bokstäver, 24=/6 fria svar
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=instruktion&blad=A @1366x768 · …blemlösning följa instruktion A: 24 rader, 6 uppgifter, 42 rutor, 6 bokstäver, 18=/6 fria svar
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=instruktion&blad=A @1366x768 · …blemlösning följa instruktion B: 24 rader, 6 uppgifter, 42 rutor, 6 bokstäver, 18=/6 fria svar
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=instruktion&blad=A @1536x864 · …blemlösning följa instruktion A: 24 rader, 6 uppgifter, 42 rutor, 6 bokstäver, 18=/6 fria svar
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=instruktion&blad=A @1536x864 · …blemlösning följa instruktion B: 24 rader, 6 uppgifter, 42 rutor, 6 bokstäver, 18=/6 fria svar
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=omkrets&blad=A @1366x768 · Problemlösning omkrets A: 37 rader, 6 uppgifter, 61 rutor, 6 bokstäver, 24=/7 fria svar
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=omkrets&blad=A @1366x768 · Problemlösning omkrets B: 36 rader, 6 uppgifter, 60 rutor, 6 bokstäver, 24=/6 fria svar
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=omkrets&blad=A @1536x864 · Problemlösning omkrets A: 37 rader, 6 uppgifter, 61 rutor, 6 bokstäver, 24=/7 fria svar
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=omkrets&blad=A @1536x864 · Problemlösning omkrets B: 36 rader, 6 uppgifter, 60 rutor, 6 bokstäver, 24=/6 fria svar
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=vinklar&blad=A @1366x768 · Problemlösning vinklar A: 36 rader, 6 uppgifter, 60 rutor, 6 bokstäver, 24=/6 fria svar
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=vinklar&blad=A @1366x768 · Problemlösning vinklar B: 36 rader, 6 uppgifter, 60 rutor, 6 bokstäver, 24=/6 fria svar
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=vinklar&blad=A @1536x864 · Problemlösning vinklar A: 36 rader, 6 uppgifter, 60 rutor, 6 bokstäver, 24=/6 fria svar
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=vinklar&blad=A @1536x864 · Problemlösning vinklar B: 36 rader, 6 uppgifter, 60 rutor, 6 bokstäver, 24=/6 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=1A @1366x768 · Andelen: 18 rader, 4 uppgifter, 108 rutor, 18 bokstäver, 18=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=1A @1366x768 · Andelen: 18 rader, 4 uppgifter, 108 rutor, 18 bokstäver, 18=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=1A @1536x864 · Andelen: 18 rader, 4 uppgifter, 108 rutor, 18 bokstäver, 18=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=1A @1536x864 · Andelen: 18 rader, 4 uppgifter, 108 rutor, 18 bokstäver, 18=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=2A @1366x768 · Andelen: 12 rader, 1 uppgifter, 72 rutor, 12 bokstäver, 12=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=2A @1366x768 · Andelen: 12 rader, 1 uppgifter, 72 rutor, 12 bokstäver, 12=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=2A @1536x864 · Andelen: 12 rader, 1 uppgifter, 72 rutor, 12 bokstäver, 12=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=2A @1536x864 · Andelen: 12 rader, 1 uppgifter, 72 rutor, 12 bokstäver, 12=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=3A @1366x768 · Andelen: 12 rader, 12 uppgifter, 72 rutor, 0 bokstäver, 12=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=3A @1366x768 · Andelen: 12 rader, 12 uppgifter, 72 rutor, 0 bokstäver, 12=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=3A @1536x864 · Andelen: 12 rader, 12 uppgifter, 72 rutor, 0 bokstäver, 12=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=3A @1536x864 · Andelen: 12 rader, 12 uppgifter, 72 rutor, 0 bokstäver, 12=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=4A @1366x768 · Andelen: 17 rader, 14 uppgifter, 90 rutor, 2 bokstäver, 15=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=4A @1366x768 · Andelen: 17 rader, 14 uppgifter, 90 rutor, 2 bokstäver, 15=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=4A @1536x864 · Andelen: 17 rader, 14 uppgifter, 90 rutor, 2 bokstäver, 15=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=4A @1536x864 · Andelen: 17 rader, 14 uppgifter, 90 rutor, 2 bokstäver, 15=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=5A @1366x768 · Andelen: 14 rader, 14 uppgifter, 84 rutor, 0 bokstäver, 14=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=5A @1366x768 · Andelen: 14 rader, 14 uppgifter, 84 rutor, 0 bokstäver, 14=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=5A @1536x864 · Andelen: 14 rader, 14 uppgifter, 84 rutor, 0 bokstäver, 14=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=5A @1536x864 · Andelen: 14 rader, 14 uppgifter, 84 rutor, 0 bokstäver, 14=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=6A @1366x768 · Andelen: 11 rader, 10 uppgifter, 54 rutor, 0 bokstäver, 9=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=6A @1366x768 · Andelen: 11 rader, 10 uppgifter, 54 rutor, 0 bokstäver, 9=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=6A @1536x864 · Andelen: 11 rader, 10 uppgifter, 54 rutor, 0 bokstäver, 9=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=6A @1536x864 · Andelen: 11 rader, 10 uppgifter, 54 rutor, 0 bokstäver, 9=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=7A @1366x768 · Andelen: 15 rader, 8 uppgifter, 36 rutor, 11 bokstäver, 6=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=7A @1366x768 · Andelen: 15 rader, 8 uppgifter, 36 rutor, 11 bokstäver, 6=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=7A @1536x864 · Andelen: 15 rader, 8 uppgifter, 36 rutor, 11 bokstäver, 6=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen&blad=7A @1536x864 · Andelen: 15 rader, 8 uppgifter, 36 rutor, 11 bokstäver, 6=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen_mr&blad=1A @1366x768 · … del och hela med miniräknare: 20 rader, 3 uppgifter, 80 rutor, 20 bokstäver, 20=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen_mr&blad=1A @1366x768 · … del och hela med miniräknare: 20 rader, 3 uppgifter, 80 rutor, 20 bokstäver, 20=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen_mr&blad=1A @1536x864 · … del och hela med miniräknare: 20 rader, 3 uppgifter, 80 rutor, 20 bokstäver, 20=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen_mr&blad=1A @1536x864 · … del och hela med miniräknare: 20 rader, 3 uppgifter, 80 rutor, 20 bokstäver, 20=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen_mr&blad=2A @1366x768 · … del och hela med miniräknare: 10 rader, 10 uppgifter, 40 rutor, 0 bokstäver, 10=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen_mr&blad=2A @1366x768 · … del och hela med miniräknare: 10 rader, 10 uppgifter, 40 rutor, 0 bokstäver, 10=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen_mr&blad=2A @1536x864 · … del och hela med miniräknare: 10 rader, 10 uppgifter, 40 rutor, 0 bokstäver, 10=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen_mr&blad=2A @1536x864 · … del och hela med miniräknare: 10 rader, 10 uppgifter, 40 rutor, 0 bokstäver, 10=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen_mr&blad=3A @1366x768 · … del och hela med miniräknare: 25 rader, 12 uppgifter, 64 rutor, 12 bokstäver, 16=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen_mr&blad=3A @1366x768 · … del och hela med miniräknare: 25 rader, 12 uppgifter, 64 rutor, 12 bokstäver, 16=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen_mr&blad=3A @1536x864 · … del och hela med miniräknare: 25 rader, 12 uppgifter, 64 rutor, 12 bokstäver, 16=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=andelen_mr&blad=3A @1536x864 · … del och hela med miniräknare: 25 rader, 12 uppgifter, 64 rutor, 12 bokstäver, 16=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?stod=byta-form&moment=andelen @1366x768 · Byta form: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?stod=byta-form&moment=andelen @1536x864 · Byta form: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?test=andelen1 @1366x768 · Andelen, Test 1: 13 rader, 8 uppgifter, 66 rutor, 8 bokstäver, 11=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?test=andelen1 @1536x864 · Andelen, Test 1: 13 rader, 8 uppgifter, 66 rutor, 8 bokstäver, 11=/0 fria svar
+✓ ak7/k4/d2-problemlosning/uppgift.html?moment=problemlosning&blad=1A @1366x768 · Problemlösning: 12 rader, 12 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k4/d2-problemlosning/uppgift.html?moment=problemlosning&blad=1A @1536x864 · Problemlösning: 12 rader, 12 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k4/d2-problemlosning/uppgift.html?moment=problemlosning&blad=2A @1366x768 · Problemlösning: 18 rader, 6 uppgifter, 144 rutor, 18 bokstäver, 18=/0 fria svar
+✓ ak7/k4/d2-problemlosning/uppgift.html?moment=problemlosning&blad=2A @1536x864 · Problemlösning: 18 rader, 6 uppgifter, 144 rutor, 18 bokstäver, 18=/0 fria svar
+✓ ak7/k4/d2-problemlosning/uppgift.html?moment=problemlosning&blad=3A @1366x768 · Problemlösning: 24 rader, 12 uppgifter, 96 rutor, 0 bokstäver, 12=/0 fria svar
+✓ ak7/k4/d2-problemlosning/uppgift.html?moment=problemlosning&blad=3A @1536x864 · Problemlösning: 24 rader, 12 uppgifter, 96 rutor, 0 bokstäver, 12=/0 fria svar
+✓ ak7/k4/d2-problemlosning/uppgift.html?moment=problemlosning&blad=4A @1366x768 · Problemlösning: 23 rader, 11 uppgifter, 111 rutor, 3 bokstäver, 13=/0 fria svar
+✓ ak7/k4/d2-problemlosning/uppgift.html?moment=problemlosning&blad=4A @1536x864 · Problemlösning: 23 rader, 11 uppgifter, 111 rutor, 3 bokstäver, 13=/0 fria svar
+✓ ak7/k4/d2-problemlosning/uppgift.html?moment=problemlosning&blad=5A @1366x768 · Problemlösning: 17 rader, 8 uppgifter, 0 rutor, 2 bokstäver, 0=/0 fria svar
+✓ ak7/k4/d2-problemlosning/uppgift.html?moment=problemlosning&blad=5A @1536x864 · Problemlösning: 17 rader, 8 uppgifter, 0 rutor, 2 bokstäver, 0=/0 fria svar
+✓ ak7/k4/d2-problemlosning/uppgift.html?test=test1 @1366x768 · Problemlösning, Test 1: 17 rader, 8 uppgifter, 66 rutor, 3 bokstäver, 8=/0 fria svar
+✓ ak7/k4/d2-problemlosning/uppgift.html?test=test1 @1536x864 · Problemlösning, Test 1: 17 rader, 8 uppgifter, 66 rutor, 3 bokstäver, 8=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=1A @1366x768 · Plugg Procent och byta form: 25 rader, 10 uppgifter, 51 rutor, 21 bokstäver, 15=/4 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=1A @1366x768 · Plugg Procent och byta form: 25 rader, 10 uppgifter, 51 rutor, 21 bokstäver, 15=/4 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=1A @1536x864 · Plugg Procent och byta form: 25 rader, 10 uppgifter, 51 rutor, 21 bokstäver, 15=/4 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=1A @1536x864 · Plugg Procent och byta form: 25 rader, 10 uppgifter, 51 rutor, 21 bokstäver, 15=/4 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=2A @1366x768 · Plugg Andelen: 17 rader, 10 uppgifter, 96 rutor, 11 bokstäver, 16=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=2A @1366x768 · Plugg Andelen: 17 rader, 10 uppgifter, 96 rutor, 11 bokstäver, 16=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=2A @1536x864 · Plugg Andelen: 17 rader, 10 uppgifter, 96 rutor, 11 bokstäver, 16=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=2A @1536x864 · Plugg Andelen: 17 rader, 10 uppgifter, 96 rutor, 11 bokstäver, 16=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=3A @1366x768 · Plugg Delen: 15 rader, 10 uppgifter, 132 rutor, 8 bokstäver, 13=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=3A @1366x768 · Plugg Delen: 15 rader, 10 uppgifter, 132 rutor, 8 bokstäver, 13=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=3A @1536x864 · Plugg Delen: 15 rader, 10 uppgifter, 132 rutor, 8 bokstäver, 13=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=3A @1536x864 · Plugg Delen: 15 rader, 10 uppgifter, 132 rutor, 8 bokstäver, 13=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=4A @1366x768 · Plugg Det hela: 15 rader, 10 uppgifter, 120 rutor, 8 bokstäver, 13=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=4A @1366x768 · Plugg Det hela: 15 rader, 10 uppgifter, 120 rutor, 8 bokstäver, 13=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=4A @1536x864 · Plugg Det hela: 15 rader, 10 uppgifter, 120 rutor, 8 bokstäver, 13=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=4A @1536x864 · Plugg Det hela: 15 rader, 10 uppgifter, 120 rutor, 8 bokstäver, 13=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=5A @1366x768 · Plugg Problemlösning: 21 rader, 10 uppgifter, 93 rutor, 3 bokstäver, 11=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=5A @1366x768 · Plugg Problemlösning: 21 rader, 10 uppgifter, 93 rutor, 3 bokstäver, 11=/0 fria svar
+✗ ak7/k4/d3-pluggtillprov/uppgift.html?blad=5A @1536x864: inget svar — cdp-kor: Chrome svarade inte på CDP-porten
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=6A @1366x768 · Provlikt blad 1: 18 rader, 9 uppgifter, 79 rutor, 7 bokstäver, 13=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=6A @1366x768 · Provlikt blad 1: 18 rader, 9 uppgifter, 79 rutor, 7 bokstäver, 13=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=6A @1536x864 · Provlikt blad 1: 18 rader, 9 uppgifter, 79 rutor, 7 bokstäver, 13=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=6A @1536x864 · Provlikt blad 1: 18 rader, 9 uppgifter, 79 rutor, 7 bokstäver, 13=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=7A @1366x768 · Provlikt blad 2: 17 rader, 9 uppgifter, 73 rutor, 2 bokstäver, 10=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=7A @1366x768 · Provlikt blad 2: 17 rader, 9 uppgifter, 73 rutor, 2 bokstäver, 10=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=7A @1536x864 · Provlikt blad 2: 17 rader, 9 uppgifter, 73 rutor, 2 bokstäver, 10=/0 fria svar
+✓ ak7/k4/d3-pluggtillprov/uppgift.html?blad=7A @1536x864 · Provlikt blad 2: 17 rader, 9 uppgifter, 73 rutor, 2 bokstäver, 10=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=1A @1366x768 · Delen: 18 rader, 4 uppgifter, 154 rutor, 18 bokstäver, 18=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=1A @1366x768 · Delen: 18 rader, 4 uppgifter, 154 rutor, 18 bokstäver, 18=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=1A @1536x864 · Delen: 18 rader, 4 uppgifter, 154 rutor, 18 bokstäver, 18=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=1A @1536x864 · Delen: 18 rader, 4 uppgifter, 154 rutor, 18 bokstäver, 18=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=2A @1366x768 · Delen: 12 rader, 1 uppgifter, 108 rutor, 12 bokstäver, 12=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=2A @1366x768 · Delen: 12 rader, 1 uppgifter, 108 rutor, 12 bokstäver, 12=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=2A @1536x864 · Delen: 12 rader, 1 uppgifter, 108 rutor, 12 bokstäver, 12=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=2A @1536x864 · Delen: 12 rader, 1 uppgifter, 108 rutor, 12 bokstäver, 12=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=3A @1366x768 · Delen: 15 rader, 10 uppgifter, 126 rutor, 7 bokstäver, 14=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=3A @1366x768 · Delen: 15 rader, 10 uppgifter, 126 rutor, 7 bokstäver, 14=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=3A @1536x864 · Delen: 15 rader, 10 uppgifter, 126 rutor, 7 bokstäver, 14=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=3A @1536x864 · Delen: 15 rader, 10 uppgifter, 126 rutor, 7 bokstäver, 14=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=4A @1366x768 · Delen: 17 rader, 12 uppgifter, 144 rutor, 6 bokstäver, 16=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=4A @1366x768 · Delen: 17 rader, 12 uppgifter, 144 rutor, 6 bokstäver, 16=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=4A @1536x864 · Delen: 17 rader, 12 uppgifter, 144 rutor, 6 bokstäver, 16=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=4A @1536x864 · Delen: 17 rader, 12 uppgifter, 144 rutor, 6 bokstäver, 16=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=5A @1366x768 · Delen: 15 rader, 13 uppgifter, 135 rutor, 3 bokstäver, 15=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=5A @1366x768 · Delen: 15 rader, 13 uppgifter, 135 rutor, 3 bokstäver, 15=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=5A @1536x864 · Delen: 15 rader, 13 uppgifter, 135 rutor, 3 bokstäver, 15=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=5A @1536x864 · Delen: 15 rader, 13 uppgifter, 135 rutor, 3 bokstäver, 15=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=6A @1366x768 · Delen: 11 rader, 10 uppgifter, 132 rutor, 0 bokstäver, 10=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=6A @1366x768 · Delen: 11 rader, 10 uppgifter, 132 rutor, 0 bokstäver, 10=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=6A @1536x864 · Delen: 11 rader, 10 uppgifter, 132 rutor, 0 bokstäver, 10=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=6A @1536x864 · Delen: 11 rader, 10 uppgifter, 132 rutor, 0 bokstäver, 10=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=7A @1366x768 · Delen: 11 rader, 8 uppgifter, 0 rutor, 5 bokstäver, 0=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=7A @1366x768 · Delen: 11 rader, 8 uppgifter, 0 rutor, 5 bokstäver, 0=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=7A @1536x864 · Delen: 11 rader, 8 uppgifter, 0 rutor, 5 bokstäver, 0=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen&blad=7A @1536x864 · Delen: 11 rader, 8 uppgifter, 0 rutor, 5 bokstäver, 0=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen_mr&blad=1A @1366x768 · … del och hela med miniräknare: 20 rader, 3 uppgifter, 80 rutor, 20 bokstäver, 20=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen_mr&blad=1A @1366x768 · … del och hela med miniräknare: 20 rader, 3 uppgifter, 80 rutor, 20 bokstäver, 20=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen_mr&blad=1A @1536x864 · … del och hela med miniräknare: 20 rader, 3 uppgifter, 80 rutor, 20 bokstäver, 20=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen_mr&blad=1A @1536x864 · … del och hela med miniräknare: 20 rader, 3 uppgifter, 80 rutor, 20 bokstäver, 20=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen_mr&blad=2A @1366x768 · … del och hela med miniräknare: 10 rader, 10 uppgifter, 40 rutor, 0 bokstäver, 10=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen_mr&blad=2A @1366x768 · … del och hela med miniräknare: 10 rader, 10 uppgifter, 40 rutor, 0 bokstäver, 10=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen_mr&blad=2A @1536x864 · … del och hela med miniräknare: 10 rader, 10 uppgifter, 40 rutor, 0 bokstäver, 10=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen_mr&blad=2A @1536x864 · … del och hela med miniräknare: 10 rader, 10 uppgifter, 40 rutor, 0 bokstäver, 10=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen_mr&blad=3A @1366x768 · … del och hela med miniräknare: 19 rader, 12 uppgifter, 77 rutor, 8 bokstäver, 12=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen_mr&blad=3A @1366x768 · … del och hela med miniräknare: 19 rader, 12 uppgifter, 77 rutor, 8 bokstäver, 12=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen_mr&blad=3A @1536x864 · … del och hela med miniräknare: 19 rader, 12 uppgifter, 77 rutor, 8 bokstäver, 12=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=delen_mr&blad=3A @1536x864 · … del och hela med miniräknare: 19 rader, 12 uppgifter, 77 rutor, 8 bokstäver, 12=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?stod=byta-form&moment=delen @1366x768 · Byta form: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?stod=byta-form&moment=delen @1536x864 · Byta form: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?test=delen1 @1366x768 · Delen, Test 1: 12 rader, 8 uppgifter, 81 rutor, 5 bokstäver, 9=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?test=delen1 @1536x864 · Delen, Test 1: 12 rader, 8 uppgifter, 81 rutor, 5 bokstäver, 9=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=1A @1366x768 · Det hela: 20 rader, 4 uppgifter, 180 rutor, 20 bokstäver, 20=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=1A @1366x768 · Det hela: 20 rader, 4 uppgifter, 180 rutor, 20 bokstäver, 20=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=1A @1536x864 · Det hela: 20 rader, 4 uppgifter, 180 rutor, 20 bokstäver, 20=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=1A @1536x864 · Det hela: 20 rader, 4 uppgifter, 180 rutor, 20 bokstäver, 20=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=2A @1366x768 · Det hela: 12 rader, 1 uppgifter, 108 rutor, 12 bokstäver, 12=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=2A @1366x768 · Det hela: 12 rader, 1 uppgifter, 108 rutor, 12 bokstäver, 12=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=2A @1536x864 · Det hela: 12 rader, 1 uppgifter, 108 rutor, 12 bokstäver, 12=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=2A @1536x864 · Det hela: 12 rader, 1 uppgifter, 108 rutor, 12 bokstäver, 12=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=3A @1366x768 · Det hela: 14 rader, 12 uppgifter, 105 rutor, 0 bokstäver, 11=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=3A @1366x768 · Det hela: 14 rader, 12 uppgifter, 105 rutor, 0 bokstäver, 11=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=3A @1536x864 · Det hela: 14 rader, 12 uppgifter, 105 rutor, 0 bokstäver, 11=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=3A @1536x864 · Det hela: 14 rader, 12 uppgifter, 105 rutor, 0 bokstäver, 11=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=4A @1366x768 · Det hela: 15 rader, 14 uppgifter, 132 rutor, 0 bokstäver, 14=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=4A @1366x768 · Det hela: 15 rader, 14 uppgifter, 132 rutor, 0 bokstäver, 14=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=4A @1536x864 · Det hela: 15 rader, 14 uppgifter, 132 rutor, 0 bokstäver, 14=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=4A @1536x864 · Det hela: 15 rader, 14 uppgifter, 132 rutor, 0 bokstäver, 14=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=5A @1366x768 · Det hela: 16 rader, 14 uppgifter, 135 rutor, 0 bokstäver, 14=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=5A @1366x768 · Det hela: 16 rader, 14 uppgifter, 135 rutor, 0 bokstäver, 14=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=5A @1536x864 · Det hela: 16 rader, 14 uppgifter, 135 rutor, 0 bokstäver, 14=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=5A @1536x864 · Det hela: 16 rader, 14 uppgifter, 135 rutor, 0 bokstäver, 14=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=6A @1366x768 · Det hela: 8 rader, 8 uppgifter, 91 rutor, 0 bokstäver, 8=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=6A @1366x768 · Det hela: 8 rader, 8 uppgifter, 91 rutor, 0 bokstäver, 8=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=6A @1536x864 · Det hela: 8 rader, 8 uppgifter, 91 rutor, 0 bokstäver, 8=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=6A @1536x864 · Det hela: 8 rader, 8 uppgifter, 91 rutor, 0 bokstäver, 8=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=7A @1366x768 · Det hela: 13 rader, 8 uppgifter, 27 rutor, 6 bokstäver, 3=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=7A @1366x768 · Det hela: 13 rader, 8 uppgifter, 27 rutor, 6 bokstäver, 3=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=7A @1536x864 · Det hela: 13 rader, 8 uppgifter, 27 rutor, 6 bokstäver, 3=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela&blad=7A @1536x864 · Det hela: 13 rader, 8 uppgifter, 27 rutor, 6 bokstäver, 3=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela_mr&blad=1A @1366x768 · … del och hela med miniräknare: 20 rader, 3 uppgifter, 100 rutor, 20 bokstäver, 20=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela_mr&blad=1A @1366x768 · … del och hela med miniräknare: 20 rader, 3 uppgifter, 100 rutor, 20 bokstäver, 20=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela_mr&blad=1A @1536x864 · … del och hela med miniräknare: 20 rader, 3 uppgifter, 100 rutor, 20 bokstäver, 20=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela_mr&blad=1A @1536x864 · … del och hela med miniräknare: 20 rader, 3 uppgifter, 100 rutor, 20 bokstäver, 20=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela_mr&blad=2A @1366x768 · … del och hela med miniräknare: 10 rader, 10 uppgifter, 50 rutor, 0 bokstäver, 10=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela_mr&blad=2A @1366x768 · … del och hela med miniräknare: 10 rader, 10 uppgifter, 50 rutor, 0 bokstäver, 10=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela_mr&blad=2A @1536x864 · … del och hela med miniräknare: 10 rader, 10 uppgifter, 50 rutor, 0 bokstäver, 10=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela_mr&blad=2A @1536x864 · … del och hela med miniräknare: 10 rader, 10 uppgifter, 50 rutor, 0 bokstäver, 10=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela_mr&blad=3A @1366x768 · … del och hela med miniräknare: 19 rader, 12 uppgifter, 68 rutor, 10 bokstäver, 11=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela_mr&blad=3A @1366x768 · … del och hela med miniräknare: 19 rader, 12 uppgifter, 68 rutor, 10 bokstäver, 11=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela_mr&blad=3A @1536x864 · … del och hela med miniräknare: 19 rader, 12 uppgifter, 68 rutor, 10 bokstäver, 11=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?moment=hela_mr&blad=3A @1536x864 · … del och hela med miniräknare: 19 rader, 12 uppgifter, 68 rutor, 10 bokstäver, 11=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?stod=byta-form&moment=hela @1366x768 · Byta form: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?stod=byta-form&moment=hela @1536x864 · Byta form: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?test=hela1 @1366x768 · Det hela, Test 1: 11 rader, 8 uppgifter, 75 rutor, 3 bokstäver, 8=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?test=hela1 @1536x864 · Det hela, Test 1: 11 rader, 8 uppgifter, 75 rutor, 3 bokstäver, 8=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?blad=1A @1366x768 · Procent och byta form: 19 rader, 7 uppgifter, 46 rutor, 19 bokstäver, 8=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?blad=1A @1366x768 · Procent och byta form: 19 rader, 7 uppgifter, 46 rutor, 19 bokstäver, 8=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?blad=1A @1536x864 · Procent och byta form: 19 rader, 7 uppgifter, 46 rutor, 19 bokstäver, 8=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?blad=1A @1536x864 · Procent och byta form: 19 rader, 7 uppgifter, 46 rutor, 19 bokstäver, 8=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?blad=2A @1366x768 · Procent och byta form: 28 rader, 7 uppgifter, 57 rutor, 28 bokstäver, 28=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?blad=2A @1366x768 · Procent och byta form: 28 rader, 7 uppgifter, 57 rutor, 28 bokstäver, 28=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?blad=2A @1536x864 · Procent och byta form: 28 rader, 7 uppgifter, 57 rutor, 28 bokstäver, 28=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?blad=2A @1536x864 · Procent och byta form: 28 rader, 7 uppgifter, 57 rutor, 28 bokstäver, 28=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?blad=3A @1366x768 · Procent och byta form: 17 rader, 4 uppgifter, 56 rutor, 17 bokstäver, 14=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?blad=3A @1366x768 · Procent och byta form: 17 rader, 4 uppgifter, 56 rutor, 17 bokstäver, 14=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?blad=3A @1536x864 · Procent och byta form: 17 rader, 4 uppgifter, 56 rutor, 17 bokstäver, 14=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?blad=3A @1536x864 · Procent och byta form: 17 rader, 4 uppgifter, 56 rutor, 17 bokstäver, 14=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?blad=4A @1366x768 · Procent och byta form: 34 rader, 7 uppgifter, 136 rutor, 34 bokstäver, 34=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?blad=4A @1366x768 · Procent och byta form: 34 rader, 7 uppgifter, 136 rutor, 34 bokstäver, 34=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?blad=4A @1536x864 · Procent och byta form: 34 rader, 7 uppgifter, 136 rutor, 34 bokstäver, 34=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?blad=4A @1536x864 · Procent och byta form: 34 rader, 7 uppgifter, 136 rutor, 34 bokstäver, 34=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?blad=5A @1366x768 · Procent och byta form: 19 rader, 5 uppgifter, 46 rutor, 19 bokstäver, 8=/6 fria svar · 1 bild-uppgifter
+✓ ak7/k4/d1-procent/uppgift.html?blad=5A @1366x768 · Procent och byta form: 19 rader, 5 uppgifter, 46 rutor, 19 bokstäver, 8=/6 fria svar · 1 bild-uppgifter
+✓ ak7/k4/d1-procent/uppgift.html?blad=5A @1536x864 · Procent och byta form: 19 rader, 5 uppgifter, 46 rutor, 19 bokstäver, 8=/6 fria svar · 1 bild-uppgifter
+✓ ak7/k4/d1-procent/uppgift.html?blad=5A @1536x864 · Procent och byta form: 19 rader, 5 uppgifter, 46 rutor, 19 bokstäver, 8=/6 fria svar · 1 bild-uppgifter
+✓ ak7/k4/d1-procent/uppgift.html?stod=byta-form @1366x768 · Byta form: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?stod=byta-form @1536x864 · Byta form: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?test=test1 @1366x768 · Procent och byta form, Test 1: 25 rader, 8 uppgifter, 69 rutor, 25 bokstäver, 18=/2 fria svar
+✓ ak7/k4/d1-procent/uppgift.html?test=test1 @1536x864 · Procent och byta form, Test 1: 25 rader, 8 uppgifter, 69 rutor, 25 bokstäver, 18=/2 fria svar
+✗ ak8/k3/d1-grundlaggande/index.html @1366x768: inga länkar till uppgiftssidan hittades
+✗ ak8/k3/d1-grundlaggande/index.html @1536x864: inga länkar till uppgiftssidan hittades
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=1A @1366x768 · Repetition från åk 7: 24 rader, 12 uppgifter, 96 rutor, 0 bokstäver, 12=/0 fria svar
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=1A @1536x864 · Repetition från åk 7: 24 rader, 12 uppgifter, 96 rutor, 0 bokstäver, 12=/0 fria svar
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=2A @1366x768 · Repetition från åk 7: 24 rader, 12 uppgifter, 96 rutor, 0 bokstäver, 12=/0 fria svar
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=2A @1536x864 · Repetition från åk 7: 24 rader, 12 uppgifter, 96 rutor, 0 bokstäver, 12=/0 fria svar
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=3A @1366x768 · Repetition från åk 7: 24 rader, 12 uppgifter, 99 rutor, 0 bokstäver, 12=/0 fria svar
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=3A @1536x864 · Repetition från åk 7: 24 rader, 12 uppgifter, 99 rutor, 0 bokstäver, 12=/0 fria svar
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=4A @1366x768 · Repetition från åk 7: 27 rader, 8 uppgifter, 83 rutor, 4 bokstäver, 10=/0 fria svar
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=4A @1536x864 · Repetition från åk 7: 27 rader, 8 uppgifter, 83 rutor, 4 bokstäver, 10=/0 fria svar
+✓ ak8/k3/d2-repetition/uppgift.html?test=test1 @1366x768 · Repetition från åk 7, Test 1: 16 rader, 8 uppgifter, 57 rutor, 0 bokstäver, 7=/0 fria svar
+✓ ak8/k3/d2-repetition/uppgift.html?test=test1 @1536x864 · Repetition från åk 7, Test 1: 16 rader, 8 uppgifter, 57 rutor, 0 bokstäver, 7=/0 fria svar
+✗ ak8/k3/d3-miniraknare/index.html @1366x768: inga länkar till uppgiftssidan hittades
+✗ ak8/k3/d3-miniraknare/index.html @1536x864: inga länkar till uppgiftssidan hittades
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AK1 @1366x768 · Mer, mindre, gånger och delar: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AK1 @1536x864 · Mer, mindre, gånger och delar: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AK2 @1366x768 · Per styck och växel: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AK2 @1536x864 · Per styck och växel: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AK3 @1366x768 · Start plus förändring: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 0=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AK3 @1536x864 · Start plus förändring: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 0=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AK4 @1366x768 · Ålder i flera led: 2 rader, 1 uppgifter, 2 rutor, 2 bokstäver, 0=/2 fria svar · 2 luckmeningar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AK4 @1536x864 · Ålder i flera led: 2 rader, 1 uppgifter, 2 rutor, 2 bokstäver, 0=/2 fria svar · 2 luckmeningar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AK5 @1366x768 · Sträckor och tallinje: 2 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AK5 @1536x864 · Sträckor och tallinje: 2 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AK6 @1366x768 · Tal i följd, jämna och udda: 1 rader, 1 uppgifter, 3 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AK6 @1536x864 · Tal i följd, jämna och udda: 1 rader, 1 uppgifter, 3 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AK7 @1366x768 · Omkrets: 2 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 0=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AK7 @1536x864 · Omkrets: 2 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 0=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AR1 @1366x768 · Prioriteringsregeln med tal: 1 rader, 1 uppgifter, 3 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AR1 @1536x864 · Prioriteringsregeln med tal: 1 rader, 1 uppgifter, 3 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AR2 @1366x768 · Saknat tal eller tecken: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AR2 @1536x864 · Saknat tal eller tecken: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AR3 @1366x768 · Sätt in en variabel: 1 rader, 1 uppgifter, 3 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AR3 @1536x864 · Sätt in en variabel: 1 rader, 1 uppgifter, 3 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AR4 @1366x768 · Sätt in med bråk och parentes: 1 rader, 1 uppgifter, 3 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AR4 @1536x864 · Sätt in med bråk och parentes: 1 rader, 1 uppgifter, 3 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AR5 @1366x768 · … två variabler och decimaltal: 1 rader, 1 uppgifter, 3 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AR5 @1536x864 · … två variabler och decimaltal: 1 rader, 1 uppgifter, 3 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AR6 @1366x768 · Vilket x ger värdet?: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AR6 @1536x864 · Vilket x ger värdet?: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AT1 @1366x768 · Tolka en beräkning med tal: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AT1 @1536x864 · Tolka en beräkning med tal: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AT2 @1366x768 · …a ett uttryck med en variabel: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AT2 @1536x864 · …a ett uttryck med en variabel: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AT3 @1366x768 · …vå variabler och "lika många": 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AT3 @1536x864 · …vå variabler och "lika många": 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AT4 @1366x768 · Tolka jämförelser: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AT4 @1536x864 · Tolka jämförelser: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AT5 @1366x768 · …op flera uttryck med meningar: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AT5 @1536x864 · …op flera uttryck med meningar: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AT6 @1366x768 · Vilka värden kan x ha?: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d1%3AT6 @1536x864 · Vilka värden kan x ha?: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AF1 @1366x768 · Addera termer av samma sort: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AF1 @1536x864 · Addera termer av samma sort: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AF2 @1366x768 · …btrahera termer av samma sort: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AF2 @1536x864 · …btrahera termer av samma sort: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AF3 @1366x768 · Tre eller fler termer: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AF3 @1536x864 · Tre eller fler termer: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AF4 @1366x768 · Multiplicera en term: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AF4 @1536x864 · Multiplicera en term: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AF5 @1366x768 · Dividera en term: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AF5 @1536x864 · Dividera en term: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AF6 @1366x768 · …enkla först och beräkna sedan: 1 rader, 1 uppgifter, 4 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AF6 @1536x864 · …enkla först och beräkna sedan: 1 rader, 1 uppgifter, 4 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AM1 @1366x768 · Negativa x-termer: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AM1 @1536x864 · Negativa x-termer: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AM2 @1366x768 · Decimaltal som koefficienter: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AM2 @1536x864 · Decimaltal som koefficienter: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AM3 @1366x768 · Teckna och förenkla en omkrets: 1 rader, 1 uppgifter, 2 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AM3 @1536x864 · Teckna och förenkla en omkrets: 1 rader, 1 uppgifter, 2 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AM4 @1366x768 · …na och förenkla vikt och pris: 3 rader, 1 uppgifter, 4 rutor, 2 bokstäver, 2=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AM4 @1536x864 · …na och förenkla vikt och pris: 3 rader, 1 uppgifter, 4 rutor, 2 bokstäver, 2=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AM5 @1366x768 · …enkla först och beräkna sedan: 1 rader, 1 uppgifter, 4 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AM5 @1536x864 · …enkla först och beräkna sedan: 1 rader, 1 uppgifter, 4 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AN1 @1366x768 · …subtraktion med negativt svar: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AN1 @1536x864 · …subtraktion med negativt svar: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AN2 @1366x768 · Tre eller fyra tal i följd: 1 rader, 1 uppgifter, 3 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AN2 @1536x864 · Tre eller fyra tal i följd: 1 rader, 1 uppgifter, 3 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AN3 @1366x768 · Saknat tal: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AN3 @1536x864 · Saknat tal: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AN4 @1366x768 · …h subtrahera ett negativt tal: 1 rader, 1 uppgifter, 3 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AN4 @1536x864 · …h subtrahera ett negativt tal: 1 rader, 1 uppgifter, 3 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AN5 @1366x768 · …och dividera med negativa tal: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AN5 @1536x864 · …och dividera med negativa tal: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AP1 @1366x768 · Plus framför parentes: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AP1 @1536x864 · Plus framför parentes: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AP2 @1366x768 · Minus framför parentes: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AP2 @1536x864 · Minus framför parentes: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AP3 @1366x768 · …parenteser med plus och minus: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AP3 @1536x864 · …parenteser med plus och minus: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AP4 @1366x768 · Siffra framför parentes: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AP4 @1536x864 · Siffra framför parentes: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AP5 @1366x768 · …r med siffra framför, blandat: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AP5 @1536x864 · …r med siffra framför, blandat: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AP6 @1366x768 · …enkla först och beräkna sedan: 1 rader, 1 uppgifter, 4 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AP6 @1536x864 · …enkla först och beräkna sedan: 1 rader, 1 uppgifter, 4 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AP7 @1366x768 · …lämpning: teckna med parentes: 2 rader, 1 uppgifter, 4 rutor, 2 bokstäver, 2=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AP7 @1536x864 · …lämpning: teckna med parentes: 2 rader, 1 uppgifter, 4 rutor, 2 bokstäver, 2=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AS1 @1366x768 · …iabeltermer från siffertermer: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AS1 @1536x864 · …iabeltermer från siffertermer: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AS2 @1366x768 · …er och siffertermer, positiva: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AS2 @1536x864 · …er och siffertermer, positiva: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AS3 @1366x768 · Negativa siffertermer: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AS3 @1536x864 · Negativa siffertermer: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AS4 @1366x768 · Två variabler, positiva: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AS4 @1536x864 · Två variabler, positiva: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AS5 @1366x768 · …ler där y-termen blir negativ: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AS5 @1536x864 · …ler där y-termen blir negativ: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AS6 @1366x768 · Två variabler och siffertermer: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k3d3%3AS6 @1536x864 · Två variabler och siffertermer: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AA1 @1366x768 · Förlänga till hundradelar: 1 rader, 1 uppgifter, 6 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AA1 @1536x864 · Förlänga till hundradelar: 1 rader, 1 uppgifter, 6 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AA2 @1366x768 · Förkorta till hundradelar: 1 rader, 1 uppgifter, 6 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AA2 @1536x864 · Förkorta till hundradelar: 1 rader, 1 uppgifter, 6 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AA3 @1366x768 · … enklaste form, sedan procent: 1 rader, 1 uppgifter, 6 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AA3 @1536x864 · … enklaste form, sedan procent: 1 rader, 1 uppgifter, 6 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AA4 @1366x768 · Det hela räknas ut först: 1 rader, 1 uppgifter, 6 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AA4 @1536x864 · Det hela räknas ut först: 1 rader, 1 uppgifter, 6 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AA5 @1366x768 · …ihop eller är det som är kvar: 1 rader, 1 uppgifter, 6 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AA5 @1536x864 · …ihop eller är det som är kvar: 1 rader, 1 uppgifter, 6 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AA6 @1366x768 · Byta enhet och tid: 1 rader, 1 uppgifter, 6 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AA6 @1536x864 · Byta enhet och tid: 1 rader, 1 uppgifter, 6 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AA7 @1366x768 · Jämföra två andelar: 3 rader, 1 uppgifter, 12 rutor, 3 bokstäver, 2=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AA7 @1536x864 · Jämföra två andelar: 3 rader, 1 uppgifter, 12 rutor, 3 bokstäver, 2=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AB1 @1366x768 · Figur till tre former: 1 rader, 1 uppgifter, 4 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AB1 @1536x864 · Figur till tre former: 1 rader, 1 uppgifter, 4 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AB2 @1366x768 · …bråk till decimal och procent: 1 rader, 1 uppgifter, 2 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AB2 @1536x864 · …bråk till decimal och procent: 1 rader, 1 uppgifter, 2 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AB3 @1366x768 · …rm, sedan decimal och procent: 1 rader, 1 uppgifter, 4 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AB3 @1536x864 · …rm, sedan decimal och procent: 1 rader, 1 uppgifter, 4 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AB4 @1366x768 · …dradelar (20-, 25-, 50-delar): 1 rader, 1 uppgifter, 4 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AB4 @1536x864 · …dradelar (20-, 25-, 50-delar): 1 rader, 1 uppgifter, 4 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AB5 @1366x768 · …adelar (200- till 1200-delar): 1 rader, 1 uppgifter, 4 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AB5 @1536x864 · …adelar (200- till 1200-delar): 1 rader, 1 uppgifter, 4 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AB6 @1366x768 · …ar, enklaste form och decimal: 1 rader, 1 uppgifter, 5 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AB6 @1536x864 · …ar, enklaste form och decimal: 1 rader, 1 uppgifter, 5 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AB7 @1366x768 · Det hela är 100 %: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 0=/1 fria svar · 1 bild-uppgifter
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AB7 @1536x864 · Det hela är 100 %: 1 rader, 1 uppgifter, 1 rutor, 0 bokstäver, 0=/1 fria svar · 1 bild-uppgifter
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AD1 @1366x768 · 1 %-steget: 1 rader, 1 uppgifter, 9 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AD1 @1536x864 · 1 %-steget: 1 rader, 1 uppgifter, 9 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AD2 @1366x768 · 10 %-steget: 1 rader, 1 uppgifter, 9 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AD2 @1536x864 · 10 %-steget: 1 rader, 1 uppgifter, 9 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AD3 @1366x768 · Procent som bråk: 1 rader, 1 uppgifter, 7 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AD3 @1536x864 · Procent som bråk: 1 rader, 1 uppgifter, 7 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AD4 @1366x768 · Det som är kvar: 1 rader, 1 uppgifter, 9 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AD4 @1536x864 · Det som är kvar: 1 rader, 1 uppgifter, 9 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AD5 @1366x768 · Flera delar ur samma helhet: 2 rader, 1 uppgifter, 18 rutor, 2 bokstäver, 2=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AD5 @1536x864 · Flera delar ur samma helhet: 2 rader, 1 uppgifter, 18 rutor, 2 bokstäver, 2=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AD6 @1366x768 · …onor, och figur eller sträcka: 1 rader, 1 uppgifter, 9 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AD6 @1536x864 · …onor, och figur eller sträcka: 1 rader, 1 uppgifter, 9 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AD7 @1366x768 · Jämföra: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AD7 @1536x864 · Jämföra: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AH1 @1366x768 · 1 %-steget: 1 rader, 1 uppgifter, 9 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AH1 @1536x864 · 1 %-steget: 1 rader, 1 uppgifter, 9 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AH2 @1366x768 · 10 %-steget: 1 rader, 1 uppgifter, 9 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AH2 @1536x864 · 10 %-steget: 1 rader, 1 uppgifter, 9 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AH3 @1366x768 · Procent som bråk: 1 rader, 1 uppgifter, 9 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AH3 @1536x864 · Procent som bråk: 1 rader, 1 uppgifter, 9 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AH4 @1366x768 · …i kronor, ordinarie pris söks: 1 rader, 1 uppgifter, 9 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AH4 @1536x864 · …i kronor, ordinarie pris söks: 1 rader, 1 uppgifter, 9 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AH5 @1366x768 · Delen är det som är kvar: 1 rader, 1 uppgifter, 12 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AH5 @1536x864 · Delen är det som är kvar: 1 rader, 1 uppgifter, 12 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AH6 @1366x768 · Figur och sträcka: 2 rader, 1 uppgifter, 9 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AH6 @1536x864 · Figur och sträcka: 2 rader, 1 uppgifter, 9 rutor, 0 bokstäver, 1=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AH7 @1366x768 · Jämföra och hitta felet: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=k4d1%3AH7 @1536x864 · Jämföra och hitta felet: 1 rader, 1 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Adelar%2F1 @1366x768 · …soner, skillnad i år · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Adelar%2F1 @1536x864 · …soner, skillnad i år · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Adelar%2F2 @1366x768 · …oner, längd och vikt · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Adelar%2F2 @1536x864 · …oner, längd och vikt · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Adelar%2F3 @1366x768 · …) · Gånger så mycket · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Adelar%2F3 @1536x864 · …) · Gånger så mycket · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Adelar%2F4 @1366x768 · …delar och några till · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Adelar%2F4 @1536x864 · …delar och några till · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Adelar%2F5 @1366x768 · …oner, mer och mindre · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Adelar%2F5 @1536x864 · …oner, mer och mindre · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Adelar%2F6 @1366x768 · …oner, gånger och mer · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Adelar%2F6 @1536x864 · …oner, gånger och mer · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Afoljd%2F1 @1366x768 · …arandra · Två heltal · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Afoljd%2F1 @1536x864 · …arandra · Två heltal · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Afoljd%2F2 @1366x768 · …arandra · Tre heltal · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Afoljd%2F2 @1536x864 · …arandra · Tre heltal · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Afoljd%2F3 @1366x768 · …varandra · Jämna tal · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Afoljd%2F3 @1536x864 · …varandra · Jämna tal · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Afoljd%2F4 @1366x768 · … varandra · Udda tal · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Afoljd%2F4 @1536x864 · … varandra · Udda tal · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Afoljd%2F5 @1366x768 · …· Fyra eller fem tal · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Afoljd%2F5 @1536x864 · …· Fyra eller fem tal · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Afoljd%2F6 @1366x768 · … varandra i vardagen · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Afoljd%2F6 @1536x864 · … varandra i vardagen · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Ainstruktion%2F1 @1366x768 · …tiplicera och addera · Blad B: 4 rader, 1 uppgifter, 7 rutor, 1 bokstäver, 3=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Ainstruktion%2F1 @1536x864 · …tiplicera och addera · Blad B: 4 rader, 1 uppgifter, 7 rutor, 1 bokstäver, 3=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Ainstruktion%2F2 @1366x768 · …icera och subtrahera · Blad B: 4 rader, 1 uppgifter, 7 rutor, 1 bokstäver, 3=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Ainstruktion%2F2 @1536x864 · …icera och subtrahera · Blad B: 4 rader, 1 uppgifter, 7 rutor, 1 bokstäver, 3=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Ainstruktion%2F3 @1366x768 · … Dividera och addera · Blad B: 4 rader, 1 uppgifter, 7 rutor, 1 bokstäver, 3=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Ainstruktion%2F3 @1536x864 · … Dividera och addera · Blad B: 4 rader, 1 uppgifter, 7 rutor, 1 bokstäver, 3=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Ainstruktion%2F4 @1366x768 · …idera och subtrahera · Blad B: 4 rader, 1 uppgifter, 7 rutor, 1 bokstäver, 3=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Ainstruktion%2F4 @1536x864 · …idera och subtrahera · Blad B: 4 rader, 1 uppgifter, 7 rutor, 1 bokstäver, 3=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Ainstruktion%2F5 @1366x768 · …struktion i vardagen · Blad B: 4 rader, 1 uppgifter, 7 rutor, 1 bokstäver, 3=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Ainstruktion%2F5 @1536x864 · …struktion i vardagen · Blad B: 4 rader, 1 uppgifter, 7 rutor, 1 bokstäver, 3=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Ainstruktion%2F6 @1366x768 · …esätt efter varandra · Blad B: 4 rader, 1 uppgifter, 7 rutor, 1 bokstäver, 3=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Ainstruktion%2F6 @1536x864 · …esätt efter varandra · Blad B: 4 rader, 1 uppgifter, 7 rutor, 1 bokstäver, 3=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Aomkrets%2F1 @1366x768 · … kvadrat med uttryck · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Aomkrets%2F1 @1536x864 · … kvadrat med uttryck · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Aomkrets%2F2 @1366x768 · …Triangel med uttryck · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Aomkrets%2F2 @1536x864 · …Triangel med uttryck · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Aomkrets%2F3 @1366x768 · …är en sida är längre · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Aomkrets%2F3 @1536x864 · …är en sida är längre · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Aomkrets%2F4 @1366x768 · …å lång eller likbent · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Aomkrets%2F4 @1536x864 · …å lång eller likbent · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Aomkrets%2F5 @1366x768 · …re sidor med samband · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Aomkrets%2F5 @1536x864 · …re sidor med samband · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Aomkrets%2F6 @1366x768 · …rea eller fyrhörning · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Aomkrets%2F6 @1536x864 · …rea eller fyrhörning · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Avinklar%2F1 @1366x768 · …å lika stora vinklar · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Avinklar%2F1 @1536x864 · …å lika stora vinklar · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Avinklar%2F2 @1366x768 · … Rätvinklig triangel · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Avinklar%2F2 @1536x864 · … Rätvinklig triangel · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Avinklar%2F3 @1366x768 · …ngel: gånger så stor · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Avinklar%2F3 @1536x864 · …ngel: gånger så stor · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Avinklar%2F4 @1366x768 · …l: större och mindre · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Avinklar%2F4 @1536x864 · …l: större och mindre · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Avinklar%2F5 @1366x768 · …r beror på en vinkel · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Avinklar%2F5 @1536x864 · …r beror på en vinkel · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Avinklar%2F6 @1366x768 · …g: en vinkel är känd · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+✓ js/motor/arbetsyta/drill.html?bank=prob-ak7%3Avinklar%2F6 @1536x864 · …g: en vinkel är känd · Blad B: 6 rader, 1 uppgifter, 10 rutor, 1 bokstäver, 4=/1 fria svar
+
+V14 — mätpunkter per sida
+  ✗ 2 NY röd: sida i listan gav NOLL mätpunkter, utan skäl och utan etikett:
+      ak7/k3/repetition-taluppfattning/index.html
+      ak7/k4/d3-pluggtillprov/uppgift.html?blad=5A @1536x864
+      En oavsiktlig nolla är ett fynd att utreda — skriv inte bort den som skäl.
+  ✗ 4 känd röd (räknas som brott, orsaken känd):
+      [väntar genomgång] ak9/k1/rakna-med-brak-akr9-ova.html — nians struktur inte genomtänkt än — städas när nian arbetas igenom
+      [väntar genomgång] ak9/k1/rakna-med-brak-fordjupning.html — nians struktur inte genomtänkt än — städas när nian arbetas igenom
+      [väntar genomgång] ak9/k1/rakna-med-brak-ova.html — nians struktur inte genomtänkt än — städas när nian arbetas igenom
+      [väntar genomgång] ak9/k1/tal-och-berakna-ova.html — nians struktur inte genomtänkt än — städas när nian arbetas igenom
+      undantagen: ak7/k1/d1-positionssystem/index.html @1366x768 — inga uppgifter på momentsidan
+      undantagen: ak7/k1/d1-positionssystem/index.html @1536x864 — inga uppgifter på momentsidan
+      undantagen: ak7/k3/d1-algebraiska-uttryck-nyformat/index.html @1366x768 — inga uppgifter på momentsidan
+      undantagen: ak7/k3/d1-algebraiska-uttryck-nyformat/index.html @1536x864 — inga uppgifter på momentsidan
+      undantagen: ak7/k3/d2-monster-nyformat/index.html @1366x768 — inga uppgifter på momentsidan
+      undantagen: ak7/k3/d2-monster-nyformat/index.html @1536x864 — inga uppgifter på momentsidan
+      undantagen: ak7/k3/d3-forenkla-uttryck-nyformat/index.html @1366x768 — inga uppgifter på momentsidan
+      undantagen: ak7/k3/d3-forenkla-uttryck-nyformat/index.html @1536x864 — inga uppgifter på momentsidan
+      undantagen: ak7/k3/d5-problemlosning-nyformat/index.html @1366x768 — inga uppgifter på momentsidan
+      undantagen: ak7/k3/d5-problemlosning-nyformat/index.html @1536x864 — inga uppgifter på momentsidan
+      undantagen: ak7/k4/andelen/index.html @1366x768 — inga uppgifter på momentsidan
+      undantagen: ak7/k4/andelen/index.html @1536x864 — inga uppgifter på momentsidan
+      undantagen: ak7/k4/d2-problemlosning/index.html @1366x768 — inga uppgifter på momentsidan
+      undantagen: ak7/k4/d2-problemlosning/index.html @1536x864 — inga uppgifter på momentsidan
+      undantagen: ak7/k4/d3-pluggtillprov/index.html @1366x768 — inga uppgifter på momentsidan
+      undantagen: ak7/k4/d3-pluggtillprov/index.html @1536x864 — inga uppgifter på momentsidan
+      undantagen: ak7/k4/delen/index.html @1366x768 — inga uppgifter på momentsidan
+      undantagen: ak7/k4/delen/index.html @1536x864 — inga uppgifter på momentsidan
+      undantagen: ak7/k4/det-hela/index.html @1366x768 — inga uppgifter på momentsidan
+      undantagen: ak7/k4/det-hela/index.html @1536x864 — inga uppgifter på momentsidan
+      undantagen: ak7/k4/grunder/index.html @1366x768 — inga uppgifter på momentsidan
+      undantagen: ak7/k4/grunder/index.html @1536x864 — inga uppgifter på momentsidan
+      undantagen: ak8/k3/d1-grundlaggande/index.html @1366x768 — inga uppgifter på momentsidan
+      undantagen: ak8/k3/d1-grundlaggande/index.html @1536x864 — inga uppgifter på momentsidan
+      undantagen: ak8/k3/d2-repetition/index.html @1366x768 — inga uppgifter på momentsidan
+      undantagen: ak8/k3/d2-repetition/index.html @1536x864 — inga uppgifter på momentsidan
+      undantagen: ak8/k3/d3-miniraknare/index.html @1366x768 — inga uppgifter på momentsidan
+      undantagen: ak8/k3/d3-miniraknare/index.html @1536x864 — inga uppgifter på momentsidan
+  ✓ V11: alla 5514 anmälda mätvärden blev verkliga värden
+
+✗ BRYTNING-GRIND RÖD (19) · 919 blad, 11767 rader, 4440 uppgifter, 28901 rutor
