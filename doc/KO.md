@@ -144,12 +144,26 @@ Varje punkt säger vad som brister, var det mättes och när.
   ordning, Räkna i positionssystemet, Tals egenskaper), uppgifterna ordagrant. Nästa delkapitel flyttas på Joachims
   order.
 - [ ] **B6, mellanläge:** blad med en enda uppgiftstyp flyttas ordagrant, utan titel. De ska bli metodträningens
-  banker när blandade blad enligt stegringen är skrivna.
+  banker när blandade blad enligt stegringen är skrivna. **d1: stängt 2026-12-07** ("byt till de nya bladen"): Moment
+  1–4 med Blad 1–4 i A och B ur `doc/innehall/k1-d1-positionssystem.md`; `blad-k1-d1.js` laddas inte längre av sidorna
+  och står kvar för verktygen (`ova-koppling.js`, `test-tacker-ova.js`).
 - [ ] **B3: d2 Addition och d8 Avrundning och Överslag flyttas sist**, först när deras blad är skrivna (inget fryses
   ur en generator). Den gamla sidan gäller för dem tills dess.
-- [ ] **B1, tillfälligt undantag:** varje löv utan bank öppnar dagens generatordrill (d1: 19 löv). Löven får ingen
+- [ ] **B1, tillfälligt undantag:** varje löv utan bank öppnar dagens generatordrill. Löven får ingen
   färg av drillen, eftersom drillens försök inte bär något lov-fält; trädet står rött ("inga försök") tills banken
-  finns.
+  finns. **d1: stängt 2026-12-07** — alla 19 löv har bank (`blad-k1-d1-metod.js`, källan `k1d1`; 11 löv med nya tal
+  efter banken). Momentsida-grindens `GENERATORDRILL` listar fortfarande d1:s sida; ingen länk där använder den.
+- [ ] **`mult-begrepp:metod` "Faktorträd"** har inget delkapitel och gör samma sak som `primtal:metod`; ingen bank.
+  Innehållschattens förslag (2026-12-07): dölj lövet. Lövet står inte i d1:s träd. Fråga till Joachim: dölja det i
+  kartan och kunskapsläget?
+- [ ] **Metodträningens rubriker där innehållet bara har talet** (d1, 2026-12-07): platsvärde "Vilket platsvärde har
+  åttan i talet?", hoppen "Gör tre 10-hopp framåt" (och 100-hopp bakåt, 0,1-hopp framåt, 0,25-hopp bakåt), "Vilket
+  tal ligger mitt emellan 3,6 och 3,7?", "Skriv hela primtalsfaktoriseringen" (lövets namn), och bladens rubriker för
+  samma typ ("Vilket tal ska stå i rutan?", "Skriv i utvecklad form", "Sätt in <, > eller =" …). Räkneuppgifterna "2,08
+  − 0,1 = ▢" har ingen rubrik. Väntar på Joachims godkännande i elevtextlistan.
+- [ ] **"Vilka är talen? ▢ och ▢"** (Räkna i positionssystemet Blad 4A/4B uppgift 4) godtar bara 0,4 och 0,6 (0,8 och
+  1,2) i den ordningen. Bladkärnans `tvatal` (valfri ordning) rättar varje ruta för sig och godtar "0,4 och 0,4", så
+  den är inte bytt. Fråga till Joachim: valfri ordning med en rättning av paret?
 - [ ] **B2: Test står som "Kommer senare"** tills "<momentet>, Test 1" är författat. Repetitionsprovet Taluppfattning
   täcker kapitlet under tiden.
 - [x] **B5: lövtaggningen för d1 godkänd (Joachim 2026-12-06)** med en ändring: Tals egenskaper grupp 5 →
@@ -164,8 +178,13 @@ Varje punkt säger vad som brister, var det mättes och när.
   efter, d1:s åtta uppgiftsadresser och Mönsters trettio: 72 → 4 (talföljdsrutan 68 → 0; kvar är "1999,999" i den
   fasta ovn-in-rutan på Storlek och ordning Blad 2, samma som på den gamla sidan). Hela boken: 1810 → 1810 (bokens
   talföljdsrutor rymdes redan). Mönster steg 1–5, Blad 1–3 A och B, rökt vid 1366 × 768 och 1366 × 633.
-- [ ] **"1999,999" klipps i den fasta svarsrutan** på d1 Storlek och ordning Blad 2 (79 px text, 74 px plats); fasta
-  svarsrutor (data-svar) växer inte enligt regeln. Samma på den gamla sidan.
+- [x] **"1999,999" klipps i den fasta svarsrutan** på d1 Storlek och ordning Blad 2 — åtgärdat 2026-12-07: ett långt
+  svar får den långa rutan (`rad.bred` → klassen `ovn-langsvar`, 160 px). Smalruta-svepets kopia på d1:s 32 blad,
+  båda storlekarna: grönt.
+- [ ] **AK8_UI tar bort `bred` från en ruta vars facit mäts smalare än golvet + 10 px** (`ak8-blad-ui.js`, vid
+  bindningen). En fast ruta (data-svar) växer inte, så ett facit på 75–84 px klipps i 74 px. Mätningen görs när
+  webbtypsnittet kanske inte är laddat: på d1 Storlek och ordning Blad 2 behöll B sin breda ruta och A tappade den.
+  Gäller alla sidor med bladkärnan; inte ändrat (sidor utanför ordern). d1:s långa svar använder `ovn-langsvar`.
 - [ ] **Smalruta-svepet mäter inte uppgiftssidorna i nytt format.** Det öppnar `verktyg/sidor.js` `blad()`,
   delkapitlens index.html; sedan flytten är d1:s index.html en momentsida utan rutor (samma som k3:s och k4:s
   uppgiftssidor). Mätningen ovan gjordes med en kopia av svepet med d1:s och Mönsters uppgiftsadresser.
@@ -214,7 +233,8 @@ Varje punkt säger vad som brister, var det mättes och när.
 - [ ] **d5-triangelns figurbrott.** Etiketten "a" ligger på "Omkrets 29 cm" i en triangel på den gamla d5-sidan
   (`ak7/k3/d5-problemlosning/index.html`). Sidan är olänkad och mäts inte av grindarna sedan 2026-11-26 (KONVENTIONER:
   olänkade gamla sidor). Mätt 2026-11-26: figurgrinden hittar inga figurer på d5-sidorna i nytt format.
-- [ ] **4 brott i k1 d1.** Brytningsgrinden, K-K RITAT STRECK I STÄLLET FÖR RUTA, på `ak7/k1/d1-positionssystem`,
+- [x] **4 brott i k1 d1** — raderna finns inte längre (de nya bladen 2026-12-07: "45 = ▢ · ▢ · 5" med rutor i
+  meningen). Brytningsgrinden, K-K RITAT STRECK I STÄLLET FÖR RUTA, på `ak7/k1/d1-positionssystem`,
   Tals egenskaper Blad A c och d ("45 = ___ · ___ · 5 (skriv båda)", "90 = 2 · ___ · ___ · 5 (skriv båda)") och Blad B
   c och d ("63 = ___ · ___ · 7", "150 = 2 · 3 · ___ · ___"): likheten pekar på strecken, men rutan står efter
   meningen. Mätt 2026-11-26. Sedan flytten 2026-12-06 står raderna ordagrant på `uppgift.html?moment=egen&blad=1A`

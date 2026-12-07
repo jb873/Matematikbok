@@ -1318,6 +1318,32 @@ function bladHTML(blad){
       if(rad.typ !== 'figur' && !rad.forts) bokstavNr++;
       var bokstav = _delar <= 1 || rad.forts ? '' : String.fromCharCode(96 + ((bokstavNr - 1) % 26) + 1); // a, b, c...
       // (radtyper ur k1-d10/k3-d7 — plugg till prov — flyttade till kärnan 2026-09-19; kolliderande namn omdöpta)
+      /* FAKTORPARET (TILLÄGG, Joachim 2026-12-07, k1 d1 "Faktorisera talet i två faktorer": "15 = ▢ · ▢"): rad.par ger
+         två rutor med gångertecknet emellan. Alla par godtas utom 1 · n (samma regel som faktorträdet): båda faktorerna
+         är heltal minst 2 och produkten är talet. Paret rättas som en enhet (båda rutorna får samma utslag) och loggar en
+         gång (data-logg-rad). Facit (rad.visa, parens lista ur facit) står efter den andra rutan; listan bor på raden
+         (data-parvisa), inte i rutan, för rutan bär ett tal och inte listan. Utan rad.par som förut. */
+      if(rad.typ === 'faktor' && rad.par){
+        html += '<div class="ovn-rad" data-rad="' + radNummer + '" data-logg-rad="1" data-parvisa="' + (rad.visa || '') + '">';
+        html += lbl(bokstav);
+        html += '<span class="ovn-text ovn-num">' + rad.tal + ' =</span>';
+        html += '<input class="ovn-in" data-faktorpar="' + rad.tal + '" data-parpos="0" inputmode="numeric" autocomplete="off">';
+        html += '<span class="ovn-text ovn-num">·</span>';
+        html += '<input class="ovn-in" data-faktorpar="' + rad.tal + '" data-parpos="1" inputmode="numeric" autocomplete="off">';
+        html += '</div>';
+        return;
+      }
+      /* FAKTORTRÄDET (TILLÄGG, Joachim 2026-12-07, k1 d1 "Primtalsfaktorisera. Gör faktorträdet."): repetitionsprovets
+         komponent (js/repprov/faktortrad.js, window.Faktortrad) oförändrad. Platsen ritas här; bygg_blad monterar trädet,
+         och Kontrollera rättar det med komponentens egen regel (Faktortrad.ratta: varje uppdelning stämmer, 1 · n och 1
+         som primtal är fel). Ett tomt träd räknas i nämnaren som obesvarat. Facit: rad.visa. */
+      if(rad.typ === 'faktortrad'){
+        html += '<div class="ovn-rad ovn-ft-rad" data-rad="' + radNummer + '" style="flex-wrap:wrap;align-items:flex-start;">';
+        html += lbl(bokstav);
+        html += '<div class="ovn-ftrad" data-ftrad="' + rad.tal + '" data-visa="' + (rad.visa || '') + '"></div>';
+        html += '</div>';
+        return;
+      }
       if(rad.typ === 'faktor'){
         html += '<div class="ovn-rad" data-rad="' + radNummer + '"'
         + (rad.mellanled === 'nej' ? ' data-mellanled-nej="1"' : '') + '>';
@@ -1871,7 +1897,10 @@ function bladHTML(blad){
             + '" inputmode="text" autocomplete="off">';
           html += '<span class="ovn-text">=</span>';
         }
-        html += '<input class="ovn-in" data-svar="' + rad.svar
+        /* rad.bred (TILLÄGG 2026-12-07, k1 d1): den breda rutan för ett långt svar ("1999,999"), som ryms utan att rutan
+           växer (fasta svarsrutor växer inte). Klassen ovn-langsvar, inte bred: AK8_UI tar bort bred från en ruta vars
+           facit mäts smalare än golvet + 10 px, och en fast ruta får då inte plats. Utan som förut. */
+        html += '<input class="ovn-in' + (rad.bred ? ' ovn-langsvar' : '') + '" data-svar="' + rad.svar
           + '" inputmode="decimal" autocomplete="off">';
       } else if(rad.typ === 'intervall'){
         // Skriv tal strikt mellan min och max. Två rutor som standard, en ruta om enkelt:true.
@@ -1881,6 +1910,12 @@ function bladHTML(blad){
         if(!rad.enkelt){
           html += '<input class="ovn-in ovn-intervall" data-min="' + rad.min + '" data-max="' + rad.max
             + '" data-par="' + radNummer + '" inputmode="decimal" autocomplete="off">';
+        }
+        /* ENHETEN EFTER RUTAN (TILLÄGG 2026-12-07, k1 d1 lästal "Skriv en tid som tvåan kan ha fått. ▢ s"): en ruta
+           (rad.enkelt) och enheten i samma omslutning, som textradens enhet. Utan rad.enhet som förut. */
+        if(rad.enhet && rad.enkelt){
+          var _ie = html.lastIndexOf('<input class="ovn-in ovn-intervall"');
+          html = html.slice(0, _ie) + '<span class="ovn-enhetsruta">' + html.slice(_ie) + '<span class="ovn-text"> ' + rad.enhet + '</span></span>';
         }
       } else if(rad.typ === 'uttryck'){
         // Bokstäverna rutan ska erbjuda: radens egna vars, annars de som facit använder.
@@ -2153,7 +2188,8 @@ function bladHTML(blad){
         html += '</div></div>';
       } else if(rad.typ === 'ordtext'){
         // fritext som tolkning (rättas mot lista av godkända formuleringar)
-        html += '<span class="ovn-text" style="flex:1;min-width:160px;">' + brakUt(rad.fraga) + '</span>';
+        /* rad.ensam (TILLÄGG 2026-12-07, k1 d1 lästal): frågan står i rubriken; raden är bara rutan. Utan som förut. */
+        if(!rad.ensam) html += '<span class="ovn-text" style="flex:1;min-width:160px;">' + brakUt(rad.fraga) + '</span>';
         var acceptT = (rad.accept || [rad.svar]).join('|');
         html += '<input class="ovn-in bred" data-nokeypad data-text="' + encodeURIComponent(acceptT)
           + '" data-visa="' + rad.svar + '" inputmode="text" autocomplete="off">';
@@ -2311,11 +2347,13 @@ function bladHTML(blad){
       } else if(rad.typ === 'text' && rad.enhet){
         /* ENHETEN EFTER RUTAN (TILLÄGG 2026-11-26, procent åk7: "Hur många procent …? ▢ %"): rutan och enheten i
            samma omslutning, så att K-K:s svarspar tar med enheten. En kort talruta (K-E). Utan enhet som förut. */
-        html += '<span class="ovn-text" style="flex:1;min-width:160px;">' + brakUt(rad.fraga) + '</span>';
-        html += '<span class="ovn-enhetsruta"><input class="ovn-in" data-svar="' + rad.svar
+        /* rad.ensam och rad.bred (TILLÄGG 2026-12-07, k1 d1 lästal): ensam = frågan står i rubriken, raden är rutan och
+           enheten; bred = den breda rutan (ett stort tal, "150 000 000 km", ryms utan att rutan växer). Utan som förut. */
+        if(!rad.ensam) html += '<span class="ovn-text" style="flex:1;min-width:160px;">' + brakUt(rad.fraga) + '</span>';
+        html += '<span class="ovn-enhetsruta"><input class="ovn-in' + (rad.bred ? ' ovn-langsvar' : '') + '" data-svar="' + rad.svar
           + '" inputmode="decimal" autocomplete="off"><span class="ovn-text"> ' + rad.enhet + '</span></span>';
       } else if(rad.typ === 'text'){
-        html += '<span class="ovn-text" style="flex:1;min-width:160px;">' + brakUt(rad.fraga) + '</span>';
+        if(!rad.ensam) html += '<span class="ovn-text" style="flex:1;min-width:160px;">' + brakUt(rad.fraga) + '</span>';   // rad.ensam: se ovan
         html += '<input class="ovn-in bred" data-svar="' + rad.svar
           + '" inputmode="decimal" autocomplete="off">';
       } else if(rad.typ === 'term'){
@@ -2324,8 +2362,8 @@ function bladHTML(blad){
         html += '<input class="ovn-in bred" data-term="' + rad.summa + '" data-antal="' + (rad.antal||2)
           + '" inputmode="text" autocomplete="off">';   // platshållare: ledning, ej exempel (10+8=18 var facit-läcka)
       } else if(rad.typ === 'tvatal'){
-        // Två tal i valfri ordning
-        html += '<span class="ovn-text" style="flex:1;min-width:160px;">' + brakUt(rad.fraga) + '</span>';
+        // Två tal i valfri ordning. rad.ensam (2026-12-07): frågan står i rubriken, raden är "▢ och ▢".
+        if(!rad.ensam) html += '<span class="ovn-text" style="flex:1;min-width:160px;">' + brakUt(rad.fraga) + '</span>';
         html += '<input class="ovn-in" data-tvatal="' + rad.tal.join(',') + '" data-pos="0" inputmode="decimal" autocomplete="off" style="width:80px;">';
         html += '<span class="ovn-text">och</span>';
         html += '<input class="ovn-in" data-tvatal="' + rad.tal.join(',') + '" data-pos="1" inputmode="decimal" autocomplete="off" style="width:80px;">';
@@ -2518,6 +2556,12 @@ function byggNyttBlad(rotEl, blad, variant){
   if(typeof byggSheet === 'function') return byggSheet(rotEl.id.replace('sheet-',''), variant, false);
 }
 
+// Faktorträdets markering (✓/✗ och facit efter trädet) bort.
+function ftradRensa(d){
+  d.classList.remove('correct', 'wrong');
+  var n = d.nextElementSibling;
+  while(n && n.classList && (n.classList.contains('ovn-mark') || n.classList.contains('ovn-fasit'))){ var t = n; n = n.nextElementSibling; t.remove(); }
+}
 function bygg_blad(rotEl, blad){
   /* NIVÅER I ETT BLAD — delad funktion, inte en kopia per motorfil (A1). Bär datan `nivaer`
      ({1:{...}, 2:{...}}) väljer kärnan steget, ritar den delade NivaRad-raden under rubriken och
@@ -2554,6 +2598,13 @@ function bygg_blad(rotEl, blad){
   });
   rotEl.innerHTML = bladHTML(blad);
   valradKoppla(rotEl);   // valrutorna: på en rad, eller under varandra (2026-11-27)
+  /* FAKTORTRÄDEN (rad.typ 'faktortrad', 2026-12-07): repetitionsprovets komponent monteras på sin plats. En ändring i
+     trädet tar bort trädets egen markering, som en ändrad ruta. Utan komponenten på sidan: ett fel, ingen tyst ruta. */
+  rotEl.querySelectorAll('.ovn-ftrad').forEach(function(d){
+    if(!window.Faktortrad) throw new Error('FAKTORTRÄDET KAN INTE RITAS: sidan laddar inte js/repprov/faktortrad.js');
+    var t = window.Faktortrad.skapa({ tal: parseInt(d.dataset.ftrad, 10), onAndring: function(){ ftradRensa(d); } });
+    d.__ft = t; d.appendChild(t.el);
+  });
 
   // K-A: bort med bokstaven där gruppen bara har EN deluppgift. Mäts i den färdiga sidan, i
   // samma termer som vakten — kärnornas egna räkningar av "deluppgift" går isär.
@@ -3082,6 +3133,11 @@ function bygg_blad(rotEl, blad){
         if(isNaN(vI)) ok = false;
         else if(inp.dataset.exkl === '1') ok = vI > mnI && vI < mxI;
         else ok = vI >= mnI && vI <= mxI;
+      } else if(inp.dataset.faktorpar !== undefined){
+        // FAKTORPARET (rad.par): båda rutorna heltal minst 2, produkten är talet; samma utslag i båda rutorna
+        var _fpr = inp.closest('.ovn-rad'), _fpi = _fpr ? [].slice.call(_fpr.querySelectorAll('input[data-faktorpar]')) : [inp];
+        var _fpv = _fpi.map(function(i){ var s = String(i.value).replace(/\s/g, ''); return /^\d+$/.test(s) ? parseInt(s, 10) : NaN; });
+        ok = _fpv.length === 2 && _fpv[0] >= 2 && _fpv[1] >= 2 && _fpv[0] * _fpv[1] === parseInt(inp.dataset.faktorpar, 10);
       } else if(inp.dataset.faktor !== undefined){
         // faktorisering – godtar alla korrekta uppdelningar
         var malTalF = parseInt(inp.dataset.faktor, 10);
@@ -3194,6 +3250,7 @@ function bygg_blad(rotEl, blad){
         else if(inp.dataset.fritext !== undefined) facit = inp.dataset.visa;
         else if(inp.dataset.ordna !== undefined) facit = inp.dataset.ordna.replace('.', ',');
         else if(inp.dataset.intmin !== undefined) facit = 'ett tal mellan ' + String(parseFloat(inp.dataset.intmin)).replace('.', ',') + ' och ' + String(parseFloat(inp.dataset.intmax)).replace('.', ',');
+        else if(inp.dataset.faktorpar !== undefined) facit = inp.dataset.parpos === '1' && inp.closest('.ovn-rad') ? inp.closest('.ovn-rad').dataset.parvisa : '';   // parens facit efter andra rutan, första tom
         else if(inp.dataset.faktor !== undefined) facit = 'produkt = ' + parseInt(inp.dataset.faktor, 10) + ', ' + parseInt(inp.dataset.antal, 10) + ' faktorer (minst 2 var)';
         else if(inp.dataset.vl !== undefined) facit = 'ledet ska bli ' + String(parseFloat(inp.dataset.vl)).replace('.', ',');
         else if(inp.dataset.prioled !== undefined) facit = inp.dataset.visa;   // ett korrekt led, t.ex. 2 + 12
@@ -3443,6 +3500,30 @@ function bygg_blad(rotEl, blad){
       if(alltRatt) ratt++;
       if(grid.querySelector('.ovn-flerval-btn.is-vald')) loggaGrid(grid, alltRatt);
     });
+    /* FAKTORTRÄDEN (2026-12-07): ett träd är ett svar. Rättas med komponentens regel (Faktortrad.ratta); ett tomt träd
+       räknas i nämnaren utan markering, som en tom ruta. Loggas som en ruta: första försöket, på närmaste data-logg. */
+    rotEl.querySelectorAll('.ovn-ftrad').forEach(function(d){
+      if(!d.__ft || !window.Faktortrad) return;
+      if(blad.stegvis){ var _fg = d.closest('.ovn-grupp'); if(_fg && _fg.classList.contains('steg-dold')) return; }
+      totalt++;
+      ftradRensa(d);
+      var _fres = window.Faktortrad.ratta(parseInt(d.dataset.ftrad, 10), d.__ft.varde());
+      if(_fres === 'tom') return;
+      var _fok = _fres === 'ratt';
+      if(_fok) ratt++;
+      d.classList.add(_fok ? 'correct' : 'wrong');
+      var _fgr = d.closest('[data-logg]') || d.closest('.ovn-grupp'), _fnod = _fgr && _fgr.getAttribute('data-logg');
+      var _fst = (_fgr && _fgr.getAttribute('data-logg-store') === 'k3') ? window.MasteryK3 : (_fgr && _fgr.getAttribute('data-logg-store') === 'k4') ? window.MasteryK4 : window.Mastery;
+      if(_fnod && window.AK8_UI && AK8_UI.loggaForstaForsoket) AK8_UI.loggaForstaForsoket(d, _fst, _fnod, _fok);
+      var _fm = document.createElement('span');
+      _fm.className = 'ovn-mark ' + (_fok ? 'ok' : 'fel'); _fm.textContent = _fok ? '✓' : '✗';
+      d.insertAdjacentElement('afterend', _fm);
+      if(!_fok && d.dataset.visa){
+        var _ff = document.createElement('span'); _ff.className = 'ovn-fasit';
+        _ff.innerHTML = 'rätt svar: ' + matteUt(d.dataset.ftrad + ' = ' + d.dataset.visa);
+        _fm.insertAdjacentElement('afterend', _ff);
+      }
+    });
     // Förklaringsfrågor – visa exempelfacit (rättas inte)
     rotEl.querySelectorAll('[data-forklara]').forEach(function(ta){
       var gammalFacit = ta.parentElement.querySelector('.forklara-facit');
@@ -3518,6 +3599,7 @@ function bygg_blad(rotEl, blad){
     rotEl.querySelectorAll('.ovn-typval-grid').forEach(function(g){ delete g.dataset.forsta; delete g.dataset.klar; });
     rotEl.querySelectorAll('.ovn-typval-dold').forEach(function(d){ d.hidden = true; });
     rotEl.querySelectorAll('.ovn-tecken .ak8-chip').forEach(function(c){ c.classList.remove('sel', 'ratt', 'fel'); });   // teckenrutan
+    rotEl.querySelectorAll('.ovn-ftrad').forEach(function(d){ ftradRensa(d); if(d.__ft) d.__ft.satt(null); });   // faktorträden tomma
     rotEl.querySelectorAll('.ovn-fasit, .ovn-mark').forEach(function(f){ f.remove(); });
     // Nollställ flervalsknappar – ta bort vald, rätt och fel
     rotEl.querySelectorAll('.ovn-val-grid').forEach(function(grid){

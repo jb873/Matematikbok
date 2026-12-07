@@ -6,8 +6,8 @@
 <title>Matematik · Taluppfattning · Positionssystem och talförståelse</title>
 <!-- MOMENTSIDAN för k1 Del 1 Positionssystem och talförståelse i det nya formatet (kapitel 1 i nytt format, d1 som mall;
      Joachim 2026-12-06, doc/k1-migrering-forslag.md). Samma adress som den gamla sidan, så kapitelsidans kort leder hit.
-     Skalet: js/motor/arbetsyta/momentsida.js. Momenten och bladen: js/motor/blad/blad-k1-d1-moment.js (uppgifterna
-     ordagrant ur blad-k1-d1.js). Uppgiftssidan: uppgift.html bredvid. -->
+     Skalet: js/motor/arbetsyta/momentsida.js. Momenten och bladen: js/motor/blad/blad-k1-d1-moment.js (de nya bladen,
+     Joachim 2026-12-07); metodträningens banker: js/motor/blad/blad-k1-d1-metod.js. Uppgiftssidan: uppgift.html. -->
 <link rel="stylesheet" href="../../../fonts/fonts.css?v=d5d13317">
 <link rel="stylesheet" href="../../../js/motor/blad/ak7-delkapitel-kanon.css?v=3ed76829">
 <link rel="stylesheet" href="../../../js/motor/navram/navram.css?v=6ee6b4b0">
@@ -71,8 +71,9 @@
 
 <script src="../../../js/data/k1-taxonomi.js?v=649c8135"></script>
 <script src="../../../js/data/forelasningar.js?v=db9a8661"></script>
-<script src="../../../js/motor/blad/blad-k1-d1.js?v=64f5af2c"></script>
-<script src="../../../js/motor/blad/blad-k1-d1-moment.js?v=00b0b69e"></script>
+<script src="../../../js/motor/blad/blad-k1-d1-moment.js?v=25c57d0e"></script>
+<script src="../../../js/motor/blad/blad-k1-d1-metod.js?v=403761c4"></script>
+<script src="../../../js/motor/blad/nivarad.js?v=c84c8bdb"></script>
 <script src="../../../js/motor/navram/navram.js?v=35d66bdb"></script>
 <script src="../../../js/motor/arbetsyta/arbetsyta.js?v=86fe90de"></script>
 <script src="../../../js/motor/arbetsyta/momentsida.js?v=5c6ab64f"></script>
@@ -84,19 +85,20 @@
 var M = window.Momentsida, el = M.el;
 var TAX = (window.K1_TAXONOMI && window.K1_TAXONOMI.noder) || [];
 var ELEVENS_AR = 7;
-/* METODTRÄNING (B1, tillfälligt undantag): delkapitlets löv, var och ett med dagens generatordrill tills banken finns.
-   TEST (B2): inga författade test → skalet visar "Kommer senare". */
+/* METODTRÄNING: delkapitlets 19 löv, vart och ett med sin författade bank (blad-k1-d1-metod.js, Joachim 2026-12-07;
+   B1 stängt för d1). TEST (B2): inga författade test → skalet visar "Kommer senare". */
 var METOD = window.BLAD_K1_D1_METOD ? window.BLAD_K1_D1_METOD.trad() : null;
 if(window.Arbetsyta) window.Arbetsyta.retur();
 
-/* ── MOMENTEN (doc/k1-migrering-forslag.md, d1): den gamla sidans fyra blad, i samma ordning, ett moment var. ── */
+/* ── MOMENTEN: fyra moment med Blad 1–4 i A och B (doc/innehall/k1-d1-positionssystem.md; B6 stängt för d1). ── */
 var MOMENT = [
   { id: 'tio',     data: window.BLAD_K1_D1_TIO },
   { id: 'storlek', data: window.BLAD_K1_D1_STORLEK },
   { id: 'posrak',  data: window.BLAD_K1_D1_POSRAK },
   { id: 'egen',    data: window.BLAD_K1_D1_EGEN }
 ].map(function(m){ return { id: m.id, titel: m.data ? m.data.MOMENT.titel : m.id, ar: 7, roll: 'karna',
-                            bladen: m.data ? m.data.MOMENT.blad : [] }; });
+                            bladen: m.data ? m.data.MOMENT.blad : [],
+                            niva: m.data ? { prefix: m.data.MOMENT.nivaPrefix, id: m.data.MOMENT.nivaId } : null }; });
 
 var scen = document.getElementById('scen-moment');
 
@@ -104,12 +106,15 @@ function visaMoment(m){
   scen.innerHTML = '';
   // Uppgifter ÖPPEN, Föreläsningar och Metodträning ihopfällda; filmerna och trädet är desamma under alla moment.
   var S1 = M.sektion(scen, 'Uppgifter'), S2 = M.sektion(scen, 'Föreläsningar'), S3 = M.metodtraning(scen, METOD);
-  // UPPGIFTER — ett blad per rad, "Blad 1", "Blad 2" utan titel; Blad A/B väljs med växeln på uppgiftssidan.
+  // UPPGIFTER — ett blad per rad, "Blad 1" … utan titel; Blad A/B väljs med växeln på uppgiftssidan. SPÄRREN (NivaRad,
+  // §3) — ett blad som inte är nått står med 🔒, utan länk.
   var l1 = el('div', 'nf-lista');
   m.bladen.forEach(function(b){
-    var a = el('a', 'nf-blad');
-    a.href = 'uppgift.html?moment=' + m.id + '&blad=' + b.nr + 'A';
-    a.appendChild(el('span', 'nf-nr', 'Blad ' + b.nr)); a.appendChild(el('span', null, b.titel));
+    var oppet = !window.NivaRad || !m.niva || window.NivaRad.nadd(m.niva.prefix, m.niva.id, b.nr);
+    var a = el(oppet ? 'a' : 'span', 'nf-blad' + (oppet ? '' : ' is-locked'));
+    if(oppet) a.href = 'uppgift.html?moment=' + m.id + '&blad=' + b.nr + 'A';
+    else a.setAttribute('aria-disabled', 'true');
+    a.appendChild(el('span', 'nf-nr', 'Blad ' + b.nr)); a.appendChild(el('span', null, b.titel + (oppet ? '' : ' 🔒')));
     l1.appendChild(a);
   });
   S1.body.appendChild(l1);
