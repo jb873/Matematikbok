@@ -154,9 +154,15 @@ Varje punkt säger vad som brister, var det mättes och när.
   talföljdsrutor rymdes redan). Mönster steg 1–5, Blad 1–3 A och B, rökt vid 1366 × 768 och 1366 × 633.
 - [ ] **"1999,999" klipps i den fasta svarsrutan** på d1 Storlek och ordning Blad 2 (79 px text, 74 px plats); fasta
   svarsrutor (data-svar) växer inte enligt regeln. Samma på den gamla sidan.
-- [ ] **Svepen mäter inte uppgiftssidorna i nytt format.** `verktyg/sidor.js` `blad()` öppnar delkapitlens index.html.
-  Sedan flytten är d1:s index.html en momentsida utan rutor, så smalruta- och brytningssvepen mäter inte längre d1:s
-  blad (samma som k3:s uppgiftssidor). Mätningen ovan gjordes med en kopia av svepet med d1:s sex uppgiftsadresser.
+- [ ] **Smalruta-svepet mäter inte uppgiftssidorna i nytt format.** Det öppnar `verktyg/sidor.js` `blad()`,
+  delkapitlens index.html; sedan flytten är d1:s index.html en momentsida utan rutor (samma som k3:s och k4:s
+  uppgiftssidor). Mätningen ovan gjordes med en kopia av svepet med d1:s och Mönsters uppgiftsadresser.
+  Brytningsgrinden mäter uppgiftssidorna (mätt 2026-12-07).
+- [ ] **Momentsidorna fälls av tre grindar och navram-beteende** (mätt 2026-12-07; d1 är den nya sidan, de andra var
+  röda redan på 8785632). V14 "sida i listan gav NOLL mätpunkter" i kontroll-svep, flerruts- och nämnare-grinden för
+  momentsidornas index.html (k1 d1, k3 d1/d2/d3/d5 i nytt format, k4 …), och navram-beteende "INGEN UPPGIFTER-RUBRIK
+  att prova" för k1 d1 och k3 d1/d2/d3/d5 i nytt format. Brytningsgrinden har redan undantaget "inga uppgifter på
+  momentsidan"; de andra saknar det.
 - [ ] **Beställningar till en innehållschatt, per delkapitel**, står i förslaget under "Det som saknas". Ingen är
   skickad.
 
@@ -200,7 +206,7 @@ Varje punkt säger vad som brister, var det mättes och när.
   Tals egenskaper Blad A c och d ("45 = ___ · ___ · 5 (skriv båda)", "90 = 2 · ___ · ___ · 5 (skriv båda)") och Blad B
   c och d ("63 = ___ · ___ · 7", "150 = 2 · 3 · ___ · ___"): likheten pekar på strecken, men rutan står efter
   meningen. Mätt 2026-11-26. Sedan flytten 2026-12-06 står raderna ordagrant på `uppgift.html?moment=egen&blad=1A`
-  och `1B`, som brytningsgrinden inte öppnar (se "Svepen mäter inte uppgiftssidorna i nytt format").
+  och `1B`; brytningsgrinden mäter dem där (samma fyra brott, båda storlekarna, 2026-12-07).
 
 ## Procent åk 8 (2026-12-04)
 
