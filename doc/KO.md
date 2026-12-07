@@ -49,7 +49,7 @@ Varje punkt säger vad som brister, var det mättes och när.
   drillens upprepningskontroll är slumpad (`div-rakna/storasma`, 7 av 8 distinkta). 2026-12-07: samma 4 fel, 16
   varningar och 11 kända skulder efter k1 d1 i nytt format (`delkapitel-f7639eb.txt`).
 
-- [ ] **Åttans k3 momentsidor d1 och d3 och samlingssidan Repetition fälls av notation-, figur- och brytningsgrinden**
+- [x] **Åttans k3 momentsidor d1 och d3 och samlingssidan Repetition fälls av notation-, figur- och brytningsgrinden**
   (mätt 2026-12-07, ingen körning av de tre på basen 8785632). `ak8/k3/d1-grundlaggande/index.html` och
   `ak8/k3/d3-miniraknare/index.html`: "inga länkar till uppgiftssidan hittades", båda storlekarna, 4 brott i varje
   grind. `ak7/k3/repetition-taluppfattning/index.html`: V14 "NOLL mätpunkter, utan skäl och utan etikett" i notation-
@@ -57,6 +57,15 @@ Varje punkt säger vad som brister, var det mättes och när.
   4 åttan, repetitionen och nians 4 kända. Loggarna: `verktyg/grindlogg/notation-f7639eb.txt`, `figur-e92e549.txt`,
   `brytning-e92e549.txt`. Brytningsgrindens timeout på `ak7/k4/d3-pluggtillprov/uppgift.html?blad=5A` (Chrome svarade
   inte) kom inte tillbaka när sidan kördes ensam (`brytning-k4d3-f7639eb.txt`, grön).
+  **Åtgärdat 2026-12-07 (nattens order 1b), i grinden; sidorna rördes inte.** Åttans d1/d3 länkar sjuans blad med djupa
+  vägar ("../../../ak7/k4/d1-procent/uppgift.html?…", "../../../ak7/k1/d6-multiplikation/index.html?blad=decimal-a"),
+  som upptäckaren (`verktyg/niva-las-upp.js`) inte kände igen. Nu godtas varje relativ väg till en uppgift.html, och en
+  länk till en gammal bladsida räknas som funnen (den mäts i grindens egen lista). Upptäckten fristående: inga sidor utan
+  länkar. Repetitionssidan är ett prov i bokskalet (inga blad; uppgifterna ritas av provets kärna efter "Starta
+  testet"): undantag i notation- och brytningsgrinden med `repprov-karna.js` som bevis (`verktyg/matpunkt.js`). Se
+  nästa punkt.
+- [ ] **Notation- och brytningsgrinden mäter inte repetitionsprovets egen rendering** (efter "Starta testet", `rp-*`).
+  Provets facit och innehåll mäts av `repprov-grind.js`; brytningen och notationen i provet är omätta. Mätt 2026-12-07.
 
 ## Repetitionsprovet (order 2026-12-05)
 
@@ -151,8 +160,11 @@ Varje punkt säger vad som brister, var det mättes och när.
   ur en generator). Den gamla sidan gäller för dem tills dess.
 - [ ] **B1, tillfälligt undantag:** varje löv utan bank öppnar dagens generatordrill. Löven får ingen
   färg av drillen, eftersom drillens försök inte bär något lov-fält; trädet står rött ("inga försök") tills banken
-  finns. **d1: stängt 2026-12-07** — alla 19 löv har bank (`blad-k1-d1-metod.js`, källan `k1d1`; 11 löv med nya tal
-  efter banken). Momentsida-grindens `GENERATORDRILL` listar fortfarande d1:s sida; ingen länk där använder den.
+  finns. **d1: stängt 2026-12-07** — 18 löv har bank (`blad-k1-d1-metod.js`, källan `k1d1`; 11 löv med nya tal
+  efter banken). Bygg faktorträd (`primtal:metod`) öppnar enligt v3 den befintliga drillen (metodträningens
+  vägledande faktorträd i `ak7-k1-ram.html`, ko=primtal, formaga=metod) med filens åtta träd först (`&forst=`,
+  `metod-faktortrad.js`; utan parametern som förut). Drillens försök bär inget lov-fält, så lövet får ingen färg av
+  drillen. Momentsida-grindens `GENERATORDRILL` godtar länken.
 - [ ] **`mult-begrepp:metod` "Faktorträd"** har inget delkapitel och gör samma sak som `primtal:metod`; ingen bank.
   Innehållschattens förslag (2026-12-07): dölj lövet. Lövet står inte i d1:s träd. Fråga till Joachim: dölja det i
   kartan och kunskapsläget?
@@ -169,8 +181,11 @@ Varje punkt säger vad som brister, var det mättes och när.
 - [x] **B5: lövtaggningen för d1 godkänd (Joachim 2026-12-06)** med en ändring: Tals egenskaper grupp 5 →
   primtal:kommunikation; Räkna i positionssystemet grupp 4 och 7 behåller rakneträning:rakna. Listan gäller hela d1,
   också Storlek och ordning Blad 1 (som saknade kryssrutan). Byggt samma dag: `LOGG` i `blad-k1-d1-moment.js`.
-- [ ] **d1:s loggning mäts inte av loggningsgrinden** (som k3:s nya format, se "Bladens loggning i k3:s nya format").
-  Mätt i röken 2026-12-06.
+- [x] **d1:s loggning mäts inte av loggningsgrinden** (som k3:s nya format, se "Bladens loggning i k3:s nya format").
+  Mätt i röken 2026-12-06. **Åtgärdat 2026-12-07 (nattens order 1c):** loggningsgrindens ben för uppgiftssidorna
+  (`verktyg/loggning-k4.js`) mäter alla uppgiftssidor i nytt format i sin store (k1, k3, k4), med d1:s rutor
+  (faktorpar, intervall, faktorträd) och radens egen nod. d1: 32 blad, 642 försök, grönt; sabotagen tyst, dubbel och
+  nod fäller.
 - [x] **d1, introtexten på Storlek och ordning Blad 1:** meningen "Klara minst 80 % för att låsa upp Stencil B." struken
   (Joachim 2026-12-06, ändrat samma dag).
 - [x] **Talföljdsrutan växer förbi klippning (Joachim 2026-12-06: regeln från 2026-12-05 gäller den också, i k1 och i
@@ -180,20 +195,33 @@ Varje punkt säger vad som brister, var det mättes och när.
   talföljdsrutor rymdes redan). Mönster steg 1–5, Blad 1–3 A och B, rökt vid 1366 × 768 och 1366 × 633.
 - [x] **"1999,999" klipps i den fasta svarsrutan** på d1 Storlek och ordning Blad 2 — åtgärdat 2026-12-07: ett långt
   svar får den långa rutan (`rad.bred` → klassen `ovn-langsvar`, 160 px). Smalruta-svepets kopia på d1:s 32 blad,
-  båda storlekarna: grönt.
+  båda storlekarna: grönt. Nattens order 1d (2026-12-07): bredden följer facit (`--facit-ch`, facits antal tecken),
+  ingen fast bredd och ingen regel för andra rutor; "1999,999" får 113 px och ryms (smalruta-svepet, d1, grönt).
 - [ ] **AK8_UI tar bort `bred` från en ruta vars facit mäts smalare än golvet + 10 px** (`ak8-blad-ui.js`, vid
   bindningen). En fast ruta (data-svar) växer inte, så ett facit på 75–84 px klipps i 74 px. Mätningen görs när
   webbtypsnittet kanske inte är laddat: på d1 Storlek och ordning Blad 2 behöll B sin breda ruta och A tappade den.
   Gäller alla sidor med bladkärnan; inte ändrat (sidor utanför ordern). d1:s långa svar använder `ovn-langsvar`.
-- [ ] **Smalruta-svepet mäter inte uppgiftssidorna i nytt format.** Det öppnar `verktyg/sidor.js` `blad()`,
+- [x] **Smalruta-svepet mäter inte uppgiftssidorna i nytt format.** Det öppnar `verktyg/sidor.js` `blad()`,
   delkapitlens index.html; sedan flytten är d1:s index.html en momentsida utan rutor (samma som k3:s och k4:s
   uppgiftssidor). Mätningen ovan gjordes med en kopia av svepet med d1:s och Mönsters uppgiftsadresser.
-  Brytningsgrinden mäter uppgiftssidorna (mätt 2026-12-07).
-- [ ] **Momentsidorna fälls av tre grindar och navram-beteende** (mätt 2026-12-07; d1 är den nya sidan, de andra var
+  Brytningsgrinden mäter uppgiftssidorna (mätt 2026-12-07). **Åtgärdat 2026-12-07 (nattens order 1c):** svepet mäter
+  upptäckarens uppgiftssidor och drillar i nytt format (spärren upplåst), d1 med.
+- [x] **Momentsidorna fälls av tre grindar och navram-beteende** (mätt 2026-12-07; d1 är den nya sidan, de andra var
   röda redan på 8785632). V14 "sida i listan gav NOLL mätpunkter" i kontroll-svep, flerruts- och nämnare-grinden för
   momentsidornas index.html (k1 d1, k3 d1/d2/d3/d5 i nytt format, k4 …), och navram-beteende "INGEN UPPGIFTER-RUBRIK
   att prova" för k1 d1 och k3 d1/d2/d3/d5 i nytt format. Brytningsgrinden har redan undantaget "inga uppgifter på
-  momentsidan"; de andra saknar det.
+  momentsidan"; de andra saknar det. **Åtgärdat 2026-12-07 (nattens order 1a):** samma undantag som keypad-grinden
+  (`verktyg/matpunkt.js` SKAL, `kalla` = skalet); navram-beteende hoppar över momentsidan med skälet utskrivet.
+- [ ] **Tonad-svepet är rött på `ak7.html` (6) och `ak8/index.html` (5): animationsavläsning.** Kört ensamt 2026-12-07
+  (nattens order 1e): kvar. Korten läses mitt i den förskjutna intoningen (opacitet 0,74 → 0,59 → 0,39 → 0,17 kort för
+  kort, `.nav-card.is-soon` 0 och 0,02 i stället för 0,6 med `fill: both`). Svepet läser opaciteten innan animationen
+  är slut på kapitelkorten; ingen ändring gjord.
+- [ ] **`js/motor/blad/blad-k1-d1.js` laddas av ingen bladsida** (sidlist-grinden, "död kod", 2026-12-07 efter de nya
+  bladen). Filen läses bara av verktygen (`ova-koppling.js`, `test-tacker-ova.js`). Förslag: ta bort filen och byt
+  verktygens etiketter till `blad-k1-d1-moment.js`. Väntar på order.
+- [ ] **Delkapitel-grindens kända skulder: 13 på d232f87 (11 på f7639eb).** Samma 4 fel och 16 varningar; skillnaden är
+  drillarnas slumpade upprepningskontroll (`div-rakna/sma`, `mult-rakna/storasma`), som tidigare (9, 10, 11).
+  `verktyg/grindlogg/delkapitel-d232f87.txt`.
 - [ ] **Beställningar till en innehållschatt, per delkapitel**, står i förslaget under "Det som saknas". Ingen är
   skickad.
 

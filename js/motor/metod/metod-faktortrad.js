@@ -66,7 +66,12 @@ function renderPrimtalMetod(body, koId){
   // Nivå 1: enkla tal som ändå kräver minst två led (t.ex. 18, 32, 42).
   const FAKTOR_L1 = [12,16,18,20,24,27,28,30,32,36,40,42,45,48];
   let forraTarget = null;
+  /* STARTTALEN (k1 d1 v3, Joachim 2026-12-07): ?forst=20,27,… (metodträningens löv Bygg faktorträd) — bankens tal
+     kommer först, i ordning, sedan drillens egna talregler. Utan parametern som förut. */
+  const FORST = (function(){ const m = /[?&]forst=([\d,%C]+)/i.exec((typeof location !== 'undefined' && location.search) || '');
+    return m ? decodeURIComponent(m[1]).split(',').map(Number).filter(function(n){ return n > 3 && !isPrime(n); }) : []; })();
   function generateTarget(){
+    if(FORST.length){ forraTarget = FORST.shift(); return forraTarget; }
     let kandidater;
     if(level===1){ kandidater = FAKTOR_L1; }
     else {

@@ -1,0 +1,40 @@
+NAVRAM-BETEENDE — varje variant byter yta, nivåraden speglar datan
+
+· ak7/k1/d1-positionssystem: momentsida i nytt format — inga uppgifter på sidan (undantag)
+✓ ak7/k1/d10-pluggtillprov (14 varianter, var och en på egen yta · 0 nivåknappar = datans 1)
+✓ ak7/k1/d2-fyraraknesatt (6 varianter, var och en på egen yta · 0 nivåknappar = datans 1)
+✓ ak7/k1/d3-negativa-tal (5 varianter, var och en på egen yta · 0 nivåknappar = datans 1)
+✓ ak7/k1/d4-brak-decimal (2 varianter, var och en på egen yta · 0 nivåknappar = datans 1)
+✓ ak7/k1/d5-tiopotenser (2 varianter, var och en på egen yta · 0 nivåknappar = datans 1)
+✓ ak7/k1/d6-multiplikation (6 varianter, var och en på egen yta · 0 nivåknappar = datans 1)
+✓ ak7/k1/d7-division (4 varianter, var och en på egen yta · 0 nivåknappar = datans 1)
+✓ ak7/k1/d8-avrundning (5 varianter, var och en på egen yta · 0 nivåknappar = datans 1)
+✓ ak7/k2/d1-andel-antal (1 varianter, var och en på egen yta · 0 nivåknappar = datans 1)
+✓ ak7/k2/d2-byta-form (3 varianter, var och en på egen yta · 0 nivåknappar = datans 1)
+✓ ak7/k2/d3-forlanga-forkorta (2 varianter, var och en på egen yta · 0 nivåknappar = datans 1)
+✓ ak7/k2/d4-jamfora-brak (1 varianter, var och en på egen yta · 0 nivåknappar = datans 1)
+✓ ak7/k2/d5-addsub-brak (4 varianter, var och en på egen yta · 0 nivåknappar = datans 1)
+✓ ak7/k2/d6-multiplikation-brak (5 varianter, var och en på egen yta · 0 nivåknappar = datans 1)
+✓ ak7/k2/d7-division-brak (1 varianter, var och en på egen yta · 0 nivåknappar = datans 1)
+· ak7/k3/d1-algebraiska-uttryck-nyformat: momentsida i nytt format — inga uppgifter på sidan (undantag)
+· ak7/k3/d2-monster-nyformat: momentsida i nytt format — inga uppgifter på sidan (undantag)
+· ak7/k3/d3-forenkla-uttryck-nyformat: momentsida i nytt format — inga uppgifter på sidan (undantag)
+· ak7/k3/d5-problemlosning-nyformat: momentsida i nytt format — inga uppgifter på sidan (undantag)
+✓ ak8/k2/d1-algebraiska-uttryck (10 varianter, var och en på egen yta · 0 nivåknappar = datans 1)
+✓ ak8/k2/d3-parentes (7 varianter, var och en på egen yta · 0 nivåknappar = datans 1)
+✓ ak8/k2/d5-ekvationer-steg1 (3 varianter, var och en på egen yta · 0 nivåknappar = datans 1)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt (5 undantagna med prövat skäl)
+      undantagen: ak7/k1/d1-positionssystem/index.html — inga uppgifter på momentsidan (uppgifterna står på uppgiftssidan)
+      undantagen: ak7/k3/d1-algebraiska-uttryck-nyformat/index.html — inga uppgifter på momentsidan (uppgifterna står på uppgiftssidan)
+      undantagen: ak7/k3/d2-monster-nyformat/index.html — inga uppgifter på momentsidan (uppgifterna står på uppgiftssidan)
+      undantagen: ak7/k3/d3-forenkla-uttryck-nyformat/index.html — inga uppgifter på momentsidan (uppgifterna står på uppgiftssidan)
+      undantagen: ak7/k3/d5-problemlosning-nyformat/index.html — inga uppgifter på momentsidan (uppgifterna står på uppgiftssidan)
+  ✓ V11: alla 154 anmälda mätvärden blev verkliga värden
+  · etiketten för ak9/k1/rakna-med-brak-akr9-ova.html behövs inte för DEN HÄR grinden — sidan ger 1 mätpunkter här. Delad lista: pröva de andra grindarna före du tar bort den.
+  · etiketten för ak9/k1/rakna-med-brak-fordjupning.html behövs inte för DEN HÄR grinden — sidan ger 1 mätpunkter här. Delad lista: pröva de andra grindarna före du tar bort den.
+  · etiketten för ak9/k1/rakna-med-brak-ova.html behövs inte för DEN HÄR grinden — sidan ger 1 mätpunkter här. Delad lista: pröva de andra grindarna före du tar bort den.
+  · etiketten för ak9/k1/tal-och-berakna-ova.html behövs inte för DEN HÄR grinden — sidan ger 1 mätpunkter här. Delad lista: pröva de andra grindarna före du tar bort den.
+
+✓ NAVRAM-BETEENDE GRÖN · 18 sidor med ramen, 81 varianter provade

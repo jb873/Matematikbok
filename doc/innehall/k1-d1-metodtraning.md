@@ -1,4 +1,4 @@
-<!-- KÄLLA: taluppfattningschatten, 2026-12-07, k1-d1-metodtraning.md. Kontroll av ramverkschatten 2026-12-07: alla 78 räkneuppgifter med uttryck kontrollerade med skript mot facit (inga fel); Storlek och ordning Blad 1 och Tals egenskaper Blad 1–2, A och B, kontrollerade för hand (inga fel). RÄTTNING: "alla par godtas" i faktorisera i två faktorer gäller inte 1 · n (samma som faktorträdets regel). ÄNDRINGARNA i avsnitt 4 enligt Joachims beslut i Code-ordern 2026-12-07. PLACERING: doc/innehall/k1-d1-metodtraning.md -->
+<!-- KÄLLA: taluppfattningschatten, 2026-12-07, k1-d1-metodtraning-v3.md. Kontroll av ramverkschatten 2026-12-07. v3. PLACERING: doc/innehall/k1-d1-metodtraning.md -->
 
 ---
 
@@ -23,7 +23,7 @@ Bladens uppgifter och metodträningens uppgifter har olika tal.
 | Räkna i positionssystemet | `rakneträning:rakna` | Öka & minska (tiondel · hundradel · tusendel) | talregler |
 | Tals egenskaper | `primtal:begrepp` | Primtal eller sammansatt? | bara författade |
 | Tals egenskaper | `primtal:rakna` | Faktorisera (2–4 faktorer) | talregler |
-| Tals egenskaper | `primtal:metod` | Bygg faktorträd | bara författade |
+| Tals egenskaper | `primtal:metod` | Bygg faktorträd | talregler |
 | Tals egenskaper | `primtal:kommunikation` | Skriv hela primtalsfaktoriseringen | talregler |
 | Tals egenskaper | `primtal:resonera` | Förklara varför ett tal är primtal | bara författade |
 | Tals egenskaper | `primtal:problem` | Talgåtor: vilket tal är jag? | bara författade |
@@ -402,7 +402,7 @@ Bladens uppgifter och metodträningens uppgifter har olika tal.
 
 **Talregler.**
 - Ett sammansatt tal från 6 till 100 skrivs som en produkt av två faktorer större än 1.
-- Alla faktorpar godtas, i valfri ordning.
+- Alla faktorpar godtas, i valfri ordning. 1 · n godtas inte.
 
 1. 14 = ____ · ____
 
@@ -422,48 +422,50 @@ Bladens uppgifter och metodträningens uppgifter har olika tal.
 
 **Facit**
 
-1. 2 · 7 (alla par godtas)
-2. 5 · 7 (alla par godtas)
-3. 2 · 24, 3 · 16, 4 · 12, 6 · 8 (alla par godtas)
-4. 3 · 3 (alla par godtas)
-5. 5 · 13 (alla par godtas)
-6. 2 · 21, 3 · 14, 6 · 7 (alla par godtas)
-7. 3 · 27, 9 · 9 (alla par godtas)
-8. 2 · 50, 4 · 25, 5 · 20, 10 · 10 (alla par godtas)
+1. 2 · 7 (alla par godtas, 1 · n godtas inte)
+2. 5 · 7 (alla par godtas, 1 · n godtas inte)
+3. 2 · 24, 3 · 16, 4 · 12, 6 · 8 (alla par godtas, 1 · n godtas inte)
+4. 3 · 3 (alla par godtas, 1 · n godtas inte)
+5. 5 · 13 (alla par godtas, 1 · n godtas inte)
+6. 2 · 21, 3 · 14, 6 · 7 (alla par godtas, 1 · n godtas inte)
+7. 3 · 27, 9 · 9 (alla par godtas, 1 · n godtas inte)
+8. 2 · 50, 4 · 25, 5 · 20, 10 · 10 (alla par godtas, 1 · n godtas inte)
 
 ---
 
 ## Bygg faktorträd ‹primtal:metod›
 
-**Bara författade.**
-- Bara författade uppgifter. Trädet står som rader, en rad per gren: "60 = 6 · __". Varje lucka är ett tal. Starttalet är 12–200 och aldrig ett primtal.
+**Talregler.**
+- Befintlig drill: metodträningens vägledande faktorträd (js/motor/metod/metod-faktortrad.js). Ingen ny komponent.
+- Talreglerna är drillens egna: nivå 1 starttal ur 12, 16, 18, 20, 24, 27, 28, 30, 32, 36, 40, 42, 45, 48; nivå 2 tal 8–100 med tre primfaktorer; nivå 3 tal 8–150.
+- Banken nedan kommer först. Varje uppdelning ska stämma och 1 · n godtas inte (samma regel som repetitionsprovets träd).
 
-1. 60 = 6 · __   6 = 2 · __   10 = 2 · __
+1. (faktorträd) 20
 
-2. 36 = 4 · __   4 = 2 · __   9 = 3 · __
+2. (faktorträd) 27
 
-3. 84 = 2 · __   42 = 6 · __   6 = __ · 3
+3. (faktorträd) 42
 
-4. 45 = 5 · __   9 = __ · 3
+4. (faktorträd) 66
 
-5. 100 = 10 · __   10 = 2 · __
+5. (faktorträd) 70
 
-6. 72 = 8 · __   8 = 2 · __   4 = 2 · __   9 = 3 · __
+6. (faktorträd) 88
 
-7. 126 = 2 · __   63 = 7 · __   9 = 3 · __
+7. (faktorträd) 96
 
-8. __ = 10 · 15   10 = 2 · __   15 = 3 · __
+8. (faktorträd) 135
 
 **Facit**
 
-1. 10, 3, 5
-2. 9, 2, 3
-3. 42, 7, 2
-4. 9, 3
-5. 10, 5
-6. 9, 4, 2, 3
-7. 63, 9, 3
-8. 150, 5, 5
+1. primtalen 2 · 2 · 5 (varje uppdelning ska stämma, ingen faktor 1)
+2. primtalen 3 · 3 · 3 (varje uppdelning ska stämma, ingen faktor 1)
+3. primtalen 2 · 3 · 7 (varje uppdelning ska stämma, ingen faktor 1)
+4. primtalen 2 · 3 · 11 (varje uppdelning ska stämma, ingen faktor 1)
+5. primtalen 2 · 5 · 7 (varje uppdelning ska stämma, ingen faktor 1)
+6. primtalen 2 · 2 · 2 · 11 (varje uppdelning ska stämma, ingen faktor 1)
+7. primtalen 2 · 2 · 2 · 2 · 2 · 3 (varje uppdelning ska stämma, ingen faktor 1)
+8. primtalen 3 · 3 · 3 · 5 (varje uppdelning ska stämma, ingen faktor 1)
 
 ---
 
@@ -471,7 +473,7 @@ Bladens uppgifter och metodträningens uppgifter har olika tal.
 
 **Talregler.**
 - Tal från 12 till 300 med 3–5 primfaktorer. Alla primfaktorer är högst 13.
-- Svaret är primfaktorerna som en produkt, i valfri ordning. Faktorträdet görs i anteckningsboken.
+- Svaret är primfaktorerna som en produkt, i valfri ordning, skrivet i rutan.
 
 1. 20 = ____
 

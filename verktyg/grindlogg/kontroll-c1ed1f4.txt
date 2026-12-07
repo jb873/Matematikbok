@@ -1,0 +1,311 @@
+KONTROLL-SVEP — en obesvarad ruta är inte fel
+
+✓ ak7/k1/d10-pluggtillprov · 1. Tiosystemet (42 rutor, 41 lämnades tomma, 1 valrutnät varav 1 obesvarade)
+✓ ak7/k1/d10-pluggtillprov · 2. Tallinjer (17 rutor, 16 lämnades tomma, 6 valrutnät varav 6 obesvarade)
+✓ ak7/k1/d10-pluggtillprov · 3. Jobba med tal (47 rutor, 46 lämnades tomma)
+✓ ak7/k1/d10-pluggtillprov · 4. Metoder i de fyra räknesätten (27 rutor, 26 lämnades tomma, 3 obesvarade uppställningar)
+✓ ak7/k1/d10-pluggtillprov · 5. Multiplikation med 10, 100 och 1000 (12 rutor, 11 lämnades tomma)
+✓ ak7/k1/d10-pluggtillprov · 6. Multiplikation med stora och små tal (21 rutor, 20 lämnades tomma)
+✓ ak7/k1/d10-pluggtillprov · 7. Prioriteringsregeln (16 rutor, 15 lämnades tomma)
+✓ ak7/k1/d10-pluggtillprov · 8. Delbarhet (0 rutor, 0 lämnades tomma, 4 valrutnät varav 4 obesvarade)
+✓ ak7/k1/d10-pluggtillprov · 10. Bråk och decimaltal (24 rutor, 23 lämnades tomma)
+✓ ak7/k1/d10-pluggtillprov · 11. Negativa tal (9 rutor, 8 lämnades tomma)
+✓ ak7/k1/d10-pluggtillprov · 12. Avrundning (19 rutor, 18 lämnades tomma)
+✓ ak7/k1/d10-pluggtillprov · 13. Överslagsräkning (46 rutor, 45 lämnades tomma)
+✓ ak7/k1/d10-pluggtillprov · 14. Lästal (24 rutor, 23 lämnades tomma)
+✓ ak7/k1/d10-pluggtillprov · 1Tiosystemet› (42 rutor, 41 lämnades tomma, 1 valrutnät varav 1 obesvarade)
+✓ ak7/k1/d10-pluggtillprov · 2Tallinjer› (17 rutor, 16 lämnades tomma, 6 valrutnät varav 6 obesvarade)
+✓ ak7/k1/d10-pluggtillprov · 3Jobba med tal› (47 rutor, 46 lämnades tomma)
+✓ ak7/k1/d2-fyraraknesatt · Addition (43 rutor, 42 lämnades tomma)
+✓ ak7/k1/d2-fyraraknesatt · Subtraktion (27 rutor, 26 lämnades tomma)
+✓ ak7/k1/d2-fyraraknesatt · Multiplikation (18 rutor, 17 lämnades tomma, 8 obesvarade uppställningar)
+✓ ak7/k1/d2-fyraraknesatt · Division (20 rutor, 19 lämnades tomma)
+✓ ak7/k1/d2-fyraraknesatt · Prioriteringsregeln (24 rutor, 23 lämnades tomma)
+✓ ak7/k1/d2-fyraraknesatt · Problemlösning (48 rutor, 47 lämnades tomma)
+✓ ak7/k1/d3-negativa-tal · Begrepp och förståelse (21 rutor, 20 lämnades tomma)
+✓ ak7/k1/d3-negativa-tal · Räkna med negativa tal (15 rutor, 14 lämnades tomma)
+✓ ak7/k1/d3-negativa-tal · Räkna vidare (21 rutor, 20 lämnades tomma)
+✓ ak7/k1/d3-negativa-tal · Teckenregler & prioritering (20 rutor, 19 lämnades tomma)
+✓ ak7/k1/d3-negativa-tal · Division som bråk · decimaltal (18 rutor, 17 lämnades tomma)
+✓ ak7/k1/d4-brak-decimal · Bråk ↔ decimal (23 rutor, 22 lämnades tomma)
+✓ ak7/k1/d4-brak-decimal · Tiondelar & hundradelar (28 rutor, 27 lämnades tomma)
+✓ ak7/k1/d4-brak-decimal · Bråk ↔ decimal nytt 1 (25 rutor, 24 lämnades tomma)
+✓ ak7/k1/d4-brak-decimal · Bråk ↔ decimal nytt 2 (25 rutor, 24 lämnades tomma)
+✓ ak7/k1/d4-brak-decimal · Bråk ↔ decimal nytt 3 (23 rutor, 22 lämnades tomma)
+✓ ak7/k1/d4-brak-decimal · Tiondelar & hundradelar nytt 1 (28 rutor, 27 lämnades tomma)
+✓ ak7/k1/d4-brak-decimal · Tiondelar & hundradelar nytt 2 (30 rutor, 29 lämnades tomma)
+✓ ak7/k1/d4-brak-decimal · Tiondelar & hundradelar nytt 3 (30 rutor, 29 lämnades tomma)
+✓ ak7/k1/d5-tiopotenser · Multiplikation (11 rutor, 10 lämnades tomma)
+✓ ak7/k1/d5-tiopotenser · Division (16 rutor, 15 lämnades tomma)
+✓ ak7/k1/d5-tiopotenser · Multiplikation nytt 1 (11 rutor, 10 lämnades tomma)
+✓ ak7/k1/d5-tiopotenser · Multiplikation nytt 2 (11 rutor, 10 lämnades tomma)
+✓ ak7/k1/d5-tiopotenser · Multiplikation nytt 3 (11 rutor, 10 lämnades tomma)
+✓ ak7/k1/d5-tiopotenser · Division nytt 1 (12 rutor, 11 lämnades tomma)
+✓ ak7/k1/d5-tiopotenser · Division nytt 2 (12 rutor, 11 lämnades tomma)
+✓ ak7/k1/d5-tiopotenser · Division nytt 3 (12 rutor, 11 lämnades tomma)
+✓ ak7/k1/d6-multiplikation · Stora tal (10 rutor, 9 lämnades tomma)
+✓ ak7/k1/d6-multiplikation · Små tal (12 rutor, 11 lämnades tomma)
+✓ ak7/k1/d6-multiplikation · Stora och små tal (14 rutor, 13 lämnades tomma)
+✓ ak7/k1/d6-multiplikation · Problemuppgifter (8 rutor, 7 lämnades tomma)
+✓ ak7/k1/d6-multiplikation · Variant A (65 rutor, 64 lämnades tomma)
+✓ ak7/k1/d6-multiplikation · Variant B (65 rutor, 64 lämnades tomma)
+✓ ak7/k1/d6-multiplikation · Stora tal nytt 1 (10 rutor, 9 lämnades tomma)
+✓ ak7/k1/d6-multiplikation · Stora tal nytt 2 (10 rutor, 9 lämnades tomma)
+✓ ak7/k1/d6-multiplikation · Stora tal nytt 3 (10 rutor, 9 lämnades tomma)
+✓ ak7/k1/d6-multiplikation · Små tal nytt 1 (12 rutor, 11 lämnades tomma)
+✓ ak7/k1/d6-multiplikation · Små tal nytt 2 (12 rutor, 11 lämnades tomma)
+✓ ak7/k1/d6-multiplikation · Små tal nytt 3 (12 rutor, 11 lämnades tomma)
+✓ ak7/k1/d6-multiplikation · Stora och små tal nytt 1 (14 rutor, 13 lämnades tomma)
+✓ ak7/k1/d6-multiplikation · Stora och små tal nytt 2 (14 rutor, 13 lämnades tomma)
+✓ ak7/k1/d6-multiplikation · Stora och små tal nytt 3 (14 rutor, 13 lämnades tomma)
+✓ ak7/k1/d7-division · Stora tal (11 rutor, 10 lämnades tomma)
+✓ ak7/k1/d7-division · Små tal (17 rutor, 16 lämnades tomma)
+✓ ak7/k1/d7-division · Med förlängning (60 rutor, 59 lämnades tomma)
+✓ ak7/k1/d7-division · Lästal (12 rutor, 11 lämnades tomma)
+✓ ak7/k1/d7-division · Stora tal nytt 1 (7 rutor, 6 lämnades tomma)
+✓ ak7/k1/d7-division · Stora tal nytt 2 (7 rutor, 6 lämnades tomma)
+✓ ak7/k1/d7-division · Stora tal nytt 3 (7 rutor, 6 lämnades tomma)
+✓ ak7/k1/d7-division · Små tal nytt 1 (10 rutor, 9 lämnades tomma)
+✓ ak7/k1/d7-division · Små tal nytt 2 (10 rutor, 9 lämnades tomma)
+✓ ak7/k1/d7-division · Små tal nytt 3 (10 rutor, 9 lämnades tomma)
+✓ ak7/k1/d7-division · Med förlängning nivå 2 (24 rutor, 23 lämnades tomma)
+✓ ak7/k1/d7-division · Med förlängning nivå 3 (28 rutor, 27 lämnades tomma)
+✓ ak7/k1/d8-avrundning · Avrundning (12 rutor, 11 lämnades tomma)
+✓ ak7/k1/d8-avrundning · Överslagsräkning (10 rutor, 9 lämnades tomma)
+✓ ak7/k1/d8-avrundning · Variant A (55 rutor, 54 lämnades tomma)
+✓ ak7/k1/d8-avrundning · Variant B (55 rutor, 54 lämnades tomma)
+✓ ak7/k2/d1-andel-antal · Andel och antal (68 rutor, 67 lämnades tomma)
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal (30 rutor, 29 lämnades tomma)
+✓ ak7/k2/d2-byta-form · Blandad form (20 rutor, 19 lämnades tomma)
+✓ ak7/k2/d2-byta-form · Räkna med former (21 rutor, 20 lämnades tomma)
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal nivå 2 (30 rutor, 29 lämnades tomma)
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal nytt 1 (30 rutor, 29 lämnades tomma)
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal nytt 2 (30 rutor, 29 lämnades tomma)
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal nytt 3 (30 rutor, 29 lämnades tomma)
+✓ ak7/k2/d2-byta-form · Blandad form nivå 2 (29 rutor, 28 lämnades tomma)
+✓ ak7/k2/d2-byta-form · Blandad form nytt 1 (20 rutor, 19 lämnades tomma)
+✓ ak7/k2/d2-byta-form · Blandad form nytt 2 (20 rutor, 19 lämnades tomma)
+✓ ak7/k2/d2-byta-form · Blandad form nytt 3 (20 rutor, 19 lämnades tomma)
+✓ ak7/k2/d2-byta-form · Räkna med former nivå 2 (18 rutor, 17 lämnades tomma)
+✓ ak7/k2/d2-byta-form · Räkna med former nytt 1 (21 rutor, 20 lämnades tomma)
+✓ ak7/k2/d2-byta-form · Räkna med former nytt 2 (21 rutor, 20 lämnades tomma)
+✓ ak7/k2/d2-byta-form · Räkna med former nytt 3 (21 rutor, 20 lämnades tomma)
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal nivå 2 nytt 1 (30 rutor, 29 lämnades tomma)
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal nivå 2 nytt 2 (30 rutor, 29 lämnades tomma)
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal nivå 2 nytt 3 (30 rutor, 29 lämnades tomma)
+✓ ak7/k2/d2-byta-form · Blandad form nivå 2 nytt 1 (29 rutor, 28 lämnades tomma)
+✓ ak7/k2/d2-byta-form · Blandad form nivå 2 nytt 2 (29 rutor, 28 lämnades tomma)
+✓ ak7/k2/d2-byta-form · Blandad form nivå 2 nytt 3 (29 rutor, 28 lämnades tomma)
+✓ ak7/k2/d2-byta-form · Räkna med former nivå 2 nytt 1 (18 rutor, 17 lämnades tomma)
+✓ ak7/k2/d2-byta-form · Räkna med former nivå 2 nytt 2 (18 rutor, 17 lämnades tomma)
+✓ ak7/k2/d2-byta-form · Räkna med former nivå 2 nytt 3 (18 rutor, 17 lämnades tomma)
+✗ ak7/k2/d3-forlanga-forkorta · Förlänga: 0 tomma rutor markerade, 1 fick facit
+     rätt svar: 4 · 25 · 2=810
+✗ ak7/k2/d3-forlanga-forkorta · Förkorta: 0 tomma rutor markerade, 1 fick facit
+     rätt svar: 4/26/2=23
+✗ ak7/k2/d3-forlanga-forkorta · Förlänga nivå 2: 0 tomma rutor markerade, 1 fick facit
+     rätt svar: 3 · 38 · 3=924
+✗ ak7/k2/d3-forlanga-forkorta · Förlänga nytt 1: 0 tomma rutor markerade, 1 fick facit
+     rätt svar: 1 · 25 · 2=210
+✗ ak7/k2/d3-forlanga-forkorta · Förlänga nytt 2: 0 tomma rutor markerade, 1 fick facit
+     rätt svar: 3 · 27 · 2=614
+✗ ak7/k2/d3-forlanga-forkorta · Förlänga nytt 3: 0 tomma rutor markerade, 1 fick facit
+     rätt svar: 7 · 210 · 2=1420
+✗ ak7/k2/d3-forlanga-forkorta · Förkorta nivå 2: 0 tomma rutor markerade, 1 fick facit
+     rätt svar: 16/840/8=25
+✗ ak7/k2/d3-forlanga-forkorta · Förkorta nytt 1: 0 tomma rutor markerade, 1 fick facit
+     rätt svar: 8/210/2=45
+✗ ak7/k2/d3-forlanga-forkorta · Förkorta nytt 2: 0 tomma rutor markerade, 1 fick facit
+     rätt svar: 6/214/2=37
+✗ ak7/k2/d3-forlanga-forkorta · Förkorta nytt 3: 0 tomma rutor markerade, 1 fick facit
+     rätt svar: 6/214/2=37
+✗ ak7/k2/d3-forlanga-forkorta · Förlänga nivå 2 nytt 1: 0 tomma rutor markerade, 1 fick facit
+     rätt svar: 4 · 49 · 4=1636
+✗ ak7/k2/d3-forlanga-forkorta · Förlänga nivå 2 nytt 2: 0 tomma rutor markerade, 1 fick facit
+     rätt svar: 3 · 38 · 3=924
+✗ ak7/k2/d3-forlanga-forkorta · Förlänga nivå 2 nytt 3: 0 tomma rutor markerade, 1 fick facit
+     rätt svar: 2 · 47 · 4=828
+✗ ak7/k2/d3-forlanga-forkorta · Förkorta nivå 2 nytt 1: 0 tomma rutor markerade, 1 fick facit
+     rätt svar: 42/654/6=79
+✗ ak7/k2/d3-forlanga-forkorta · Förkorta nivå 2 nytt 2: 0 tomma rutor markerade, 1 fick facit
+     rätt svar: 16/840/8=25
+✗ ak7/k2/d3-forlanga-forkorta · Förkorta nivå 2 nytt 3: 0 tomma rutor markerade, 1 fick facit
+     rätt svar: 16/840/8=25
+✓ ak7/k2/d4-jamfora-brak · Jämföra bråk (24 rutor, 23 lämnades tomma, 10 valrutnät varav 10 obesvarade)
+✓ ak7/k2/d5-addsub-brak · Förläng en nämnare (84 rutor, 83 lämnades tomma)
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna (131 rutor, 130 lämnades tomma)
+✓ ak7/k2/d5-addsub-brak · Blandad form (15 rutor, 14 lämnades tomma)
+✓ ak7/k2/d5-addsub-brak · Förläng en nämnare nytt 1 (81 rutor, 80 lämnades tomma)
+✓ ak7/k2/d5-addsub-brak · Förläng en nämnare nytt 2 (82 rutor, 81 lämnades tomma)
+✓ ak7/k2/d5-addsub-brak · Förläng en nämnare nytt 3 (80 rutor, 79 lämnades tomma)
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna nivå 2 (140 rutor, 139 lämnades tomma)
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna nytt 1 (128 rutor, 127 lämnades tomma)
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna nytt 2 (130 rutor, 129 lämnades tomma)
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna nytt 3 (129 rutor, 128 lämnades tomma)
+✓ ak7/k2/d5-addsub-brak · Blandad form nivå 2 (12 rutor, 11 lämnades tomma)
+✓ ak7/k2/d5-addsub-brak · Blandad form nytt 1 (19 rutor, 18 lämnades tomma)
+✓ ak7/k2/d5-addsub-brak · Blandad form nytt 2 (19 rutor, 18 lämnades tomma)
+✓ ak7/k2/d5-addsub-brak · Blandad form nytt 3 (19 rutor, 18 lämnades tomma)
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna nivå 2 nytt 1 (130 rutor, 129 lämnades tomma)
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna nivå 2 nytt 2 (140 rutor, 139 lämnades tomma)
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna nivå 2 nytt 3 (140 rutor, 139 lämnades tomma)
+✓ ak7/k2/d5-addsub-brak · Blandad form nivå 2 nytt 1 (13 rutor, 12 lämnades tomma)
+✓ ak7/k2/d5-addsub-brak · Blandad form nivå 2 nytt 2 (15 rutor, 14 lämnades tomma)
+✓ ak7/k2/d5-addsub-brak · Blandad form nivå 2 nytt 3 (15 rutor, 14 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Heltal & andel (56 rutor, 55 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk (56 rutor, 55 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Stora tal (37 rutor, 36 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Blandad form (10 rutor, 9 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Heltal & andel nivå 2 (42 rutor, 41 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Heltal & andel nytt 1 (48 rutor, 47 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Heltal & andel nytt 2 (46 rutor, 45 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Heltal & andel nytt 3 (47 rutor, 46 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk nivå 2 (70 rutor, 69 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk nytt 1 (42 rutor, 41 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk nytt 2 (40 rutor, 39 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk nytt 3 (39 rutor, 38 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Stora tal nivå 2 (34 rutor, 33 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Stora tal nytt 1 (26 rutor, 25 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Stora tal nytt 2 (25 rutor, 24 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Stora tal nytt 3 (26 rutor, 25 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Blandad form nivå 2 (12 rutor, 11 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Blandad form nytt 1 (12 rutor, 11 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Blandad form nytt 2 (12 rutor, 11 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Blandad form nytt 3 (10 rutor, 9 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Heltal & andel nivå 2 nytt 1 (47 rutor, 46 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Heltal & andel nivå 2 nytt 2 (48 rutor, 47 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Heltal & andel nivå 2 nytt 3 (48 rutor, 47 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk nivå 2 nytt 1 (41 rutor, 40 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk nivå 2 nytt 2 (41 rutor, 40 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk nivå 2 nytt 3 (39 rutor, 38 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Stora tal nivå 2 nytt 1 (32 rutor, 31 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Stora tal nivå 2 nytt 2 (32 rutor, 31 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Stora tal nivå 2 nytt 3 (32 rutor, 31 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Blandad form nivå 2 nytt 1 (12 rutor, 11 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Blandad form nivå 2 nytt 2 (10 rutor, 9 lämnades tomma)
+✓ ak7/k2/d6-multiplikation-brak · Blandad form nivå 2 nytt 3 (10 rutor, 9 lämnades tomma)
+✓ ak7/k2/d7-division-brak · Division med bråk (90 rutor, 89 lämnades tomma)
+✓ ak7/k3/d4-ekvationer · 1En operation (12 rutor, 11 lämnades tomma)
+✓ ak7/k3/d4-ekvationer · 2Två operationer (12 rutor, 11 lämnades tomma)
+✓ ak7/k3/d4-ekvationer · 3Variabel i båda leden (12 rutor, 11 lämnades tomma)
+✓ ak7/k3/d7-pluggtillprov · 1Prioriteringsregeln› (24 rutor, 23 lämnades tomma)
+✓ ak7/k3/d7-pluggtillprov · 2Negativa tal› (18 rutor, 17 lämnades tomma)
+✓ ak7/k3/d7-pluggtillprov · 3Multiplikation och division› (14 rutor, 13 lämnades tomma)
+✓ ak7/k3/repetition-taluppfattning · prov (64 rutor, 63 lämnades tomma, avslutat; 1 uppgift loggad)
+✓ ak8/k1/addsub-brak.html · 1Blad 1 (40 rutor, 39 lämnades tomma)
+✓ ak8/k1/addsub-brak.html · 2Blad 2 (26 rutor, 25 lämnades tomma)
+✓ ak8/k1/berakningar.html · 110, 100 och 1000 (16 rutor, 15 lämnades tomma)
+✓ ak8/k1/berakningar.html · 2Små tal (24 rutor, 23 lämnades tomma)
+✓ ak8/k1/berakningar.html · 3Stora tal (12 rutor, 11 lämnades tomma)
+✓ ak8/k1/berakningar.html · 4Stora och små tal (24 rutor, 23 lämnades tomma)
+✓ ak8/k1/div-brak.html · 1Blad 1 (32 rutor, 31 lämnades tomma)
+✓ ak8/k1/div-brak.html · 2Blad 2 (26 rutor, 25 lämnades tomma)
+✓ ak8/k1/grunder.html · 1Tiosystemet (16 rutor, 15 lämnades tomma)
+✓ ak8/k1/grunder.html · 2Räkna i positionssystemet (36 rutor, 35 lämnades tomma)
+✓ ak8/k1/grunder.html · 3Storlek och ordning (40 rutor, 39 lämnades tomma)
+✓ ak8/k1/grundpotenser.html · 1Grundpotenser (146 rutor, 145 lämnades tomma)
+✓ ak8/k1/kvadratrotter.html · (enda) (39 rutor, 38 lämnades tomma)
+✓ ak8/k1/kvadratrotter.html · (enda) nytt 1 (39 rutor, 38 lämnades tomma)
+✓ ak8/k1/kvadratrotter.html · (enda) nytt 2 (39 rutor, 38 lämnades tomma)
+✓ ak8/k1/kvadratrotter.html · (enda) nytt 3 (39 rutor, 38 lämnades tomma)
+✓ ak8/k1/mult-brak.html · 1Blad 1 (44 rutor, 43 lämnades tomma)
+✓ ak8/k1/mult-brak.html · 2Blad 2 (18 rutor, 17 lämnades tomma)
+✓ ak8/k1/negativa-tal.html · 1Grunder (37 rutor, 36 lämnades tomma)
+✓ ak8/k1/negativa-tal.html · 2Addition och subtraktion (65 rutor, 64 lämnades tomma)
+✓ ak8/k1/negativa-tal.html · 3Multiplikation och division (54 rutor, 53 lämnades tomma)
+✓ ak8/k1/potenser.html · 1Potenser grund (69 rutor, 68 lämnades tomma)
+✓ ak8/k1/potenser.html · 2Multiplikation och division (52 rutor, 51 lämnades tomma)
+✓ ak8/k1/potenser.html · 3Prioriteringsregeln med potenser (20 rutor, 19 lämnades tomma)
+✓ ak8/k1/rakna-med-brak.html · 1Grunder i bråk (101 rutor, 100 lämnades tomma)
+✓ ak8/k1/tiopotenser.html · 1Tiopotenser (53 rutor, 52 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 (8 rutor, 7 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 (5 rutor, 4 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 (5 rutor, 4 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 (9 rutor, 8 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 3 (10 rutor, 9 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 (18 rutor, 17 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 (16 rutor, 15 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 (13 rutor, 12 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 (14 rutor, 13 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 3 (19 rutor, 18 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 nytt 1 (8 rutor, 7 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 nytt 2 (8 rutor, 7 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 nytt 3 (8 rutor, 7 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 nytt 1 (5 rutor, 4 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 nytt 2 (5 rutor, 4 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 nytt 3 (5 rutor, 4 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 nytt 1 (5 rutor, 4 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 nytt 2 (5 rutor, 4 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 nytt 3 (5 rutor, 4 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 nytt 1 (9 rutor, 8 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 nytt 2 (9 rutor, 8 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 nytt 3 (9 rutor, 8 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 3 nytt 1 (10 rutor, 9 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 3 nytt 2 (10 rutor, 9 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 3 nytt 3 (10 rutor, 9 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 nytt 1 (18 rutor, 17 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 nytt 2 (18 rutor, 17 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 nytt 3 (18 rutor, 17 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 nytt 1 (16 rutor, 15 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 nytt 2 (16 rutor, 15 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 nytt 3 (16 rutor, 15 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 nytt 1 (13 rutor, 12 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 nytt 2 (13 rutor, 12 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 nytt 3 (13 rutor, 12 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 nytt 1 (14 rutor, 13 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 nytt 2 (14 rutor, 13 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 nytt 3 (14 rutor, 13 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 3 nytt 1 (19 rutor, 18 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 3 nytt 2 (19 rutor, 18 lämnades tomma)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 3 nytt 3 (19 rutor, 18 lämnades tomma)
+✓ ak8/k2/d3-parentes · Nivå 1 (61 rutor, 60 lämnades tomma, 6 valrutnät varav 6 obesvarade)
+✓ ak8/k2/d3-parentes · Nivå 2 (54 rutor, 53 lämnades tomma)
+✓ ak8/k2/d3-parentes · Nivå 3 (30 rutor, 29 lämnades tomma)
+✓ ak8/k2/d3-parentes · Nivå 1 (25 rutor, 24 lämnades tomma, 3 valrutnät varav 3 obesvarade)
+✓ ak8/k2/d3-parentes · Nivå 2 (24 rutor, 23 lämnades tomma)
+✓ ak8/k2/d3-parentes · Nivå 3 (44 rutor, 43 lämnades tomma)
+✓ ak8/k2/d3-parentes · Fördjupning (28 rutor, 27 lämnades tomma)
+✓ ak8/k2/d3-parentes · 1Minus eller plus framför parentes (30 rutor, 29 lämnades tomma)
+✓ ak8/k2/d3-parentes · 2Multiplikation med parentes (28 rutor, 27 lämnades tomma)
+✓ ak8/k2/d3-parentes · 1Nivå 1 (28 rutor, 27 lämnades tomma)
+✓ ak8/k2/d3-parentes · 2Nivå 2 (28 rutor, 27 lämnades tomma)
+✓ ak8/k2/d3-parentes · 3Nivå 3 (28 rutor, 27 lämnades tomma)
+✓ ak8/k2/d3-parentes · 1Nivå 1 (25 rutor, 24 lämnades tomma, 3 valrutnät varav 3 obesvarade)
+✓ ak8/k2/d3-parentes · 2Nivå 2 (24 rutor, 23 lämnades tomma)
+✓ ak8/k2/d3-parentes · 3Nivå 3 (44 rutor, 43 lämnades tomma)
+✓ ak8/k2/d3-parentes · 4Fördjupning (28 rutor, 27 lämnades tomma)
+✓ ak8/k2/d5-ekvationer-steg1 · Nivå 1 (18 rutor, 17 lämnades tomma)
+✓ ak8/k2/d5-ekvationer-steg1 · Nivå 2 (18 rutor, 17 lämnades tomma)
+✓ ak8/k2/d5-ekvationer-steg1 · Nivå 3 (26 rutor, 25 lämnades tomma)
+✓ ak8/k2/d5-ekvationer-steg1 · 1Nivå 1 (18 rutor, 17 lämnades tomma)
+✓ ak8/k2/d5-ekvationer-steg1 · 2Nivå 2 (18 rutor, 17 lämnades tomma)
+✓ ak8/k2/d5-ekvationer-steg1 · 3Nivå 3 (26 rutor, 25 lämnades tomma)
+? ak9/k1/fordjupning.html · (enda): ingen Kontrollera-knapp
+? ak9/k1/grundpotenser-och-sma-tal.html · (enda): ingen Kontrollera-knapp
+? ak9/k1/kvadratrotter.html · (enda): ingen Kontrollera-knapp
+? ak9/k1/plugg-till-prov.html · (enda): ingen Kontrollera-knapp
+? ak9/k1/rakna-med-brak.html · (enda): ingen Kontrollera-knapp
+? ak9/k1/rakna-med-negativa-tal.html · (enda): ingen Kontrollera-knapp
+? ak9/k1/rakna-med-potenser.html · (enda): ingen Kontrollera-knapp
+? ak9/k1/tal-och-berakna.html · (enda): ingen Kontrollera-knapp
+? ak9/k1/tiopotenser-och-sma-tal.html · (enda): ingen Kontrollera-knapp
+
+PER ÅRSKURS
+  ak7: 175 blad, 16 ger bort facit
+  ak8: 88 blad, 0 ger bort facit
+  ak9: 9 blad, 0 ger bort facit
+
+V14 — mätpunkter per sida
+  ✗ 4 känd röd (räknas som brott, orsaken känd):
+      [väntar genomgång] ak9/k1/rakna-med-brak-akr9-ova.html — nians struktur inte genomtänkt än — städas när nian arbetas igenom
+      [väntar genomgång] ak9/k1/rakna-med-brak-fordjupning.html — nians struktur inte genomtänkt än — städas när nian arbetas igenom
+      [väntar genomgång] ak9/k1/rakna-med-brak-ova.html — nians struktur inte genomtänkt än — städas när nian arbetas igenom
+      [väntar genomgång] ak9/k1/tal-och-berakna-ova.html — nians struktur inte genomtänkt än — städas när nian arbetas igenom
+      undantagen: ak7/k1/d1-positionssystem/index.html — inga uppgifter på momentsidan
+      undantagen: ak7/k3/d1-algebraiska-uttryck-nyformat/index.html — inga uppgifter på momentsidan
+      undantagen: ak7/k3/d2-monster-nyformat/index.html — inga uppgifter på momentsidan
+      undantagen: ak7/k3/d3-forenkla-uttryck-nyformat/index.html — inga uppgifter på momentsidan
+      undantagen: ak7/k3/d5-problemlosning-nyformat/index.html — inga uppgifter på momentsidan
+  ✓ V11: alla 1582 anmälda mätvärden blev verkliga värden
+
+✗ KONTROLL-SVEP RÖTT (20) · 273 blad på 60 sidor

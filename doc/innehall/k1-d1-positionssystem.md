@@ -1,10 +1,12 @@
-<!-- KÄLLA: taluppfattningschatten, 2026-12-07, k1-d1-positionssystem.md. Kontroll av ramverkschatten 2026-12-07: alla 78 räkneuppgifter med uttryck kontrollerade med skript mot facit (inga fel); Storlek och ordning Blad 1 och Tals egenskaper Blad 1–2, A och B, kontrollerade för hand (inga fel). RÄTTNING: "alla par godtas" i faktorisera i två faktorer gäller inte 1 · n (samma som faktorträdets regel). ÄNDRINGARNA i avsnitt 4 enligt Joachims beslut i Code-ordern 2026-12-07. PLACERING: doc/innehall/k1-d1-positionssystem.md -->
+<!-- KÄLLA: taluppfattningschatten, 2026-12-07, k1-d1-positionssystem-v3.md. Kontroll av ramverkschatten 2026-12-07. v3: avsnitt 4 punkt 4 struken (tallinjen som i dag, pilar mellan strecken); B-tallinjen 0,02–0,035 kontrollerad (0,021, 0,027, 0,033 ligger mellan strecken). Facit som i v1 (78 räkneuppgifter med skript, Storlek och ordning Blad 1 och Tals egenskaper Blad 1–2 för hand). PLACERING: doc/innehall/k1-d1-positionssystem.md -->
 
 ---
 
 <!-- KÄLLA: innehållschatten (Joachim 2026-12-06), ordern "Kapitel 1 åk 7 till nytt format, innehållet", delkapitel d1. Facit, flervalen och A mot B kontrollerade med skript (se avsnitt 7). PLACERING: doc/innehall/k1-d1-positionssystem.md -->
 
-# Kapitel 1 åk 7 – d1 Positionssystem, nytt format
+# Kapitel 1 åk 7 – d1 Positionssystem, nytt format (v3)
+
+v3 (Joachim 2026-12-07): avsnitt 4 punkt 4 struken, tallinjen i Stencil B g5 står kvar som i dag. v2: avsnitt 4 godkänt. Faktorträdet görs på sidan med repetitionsprovets komponent, rubriken är "Primtalsfaktorisera. Gör faktorträdet.", och 1 · n godtas inte vid faktorisering. Metodträningens löv Bygg faktorträd använder den befintliga drillen.
 
 Underlag: Codes inventering (`doc/k1-migrering-forslag.md`), dagens blad i `js/motor/blad/blad-k1-d1.js` (Tiosystemet A/B, Storlek och ordning Stencil A och B, Räkna i positionssystemet A/B, Tals egenskaper A/B) och analyserna av de fotade sjuanböckerna i taluppfattning.
 
@@ -179,8 +181,8 @@ Beteckningar: [k1 Tio g1] = dagens blad och grupp. [II G8] = förlaga i boken. �
 | E8 | Primtal och sammansatta tal ur en lista | M4 B2:1, B2:2 |
 | E9 | Är talet ett primtal? | M4 B2:7c |
 | E10 | Faktorisera i två, tre eller fyra faktorer | M4 B2:3 (alla par godtas) |
-| E11 | Primtalsfaktorisera med faktorträd | M4 B2:6, B4:7. Trädet görs i anteckningsboken, svaret är produkten. |
-| E12 | Fyll i faktorträd eller saknad primfaktor | M4 B2:4 (saknad primfaktor). Trädet som rader: metodträningens löv Bygg faktorträd. |
+| E11 | Primtalsfaktorisera med faktorträd | M4 B2:6, B4:7. Trädet görs på sidan med repetitionsprovets faktorträd; trädet är svaret. |
+| E12 | Fyll i faktorträd eller saknad primfaktor | M4 B2:4 (saknad primfaktor). Faktorträdet: M4 B2:6, B4:7 och metodträningens befintliga drill. |
 | E13 | Största primtalsfaktorn, antal olika primtalsfaktorer | M4 B2:7a |
 | E14 | Vem har primtalsfaktoriserat rätt, hitta felet i ett faktorträd | M4 B2:7b, B4:3 (flerval) |
 | E15 | Vilket är talet? (ledtrådar om delbarhet, siffersumma, primtal) | M4 B3:5, B4:1 |
@@ -236,7 +238,7 @@ Alla 44 grupper i dagens fem blad flyttas. Ingen stryks. Variant A är dagens up
 | g2 en hundradel mindre | M2 B2:2 |
 | g3 ordna sex tal | M2 B2:3 |
 | g4 en tusendel mindre | M2 B2:4 |
-| g5 tallinje tusendelar | M2 B2:5 (figuren rättad, se ändringar) |
+| g5 tallinje tusendelar | M2 B2:5 (figuren som i dag) |
 | g6 ordna sex tal | M2 B2:6 |
 | g7 skriv ett tal som är (intervall) | M2 B2:7 |
 
@@ -298,12 +300,13 @@ Alla 44 grupper i dagens fem blad flyttas. Ingen stryks. Variant A är dagens up
 
 **Löven:** alla 19 d1-löv har uppgifter på bladen, och alla har en gren i metodträningen. `mult-begrepp:metod` "Faktorträd" saknar delkapitel i taxonomin och gör samma sak som `primtal:metod`. Den får ingen bank här; förslag: dölj den.
 
-## 4 Ändringar i dagens elevtext (behöver ditt ja)
+## 4 Ändringar i dagens elevtext (godkända av Joachim 2026-12-07)
 
 1. **Tals egenskaper g5 c och d** (KO "4 brott i k1 d1"): "45 = ___ · ___ · 5 (skriv båda)" blir "45 = __ · __ · 5" med två rutor i likheten. Parentesen "(skriv båda)" försvinner. Samma i B.
-2. **Tals egenskaper g10, rubriken**: "Primtalsfaktorisera med faktorträd (skriv som produkt, t.ex. 2·2·3)" blir "Primtalsfaktorisera. Gör faktorträdet i anteckningsboken och skriv svaret som en produkt." Exemplet i parentesen är en ledtråd som ingen har beställt, och anteckningsboken följer ditt beslut för repetitionsdokumentet.
+2. **Tals egenskaper g10, rubriken**: "Primtalsfaktorisera med faktorträd (skriv som produkt, t.ex. 2·2·3)" blir "Primtalsfaktorisera. Gör faktorträdet." Trädet görs på sidan med repetitionsprovets faktorträd (`js/repprov/faktortrad.js`), inte i anteckningsboken. Trädet är svaret och loggar på `primtal:metod`; rättningen är komponentens (varje uppdelning stämmer, ingen faktor 1). Samma i M4 B4:7. (Joachim 2026-12-07)
+8. **Faktorisera i två faktorer** (M4 B2:3 och metodträningen): 1 · n godtas inte. (Joachim 2026-12-07)
 3. **Talföljderna** står med fast mellanrum utan kommatecken (KO-beslutet 2026-11-30).
-4. **Stencil B g5, första tallinjen** (0 till 0,015): i dag står strecken vid varje 0,0025, och pilarna pekar på 0,001, 0,007 och 0,013, som inte går att läsa av mellan strecken. Förslag: streck vid varje tusendel. Talen och facit är oförändrade.
+4. *Struken (Joachim 2026-12-07).* Tallinjen i Stencil B g5 står kvar med strecken vid varje 0,0025. Att pilarna pekar mellan strecken är avsiktligt: eleven ska kunna placera ett tal mellan två markeringar. B har samma slags tallinje.
 5. **Tals egenskaper B g8**: 27 blir 39 i listan (båda är sammansatta, facit oförändrat), eftersom A och B annars har samma tal i uppgiften.
 6. **Bladens intron** ("Träna på …", "Klara minst 80 % för att låsa upp Stencil B") följer inte med. Rubriken på uppgiftssidan är momentets namn, som i procenten. Spärren på 80 % försvinner också, eftersom nivå 1 och 2 alltid är öppna i nytt format.
 7. **Utvecklad form** skrivs med mellanrum: "5 · 100 + 6 · 10 + 7 · 1". Formen (siffra · platsvärde) är din och rättningen är oförändrad.
@@ -312,7 +315,7 @@ Alla 44 grupper i dagens fem blad flyttas. Ingen stryks. Variant A är dagens up
 
 Fyra moment, som i Codes förslag, med fyra blad var: metod, metod, lästal, ökad svårighet. Nivå 1 och 2 är öppna, Blad 3 och 4 öppnas när bladet före är gjort (NivaRad). Inget blad har en enda uppgiftstyp. Metodbladen har en sorterad start med rubriker som namnger metoden och slutar med en blandad uppgift utan typrubrik. Lästalen och Blad 4 har inga typrubriker.
 
-Svarsformaten är bladkärnans befintliga: ruta (tal, ord eller uttryck), lucka i meningen, flerval, markera alla (flerval med flera rätt), sant/falskt och ja/nej (valruta), teckenrutan (<, >, =), ordna, talföljd, tallinje och intervall. Ingen fritext. Inget format saknas.
+Svarsformaten är bladkärnans befintliga: ruta (tal, ord eller uttryck), lucka i meningen, flerval, markera alla (flerval med flera rätt), sant/falskt och ja/nej (valruta), teckenrutan (<, >, =), ordna, talföljd, tallinje, intervall och repetitionsprovets faktorträd. Ingen fritext. Inget format saknas.
 
 | Moment | Föreläsningar (dagens filmer) | Blad |
 |---|---|---|
@@ -1131,7 +1134,7 @@ c) 0,57 − 0,001 = ____
 
 **5** Vilka tal pekar pilarna på? [k1 Storlek B g5 · II G21, OO G50, QQ 34] ‹position:rakna›
 
-a) (Figur: en tallinje från 0 till 0,015 med streck vid varje tusendel. Under strecken vid 0, 0,005, 0,01 och 0,015 står talen.)  A = ____   B = ____   C = ____
+a) (Figur: en tallinje från 0 till 0,015 med streck vid varje 0,0025. Under strecken vid 0, 0,005, 0,01 och 0,015 står talen. Pilarna pekar mellan strecken.)  A = ____   B = ____   C = ____
 
 b) (Figur: en tallinje från 0,01 till 0,026 med streck vid varje 0,002. Under strecken vid 0,01 och 0,02 står talen.)  A = ____   B = ____   C = ____
 
@@ -1181,7 +1184,7 @@ c) 0,84 − 0,001 = ____
 
 **5** Vilka tal pekar pilarna på? [k1 Storlek B g5 · II G21, OO G50, QQ 34] ‹position:rakna›
 
-a) (Figur: en tallinje från 0,02 till 0,03 med streck vid varje tusendel. Under strecken vid 0,02, 0,025 och 0,03 står talen.)  A = ____   B = ____   C = ____
+a) (Figur: en tallinje från 0,02 till 0,035 med streck vid varje 0,0025. Under strecken vid 0,02, 0,025, 0,03 och 0,035 står talen. Pilarna pekar mellan strecken.)  A = ____   B = ____   C = ____
 
 b) (Figur: en tallinje från 0,04 till 0,056 med streck vid varje 0,002. Under strecken vid 0,04 och 0,05 står talen.)  A = ____   B = ____   C = ____
 
@@ -1233,7 +1236,7 @@ c) 4,520  ___  4,52
 
 **4** a) 4,999   b) 2999,999   c) 0,839
 
-**5** a) A = 0,021   B = 0,026   C = 0,029   b) A = 0,042   B = 0,048   C = 0,054
+**5** a) A = 0,021   B = 0,027   C = 0,033   b) A = 0,042   B = 0,048   C = 0,054
 
 **6** 0,02   0,20   0,638   0,8   2,07   2,4
 
@@ -2201,13 +2204,13 @@ b) 2 · 2 · 5 · 5 = ____
 
 c) 2 · 5 · 19 = ____
 
-**6** Primtalsfaktorisera. Gör faktorträdet i anteckningsboken och skriv svaret som en produkt. [k1 Egen g10 (rubriken ändrad, se ändringar) · KK 166, OO G41, GG 1214] ‹primtal:kommunikation›
+**6** Primtalsfaktorisera. Gör faktorträdet. [k1 Egen g10 (rubriken ändrad, se ändringar) · KK 166, OO G41, GG 1214] ‹primtal:metod›
 
-a) 18 = ____
+a) (faktorträd) 18
 
-b) 32 = ____
+b) (faktorträd) 32
 
-c) 56 = ____
+c) (faktorträd) 56
 
 **7** [II R7, OO G42 · JJ S2.7, KK 176 · GG 1216 (blandat)]
 
@@ -2263,13 +2266,13 @@ b) 3 · 3 · 5 · 5 = ____
 
 c) 2 · 3 · 17 = ____
 
-**6** Primtalsfaktorisera. Gör faktorträdet i anteckningsboken och skriv svaret som en produkt. [k1 Egen g10 (rubriken ändrad, se ändringar) · KK 166, OO G41, GG 1214] ‹primtal:kommunikation›
+**6** Primtalsfaktorisera. Gör faktorträdet. [k1 Egen g10 (rubriken ändrad, se ändringar) · KK 166, OO G41, GG 1214] ‹primtal:metod›
 
-a) 24 = ____
+a) (faktorträd) 24
 
-b) 40 = ____
+b) (faktorträd) 40
 
-c) 60 = ____
+c) (faktorträd) 60
 
 **7** [II R7, OO G42 · JJ S2.7, KK 176 · GG 1216 (blandat)]
 
@@ -2291,13 +2294,13 @@ c) Är 87 ett primtal?   Ja / Nej ‹primtal:begrepp›
 
 **2** 5 · 7 · 19 · 31
 
-**3** a) 3 · 5 (alla par godtas)   b) 3 · 9 (alla par godtas)   c) 2 · 18, 3 · 12, 4 · 9, 6 · 6 (alla par godtas)   d) 2 · 6, 3 · 4 (alla par godtas)
+**3** a) 3 · 5 (alla par godtas, 1 · n godtas inte)   b) 3 · 9 (alla par godtas, 1 · n godtas inte)   c) 2 · 18, 3 · 12, 4 · 9, 6 · 6 (alla par godtas, 1 · n godtas inte)   d) 2 · 6, 3 · 4 (alla par godtas, 1 · n godtas inte)
 
 **4** a) 7   b) 3   c) 3 och 3   d) 3 och 3
 
 **5** a) 16   b) 100   c) 190
 
-**6** a) 2 · 3 · 3   b) 2 · 2 · 2 · 2 · 2   c) 2 · 2 · 2 · 7
+**6** a) primtalen 2 · 3 · 3 (varje uppdelning ska stämma, ingen faktor 1)   b) primtalen 2 · 2 · 2 · 2 · 2 (varje uppdelning ska stämma, ingen faktor 1)   c) primtalen 2 · 2 · 2 · 7 (varje uppdelning ska stämma, ingen faktor 1)
 
 **7** a) D   b) C   c) Nej
 
@@ -2307,13 +2310,13 @@ c) Är 87 ett primtal?   Ja / Nej ‹primtal:begrepp›
 
 **2** 3 · 11 · 17 · 23 · 37
 
-**3** a) 3 · 7 (alla par godtas)   b) 2 · 16, 4 · 8 (alla par godtas)   c) 2 · 12, 3 · 8, 4 · 6 (alla par godtas)   d) 2 · 9, 3 · 6 (alla par godtas)
+**3** a) 3 · 7 (alla par godtas, 1 · n godtas inte)   b) 2 · 16, 4 · 8 (alla par godtas, 1 · n godtas inte)   c) 2 · 12, 3 · 8, 4 · 6 (alla par godtas, 1 · n godtas inte)   d) 2 · 9, 3 · 6 (alla par godtas, 1 · n godtas inte)
 
 **4** a) 5   b) 3   c) 3 och 3   d) 5 och 5
 
 **5** a) 24   b) 225   c) 102
 
-**6** a) 2 · 2 · 2 · 3   b) 2 · 2 · 2 · 5   c) 2 · 2 · 3 · 5
+**6** a) primtalen 2 · 2 · 2 · 3 (varje uppdelning ska stämma, ingen faktor 1)   b) primtalen 2 · 2 · 2 · 5 (varje uppdelning ska stämma, ingen faktor 1)   c) primtalen 2 · 2 · 3 · 5 (varje uppdelning ska stämma, ingen faktor 1)
 
 **7** a) B   b) A   c) Nej
 
@@ -2467,11 +2470,11 @@ a) Vilket är det minsta talet som är delbart med 2, 3 och 5? ____
 
 b) Vilket är det minsta talet större än 100 som är delbart med 4 och 9? ____
 
-**7** Primtalsfaktorisera. Gör faktorträdet i anteckningsboken och skriv svaret som en produkt. [KK 173, GG 1233] ‹primtal:kommunikation›
+**7** Primtalsfaktorisera. Gör faktorträdet. [KK 173, GG 1233] ‹primtal:metod›
 
-a) 84 = ____
+a) (faktorträd) 84
 
-b) 150 = ____
+b) (faktorträd) 150
 
 ## Blad 4B
 
@@ -2513,11 +2516,11 @@ a) Vilket är det minsta talet som är delbart med 3, 4 och 5? ____
 
 b) Vilket är det minsta talet större än 200 som är delbart med 6 och 7? ____
 
-**7** Primtalsfaktorisera. Gör faktorträdet i anteckningsboken och skriv svaret som en produkt. [KK 173, GG 1233] ‹primtal:kommunikation›
+**7** Primtalsfaktorisera. Gör faktorträdet. [KK 173, GG 1233] ‹primtal:metod›
 
-a) 126 = ____
+a) (faktorträd) 126
 
-b) 220 = ____
+b) (faktorträd) 220
 
 ### Facit Blad 4
 
@@ -2535,7 +2538,7 @@ b) 220 = ____
 
 **6** a) 30   b) 108
 
-**7** a) 2 · 2 · 3 · 7   b) 2 · 3 · 5 · 5
+**7** a) primtalen 2 · 2 · 3 · 7 (varje uppdelning ska stämma, ingen faktor 1)   b) primtalen 2 · 3 · 5 · 5 (varje uppdelning ska stämma, ingen faktor 1)
 
 **Blad 4B**
 
@@ -2551,7 +2554,7 @@ b) 220 = ____
 
 **6** a) 60   b) 210
 
-**7** a) 2 · 3 · 3 · 7   b) 2 · 2 · 5 · 11
+**7** a) primtalen 2 · 3 · 3 · 7 (varje uppdelning ska stämma, ingen faktor 1)   b) primtalen 2 · 2 · 5 · 11 (varje uppdelning ska stämma, ingen faktor 1)
 
 ---
 

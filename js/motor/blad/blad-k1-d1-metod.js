@@ -450,16 +450,13 @@ var LOV = {
   'primtal-rakna': { nod: 'primtal:rakna', formaga: 'RAKNA', namn: { namn: 'Faktorisera (2–4 faktorer)' }.namn,
     uppg: [14, 35, 48, 9, 65, 42, 81, 100].map(function(n){ return u(RUB.tvafaktorer, [ fpar(n, faktorpar(n)) ]); }),
     mallar: [14, 35, 48, 9, 65, 42, 81, 100].map(function(n){ return { nyckel: 'ptr:' + n, dra: ptrDra }; }) },
+  /* BYGG FAKTORTRÄD (v3, Joachim 2026-12-07): den befintliga drillen, metodträningens vägledande faktorträd
+     (js/motor/metod/metod-faktortrad.js i ak7-k1-ram.html), med drillens egna talregler. Ingen ny komponent. Filens bank
+     kommer först: starttalen följer med som &forst= (metodtrad.html), drillen tar dem innan sina egna. Varje uppdelning
+     ska stämma och 1 · n godtas inte (drillens regel: "Båda faktorerna ska vara minst 2"). Facit: primtalen
+     2 · 2 · 5, 3 · 3 · 3, 2 · 3 · 7, 2 · 3 · 11, 2 · 5 · 7, 2 · 2 · 2 · 11, 2 · 2 · 2 · 2 · 2 · 3, 3 · 3 · 3 · 5. */
   'primtal-metod': { nod: 'primtal:metod', formaga: 'METOD', namn: { namn: 'Bygg faktorträd' }.namn,
-    uppg: [
-      u(RUB.rutan, [ luc('60 = 6 · __', 10), luc('6 = 2 · __', 3), luc('10 = 2 · __', 5) ]),
-      u(RUB.rutan, [ luc('36 = 4 · __', 9), luc('4 = 2 · __', 2), luc('9 = 3 · __', 3) ]),
-      u(RUB.rutan, [ luc('84 = 2 · __', 42), luc('42 = 6 · __', 7), luc('6 = __ · 3', 2) ]),
-      u(RUB.rutan, [ luc('45 = 5 · __', 9), luc('9 = __ · 3', 3) ]),
-      u(RUB.rutan, [ luc('100 = 10 · __', 10), luc('10 = 2 · __', 5) ]),
-      u(RUB.rutan, [ luc('72 = 8 · __', 9), luc('8 = 2 · __', 4), luc('4 = 2 · __', 2), luc('9 = 3 · __', 3) ]),
-      u(RUB.rutan, [ luc('126 = 2 · __', 63), luc('63 = 7 · __', 9), luc('9 = 3 · __', 3) ]),
-      u(RUB.rutan, [ luc('__ = 10 · 15', 150), luc('10 = 2 · __', 5), luc('15 = 3 · __', 5) ]) ] },
+    drill: { sida: 'ak7-k1-ram.html', ko: 'primtal', formaga: 'metod', forst: '20,27,42,66,70,88,96,135' } },
   'primtal-kommunikation': { nod: 'primtal:kommunikation', formaga: 'KOMMUNIKATION', namn: { namn: 'Skriv hela primtalsfaktoriseringen' }.namn,
     uppg: [ ['20', '2 · 2 · 5'], ['30', '2 · 3 · 5'], ['48', '2 · 2 · 2 · 2 · 3'], ['66', '2 · 3 · 11'], ['98', '2 · 7 · 7'],
             ['108', '2 · 2 · 3 · 3 · 3'], ['130', '2 · 5 · 13'], ['264', '2 · 2 · 2 · 3 · 11'] ].map(function(b){ return u(RUB.primfakt, [ utv(b[0], b[1]) ]); }),
@@ -542,7 +539,7 @@ function utanOrd(blad){
 
 /* DRILLENS KÄLLA (källan 'k1d1', referens = lövet): en uppgift per blad, banken i ordning, sedan nya tal. */
 function drillKalla(ref){
-  var id = String(ref || ''), b = LOV[id]; if(!b) return null;
+  var id = String(ref || ''), b = LOV[id]; if(!b || !b.uppg) return null;   // Bygg faktorträd har ingen bank (den befintliga drillen)
   var kalla = { arskurs: 7, titel: b.namn,
     instanser: b.uppg.map(function(uu, i){ return { bokstav: bladBokstav(i), blad: bladAv(b, uu) }; }),
     rita: function(mount, bl){
@@ -564,11 +561,13 @@ function trad(){
     utfalld: ['nf-k1d1'], rotNamn: KAPITEL, orsakFramtid: 'åk 8',
     kategorier: GRENAR.map(function(gr, i){
       return { id: 'nf-k1d1-g' + (i + 1), namn: gr.namn, roll: 'karna', lov: gr.lov.map(function(id){
-        var b = LOV[id]; return { id: 'nf-k1d1-' + id, namn: b.namn, nod: b.nod, formaga: b.formaga, roll: 'karna', bank: 'k1d1:' + id };
+        var b = LOV[id], l = { id: 'nf-k1d1-' + id, namn: b.namn, nod: b.nod, formaga: b.formaga, roll: 'karna' };
+        if(b.drill) l.drill = b.drill; else l.bank = 'k1d1:' + id;   // Bygg faktorträd: den befintliga drillen (se lövet)
+        return l;
       }) };
     }) };
 }
 
-W.BLAD_K1_D1_METOD = { trad: trad, drillKalla: drillKalla, LOV: Object.keys(LOV),
-  bank: function(id){ var b = LOV[id]; return b ? { id: id, namn: b.namn, nod: b.nod, mallar: !!b.mallar, uppg: b.uppg } : null; } };
+W.BLAD_K1_D1_METOD = { trad: trad, drillKalla: drillKalla, LOV: Object.keys(LOV).filter(function(id){ return !!LOV[id].uppg; }),
+  bank: function(id){ var b = LOV[id]; return b && b.uppg ? { id: id, namn: b.namn, nod: b.nod, mallar: !!b.mallar, uppg: b.uppg } : null; } };
 })();

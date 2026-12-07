@@ -1,11 +1,13 @@
 /* blad-k1-d1-moment.js — MOMENTEN I NYTT FORMAT för k1 Del 1 Positionssystem och talförståelse (åk 7): fyra moment med
    Blad 1–4 i variant A och B (Joachim 2026-12-07, "k1 d1: byt till de nya bladen").
-   KÄLLA: doc/innehall/k1-d1-positionssystem.md (taluppfattningschatten 2026-12-07, kontrollerad av ramverkschatten).
+   KÄLLA: doc/innehall/k1-d1-positionssystem.md (taluppfattningschatten 2026-12-07, kontrollerad av ramverkschatten;
+   v3 enligt nattens order punkt 2, Joachim 2026-12-07).
    Uppgifter, tal och facit ordagrant; förlagan [inom hakparentes] står bara i källan. Lövtaggarna ‹…› i källan gäller:
    grupp.logg när hela uppgiften har ett löv, rad.logg när deluppgifterna har var sitt (de blandade uppgifterna).
-   ÄNDRINGARNA i källans avsnitt 4 (Joachims beslut i ordern 2026-12-07): 1, 3–7 enligt filen (två rutor i likheten
-   "45 = ▢ · ▢ · 5", talföljder utan kommatecken, streck vid varje tusendel, 27 → 39, inga intron, utvecklad form med
-   mellanrum). Punkt 2: rubriken "Primtalsfaktorisera. Gör faktorträdet." med repetitionsprovets faktorträd
+   ÄNDRINGARNA i källans avsnitt 4 (v3, Joachim 2026-12-07): 1, 3, 5–8 enligt filen (två rutor i likheten
+   "45 = ▢ · ▢ · 5", talföljder utan kommatecken, 27 → 39, inga intron, utvecklad form med mellanrum). Punkt 4 är
+   struken: tallinjen på Storlek och ordning Blad 2 har streck vid varje 0,0025, och pilarna pekar mellan strecken
+   (avsiktligt, KONVENTIONER vid tallinjen); B 0,02–0,035 med 0,021, 0,027, 0,033. Punkt 2: rubriken "Primtalsfaktorisera. Gör faktorträdet." med repetitionsprovets faktorträd
    (js/repprov/faktortrad.js), rättat vid Kontrollera med komponentens regel (bladkärnans rad 'faktortrad').
    "Faktorisera talet i två faktorer": alla par godtas utom 1 · n (bladkärnans rad 'faktor' med par).
    ENLIGT KONVENTIONER: bladen har ingen titel (bladets rubrik är momentets namn, momentsidan visar "Blad 1" …), inga
@@ -261,7 +263,7 @@ var STORLEK = {
     g(R_HUNDRADEL, RR, [ enk('7 − 0,01 =', 6.99), enk('16,3 − 0,01 =', 16.29), enk('9,206 − 0,01 =', 9.196) ]),
     g(R_ORDNA, PR, [ ordna(['0.18', '0.1', '0.2', '1.7', '0.15', '2']) ]),
     g(R_TUSENDEL, RR, [ enk('2 − 0,001 =', 1.999), enk('2000 − 0,001 =', 1999.999), enk('0,57 − 0,001 =', 0.569) ]),
-    g(R_PILAR, PR, [ linje(0, 0.015, 0.001, [0, 0.005, 0.01, 0.015], [0.001, 0.007, 0.013]),
+    g(R_PILAR, PR, [ linje(0, 0.015, 0.0025, [0, 0.005, 0.01, 0.015], [0.001, 0.007, 0.013]),
                      linje(0.01, 0.026, 0.002, [0.01, 0.02], [0.012, 0.016, 0.022]) ]),
     g(R_ORDNA, PR, [ ordna(['1.05', '0.457', '0.9', '1.3', '0.10', '0.01']) ]),
     g(R_ETTTAL, PRES, [ intv1({ vansterText: 'större än 9,9 men mindre än 10' }.vansterText, 9.9, 10),
@@ -273,7 +275,7 @@ var STORLEK = {
     g(R_HUNDRADEL, RR, [ enk('4 − 0,01 =', 3.99), enk('23,7 − 0,01 =', 23.69), enk('5,308 − 0,01 =', 5.298) ]),
     g(R_ORDNA, PR, [ ordna(['0.27', '0.03', '0.3', '1.4', '0.25', '3']) ]),
     g(R_TUSENDEL, RR, [ enk('5 − 0,001 =', 4.999), enk('3000 − 0,001 =', 2999.999), enk('0,84 − 0,001 =', 0.839) ]),
-    g(R_PILAR, PR, [ linje(0.02, 0.03, 0.001, [0.02, 0.025, 0.03], [0.021, 0.026, 0.029]),
+    g(R_PILAR, PR, [ linje(0.02, 0.035, 0.0025, [0.02, 0.025, 0.03, 0.035], [0.021, 0.027, 0.033]),
                      linje(0.04, 0.056, 0.002, [0.04, 0.05], [0.042, 0.048, 0.054]) ]),
     g(R_ORDNA, PR, [ ordna(['2.07', '0.638', '0.8', '2.4', '0.20', '0.02']) ]),
     g(R_ETTTAL, PRES, [ intv1({ vansterText: 'större än 4,9 men mindre än 5' }.vansterText, 4.9, 5),
@@ -475,7 +477,7 @@ var EGEN = {
     g(R_TVAFAKTORER, PTR, [ fpar(15, '3 · 5'), fpar(27, '3 · 9'), fpar(36, '2 · 18, 3 · 12, 4 · 9, 6 · 6'), fpar(12, '2 · 6, 3 · 4') ]),
     g(R_SAKNAS, PTK, [ luc('28 = 2 · 2 · __', 7), luc('60 = 2 · 2 · __ · 5', 3), luc('45 = __ · __ · 5', [3, 3]), luc('90 = 2 · __ · __ · 5', [3, 3]) ]),
     g(R_FAKTORISERATS, PTBL, [ enk('2 · 2 · 2 · 2 =', 16), enk('2 · 2 · 5 · 5 =', 100), enk('2 · 5 · 19 =', 190) ]),
-    g(R_TRADET, PTK, [ ftrad(18, '2 · 3 · 3'), ftrad(32, '2 · 2 · 2 · 2 · 2'), ftrad(56, '2 · 2 · 2 · 7') ]),
+    g(R_TRADET, PTM, [ ftrad(18, '2 · 3 · 3'), ftrad(32, '2 · 2 · 2 · 2 · 2'), ftrad(56, '2 · 2 · 2 · 7') ]),
     g('', null, [
       L(PTR, abc(F_STORSTA, ['A) 30', 'B) 49', 'C) 64', 'D) 26'], 'D')),
       L(PTM, abc({ fraga: 'Vem har primtalsfaktoriserat 24 rätt?' }.fraga, ['A) Ali: 24 = 4 · 6', 'B) Cem: 24 = 2 · 3 · 4', 'C) Bea: 24 = 2 · 2 · 2 · 3'], 'C')),
@@ -487,7 +489,7 @@ var EGEN = {
     g(R_TVAFAKTORER, PTR, [ fpar(21, '3 · 7'), fpar(32, '2 · 16, 4 · 8'), fpar(24, '2 · 12, 3 · 8, 4 · 6'), fpar(18, '2 · 9, 3 · 6') ]),
     g(R_SAKNAS, PTK, [ luc('20 = 2 · 2 · __', 5), luc('84 = 2 · 2 · __ · 7', 3), luc('63 = __ · __ · 7', [3, 3]), luc('150 = 2 · 3 · __ · __', [5, 5]) ]),
     g(R_FAKTORISERATS, PTBL, [ enk('2 · 2 · 2 · 3 =', 24), enk('3 · 3 · 5 · 5 =', 225), enk('2 · 3 · 17 =', 102) ]),
-    g(R_TRADET, PTK, [ ftrad(24, '2 · 2 · 2 · 3'), ftrad(40, '2 · 2 · 2 · 5'), ftrad(60, '2 · 2 · 3 · 5') ]),
+    g(R_TRADET, PTM, [ ftrad(24, '2 · 2 · 2 · 3'), ftrad(40, '2 · 2 · 2 · 5'), ftrad(60, '2 · 2 · 3 · 5') ]),
     g('', null, [
       L(PTR, abc(F_STORSTA, ['A) 45', 'B) 22', 'C) 81', 'D) 35'], 'B')),
       L(PTM, abc({ fraga: 'Vem har primtalsfaktoriserat 36 rätt?' }.fraga, ['A) Dan: 36 = 2 · 2 · 3 · 3', 'B) Elsa: 36 = 4 · 9', 'C) Fred: 36 = 2 · 3 · 6'], 'A')),
@@ -530,7 +532,7 @@ var EGEN = {
     g(R_D9, DR, [ alla(F_D9, [108, 234, 512, 819, 1007], [108, 234, 819]) ]),
     g('', DK, [ txt({ fraga: 'Vilket är det minsta talet som är delbart med 2, 3 och 5?' }.fraga, 30),
                 txt({ fraga: 'Vilket är det minsta talet större än 100 som är delbart med 4 och 9?' }.fraga, 108) ]),
-    g(R_TRADET, PTK, [ ftrad(84, '2 · 2 · 3 · 7'), ftrad(150, '2 · 3 · 5 · 5') ])
+    g(R_TRADET, PTM, [ ftrad(84, '2 · 2 · 3 · 7'), ftrad(150, '2 · 3 · 5 · 5') ])
   ],
   '4B': [
     g({ rubrik: 'Jag är ett tvåsiffrigt tal. Jag är delbart med 4 och med 3. Min siffersumma är 9. Jag är mindre än 50. Vilket tal är jag?' }.rubrik, PTP, [ svar(36) ]),
@@ -545,7 +547,7 @@ var EGEN = {
     g(R_D9, DR, [ alla(F_D9, [117, 352, 603, 729, 2006], [117, 603, 729]) ]),
     g('', DK, [ txt({ fraga: 'Vilket är det minsta talet som är delbart med 3, 4 och 5?' }.fraga, 60),
                 txt({ fraga: 'Vilket är det minsta talet större än 200 som är delbart med 6 och 7?' }.fraga, 210) ]),
-    g(R_TRADET, PTK, [ ftrad(126, '2 · 3 · 3 · 7'), ftrad(220, '2 · 2 · 5 · 11') ])
+    g(R_TRADET, PTM, [ ftrad(126, '2 · 3 · 3 · 7'), ftrad(220, '2 · 2 · 5 · 11') ])
   ]
 };
 

@@ -108,13 +108,14 @@
   function lankar(){
     var r = returRel();
     Array.prototype.forEach.call(document.querySelectorAll('a.lov-lank[href]'), function(a){
+      // forst (k1 d1 Bygg faktorträd, v3 2026-12-07): lövets bank som starttal, som drillen tar före sina egna.
       // B1: ett löv med generatordrill → ramens drill (?ko=&formaga=, maxniva som förut) i hela fönstret, med
       // ramens eget retur-kontrakt (retur = momentsidan med samma moment och Metodträning utfälld).
       var dr = DRILL[a.getAttribute('data-nodid')];
       if(dr){
         var ra = null; try { ra = window.parent && window.parent.Momentsida && window.parent.Momentsida.returAdress(); } catch(e){}
         var hd = ROT + dr.sida + '?ko=' + encodeURIComponent(dr.ko) + '&formaga=' + encodeURIComponent(dr.formaga)
-          + (dr.maxniva ? '&maxniva=' + dr.maxniva : '') + (ra ? '&retur=' + encodeURIComponent(ra) + '&retur_txt=' + encodeURIComponent(TEXT.tillbaka) : '');
+          + (dr.maxniva ? '&maxniva=' + dr.maxniva : '') + (dr.forst ? '&forst=' + encodeURIComponent(dr.forst) : '') + (ra ? '&retur=' + encodeURIComponent(ra) + '&retur_txt=' + encodeURIComponent(TEXT.tillbaka) : '');
         if(a.href !== hd) a.setAttribute('href', hd);
         if(a.target !== '_top') a.target = '_top';
         return;
