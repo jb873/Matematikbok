@@ -1,0 +1,20 @@
+KONTROLL-SVEP — en obesvarad ruta är inte fel
+
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=1A (100 rutor, 99 lämnades tomma)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=1B (100 rutor, 99 lämnades tomma)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=2A (132 rutor, 131 lämnades tomma)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=2B (132 rutor, 131 lämnades tomma)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=3A (190 rutor, 189 lämnades tomma)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=3B (190 rutor, 189 lämnades tomma)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=4A (210 rutor, 209 lämnades tomma)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=4B (210 rutor, 209 lämnades tomma)
+✓ ak8/k3/d2-repetition/uppgift.html?test=test1 (89 rutor, 88 lämnades tomma)
+
+PER ÅRSKURS
+  ak8: 9 blad, 0 ger bort facit
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 54 anmälda mätvärden blev verkliga värden
+
+✓ KONTROLL-SVEP GRÖNT · 9 blad på 9 sidor

@@ -6,8 +6,9 @@
 <title>Matematik · Procent · Repetition från åk 7</title>
 <!-- MOMENTSIDAN för åttans kapitel 3 Procent, moment 2 Repetition från åk 7 (Joachim 2026-12-04) — byggd som sjuans
      kapitel 4 (ak7/k4/d2-problemlosning/index.html; doc/KONVENTIONER.md "Arbetssidan — moment-sida, horisont och
-     uppgiftssida"). Skalet: js/motor/arbetsyta/momentsida.js. Ett moment med Blad 1–4 och Test 1
-     (js/motor/blad/blad-ak8-k3-d2-repetition.js). METODTRÄNING: sjuans grenar Andelen, Delen och Det hela ur samma träd
+     uppgiftssida"). Skalet: js/motor/arbetsyta/momentsida.js. Ett moment med Blad 1–4 i A och B och Test 1, version 2
+     (Joachim 2026-12-08; js/motor/blad/blad-ak8-k3-d2-repetition.js). METODTRÄNING: sjuans grenar Byta form, Andelen,
+     Delen och Det hela ur samma träd
      (blad-k4-d1-metod.js, som sjuans avsnitt, js/motor/blad/k4-avsnitt.js) — inget byggs om: samma löv, bank-id och
      drillar. Föreläsningar står som "Kommer senare". Mina kunskaper: åttans kunskapsläge (ak8/k3/kunskapslage). -->
 <link rel="stylesheet" href="../../../fonts/fonts.css?v=d5d13317">
@@ -79,7 +80,7 @@
 <script src="../../../js/motor/blad/blad-k4-d1-delen.js?v=8aaac703"></script>
 <script src="../../../js/motor/blad/blad-k4-d1-hela.js?v=e662376b"></script>
 <script src="../../../js/motor/blad/blad-k4-d1-metod.js?v=93252fe9"></script>
-<script src="../../../js/motor/blad/blad-ak8-k3-d2-repetition.js?v=60fff636"></script>
+<script src="../../../js/motor/blad/blad-ak8-k3-d2-repetition.js?v=20c8519a"></script>
 <script src="../../../js/motor/blad/nivarad.js?v=c84c8bdb"></script>
 <script src="../../../js/motor/navram/navram.js?v=35d66bdb"></script>
 <script src="../../../js/motor/arbetsyta/arbetsyta.js?v=86fe90de"></script>
@@ -97,9 +98,10 @@ var REP = window.BLAD_AK8_K3_D2_REPETITION;
 var TESTER = window.BLAD_AK8_K3_D2_TEST ? window.BLAD_AK8_K3_D2_TEST.TESTER : [];
 if(window.Arbetsyta) window.Arbetsyta.retur();
 
-/* METODTRÄNINGEN (Joachim 2026-12-04): sjuans grenar Andelen (A1–A7), Delen (D1–D7) och Det hela (H1–H7) ur samma
-   träd — samma löv, bank-id och inställning (prefKey) som på sjuans avsnittssidor. */
-var GRENAR = ['nf-k4d1-andelen', 'nf-k4d1-delen', 'nf-k4d1-hela'];
+/* METODTRÄNINGEN (v2, Joachim 2026-12-08): sjuans grenar Byta form (B1–B7), Andelen (A1–A7), Delen (D1–D7) och Det
+   hela (H1–H7) ur samma träd — samma löv, bank-id och inställning (prefKey) som på sjuans avsnittssidor. Inga nya
+   banker. */
+var GRENAR = ['nf-k4d1-byta', 'nf-k4d1-andelen', 'nf-k4d1-delen', 'nf-k4d1-hela'];
 var helaTrad = window.BLAD_K4_D1_METOD ? window.BLAD_K4_D1_METOD.trad() : null, METOD = null;
 if(helaTrad){
   METOD = {}; Object.keys(helaTrad).forEach(function(k){ METOD[k] = helaTrad[k]; });
@@ -107,8 +109,8 @@ if(helaTrad){
   METOD.utfalld = [helaTrad.rot.id].concat(GRENAR);
 }
 
-/* ── MOMENTET (Joachim 2026-12-04): Repetition från åk 7, åk 8 kärna, Blad 1–4 (variant A, bladen utan titel) och
-   Test 1. ── */
+/* ── MOMENTET (v2, Joachim 2026-12-08): Repetition från åk 7, åk 8 kärna, Blad 1–4 i A och B (Byta form, Andelen,
+   Delen, Det hela; bladen utan titel) och Test 1. ── */
 var MOMENT = [
   { titel: REP ? REP.MOMENT.titel : '', ar: 8, roll: 'karna', id: 'repetition', bladen: REP ? REP.MOMENT.blad : [],
     niva: REP ? { prefix: REP.MOMENT.nivaPrefix, id: REP.MOMENT.nivaId } : null }

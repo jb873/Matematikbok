@@ -41,7 +41,9 @@ Varje punkt säger vad som brister, var det mättes och när.
   104 svarsenheter: raderna är dolda tills typvalet är gjort, och proben gör inga typval (flerruts: 4 rader utan status).
   Grindarna är röda på de sidorna; proben behöver lära sig typvalet. 2026-12-08: samma lucka på åttans blandade blad
   (`ak8/k3/d3-miniraknare/uppgift.html`, punkt 6): 12 av 74, de 12 synliga är bladets 12 typval
-  (`verktyg/grindlogg/namnare-be0e819.txt`). 2026-12-08 (k1 d5): grinden mäter bara uppgiftssidans första blad
+  (`verktyg/grindlogg/namnare-be0e819.txt`). 2026-12-08 (åttans moment 2 v2): `ak8/k3/d2-repetition` har inget typval
+  längre och mäts fullt, 100/100 (`verktyg/grindlogg/rep2-namnare-a33eb15.txt`); kvar med typvalet är åttans blandade
+  blad i moment 3. 2026-12-08 (k1 d5): grinden mäter bara uppgiftssidans första blad
   (Multiplikation Blad 1A, 14/14; B-bladet "onåbart"), inte `?moment=&blad=` eller testen; flerruts provar 0 rader.
   Kontroll-svepet och loggningsgrinden når alla 18 blad (`verktyg/grindlogg/d5-*-b796385.txt`). Förslag: låt
   grindarna gå över `verktyg/uppgiftssidor.js` som kontroll-svepet. Inte gjort utan order.
@@ -93,8 +95,9 @@ Varje punkt säger vad som brister, var det mättes och när.
     `verktyg/uppgiftssidor.js`), se punkten "Kontrollera ger bort facit i valrutan" nedan.
   - flerruts 104: rader som räknas men inte provas, på `ak8/k1/*` (addsub-brak, div-brak, grundpotenser, potenser,
     negativa-tal, rakna-med-brak, tiopotenser), `ak7/k4/d1-procent/uppgift.html` (Procent och byta form) och
-    `ak8/k3/d2-repetition/uppgift.html` (typvalet, punkten "Nämnar- och flerruts-grinden" ovan).
-  - nämnare 6: d2-repetition 12/104 (typvalet, samma punkt), `ak7/k1/d8-avrundning` "Avrunda miniräknarens svar"
+    `ak8/k3/d2-repetition/uppgift.html` (typvalet, punkten "Nämnar- och flerruts-grinden" ovan; borta 2026-12-08, v2 har
+    inget typval: flerruts provar 52 rader, grönt).
+  - nämnare 6: d2-repetition 12/104 (typvalet, samma punkt; 2026-12-08 med v2: 100/100, grönt), `ak7/k1/d8-avrundning` "Avrunda miniräknarens svar"
     53/60 och 52/60 ("allt fyllt ur data men 53 av 60"), och en ny V14-nolla: `ak7/k3/d5-problemlosning-nyformat/uppgift.html`
     gav noll mätpunkter utan skäl. **Utrett 2026-12-08 (svar punkt 5): grindens lucka, inte sidans.** Sidan ritar sina
     blad med ProbBlad och ProbBlad2 (`.prob-kort`), inte med bladkärnans `.ovn-sheet`; nämnar-grindens prob för sjuan
@@ -192,7 +195,8 @@ Varje punkt säger vad som brister, var det mättes och när.
   Repetition, ← Kapitel {n}, Starta, Fortsätt, Resultat, "Kan göras igen {tid}" och sidans ram (Matematikbok,
   Årskurs {n}, Kapitel {n}, Åk {n}, Digitalt läromedel i matematik); `kapitel-lista.js`: Repetition; provets data:
   Taluppfattning. Elevtext-låset står på 1 711 nya mallar. 2026-12-08, efter k1 d4 och d5 i nytt format: 2 504 nya
-  och 160 borttagna (d5:s blad, test och banker väntar på godkännande som de andra).
+  och 160 borttagna (d5:s blad, test och banker väntar på godkännande som de andra). Efter åttans moment 2 v2: 2 663 nya
+  och 239 borttagna (v2:s texter nya, v1:s typvalstexter borta).
 
 ## Kapitel 1 åk 7 i nytt format (Joachim 2026-12-06)
 
@@ -434,6 +438,15 @@ Varje punkt säger vad som brister, var det mättes och när.
 - [x] **Moment 2 Blad 4 nr 3:** rutan står i likheten under rubriken, "20 % av 120 = ▢ % av 80", inte på egen rad
   (BESLUT Joachim 2026-12-05, ändrat samma dag).
 - [x] **Åttans kunskapsläge** har överraden "Kapitel 3 · Procent" (BESLUT Joachim 2026-12-05, ändrat samma dag).
+- [x] **Moment 2 version 2 (order Joachim 2026-12-08).** Stängd samma dag: `ak8/k3/d2-repetition` repeterar sjuans
+  innehåll, Blad 1 Byta form, 2 Andelen, 3 Delen och 4 Det hela i A och B, och "Repetition från åk 7, Test 1" med 14
+  uppgifter, ordagrant ur `doc/innehall/ak8-procent-moment2-v2.md` och `…-v2-test1.md` (v1:s filer ligger kvar). Inget
+  typval; sjuans svarsrader oförändrade (formkedjorna, ≈-raden, andelens rad, stegraden, bråkraden, den spegelvända
+  stegraden med Resten-raden tom under lästalen). Tredjedelens parentes "(avrunda decimaltalet till två decimaler)" står
+  på bokstavens rad och kedjan under (Joachim 2026-12-08: "ovanför raden"). Förlänga till hundradelar: mellanledet på
+  värde (avsnitt 4 punkt 1), hundradelsrutan som sjuans bråkruta 'brak'. Metodträningen: sjuans grenar B, A, D och H.
+  Loggning på sjuans löv; ingen loggning till Välja metod. Planen (`procent-ak8-plan-v2.md`, Moment 2) beskriver v2.
+  Rubriken "Moment 2 Blad 4 nr 3" ovan gällde v1.
 - [ ] **Kunskapslägets mätare visar "0 av 0"** i både sjuans och åttans procentkarta (inte nytt 2026-12-04; mätt med
   sådd evidens 2026-12-04: kartan färgas, mätaren räknar inte).
 - [x] **Moment 1 Grundläggande färdigheter** har sjuans gren Byta form (B1–B7) som Metodträning, länkad som i moment 2

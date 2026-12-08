@@ -1,0 +1,28 @@
+BRYTNING-GRIND — K-D strukturerad brytning · K-E korta rutor som växer · K-F strecket mellan huvuduppgifter
+
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=1A @1366x768 · Repetition från åk 7: 26 rader, 6 uppgifter, 100 rutor, 26 bokstäver, 26=/0 fria svar
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=1A @1366x768 · Repetition från åk 7: 26 rader, 6 uppgifter, 100 rutor, 26 bokstäver, 26=/0 fria svar
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=1A @1536x864 · Repetition från åk 7: 26 rader, 6 uppgifter, 100 rutor, 26 bokstäver, 26=/0 fria svar
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=1A @1536x864 · Repetition från åk 7: 26 rader, 6 uppgifter, 100 rutor, 26 bokstäver, 26=/0 fria svar
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=2A @1366x768 · Repetition från åk 7: 22 rader, 8 uppgifter, 132 rutor, 18 bokstäver, 22=/0 fria svar
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=2A @1366x768 · Repetition från åk 7: 22 rader, 8 uppgifter, 132 rutor, 18 bokstäver, 22=/0 fria svar
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=2A @1536x864 · Repetition från åk 7: 22 rader, 8 uppgifter, 132 rutor, 18 bokstäver, 22=/0 fria svar
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=2A @1536x864 · Repetition från åk 7: 22 rader, 8 uppgifter, 132 rutor, 18 bokstäver, 22=/0 fria svar
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=3A @1366x768 · Repetition från åk 7: 22 rader, 8 uppgifter, 190 rutor, 18 bokstäver, 22=/0 fria svar
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=3A @1366x768 · Repetition från åk 7: 22 rader, 8 uppgifter, 190 rutor, 18 bokstäver, 22=/0 fria svar
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=3A @1536x864 · Repetition från åk 7: 22 rader, 8 uppgifter, 190 rutor, 18 bokstäver, 22=/0 fria svar
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=3A @1536x864 · Repetition från åk 7: 22 rader, 8 uppgifter, 190 rutor, 18 bokstäver, 22=/0 fria svar
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=4A @1366x768 · Repetition från åk 7: 22 rader, 8 uppgifter, 198 rutor, 18 bokstäver, 22=/0 fria svar
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=4A @1366x768 · Repetition från åk 7: 22 rader, 8 uppgifter, 198 rutor, 18 bokstäver, 22=/0 fria svar
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=4A @1536x864 · Repetition från åk 7: 22 rader, 8 uppgifter, 198 rutor, 18 bokstäver, 22=/0 fria svar
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=4A @1536x864 · Repetition från åk 7: 22 rader, 8 uppgifter, 198 rutor, 18 bokstäver, 22=/0 fria svar
+✓ ak8/k3/d2-repetition/uppgift.html?test=test1 @1366x768 · Repetition från åk 7, Test 1: 14 rader, 14 uppgifter, 89 rutor, 0 bokstäver, 14=/0 fria svar
+✓ ak8/k3/d2-repetition/uppgift.html?test=test1 @1536x864 · Repetition från åk 7, Test 1: 14 rader, 14 uppgifter, 89 rutor, 0 bokstäver, 14=/0 fria svar
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt (2 undantagna med prövat skäl)
+      undantagen: ak8/k3/d2-repetition/index.html @1366x768 — inga uppgifter på momentsidan
+      undantagen: ak8/k3/d2-repetition/index.html @1536x864 — inga uppgifter på momentsidan
+  ✓ V11: alla 108 anmälda mätvärden blev verkliga värden
+
+✓ BRYTNING-GRIND GRÖN · 18 blad, 396 rader, 148 uppgifter, 2658 rutor

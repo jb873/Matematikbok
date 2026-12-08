@@ -1,0 +1,7 @@
+MINUS-GRIND — minus skrivs med minustecken (−), inte bindestreck
+
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+
+✓ MINUS-GRIND GRÖN · 0 sidor, 0 texter lästa

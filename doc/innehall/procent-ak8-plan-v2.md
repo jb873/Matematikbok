@@ -1,3 +1,4 @@
+<!-- ÄNDRING 2026-12-08 (order åttans procent moment 2 v2): avsnittet Moment 2 beskriver version 2. -->
 <!-- KÄLLA: procent-ak8-plan-v2-moment3-d.md (2026-12-07). Kontroll av ramverkschatten 2026-12-07.  PLACERING: doc/innehall/procent-ak8-plan-v2.md (ersätter) -->
 
 ---
@@ -71,18 +72,25 @@ Momentet består av stöddokumentet "Byta form" (procent-stod-byta-form.md) och 
 
 ## Moment 2 – Repetition från åk 7
 
-Momentet har fyra nya blad där andelen, delen och det hela blandas från början. Sjuans blad återanvänds inte. Talen följer sjuans huvudräkningsregler: för det hela ger steget alltid heltal, för delen får 1 % ha högst en decimal.
+Version 2 (BESLUT Joachim 2026-12-08). Momentet repeterar sjuans innehåll: byta form och huvudräkningsmetoderna för andelen, delen och det hela. Bladen har samma metodrubriker, samma svarsrader och samma talregler som sjuans blad, men nya tal. Det finns inget typval: typvalet "Vad söks?" finns bara i moment 3:s blandade blad. Uppgifterna: ak8-procent-moment2-v2.md och ak8-procent-moment2-v2-test1.md.
 
-BESLUT (Joachim 2026-12-02): typvalet "Vad söks?" används på alla fyra bladen och i testet, med samma komponent och regler som sjuans avsnitt Problemlösning: fel val blir rött utan rad, första valet räknas, och valet loggar till Välja metod. Uppgifterna: procent-ak8-moment2-v1.md och procent-ak8-moment2-test1.md.
+Version 1 (typvalet "Vad söks?" på blandade uppgifter, BESLUT 2026-12-02) är ersatt. Filerna ak8-procent-moment2.md och ak8-procent-moment2-test1.md ligger kvar för jämförelse.
 
 | Blad | Innehåll |
 |---|---|
-| 1 | Korta uppgifter blandat: "hur många procent är x av y", "hur mycket är p % av", "p % är x, hur mycket är 100 %" |
-| 2 | Lästal blandat, ett steg |
-| 3 | Lästal blandat, två steg: det hela räknas först, delen är det som är kvar, delar läggs ihop |
-| 4 | Jämföra och hitta felet, blandat (välj, sant/falskt) |
+| 1 | Byta form: en sorterad start (Standardbråk, Förenkla, Förlänga till hundradelar, Förkorta till hundradelar, Procent till hundradelar, enklaste form och decimalform), sedan Blandat |
+| 2 | Andelen: Förlänga, Förkorta, Enklaste form, Blandat, sedan fyra lästal i ett steg |
+| 3 | Delen: 1 %, 10 %, Procent som bråk, Blandat, sedan fyra lästal i ett steg |
+| 4 | Det hela: 1 %, 10 %, Procent som bråk, Blandat, sedan fyra lästal i ett steg |
 
-**Metodträning:** hänvisar till sjuans grenar Andelen (A1–A7) och Delen (D1–D7). Grenen Det hela finns inte än (metodträningen har bara B, A och D), så hänvisningen dit förutsätter att sjuan bygger den först.
+- Variant A och B finns för alla blad.
+- Rubriken står bara i den sorterade starten. Lästalen har ingen rubrik.
+- Svarsraderna är sjuans och används oförändrade, också tredjedelens ≈-rad.
+- Talen följer sjuans talregler. Avvikelserna står i ak8-procent-moment2-v2.md avsnitt 4 och är beslutade.
+- "Repetition från åk 7, Test 1": 14 uppgifter, en per metod, i bladens ordning.
+- Loggning: på sjuans löv (repetition, står i färg i åttans kunskapsläge). Ingen loggning till Välja metod.
+
+**Metodträning:** hänvisar till sjuans grenar B1–B7, A1–A7, D1–D7 och H1–H7. Inga nya banker.
 
 ---
 

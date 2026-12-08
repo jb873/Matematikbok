@@ -1,0 +1,12 @@
+SMALRUTE-SVEP — måttet ska vara ett golv, inte ett tak · mätt vid 1366x768 och 1536x864
+
+✓ brak-cell                ryms         css  90 px · tom  90 px · 396 provade
+     1366x768: "1234" 90 -> 90 px (css 90)
+     1536x864: "1234" 90 -> 90 px (css 90)
+     1366x768: "80/125" 90 -> 90 px (css 90)
+✓ ovn-in                   ryms         css  90 px · tom  90 px · 1224 provade
+     1366x768: "1234" 90 -> 90 px (css 90)
+     1536x864: "1234" 90 -> 90 px (css 90)
+     1366x768: "1234" 90 -> 90 px (css 90)
+
+✓ SMALRUTE-SVEP GRÖNT · 2 ruttyper på 5 sidor

@@ -1,0 +1,45 @@
+LOGGNINGS-GRIND — varje räknegrupp loggar till en nod som finns (regel 20)
+
+✓ tio: 6 nod(er), position:begrepp +6, position:rakna +23, utvecklad:metod +6, utvecklad:rakna +3, siffror:begrepp +4, position:resonera +1
+✓ tallinjer: 1 nod(er), position:rakna +23
+✓ jobbatal: 6 nod(er), position:begrepp +3, position:rakna +19, rakneträning:rakna +14, position:enhet +3, add-rakna:rakna +4, sub-rakna:rakna +4
+✓ metoder: 6 nod(er), add-rakna:rakna +3, sub-rakna:rakna +3, add-metoder:talsorterna +6, add-metoder:flytta-over +3, mult-metoder:talsorterna +6, mult-metoder:uppstallning +3
+✓ tiopotens: 2 nod(er), mult-rakna:pow10 +6, div-rakna:pow10 +6
+✓ storasma: 5 nod(er), mult-rakna:stora +3, mult-rakna:sma +6, mult-rakna:storasma +3, div-rakna:stora +3, div-rakna:sma +6
+✓ prio: 1 nod(er), prio-prioritering:rakna +8
+✓ delbarhet: 1 nod(er), delbarhet:rakna +4
+✓ faktorisera: 3 nod(er), primtal:metod +1, primtal:rakna +8, primtal:begrepp +2
+✓ brak: 2 nod(er), bd-vaxla:rakna +16, bd-tillbrak:rakna +4
+✓ negativa: 1 nod(er), neg-rakna:addsub +9
+✓ avrundning: 1 nod(er), avr-avrundning:begrepp +19
+✓ overslag: 1 nod(er), avr-overslag:rakna +46
+✓ lastal: 2 nod(er), avr-overslag:rakna +14, add-problem:problem +2
+  ak7/k1/d10-pluggtillprov: 78 grupper i datan, 4 med loggarEj:
+    · metoder · 7. Beräkna med kort division — "bara svaret rättas, uppställningen väntar på divisionsordern"
+    · metoder · 8. Beräkna med kort division — "bara svaret rättas, uppställningen väntar på divisionsordern"
+    · faktorisera · 3. Vad menas med ett primtal? Ge tre exempel — "förståelse – fritext som eleven jämför själv mot facit, ingen rättning"
+    · faktorisera · 4. Vad menas med ett sammansatt tal? Ge tre exempel — "förståelse – fritext som eleven jämför själv mot facit, ingen rättning"
+
+KEDJAN — balansmetodens sidor loggar i k3-storen (hittade på motorn: 2 sidor)
+✓ ak7/k3/d4-ekvationer · sheet-steg1: 6 uppgifter → alg-ekv-ensidig:rakna +6
+✓ ak7/k3/d4-ekvationer · sheet-steg2: 6 uppgifter → alg-ekv-ensidig:rakna +6
+✓ ak7/k3/d4-ekvationer · sheet-steg3: 6 uppgifter → alg-ekv-badaled:rakna +6
+  ak7/k3/d4-ekvationer: 3 blad, 18 uppgifter, 18 noder i datan
+✓ ak8/k2/d5-ekvationer-steg1 · sheet-niva1: 9 uppgifter → alg-ekv-ensidig:rakna +6, alg-ekv-badaled:rakna +3
+✓ ak8/k2/d5-ekvationer-steg1 · sheet-niva2: 9 uppgifter → alg-ekv-ensidig:rakna +4, alg-ekv-badaled:rakna +5
+✓ ak8/k2/d5-ekvationer-steg1 · sheet-niva3: 13 uppgifter → alg-ekv-ensidig:rakna +2, alg-ekv-badaled:rakna +3, alg-ekv-namnare:rakna +8
+  ak8/k2/d5-ekvationer-steg1: 3 blad, 31 uppgifter, 31 noder i datan
+
+UPPGIFTSSIDORNA I NYTT FORMAT — uppgiftssidorna och kapitel 4:s drillar loggar i sin store (hittade på skalet: 9 sidor)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=1A: 6 grupper → k4·proc-tillprocent:rakna +55, k4·proc-franprocent:rakna +18
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=1B: 6 grupper → k4·proc-tillprocent:rakna +55, k4·proc-franprocent:rakna +18
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=2A: 8 grupper → k4·proc-andelen:rakna +88
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=2B: 8 grupper → k4·proc-andelen:rakna +88
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=3A: 8 grupper → k4·proc-delen:rakna +22
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=3B: 8 grupper → k4·proc-delen:rakna +22
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=4A: 8 grupper → k4·proc-hela:rakna +22
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=4B: 8 grupper → k4·proc-hela:rakna +22
+✓ ak8/k3/d2-repetition/uppgift.html?test=test1: 14 grupper → k4·proc-tillprocent:rakna +11, k4·proc-franprocent:rakna +3, k4·proc-andelen:rakna +12, k4·proc-delen:rakna +3, k4·proc-hela:rakna +3
+  uppgiftssidorna i nytt format: 9 sidor mätta, 442 försök
+
+✓ LOGGNINGS-GRIND GRÖN

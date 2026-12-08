@@ -4,8 +4,9 @@
    i variant A och B, 12 lästal: fyra av varje typ, i ordningen delen, andelen, det hela, andelen, delen, det hela, delen,
    det hela, andelen, det hela, delen, andelen. Hakparenteserna (förlagan) står i kommentarerna, inte på bladet. Inga
    hjälptexter. Bladet har ingen rubrik som avslöjar typen: uppgiftens text är gruppens rubrik.
-   TYPVALET (BESLUT Joachim 2026-12-02; samma komponent och regler som sjuans Problemlösning och åttans moment 2,
-   blad-ak8-k3-d2-repetition.js): "Vad söks?  andelen  delen  det hela" på varje uppgift (grupp.typval). Fel val blir rött
+   TYPVALET (BESLUT Joachim 2026-12-02; samma komponent och regler som sjuans Problemlösning, blad-k4-d2-problemlosning.js;
+   åttans moment 2 har inget typval sedan v2, Joachim 2026-12-08 — typvalet finns bara här i åttan): "Vad söks?  andelen
+   delen  det hela" på varje uppgift (grupp.typval). Fel val blir rött
    och ingen svarsrad visas; rätt val visar typens svarsrad. Det första valet räknas och loggas till Välja metod
    (proc-valja:metod).
    SVARSRADERNA är de godkända raderna med miniräknare (BESLUT Joachim 2026-12-05), ingen ny radtyp — samma data som i

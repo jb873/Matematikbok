@@ -1,0 +1,38 @@
+NOTATION-GRIND — K-G mellanrum kring räknetecken · K-I blandad form tätt ihop · K-L raka siffror
+
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=1A @1366x768 · Repetition från åk 7: 33 mattetexter, 47 bråk, 152 sifferelement, 37 rader bläckmätta (största skillnad 0.5 px)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=1A @1366x768 · Repetition från åk 7: 33 mattetexter, 47 bråk, 152 sifferelement, 33 rader bläckmätta (största skillnad 0.5 px)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=1A @1366x768 · knappsats: 0 mattetexter, 0 bråk, 10 sifferelement, 3 rader bläckmätta (största skillnad 0.5 px)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=1A @1536x864 · Repetition från åk 7: 33 mattetexter, 47 bråk, 152 sifferelement, 37 rader bläckmätta (största skillnad 0.5 px)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=1A @1536x864 · Repetition från åk 7: 33 mattetexter, 47 bråk, 152 sifferelement, 33 rader bläckmätta (största skillnad 0.5 px)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=1A @1536x864 · knappsats: 0 mattetexter, 0 bråk, 10 sifferelement, 3 rader bläckmätta (största skillnad 0.5 px)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=2A @1366x768 · Repetition från åk 7: 62 mattetexter, 44 bråk, 158 sifferelement, 22 rader bläckmätta (största skillnad 0.5 px)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=2A @1366x768 · Repetition från åk 7: 62 mattetexter, 44 bråk, 158 sifferelement, 22 rader bläckmätta (största skillnad 0.5 px)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=2A @1366x768 · knappsats: 0 mattetexter, 0 bråk, 10 sifferelement, 3 rader bläckmätta (största skillnad 0.5 px)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=2A @1536x864 · Repetition från åk 7: 62 mattetexter, 44 bråk, 158 sifferelement, 22 rader bläckmätta (största skillnad 0.5 px)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=2A @1536x864 · Repetition från åk 7: 62 mattetexter, 44 bråk, 158 sifferelement, 22 rader bläckmätta (största skillnad 0.5 px)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=2A @1536x864 · knappsats: 0 mattetexter, 0 bråk, 10 sifferelement, 3 rader bläckmätta (största skillnad 0.5 px)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=3A @1366x768 · Repetition från åk 7: 62 mattetexter, 26 bråk, 242 sifferelement, 48 rader bläckmätta (största skillnad 0.5 px)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=3A @1366x768 · Repetition från åk 7: 62 mattetexter, 26 bråk, 242 sifferelement, 49 rader bläckmätta (största skillnad 0.5 px)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=3A @1366x768 · knappsats: 0 mattetexter, 0 bråk, 10 sifferelement, 3 rader bläckmätta (största skillnad 0.5 px)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=3A @1536x864 · Repetition från åk 7: 62 mattetexter, 26 bråk, 242 sifferelement, 48 rader bläckmätta (största skillnad 0.5 px)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=3A @1536x864 · Repetition från åk 7: 62 mattetexter, 26 bråk, 242 sifferelement, 49 rader bläckmätta (största skillnad 0.5 px)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=3A @1536x864 · knappsats: 0 mattetexter, 0 bråk, 10 sifferelement, 3 rader bläckmätta (största skillnad 0.5 px)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=4A @1366x768 · Repetition från åk 7: 65 mattetexter, 22 bråk, 258 sifferelement, 45 rader bläckmätta (största skillnad 0.5 px)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=4A @1366x768 · Repetition från åk 7: 65 mattetexter, 22 bråk, 258 sifferelement, 45 rader bläckmätta (största skillnad 0.5 px)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=4A @1366x768 · knappsats: 0 mattetexter, 0 bråk, 10 sifferelement, 3 rader bläckmätta (största skillnad 0.5 px)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=4A @1536x864 · Repetition från åk 7: 65 mattetexter, 22 bråk, 258 sifferelement, 45 rader bläckmätta (största skillnad 0.5 px)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=4A @1536x864 · Repetition från åk 7: 65 mattetexter, 22 bråk, 258 sifferelement, 45 rader bläckmätta (största skillnad 0.5 px)
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=4A @1536x864 · knappsats: 0 mattetexter, 0 bråk, 10 sifferelement, 3 rader bläckmätta (största skillnad 0.5 px)
+✓ ak8/k3/d2-repetition/uppgift.html?test=test1 @1366x768 · Repetition från åk 7, Test 1: 25 mattetexter, 22 bråk, 119 sifferelement, 25 rader bläckmätta (största skillnad 0.5 px)
+✓ ak8/k3/d2-repetition/uppgift.html?test=test1 @1366x768 · knappsats: 0 mattetexter, 0 bråk, 10 sifferelement, 3 rader bläckmätta (största skillnad 0.5 px)
+✓ ak8/k3/d2-repetition/uppgift.html?test=test1 @1536x864 · Repetition från åk 7, Test 1: 25 mattetexter, 22 bråk, 119 sifferelement, 25 rader bläckmätta (största skillnad 0.5 px)
+✓ ak8/k3/d2-repetition/uppgift.html?test=test1 @1536x864 · knappsats: 0 mattetexter, 0 bråk, 10 sifferelement, 3 rader bläckmätta (största skillnad 0.5 px)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt (2 undantagna med prövat skäl)
+      undantagen: ak8/k3/d2-repetition/index.html @1366x768 — inga uppgifter på momentsidan
+      undantagen: ak8/k3/d2-repetition/index.html @1536x864 — inga uppgifter på momentsidan
+  ✓ V11: alla 112 anmälda mätvärden blev verkliga värden
+
+✓ NOTATION-GRIND GRÖN · 28 blad, 938 mattetexter, 600 bråk, 0 talföljdsrader, 0 talföljdsmellanrum, 3578 sifferelement, 682 rader bläckmätta (största skillnad 0.5 px)
