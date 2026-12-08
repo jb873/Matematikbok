@@ -1,0 +1,9 @@
+MINUS-GRIND — minus skrivs med minustecken (−), inte bindestreck
+
+✓ ak7/k1/d5-tiopotenser (45 texter)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 2 anmälda mätvärden blev verkliga värden
+
+✓ MINUS-GRIND GRÖN · 1 sidor, 45 texter lästa

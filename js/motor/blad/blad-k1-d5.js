@@ -1,5 +1,8 @@
 /* FAMILJ A · ARBETSSIDANS MOTOR — ak7-k1-d5-tiopotenser.html
-   Byte-identiskt utbrutet (hela scriptet, logik orörd). Egen generation. */
+   Byte-identiskt utbrutet (hela scriptet, logik orörd). Egen generation.
+   UTFASAD 2026-12-08 (Joachim): d5 står i nytt format (blad-k1-d5-moment.js, blad-k1-d5-metod.js); ingen sida laddar
+   filen längre. Kopiorna av d6:s blad (Stora tal, Små tal, Stora och små tal, Problemuppgifter) och deras oanvända
+   generatorer är borttagna; originalen står i d6. */
 // ---- FLIKVÄXLING ----
 var tabRow = document.getElementById('tab-row');
 tabRow.querySelectorAll('.tab-btn').forEach(function(btn){
@@ -164,75 +167,6 @@ function monsterTio_Lucka(){
   return            {typ:'lucka', text: gNum(produkt) + ' = ' + gNum(pot) + ' · __', svar: t};
 }
 
-// Stora tal
-function monsterStora_HelaHundratusen(){
-  // 800 · 6 / 23 · 2000 / 700 · 800 / 220 · 5000
-  var typer = [
-    function(){ var a = gRand(2,9) * 100; var b = gRand(2,9); return [a, b]; },
-    function(){ var a = gRand(11,99); var b = gRand(2,9) * 1000; return [a, b]; },
-    function(){ var a = gRand(2,9) * 100; var b = gRand(2,9) * 100; return [a, b]; },
-    function(){ var a = gRand(11,29) * 10; var b = gRand(2,9) * 1000; return [a, b]; }
-  ];
-  var p = gPick(typer)();
-  if(Math.random() < 0.5) p = [p[1], p[0]];
-  return {typ:'enkel', vansterText: gNum(p[0]) + ' · ' + gNum(p[1]) + ' =', svar: p[0] * p[1]};
-}
-function monsterStora_BlandStora(){
-  // 6000 · 900 / 4,5 · 20 000 / 3000 · 7,2
-  var typer = [
-    function(){ return [gRand(2,9) * 1000, gRand(2,9) * 100]; },
-    function(){ var d = parseFloat((gRand(15,95)/10).toFixed(1)); return [d, gRand(2,9) * 10000]; },
-    function(){ var d = parseFloat((gRand(15,95)/10).toFixed(1)); return [gRand(2,9) * 1000, d]; }
-  ];
-  var p = gPick(typer)();
-  if(Math.random() < 0.5) p = [p[1], p[0]];
-  return {typ:'enkel', vansterText: gNum(p[0]) + ' · ' + gNum(p[1]) + ' =', svar: p[0] * p[1]};
-}
-function monsterStora_Lucka(){
-  // 200 · __ = 60 000  /  __ · 5000 = 150 000  /  4 000 000 = 800 · __
-  var a = gPick([2,3,4,5,6,8,9]) * 100;
-  var b = gRand(2,9) * 100;
-  var produkt = a * b;
-  var form = gPick(['a','b','c']);
-  if(form === 'a') return {typ:'lucka', text: gNum(a) + ' · __ = ' + gNum(produkt), svar: b};
-  if(form === 'b') return {typ:'lucka', text: '__ · ' + gNum(b) + ' = ' + gNum(produkt), svar: a};
-  return            {typ:'lucka', text: gNum(produkt) + ' = ' + gNum(a) + ' · __', svar: b};
-}
-
-// Små tal
-function monsterSma_TiondelHelt(){
-  // 0,5 · 12 / 0,1 · 24 / 0,5 · 36 / 0,1 · 72 / 0,5 · 17
-  var d = gPick([0.1, 0.2, 0.5]);
-  var heltal = gRand(12, 99);
-  if(Math.random() < 0.5){
-    return {typ:'enkel', vansterText: gNum(d) + ' · ' + gNum(heltal) + ' =', svar: d * heltal};
-  }
-  return {typ:'enkel', vansterText: gNum(heltal) + ' · ' + gNum(d) + ' =', svar: d * heltal};
-}
-function monsterSma_DecimalDecimal(){
-  // 0,2 · 0,7 / 0,3 · 0,4 / 0,4 · 0,02 / 6 · 0,007
-  var typer = [
-    function(){ var a = gRand(2,9)/10, b = gRand(2,9)/10; return [a, b]; },
-    function(){ var a = gRand(2,9)/10, b = gRand(2,9)/100; return [a, b]; },
-    function(){ var a = gRand(2,9), b = gRand(2,9)/1000; return [a, b]; }
-  ];
-  var p = gPick(typer)();
-  // avrunda för att undvika flyttalsfel
-  p[0] = Math.round(p[0]*1000)/1000;
-  p[1] = Math.round(p[1]*1000)/1000;
-  if(Math.random() < 0.5) p = [p[1], p[0]];
-  var svar = Math.round(p[0] * p[1] * 1e6) / 1e6;
-  return {typ:'enkel', vansterText: gNum(p[0]) + ' · ' + gNum(p[1]) + ' =', svar: svar};
-}
-function monsterSma_TreFaktorer(){
-  // 0,3 · 2 · 0,6 / 7 · 0,4 · 0,2 / 0,3 · 0,5 · 0,4
-  var heltal = gRand(2,9);
-  var d1 = gRand(2,9)/10, d2 = gRand(2,9)/10;
-  d1 = Math.round(d1*100)/100; d2 = Math.round(d2*100)/100;
-  var p = gShuffle([gNum(heltal), gNum(d1), gNum(d2)]);
-  var svar = Math.round(heltal * d1 * d2 * 1e6) / 1e6;
-  return {typ:'enkel', vansterText: p.join(' · ') + ' =', svar: svar};
-}
 
 // ============================================================
 // GENERATORER PER BLAD (variant A = lugn, B = bred)
@@ -259,89 +193,6 @@ function generera_BLAD_TIOPOTENSER(variant){
       {rubrik:'Beräkna', rader: g1},
       {rubrik:'Beräkna', rader: g2},
       {rubrik:'Beräkna – vilket tal saknas?', rader: g3}
-    ]
-  };
-}
-function generera_BLAD_STORA(variant){
-  var g1, g2, g3;
-  if(variant === 'B'){
-    var alla = [monsterStora_HelaHundratusen, monsterStora_BlandStora];
-    g1 = []; for(var i=0;i<4;i++) g1.push(gPick(alla)());
-    g2 = []; for(var j=0;j<3;j++) g2.push(gPick(alla)());
-  } else {
-    g1 = []; for(var i=0;i<4;i++) g1.push(monsterStora_HelaHundratusen());
-    g2 = []; for(var j=0;j<3;j++) g2.push(monsterStora_BlandStora());
-  }
-  g3 = []; for(var k=0;k<3;k++) g3.push(monsterStora_Lucka());
-  return {
-    titel:'Multiplikation med stora tal',
-    intro:'Räkna ut talen. När du är klar, tryck på Kontrollera.',
-    grupper:[
-      {rubrik:'Beräkna', rader: g1},
-      {rubrik:'Beräkna', rader: g2},
-      {rubrik:'Beräkna – vilket tal saknas?', rader: g3}
-    ]
-  };
-}
-function generera_BLAD_SMA(variant){
-  var g1, g2, g3;
-  if(variant === 'B'){
-    var alla = [monsterSma_TiondelHelt, monsterSma_DecimalDecimal, monsterSma_TreFaktorer];
-    g1 = []; for(var i=0;i<5;i++) g1.push(gPick(alla)());
-    g2 = []; for(var j=0;j<4;j++) g2.push(gPick(alla)());
-  } else {
-    g1 = []; for(var i=0;i<5;i++) g1.push(monsterSma_TiondelHelt());
-    g2 = []; for(var j=0;j<4;j++) g2.push(monsterSma_DecimalDecimal());
-  }
-  g3 = []; for(var k=0;k<3;k++) g3.push(monsterSma_TreFaktorer());
-  return {
-    titel:'Multiplikation med små tal',
-    intro:'Räkna ut talen. När du är klar, tryck på Kontrollera.',
-    grupper:[
-      {rubrik:'Beräkna', rader: g1},
-      {rubrik:'Beräkna', rader: g2},
-      {rubrik:'Beräkna', rader: g3}
-    ]
-  };
-}
-
-// ============================================================
-// Mellanleds-blad (Stora och små tal)
-// ============================================================
-function monsterStorasma_Mellan(){
-  // typ: tal i tiopotens · decimal med 1 värde-siffra
-  // ex: 60 · 0,3 = 6 · 3 = 18 ; 7000 · 0,3 = 7 · 3 = 2100
-  var basA = gRand(2, 9);
-  var nollor = gPick([1, 2, 3, 4]); // 10, 100, 1000, 10000
-  var stort = basA * Math.pow(10, nollor);
-  var basB = gRand(2, 9);
-  var decNollor = gPick([1, 2, 3]); // 0,X / 0,0X / 0,00X
-  var litet = basB * Math.pow(10, -decNollor);
-  litet = Math.round(litet * 1e6) / 1e6;
-  var mellan = basA + '·' + basB; // mellanled utan komma
-  var svar = Math.round(stort * litet * 1e6) / 1e6;
-  // slumpa ordningen — stort först eller decimaltal först
-  if(Math.random() < 0.5){
-    return {typ:'mellan', vansterText: gNum(stort) + ' · ' + gNum(litet) + ' =',
-            mellan: mellan, svar: svar};
-  } else {
-    var mellanFlipp = basB + '·' + basA;
-    return {typ:'mellan', vansterText: gNum(litet) + ' · ' + gNum(stort) + ' =',
-            mellan: mellanFlipp, svar: svar};
-  }
-}
-function generera_BLAD_STORASMA(variant){
-  // variant A och B blir nu samma – samma mönster i båda gruppen
-  var g1 = []; for(var i=0;i<4;i++) g1.push(monsterStorasma_Mellan());
-  var g2 = []; for(var j=0;j<3;j++) g2.push(monsterStorasma_Mellan());
-  return {
-    titel:'Multiplikation med stora och små tal',
-    intro:'Skriv först ett mellanled (utan kommatecken) och sedan svaret. Exemplet visar hur det ser ut.',
-    exempel:'<strong>Exempel:</strong> 60 · 0,3 = 6 · 3 = 18.  '
-      + 'Knepet: flytta kommat ur 0,3 så det blir 3, och kompensera genom att flytta ett nolla i 60. Räkna sedan 6 · 3 = 18.',
-    grupper:[
-      {rubrik:'Beräkna med mellanled', rader: g1},
-      {rubrik:'Beräkna med mellanled', rader: g2}
     ]
   };
 }
@@ -375,99 +226,6 @@ var GRUND_BLAD_TIOPOTENSER = {
   ]
 };
 
-var GRUND_BLAD_STORA = {
-  titel:'Multiplikation med stora tal',
-  intro:'Räkna ut talen. När du är klar, tryck på Kontrollera.',
-  grupper:[
-    {rubrik:'Beräkna', rader:[
-      {typ:'enkel', vansterText:'800 · 6 =',     svar:4800},
-      {typ:'enkel', vansterText:'23 · 2000 =',   svar:46000},
-      {typ:'enkel', vansterText:'700 · 800 =',   svar:560000},
-      {typ:'enkel', vansterText:'220 · 5000 =',  svar:1100000}
-    ]},
-    {rubrik:'Beräkna', rader:[
-      {typ:'enkel', vansterText:'6000 · 900 =',    svar:5400000},
-      {typ:'enkel', vansterText:'4,5 · 20 000 =',  svar:90000},
-      {typ:'enkel', vansterText:'3000 · 7,2 =',    svar:21600}
-    ]},
-    {rubrik:'Beräkna – vilket tal saknas?', rader:[
-      {typ:'lucka', text:'200 · __ = 60 000',       svar:300},
-      {typ:'lucka', text:'__ · 5000 = 150 000',     svar:30},
-      {typ:'lucka', text:'4 000 000 = 800 · __',    svar:5000}
-    ]}
-  ]
-};
-
-var GRUND_BLAD_SMA = {
-  titel:'Multiplikation med små tal',
-  intro:'Räkna ut talen. När du är klar, tryck på Kontrollera.',
-  grupper:[
-    {rubrik:'Beräkna', rader:[
-      {typ:'enkel', vansterText:'0,5 · 12 =',  svar:6},
-      {typ:'enkel', vansterText:'0,1 · 24 =',  svar:2.4},
-      {typ:'enkel', vansterText:'0,5 · 36 =',  svar:18},
-      {typ:'enkel', vansterText:'0,1 · 72 =',  svar:7.2},
-      {typ:'enkel', vansterText:'0,5 · 17 =',  svar:8.5}
-    ]},
-    {rubrik:'Beräkna', rader:[
-      {typ:'enkel', vansterText:'0,2 · 0,7 =',   svar:0.14},
-      {typ:'enkel', vansterText:'0,3 · 0,4 =',   svar:0.12},
-      {typ:'enkel', vansterText:'0,4 · 0,02 =',  svar:0.008},
-      {typ:'enkel', vansterText:'6 · 0,007 =',   svar:0.042}
-    ]},
-    {rubrik:'Beräkna', rader:[
-      {typ:'enkel', vansterText:'0,3 · 2 · 0,6 =',  svar:0.36},
-      {typ:'enkel', vansterText:'7 · 0,4 · 0,2 =',  svar:0.56},
-      {typ:'enkel', vansterText:'0,3 · 0,5 · 0,4 =', svar:0.06}
-    ]}
-  ]
-};
-
-var GRUND_BLAD_STORASMA = {
-  titel:'Multiplikation med stora och små tal',
-  intro:'Skriv först ett mellanled (utan kommatecken) och sedan svaret. Exemplet visar hur det ser ut.',
-  exempel:'<strong>Exempel:</strong> 60 · 0,3 = 6 · 3 = 18.  '
-    + 'Knepet: flytta kommat ur 0,3 så det blir 3, och kompensera genom att flytta ett nolla i 60. Räkna sedan 6 · 3 = 18.',
-  grupper:[
-    {rubrik:'Beräkna med mellanled', rader:[
-      {typ:'mellan', vansterText:'60 · 0,3 =',    mellan:'6·3',     svar:18},
-      {typ:'mellan', vansterText:'300 · 0,02 =',  mellan:'3·2',     svar:6},
-      {typ:'mellan', vansterText:'500 · 0,07 =',  mellan:'5·7',     svar:35},
-      {typ:'mellan', vansterText:'7000 · 0,3 =',  mellan:'7·3',     svar:2100}
-    ]},
-    {rubrik:'Beräkna med mellanled', rader:[
-      {typ:'mellan', vansterText:'11 000 · 0,07 =',    mellan:'11·7',  svar:770},
-      {typ:'mellan', vansterText:'9 000 000 · 0,006 =', mellan:'9·6',  svar:54000},
-      {typ:'mellan', vansterText:'17 000 · 0,02 =',    mellan:'17·2',  svar:340}
-    ]}
-  ]
-};
-
-var GRUND_BLAD_PROBLEM = {
-  titel:'Problemuppgifter',
-  intro:'Läs uppgiften, skriv din uträkning i rutan, och fyll sedan i svaret med rätt enhet. När du är klar, tryck på Kontrollera.',
-  grupper:[
-    {rubrik:'Lös problemet', rader:[
-      {typ:'problem',
-       fraga:'Hur många sekunder är 200 minuter? <em>Svara i sekunder (s).</em>',
-       svar:12000, enhet:'s'},
-      {typ:'problem',
-       fraga:'Ett kilo potatis kostar 15,95 kr. På en skola gör man av med 30 kg potatis under en vecka. '
-         + 'Hur mycket betalar man för potatisen under 10 veckor? <em>Svara i kronor (kr).</em>',
-       svar:4785, enhet:'kr'},
-      {typ:'problem',
-       fraga:'Ett rockband har gjort en hit. Deras låt har spelats 800 miljoner gånger. '
-         + 'Bandet tjänar 0,06 kr per gång som låten spelats. '
-         + 'Hur mycket pengar tjänar bandet på låten? <em>Svara i kronor (kr).</em>',
-       svar:48000000, enhet:'kr'},
-      {typ:'problem',
-       fraga:'Per gillar att springa. Han springer med en steglängd på 129 cm. '
-         + 'Han springer ett löppass med 8000 steg. Hur långt springer han? '
-         + '<em>Svara i meter (m).</em>',
-       svar:10320, enhet:'m'}
-    ]}
-  ]
-};
 
 // ============================================================
 // ORKESTRERING – vilket blad ska visas?
@@ -633,10 +391,7 @@ function byggSheet(sheetId, variant, kanVaraGrundblad){
       blad.kanGenerera = true;
       blad.genId = sheetId;
     }
-  } else {
-    // Problembladet – inget genererat ännu, kör grundet rakt av
-    blad = GRUND_BLAD_PROBLEM;
-  }
+  } else return;
   bygg_blad(rotEl, blad);
 }
 

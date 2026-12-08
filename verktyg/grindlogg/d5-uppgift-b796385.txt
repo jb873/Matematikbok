@@ -1,0 +1,26 @@
+UPPGIFT-GRIND — K-A bokstav · K-A egen rad · K-B beräkna-kedjan · K-C två rutor
+
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=mult&blad=1A (8 uppgifter)
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=mult&blad=1B (8 uppgifter)
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=mult&blad=2A (8 uppgifter)
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=mult&blad=2B (8 uppgifter)
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=mult&blad=3A (12 uppgifter)
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=mult&blad=3B (12 uppgifter)
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=mult&blad=4A (12 uppgifter)
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=mult&blad=4B (12 uppgifter)
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=div&blad=1A (8 uppgifter)
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=div&blad=1B (8 uppgifter)
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=div&blad=2A (8 uppgifter)
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=div&blad=2B (8 uppgifter)
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=div&blad=3A (12 uppgifter)
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=div&blad=3B (12 uppgifter)
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=div&blad=4A (14 uppgifter)
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=div&blad=4B (14 uppgifter)
+✓ ak7/k1/d5-tiopotenser/uppgift.html?test=mult-test1 (8 uppgifter)
+✓ ak7/k1/d5-tiopotenser/uppgift.html?test=div-test1 (8 uppgifter)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 2 anmälda mätvärden blev verkliga värden
+
+✓ UPPGIFT-GRIND GRÖN · 19 sidor, 180 uppgifter

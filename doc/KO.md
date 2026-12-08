@@ -21,7 +21,8 @@ Varje punkt säger vad som brister, var det mättes och när.
   sidor per brott (k1 d1:s uppgiftssida tillkom; `verktyg/grindlogg/sidlist-f7639eb.txt`). 2026-12-08 (svar punkt 5): samma 13. Kontroll-
   svepet når nu uppgiftssidorna i nytt format; utanför det står 10 (k3 d5:s uppgiftssida, som ritas med ProbBlad, och nio
   avsnitts- och momentsidor i k4 och ak8/k3 utan blad). Övriga verktyg: 23 sidor per brott, mätt med k1 d5:s nya sidor
-  på disk (`verktyg/grindlogg/sidlist-be0e819.txt`).
+  på disk (`verktyg/grindlogg/sidlist-be0e819.txt`). 2026-12-08 (k1 d5): samma 13, samma sidor; `blad-k1-d5.js` står
+  bland motorfilerna som ingen sida laddar, som d1–d4:s gamla filer (`verktyg/grindlogg/sidlist-b796385.txt`).
 
 - [ ] **Kontrollera ger bort facit i valrutan (2026-12-08, kontroll-svepet, svar punkt 5).** När svepet nådde
   uppgiftssidorna i nytt format och lärde sig bladkärnans valruta (`.valruta-grid`) blev det rött: 721 obesvarade
@@ -31,7 +32,8 @@ Varje punkt säger vad som brister, var det mättes och när.
   berörs inte (typvalet rättas vid klicket). Regeln säger att facit bara visas för det eleven svarat på (filhuvudet i
   `verktyg/kontroll-svep.js`, order 2026-09-30), och teckenrutan följer den redan ("ingen vald knapp = obesvarad").
   **Förslag:** visa de rätta alternativen bara i en valruta där eleven valt något, som teckenrutan. Det ändrar alla
-  sidor ovan och är inte gjort. Fråga till Joachim: ska det byggas? Svepet i övrigt: 16 på k2 d3 och nians 4, båda
+  sidor ovan och är inte gjort. Samma sak gäller k1 d5 (flerval, sant/falskt och para ihop, 2026-12-08). Fråga till
+  Joachim: ska det byggas? Svepet i övrigt: 16 på k2 d3 och nians 4, båda
   kända (`verktyg/grindlogg/kontroll-be0e819.txt`; `--sabba grid` fäller).
 
 - [ ] **Nämnar- och flerruts-grinden mäter inte sidorna i nytt format.** Sidorna står i grindarnas lista men ger noll
@@ -39,7 +41,10 @@ Varje punkt säger vad som brister, var det mättes och när.
   104 svarsenheter: raderna är dolda tills typvalet är gjort, och proben gör inga typval (flerruts: 4 rader utan status).
   Grindarna är röda på de sidorna; proben behöver lära sig typvalet. 2026-12-08: samma lucka på åttans blandade blad
   (`ak8/k3/d3-miniraknare/uppgift.html`, punkt 6): 12 av 74, de 12 synliga är bladets 12 typval
-  (`verktyg/grindlogg/namnare-be0e819.txt`).
+  (`verktyg/grindlogg/namnare-be0e819.txt`). 2026-12-08 (k1 d5): grinden mäter bara uppgiftssidans första blad
+  (Multiplikation Blad 1A, 14/14; B-bladet "onåbart"), inte `?moment=&blad=` eller testen; flerruts provar 0 rader.
+  Kontroll-svepet och loggningsgrinden når alla 18 blad (`verktyg/grindlogg/d5-*-b796385.txt`). Förslag: låt
+  grindarna gå över `verktyg/uppgiftssidor.js` som kontroll-svepet. Inte gjort utan order.
 
 - [ ] **Koppling-grinden är röd med 1 brott: `alg-forenkla-parentes:problem` (k3 d3).** visning.formagaKey
   «problemlosning» ≠ id-suffix «problem», så kortet i navet öppnar ingen drill. Samma brott på HEAD d559c02, före
@@ -186,7 +191,8 @@ Varje punkt säger vad som brister, var det mättes och när.
   göra och en ny fil läggs i Hämtade filer (KONVENTIONER §4). Låset är inte ändrat. Bland dem 10 nya mallar från samlingssidan: `repprov-samling.js`:
   Repetition, ← Kapitel {n}, Starta, Fortsätt, Resultat, "Kan göras igen {tid}" och sidans ram (Matematikbok,
   Årskurs {n}, Kapitel {n}, Åk {n}, Digitalt läromedel i matematik); `kapitel-lista.js`: Repetition; provets data:
-  Taluppfattning. Elevtext-låset står på 1 711 nya mallar.
+  Taluppfattning. Elevtext-låset står på 1 711 nya mallar. 2026-12-08, efter k1 d4 och d5 i nytt format: 2 504 nya
+  och 160 borttagna (d5:s blad, test och banker väntar på godkännande som de andra).
 
 ## Kapitel 1 åk 7 i nytt format (Joachim 2026-12-06)
 
@@ -207,6 +213,10 @@ Varje punkt säger vad som brister, var det mättes och när.
   **d4: stängt 2026-12-08** (nattens order punkt 5): Moment 1 Bråkform och decimalform och Moment 2 Tiondelar och
   hundradelar med Blad 1–4 i A och B ur `doc/innehall/k1-d4-brak-decimal.md` (`blad-k1-d4-moment.js`). Grundbladet
   delat på Blad 1A (nivå 1) och 2A (nivå 2). `blad-k1d4.js` laddas inte längre av sidorna och står kvar.
+  **d5: stängt 2026-12-08** (order k1 d5): Moment 1 Multiplikation med 10, 100 och 1000 och Moment 2 Division med
+  10, 100 och 1000 med Blad 1–4 i A och B och Test 1 per moment ur `doc/innehall/k1-d5-tiopotenser.md`
+  (`blad-k1-d5-moment.js`). Divisionsgrundbladets grupp 4 på Blad 4A. `blad-k1-d5.js` laddas inte längre av sidorna;
+  kopiorna av d6:s blad och de oanvända generatorerna är borttagna ur den, och den står kvar som de andra.
 - [ ] **B3: d2 Addition och d8 Avrundning och Överslag flyttas sist**, först när deras blad är skrivna (inget fryses
   ur en generator). Den gamla sidan gäller för dem tills dess. **d2: stängt 2026-12-07** (nattens order punkt 3): de
   genererade bladen är ersatta av skrivna blad, Moment 1–4 (Addition och subtraktion, Multiplikation, Division,
@@ -223,7 +233,8 @@ Varje punkt säger vad som brister, var det mättes och när.
   filens talregler); de andra 36 löven öppnar generatordrillen som förut (trädet byggs ur taxonomins `visning`).
   **d4: stängt 2026-12-08** (nattens order punkt 5): alla fyra löven (`bd-vaxla:rakna`, `bd-tillbrak:rakna`,
   `bd-hundra:rakna`, `bd-forlang:rakna`) har bank (`blad-k1-d4-metod.js`, källan `k1d4`, 8 uppgifter och nya tal
-  efter filens talregler).
+  efter filens talregler). **d5: stängt 2026-12-08** (order k1 d5): `mult-rakna:pow10` och `div-rakna:pow10` har
+  bank (`blad-k1-d5-metod.js`, källan `k1d5`, 8 uppgifter var och nya tal efter filens talregler).
 - [x] **d4 flyttad till bladkärnan b (Joachim 2026-12-08, svar på morgonrapporten punkt 2).** Stängd här. Två nya
   former i formkedjan, byggda av de befintliga rutorna: blandad form (`{form:'blandad', svar:'1 3/4'}`, heltalsruta +
   bråk i enklaste form) och bråk med given nämnare (`{form:'taljare', namnare:100, svar:15}`); regeln står i
@@ -244,6 +255,12 @@ Varje punkt säger vad som brister, var det mättes och när.
   och den äldre bråkkärnan `blad-karna.js` (åttans nio sidor i `ak8/k1/` och `ak7-k2-ram.html`) har var sin rad
   `value === data-enhet`. Ordern sa "i kärnan", och den äldre bråkkärnan rörs inte (punkt 2), så de är inte
   ändrade. Fråga till Joachim: ska regeln också gälla där (en rad per fil, samma tabell som kärnan b)?
+- [ ] **d5: Division har ingen föreläsning.** Momentsidan visar "Föreläsningar — Kommer senare" för Division med 10,
+  100 och 1000 (ordern); Multiplikation visar filmen. Filmen läggs in i `js/data/forelasningar.js` när den finns.
+- [ ] **d5: den långa enheten "kartonger"** (Division Blad 3A uppgift 6) fick inte plats i enhetsrutan (90 px, sju
+  bokstäver). Bladkärnan b ger nu en enhetsruta med längre enhet än sju bokstäver en bredd efter enheten; alla andra
+  rutor är som förut, och ingen annan sida i kärnan b har en så lång enhet (2026-12-08). Inget att göra om Joachim
+  inte vill ha det på annat sätt.
 - [ ] **d4: teorikortet** (tallinjen med bråk och decimaltal på den gamla sidan) visas inte längre. Momentsidan länkar
   procentens stöddokument "Byta form" som första rad under Uppgifter i båda momenten (ordern: inget nytt
   stöddokument); Tillbaka leder till d4.

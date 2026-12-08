@@ -1597,7 +1597,10 @@ function bladHTML(blad){
            hissen nu?" → −2) — ingen enhetsruta. Alla andra lästal som förut. */
         if(rad.enhet !== ''){
         html += '<span class="prob-label">Enhet:</span>';   // namnet står FRAMFÖR rutan, inte i den
-        html += '<input class="ovn-in enhet" data-enhet="' + rad.enhet + '" '
+        /* LÅNG ENHET (k1 d5 2026-12-08, "kartonger"): rutan är 90px (kanonen) och rymmer sju bokstäver. En längre
+           enhet får en ruta som rymmer den; alla andra rutor är som förut (ingen stil). */
+        var _ebr = String(rad.enhet).length > 7 ? ' style="width:calc(' + String(rad.enhet).length + 'ch + 24px)"' : '';
+        html += '<input class="ovn-in enhet" data-enhet="' + rad.enhet + '"' + _ebr + ' '
           + 'inputmode="text" autocomplete="off">';
         }
         html += '</div>';

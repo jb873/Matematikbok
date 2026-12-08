@@ -1,0 +1,21 @@
+SMALRUTE-SVEP — måttet ska vara ett golv, inte ett tak · mätt vid 1366x768 och 1536x864
+
+✓ bred                     ryms         css 160 px · tom 160 px · 10 provade
+     1366x768: "3 · 4 · 1000" 160 -> 160 px (css 160)
+     1536x864: "3 · 4 · 1000" 160 -> 160 px (css 160)
+     1366x768: "2 · 7 · 1000" 160 -> 160 px (css 160)
+✓ enhet                    ryms         css  90 px · tom  90 px · 36 provade
+     1366x768: "1234" 90 -> 90 px (css 90)
+     1536x864: "1234" 90 -> 90 px (css 90)
+     1366x768: "1234" 90 -> 90 px (css 90)
+✓ lucka                    krymper 4    css  80 px · tom  80 px · 50 provade
+     1366x768: "1234" 80 -> 80 px (css 80)
+     1536x864: "1234" 80 -> 80 px (css 80)
+     1366x768: "1234" 80 -> 80 px (css 80)
+     krymper på: ak7/k1/d5-tiopotenser/uppgift.html?moment=div&blad=4A
+✓ ovn-in                   växer        css  90 px · tom  90 px · 220 provade
+     1366x768: "1234" 90 -> 90 px (css 90)
+     1536x864: "1234" 90 -> 90 px (css 90)
+     1366x768: "600 / 3" 90 -> 90 px (css 90)
+
+✓ SMALRUTE-SVEP GRÖNT · 4 ruttyper på 11 sidor

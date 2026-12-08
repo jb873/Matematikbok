@@ -1,0 +1,8 @@
+FLERRUTS-GRIND — sista rutan rätt, övriga fel: raden får inte bli ✓; tallinje/talföljd/hopp visar status per ruta
+
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt (1 undantagna med prövat skäl)
+      undantagen: ak7/k1/d5-tiopotenser/index.html — inga rutor på momentsidan
+
+✓ FLERRUTS-GRIND GRÖN · 0 rader provade

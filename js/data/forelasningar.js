@@ -48,6 +48,9 @@
     'ak7-k1-d3': [],
     // k1 Del 4 Bråkform och decimalform (nattens order punkt 5, 2026-12-07): inga filmer i dag.
     'ak7-k1-d4': [],
+    // k1 Del 5 Multiplikation och division med 10, 100 och 1000 (Joachim 2026-12-08): den gamla sidans film, under
+    // momentet Multiplikation. Division har ingen film ("Kommer senare" på momentsidan).
+    'ak7-k1-d5': [ { id: 'EDaUvrAVXy4', titel: 'Multiplikation med 10, 100 och 1000' } ],
     'ak7-k3-d1': [],
     'ak7-k3-d3': [],
     'ak7-k3-d4': [],
