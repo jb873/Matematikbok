@@ -18,12 +18,28 @@ Varje punkt säger vad som brister, var det mättes och när.
   inte tog med `ak8/k3/` (nu som sjuans k4, se nästa punkt). 2026-12-05 (senare): samma 13, nu 16 sidor per brott (moment 1
   Grundläggande färdigheter laddar metodträningens motorfiler och räknas som bladsida). 2026-12-05 (repetitionsprovet):
   samma 13, 57 bladsidor; provsidan är en bladsida och mäts av alla verktyg, utan undantag. 2026-12-07: samma 13, nu 18
-  sidor per brott (k1 d1:s uppgiftssida tillkom; `verktyg/grindlogg/sidlist-f7639eb.txt`).
+  sidor per brott (k1 d1:s uppgiftssida tillkom; `verktyg/grindlogg/sidlist-f7639eb.txt`). 2026-12-08 (svar punkt 5): samma 13. Kontroll-
+  svepet når nu uppgiftssidorna i nytt format; utanför det står 10 (k3 d5:s uppgiftssida, som ritas med ProbBlad, och nio
+  avsnitts- och momentsidor i k4 och ak8/k3 utan blad). Övriga verktyg: 23 sidor per brott, mätt med k1 d5:s nya sidor
+  på disk (`verktyg/grindlogg/sidlist-be0e819.txt`).
+
+- [ ] **Kontrollera ger bort facit i valrutan (2026-12-08, kontroll-svepet, svar punkt 5).** När svepet nådde
+  uppgiftssidorna i nytt format och lärde sig bladkärnans valruta (`.valruta-grid`) blev det rött: 721 obesvarade
+  valrutor fick sina rätta alternativ gröna vid Kontrollera, innan eleven valt något, på 156 blad: k1 d1, d2, d3,
+  d6, d8, k3 d1, d2, d3, k4 d1, d2, d3, åttans k2 d1 och d3 och ak8/k3 d2 (flerval, sant/falskt, para ihop). Orsaken
+  står i `blad-karna-b.js` (rättningen av valrutorna): "visa de rätta även om ej valda". Typvalet och "Välja metod"
+  berörs inte (typvalet rättas vid klicket). Regeln säger att facit bara visas för det eleven svarat på (filhuvudet i
+  `verktyg/kontroll-svep.js`, order 2026-09-30), och teckenrutan följer den redan ("ingen vald knapp = obesvarad").
+  **Förslag:** visa de rätta alternativen bara i en valruta där eleven valt något, som teckenrutan. Det ändrar alla
+  sidor ovan och är inte gjort. Fråga till Joachim: ska det byggas? Svepet i övrigt: 16 på k2 d3 och nians 4, båda
+  kända (`verktyg/grindlogg/kontroll-be0e819.txt`; `--sabba grid` fäller).
 
 - [ ] **Nämnar- och flerruts-grinden mäter inte sidorna i nytt format.** Sidorna står i grindarnas lista men ger noll
   mätpunkter (`ak7/k4/andelen`, mätt 2026-12-05), och på `ak8/k3/d2-repetition/uppgift.html` räknar nämnar-grinden 12 av
   104 svarsenheter: raderna är dolda tills typvalet är gjort, och proben gör inga typval (flerruts: 4 rader utan status).
-  Grindarna är röda på de sidorna; proben behöver lära sig typvalet.
+  Grindarna är röda på de sidorna; proben behöver lära sig typvalet. 2026-12-08: samma lucka på åttans blandade blad
+  (`ak8/k3/d3-miniraknare/uppgift.html`, punkt 6): 12 av 74, de 12 synliga är bladets 12 typval
+  (`verktyg/grindlogg/namnare-be0e819.txt`).
 
 - [ ] **Koppling-grinden är röd med 1 brott: `alg-forenkla-parentes:problem` (k3 d3).** visning.formagaKey
   «problemlosning» ≠ id-suffix «problem», så kortet i navet öppnar ingen drill. Samma brott på HEAD d559c02, före
@@ -67,14 +83,20 @@ Varje punkt säger vad som brister, var det mättes och när.
 - [ ] **Grindkedjan efter grindluckorna (nattens order punkt 1, mätt på c1ed1f4 2026-12-07/08, en grind i taget,
   `verktyg/grindlogg/*-c1ed1f4.txt`).** Gröna: navram-beteende, figur. Röda, inget undersökt eller ändrat (ingen order):
   - kontroll-svep 20: 16 på `ak7/k2/d3-forlanga-forkorta` (luckan i svepet, punkten under Äldre kö) och nians 4 kända.
-    Svepet läser bara `Sidor.blad()`, så uppgiftssidorna i nytt format (k1 d1–d4, k3, k4, ak8/k3) mäts inte där (se
-    sidlist-grinden ovan).
+    ~~Svepet läser bara `Sidor.blad()`, så uppgiftssidorna i nytt format mäts inte där.~~ **Rättat 2026-12-08 (svar
+    punkt 5):** svepet mäter varje moment, blad och variant på uppgiftssidorna i nytt format (301 adresser på 12 sidor,
+    `verktyg/uppgiftssidor.js`), se punkten "Kontrollera ger bort facit i valrutan" nedan.
   - flerruts 104: rader som räknas men inte provas, på `ak8/k1/*` (addsub-brak, div-brak, grundpotenser, potenser,
     negativa-tal, rakna-med-brak, tiopotenser), `ak7/k4/d1-procent/uppgift.html` (Procent och byta form) och
     `ak8/k3/d2-repetition/uppgift.html` (typvalet, punkten "Nämnar- och flerruts-grinden" ovan).
   - nämnare 6: d2-repetition 12/104 (typvalet, samma punkt), `ak7/k1/d8-avrundning` "Avrunda miniräknarens svar"
     53/60 och 52/60 ("allt fyllt ur data men 53 av 60"), och en ny V14-nolla: `ak7/k3/d5-problemlosning-nyformat/uppgift.html`
-    gav noll mätpunkter utan skäl.
+    gav noll mätpunkter utan skäl. **Utrett 2026-12-08 (svar punkt 5): grindens lucka, inte sidans.** Sidan ritar sina
+    blad med ProbBlad och ProbBlad2 (`.prob-kort`), inte med bladkärnans `.ovn-sheet`; nämnar-grindens prob för sjuan
+    letar bara `.ovn-sheet` och hittar inget. Proben som kan `.prob-kort` (`PROBE_D5`) mätte den gamla d5-sidan och
+    används inte sedan den sidan lämnade grindarna. Sidan själv: Kontrollera finns, "Du har löst 0 av 6 uppgifter" och
+    6 synliga svarsytor på Följa instruktion 1A. Fråga till Joachim: ska `PROBE_D5` lära sig sidans adresser
+    (`?typ=…&blad=A|B`, testen och de blandade bladen)? Sidan står också utanför kontroll-svepet (ingen MOMENTEN-karta).
   - ~~loggning 36, alla på `ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html` (moment parenteser)~~ **Utrett och
     rättat 2026-12-08 (Joachims svar punkt 1): felet låg i proben, inte i rättningen.** Mellanledet utan parentes
     (`data-parentesmellan`) har inget eget facit, så proben skrev "undefined" i det. Rättningen är riktig: tomt
@@ -241,17 +263,20 @@ Varje punkt säger vad som brister, var det mättes och när.
   slag som i punkten "Smalruta-svepet, d2" nedan (0,1 px). Min mätning av Prioriteringsregeln 2A, Addition och
   subtraktion 1A och Division 4A (textbredd mot inre bredd) hittar ingen ruta i glappet, så rutan är inte utpekad.
   Röda i övrigt: de tre punkterna nedan.
-- [ ] **Nämnar-grinden räknar inte bladkärnans teckenruta** (`.ovn-tecken`). d3 Blad 1A: nämnaren 30 > 27 synliga
-  enheter (26 rutor + 1 rutnät; de tre "Sätt in < eller >" saknas i grindens räkning). Grindens lucka, inte sidans.
-- [ ] **Loggningsgrindens prob kan inte fylla den äldre bråkkärnans bråksvar** (d4, 48 brott: `bd-tillbrak` och
+- [x] **Nämnar-grinden räknar inte bladkärnans teckenruta.** Stängd 2026-12-08 (svar punkt 5): grinden räknar varje
+  synlig teckenruta som en svarsenhet och fyller den med rätt tecken. d3 Blad 1A: 30/30, synliga 30 (varav 3
+  teckenrutor). Hela grinden: 246 blad, röd 9, alla kända (`verktyg/grindlogg/namnare-be0e819.txt`).
+- [x] **Loggningsgrindens prob kan inte fylla den äldre bråkkärnans bråksvar** (d4, 48 brott: `bd-tillbrak` och
   `bd-vaxla` får "fel" i stället för "rätt"). Bråkkärnans rutor har facit på raden (`data-hel`, `data-t`, `data-n`),
   inte i rutan, så proben skriver "undefined". Röken i punkt 5 fyllde ur raden: alla rätt, loggade rutor = nya försök.
   Grindens lucka; proben behöver lära sig bråkkärnans rader.
   **Efter flytten (2026-12-08):** d4 står på bladkärnan b, och loggningsproben fyller dess bråk: d4 16 sidor, 172 försök,
-  0 brott. Stängs i punkt 5 efter svepet över alla sidor.
-- [ ] **Smalruta-svepet på d4: 112** (`brak-cell` .brak-t/.brak-n 34 px, .brak-hel 32 px, provat med "1234"). Ärvt:
+  0 brott. **Stängd 2026-12-08 (svar punkt 5):** alla uppgiftssidor i nytt format och kapitel 4:s drillar, 329 sidor,
+  7 467 försök, 0 brott (`verktyg/grindlogg/loggning-be0e819.txt`).
+- [x] **Smalruta-svepet på d4: 112** (`brak-cell` .brak-t/.brak-n 34 px, .brak-hel 32 px, provat med "1234"). Ärvt:
   samma rutor klippte på den gamla d4-sidan i kedjans mätning (c1ed1f4). d4:s facit har högst tre siffror i nämnaren
-  (600), två i täljaren och en i heltalsdelen.
+  (600), två i täljaren och en i heltalsdelen. **Stängd 2026-12-08 (svar punkt 5): omätt efter flytten till bladkärnan b:
+  0.** Fem ruttyper på 9 sidor, alla 90 px (lucka 80 px) och ryms (`verktyg/grindlogg/d4-smalruta-be0e819.txt`).
 - [ ] **`mult-begrepp:metod` "Faktorträd"** har inget delkapitel och gör samma sak som `primtal:metod`; ingen bank.
   Innehållschattens förslag (2026-12-07): dölj lövet. Lövet står inte i d1:s träd. Fråga till Joachim: dölja det i
   kartan och kunskapsläget?

@@ -266,6 +266,16 @@ const PROBE7 = `(function(){
       if(!ord.length || !alt.length){ b.ejTackta++; return; }
       ord.forEach(function(i){ if(alt[Number(i)]) alt[Number(i)].click(); });
     });
+    /* TECKENRUTAN (bladkärnan b, "Sätt in < eller >"): varje ruta är EN svarsenhet utan .ovn-in — kärnan
+       räknar den som en valruta. Utan den här raden räknades den inte alls: d3 Blad 1A nämnaren 30 mot 27
+       synliga (Joachim 2026-12-08, punkt 5). Grinden klickar knappen vars data-val är rutans data-ratt. */
+    var tecken = Array.from(root.querySelectorAll('.ovn-tecken'));
+    b.tecken = tecken.filter(synlig).length;
+    tecken.forEach(function(slot){
+      if(!synlig(slot)){ b.doldIn++; return; }
+      var r = dec(slot.dataset.ratt || ''), bt = Array.from(slot.querySelectorAll('.ak8-chip')).filter(function(c){ return c.dataset.val === r; })[0];
+      if(bt){ if(!bt.classList.contains('sel')) bt.click(); } else b.ejTackta++;
+    });
     /* UPPSTÄLLNINGAR (radtyp 'uppstallning', order 2026-10-07): uppställningen är EN svarsenhet i
        nämnaren, och varje svarsruta i den fylls ur sitt facit — data-expect, som ytan själv rättar
        mot. Rutorna bär inte .ovn-in, så utan det här räknades raden inte alls: nämnaren 26 mot 18
@@ -497,13 +507,13 @@ SIDOR7.forEach(sida => {
     // Enhet = en SYNLIG ifyllbar ruta, eller en svarsenhet UTAN ruta (knapprad, select, valgrid).
     // Rader som består av rutor räknas alltså via sina rutor — modulerna räknar olika (d5/d6 räknar varje
     // stegruta), och invarianten är att nämnaren aldrig får vara STÖRRE än det eleven kan fylla i.
-    var enheter = b.synligIn + b.synligGrid + (b.valRader || 0) + (b.paraSelar || 0) + (b.oppna || 0) + (b.uppst || 0) + (b.formKedjor || 0);
-    if(b.namnare > enheter) brott.push('NÄMNAREN ' + b.namnare + ' > synliga svarsenheter ' + enheter + ' (rutor ' + b.synligIn + ' + grids ' + b.synligGrid + ' + knapprader ' + (b.valRader || 0) + ' + val ' + (b.paraSelar || 0) + ' + uppställningar ' + (b.uppst || 0) + ' + formkedjor ' + (b.formKedjor || 0) + ')');
+    var enheter = b.synligIn + b.synligGrid + (b.valRader || 0) + (b.paraSelar || 0) + (b.oppna || 0) + (b.uppst || 0) + (b.formKedjor || 0) + (b.tecken || 0);
+    if(b.namnare > enheter) brott.push('NÄMNAREN ' + b.namnare + ' > synliga svarsenheter ' + enheter + ' (rutor ' + b.synligIn + ' + grids ' + b.synligGrid + ' + knapprader ' + (b.valRader || 0) + ' + val ' + (b.paraSelar || 0) + ' + uppställningar ' + (b.uppst || 0) + ' + formkedjor ' + (b.formKedjor || 0) + ' + teckenrutor ' + (b.tecken || 0) + ')');
     if(b.doldIn || b.doldGrid) brott.push('DOLDA i visat blad: rutor ' + b.doldIn + ', grids ' + b.doldGrid);
     if(!b.ejTackta && b.namnare > 0 && b.ratt !== b.namnare) brott.push('allt fyllt ur data men ' + b.ratt + ' av ' + b.namnare);
     fel += brott.length;
     MP.varde(sida, b.blad, { ratt: b.ratt, namnare: b.namnare });
-    console.log((brott.length ? '✗ ' : '✓ ') + sida.replace(/\/index\.html$/, '') + ' · ' + b.blad + ': ' + b.ratt + '/' + b.namnare + ' · synliga ' + (b.synligIn + b.synligGrid + (b.valRader || 0) + (b.paraSelar || 0) + (b.uppst || 0) + (b.formKedjor || 0)) + (b.uppst ? ' (varav ' + b.uppst + ' uppställningar)' : '') + (b.formKedjor ? ' (varav ' + b.formKedjor + ' formkedjor)' : '') + (b.ejTackta ? ' · ej täckta ' + b.ejTackta : '') + (b.namnare === 0 ? ' · TOMT BLAD' : '') + (brott.length ? '\n     ' + brott.join('\n     ') : ''));
+    console.log((brott.length ? '✗ ' : '✓ ') + sida.replace(/\/index\.html$/, '') + ' · ' + b.blad + ': ' + b.ratt + '/' + b.namnare + ' · synliga ' + (b.synligIn + b.synligGrid + (b.valRader || 0) + (b.paraSelar || 0) + (b.uppst || 0) + (b.formKedjor || 0) + (b.tecken || 0)) + (b.tecken ? ' (varav ' + b.tecken + ' teckenrutor)' : '') + (b.uppst ? ' (varav ' + b.uppst + ' uppställningar)' : '') + (b.formKedjor ? ' (varav ' + b.formKedjor + ' formkedjor)' : '') + (b.ejTackta ? ' · ej täckta ' + b.ejTackta : '') + (b.namnare === 0 ? ' · TOMT BLAD' : '') + (brott.length ? '\n     ' + brott.join('\n     ') : ''));
   });
 });
 SIDOR_RP.forEach(sida => {

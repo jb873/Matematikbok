@@ -1,0 +1,25 @@
+# Mätt 2026-12-08 på be0e819 + punkt 5:s grindändringar (namnare-grind.js teckenrutor, kontroll-svep.js uppgiftssidorna i nytt format och valruta-grid). Svar på morgonrapporten punkt 5.
+SMALRUTE-SVEP — måttet ska vara ett golv, inte ett tak · mätt vid 1366x768 och 1536x864
+
+✓ brak-cell                ryms         css  90 px · tom  90 px · 142 provade
+     1366x768: "1234" 90 -> 90 px (css 90)
+     1536x864: "1234" 90 -> 90 px (css 90)
+     1366x768: "1234" 90 -> 90 px (css 90)
+✓ brak-cell.brak-hel       ryms         css  90 px · tom  90 px · 8 provade
+     1366x768: "1234" 90 -> 90 px (css 90)
+     1536x864: "1234" 90 -> 90 px (css 90)
+     1366x768: "1234" 90 -> 90 px (css 90)
+✓ enhet                    ryms         css  90 px · tom  90 px · 16 provade
+     1366x768: "1234" 90 -> 90 px (css 90)
+     1536x864: "1234" 90 -> 90 px (css 90)
+     1366x768: "1234" 90 -> 90 px (css 90)
+✓ lucka                    ryms         css  80 px · tom  80 px · 12 provade
+     1366x768: "1234" 80 -> 80 px (css 80)
+     1536x864: "1234" 80 -> 80 px (css 80)
+     1366x768: "1234" 80 -> 80 px (css 80)
+✓ ovn-in                   ryms         css  90 px · tom  90 px · 84 provade
+     1366x768: "1234" 90 -> 90 px (css 90)
+     1536x864: "1234" 90 -> 90 px (css 90)
+     1366x768: "0,125" 90 -> 90 px (css 90)
+
+✓ SMALRUTE-SVEP GRÖNT · 5 ruttyper på 9 sidor
