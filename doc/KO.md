@@ -433,12 +433,10 @@ Varje punkt säger vad som brister, var det mättes och när.
   (`js/motor/blad/blad-ak8-k3-d3-blandat.js`), raden "Blad 1 Blandat" efter Andelen, Delen och Det hela. Planen är
   `procent-ak8-plan-v2-moment3-d-kontrollerad.md`.
 - [ ] **Nya elevtexter på det blandade bladet väntar på godkännande:** de 24 uppgifterna, introt, etiketterna "Buss:",
-  "Byter:", "Idrott:", "Simmar:", typvalets texter (samma som moment 2) och momentsidans radnamn **"Blandat"**. "Blandat"
-  står inte i innehållsfilen; det är mitt namn på raden, som "Andelen", "Delen" och "Det hela" ovanför. Joachim väljer
-  namnet.
-- [ ] **Det blandade bladet har ingen spärr.** Det är ett enda blad och alltid öppet. Rätta rutor sparas inte som
-  nivå (NivaRad skriver bara när det finns ett blad efter). Ska det öppnas först när F-momentens blad är gjorda, eller
-  ska resultatet synas på momentsidan, krävs ett beslut.
+  "Byter:", "Idrott:", "Simmar:" och typvalets texter (samma som moment 2). Radnamnet **"Blandat"** är godkänt
+  (Joachim 2026-12-08, svar på morgonrapporten punkt 3).
+- [x] **Det blandade bladet har ingen spärr.** Stängd: BESLUT Joachim 2026-12-08 (punkt 3), ingen spärr. Det är ett enda blad och alltid öppet. Rätta rutor sparas inte som
+  nivå (NivaRad skriver bara när det finns ett blad efter).
 - [ ] **F-momentet har ingen metodträning** ("Kommer senare" på avsnittens sidor och på åttans moment 3).
 - [x] **Raden loggar ett försök** (`loggRad`). BESLUT Joachim 2026-12-05: redan beslutat för blad 1.2, och det gäller
   här. Raden loggas rätt bara om alla rutor är rätt. Stängd. En Resten-rad som får stå tom och står tom räknas inte
