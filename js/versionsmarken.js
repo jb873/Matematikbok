@@ -135,7 +135,7 @@
     "js/motor/blad/blad-k4-d2-problemlosning.js": "784ef243",
     "js/motor/blad/blad-k4-d3-plugg.js": "048d55a1",
     "js/motor/blad/blad-k4-stod.js": "69e76c4d",
-    "js/motor/blad/blad-karna-b.js": "5f35a629",
+    "js/motor/blad/blad-karna-b.js": "c957429a",
     "js/motor/blad/blad-karna.js": "f891975d",
     "js/motor/blad/delkapitel-skal.js": "98d5af97",
     "js/motor/blad/gen-ak8-alg1.js": "143a336e",

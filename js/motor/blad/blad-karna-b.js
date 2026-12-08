@@ -24,7 +24,7 @@
    inte som lokal kopia av bladHTML/bygg_blad.
 
    Drift som samlades upp vid utbrytningen (unionen gäller för alla):
-   · jamforEnhet: synonymer krona/påsar/flaskor (d7/d8/d1/d2/d3/k3-d1)
+   · jamforEnhet: förkortning och hela ordet för samma enhet (kg/kilogram, h/timmar, st/stycken; Joachim 2026-12-08)
      + muggar/askar/liter/mil (d10/k3-d7) — alla i EN tabell.
    · jamforMellan: normaliserar minus (U+2212 → -) — bara d10/k3-d7
      gjorde det förr; samma fel som jamforTal hade (order 2026-09-18).
@@ -1169,24 +1169,22 @@ var ENHET_ALIAS = {
   'mugg':'muggar', 'muggarna':'muggar',
   'ask':'askar', 'askarna':'askar',
   'liter':'l',
-  'mil':'mil'
+  'mil':'mil',
+  'styck':'st', 'stycken':'st'
 };
 function jamforEnhet(a, b){
-  // Enhet rättas flexibelt: utan mellanslag, gemener,
-  // och med vanliga skrivvarianter (kr/sek osv. accepteras).
+  // Enhet rättas flexibelt: utan mellanslag och punkt, gemener, och förkortning och hela ordet för
+  // SAMMA enhet godtas åt båda håll (Joachim 2026-12-08): kg/kilogram, m/meter, h/timmar, min/minuter,
+  // l/liter, st/stycken, kr/kronor … Båda leden läses till sin kortform genom ENHET_ALIAS och
+  // ENHET_ALIAS_SKALA (samma tabeller som enhetsbytet) och jämförs sedan. En annan enhet (km för m) är fel
+  // här; den godtas bara i enhetsbytet, där talet räknas om.
   if(a == null) return false;
-  var alias = ENHET_ALIAS;
-  function norm(x){
+  function kort(x){
     var t = String(x).toLowerCase().replace(/\./g,'').replace(/\s/g,'');
-    // ta bort eventuell punkt (m. -> m)
-    return t;
+    return ENHET_ALIAS[t] || ENHET_ALIAS_SKALA[t] || t;
   }
-  var na = norm(a), nb = norm(b);
-  if(na === nb) return true;
-  // alias åt båda håll
-  if(alias[na] === nb) return true;
-  if(alias[nb] === na) return true;
-  return false;
+  var na = kort(a);
+  return na !== '' && na === kort(b);
 }
 /* ENHETSBYTE (k1 d10, Joachims beslut 2026-10-10). I ett lästal godtas varje riktig enhet med rätt
    värde: Elsas 4 800 m och 4,8 km är samma svar. Svar och enhet rättas då som ETT PAR — talet räknat

@@ -214,8 +214,14 @@ Varje punkt säger vad som brister, var det mättes och när.
 - [ ] **d4: de blandade uppgifterna står utan rubrik** (Moment 1 Blad 1 uppgift 3 och Blad 2 uppgift 4, bara "3." och
   "4."): ordern strök introts mening som rubrik. Moment 2 Blad 2 uppgift 4 behåller sin egen rubrik ("Skriv
   decimaltalet i bråkform och förläng bråket till hundradelar"), som inte är introts mening.
-- [ ] **d4: enhetsrutan jämför ordagrant** (m, kg, h, dl, km): "timmar" för h eller "meter" för m godtas
-  inte. d4 står nu på bladkärnan b, vars `jamforEnhet` tar hand om rutan; synonymerna byggs i punkt 4 (2026-12-08).
+- [x] **d4: enhetsrutan jämför ordagrant.** Stängd 2026-12-08 (svar på morgonrapporten punkt 4): bladkärnan b godtar
+  förkortning och hela ordet för samma enhet i alla sina enhetsrutor (KONVENTIONER "Enhetsrutan godtar förkortning
+  och hela ordet för samma enhet"). Rök på d4: m, kg, h, dl, km i A och B.
+- [ ] **Enhetsrutor utanför bladkärnan b jämför fortfarande ordagrant** (2026-12-08). Fyra egna kärnor i kapitel 2
+  (`blad-k2-d2.js`, `-d3`, `-d5`, `-d6`: Byta form, Förlänga och förkorta, Addition och subtraktion, Multiplikation)
+  och den äldre bråkkärnan `blad-karna.js` (åttans nio sidor i `ak8/k1/` och `ak7-k2-ram.html`) har var sin rad
+  `value === data-enhet`. Ordern sa "i kärnan", och den äldre bråkkärnan rörs inte (punkt 2), så de är inte
+  ändrade. Fråga till Joachim: ska regeln också gälla där (en rad per fil, samma tabell som kärnan b)?
 - [ ] **d4: teorikortet** (tallinjen med bråk och decimaltal på den gamla sidan) visas inte längre. Momentsidan länkar
   procentens stöddokument "Byta form" som första rad under Uppgifter i båda momenten (ordern: inget nytt
   stöddokument); Tillbaka leder till d4.
