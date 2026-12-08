@@ -2,20 +2,21 @@
    decimalform och Moment 2 Tiondelar och hundradelar, Blad 1–4 i variant A och B (nattens order punkt 5, Joachim
    2026-12-07).
    KÄLLA: doc/innehall/k1-d4-brak-decimal.md (kontrollerad av ramverkschatten 2026-12-07). Uppgifter, tal och facit
-   ordagrant; förlagan [inom hakparentes] står bara i källan. Lövtaggarna ‹…› i källan gäller: grupp.logg när hela
+   ordagrant; förlagan [inom hakparentes] står bara i källan. Bladets rubrik är momentets namn (KONVENTIONER, MOMENT
+   OCH BLAD), som d1–d3. Lövtaggarna ‹…› i källan gäller: grupp.logg när hela
    uppgiften har ett löv, rad.logg när deluppgifterna har var sitt (de blandade uppgifterna).
-   BLADKÄRNAN: den äldre bråkkärnan (blad-karna.js). Ordern bad först pröva bladkärnan b (blad-karna-b.js) med
-   befintliga delar; den saknar blandad form som svar och ett bråk med given nämnare i en kedja ("9/60 = ▢/100 = ▢",
-   "0,4 = ▢/5"), så d4 ritas med bråkkärnans format: brakTillDec, brakSvar (enklaste form, blandad form, med fråga),
-   brakTillBanda, brakForlang, brakSaknad, rakna, problem, enkel och lucka (källans avsnitt 0).
+   BLADKÄRNAN: bladkärnan b (blad-karna-b.js), sedan Joachims svar på morgonrapporten 2026-12-08 punkt 2. Två former
+   i formkedjan byggdes för d4 av befintliga delar: blandad form ("7/4 = 1,75 = 1 3/4") och bråk med given nämnare
+   ("9/60 = ▢/100 = ▢", "0,4 = ▢/5") — KONVENTIONER, FORMKEDJAN. Den äldre bråkkärnan (blad-karna.js) används inte
+   längre av d4. Punkt 5 (2026-12-07) ritade d4 med den, eftersom formerna saknades.
    ÄNDRINGARNA i källans avsnitt 4 (ordern): grundbladet delas på Blad 1A (nivå 1) och 2A (nivå 2); inga titlar och
    intron, och introts mening ("Skriv bråken som decimaltal och decimaltalen som bråk i enklaste form") blir INTE rubrik
    på de blandade uppgifterna — de står utan rubrik; hitta felet som "skriv det rätta talet". Teorikortet: inget nytt
    stöddokument, momentsidan länkar det befintliga "Byta form" (procentens stöddokument).
    Spärren: NivaRad — Blad 1 och 2 alltid öppna, Blad 3 och 4 vid 80 % rätta svar på bladet före (nyckeln
    k1d4_naddNiva<n>_<moment>). De gamla bladen (blad-k1d4.js) visas inte längre; filen står kvar.
-   RADERNA står kompakt ([typ, …tal, löv?]) och byggs till bråkkärnans rader när bladet ritas (kärnans fracSpan och
-   kanonisk). Momentsidan läser bara MOMENT och behöver inte kärnan. Metodträningen: blad-k1-d4-metod.js. Ingen nätväg. */
+   RADERNA står kompakt ([typ, …tal, löv?]) och byggs till bladkärnans rader när bladet ritas (radAv).
+   Momentsidan läser bara MOMENT och behöver inte kärnan. Metodträningen: blad-k1-d4-metod.js. Ingen nätväg. */
 (function(){
 'use strict';
 var W = typeof window !== 'undefined' ? window : global;
@@ -160,35 +161,40 @@ var HUNDRA = {
   ]
 };
 
-/* ── RADERNA: kompakt → bråkkärnans rader (kärnans fracSpan och kanonisk; laddas före bladet ritas) ── */
+/* ── RADERNA: kompakt → bladkärnans rader (blad-karna-b.js; Joachim 2026-12-08, svar på morgonrapporten punkt 2) ──
+   Bråken i texten staplas av kärnan (matteUt/brakUt). Formkedjan bär bråk- och decimalformerna:
+     dec     "1/2 = ▢"                 flerled, vänsterledet bråket, ledet decimalform
+     brak    "0,5 = ▢/▢"               flerled, ledet enklaste form; större än 1: blandad form ("2,5 = 2 1/2")
+     fraga   frågan, sedan "▢/▢"       flerled med fråga, ledet enklaste eller blandad form
+     bada    "7/4 = ▢ = ▢ ▢/▢"         flerled, decimalform och blandad form (två evidenser, som förut)
+     forl    "9/60 = ▢/100 = ▢"        flerled, bråk med given nämnare och decimalform; raden loggar en gång (loggRad)
+     saknad  "0,4 = ▢/5"               flerled, bråk med given nämnare
+     rakna   "1/4 + 0,3 = ▢"           flerled, ledet decimalform
+     enkel   frågan och en ruta        text
+     lucka   meningen med __           lucka (bråken staplas)
+     problem lästalet, uträkning, svar och enhet   problem */
 function rund(v){ return Math.round(v * 1e9) / 1e9; }
-// Text med bråk: "3/4" staplas (kärnans fracSpan), resten står som text.
-function mt(s){ return String(s).replace(/(\d+)\/(\d+)/g, function(_, t, n){ return W.fracSpan(t, n); }); }
-// Ett led med bråk och text som syskon (rakna, brakSaknad): text i ovn-text, bråken staplade.
-function led(s){
-  return String(s).split(/(\d+\/\d+)/).map(function(b){
-    var m = /^(\d+)\/(\d+)$/.exec(b);
-    if(m) return W.fracSpan(m[1], m[2]);
-    return b.trim() ? '<span class="ovn-text ovn-num" style="margin:0 4px;">' + b.trim() + '</span>' : '';
-  }).join('');
-}
-var LUCKA_STIL = 'style="width:56px;height:34px;font-size:17px;"';
+function sgd(a, b){ while(b){ var x = a % b; a = b; b = x; } return a; }
+// Bråket i enklaste form, som formrutans svar: '3/4' (enklaste) eller '1 3/4' (blandad).
+function enklast(t, n){ var g = sgd(t, n); t /= g; n /= g; var h = Math.floor(t / n), r = t - h * n;
+  return h ? { form: 'blandad', svar: h + ' ' + r + '/' + n } : { form: 'enklaste', svar: t + '/' + n }; }
+function brakUt(s){ return W.BLAD_BRAK_UT ? W.BLAD_BRAK_UT(String(s)) : String(s); }
+// Kedjan: vänsterledet (text, bråk staplas av kärnan) och leden.
+function kedja(vanster, led){ return { typ: 'flerled', vansterText: vanster, led: led }; }
 function radAv(k){
   var r, sista = k[k.length - 1], logg = typeof sista === 'string' && /^bd-/.test(sista) ? sista : null;
   switch(k[0]){
-    case 'dec':     r = { typ: 'brakTillDec', taljare: k[1], namnare: k[2], svar: rund(k[1] / k[2]), not: '', rund: '' }; break;
-    case 'brak':    r = { typ: 'brakSvar', vanster: '<span class="ovn-text ovn-num">' + k[1] + '</span>', svar: W.kanonisk(k[2], k[3]) }; break;
-    case 'fraga':   r = { typ: 'brakSvar', fraga: true, vanster: mt(k[1]), svar: W.kanonisk(k[2], k[3]) }; break;
-    case 'bada':    r = { typ: 'brakTillBanda', taljare: k[1], namnare: k[2], decSvar: rund(k[1] / k[2]), brakSvar: W.kanonisk(k[1], k[2]) }; break;
-    case 'forl':    r = { typ: 'brakForlang', taljare: k[1], namnare: k[2], hundra: rund(k[1] * 100 / k[2]), decSvar: rund(k[1] / k[2]) }; break;
-    case 'saknad':
-      r = { typ: 'brakSaknad', svar: k[3], html: led(k[1]) + '<span class="ovn-text" style="margin:0 6px;">=</span>'
-        + '<span class="ovn-brak"><span class="ovn-brak-taljare">@IN@</span><span class="ovn-brak-strecket"></span>'
-        + '<span class="ovn-brak-namnare">' + k[2] + '</span></span>' }; break;
-    case 'rakna':   r = { typ: 'rakna', vansterHTML: led(k[1]), svar: k[2], not: '', rund: '' }; break;
-    case 'enkel':   r = { typ: 'enkel', vansterText: mt(k[1]), svar: k[2] }; break;
-    case 'lucka':   r = { typ: 'lucka', text: mt(k[1]), svar: k[2] }; break;
-    case 'problem': r = { typ: 'problem', fraga: mt(k[1]), svar: k[2], enhet: k[3] }; break;
+    case 'dec':     r = kedja(k[1] + '/' + k[2], [{ form: 'decimal', svar: rund(k[1] / k[2]) }]); break;
+    case 'brak':    r = kedja(k[1], [enklast(k[2], k[3])]); break;
+    case 'fraga':   r = { typ: 'flerled', fraga: k[1], led: [enklast(k[2], k[3])] }; break;
+    case 'bada':    r = kedja(k[1] + '/' + k[2], [{ form: 'decimal', svar: rund(k[1] / k[2]) }, enklast(k[1], k[2])]); break;
+    case 'forl':    r = kedja(k[1] + '/' + k[2], [{ form: 'taljare', namnare: 100, svar: rund(k[1] * 100 / k[2]) },
+                                                  { form: 'decimal', svar: rund(k[1] / k[2]) }]); r.loggRad = true; break;
+    case 'saknad':  r = kedja(k[1], [{ form: 'taljare', namnare: k[2], svar: k[3] }]); break;
+    case 'rakna':   r = kedja(k[1], [{ form: 'decimal', svar: k[2] }]); break;
+    case 'enkel':   r = { typ: 'text', fraga: k[1], svar: k[2] }; break;
+    case 'lucka':   r = { typ: 'lucka', text: brakUt(k[1]), svar: [k[2]] }; break;
+    case 'problem': r = { typ: 'problem', fraga: brakUt(k[1]), svar: k[2], enhet: k[3] }; break;
     default: throw new Error('blad-k1-d4-moment: okänd radtyp ' + k[0]);
   }
   if(logg) r.logg = logg;
@@ -212,19 +218,9 @@ function facitAv(k){
   }
 }
 
-/* RITA (uppgiftssidan och metodträningens drill): bråkkärnans bygg_blad + facitdatan för bråksvaren, och EN delad
-   knappsats per sida (som bladkärnan b: #ovn-keypad-shared i body, bunden mot hela sidan), så skalet (Arbetsyta.placera)
-   kan ställa den till höger. Bladets egen knappsats tas bort. */
-function rita(mnt, blad){
-  W.bygg_blad(mnt, blad);
-  if(W.fyllFacitData) W.fyllFacitData(mnt, blad);
-  var egen = mnt.querySelector('.keypad'); if(egen && egen.parentNode) egen.parentNode.removeChild(egen);
-  if(W.AK8_UI && !document.getElementById('ovn-keypad-shared')){
-    var w = document.createElement('div'); w.innerHTML = W.AK8_UI.keypadHTML();
-    var kp = w.querySelector('.keypad');
-    if(kp){ kp.id = 'ovn-keypad-shared'; document.body.appendChild(kp); W.AK8_UI.bindKeypad(document.body); }
-  }
-}
+/* RITA (uppgiftssidan och metodträningens drill): bladkärnans bygg_blad. Kärnan lägger den delade knappsatsen
+   (#ovn-keypad-shared) själv, så skalet (Arbetsyta.placera) kan ställa den till höger. */
+function rita(mnt, blad){ W.bygg_blad(mnt, blad); }
 
 function moment(id, titel, B){
   Object.keys(B).forEach(function(nyckel){
@@ -240,7 +236,7 @@ function moment(id, titel, B){
               blad: nr.map(function(n){ return { nr: n, titel: '' }; }) },
     blad: function(bid){
       var d = B[String(bid || '').toUpperCase()]; if(!d) return null;
-      return { titel: '', utanTitel: true, grupper: d.map(function(gr){
+      return { titel: titel, stegvis: false, grupper: d.map(function(gr){
         var o = { rubrik: gr.rubrik, rader: gr.rader.map(radAv) }; if(gr.logg) o.logg = gr.logg; return o; }) };
     },
     kompakt: function(bid){ var d = B[String(bid || '').toUpperCase()]; return d ? JSON.parse(JSON.stringify(d)) : null; },
@@ -250,5 +246,5 @@ function moment(id, titel, B){
 }
 W.BLAD_K1_D4_BRAKDEC = moment('brakdec', NAMN.brakdec, BRAKDEC);
 W.BLAD_K1_D4_HUNDRA  = moment('hundra',  NAMN.hundra,  HUNDRA);
-W.BLAD_K1_D4 = { rita: rita, radAv: radAv, facitAv: facitAv, mt: mt };
+W.BLAD_K1_D4 = { rita: rita, radAv: radAv, facitAv: facitAv };
 })();

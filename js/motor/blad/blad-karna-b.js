@@ -339,9 +339,32 @@ window.BLAD_BRAK_UT = brakUt;
    rutan (decimal eller procent) godkänner bara det korrekt avrundade värdet med exakt f.decimaler decimaler, avslutande
    nolla inräknad (0,300 och 30,0 %). Fel antal decimaler: beskedet "Avrunda som uppgiften säger". En enhet fel i sista
    siffran: "Nästan – avrunda först i sista steget". Facit visas med alla decimalerna. Se avrundatBesked.
-   ENHETEN EFTER RUTAN (f.enhet, samma blad: "≈ ▢ kr"): enheten står efter rutan i samma omslutning, som procenttecknet. */
+   ENHETEN EFTER RUTAN (f.enhet, samma blad: "≈ ▢ kr"): enheten står efter rutan i samma omslutning, som procenttecknet.
+   TVÅ FORMER AV BEFINTLIGA DELAR (Joachim 2026-12-08, k1 d4 i bladkärnan b):
+     blandad      blandad form — heltalsruta före det staplade bråket, svar '1 3/4' ("7/4 = 1,75 = 1 3/4"). Heltalet
+                  rättas på värde som en ruta (data-svar); bråkdelen som 'enklaste' (bara paret godtas). En evidens per
+                  bråk (nämnarrutan); heltalsrutan loggar inte (data-blandadhel).
+     taljare      bråk med given nämnare — bara täljaren söks, nämnaren står: { form: 'taljare', namnare: 100, svar: 15 }
+                  ("9/60 = ▢/100 = ▢", "0,4 = ▢/5"). Täljaren rättas som det staplade bråksvaret mot paret svar/namnare;
+                  den bär bråkets evidens (data-brakensam), eftersom det inte finns någon nämnarruta. */
 function formRuta(f){
   var fri = f.valfri ? ' data-krav="frivilligt"' : '';
+  if(f.form === 'blandad'){
+    var bm = /^(\d+)\s+(\d+)\/(\d+)$/.exec(String(f.svar).trim());
+    if(!bm) throw new Error('formRuta blandad: svaret ska vara "heltal täljare/nämnare", inte ' + f.svar);
+    return '<span class="ovn-blandad" style="display:inline-flex;align-items:center;gap:4px;">'
+      + '<input class="ovn-in brak-cell brak-hel" data-blandadhel="1" data-svar="' + bm[1] + '"' + fri + ' inputmode="numeric" autocomplete="off" aria-label="heltal">'
+      + formRuta({ form: 'enklaste', svar: bm[2] + '/' + bm[3], valfri: f.valfri })
+      + '</span>';
+  }
+  if(f.form === 'taljare'){
+    var tpar = f.svar + '/' + f.namnare;
+    return '<span class="ovn-brak brak-svar-frak">'
+      + '<input class="ovn-in brak-cell" data-brakpar="' + encodeURIComponent(tpar) + '" data-brakensam="1"' + fri + ' data-brakdel="t" data-visa="' + tpar + '" inputmode="numeric" autocomplete="off" aria-label="täljare">'
+      + '<span class="ovn-brak-strecket"></span>'
+      + '<span class="ovn-brak-namnare">' + f.namnare + '</span>'
+      + '</span>';
+  }
   if(f.form === 'brak' || f.form === 'enklaste' || f.form === 'hundradelar' || f.form === 'exakt'){
     var p = String(f.svar).split('/');
     var attr = f.form === 'brak' ? ' data-brakvarde="' + (parseFloat(p[0]) / parseFloat(p[1])) + '"'
@@ -3224,7 +3247,9 @@ function bygg_blad(rotEl, blad){
          && inp.dataset.forlled === undefined && inp.dataset.forlbrak === undefined
          && inp.dataset.forlprod === undefined
          && inp.dataset.prioled === undefined            // kedjans led är steg, svarsrutan loggar
-         && inp.dataset.brakdel !== 't'                  // staplat svar: EN evidens per bråk (nämnarrutan)
+         && (inp.dataset.brakdel !== 't' || inp.dataset.brakensam !== undefined)   // staplat svar: EN evidens per bråk
+                                                         // (nämnarrutan; formen 'taljare' har bara täljarrutan)
+         && inp.dataset.blandadhel === undefined         // blandad form: bråkets nämnarruta bär evidensen
          && stegLoggar(inp)                              // stegraden: en evidens per rad (svarsrutan)
          && !inp.closest('[data-logg-rad]')              // rad.loggRad: raden loggar en gång, efter loopen
          && String(inp.value).trim() !== ''

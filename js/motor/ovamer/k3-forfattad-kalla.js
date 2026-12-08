@@ -173,17 +173,16 @@
     },
     /* Kapitel 1 Del 4 Bråkform och decimalform åk7, metodträningens banker (js/motor/blad/blad-k1-d4-metod.js, nattens
        order punkt 5, Joachim 2026-12-07): referens = lövet ('bd-vaxla-rakna', 'bd-tillbrak-rakna', 'bd-hundra-rakna',
-       'bd-forlang-rakna'). Ritas med DEN ÄLDRE BRÅKKÄRNAN (blad-karna.js), som d4:s blad — bladkärnan b laddas inte här.
-       Nya tal efter filens talregler (NyaTal.medTalregel). Mastery: k1-storen (mastery.js), på lövets nod. */
+       'bd-forlang-rakna'). Ritas med bladkärnan b (blad-karna-b.js), som d4:s blad sedan 2026-12-08 (Joachims svar punkt 2:
+       formkedjans blandade form och bråk med given nämnare). Nya tal efter filens talregler (NyaTal.medTalregel). Mastery: k1-storen (mastery.js), på lövets nod. */
     'k1d4': {
-      css: ['js/motor/blad/ak7-delkapitel-kanon.css', 'js/motor/blad/ak7-brakblad-kanon.css', 'js/motor/blad/k1-d4-brak.css',
+      css: ['js/motor/blad/ak7-delkapitel-kanon.css', 'js/motor/blad/ak7-k1blad-kanon.css', 'js/motor/blad/karna-b-grund.css',
             'js/motor/keypad.css'],
       stil: ':root{--navy:#0f1e2e;--navy-mid:#1a3045;--blue:#1b4b8a;--blue-lt:#2560a8;--green:#2d6a4f;'
-          + "--body:'Source Serif 4',Georgia,serif;--c-rakna:#16a34a;--rod:#b23b2e;--rod-lt:#c0392b;--las:#9a9388;"
-          + '--success:#16a34a;--success-bg:#dcfce7;--error:#dc2626;--error-bg:#fee2e2;--bg-warm:#f3ecdd;}'
+          + "--body:'Source Serif 4',Georgia,serif;--c-rakna:#16a34a;--rod:#b23b2e;--rod-lt:#c0392b;--las:#9a9388;}"
           + ".fk-drill{--mono:'Source Serif 4',Georgia,serif;}"
           + '.fk-drill .fk-d4-blad{max-width:900px;margin:18px auto 0;padding:0 28px;}',
-      skript: ['js/mastery.js', 'js/motor/blad/blad-karna.js', 'js/motor/ovamer/nya-tal.js', 'js/motor/blad/blad-k1-d4-moment.js',
+      skript: ['js/mastery.js', 'js/motor/blad/blad-karna-b.js', 'js/motor/ovamer/nya-tal.js', 'js/motor/blad/blad-k1-d4-moment.js',
                'js/motor/blad/blad-k1-d4-metod.js'],
       hamta: function(ref){ return window.BLAD_K1_D4_METOD && window.BLAD_K1_D4_METOD.drillKalla(ref); },
       knappsats: function(){ return document.getElementById('ovn-keypad-shared'); },

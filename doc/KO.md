@@ -202,23 +202,20 @@ Varje punkt säger vad som brister, var det mättes och när.
   **d4: stängt 2026-12-08** (nattens order punkt 5): alla fyra löven (`bd-vaxla:rakna`, `bd-tillbrak:rakna`,
   `bd-hundra:rakna`, `bd-forlang:rakna`) har bank (`blad-k1-d4-metod.js`, källan `k1d4`, 8 uppgifter och nya tal
   efter filens talregler).
-- [ ] **d4 ritas med den äldre bråkkärnan (`blad-karna.js`), inte bladkärnan b** (nattens order punkt 5, 2026-12-08).
-  Ordern bad först pröva bladkärnan b med befintliga delar. Den bär bråk → decimal, decimal → bråk i enklaste form och
-  "▢/5 = 0,4" (spegelvänt), men saknar två format som bladen har: **blandad form som svar** ("2,5 = 2 1/2", "7/4 = 1,75
-  = 1 3/4") och **ett bråk med given nämnare i en kedja** ("9/60 = ▢/100 = ▢", "0,4 = ▢/5"); procentens formruta för
-  hundradelar har två tomma rutor, så nämnaren 100 står inte. Bråkkärnan har alla format i filens avsnitt 0.
-  **Tillägg i `blad-karna.js`**, som åttans nio sidor inte sätter (de ritas som förut): `blad.utanTitel` (ingen
-  rubrik), `grupp.logg`/`rad.logg` (loggning i k1-storen, en evidens per svar; enhetsrutan och hundradelsledet
-  loggar inte) och `blad.onResultat` (NivaRad). Uppgiftssidan och drillen visar EN delad knappsats
-  (`#ovn-keypad-shared`) i stället för bladets egen. **De strukna typerna** (flerval, teckenruta, ordna, tallinje,
-  sant/falskt) blir inte möjliga i bråkkärnan. I bladkärnan b finns alla fem; där behövs två nya delar: en formruta
-  för blandad form och ett bråk med given nämnare i formkedjan. Fråga till Joachim: ska d4 flyttas till bladkärnan b
-  med de två delarna, så att typerna kan komma tillbaka?
+- [x] **d4 flyttad till bladkärnan b (Joachim 2026-12-08, svar på morgonrapporten punkt 2).** Stängd här. Två nya
+  former i formkedjan, byggda av de befintliga rutorna: blandad form (`{form:'blandad', svar:'1 3/4'}`, heltalsruta +
+  bråk i enklaste form) och bråk med given nämnare (`{form:'taljare', namnare:100, svar:15}`); regeln står i
+  KONVENTIONER ("Formkedjan: blandad form och bråk med given nämnare"). Alla 16 blad och de fyra löven i
+  metodträningen ritas av `blad-karna-b.js`; `k1-d4-brak.css` är borttagen. Den äldre bråkkärnan och dess tillägg
+  (`utanTitel`, `logg`, `onResultat`) står orörda och används bara av sidor som inte är flyttade. Bladets rubrik är
+  momentets namn (kärnan b ritar alltid en rubrik).
+- [ ] **d4 v2: de strukna typerna kan läggas tillbaka** (flerval, teckenruta, ordna, tallinje, sant/falskt): d4 står
+  på bladkärnan b sedan 2026-12-08. Väntar på taluppfattningschattens innehåll; inget att bygga här utan egen order.
 - [ ] **d4: de blandade uppgifterna står utan rubrik** (Moment 1 Blad 1 uppgift 3 och Blad 2 uppgift 4, bara "3." och
   "4."): ordern strök introts mening som rubrik. Moment 2 Blad 2 uppgift 4 behåller sin egen rubrik ("Skriv
   decimaltalet i bråkform och förläng bråket till hundradelar"), som inte är introts mening.
-- [ ] **d4: bråkkärnans enhetsruta jämför ordagrant** (m, kg, h, dl, km): "timmar" för h eller "meter" för m godtas
-  inte. Bladkärnan b har en synonymtabell (`jamforEnhet`). Inte ändrat.
+- [ ] **d4: enhetsrutan jämför ordagrant** (m, kg, h, dl, km): "timmar" för h eller "meter" för m godtas
+  inte. d4 står nu på bladkärnan b, vars `jamforEnhet` tar hand om rutan; synonymerna byggs i punkt 4 (2026-12-08).
 - [ ] **d4: teorikortet** (tallinjen med bråk och decimaltal på den gamla sidan) visas inte längre. Momentsidan länkar
   procentens stöddokument "Byta form" som första rad under Uppgifter i båda momenten (ordern: inget nytt
   stöddokument); Tillbaka leder till d4.
@@ -228,7 +225,8 @@ Varje punkt säger vad som brister, var det mättes och när.
   ingen nivå går förlorad. De gamla nycklarna står kvar orörda.
 - [ ] **Ny elevtext i d4 (2026-12-08), väntar på godkännande i elevtextlistan:** bladens rubriker och lästal ur
   filen, metodträningens namn (Bråk → decimal, Decimal → bråk, Tiondelar och hundradelar, Förläng till hundradelar)
-  och bankernas rubriker (bladens rubrik för samma typ, eftersom filen bara har uppgiften).
+  och bankernas rubriker (bladens rubrik för samma typ, eftersom filen bara har uppgiften). Efter flytten till bladkärnan b
+  (2026-12-08) är bladets rubrik momentets namn (Bråkform och decimalform, Tiondelar och hundradelar).
 - [x] **d2, d3 och d4: de tunga grindarna**, körda 2026-12-08 efter kedjan, en i taget (`--sida`; loggarna
   `verktyg/grindlogg/d2-*-048db93.txt`, `d3-*-048db93.txt`, `d4-*-048db93.txt`). Gröna: flerruts, brytning, keypad,
   momentsida på alla tre; nämnare på d2 och d4; smalruta på d3; loggning på d2 (32 sidor, 606 försök) och d3 (18 sidor,
@@ -243,6 +241,8 @@ Varje punkt säger vad som brister, var det mättes och när.
   `bd-vaxla` får "fel" i stället för "rätt"). Bråkkärnans rutor har facit på raden (`data-hel`, `data-t`, `data-n`),
   inte i rutan, så proben skriver "undefined". Röken i punkt 5 fyllde ur raden: alla rätt, loggade rutor = nya försök.
   Grindens lucka; proben behöver lära sig bråkkärnans rader.
+  **Efter flytten (2026-12-08):** d4 står på bladkärnan b, och loggningsproben fyller dess bråk: d4 16 sidor, 172 försök,
+  0 brott. Stängs i punkt 5 efter svepet över alla sidor.
 - [ ] **Smalruta-svepet på d4: 112** (`brak-cell` .brak-t/.brak-n 34 px, .brak-hel 32 px, provat med "1234"). Ärvt:
   samma rutor klippte på den gamla d4-sidan i kedjans mätning (c1ed1f4). d4:s facit har högst tre siffror i nämnaren
   (600), två i täljaren och en i heltalsdelen.

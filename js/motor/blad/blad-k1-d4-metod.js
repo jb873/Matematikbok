@@ -5,7 +5,8 @@
    (bd-tillbrak:rakna). Tiondelar och hundradelar: Tiondelar och hundradelar (bd-hundra:rakna) och Förläng till
    hundradelar (bd-forlang:rakna). Alla fyra löven får sin bank ur källan: 8 uppgifter ordagrant, sedan nya tal efter
    källans talregler (NyaTal.medTalregel). Lövens id och noder ändras inte; allt loggar i k1-storen.
-   FORMATEN är den äldre bråkkärnans, som bladen (blad-k1-d4-moment.js): brakTillDec, brakSvar, brakForlang.
+   FORMATEN är bladkärnans (blad-karna-b.js), som bladen (blad-k1-d4-moment.js, radAv): formkedjan med decimalform,
+   enklaste form, blandad form och bråk med given nämnare (Joachim 2026-12-08).
    RUBRIKERNA: källan har bara uppgiften; bladens rubrik för samma uppgiftstyp står (Förkorta … när nämnaren är 200,
    300, 400 eller 500). Källan 'k1d4' i js/motor/ovamer/k3-forfattad-kalla.js. Node + webbläsare. Ingen nätväg. */
 (function(){
@@ -108,7 +109,7 @@ Object.keys(LOV).forEach(function(id){
 
 /* Ett blad i drillen: en uppgift, loggad på lövets nod i k1-storen (grupp.logg). Raden byggs av bladens radAv. */
 function bladAv(L, u){
-  return { titel: '', utanTitel: true, grupper: [{ rubrik: u.rubrik, logg: L.nod, rader: [W.BLAD_K1_D4.radAv(u.rad)] }] };
+  return { titel: L.namn, stegvis: false, grupper: [{ rubrik: u.rubrik, logg: L.nod, rader: [W.BLAD_K1_D4.radAv(u.rad)] }] };
 }
 function bladBokstav(i){ return i < 26 ? String.fromCharCode(65 + i) : String(i + 1); }
 
@@ -120,6 +121,8 @@ function drillKalla(ref){
     rita: function(mount, bl){
       mount.innerHTML = ''; var m = document.createElement('div'); m.className = 'ovn-wrap fk-d4-blad'; mount.appendChild(m);
       W.BLAD_K1_D4.rita(m, bl);
+      var kp = document.getElementById('ovn-keypad-shared');
+      if(kp && W.AK8_UI && AK8_UI.keypadBokstaver && W.bladBokstaver) AK8_UI.keypadBokstaver(kp, W.bladBokstaver(bl));
     },
     mall: { ref: 'k1d4:' + id, talregel: true, mallar: L.mallar.map(function(m){ return { nyckel: m.nyckel, dra: m.dra }; }),
             bygg: function(ny){ return bladAv(L, ny.u); } } };
