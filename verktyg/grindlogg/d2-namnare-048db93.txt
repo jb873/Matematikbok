@@ -1,0 +1,11 @@
+NÄMNARE-GRIND — nämnaren = synliga svarsenheter · inga dolda · rätt ifyllt = full pott
+
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html · Addition och subtraktion: 28/29 · synliga 29 · ej täckta 1
+? ak7/k1/d2-fyraraknesatt/uppgift.html · Addition och subtraktion: ONÅBAR (ingen flik/nav visar bladet)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt (1 undantagna med prövat skäl)
+      undantagen: ak7/k1/d2-fyraraknesatt/index.html — inga uppgifter på momentsidan
+  ✓ V11: alla 2 anmälda mätvärden blev verkliga värden
+
+✓ NÄMNARE-GRIND GRÖN · 2 blad mätta

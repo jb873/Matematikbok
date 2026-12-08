@@ -1,0 +1,46 @@
+BRYTNING-GRIND — K-D strukturerad brytning · K-E korta rutor som växer · K-F strecket mellan huvuduppgifter
+
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=1A @1366x768 · …och division med negativa tal: 20 rader, 5 uppgifter, 20 rutor, 20 bokstäver, 20=/0 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=1A @1366x768 · …och division med negativa tal: 20 rader, 5 uppgifter, 20 rutor, 20 bokstäver, 20=/0 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=1A @1536x864 · …och division med negativa tal: 20 rader, 5 uppgifter, 20 rutor, 20 bokstäver, 20=/0 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=1A @1536x864 · …och division med negativa tal: 20 rader, 5 uppgifter, 20 rutor, 20 bokstäver, 20=/0 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=2A @1366x768 · …och division med negativa tal: 18 rader, 4 uppgifter, 18 rutor, 18 bokstäver, 9=/0 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=2A @1366x768 · …och division med negativa tal: 18 rader, 4 uppgifter, 18 rutor, 18 bokstäver, 9=/0 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=2A @1536x864 · …och division med negativa tal: 18 rader, 4 uppgifter, 18 rutor, 18 bokstäver, 9=/0 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=2A @1536x864 · …och division med negativa tal: 18 rader, 4 uppgifter, 18 rutor, 18 bokstäver, 9=/0 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=3A @1366x768 · …och division med negativa tal: 0 rader, 4 uppgifter, 4 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=3A @1366x768 · …och division med negativa tal: 0 rader, 4 uppgifter, 4 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=3A @1536x864 · …och division med negativa tal: 0 rader, 4 uppgifter, 4 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=3A @1536x864 · …och division med negativa tal: 0 rader, 4 uppgifter, 4 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=4A @1366x768 · …och division med negativa tal: 7 rader, 6 uppgifter, 5 rutor, 2 bokstäver, 2=/1 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=4A @1366x768 · …och division med negativa tal: 7 rader, 6 uppgifter, 5 rutor, 2 bokstäver, 2=/1 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=4A @1536x864 · …och division med negativa tal: 7 rader, 6 uppgifter, 5 rutor, 2 bokstäver, 2=/1 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=4A @1536x864 · …och division med negativa tal: 7 rader, 6 uppgifter, 5 rutor, 2 bokstäver, 2=/1 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=1A @1366x768 · Negativa tal: 16 rader, 8 uppgifter, 26 rutor, 13 bokstäver, 1=/2 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=1A @1366x768 · Negativa tal: 16 rader, 8 uppgifter, 26 rutor, 13 bokstäver, 1=/2 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=1A @1536x864 · Negativa tal: 16 rader, 8 uppgifter, 26 rutor, 13 bokstäver, 1=/2 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=1A @1536x864 · Negativa tal: 16 rader, 8 uppgifter, 26 rutor, 13 bokstäver, 1=/2 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=2A @1366x768 · Negativa tal: 17 rader, 5 uppgifter, 17 rutor, 17 bokstäver, 12=/2 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=2A @1366x768 · Negativa tal: 17 rader, 5 uppgifter, 17 rutor, 17 bokstäver, 12=/2 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=2A @1536x864 · Negativa tal: 17 rader, 5 uppgifter, 17 rutor, 17 bokstäver, 12=/2 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=2A @1536x864 · Negativa tal: 17 rader, 5 uppgifter, 17 rutor, 17 bokstäver, 12=/2 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=3A @1366x768 · Negativa tal: 18 rader, 5 uppgifter, 18 rutor, 18 bokstäver, 15=/0 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=3A @1366x768 · Negativa tal: 18 rader, 5 uppgifter, 18 rutor, 18 bokstäver, 15=/0 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=3A @1536x864 · Negativa tal: 18 rader, 5 uppgifter, 18 rutor, 18 bokstäver, 15=/0 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=3A @1536x864 · Negativa tal: 18 rader, 5 uppgifter, 18 rutor, 18 bokstäver, 15=/0 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=4A @1366x768 · Negativa tal: 0 rader, 6 uppgifter, 6 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=4A @1366x768 · Negativa tal: 0 rader, 6 uppgifter, 6 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=4A @1536x864 · Negativa tal: 0 rader, 6 uppgifter, 6 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=4A @1536x864 · Negativa tal: 0 rader, 6 uppgifter, 6 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=5A @1366x768 · Negativa tal: 11 rader, 7 uppgifter, 4 rutor, 8 bokstäver, 0=/1 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=5A @1366x768 · Negativa tal: 11 rader, 7 uppgifter, 4 rutor, 8 bokstäver, 0=/1 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=5A @1536x864 · Negativa tal: 11 rader, 7 uppgifter, 4 rutor, 8 bokstäver, 0=/1 fria svar
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=5A @1536x864 · Negativa tal: 11 rader, 7 uppgifter, 4 rutor, 8 bokstäver, 0=/1 fria svar
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt (2 undantagna med prövat skäl)
+      undantagen: ak7/k1/d3-negativa-tal/index.html @1366x768 — inga uppgifter på momentsidan
+      undantagen: ak7/k1/d3-negativa-tal/index.html @1536x864 — inga uppgifter på momentsidan
+  ✓ V11: alla 216 anmälda mätvärden blev verkliga värden
+
+✓ BRYTNING-GRIND GRÖN · 36 blad, 428 rader, 200 uppgifter, 472 rutor

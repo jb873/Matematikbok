@@ -64,6 +64,25 @@ Varje punkt säger vad som brister, var det mättes och när.
   länkar. Repetitionssidan är ett prov i bokskalet (inga blad; uppgifterna ritas av provets kärna efter "Starta
   testet"): undantag i notation- och brytningsgrinden med `repprov-karna.js` som bevis (`verktyg/matpunkt.js`). Se
   nästa punkt.
+- [ ] **Grindkedjan efter grindluckorna (nattens order punkt 1, mätt på c1ed1f4 2026-12-07/08, en grind i taget,
+  `verktyg/grindlogg/*-c1ed1f4.txt`).** Gröna: navram-beteende, figur. Röda, inget undersökt eller ändrat (ingen order):
+  - kontroll-svep 20: 16 på `ak7/k2/d3-forlanga-forkorta` (luckan i svepet, punkten under Äldre kö) och nians 4 kända.
+    Svepet läser bara `Sidor.blad()`, så uppgiftssidorna i nytt format (k1 d1–d4, k3, k4, ak8/k3) mäts inte där (se
+    sidlist-grinden ovan).
+  - flerruts 104: rader som räknas men inte provas, på `ak8/k1/*` (addsub-brak, div-brak, grundpotenser, potenser,
+    negativa-tal, rakna-med-brak, tiopotenser), `ak7/k4/d1-procent/uppgift.html` (Procent och byta form) och
+    `ak8/k3/d2-repetition/uppgift.html` (typvalet, punkten "Nämnar- och flerruts-grinden" ovan).
+  - nämnare 6: d2-repetition 12/104 (typvalet, samma punkt), `ak7/k1/d8-avrundning` "Avrunda miniräknarens svar"
+    53/60 och 52/60 ("allt fyllt ur data men 53 av 60"), och en ny V14-nolla: `ak7/k3/d5-problemlosning-nyformat/uppgift.html`
+    gav noll mätpunkter utan skäl.
+  - loggning 36, alla på `ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html` (moment parenteser): ifylld med facit får
+    `alg-forenkla-parentes:rakna` 20 "rätt" och 11 "fel" i stället för 31 "rätt". Syns först nu, när benet mäter k3-storen
+    (1c). Proben eller rättningen — inte utrett.
+  - smalruta 1838 (1810 före 1c, nu fler sidor mätta): samma ruttyper som förut (bråkceller, `fr-ruta`, mellanled,
+    `ml-cell`); `ovn-in` klipper "tiotal" på `ak7/k1/d6-multiplikation`; `brak-cell` på procentens uppgiftssida
+    (`andelen_mr` 2A, `blad=1A`); `forlang-in` (fast, 42 px, kapitel 2:s bråksidor). Kedjan mätte c1ed1f4, före k1 d2–d4 och åttans
+    blandade blad; deras egna mätningar står i punkterna för d2, d3 och d4.
+  - notation 4 och brytning 4: nians fyra kända. Åttans k3 d1/d3 och repetitionssidan fälls inte längre (1b).
 - [ ] **Notation- och brytningsgrinden mäter inte repetitionsprovets egen rendering** (efter "Starta testet", `rp-*`).
   Provets facit och innehåll mäts av `repprov-grind.js`; brytningen och notationen i provet är omätta. Mätt 2026-12-07.
 
@@ -207,10 +226,25 @@ Varje punkt säger vad som brister, var det mättes och när.
 - [ ] **Ny elevtext i d4 (2026-12-08), väntar på godkännande i elevtextlistan:** bladens rubriker och lästal ur
   filen, metodträningens namn (Bråk → decimal, Decimal → bråk, Tiondelar och hundradelar, Förläng till hundradelar)
   och bankernas rubriker (bladens rubrik för samma typ, eftersom filen bara har uppgiften).
-- [ ] **d4: de tunga grindarna** (loggningsgrinden, smalruta-svepet och momentsida-grinden på d4) körs efter
-  grindkedjan, en i taget; resultatet står i morgonrapporten. Röken: 16 blad × 2 storlekar gröna (facit rätt överallt,
-  fel svar underkänns, loggade rutor = nya försök, ingen överfyllnad), de fyra drillarna (bank + nya tal) och
-  stödlänken.
+- [x] **d2, d3 och d4: de tunga grindarna**, körda 2026-12-08 efter kedjan, en i taget (`--sida`; loggarna
+  `verktyg/grindlogg/d2-*-048db93.txt`, `d3-*-048db93.txt`, `d4-*-048db93.txt`). Gröna: flerruts, brytning, keypad,
+  momentsida på alla tre; nämnare på d2 och d4; smalruta på d3; loggning på d2 (32 sidor, 606 försök) och d3 (18 sidor,
+  286 försök). Kontroll-svepet är grönt men mäter 0 blad (det når inte uppgiftssidorna, se sidlist-grinden). Röda, se
+  de fyra punkterna nedan.
+- [ ] **Smalruta-svepet på d2: 1** (`ovn-in`, "FAST 1"). Svepet räknar en ruta som "krävde växt" när texten är bredare
+  än rutans inre bredd, men som klippt först vid mer än 1 px. Här ligger en ruta i det glappet (under 1 px), på
+  Addition och subtraktion Blad 1A eller 4A eller Division Blad 4A (de sidor där rutorna krymper). Min mätning av
+  samma blad (scrollbredd mot inre bredd, facit och svepets provtext) hittar ingen klippt ruta. Grindens gräns, inte
+  ändrad.
+- [ ] **Nämnar-grinden räknar inte bladkärnans teckenruta** (`.ovn-tecken`). d3 Blad 1A: nämnaren 30 > 27 synliga
+  enheter (26 rutor + 1 rutnät; de tre "Sätt in < eller >" saknas i grindens räkning). Grindens lucka, inte sidans.
+- [ ] **Loggningsgrindens prob kan inte fylla den äldre bråkkärnans bråksvar** (d4, 48 brott: `bd-tillbrak` och
+  `bd-vaxla` får "fel" i stället för "rätt"). Bråkkärnans rutor har facit på raden (`data-hel`, `data-t`, `data-n`),
+  inte i rutan, så proben skriver "undefined". Röken i punkt 5 fyllde ur raden: alla rätt, loggade rutor = nya försök.
+  Grindens lucka; proben behöver lära sig bråkkärnans rader.
+- [ ] **Smalruta-svepet på d4: 112** (`brak-cell` .brak-t/.brak-n 34 px, .brak-hel 32 px, provat med "1234"). Ärvt:
+  samma rutor klippte på den gamla d4-sidan i kedjans mätning (c1ed1f4). d4:s facit har högst tre siffror i nämnaren
+  (600), två i täljaren och en i heltalsdelen.
 - [ ] **`mult-begrepp:metod` "Faktorträd"** har inget delkapitel och gör samma sak som `primtal:metod`; ingen bank.
   Innehållschattens förslag (2026-12-07): dölj lövet. Lövet står inte i d1:s träd. Fråga till Joachim: dölja det i
   kartan och kunskapsläget?

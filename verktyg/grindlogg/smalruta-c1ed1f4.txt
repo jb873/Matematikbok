@@ -1,0 +1,251 @@
+SMALRUTE-SVEP — måttet ska vara ett golv, inte ett tak · mätt vid 1366x768 och 1536x864
+
+✓ ak8-bn                   ryms         css  74 px · tom  74 px · 14 provade
+     1366x768: "144" 74 -> 74 px (css 74)
+     1536x864: "144" 74 -> 74 px (css 74)
+✓ ak8-bt                   ryms         css  74 px · tom  74 px · 14 provade
+     1366x768: "144" 74 -> 74 px (css 74)
+     1536x864: "144" 74 -> 74 px (css 74)
+✓ ak8-exprtxt              krymper 1368 css 235 px · tom  16 px · 1368 provade
+     1366x768: "12 + 15" 16 -> 61 px (css 235)
+     1536x864: "12 + 15" 16 -> 61 px (css 235)
+     1366x768: "12 + 15" 16 -> 61 px (css 74)
+     krymper på: ak7/k2/d2-byta-form/index.html, ak8/k1/addsub-brak.html, ak8/k1/berakningar.html
+✓ ak8-gpk                  ryms         css  56 px · tom  74 px · 88 provade
+     1366x768: "3,74" 74 -> 74 px (css 56)
+     1536x864: "3,74" 74 -> 74 px (css 56)
+✓ ak8-in                   ryms         css  74 px · tom  74 px · 450 provade
+     1366x768: "1234" 74 -> 74 px (css 74)
+     1536x864: "1234" 74 -> 74 px (css 74)
+     1366x768: "1234" 74 -> 74 px (css 74)
+✓ ak8-in-oms               ryms         css  74 px · tom  74 px · 18 provade
+     1366x768: "12 + 15" 74 -> 74 px (css 74)
+     1536x864: "12 + 15" 74 -> 74 px (css 74)
+✓ ak8-in-sm                krymper 172  css  60 px · tom  34 px · 208 provade
+     1366x768: "1234" 34 -> 39 px (css 60)
+     1536x864: "1234" 34 -> 39 px (css 60)
+     1366x768: "1234" 34 -> 39 px (css 60)
+     krymper på: ak8/k1/grunder.html, ak8/k1/negativa-tal.html, ak8/k1/potenser.html
+✓ ak8-in-sm.ak8-gpb        ryms         css  38 px · tom  38 px · 88 provade
+     1366x768: "3,74" 38 -> 38 px (css 38)
+     1536x864: "3,74" 38 -> 38 px (css 38)
+✓ ak8-in-sm.ak8-gpe        växer        css  40 px · tom  40 px · 88 provade
+     1366x768: "12 + 15" 40 -> 47 px (css 40)
+     1536x864: "12 + 15" 40 -> 47 px (css 40)
+✓ ak8-in-sm.ak8-pbase      ryms         css  42 px · tom  42 px · 60 provade
+     1366x768: "3,74" 42 -> 42 px (css 42)
+     1536x864: "3,74" 42 -> 42 px (css 42)
+     1366x768: "3,74" 42 -> 42 px (css 42)
+✓ ak8-in-sm.ak8-pexp       ryms         css  44 px · tom  44 px · 60 provade
+     1366x768: "12 + 15" 44 -> 47 px (css 44)
+     1536x864: "12 + 15" 44 -> 47 px (css 44)
+     1366x768: "12 + 15" 44 -> 47 px (css 44)
+✓ ak8-mh                   ryms         css  44 px · tom  74 px · 14 provade
+     1366x768: "12 + 15" 74 -> 74 px (css 44)
+     1536x864: "12 + 15" 74 -> 74 px (css 44)
+     1366x768: "12 + 15" 74 -> 74 px (css 46)
+✓ ak8-sign                 ryms         css  74 px · tom  74 px · 14 provade
+     1366x768: "−" 74 -> 74 px (css 74)
+     1536x864: "−" 74 -> 74 px (css 74)
+✓ alg-ruta                 ryms         css 124 px · tom 124 px · 130 provade
+     1366x768: "11x + 10" 124 -> 124 px (css 124)
+     1536x864: "11x + 10" 124 -> 124 px (css 124)
+     1366x768: "12 + 15" 124 -> 124 px (css 124)
+✗ brak-cell                KLIPPER 28   css  90 px · tom  90 px · 2468 provade
+     1366x768: "1234" 90 -> 90 px (css 90)
+     1536x864: "1234" 90 -> 90 px (css 90)
+     1366x768: "1234" 90 -> 90 px (css 90)
+     klipper på: ak7/k4/d1-procent/uppgift.html?moment=andelen_mr&blad=2A, ak7/k4/d1-procent/uppgift.html?blad=1A
+✗ brak-cell.brak-hel       KLIPPER 112  css  34 px · tom  34 px · 124 provade
+     1366x768: "1234" behover 42 px, rutan ger 32
+     1366x768: "1234" behover 42 px, rutan ger 32
+     1366x768: "1234" behover 42 px, rutan ger 32
+     klipper på: ak7/k2/d2-byta-form/index.html, ak7/k2/d5-addsub-brak/index.html, ak7/k2/d6-multiplikation-brak/index.html
+✓ brak-cell.brak-hel.brak-heltal ryms         css  64 px · tom  64 px · 10 provade
+     1366x768: "1234" 64 -> 64 px (css 64)
+     1536x864: "1234" 64 -> 64 px (css 64)
+     1366x768: "1234" 64 -> 64 px (css 64)
+✗ brak-cell.brak-n         KLIPPER 106  css  34 px · tom  34 px · 366 provade
+     1366x768: "1234" behover 37 px, rutan ger 34
+     1366x768: "1234" behover 37 px, rutan ger 34
+     1366x768: "1234" behover 37 px, rutan ger 34
+     klipper på: ak7/k1/d4-brak-decimal/index.html, ak7/k2/d2-byta-form/index.html, ak7/k2/d5-addsub-brak/index.html
+✗ brak-cell.brak-t         KLIPPER 106  css  34 px · tom  34 px · 366 provade
+     1366x768: "1234" behover 37 px, rutan ger 34
+     1366x768: "1234" behover 37 px, rutan ger 34
+     1366x768: "1234" behover 37 px, rutan ger 34
+     klipper på: ak7/k1/d4-brak-decimal/index.html, ak7/k2/d2-byta-form/index.html, ak7/k2/d5-addsub-brak/index.html
+✗ brak-cell.friv-n         KLIPPER 24   css  34 px · tom  34 px · 24 provade
+     1366x768: "12 + 15" behover 54 px, rutan ger 51
+     1366x768: "12 + 15" behover 54 px, rutan ger 51
+     1366x768: "12 + 15" behover 54 px, rutan ger 51
+     klipper på: ak7/k2/d2-byta-form/index.html
+✗ brak-cell.friv-t         KLIPPER 24   css  34 px · tom  34 px · 24 provade
+     1366x768: "12 + 15" behover 54 px, rutan ger 51
+     1366x768: "12 + 15" behover 54 px, rutan ger 51
+     1366x768: "12 + 15" behover 54 px, rutan ger 51
+     klipper på: ak7/k2/d2-byta-form/index.html
+✓ brak-dec-in              ryms         css  90 px · tom  90 px · 12 provade
+     1366x768: "1234" 90 -> 90 px (css 90)
+     1536x864: "1234" 90 -> 90 px (css 90)
+✓ brak-in.fr-ruta          ryms         css  54 px · tom  54 px · 8 provade
+     1366x768: "144" 54 -> 54 px (css 54)
+     1536x864: "144" 54 -> 54 px (css 54)
+✓ brak-steg-cell           växer        css  38 px · tom  38 px · 356 provade
+     1366x768: "1234" 38 -> 40 px (css 38)
+     1536x864: "1234" 38 -> 40 px (css 38)
+     1366x768: "1234" 38 -> 40 px (css 38)
+✓ brak-steg-cell.smal      växer        css  26 px · tom  26 px · 500 provade
+     1366x768: "1234" 26 -> 37 px (css 26)
+     1536x864: "1234" 26 -> 37 px (css 26)
+     1366x768: "1234" 26 -> 37 px (css 26)
+✓ bred                     växer        css 160 px · tom 160 px · 1721 provade
+     1366x768: "hundratal" 160 -> 160 px (css 160)
+     1536x864: "hundratal" 160 -> 160 px (css 160)
+     1366x768: "12 + 15" 160 -> 160 px (css 160)
+✓ bred.ak8-in-oms          ryms         css 160 px · tom 160 px · 12 provade
+     1366x768: "12 + 15" 160 -> 160 px (css 160)
+     1536x864: "12 + 15" 160 -> 160 px (css 160)
+✓ bred.ovn-kedja           växer        css 160 px · tom 160 px · 2 provade
+     1366x768: "2a + 4 + 2a + 4 = 4a + 8" 160 -> 209 px (css 160)
+     1536x864: "2a + 4 + 2a + 4 = 4a + 8" 160 -> 209 px (css 160)
+✓ d1-in.d1-in-n            ryms         css  46 px · tom  46 px · 68 provade
+     1366x768: "1234" 46 -> 46 px (css 46)
+     1536x864: "1234" 46 -> 46 px (css 46)
+✓ d1-in.d1-in-t            ryms         css  46 px · tom  46 px · 68 provade
+     1366x768: "1234" 46 -> 46 px (css 46)
+     1536x864: "1234" 46 -> 46 px (css 46)
+✓ enhet                    ryms         css  90 px · tom  90 px · 84 provade
+     1366x768: "1234" 90 -> 90 px (css 90)
+     1536x864: "1234" 90 -> 90 px (css 90)
+     1366x768: "1234" 90 -> 90 px (css 90)
+✓ forlang-dec              ryms         css  90 px · tom  90 px · 14 provade
+     1366x768: "1234" 90 -> 90 px (css 90)
+     1536x864: "1234" 90 -> 90 px (css 90)
+✗ forlang-in               FAST 8       css  42 px · tom  42 px · 8 provade
+     1366x768: "1234" 42 -> 42 px (css 42)
+     1536x864: "1234" 42 -> 42 px (css 42)
+✓ forlang-tal              ryms         css  52 px · tom  52 px · 14 provade
+     1366x768: "1234" 52 -> 52 px (css 52)
+     1536x864: "1234" 52 -> 52 px (css 52)
+✓ fr-ruta.ak8-bn           ryms         css  54 px · tom  54 px · 116 provade
+     1366x768: "144" 54 -> 54 px (css 54)
+     1536x864: "144" 54 -> 54 px (css 54)
+     1366x768: "144" 54 -> 54 px (css 54)
+✓ fr-ruta.ak8-bt           ryms         css  54 px · tom  54 px · 116 provade
+     1366x768: "144" 54 -> 54 px (css 54)
+     1536x864: "144" 54 -> 54 px (css 54)
+     1366x768: "144" 54 -> 54 px (css 54)
+✗ fr-ruta.ak8-frn          KLIPPER 624  css  62 px · tom  26 px · 684 provade
+     1366x768: "144" 26 -> 36 px (css 62)
+     1536x864: "144" 26 -> 36 px (css 62)
+     1366x768: "144" behover 27 px, rutan ger 22
+     klipper på: ak8/k1/addsub-brak.html, ak8/k1/berakningar.html, ak8/k1/div-brak.html
+     krymper på: ak7/k2/d2-byta-form/index.html, ak8/k1/addsub-brak.html, ak8/k1/berakningar.html
+✗ fr-ruta.ak8-frt          KLIPPER 624  css  62 px · tom  26 px · 684 provade
+     1366x768: "144" 26 -> 36 px (css 62)
+     1536x864: "144" 26 -> 36 px (css 62)
+     1366x768: "144" behover 27 px, rutan ger 22
+     klipper på: ak8/k1/addsub-brak.html, ak8/k1/berakningar.html, ak8/k1/div-brak.html
+     krymper på: ak7/k2/d2-byta-form/index.html, ak8/k1/addsub-brak.html, ak8/k1/berakningar.html
+✗ kedje-in                 FAST 6       css  42 px · tom  42 px · 6 provade
+     1366x768: "1234" 42 -> 42 px (css 42)
+     1536x864: "1234" 42 -> 42 px (css 42)
+✓ lucka                    krymper 12   css  80 px · tom  80 px · 786 provade
+     1366x768: "1234" 80 -> 80 px (css 80)
+     1536x864: "1234" 80 -> 80 px (css 80)
+     1366x768: "1234" 80 -> 80 px (css 80)
+     krymper på: ak7/k1/d5-tiopotenser/index.html, ak7/k1/d7-division/index.html
+✗ mellan-fin               KLIPPER 16   css  34 px · tom  34 px · 16 provade
+     1366x768: "1234" behover 33 px, rutan ger 31
+     1366x768: "1234" behover 33 px, rutan ger 31
+     1366x768: "1234" behover 33 px, rutan ger 31
+     klipper på: ak7/k2/d3-forlanga-forkorta/index.html
+✗ mellan-fin.mgn-in        KLIPPER 4    css  34 px · tom  34 px · 4 provade
+     1366x768: "1234" behover 33 px, rutan ger 31
+     1366x768: "1234" behover 33 px, rutan ger 31
+     1536x864: "1234" behover 33 px, rutan ger 31
+     klipper på: ak7/k2/d3-forlanga-forkorta/index.html
+✗ ml-cell.kors-cell        KLIPPER 48   css  62 px · tom  62 px · 96 provade
+     1366x768: "12 + 15" 62 -> 62 px (css 62)
+     1366x768: "12 + 15" behover 51 px, rutan ger 46
+     1366x768: "12 + 15" behover 51 px, rutan ger 46
+     klipper på: ak7/k2/d6-multiplikation-brak/index.html
+✓ ml-cell.ml-n             ryms         css  84 px · tom  84 px · 56 provade
+     1366x768: "12 + 15" 84 -> 84 px (css 84)
+     1536x864: "12 + 15" 84 -> 84 px (css 84)
+✗ ml-cell.ml-svar-hel      FAST 6       css  42 px · tom  42 px · 6 provade
+     1366x768: "1234" 42 -> 42 px (css 42)
+     1536x864: "1234" 42 -> 42 px (css 42)
+✗ ml-cell.ml-svar-n        FAST 44      css  42 px · tom  42 px · 44 provade
+     1366x768: "1234" 42 -> 42 px (css 42)
+     1536x864: "1234" 42 -> 42 px (css 42)
+✗ ml-cell.ml-svar-t        FAST 56      css  42 px · tom  42 px · 56 provade
+     1366x768: "1234" 42 -> 42 px (css 42)
+     1536x864: "1234" 42 -> 42 px (css 42)
+✓ ml-cell.ml-t             ryms         css  84 px · tom  84 px · 56 provade
+     1366x768: "12 + 15" 84 -> 84 px (css 84)
+     1536x864: "12 + 15" 84 -> 84 px (css 84)
+✓ mult-upp-ans             ryms         css  40 px · tom  40 px · 146 provade
+     1366x768: "8" 40 -> 40 px (css 40)
+     1536x864: "8" 40 -> 40 px (css 40)
+     1366x768: "8" 40 -> 40 px (css 40)
+✓ ova-mellan-box           krymper 66   css  90 px · tom  60 px · 66 provade
+     1366x768: "1234" 60 -> 74 px (css 90)
+     1536x864: "1234" 60 -> 74 px (css 90)
+     krymper på: ak7/k1/d2-fyraraknesatt/index.html
+✓ ova-slutsvar             krymper 30   css  90 px · tom  84 px · 30 provade
+     1366x768: "1234" 84 -> 84 px (css 90)
+     1536x864: "1234" 84 -> 84 px (css 90)
+     krymper på: ak7/k1/d2-fyraraknesatt/index.html
+✓ ova-svar                 ryms         css  90 px · tom  90 px · 30 provade
+     1366x768: "1234" 90 -> 90 px (css 90)
+     1536x864: "1234" 90 -> 90 px (css 90)
+✓ ova-term-box             krymper 10   css  90 px · tom  60 px · 10 provade
+     1366x768: "1234" 60 -> 60 px (css 90)
+     1536x864: "1234" 60 -> 60 px (css 90)
+     krymper på: ak7/k1/d2-fyraraknesatt/index.html
+✓ ova-tvatal               krymper 4    css  90 px · tom  80 px · 4 provade
+     1366x768: "1234" 80 -> 80 px (css 90)
+     1536x864: "1234" 80 -> 80 px (css 90)
+     krymper på: ak7/k1/d2-fyraraknesatt/index.html
+✓ ovn-foljd-in             växer        css  60 px · tom  60 px · 482 provade
+     1366x768: "1234" 60 -> 60 px (css 60)
+     1536x864: "1234" 60 -> 60 px (css 60)
+     1366x768: "1234" 60 -> 60 px (css 60)
+✗ ovn-in                   KLIPPER 2    css  90 px · tom  90 px · 14947 provade
+     1366x768: "tiotal" 90 -> 90 px (css 90)
+     1536x864: "tiotal" 90 -> 90 px (css 90)
+     1366x768: "1234" 90 -> 90 px (css 90)
+     klipper på: ak7/k1/d6-multiplikation/index.html
+     krymper på: ak7/k1/d10-pluggtillprov/index.html, ak7/k1/d7-division/index.html, ak7/k1/d1-positionssystem/uppgift.html?moment=storlek&blad=1A
+✓ ovn-intervall            ryms         css  90 px · tom  90 px · 18 provade
+     1366x768: "1234" 90 -> 90 px (css 90)
+     1536x864: "1234" 90 -> 90 px (css 90)
+     1366x768: "1234" 90 -> 90 px (css 90)
+✓ ovn-langsvar             ryms         css 103 px · tom 103 px · 8 provade
+     1366x768: "6998,01" 103 -> 103 px (css 103)
+     1536x864: "6998,01" 103 -> 103 px (css 103)
+     1366x768: "1999,999" 113 -> 113 px (css 113)
+✓ ovn-ordna-in             växer        css  56 px · tom  56 px · 70 provade
+     1366x768: "1234" 56 -> 59 px (css 56)
+     1536x864: "1234" 56 -> 59 px (css 56)
+     1366x768: "6,105" 56 -> 65 px (css 56)
+✓ prio-svar                ryms         css 120 px · tom 120 px · 24 provade
+     1366x768: "1234" 120 -> 120 px (css 120)
+     1536x864: "1234" 120 -> 120 px (css 120)
+✓ prio-vl                  ryms         css 160 px · tom 160 px · 24 provade
+     1366x768: "1234" 160 -> 160 px (css 160)
+     1536x864: "1234" 160 -> 160 px (css 160)
+✓ seg-text                 ryms         css  56 px · tom  56 px · 2868 provade
+     1366x768: "12 + 15" 56 -> 102 px (css 56)
+     1536x864: "12 + 15" 56 -> 102 px (css 56)
+     1366x768: "12 + 15" 56 -> 102 px (css 56)
+✓ stam-cell.stam-n         ryms         css  90 px · tom  90 px · 6 provade
+     1366x768: "1234" 90 -> 90 px (css 90)
+     1536x864: "1234" 90 -> 90 px (css 90)
+✓ stam-cell.stam-t         ryms         css  90 px · tom  90 px · 6 provade
+     1366x768: "1234" 90 -> 90 px (css 90)
+     1536x864: "1234" 90 -> 90 px (css 90)
+
+✗ SMALRUTE-SVEP RÖTT (1838) · 64 ruttyper på 328 sidor

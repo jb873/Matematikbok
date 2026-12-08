@@ -1,0 +1,35 @@
+
+UPPGIFTSSIDORNA I NYTT FORMAT — uppgiftssidorna och kapitel 4:s drillar loggar i sin store (hittade på skalet: 32 sidor)
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=addsub&blad=1A: 7 grupper → ·sub-begrepp:begrepp +1, ·add-begrepp:begrepp +4, ·add-begrepp:rakna +1, ·add-metoder:talsorterna +6, ·add-metoder:flytta-over +12, ·add-metoder:uppstallning +2, ·add-rakna:rakna +1, ·prio-samband:rakna +2
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=addsub&blad=1B: 7 grupper → ·sub-begrepp:begrepp +1, ·add-begrepp:begrepp +4, ·add-begrepp:rakna +1, ·add-metoder:talsorterna +6, ·add-metoder:flytta-over +12, ·add-metoder:uppstallning +2, ·add-rakna:rakna +1, ·prio-samband:rakna +2
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=addsub&blad=2A: 7 grupper → ·sub-begrepp:begrepp +2, ·sub-begrepp:rakna +2, ·sub-metoder:uppstallning +3, ·sub-metoder:bakifran +6, ·sub-metoder:okaminska +6, ·prio-samband:rakna +4, ·sub-rakna:rakna +4
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=addsub&blad=2B: 7 grupper → ·sub-begrepp:begrepp +2, ·sub-begrepp:rakna +2, ·sub-metoder:uppstallning +3, ·sub-metoder:bakifran +6, ·sub-metoder:okaminska +6, ·prio-samband:rakna +4, ·sub-rakna:rakna +4
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=addsub&blad=3A: 12 grupper → ·add-problem:problem +12, ·sub-problem:problem +12
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=addsub&blad=3B: 12 grupper → ·add-problem:problem +12, ·sub-problem:problem +12
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=addsub&blad=4A: 7 grupper → ·prio-samband:rakna +5, ·add-begrepp:begrepp +2, ·sub-rakna:rakna +2, ·prio-lagar:kommutativa +2, ·sub-problem:problem +2, ·add-metoder:uppstallning +1
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=addsub&blad=4B: 7 grupper → ·prio-samband:rakna +5, ·add-begrepp:begrepp +2, ·sub-rakna:rakna +2, ·prio-lagar:kommutativa +2, ·sub-problem:problem +2, ·add-metoder:uppstallning +1
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=mult&blad=1A: 5 grupper → ·mult-tabell:rakna +3, ·mult-begrepp:begrepp +2, ·mult-metoder:talsorterna +10, ·mult-metoder:dubbla +1, ·mult-metoder:uppstallning +4
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=mult&blad=1B: 5 grupper → ·mult-tabell:rakna +3, ·mult-begrepp:begrepp +2, ·mult-metoder:talsorterna +10, ·mult-metoder:dubbla +1, ·mult-metoder:uppstallning +4
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=mult&blad=2A: 5 grupper → ·mult-metoder:faktorer +9, ·mult-metoder:dubbla +11, ·mult-metoder:kompensation +9, ·prio-samband:rakna +1, ·mult-metoder:talsorterna +1, ·mult-metoder:uppstallning-stora +4
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=mult&blad=2B: 5 grupper → ·mult-metoder:faktorer +9, ·mult-metoder:dubbla +11, ·mult-metoder:kompensation +9, ·prio-samband:rakna +1, ·mult-metoder:talsorterna +1, ·mult-metoder:uppstallning-stora +4
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=mult&blad=3A: 7 grupper → ·mult-problem:problem +14
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=mult&blad=3B: 7 grupper → ·mult-problem:problem +14
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=mult&blad=4A: 6 grupper → ·mult-metoder:termer +6, ·mult-metoder:uppstallning +2, ·mult-begrepp:rakna +1, ·mult-problem:problem +2, ·prio-lagar:distributiva +1, ·mult-metoder:dubbla +1, ·prio-samband:rakna +1, ·mult-metoder:talsorterna +1
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=mult&blad=4B: 6 grupper → ·mult-metoder:termer +6, ·mult-metoder:uppstallning +2, ·mult-begrepp:rakna +1, ·mult-problem:problem +2, ·prio-lagar:distributiva +1, ·mult-metoder:dubbla +1, ·prio-samband:rakna +1, ·mult-metoder:talsorterna +1
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=div&blad=1A: 5 grupper → ·div-tabell:rakna +3, ·div-begrepp:begrepp +2, ·div-metoder:kort +9, ·prio-samband:rakna +1, ·div-begrepp:rakna +1
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=div&blad=1B: 5 grupper → ·div-tabell:rakna +3, ·div-begrepp:begrepp +2, ·div-metoder:kort +9, ·prio-samband:rakna +1, ·div-begrepp:rakna +1
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=div&blad=2A: 4 grupper → ·div-metoder:kort +13, ·prio-samband:rakna +2
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=div&blad=2B: 4 grupper → ·div-metoder:kort +13, ·prio-samband:rakna +2
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=div&blad=3A: 7 grupper → ·div-problem:problem +14
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=div&blad=3B: 7 grupper → ·div-problem:problem +14
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=div&blad=4A: 7 grupper → ·div-metoder:lang +2, ·prio-samband:rakna +1, ·div-problem:problem +3, ·div-begrepp:begrepp +3, ·div-metoder:kort +1
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=div&blad=4B: 7 grupper → ·div-metoder:lang +2, ·prio-samband:rakna +1, ·div-problem:problem +3, ·div-begrepp:begrepp +3, ·div-metoder:kort +1
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=1A: 4 grupper → ·prio-prioritering:rakna +18, ·prio-lagar:kommutativa +2, ·prio-lagar:associativa +4
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=1B: 4 grupper → ·prio-prioritering:rakna +18, ·prio-lagar:kommutativa +2, ·prio-lagar:associativa +4
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=2A: 4 grupper → ·prio-prioritering:rakna +13, ·prio-lagar:distributiva +7, ·prio-prioritering:metod +2
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=2B: 4 grupper → ·prio-prioritering:rakna +13, ·prio-lagar:distributiva +7, ·prio-prioritering:metod +2
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=3A: 6 grupper → ·prio-prioritering:metod +12
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=3B: 6 grupper → ·prio-prioritering:metod +12
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=4A: 6 grupper → ·prio-prioritering:rakna +8, ·prio-lagar:distributiva +4
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=4B: 6 grupper → ·prio-prioritering:rakna +8, ·prio-lagar:distributiva +4
+  uppgiftssidorna i nytt format: 32 sidor mätta, 606 försök

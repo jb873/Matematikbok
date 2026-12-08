@@ -1,0 +1,11 @@
+KONTROLL-SVEP — en obesvarad ruta är inte fel
+
+
+PER ÅRSKURS
+  ak7: 0 blad, 0 ger bort facit
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt (1 undantagna med prövat skäl)
+      undantagen: ak7/k1/d3-negativa-tal/index.html — inga uppgifter på momentsidan
+
+✓ KONTROLL-SVEP GRÖNT · 0 blad på 1 sidor

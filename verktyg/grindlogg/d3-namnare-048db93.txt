@@ -1,0 +1,13 @@
+NÄMNARE-GRIND — nämnaren = synliga svarsenheter · inga dolda · rätt ifyllt = full pott
+
+✗ ak7/k1/d3-negativa-tal/uppgift.html · Negativa tal: 27/30 · synliga 27
+     NÄMNAREN 30 > synliga svarsenheter 27 (rutor 26 + grids 1 + knapprader 0 + val 0 + uppställningar 0 + formkedjor 0)
+     allt fyllt ur data men 27 av 30
+? ak7/k1/d3-negativa-tal/uppgift.html · Negativa tal: ONÅBAR (ingen flik/nav visar bladet)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt (1 undantagna med prövat skäl)
+      undantagen: ak7/k1/d3-negativa-tal/index.html — inga uppgifter på momentsidan
+  ✓ V11: alla 2 anmälda mätvärden blev verkliga värden
+
+✗ NÄMNARE-GRIND RÖD (2) · 2 blad mätta

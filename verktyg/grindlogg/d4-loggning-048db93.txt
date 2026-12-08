@@ -1,0 +1,53 @@
+
+UPPGIFTSSIDORNA I NYTT FORMAT — uppgiftssidorna och kapitel 4:s drillar loggar i sin store (hittade på skalet: 16 sidor)
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=1A: LIVE ·bd-tillbrak:rakna ratt fick 0 nya försök, väntat 7
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=1A: LIVE ·bd-tillbrak:rakna fel fick 7 nya försök, väntat 0
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=1B: LIVE ·bd-tillbrak:rakna ratt fick 0 nya försök, väntat 7
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=1B: LIVE ·bd-tillbrak:rakna fel fick 7 nya försök, väntat 0
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=2A: LIVE ·bd-vaxla:rakna ratt fick 5 nya försök, väntat 9
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=2A: LIVE ·bd-tillbrak:rakna ratt fick 0 nya försök, väntat 3
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=2A: LIVE ·bd-vaxla:rakna fel fick 4 nya försök, väntat 0
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=2A: LIVE ·bd-tillbrak:rakna fel fick 3 nya försök, väntat 0
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=2B: LIVE ·bd-vaxla:rakna ratt fick 5 nya försök, väntat 9
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=2B: LIVE ·bd-tillbrak:rakna ratt fick 0 nya försök, väntat 3
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=2B: LIVE ·bd-vaxla:rakna fel fick 4 nya försök, väntat 0
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=2B: LIVE ·bd-tillbrak:rakna fel fick 3 nya försök, väntat 0
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=3A: LIVE ·bd-tillbrak:rakna ratt fick 0 nya försök, väntat 1
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=3A: LIVE ·bd-tillbrak:rakna fel fick 1 nya försök, väntat 0
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=3B: LIVE ·bd-tillbrak:rakna ratt fick 0 nya försök, väntat 1
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=3B: LIVE ·bd-tillbrak:rakna fel fick 1 nya försök, väntat 0
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=4A: LIVE ·bd-tillbrak:rakna ratt fick 3 nya försök, väntat 5
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=4A: LIVE ·bd-forlang:rakna ratt fick 0 nya försök, väntat 2
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=4A: LIVE ·bd-tillbrak:rakna fel fick 2 nya försök, väntat 0
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=4A: LIVE ·bd-forlang:rakna fel fick 2 nya försök, väntat 0
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=4B: LIVE ·bd-tillbrak:rakna ratt fick 3 nya försök, väntat 5
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=4B: LIVE ·bd-forlang:rakna ratt fick 0 nya försök, väntat 2
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=4B: LIVE ·bd-tillbrak:rakna fel fick 2 nya försök, väntat 0
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=4B: LIVE ·bd-forlang:rakna fel fick 2 nya försök, väntat 0
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=1A: LIVE ·bd-hundra:rakna ratt fick 3 nya försök, väntat 7
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=1A: LIVE ·bd-forlang:rakna ratt fick 0 nya försök, väntat 4
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=1A: LIVE ·bd-hundra:rakna fel fick 4 nya försök, väntat 0
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=1A: LIVE ·bd-forlang:rakna fel fick 4 nya försök, väntat 0
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=1B: LIVE ·bd-hundra:rakna ratt fick 3 nya försök, väntat 7
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=1B: LIVE ·bd-forlang:rakna ratt fick 0 nya försök, väntat 4
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=1B: LIVE ·bd-hundra:rakna fel fick 4 nya försök, väntat 0
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=1B: LIVE ·bd-forlang:rakna fel fick 4 nya försök, väntat 0
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=2A: LIVE ·bd-hundra:rakna ratt fick 0 nya försök, väntat 4
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=2A: LIVE ·bd-forlang:rakna ratt fick 0 nya försök, väntat 7
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=2A: LIVE ·bd-hundra:rakna fel fick 4 nya försök, väntat 0
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=2A: LIVE ·bd-forlang:rakna fel fick 7 nya försök, väntat 0
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=2B: LIVE ·bd-hundra:rakna ratt fick 0 nya försök, väntat 4
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=2B: LIVE ·bd-forlang:rakna ratt fick 0 nya försök, väntat 7
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=2B: LIVE ·bd-hundra:rakna fel fick 4 nya försök, väntat 0
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=2B: LIVE ·bd-forlang:rakna fel fick 7 nya försök, väntat 0
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=3A: 5 grupper → ·bd-hundra:rakna +2, ·bd-forlang:rakna +3
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=3B: 5 grupper → ·bd-hundra:rakna +2, ·bd-forlang:rakna +3
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=4A: LIVE ·bd-hundra:rakna ratt fick 1 nya försök, väntat 4
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=4A: LIVE ·bd-forlang:rakna ratt fick 1 nya försök, väntat 3
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=4A: LIVE ·bd-hundra:rakna fel fick 3 nya försök, väntat 0
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=4A: LIVE ·bd-forlang:rakna fel fick 2 nya försök, väntat 0
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=4B: LIVE ·bd-hundra:rakna ratt fick 1 nya försök, väntat 4
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=4B: LIVE ·bd-forlang:rakna ratt fick 1 nya försök, väntat 3
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=4B: LIVE ·bd-hundra:rakna fel fick 3 nya försök, väntat 0
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=4B: LIVE ·bd-forlang:rakna fel fick 2 nya försök, väntat 0
+  uppgiftssidorna i nytt format: 16 sidor mätta, 156 försök

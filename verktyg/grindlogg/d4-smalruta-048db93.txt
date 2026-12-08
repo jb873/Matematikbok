@@ -1,0 +1,42 @@
+SMALRUTE-SVEP — måttet ska vara ett golv, inte ett tak · mätt vid 1366x768 och 1536x864
+
+✓ brak-bada-dec            ryms         css  90 px · tom  90 px · 4 provade
+     1366x768: "1234" 90 -> 90 px (css 90)
+     1536x864: "1234" 90 -> 90 px (css 90)
+✗ brak-cell.brak-hel       KLIPPER 8    css  34 px · tom  34 px · 8 provade
+     1366x768: "1234" behover 42 px, rutan ger 32
+     1366x768: "1234" behover 42 px, rutan ger 32
+     1366x768: "1234" behover 42 px, rutan ger 32
+     klipper på: ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=2A, ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=4A
+✗ brak-cell.brak-n         KLIPPER 52   css  34 px · tom  34 px · 52 provade
+     1366x768: "1234" behover 37 px, rutan ger 34
+     1366x768: "1234" behover 37 px, rutan ger 34
+     1366x768: "1234" behover 37 px, rutan ger 34
+     klipper på: ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=1A, ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=2A, ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=3A
+✗ brak-cell.brak-t         KLIPPER 52   css  34 px · tom  34 px · 52 provade
+     1366x768: "1234" behover 37 px, rutan ger 34
+     1366x768: "1234" behover 37 px, rutan ger 34
+     1366x768: "1234" behover 37 px, rutan ger 34
+     klipper på: ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=1A, ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=2A, ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=3A
+✓ enhet                    ryms         css  90 px · tom  90 px · 16 provade
+     1366x768: "1234" 90 -> 90 px (css 90)
+     1536x864: "1234" 90 -> 90 px (css 90)
+     1366x768: "1234" 90 -> 90 px (css 90)
+✓ forlang-dec              ryms         css  90 px · tom  90 px · 30 provade
+     1366x768: "1234" 90 -> 90 px (css 90)
+     1536x864: "1234" 90 -> 90 px (css 90)
+     1366x768: "1234" 90 -> 90 px (css 90)
+✓ forlang-tal              ryms         css  52 px · tom  52 px · 30 provade
+     1366x768: "1234" 52 -> 52 px (css 52)
+     1536x864: "1234" 52 -> 52 px (css 52)
+     1366x768: "1234" 52 -> 52 px (css 52)
+✓ lucka                    ryms         css  80 px · tom  80 px · 20 provade
+     1366x768: "1234" 80 -> 80 px (css 80)
+     1536x864: "1234" 80 -> 80 px (css 80)
+     1366x768: "1234" 80 -> 80 px (css 80)
+✓ ovn-in                   ryms         css  90 px · tom  90 px · 50 provade
+     1366x768: "1234" 90 -> 90 px (css 90)
+     1536x864: "1234" 90 -> 90 px (css 90)
+     1366x768: "0,125" 90 -> 90 px (css 90)
+
+✗ SMALRUTE-SVEP RÖTT (112) · 9 ruttyper på 9 sidor

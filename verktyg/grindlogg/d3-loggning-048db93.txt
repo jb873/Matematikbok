@@ -1,0 +1,21 @@
+
+UPPGIFTSSIDORNA I NYTT FORMAT — uppgiftssidorna och kapitel 4:s drillar loggar i sin store (hittade på skalet: 18 sidor)
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=1A: 8 grupper → ·neg-begrepp:begrepp +30
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=1B: 8 grupper → ·neg-begrepp:begrepp +30
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=2A: 5 grupper → ·neg-rakna:addsub +17
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=2B: 5 grupper → ·neg-rakna:addsub +17
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=3A: 5 grupper → ·neg-rakna:addsub +18
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=3B: 5 grupper → ·neg-rakna:addsub +18
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=4A: 6 grupper → ·neg-rakna:addsub +11
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=4B: 6 grupper → ·neg-rakna:addsub +11
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=5A: 7 grupper → ·neg-rakna:addsub +11, ·neg-begrepp:begrepp +3
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=5B: 7 grupper → ·neg-rakna:addsub +11, ·neg-begrepp:begrepp +3
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=1A: 5 grupper → ·neg-rakna:multdiv +20
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=1B: 5 grupper → ·neg-rakna:multdiv +20
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=2A: 4 grupper → ·neg-rakna:multdiv +18
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=2B: 4 grupper → ·neg-rakna:multdiv +18
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=3A: 4 grupper → ·neg-rakna:multdiv +8
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=3B: 4 grupper → ·neg-rakna:multdiv +8
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=4A: 6 grupper → ·neg-rakna:multdiv +7
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=4B: 6 grupper → ·neg-rakna:multdiv +7
+  uppgiftssidorna i nytt format: 18 sidor mätta, 286 försök
