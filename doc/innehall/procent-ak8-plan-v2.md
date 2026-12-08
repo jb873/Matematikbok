@@ -1,4 +1,8 @@
-<!-- KÄLLA: åttans procentchatt, 2026-12-05, utgår från repots version (commit bf7796c). Enda ändringen: moment 3:s struktur (BESLUT Joachim 2026-12-05) i grundregeln, i översiktstabellen och i avsnittet Moment 3. PLACERING: doc/innehall/procent-ak8-plan-v2.md (ersätter; den förra versionen finns kvar i historiken). TILLÄGG 2026-12-05 (kväll): BESLUT om Andelens och Delens svarsrader, Delens och Det helas filer. -->
+<!-- KÄLLA: procent-ak8-plan-v2-moment3-d.md (2026-12-07). Kontroll av ramverkschatten 2026-12-07.  PLACERING: doc/innehall/procent-ak8-plan-v2.md (ersätter) -->
+
+---
+
+<!-- KÄLLA: åttans procentchatt, 2026-12-05, utgår från repots version (commit bf7796c). Enda ändringen: moment 3:s struktur (BESLUT Joachim 2026-12-05) i grundregeln, i översiktstabellen och i avsnittet Moment 3. PLACERING: doc/innehall/procent-ak8-plan-v2.md (ersätter; den förra versionen finns kvar i historiken). TILLÄGG 2026-12-05 (kväll): BESLUT om svarsraderna för Andelen, Delen och Det hela med miniräknare, och filerna för alla fyra delar av moment 3. -->
 
 # Procent åk 8 – plan v2
 
@@ -104,12 +108,19 @@ BESLUT (Joachim 2026-12-02): typvalet "Vad söks?" används på alla fyra bladen
 - Två steg: varje del på en exakt rad ("▢ % = ▢ · ▢ = ▢", produkten utan avrundning), sedan kombinationsraden med ≈ ("▢ + ▢ ≈ ▢" eller "▢ − ▢ ≈ ▢"), så att svaret avrundas först i sista steget. Procent av procent: två rader, den första exakt, den andra med det exakta resultatet som det hela och med ≈.
 - Jämföra, lika värden och rabatt: exakta rader ("Räkna exakt"), sedan välj tecken, sant/falskt eller flerval.
 
+**BESLUT (Joachim 2026-12-05): Det helas svarsrad med miniräknare.**
+- Två rader ur den spegelvända stegraden, utan mittraden: "▢ % = ▢" (det givna procenttalet och delen) och "100 % = ▢/▢ ≈ ▢" (exempel: 23 % = 186 kr, 100 % = 186/0,23 ≈ 809 kr). Täljaren är delen, och nämnaren är decimalformen (formruta: 0,23 godkänns, 23 och 23/100 underkänns). Svaret har `decimaler` och `enhet` och rättas enligt avrundningsregeln. Steget och raden "100 % = ▢ · ▢" faller bort, och stegens lista gäller inte.
+- När det som är kvar ges räknar eleven själv ut procenttalet för det som är kvar (100 − 38 = 62).
+- Resten-raden står under lästalen med samma regel som i sjuan (tom när det hela söks, krävs när det som är kvar söks). När den används går det hela jämnt ut, och raden med ▢/▢ har "=" ("Räkna exakt").
+
+**Åttans blandade blad:** typvalet "Vad söks?" (BESLUT 2026-12-02) följt av den godkända miniräknarraden för typen. Fyra uppgifter av varje typ, i en ordning utan mönster.
+
 | Sida | Blad | Innehåll | Underlag | Fil |
 |---|---|---|---|---|
 | Andelen (sjuans avsnitt 2), F-moment | 1–3 | 1 hela procent, en decimal, blandat · 2 lästal i ett steg, byta enhet och tid, större tal · 3 det hela först, delen är resten, andelen ändras, procentuell fördelning, jämföra, hitta felet | J 852–857, L blå 14–16, K 4214 och 4226, I 2054, H avs. 4:11–12, J 880, J 849–851, L röd 1–2 och 7–8 | ak8-procent-moment3-andelen.md (kontrollräknad, svarsraden GODKÄND) |
 | Delen (sjuans avsnitt 3), F-moment | 1–3 | 1 procent i hela tal, procent med decimaler, blandat · 2 lästal i ett steg, byta enhet och tid, större tal · 3 flera delar, det som är kvar, procent av procent, jämföra, lika värden, rabatt, hitta felet | L 10–14, J 800–807, I 2096, J 810, J 813, F 2028, K 4426 | ak8-procent-moment3-delen.md (kontrollräknad, svarsraden GODKÄND) |
-| Det hela (sjuans avsnitt 4), F-moment | 1–3 | 1 procent i hela tal, procent med decimaler, blandat · 2 lästal i ett steg, rabatt, byta enhet och tid, större tal · 3 via det som är kvar, nytt pris, resten, jämföra, rimligt svar, vem har räknat rätt, hitta felet | J 887–889, K 4507–4514 (utan ekvation), J Problem 7, K 4518–4519, K 4521–4526, I 2108, 4.3 nr 49–51 | ak8-procent-moment3-hela.md (svarsraden är ett FÖRSLAG som Joachim godkänner) |
-| Åttans moment 3 | 1 | blandat med typvalet "Vad söks?", eleven väljer metod | J 845, I 2108, K 4521 och 4526 | – |
+| Det hela (sjuans avsnitt 4), F-moment | 1–3 | 1 procent i hela tal, procent med decimaler, blandat · 2 lästal i ett steg, rabatt, byta enhet och tid, större tal · 3 via det som är kvar, nytt pris, resten, jämföra, rimligt svar, vem har räknat rätt, hitta felet | J 887–889, K 4507–4514 (utan ekvation), J Problem 7, K 4518–4519, K 4521–4526, I 2108, 4.3 nr 49–51 | ak8-procent-moment3-hela.md (kontrollräknad, svarsraden GODKÄND) |
+| Åttans moment 3 | 1 | blandat med typvalet "Vad söks?", eleven väljer metod: 12 lästal, fyra av varje typ, i ett eller två steg | J 845, I 2108, K 4521 och 4526 | ak8-procent-moment3-blandat.md |
 
 ---
 

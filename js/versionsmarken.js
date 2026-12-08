@@ -72,6 +72,7 @@
     "js/motor/blad/blad-ak8-d7.js": "326fe687",
     "js/motor/blad/blad-ak8-d8.js": "b033a702",
     "js/motor/blad/blad-ak8-k3-d2-repetition.js": "60fff636",
+    "js/motor/blad/blad-ak8-k3-d3-blandat.js": "298539cd",
     "js/motor/blad/blad-ak8-kvrot.js": "df4e085e",
     "js/motor/blad/blad-ak8-mult-parentes.js": "84e4ce64",
     "js/motor/blad/blad-ak8-parentes.js": "d39824a5",

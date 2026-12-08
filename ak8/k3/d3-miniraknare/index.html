@@ -10,7 +10,7 @@
      blad, F i åk 7 och kärna här. Varje blad är byggt en gång (js/motor/blad/blad-k4-d1-andelen-mr.js, sjuans
      uppgiftssida); här står länkarna dit, med ?retur= hit, och spärren ur samma NivaRad-nycklar som på sjuans sida.
      Alla tre områdena finns (Delen och Det hela sedan 2026-12-05 kväll); bara det som finns visas. Åttans eget blandade blad med typvalet
-     "Vad söks?" skrivs sist. Ingen Föreläsning, Dagens träning eller Test är planerad (utanTraning); Metodträningen
+     "Vad söks?" (nattens order punkt 6, Joachim 2026-12-07) står efter dem, på åttans egen uppgiftssida (uppgift.html). Ingen Föreläsning, Dagens träning eller Test är planerad (utanTraning); Metodträningen
      "Kommer senare". -->
 <link rel="stylesheet" href="../../../fonts/fonts.css?v=d5d13317">
 <link rel="stylesheet" href="../../../js/motor/blad/ak7-delkapitel-kanon.css?v=3ed76829">
@@ -78,6 +78,7 @@
 <script src="../../../js/motor/blad/blad-k4-d1-andelen-mr.js?v=b9003b3d"></script>
 <script src="../../../js/motor/blad/blad-k4-d1-delen-mr.js?v=ae8f0102"></script>
 <script src="../../../js/motor/blad/blad-k4-d1-hela-mr.js?v=0fa496d0"></script>
+<script src="../../../js/motor/blad/blad-ak8-k3-d3-blandat.js?v=298539cd"></script>   <!-- åttans eget blandade blad -->
 <script src="../../../js/motor/blad/nivarad.js?v=c84c8bdb"></script>
 <script src="../../../js/motor/navram/navram.js?v=35d66bdb"></script>
 <script src="../../../js/motor/arbetsyta/arbetsyta.js?v=86fe90de"></script>
@@ -96,7 +97,7 @@ if(window.Arbetsyta) window.Arbetsyta.retur();
    områdets namn efter, eftersom Delen och Det hela får egna blad i samma moment. */
 var T = { titel: { titel: 'Andel, del och hela med miniräknare' }.titel, blad: { etikett: 'Blad' }.etikett,
           andelen: { etikett: 'Andelen' }.etikett, delen: { etikett: 'Delen' }.etikett,
-          hela: { etikett: 'Det hela' }.etikett };
+          hela: { etikett: 'Det hela' }.etikett, blandat: { etikett: 'Blandat' }.etikett };
 /* OMRÅDENA: sjuans F-moment på uppgiftssidan (?moment=). Bara de som finns visas (bladfilen laddad). Retur: adressen hit
    sett från uppgiftssidan (tre nivåer upp till roten). Bladen öppnas i variant A; B väljs i uppgiftssidans växel. */
 var HIT = '../../../ak8/k3/d3-miniraknare/index.html', UPPGIFT = '../../../ak7/k4/d1-procent/uppgift.html';
@@ -121,6 +122,17 @@ function visaMoment(m){
       a.appendChild(el('span', 'nf-nr', T.blad + ' ' + b.nr)); a.appendChild(el('span', null, o.namn + (oppet ? '' : ' 🔒')));
       l1.appendChild(a);
     });
+  });
+  /* ÅTTANS BLANDADE BLAD (efter de tre områdena): typvalet "Vad söks?" och miniräknarraderna, på åttans uppgiftssida
+     (ak8/k3/d3-miniraknare/uppgift.html, Tillbaka hit). Samma spärr (NivaRad, egna nycklar). */
+  var BL = window.BLAD_AK8_K3_D3_BLANDAT;
+  if(BL) BL.MOMENT.blad.forEach(function(b){
+    var MO = BL.MOMENT, oppet = !window.NivaRad || window.NivaRad.nadd(MO.nivaPrefix, MO.nivaId, b.nr);
+    var a = el(oppet ? 'a' : 'span', 'nf-blad' + (oppet ? '' : ' is-locked'));
+    if(oppet) a.href = 'uppgift.html?moment=blandat&blad=' + b.nr + 'A';
+    else a.setAttribute('aria-disabled', 'true');
+    a.appendChild(el('span', 'nf-nr', T.blad + ' ' + b.nr)); a.appendChild(el('span', null, T.blandat + (oppet ? '' : ' 🔒')));
+    l1.appendChild(a);
   });
   S1.body.appendChild(l1);
   S1.satt(true);
