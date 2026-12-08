@@ -1,0 +1,55 @@
+
+UPPGIFTSSIDORNA I NYTT FORMAT — uppgiftssidorna och kapitel 4:s drillar loggar i sin store (hittade på skalet: 52 sidor)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=samma&blad=1A: 5 grupper → k3·alg-samla:rakna +21
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=samma&blad=1B: 5 grupper → k3·alg-samla:rakna +21
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=samma&blad=2A: 5 grupper → k3·alg-samla:rakna +20
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=samma&blad=2B: 5 grupper → k3·alg-samla:rakna +20
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=samma&blad=3A: 5 grupper → k3·alg-samla:rakna +20
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=samma&blad=3B: 5 grupper → k3·alg-samla:rakna +20
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=1A: 4 grupper → ·neg-rakna:addsub +15
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=1B: 4 grupper → ·neg-rakna:addsub +15
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=2A: 4 grupper → ·neg-rakna:addsub +15
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=2B: 4 grupper → ·neg-rakna:addsub +15
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=3A: 4 grupper → ·neg-rakna:addsub +13, ·neg-rakna:multdiv +5
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=3B: 4 grupper → ·neg-rakna:addsub +13, ·neg-rakna:multdiv +5
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=1A: 5 grupper → k3·alg-samla:rakna +23
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=1B: 5 grupper → k3·alg-samla:rakna +23
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=2A: 5 grupper → k3·alg-samla:rakna +20
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=2B: 5 grupper → k3·alg-samla:rakna +20
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=3A: 5 grupper → k3·alg-samla:rakna +23
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=3B: 5 grupper → k3·alg-samla:rakna +23
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=4A: 5 grupper → k3·alg-samla:rakna +20
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=4B: 5 grupper → k3·alg-samla:rakna +20
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=5A: 5 grupper → k3·alg-samla:rakna +23
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=5B: 5 grupper → k3·alg-samla:rakna +23
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=6A: 5 grupper → k3·alg-samla:rakna +20
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=6B: 5 grupper → k3·alg-samla:rakna +20
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=1A: 5 grupper → k3·alg-samla:rakna +20
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=1B: 5 grupper → k3·alg-samla:rakna +20
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=2A: 5 grupper → k3·alg-samla:rakna +20
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=2B: 5 grupper → k3·alg-samla:rakna +20
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=3A: 5 grupper → k3·alg-samla:rakna +21
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=3B: 5 grupper → k3·alg-samla:rakna +21
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=4A: 5 grupper → k3·alg-samla:rakna +21
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=4B: 5 grupper → k3·alg-samla:rakna +21
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=1A: 5 grupper → k3·alg-forenkla-parentes:rakna +31
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=1B: 5 grupper → k3·alg-forenkla-parentes:rakna +31
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2A: 5 grupper → k3·alg-forenkla-parentes:rakna +31
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2B: 5 grupper → k3·alg-forenkla-parentes:rakna +31
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3A: 5 grupper → k3·alg-forenkla-parentes:rakna +31
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3B: 5 grupper → k3·alg-forenkla-parentes:rakna +31
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=4A: 5 grupper → k3·alg-multiplicera-parentes:rakna +27
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=4B: 5 grupper → k3·alg-multiplicera-parentes:rakna +28
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5A: 5 grupper → k3·alg-multiplicera-parentes:rakna +31
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5B: 5 grupper → k3·alg-multiplicera-parentes:rakna +31
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=6A: 5 grupper → k3·alg-forenkla-parentes:problem +22
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=6B: 5 grupper → k3·alg-forenkla-parentes:problem +25
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test1: 8 grupper → k3·alg-samla:rakna +30
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test2: 8 grupper → ·neg-rakna:addsub +23, ·neg-rakna:multdiv +4, k3·alg-samla:rakna +8
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test3: 8 grupper → k3·alg-samla:rakna +27
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test4: 8 grupper → k3·alg-samla:rakna +32
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test5: 8 grupper → ·neg-rakna:addsub +3, k3·alg-samla:rakna +27
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test6: 8 grupper → ·neg-rakna:addsub +4, ·neg-rakna:multdiv +1, k3·alg-samla:rakna +23
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test7: 8 grupper → k3·alg-forenkla-parentes:rakna +24, k3·alg-multiplicera-parentes:rakna +18, k3·alg-forenkla-parentes:problem +5
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test8: 8 grupper → k3·alg-forenkla-parentes:rakna +19, k3·alg-multiplicera-parentes:rakna +23, k3·alg-forenkla-parentes:problem +5
+  uppgiftssidorna i nytt format: 52 sidor mätta, 1266 försök

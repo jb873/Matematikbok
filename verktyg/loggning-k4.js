@@ -114,6 +114,16 @@ const PROBE = String.raw`new Promise(function(res){
       // d2:s rutor (2026-12-07): mellanledet (första godkända formen), enheten, dela upp i termer (två termer med rätt summa),
       // två tal (talet på rutans plats). Räkneytans siffror fylls efteråt.
       if(i.dataset.mellan && i.dataset.svar === undefined && i.dataset.visa === undefined) return skriv(i, i.dataset.mellan.split('|')[0]);
+      // Mellanledet utan parentes (k3 d3 Parenteser, data-parentesmellan; 2026-12-08): rutan har inget eget facit, så
+      // proben skrev "undefined". Nu skrivs kärnans facit, byggt av rättarens egen funktion som facitvisningen
+      // (blad-karna-b.js, MellanledRattare.facitTermer), både när ledet krävs och när det är frivilligt.
+      if(i.dataset.parentesmellan !== undefined && window.MellanledRattare){
+        var mt = window.MellanledRattare.facitTermer(dek(i.dataset.parentesmellan));
+        if(mt) return skriv(i, mt.map(function(x, k){ return k === 0 ? x : (String(x)[0] === '-' ? ' - ' + String(x).slice(1) : ' + ' + x); }).join(''));
+      }
+      // Ett frivilligt led utan facit lämnas tomt, som eleven får göra (data-krav="frivilligt": tomt är varken fel eller
+      // räknat).
+      if(i.dataset.krav === 'frivilligt' && i.dataset.svar === undefined && i.dataset.visa === undefined) return skriv(i, '');
       if(i.dataset.enhet) return skriv(i, i.dataset.enhet);
       if(i.dataset.term !== undefined){ var T = parseFloat(i.dataset.term), h = Math.floor(T / 2); return skriv(i, h + ' + ' + (T - h)); }
       if(i.dataset.tvatal !== undefined) return skriv(i, i.dataset.tvatal.split(',')[+i.dataset.pos].replace('.', ','));

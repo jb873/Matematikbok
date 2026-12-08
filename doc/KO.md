@@ -75,9 +75,12 @@ Varje punkt säger vad som brister, var det mättes och när.
   - nämnare 6: d2-repetition 12/104 (typvalet, samma punkt), `ak7/k1/d8-avrundning` "Avrunda miniräknarens svar"
     53/60 och 52/60 ("allt fyllt ur data men 53 av 60"), och en ny V14-nolla: `ak7/k3/d5-problemlosning-nyformat/uppgift.html`
     gav noll mätpunkter utan skäl.
-  - loggning 36, alla på `ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html` (moment parenteser): ifylld med facit får
-    `alg-forenkla-parentes:rakna` 20 "rätt" och 11 "fel" i stället för 31 "rätt". Syns först nu, när benet mäter k3-storen
-    (1c). Proben eller rättningen — inte utrett.
+  - ~~loggning 36, alla på `ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html` (moment parenteser)~~ **Utrett och
+    rättat 2026-12-08 (Joachims svar punkt 1): felet låg i proben, inte i rättningen.** Mellanledet utan parentes
+    (`data-parentesmellan`) har inget eget facit, så proben skrev "undefined" i det. Rättningen är riktig: tomt
+    frivilligt led räknas inte, rätt led blir rätt, fel led blir fel. Proben skriver nu kärnans facit för ledet
+    (`MellanledRattare.facitTermer`, som facitvisningen). k3 d3 nytt format: 52 sidor, 1266 försök, grönt; sabotagen
+    tyst, dubbel och nod fäller.
   - smalruta 1838 (1810 före 1c, nu fler sidor mätta): samma ruttyper som förut (bråkceller, `fr-ruta`, mellanled,
     `ml-cell`); `ovn-in` klipper "tiotal" på `ak7/k1/d6-multiplikation`; `brak-cell` på procentens uppgiftssida
     (`andelen_mr` 2A, `blad=1A`); `forlang-in` (fast, 42 px, kapitel 2:s bråksidor). Kedjan mätte c1ed1f4, före k1 d2–d4 och åttans
