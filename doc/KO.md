@@ -229,13 +229,11 @@ Varje punkt säger vad som brister, var det mättes och när.
 - [x] **d2, d3 och d4: de tunga grindarna**, körda 2026-12-08 efter kedjan, en i taget (`--sida`; loggarna
   `verktyg/grindlogg/d2-*-048db93.txt`, `d3-*-048db93.txt`, `d4-*-048db93.txt`). Gröna: flerruts, brytning, keypad,
   momentsida på alla tre; nämnare på d2 och d4; smalruta på d3; loggning på d2 (32 sidor, 606 försök) och d3 (18 sidor,
-  286 försök). Kontroll-svepet är grönt men mäter 0 blad (det når inte uppgiftssidorna, se sidlist-grinden). Röda, se
-  de fyra punkterna nedan.
-- [ ] **Smalruta-svepet på d2: 1** (`ovn-in`, "FAST 1"). Svepet räknar en ruta som "krävde växt" när texten är bredare
-  än rutans inre bredd, men som klippt först vid mer än 1 px. Här ligger en ruta i det glappet (under 1 px), på
-  Addition och subtraktion Blad 1A eller 4A eller Division Blad 4A (de sidor där rutorna krymper). Min mätning av
-  samma blad (scrollbredd mot inre bredd, facit och svepets provtext) hittar ingen klippt ruta. Grindens gräns, inte
-  ändrad.
+  286 försök). Kontroll-svepet är grönt men mäter 0 blad (det når inte uppgiftssidorna, se sidlist-grinden). Smalruta
+  på d2: 1 (`ovn-in` "FAST 1": texten bredare än rutans inre bredd men under 1 px från klippning), samma antal och
+  slag som i punkten "Smalruta-svepet, d2" nedan (0,1 px). Min mätning av Prioriteringsregeln 2A, Addition och
+  subtraktion 1A och Division 4A (textbredd mot inre bredd) hittar ingen ruta i glappet, så rutan är inte utpekad.
+  Röda i övrigt: de tre punkterna nedan.
 - [ ] **Nämnar-grinden räknar inte bladkärnans teckenruta** (`.ovn-tecken`). d3 Blad 1A: nämnaren 30 > 27 synliga
   enheter (26 rutor + 1 rutnät; de tre "Sätt in < eller >" saknas i grindens räkning). Grindens lucka, inte sidans.
 - [ ] **Loggningsgrindens prob kan inte fylla den äldre bråkkärnans bråksvar** (d4, 48 brott: `bd-tillbrak` och
