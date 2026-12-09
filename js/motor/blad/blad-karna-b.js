@@ -904,8 +904,9 @@ function koeffUr(t){
   return parseFloat(m[1].replace(',', '.'));
 }
 /* Alternativens värden, och ordningen störst först (eller minst först). */
+/* ETT TAL UTAN NÄMNARE (k1 d4 v2, Joachim 2026-12-08): { t: '0,6' } är talet självt, inte t / n. */
 function ordnaOrdning(alt, storstForst){
-  var v = alt.map(function(a){ return koeffUr(a.t) / evalUttryck(a.n); });
+  var v = alt.map(function(a){ return a.n == null || a.n === '' ? koeffUr(a.t) : koeffUr(a.t) / evalUttryck(a.n); });
   return alt.map(function(a, i){ return i; }).sort(function(p, q){
     return storstForst === false ? v[p] - v[q] : v[q] - v[p];
   });
@@ -1616,7 +1617,10 @@ function bladHTML(blad){
          läser samma sanning. */
       if(rad.typ === 'ordnaKlick'){
         var _ord = ordnaOrdning(rad.alt, rad.storstForst !== false);
+        /* ETT TAL UTAN NÄMNARE (k1 d4 v2, Joachims ja 2026-12-08): { t: '0,6' } ritas som vanligt tal, bråken
+           staplade som förut. Ordningen och rättningen som förut. */
         var _innehall = rad.alt.map(function(a){
+          if(a.n == null || a.n === '') return '<span class="ovn-text ovn-num">' + minusUt(a.t) + '</span>';
           return '<span class="ovn-brak"><span class="ovn-brak-taljare">' + minusUt(a.t) + '</span>'
             + '<span class="ovn-brak-strecket"></span>'
             + '<span class="ovn-brak-namnare">' + minusUt(a.n) + '</span></span>';
@@ -1624,7 +1628,8 @@ function bladHTML(blad){
         html += '<div class="ovn-brak-rad ovn-ordnaklick-rad" data-rad="' + radNummer + '">';
         html += lbl(bokstav);
         html += AK8_UI.ordnaHTML(_innehall, { klass:'ovn-ordnaklick', altKlass:'ovn-ordnaklick-alt',
-          nrKlass:'ovn-ordnaklick-nr', attr:' data-ordning="' + _ord.join(',') + '"' });
+          nrKlass:'ovn-ordnaklick-nr', attr:' data-ordning="' + _ord.join(',') + '"'
+            + (rad.storstForst === false ? ' data-minst-forst="1"' : '') });
         html += '</div>';
         return;
       }
@@ -3416,13 +3421,14 @@ function bygg_blad(rotEl, blad){
       rad.classList.add(okOrd ? 'ovn-ordna-ok' : 'ovn-ordna-fel');
       rad.dataset.ordnaLast = '1';                   // rättad rad tar inga fler klick
       if(okOrd){ ratt++; return; }
-      /* FACIT: alternativen i rätt ordning, staplade som de står i uppgiften. */
+      /* FACIT: alternativen i rätt ordning, staplade som de står i uppgiften. Tecknet mellan dem följer ordningen:
+         < när den är minst först (storstForst: false), > när den är störst först (Joachim 2026-12-09; förr alltid >). */
       var alts = Array.prototype.slice.call(rad.querySelectorAll('.ovn-ordnaklick-alt'));
       var fas = document.createElement('div');
       fas.className = 'ovn-fasit';
       fas.innerHTML = 'rätt ordning: ' + ratt_ord.map(function(i){
         return alts[Number(i)] ? alts[Number(i)].innerHTML.replace(/<span class="ovn-ordnaklick-nr">[\s\S]*?<\/span>/, '') : '?';
-      }).join(' <span class="ovn-text">&gt;</span> ');
+      }).join(' <span class="ovn-text">' + (rad.dataset.minstForst ? '&lt;' : '&gt;') + '</span> ');
       rad.insertAdjacentElement('afterend', fas);
     });
     // ÖPPEN TALFÖLJD: rättas mot villkoret, inte mot ett facit. Hela raden är ETT svar.

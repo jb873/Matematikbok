@@ -1,0 +1,30 @@
+KONTROLL-SVEP — en obesvarad ruta är inte fel
+
+✗ ak7/k1/d5-tiopotenser/uppgift.html?moment=mult&blad=1A (13 rutor, 12 lämnades tomma, 1 valrutnät varav 1 obesvarade): 0 tomma rutor markerade, 0 fick facit, 1 obesvarade valrutnät markerade
+✗ ak7/k1/d5-tiopotenser/uppgift.html?moment=mult&blad=1B (13 rutor, 12 lämnades tomma, 1 valrutnät varav 1 obesvarade): 0 tomma rutor markerade, 0 fick facit, 1 obesvarade valrutnät markerade
+✗ ak7/k1/d5-tiopotenser/uppgift.html?moment=mult&blad=2A (17 rutor, 16 lämnades tomma, 1 valrutnät varav 1 obesvarade): 0 tomma rutor markerade, 0 fick facit, 1 obesvarade valrutnät markerade
+✗ ak7/k1/d5-tiopotenser/uppgift.html?moment=mult&blad=2B (17 rutor, 16 lämnades tomma, 1 valrutnät varav 1 obesvarade): 0 tomma rutor markerade, 0 fick facit, 1 obesvarade valrutnät markerade
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=mult&blad=3A (12 rutor, 11 lämnades tomma)
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=mult&blad=3B (12 rutor, 11 lämnades tomma)
+✗ ak7/k1/d5-tiopotenser/uppgift.html?moment=mult&blad=4A (5 rutor, 4 lämnades tomma, 1 valrutnät varav 1 obesvarade): 0 tomma rutor markerade, 0 fick facit, 1 obesvarade valrutnät markerade
+✗ ak7/k1/d5-tiopotenser/uppgift.html?moment=mult&blad=4B (5 rutor, 4 lämnades tomma, 1 valrutnät varav 1 obesvarade): 0 tomma rutor markerade, 0 fick facit, 1 obesvarade valrutnät markerade
+✗ ak7/k1/d5-tiopotenser/uppgift.html?moment=div&blad=1A (14 rutor, 13 lämnades tomma, 1 valrutnät varav 1 obesvarade): 0 tomma rutor markerade, 0 fick facit, 1 obesvarade valrutnät markerade
+✗ ak7/k1/d5-tiopotenser/uppgift.html?moment=div&blad=1B (14 rutor, 13 lämnades tomma, 1 valrutnät varav 1 obesvarade): 0 tomma rutor markerade, 0 fick facit, 1 obesvarade valrutnät markerade
+✗ ak7/k1/d5-tiopotenser/uppgift.html?moment=div&blad=2A (21 rutor, 20 lämnades tomma, 1 valrutnät varav 1 obesvarade): 0 tomma rutor markerade, 0 fick facit, 1 obesvarade valrutnät markerade
+✗ ak7/k1/d5-tiopotenser/uppgift.html?moment=div&blad=2B (21 rutor, 20 lämnades tomma, 1 valrutnät varav 1 obesvarade): 0 tomma rutor markerade, 0 fick facit, 1 obesvarade valrutnät markerade
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=div&blad=3A (12 rutor, 11 lämnades tomma)
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=div&blad=3B (12 rutor, 11 lämnades tomma)
+✗ ak7/k1/d5-tiopotenser/uppgift.html?moment=div&blad=4A (8 rutor, 7 lämnades tomma, 5 valrutnät varav 5 obesvarade): 0 tomma rutor markerade, 0 fick facit, 5 obesvarade valrutnät markerade
+✗ ak7/k1/d5-tiopotenser/uppgift.html?moment=div&blad=4B (8 rutor, 7 lämnades tomma, 5 valrutnät varav 5 obesvarade): 0 tomma rutor markerade, 0 fick facit, 5 obesvarade valrutnät markerade
+✗ ak7/k1/d5-tiopotenser/uppgift.html?test=mult-test1 (13 rutor, 12 lämnades tomma, 1 valrutnät varav 1 obesvarade): 0 tomma rutor markerade, 0 fick facit, 1 obesvarade valrutnät markerade
+✗ ak7/k1/d5-tiopotenser/uppgift.html?test=div-test1 (15 rutor, 14 lämnades tomma, 1 valrutnät varav 1 obesvarade): 0 tomma rutor markerade, 0 fick facit, 1 obesvarade valrutnät markerade
+
+PER ÅRSKURS
+  ak7: 18 blad, 14 ger bort facit
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt (1 undantagna med prövat skäl)
+      undantagen: ak7/k1/d5-tiopotenser/index.html — inga uppgifter på momentsidan
+  ✓ V11: alla 108 anmälda mätvärden blev verkliga värden
+
+✗ KONTROLL-SVEP RÖTT (22) · 18 blad på 19 sidor

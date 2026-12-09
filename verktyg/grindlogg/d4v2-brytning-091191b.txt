@@ -1,0 +1,42 @@
+BRYTNING-GRIND — K-D strukturerad brytning · K-E korta rutor som växer · K-F strecket mellan huvuduppgifter
+
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=1A @1366x768 · Bråkform och decimalform: 15 rader, 4 uppgifter, 22 rutor, 15 bokstäver, 8=/0 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=1A @1366x768 · Bråkform och decimalform: 15 rader, 4 uppgifter, 23 rutor, 15 bokstäver, 9=/0 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=1A @1536x864 · Bråkform och decimalform: 15 rader, 4 uppgifter, 22 rutor, 15 bokstäver, 8=/0 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=1A @1536x864 · Bråkform och decimalform: 15 rader, 4 uppgifter, 23 rutor, 15 bokstäver, 9=/0 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=2A @1366x768 · Bråkform och decimalform: 14 rader, 6 uppgifter, 20 rutor, 13 bokstäver, 8=/0 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=2A @1366x768 · Bråkform och decimalform: 14 rader, 6 uppgifter, 20 rutor, 13 bokstäver, 8=/0 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=2A @1536x864 · Bråkform och decimalform: 14 rader, 6 uppgifter, 20 rutor, 13 bokstäver, 8=/0 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=2A @1536x864 · Bråkform och decimalform: 14 rader, 6 uppgifter, 20 rutor, 13 bokstäver, 8=/0 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=3A @1366x768 · Bråkform och decimalform: 2 rader, 6 uppgifter, 7 rutor, 2 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=3A @1366x768 · Bråkform och decimalform: 2 rader, 6 uppgifter, 7 rutor, 2 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=3A @1536x864 · Bråkform och decimalform: 2 rader, 6 uppgifter, 7 rutor, 2 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=3A @1536x864 · Bråkform och decimalform: 2 rader, 6 uppgifter, 7 rutor, 2 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=4A @1366x768 · Bråkform och decimalform: 14 rader, 8 uppgifter, 14 rutor, 13 bokstäver, 5=/2 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=4A @1366x768 · Bråkform och decimalform: 14 rader, 8 uppgifter, 14 rutor, 13 bokstäver, 5=/2 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=4A @1536x864 · Bråkform och decimalform: 14 rader, 8 uppgifter, 14 rutor, 13 bokstäver, 5=/2 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=4A @1536x864 · Bråkform och decimalform: 14 rader, 8 uppgifter, 14 rutor, 13 bokstäver, 5=/2 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=1A @1366x768 · Tiondelar och hundradelar: 12 rader, 4 uppgifter, 19 rutor, 11 bokstäver, 4=/0 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=1A @1366x768 · Tiondelar och hundradelar: 12 rader, 4 uppgifter, 19 rutor, 11 bokstäver, 4=/0 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=1A @1536x864 · Tiondelar och hundradelar: 12 rader, 4 uppgifter, 19 rutor, 11 bokstäver, 4=/0 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=1A @1536x864 · Tiondelar och hundradelar: 12 rader, 4 uppgifter, 19 rutor, 11 bokstäver, 4=/0 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=2A @1366x768 · Tiondelar och hundradelar: 11 rader, 4 uppgifter, 22 rutor, 11 bokstäver, 7=/0 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=2A @1366x768 · Tiondelar och hundradelar: 11 rader, 4 uppgifter, 22 rutor, 11 bokstäver, 7=/0 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=2A @1536x864 · Tiondelar och hundradelar: 11 rader, 4 uppgifter, 22 rutor, 11 bokstäver, 7=/0 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=2A @1536x864 · Tiondelar och hundradelar: 11 rader, 4 uppgifter, 22 rutor, 11 bokstäver, 7=/0 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=3A @1366x768 · Tiondelar och hundradelar: 3 rader, 5 uppgifter, 5 rutor, 0 bokstäver, 0=/1 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=3A @1366x768 · Tiondelar och hundradelar: 3 rader, 5 uppgifter, 5 rutor, 0 bokstäver, 0=/1 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=3A @1536x864 · Tiondelar och hundradelar: 3 rader, 5 uppgifter, 5 rutor, 0 bokstäver, 0=/1 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=3A @1536x864 · Tiondelar och hundradelar: 3 rader, 5 uppgifter, 5 rutor, 0 bokstäver, 0=/1 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=4A @1366x768 · Tiondelar och hundradelar: 7 rader, 4 uppgifter, 10 rutor, 6 bokstäver, 2=/0 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=4A @1366x768 · Tiondelar och hundradelar: 7 rader, 4 uppgifter, 10 rutor, 6 bokstäver, 2=/0 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=4A @1536x864 · Tiondelar och hundradelar: 7 rader, 4 uppgifter, 10 rutor, 6 bokstäver, 2=/0 fria svar
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=4A @1536x864 · Tiondelar och hundradelar: 7 rader, 4 uppgifter, 10 rutor, 6 bokstäver, 2=/0 fria svar
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt (2 undantagna med prövat skäl)
+      undantagen: ak7/k1/d4-brak-decimal/index.html @1366x768 — inga uppgifter på momentsidan
+      undantagen: ak7/k1/d4-brak-decimal/index.html @1536x864 — inga uppgifter på momentsidan
+  ✓ V11: alla 192 anmälda mätvärden blev verkliga värden
+
+✓ BRYTNING-GRIND GRÖN · 32 blad, 312 rader, 164 uppgifter, 478 rutor

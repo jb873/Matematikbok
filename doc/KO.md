@@ -32,7 +32,9 @@ Varje punkt säger vad som brister, var det mättes och när.
   berörs inte (typvalet rättas vid klicket). Regeln säger att facit bara visas för det eleven svarat på (filhuvudet i
   `verktyg/kontroll-svep.js`, order 2026-09-30), och teckenrutan följer den redan ("ingen vald knapp = obesvarad").
   **Förslag:** visa de rätta alternativen bara i en valruta där eleven valt något, som teckenrutan. Det ändrar alla
-  sidor ovan och är inte gjort. Samma sak gäller k1 d5 (flerval, sant/falskt och para ihop, 2026-12-08). Fråga till
+  sidor ovan och är inte gjort. Samma sak gäller k1 d5 (flerval, sant/falskt och para ihop, 2026-12-08) och k1 d4 v2
+  (18 valrutor på 8 blad: M1 Blad 3 och 4, M2 Blad 1 och 4, A och B; `verktyg/grindlogg/d4v2-kontroll-091191b.txt`,
+  2026-12-09). Fråga till
   Joachim: ska det byggas? Svepet i övrigt: 16 på k2 d3 och nians 4, båda
   kända (`verktyg/grindlogg/kontroll-be0e819.txt`; `--sabba grid` fäller).
 
@@ -196,7 +198,8 @@ Varje punkt säger vad som brister, var det mättes och när.
   Årskurs {n}, Kapitel {n}, Åk {n}, Digitalt läromedel i matematik); `kapitel-lista.js`: Repetition; provets data:
   Taluppfattning. Elevtext-låset står på 1 711 nya mallar. 2026-12-08, efter k1 d4 och d5 i nytt format: 2 504 nya
   och 160 borttagna (d5:s blad, test och banker väntar på godkännande som de andra). Efter åttans moment 2 v2: 2 663 nya
-  och 239 borttagna (v2:s texter nya, v1:s typvalstexter borta).
+  och 239 borttagna (v2:s texter nya, v1:s typvalstexter borta). Efter k1 d4 v2 (2026-12-09): 2 670 nya och 239
+  borttagna (d4 v2:s nya texter, bland dem "Räcker grädden?" och "Hur mycket grädde blir över?").
 
 ## Kapitel 1 åk 7 i nytt format (Joachim 2026-12-06)
 
@@ -246,13 +249,14 @@ Varje punkt säger vad som brister, var det mättes och när.
   metodträningen ritas av `blad-karna-b.js`; `k1-d4-brak.css` är borttagen. Den äldre bråkkärnan och dess tillägg
   (`utanTitel`, `logg`, `onResultat`) står orörda och används bara av sidor som inte är flyttade. Bladets rubrik är
   momentets namn (kärnan b ritar alltid en rubrik).
-- [ ] **d4 v2: de strukna typerna kan läggas tillbaka** (flerval, teckenruta, ordna, tallinje, sant/falskt): d4 står
-  på bladkärnan b sedan 2026-12-08. **Innehållet är skrivet 2026-12-09** (order "k1 d4 Bråkform och decimalform,
-  version 2", Joachim 2026-12-08): `k1-d4-brak-decimal-v2.md` i Hämtade filer, v1 orörd. Ändringarna mot v1 står i
-  filens avsnitt 4, punkt 5–13, och väntar på ditt ja. Placeringen av tallinjen (M1 B1:4), teckenrutan (M1 B2:5) och
-  ordna (M1 B2:6) är Codes förslag. **Godkänd ny del (Joachim 2026-12-08):** klick-ordnan (`ordnaKlick`) ritar ett tal
-  utan nämnare som vanligt tal (0,6), bråken staplade som förut, ordning och rättning som förut. Den byggs när d4 v2
-  byggs och ändrar ingen annan sida. Inget byggs utan egen order.
+- [x] **d4 v2: de strukna typerna tillbaka.** Stängd 2026-12-09 (order "k1 d4 version 2: godkänd", Joachim
+  2026-12-09). Byggd ordagrant ur `doc/innehall/k1-d4-brak-decimal-v2.md` (v1 står kvar): tallinjen (M1 B1:4),
+  teckenrutan och storleksordna (M1 B2:5–6), ja/nej (M1 B3:6a), flerval hitta felet (M1 B4:1, M2 B4:1), sant/falskt
+  (M1 B4:2), välj två bråk (M1 B4:3), välj ur ruta (M2 B1:4). Uppgiftssidan laddar `tecken.css`. Klick-ordnan ritar
+  ett tal utan nämnare som vanligt tal (Joachims ja 2026-12-08). **Facitraden i klick-ordnan** sätter "<" när ordningen
+  är minst först och ">" när den är störst först (Joachims val 2026-12-09, förr alltid ">"); det rättar också k1 d5:s
+  kvoter (Division Blad 4), där facit förut stod "30/100 > 30/10 > …". KONVENTIONER: "Klick-ordnan: ett tal utan
+  nämnare och facitets tecken".
 - [ ] **d4: de blandade uppgifterna står utan rubrik** (Moment 1 Blad 1 uppgift 3 och Blad 2 uppgift 4, bara "3." och
   "4."): ordern strök introts mening som rubrik. Moment 2 Blad 2 uppgift 4 behåller sin egen rubrik ("Skriv
   decimaltalet i bråkform och förläng bråket till hundradelar"), som inte är introts mening.

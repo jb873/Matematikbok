@@ -1,0 +1,11 @@
+FLERRUTS-GRIND — sista rutan rätt, övriga fel: raden får inte bli ✓; tallinje/talföljd/hopp visar status per ruta
+
+✓ ak7/k1/d4-brak-decimal/uppgift.html · Bråkform och decimalform: 7/7 flerrutsrader provade
+✓ ak7/k1/d4-brak-decimal/uppgift.html · Bråkform och decimalform: 7/7 flerrutsrader provade
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt (1 undantagna med prövat skäl)
+      undantagen: ak7/k1/d4-brak-decimal/index.html — inga rutor på momentsidan
+  ✓ V11: alla 4 anmälda mätvärden blev verkliga värden
+
+✓ FLERRUTS-GRIND GRÖN · 14 rader provade

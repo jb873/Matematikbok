@@ -1,0 +1,28 @@
+UPPGIFT-GRIND — K-A bokstav · K-A egen rad · K-B beräkna-kedjan · K-C två rutor
+
+   · ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=1A: bokstav ensam ovanför 4 figur (fälls inte)
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=1A (8 uppgifter)
+   · ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=1B: bokstav ensam ovanför 4 figur (fälls inte)
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=1B (8 uppgifter)
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=2A (12 uppgifter)
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=2B (12 uppgifter)
+   · ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=3A: bokstav ensam ovanför 2 rutor (fälls inte)
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=3A (12 uppgifter)
+   · ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=3B: bokstav ensam ovanför 2 rutor (fälls inte)
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=3B (12 uppgifter)
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=4A (16 uppgifter)
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=4B (16 uppgifter)
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=1A (8 uppgifter)
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=1B (8 uppgifter)
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=2A (8 uppgifter)
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=2B (8 uppgifter)
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=3A (10 uppgifter)
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=3B (10 uppgifter)
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=4A (8 uppgifter)
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=4B (8 uppgifter)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 2 anmälda mätvärden blev verkliga värden
+
+✓ UPPGIFT-GRIND GRÖN · 17 sidor, 164 uppgifter

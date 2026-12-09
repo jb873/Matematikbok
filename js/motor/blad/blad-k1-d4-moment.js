@@ -1,7 +1,12 @@
 /* blad-k1-d4-moment.js — MOMENTEN I NYTT FORMAT för k1 Del 4 Bråkform och decimalform (åk 7): Moment 1 Bråkform och
    decimalform och Moment 2 Tiondelar och hundradelar, Blad 1–4 i variant A och B (nattens order punkt 5, Joachim
    2026-12-07).
-   KÄLLA: doc/innehall/k1-d4-brak-decimal.md (kontrollerad av ramverkschatten 2026-12-07). Uppgifter, tal och facit
+   VERSION 2 (Joachim 2026-12-09, godkänd): KÄLLA doc/innehall/k1-d4-brak-decimal-v2.md (kontrollerad av ramverkschatten
+   2026-12-09). v1 med de strukna typerna tillbaka: tallinjen (M1 B1:4), teckenrutan och storleksordna (M1 B2:5–6),
+   ja/nej (M1 B3:6a), flerval hitta felet (M1 B4:1, M2 B4:1), sant/falskt (M1 B4:2), välj två bråk (M1 B4:3, förr
+   luckorna "0,4 = ▢/5"), välj ur ruta (M2 B1:4). M1 Blad 4 uppgift 2–7 blev 3–8. Klick-ordnan ritar ett tal utan
+   nämnare som vanligt tal (ny del i kärnan, Joachims ja 2026-12-08).
+   v1: doc/innehall/k1-d4-brak-decimal.md (kontrollerad av ramverkschatten 2026-12-07). Uppgifter, tal och facit
    ordagrant; förlagan [inom hakparentes] står bara i källan. Bladets rubrik är momentets namn (KONVENTIONER, MOMENT
    OCH BLAD), som d1–d3. Lövtaggarna ‹…› i källan gäller: grupp.logg när hela
    uppgiften har ett löv, rad.logg när deluppgifterna har var sitt (de blandade uppgifterna).
@@ -38,10 +43,17 @@ var RUB = {
   ihundra:  { rubrik: 'Skriv talet i hundradelar' }.rubrik,
   forkorta: { rubrik: 'Förkorta till hundradelar och skriv som decimaltal' }.rubrik,
   bada:     { rubrik: 'Skriv decimaltalet i bråkform och förläng bråket till hundradelar' }.rubrik,
-  enklasteD:{ rubrik: 'Skriv decimaltalet som bråk i enklaste form' }.rubrik
+  enklasteD:{ rubrik: 'Skriv decimaltalet som bråk i enklaste form' }.rubrik,
+  // v2 (Joachim 2026-12-09)
+  pilar:    { rubrik: 'Vilka tal pekar pilarna på? Svara i decimalform.' }.rubrik,
+  tecken:   { rubrik: 'Sätt in <, > eller =' }.rubrik,
+  ordna:    { rubrik: 'Storleksordna talen från minst till störst' }.rubrik,
+  stammer:  { rubrik: 'Stämmer det? Markera Sant eller Falskt.' }.rubrik,
+  valjTva:  { rubrik: 'Välj de två bråk som är lika med decimaltalet' }.rubrik
 };
+var SF = [{ alt: 'Sant' }.alt, { alt: 'Falskt' }.alt], JN = [{ alt: 'Ja' }.alt, { alt: 'Nej' }.alt];
 var V = 'bd-vaxla:rakna', T = 'bd-tillbrak:rakna', H = 'bd-hundra:rakna', F = 'bd-forlang:rakna';
-function g(rubrik, logg, rader){ return { rubrik: rubrik, logg: logg, rader: rader }; }
+function g(rubrik, logg, rader, meningar){ var o = { rubrik: rubrik, logg: logg, rader: rader }; if(meningar) o.meningar = meningar; return o; }
 
 /* ═════════════ MOMENT 1 BRÅKFORM OCH DECIMALFORM ═════════════ */
 var BRAKDEC = {
@@ -49,25 +61,31 @@ var BRAKDEC = {
     g(RUB.tilldec, V, [['dec', 1, 2], ['dec', 3, 4], ['dec', 2, 5], ['dec', 7, 10]]),
     g(RUB.enklaste, T, [['brak', '0,5', 1, 2], ['brak', '0,25', 1, 4], ['brak', '0,8', 4, 5], ['brak', '0,6', 3, 5],
                         ['brak', '0,2', 1, 5], ['brak', '0,3', 3, 10]]),
-    g('', null, [['dec', 9, 10, V], ['brak', '0,4', 2, 5, T], ['dec', 1, 5, V]])
+    g('', null, [['dec', 9, 10, V], ['brak', '0,4', 2, 5, T], ['dec', 1, 5, V]]),
+    g(RUB.pilar, V, [['linje', 4, 'A', 0.25], ['linje', 5, 'B', 0.6]])
   ],
   '1B': [
     g(RUB.tilldec, V, [['dec', 1, 4], ['dec', 3, 5], ['dec', 4, 5], ['dec', 3, 10]]),
     g(RUB.enklaste, T, [['brak', '0,75', 3, 4], ['brak', '0,4', 2, 5], ['brak', '0,1', 1, 10], ['brak', '0,9', 9, 10],
                         ['brak', '0,7', 7, 10], ['brak', '2,5', 5, 2]]),
-    g('', null, [['dec', 1, 10, V], ['brak', '0,6', 3, 5, T], ['dec', 1, 2, V]])
+    g('', null, [['dec', 1, 10, V], ['brak', '0,6', 3, 5, T], ['dec', 1, 2, V]]),
+    g(RUB.pilar, V, [['linje', 4, 'A', 0.75], ['linje', 5, 'B', 0.4]])
   ],
   '2A': [
     g(RUB.tilldec, V, [['dec', 1, 8], ['dec', 5, 8], ['dec', 9, 10]]),
     g(RUB.enklaste, T, [['brak', '0,875', 7, 8], ['brak', '0,375', 3, 8]]),
     g(RUB.blandad, V, [['bada', 7, 4], ['bada', 6, 5]]),
-    g('', null, [['dec', 11, 10, V], ['brak', '1,75', 7, 4, T], ['dec', 3, 2, V]])
+    g('', null, [['dec', 11, 10, V], ['brak', '1,75', 7, 4, T], ['dec', 3, 2, V]]),
+    g(RUB.tecken, V, [['tecken', '3/8 ___ 0,4', '<'], ['tecken', '1,25 ___ 5/4', '='], ['tecken', '0,9 ___ 7/8', '>']]),
+    g(RUB.ordna, V, [['ordna', ['0,7', '5/8', '1,4', '0,6', '11/8']]])
   ],
   '2B': [
     g(RUB.tilldec, V, [['dec', 3, 8], ['dec', 7, 8], ['dec', 7, 10]]),
     g(RUB.enklaste, T, [['brak', '0,125', 1, 8], ['brak', '0,625', 5, 8]]),
     g(RUB.blandad, V, [['bada', 9, 4], ['bada', 8, 5]]),
-    g('', null, [['dec', 13, 10, V], ['brak', '2,25', 9, 4, T], ['dec', 5, 2, V]])
+    g('', null, [['dec', 13, 10, V], ['brak', '2,25', 9, 4, T], ['dec', 5, 2, V]]),
+    g(RUB.tecken, V, [['tecken', '5/8 ___ 0,6', '>'], ['tecken', '3,5 ___ 7/2', '='], ['tecken', '0,3 ___ 3/8', '<']]),
+    g(RUB.ordna, V, [['ordna', ['0,4', '3/8', '1,3', '0,3', '5/4']]])
   ],
   '3A': [
     g('', V, [['problem', { fraga: 'En planka är 3/4 m lång. Hur lång är den i meter, skrivet som decimaltal?' }.fraga, 0.75, 'm']]),
@@ -75,7 +93,9 @@ var BRAKDEC = {
     g('', V, [['problem', { fraga: 'En film är 45 minuter lång. Hur många timmar är det, skrivet som decimaltal?' }.fraga, 0.75, 'h']]),
     g('', T, [['fraga', { fraga: 'Ali springer 0,6 km. Hur långt är det i bråkform, i enklaste form?' }.fraga, 3, 5]]),
     g('', V, [['problem', { fraga: 'I ett recept står 1 1/2 dl mjölk. Hur många dl är det, skrivet som decimaltal?' }.fraga, 1.5, 'dl']]),
-    g('', V, [['problem', { fraga: 'Det finns 0,7 dl grädde. Receptet behöver 3/5 dl. Hur mycket grädde blir över?' }.fraga, 0.1, 'dl']])
+    g('', V, [['val', { fraga: 'Räcker grädden?' }.fraga, JN, 'Ja'],
+              ['problem', { fraga: 'Hur mycket grädde blir över?' }.fraga, 0.1, 'dl']],
+      [{ mening: 'Det finns 0,7 dl grädde. Receptet behöver 3/5 dl.' }.mening])
   ],
   '3B': [
     g('', V, [['problem', { fraga: 'Ett rep är 4/5 m långt. Hur långt är det i meter, skrivet som decimaltal?' }.fraga, 0.8, 'm']]),
@@ -83,11 +103,17 @@ var BRAKDEC = {
     g('', V, [['problem', { fraga: 'En rast är 15 minuter lång. Hur många timmar är det, skrivet som decimaltal?' }.fraga, 0.25, 'h']]),
     g('', T, [['fraga', { fraga: 'Bea simmar 0,8 km. Hur långt är det i bråkform, i enklaste form?' }.fraga, 4, 5]]),
     g('', V, [['problem', { fraga: 'I ett recept står 2 1/4 dl mjöl. Hur många dl är det, skrivet som decimaltal?' }.fraga, 2.25, 'dl']]),
-    g('', V, [['problem', { fraga: 'Det finns 0,9 dl grädde. Receptet behöver 3/4 dl. Hur mycket grädde blir över?' }.fraga, 0.15, 'dl']])
+    g('', V, [['val', { fraga: 'Räcker grädden?' }.fraga, JN, 'Ja'],
+              ['problem', { fraga: 'Hur mycket grädde blir över?' }.fraga, 0.15, 'dl']],
+      [{ mening: 'Det finns 0,9 dl grädde. Receptet behöver 3/4 dl.' }.mening])
   ],
   '4A': [
-    g('', V, [['enkel', { fraga: 'Ali skrev 1/4 = 0,4. Vilket är det rätta decimaltalet?' }.fraga, 0.25]]),
-    g(RUB.rutan, T, [['saknad', '0,4', 5, 2], ['saknad', '0,4', 10, 4], ['saknad', '0,75', 4, 3]]),
+    g('', V, [['val', { fraga: 'Ali skrev 1/4 = 0,4. Vilket är det rätta decimaltalet?' }.fraga,
+               ['A) 0,4', 'B) 0,14', 'C) 0,25', 'D) 0,75'], 'C) 0,25']]),
+    g(RUB.stammer, null, [['val', '0,35 = 3/5', SF, 'Falskt', V], ['val', '0,8 = 8/10', SF, 'Sant', T],
+                          ['val', '0,3 < 1/4', SF, 'Falskt', V]]),
+    g(RUB.valjTva, T, [['val', '0,4:', ['4/5', '2/5', '1/4', '4/10'], ['2/5', '4/10']],
+                       ['val', '0,75:', ['3/4', '7/5', '6/8', '3/5'], ['3/4', '6/8']]]),
     g(RUB.berakna, V, [['rakna', '1/4 + 0,3', 0.55], ['rakna', '0,9 − 1/2', 0.4]]),
     g(RUB.forkforl, F, [['forl', 9, 60], ['forl', 24, 60]]),
     g(RUB.minsta, T, [['brak', '0,125', 1, 8], ['brak', '2,625', 21, 8]]),
@@ -96,8 +122,12 @@ var BRAKDEC = {
     g('', V, [['problem', { fraga: 'Ella köper 3/4 kg äpplen och 0,6 kg päron. Hur många kg frukt köper hon?' }.fraga, 1.35, 'kg']])
   ],
   '4B': [
-    g('', V, [['enkel', { fraga: 'Bea skrev 1/5 = 0,5. Vilket är det rätta decimaltalet?' }.fraga, 0.2]]),
-    g(RUB.rutan, T, [['saknad', '0,6', 5, 3], ['saknad', '0,6', 10, 6], ['saknad', '0,25', 4, 1]]),
+    g('', V, [['val', { fraga: 'Bea skrev 1/5 = 0,5. Vilket är det rätta decimaltalet?' }.fraga,
+               ['A) 0,5', 'B) 0,15', 'C) 0,05', 'D) 0,2'], 'D) 0,2']]),
+    g(RUB.stammer, null, [['val', '0,75 = 7/5', SF, 'Falskt', V], ['val', '0,5 = 5/10', SF, 'Sant', T],
+                          ['val', '0,45 > 2/5', SF, 'Sant', V]]),
+    g(RUB.valjTva, T, [['val', '0,6:', ['3/5', '1/6', '6/10', '5/6'], ['3/5', '6/10']],
+                       ['val', '0,25:', ['2/5', '1/4', '5/2', '2/8'], ['1/4', '2/8']]]),
     g(RUB.berakna, V, [['rakna', '3/4 + 0,1', 0.85], ['rakna', '0,8 − 1/5', 0.6]]),
     g(RUB.forkforl, F, [['forl', 21, 60], ['forl', 12, 40]]),
     g(RUB.minsta, T, [['brak', '0,375', 3, 8], ['brak', '1,875', 15, 8]]),
@@ -113,13 +143,17 @@ var HUNDRA = {
     g(RUB.bracktill, H, [['brak', '0,5', 1, 2], ['brak', '0,3', 3, 10], ['brak', '0,4', 2, 5], ['brak', '0,7', 7, 10]]),
     g(RUB.forlang, F, [['forl', 3, 4], ['forl', 1, 2], ['forl', 1, 5], ['forl', 3, 10]]),
     g(RUB.ihundra, H, [['lucka', { text: '0,35 = __ hundradelar' }.text, 35], ['lucka', { text: '0,6 = __ hundradelar' }.text, 60],
-                       ['lucka', { text: '7 tiondelar = __ hundradelar' }.text, 70]])
+                       ['lucka', { text: '7 tiondelar = __ hundradelar' }.text, 70]]),
+    g({ rubrik: 'Vilket tal i rutan är lika mycket som 7 hundradelar?' }.rubrik, H,
+      [['val', '', ['A) 0,7', 'B) 70', 'C) 0,07', 'D) 7/10'], 'C) 0,07']])
   ],
   '1B': [
     g(RUB.bracktill, H, [['brak', '0,9', 9, 10], ['brak', '0,1', 1, 10], ['brak', '0,6', 3, 5], ['brak', '0,8', 4, 5]]),
     g(RUB.forlang, F, [['forl', 1, 4], ['forl', 2, 5], ['forl', 4, 5], ['forl', 9, 10]]),
     g(RUB.ihundra, H, [['lucka', { text: '0,48 = __ hundradelar' }.text, 48], ['lucka', { text: '0,9 = __ hundradelar' }.text, 90],
-                       ['lucka', { text: '3 tiondelar = __ hundradelar' }.text, 30]])
+                       ['lucka', { text: '3 tiondelar = __ hundradelar' }.text, 30]]),
+    g({ rubrik: 'Vilket tal i rutan är lika mycket som 4 hundradelar?' }.rubrik, H,
+      [['val', '', ['A) 4/10', 'B) 0,04', 'C) 0,4', 'D) 40'], 'B) 0,04']])
   ],
   '2A': [
     g(RUB.bracktill, H, [['brak', '0,05', 1, 20], ['brak', '0,12', 3, 25], ['brak', '0,45', 9, 20]]),
@@ -148,13 +182,15 @@ var HUNDRA = {
     g('', F, [['lucka', { text: 'Nils har 3/5 av en hundralapp kvar. Hur många kronor är det? __ kr' }.text, 60]])
   ],
   '4A': [
-    g('', H, [['fraga', { fraga: 'Moa skrev 0,05 = 5/10. Vilket är det rätta bråket i enklaste form?' }.fraga, 1, 20]]),
+    g('', H, [['val', { fraga: 'Moa skrev 0,05 = 5/10. Vilket är det rätta bråket i enklaste form?' }.fraga,
+               ['A) 1/2', 'B) 1/5', 'C) 1/20', 'D) 1/50'], 'C) 1/20']]),
     g(RUB.rutan, null, [['lucka', { text: '1,2 = __ hundradelar' }.text, 120, H], ['saknad', '3/5', 100, 60, F]]),
     g(RUB.forkforl, F, [['forl', 13, 20], ['forl', 27, 300]]),
     g(RUB.enklasteD, H, [['brak', '0,36', 9, 25], ['brak', '0,85', 17, 20]])
   ],
   '4B': [
-    g('', H, [['fraga', { fraga: 'Nils skrev 0,08 = 8/10. Vilket är det rätta bråket i enklaste form?' }.fraga, 2, 25]]),
+    g('', H, [['val', { fraga: 'Nils skrev 0,08 = 8/10. Vilket är det rätta bråket i enklaste form?' }.fraga,
+               ['A) 4/5', 'B) 2/25', 'C) 1/8', 'D) 2/5'], 'B) 2/25']]),
     g(RUB.rutan, null, [['lucka', { text: '2,4 = __ hundradelar' }.text, 240, H], ['saknad', '4/5', 100, 80, F]]),
     g(RUB.forkforl, F, [['forl', 17, 25], ['forl', 42, 200]]),
     g(RUB.enklasteD, H, [['brak', '0,64', 16, 25], ['brak', '0,55', 11, 20]])
@@ -172,7 +208,12 @@ var HUNDRA = {
      rakna   "1/4 + 0,3 = ▢"           flerled, ledet decimalform
      enkel   frågan och en ruta        text
      lucka   meningen med __           lucka (bråken staplas)
-     problem lästalet, uträkning, svar och enhet   problem */
+     problem lästalet, uträkning, svar och enhet   problem
+   v2 (Joachim 2026-12-09, k1-d4-brak-decimal-v2.md), bladkärnans befintliga format:
+     linje   tallinje 0–1 i fjärdedelar/femtedelar, en pil   tallinje (svar i decimalform)
+     tecken  "3/8 ___ 0,4"             teckenrutan <, > eller =
+     ordna   talen, minst först        klick-ordnan (ett tal utan nämnare ritas som vanligt tal)
+     val     fråga, alternativ, rätt   valruta (flerval, sant/falskt, ja/nej, välj två), bråken staplade */
 function rund(v){ return Math.round(v * 1e9) / 1e9; }
 function sgd(a, b){ while(b){ var x = a % b; a = b; b = x; } return a; }
 // Bråket i enklaste form, som formrutans svar: '3/4' (enklaste) eller '1 3/4' (blandad).
@@ -181,6 +222,12 @@ function enklast(t, n){ var g = sgd(t, n); t /= g; n /= g; var h = Math.floor(t 
 function brakUt(s){ return W.BLAD_BRAK_UT ? W.BLAD_BRAK_UT(String(s)) : String(s); }
 // Kedjan: vänsterledet (text, bråk staplas av kärnan) och leden.
 function kedja(vanster, led){ return { typ: 'flerled', vansterText: vanster, led: led }; }
+// Tallinjen 0–1 med ett streck per del (fjärdedelar, femtedelar), talen 0 och 1 under de långa strecken, en pil.
+function linje(delar, namn, v){
+  var streck = [];
+  for(var i = 0; i <= delar; i++){ var s = { v: rund(i / delar) }; if(i === 0 || i === delar){ s.lang = true; s.etikett = i / delar; } streck.push(s); }
+  return { typ: 'tallinje', min: 0, max: 1, streck: streck, pilar: [{ namn: namn, v: v }] };
+}
 function radAv(k){
   var r, sista = k[k.length - 1], logg = typeof sista === 'string' && /^bd-/.test(sista) ? sista : null;
   switch(k[0]){
@@ -195,6 +242,12 @@ function radAv(k){
     case 'enkel':   r = { typ: 'text', fraga: k[1], svar: k[2] }; break;
     case 'lucka':   r = { typ: 'lucka', text: brakUt(k[1]), svar: [k[2]] }; break;
     case 'problem': r = { typ: 'problem', fraga: brakUt(k[1]), svar: k[2], enhet: k[3] }; break;
+    case 'linje':   r = linje(k[1], k[2], k[3]); break;
+    case 'tecken':  r = { typ: 'tecken', text: k[1], alt: ['<', '>', '='], ratt: k[2] }; break;
+    case 'ordna':   r = { typ: 'ordnaKlick', storstForst: false, alt: k[1].map(function(t){
+                      var m = /^(\d+)\/(\d+)$/.exec(t); return m ? { t: m[1], n: m[2] } : { t: t }; }) }; break;
+    case 'val':     r = { typ: 'valruta', matte: true, fraga: k[1], alt: k[2], ratt: [].concat(k[3]) };
+                    if(r.ratt.length > 1) r.flera = true; break;
     default: throw new Error('blad-k1-d4-moment: okänd radtyp ' + k[0]);
   }
   if(logg) r.logg = logg;
@@ -205,6 +258,7 @@ function radAv(k){
 function komma(v){ return String(rund(v)).replace('.', ','); }
 function kanon(t, n){ var a = t, b = n; while(b){ var x = a % b; a = b; b = x; } t /= a; n /= a; var h = Math.floor(t / n), r = t - h * n;
   return r === 0 ? String(h) : (h ? h + ' ' : '') + r + '/' + n; }
+function tal(t){ var m = /^(\d+)\/(\d+)$/.exec(t); return m ? m[1] / m[2] : Number(String(t).replace(',', '.')); }
 function facitAv(k){
   switch(k[0]){
     case 'dec': return komma(k[1] / k[2]);
@@ -213,6 +267,10 @@ function facitAv(k){
     case 'bada': return komma(k[1] / k[2]) + ' = ' + kanon(k[1], k[2]);
     case 'forl': return rund(k[1] * 100 / k[2]) + '/100 = ' + komma(k[1] / k[2]);
     case 'saknad': return String(k[3]);
+    case 'linje': return k[2] + ' = ' + komma(k[3]);
+    case 'tecken': return k[2];
+    case 'ordna': return k[1].slice().sort(function(a, b){ return tal(a) - tal(b); }).join('   ');
+    case 'val': return [].concat(k[3]).join(' och ');
     case 'problem': return komma(k[2]) + (k[3] ? ' ' + k[3] : '');
     default: return komma(k[2]);
   }
@@ -237,7 +295,8 @@ function moment(id, titel, B){
     blad: function(bid){
       var d = B[String(bid || '').toUpperCase()]; if(!d) return null;
       return { titel: titel, stegvis: false, grupper: d.map(function(gr){
-        var o = { rubrik: gr.rubrik, rader: gr.rader.map(radAv) }; if(gr.logg) o.logg = gr.logg; return o; }) };
+        var o = { rubrik: gr.rubrik, rader: gr.rader.map(radAv) }; if(gr.logg) o.logg = gr.logg;
+        if(gr.meningar) o.meningar = gr.meningar.slice(); return o; }) };
     },
     kompakt: function(bid){ var d = B[String(bid || '').toUpperCase()]; return d ? JSON.parse(JSON.stringify(d)) : null; },
     idn: function(){ return Object.keys(B); },

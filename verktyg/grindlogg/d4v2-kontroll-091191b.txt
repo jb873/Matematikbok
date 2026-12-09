@@ -1,0 +1,28 @@
+KONTROLL-SVEP — en obesvarad ruta är inte fel
+
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=1A (22 rutor, 21 lämnades tomma)
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=1B (23 rutor, 22 lämnades tomma)
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=2A (20 rutor, 19 lämnades tomma)
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=2B (20 rutor, 19 lämnades tomma)
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=3A (12 rutor, 11 lämnades tomma, 1 valrutnät varav 1 obesvarade): 0 tomma rutor markerade, 0 fick facit, 1 obesvarade valrutnät markerade
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=3B (12 rutor, 11 lämnades tomma, 1 valrutnät varav 1 obesvarade): 0 tomma rutor markerade, 0 fick facit, 1 obesvarade valrutnät markerade
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=4A (15 rutor, 14 lämnades tomma, 6 valrutnät varav 6 obesvarade): 0 tomma rutor markerade, 0 fick facit, 6 obesvarade valrutnät markerade
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=4B (15 rutor, 14 lämnades tomma, 6 valrutnät varav 6 obesvarade): 0 tomma rutor markerade, 0 fick facit, 6 obesvarade valrutnät markerade
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=1A (19 rutor, 18 lämnades tomma, 1 valrutnät varav 1 obesvarade): 0 tomma rutor markerade, 0 fick facit, 1 obesvarade valrutnät markerade
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=1B (19 rutor, 18 lämnades tomma, 1 valrutnät varav 1 obesvarade): 0 tomma rutor markerade, 0 fick facit, 1 obesvarade valrutnät markerade
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=2A (22 rutor, 21 lämnades tomma)
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=2B (22 rutor, 21 lämnades tomma)
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=3A (7 rutor, 6 lämnades tomma)
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=3B (7 rutor, 6 lämnades tomma)
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=4A (10 rutor, 9 lämnades tomma, 1 valrutnät varav 1 obesvarade): 0 tomma rutor markerade, 0 fick facit, 1 obesvarade valrutnät markerade
+✗ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=4B (10 rutor, 9 lämnades tomma, 1 valrutnät varav 1 obesvarade): 0 tomma rutor markerade, 0 fick facit, 1 obesvarade valrutnät markerade
+
+PER ÅRSKURS
+  ak7: 16 blad, 8 ger bort facit
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt (1 undantagna med prövat skäl)
+      undantagen: ak7/k1/d4-brak-decimal/index.html — inga uppgifter på momentsidan
+  ✓ V11: alla 96 anmälda mätvärden blev verkliga värden
+
+✗ KONTROLL-SVEP RÖTT (18) · 16 blad på 17 sidor

@@ -1,0 +1,10 @@
+FIGUR-GRIND — en figur utan formgivning är inte oformad, den är svart
+
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=1A @1366x768 (4 figurer, 4 ritade · 12 ytor · 30 linjer · 12 texter)
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=1A @1536x864 (4 figurer, 4 ritade · 12 ytor · 30 linjer · 12 texter)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 72 anmälda mätvärden blev verkliga värden
+
+✓ FIGUR-GRIND GRÖN · 2 sidor med figurer, 8 figurer, 24 ytor, 60 linjer, 24 texter

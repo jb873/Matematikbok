@@ -1,0 +1,11 @@
+NÄMNARE-GRIND — nämnaren = synliga svarsenheter · inga dolda · rätt ifyllt = full pott
+
+✓ ak7/k1/d4-brak-decimal/uppgift.html · Bråkform och decimalform: 22/22 · synliga 22
+? ak7/k1/d4-brak-decimal/uppgift.html · Bråkform och decimalform: ONÅBAR (ingen flik/nav visar bladet)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt (1 undantagna med prövat skäl)
+      undantagen: ak7/k1/d4-brak-decimal/index.html — inga uppgifter på momentsidan
+  ✓ V11: alla 2 anmälda mätvärden blev verkliga värden
+
+✓ NÄMNARE-GRIND GRÖN · 2 blad mätta
