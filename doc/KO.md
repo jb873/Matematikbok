@@ -247,7 +247,12 @@ Varje punkt säger vad som brister, var det mättes och när.
   (`utanTitel`, `logg`, `onResultat`) står orörda och används bara av sidor som inte är flyttade. Bladets rubrik är
   momentets namn (kärnan b ritar alltid en rubrik).
 - [ ] **d4 v2: de strukna typerna kan läggas tillbaka** (flerval, teckenruta, ordna, tallinje, sant/falskt): d4 står
-  på bladkärnan b sedan 2026-12-08. Väntar på taluppfattningschattens innehåll; inget att bygga här utan egen order.
+  på bladkärnan b sedan 2026-12-08. **Innehållet är skrivet 2026-12-09** (order "k1 d4 Bråkform och decimalform,
+  version 2", Joachim 2026-12-08): `k1-d4-brak-decimal-v2.md` i Hämtade filer, v1 orörd. Ändringarna mot v1 står i
+  filens avsnitt 4, punkt 5–13, och väntar på ditt ja. Placeringen av tallinjen (M1 B1:4), teckenrutan (M1 B2:5) och
+  ordna (M1 B2:6) är Codes förslag. **Godkänd ny del (Joachim 2026-12-08):** klick-ordnan (`ordnaKlick`) ritar ett tal
+  utan nämnare som vanligt tal (0,6), bråken staplade som förut, ordning och rättning som förut. Den byggs när d4 v2
+  byggs och ändrar ingen annan sida. Inget byggs utan egen order.
 - [ ] **d4: de blandade uppgifterna står utan rubrik** (Moment 1 Blad 1 uppgift 3 och Blad 2 uppgift 4, bara "3." och
   "4."): ordern strök introts mening som rubrik. Moment 2 Blad 2 uppgift 4 behåller sin egen rubrik ("Skriv
   decimaltalet i bråkform och förläng bråket till hundradelar"), som inte är introts mening.
