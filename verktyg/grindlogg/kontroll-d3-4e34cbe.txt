@@ -1,0 +1,30 @@
+KONTROLL-SVEP — en obesvarad ruta är inte fel
+
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=1A (26 rutor, 25 lämnades tomma, 1 valrutnät varav 1 obesvarade)
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=1B (26 rutor, 25 lämnades tomma, 1 valrutnät varav 1 obesvarade)
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=2A (17 rutor, 16 lämnades tomma)
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=2B (17 rutor, 16 lämnades tomma)
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=3A (26 rutor, 25 lämnades tomma)
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=3B (26 rutor, 25 lämnades tomma)
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=4A (11 rutor, 10 lämnades tomma)
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=4B (11 rutor, 10 lämnades tomma)
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=5A (7 rutor, 6 lämnades tomma, 4 valrutnät varav 4 obesvarade)
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=5B (7 rutor, 6 lämnades tomma, 4 valrutnät varav 4 obesvarade)
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=1A (20 rutor, 19 lämnades tomma)
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=1B (20 rutor, 19 lämnades tomma)
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=2A (18 rutor, 17 lämnades tomma)
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=2B (18 rutor, 17 lämnades tomma)
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=3A (8 rutor, 7 lämnades tomma)
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=3B (8 rutor, 7 lämnades tomma)
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=4A (5 rutor, 4 lämnades tomma, 2 valrutnät varav 2 obesvarade)
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=4B (5 rutor, 4 lämnades tomma, 2 valrutnät varav 2 obesvarade)
+
+PER ÅRSKURS
+  ak7: 18 blad, 0 ger bort facit
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt (1 undantagna med prövat skäl)
+      undantagen: ak7/k1/d3-negativa-tal/index.html — inga uppgifter på momentsidan
+  ✓ V11: alla 108 anmälda mätvärden blev verkliga värden
+
+✓ KONTROLL-SVEP GRÖNT · 18 blad på 19 sidor

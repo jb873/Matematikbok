@@ -3373,6 +3373,10 @@ function bygg_blad(rotEl, blad){
       var ratta = decodeURIComponent(grid.dataset.ratt).split('|');
       var flera = grid.dataset.flera === '1';
       var valda = [];
+      /* OBESVARAD VALRUTA (Joachim 2026-12-09, KO "Kontrollera ger bort facit i valrutan"): inget valt alternativ =
+         obesvarad. Den räknas i nämnaren men markeras inte, och inget alternativ visas som rätt — samma regel som
+         teckenrutan. En besvarad valruta rättas som förut: det valda grönt eller rött, de rätta gröna. */
+      var _harVal = !!grid.querySelector('.valruta-btn.is-vald');
       grid.querySelectorAll('.valruta-btn').forEach(function(b){
         b.classList.remove('correct','wrong');
         var bv = decodeURIComponent(b.dataset.val);
@@ -3380,8 +3384,8 @@ function bygg_blad(rotEl, blad){
         if(b.classList.contains('is-vald')){
           valda.push(bv);
           b.classList.add(arRatt ? 'correct' : 'wrong');
-        } else if(arRatt){
-          b.classList.add('correct'); // visa de rätta även om ej valda
+        } else if(arRatt && _harVal){
+          b.classList.add('correct'); // visa de rätta även om ej valda, när eleven har svarat
         }
       });
       // rätt om: valt minst ett, och alla valda är rätta, och (om ej flera) exakt ett valt

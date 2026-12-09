@@ -24,19 +24,17 @@ Varje punkt säger vad som brister, var det mättes och när.
   på disk (`verktyg/grindlogg/sidlist-be0e819.txt`). 2026-12-08 (k1 d5): samma 13, samma sidor; `blad-k1-d5.js` står
   bland motorfilerna som ingen sida laddar, som d1–d4:s gamla filer (`verktyg/grindlogg/sidlist-b796385.txt`).
 
-- [ ] **Kontrollera ger bort facit i valrutan (2026-12-08, kontroll-svepet, svar punkt 5).** När svepet nådde
-  uppgiftssidorna i nytt format och lärde sig bladkärnans valruta (`.valruta-grid`) blev det rött: 721 obesvarade
-  valrutor fick sina rätta alternativ gröna vid Kontrollera, innan eleven valt något, på 156 blad: k1 d1, d2, d3,
-  d6, d8, k3 d1, d2, d3, k4 d1, d2, d3, åttans k2 d1 och d3 och ak8/k3 d2 (flerval, sant/falskt, para ihop). Orsaken
-  står i `blad-karna-b.js` (rättningen av valrutorna): "visa de rätta även om ej valda". Typvalet och "Välja metod"
-  berörs inte (typvalet rättas vid klicket). Regeln säger att facit bara visas för det eleven svarat på (filhuvudet i
-  `verktyg/kontroll-svep.js`, order 2026-09-30), och teckenrutan följer den redan ("ingen vald knapp = obesvarad").
-  **Förslag:** visa de rätta alternativen bara i en valruta där eleven valt något, som teckenrutan. Det ändrar alla
-  sidor ovan och är inte gjort. Samma sak gäller k1 d5 (flerval, sant/falskt och para ihop, 2026-12-08) och k1 d4 v2
-  (18 valrutor på 8 blad: M1 Blad 3 och 4, M2 Blad 1 och 4, A och B; `verktyg/grindlogg/d4v2-kontroll-091191b.txt`,
-  2026-12-09). Fråga till
-  Joachim: ska det byggas? Svepet i övrigt: 16 på k2 d3 och nians 4, båda
-  kända (`verktyg/grindlogg/kontroll-be0e819.txt`; `--sabba grid` fäller).
+- [x] ~~**Kontrollera ger bort facit i valrutan (2026-12-08, kontroll-svepet, svar punkt 5).**~~ **Rättat 2026-12-09
+  (Joachims order "ja, rätta det"):** i `blad-karna-b.js` visas de rätta alternativen bara i en valruta där eleven valt
+  något; en obesvarad valruta är obesvarad vid Kontrollera, som teckenrutan. En besvarad valruta rättas som förut.
+  Kontroll-svepet på alla sidor: 0 valrutor röda (`verktyg/grindlogg/kontroll-4e34cbe.txt`); de 22 röda är k2 d3:s 16
+  och nians 4 (kända, punkterna nedan) och en mätnolla på k1 d3 multdiv 4B som var grön vid omkörning
+  (`kontroll-d3-4e34cbe.txt`, 18 blad gröna). Röktest på ett blad per delkapitel (15 delkapitel): tom Kontrollera
+  markerar 0, facit ger allt rätt, fel ger 0 rätt. k2 d3:s index ger 43 av 67 med facit, den kända luckan.
+  Nämnar-grinden: röd 6, samma som förut (d8 miniräknaren, åttans d3 miniräknare, k3 d5:s nolla;
+  `valruta-namnare-4e34cbe.txt`). Flerruts: röd 124 mot 104 på c1ed1f4; skillnaden är åttans d3 miniräknare (byggd
+  efter c1ed1f4, typvalets rader utan status per ruta, punkten "Nämnar- och flerruts-grinden" nedan), och
+  d2-repetition är borta ur listan (`valruta-flerruts-4e34cbe.txt`). Ingen röd gäller valrutan.
 
 - [ ] **Nämnar- och flerruts-grinden mäter inte sidorna i nytt format.** Sidorna står i grindarnas lista men ger noll
   mätpunkter (`ak7/k4/andelen`, mätt 2026-12-05), och på `ak8/k3/d2-repetition/uppgift.html` räknar nämnar-grinden 12 av
