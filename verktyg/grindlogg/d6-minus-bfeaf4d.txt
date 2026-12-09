@@ -1,0 +1,10 @@
+MINUS-GRIND — minus skrivs med minustecken (−), inte bindestreck
+
+✓ ak7/k1/d6-multiplikation (48 texter)
+✓ ak7/k2/d6-multiplikation-brak (1023 texter)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 4 anmälda mätvärden blev verkliga värden
+
+✓ MINUS-GRIND GRÖN · 2 sidor, 1071 texter lästa

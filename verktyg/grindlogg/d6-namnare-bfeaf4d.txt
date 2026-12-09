@@ -1,0 +1,43 @@
+NÄMNARE-GRIND — nämnaren = synliga svarsenheter · inga dolda · rätt ifyllt = full pott
+
+✓ ak7/k1/d6-multiplikation/uppgift.html · Stora tal: 18/18 · synliga 18 (varav 1 teckenrutor)
+? ak7/k1/d6-multiplikation/uppgift.html · Stora tal: ONÅBAR (ingen flik/nav visar bladet)
+✓ ak7/k2/d6-multiplikation-brak · Heltal × bråk och andel  nivå 1: 49/49 · synliga 57
+✓ ak7/k2/d6-multiplikation-brak · Heltal × bråk oc nivå  nytt 1: 42/42 · synliga 48
+✓ ak7/k2/d6-multiplikation-brak · Heltal × bråk oc nivå  nytt 2: 42/42 · synliga 48
+✓ ak7/k2/d6-multiplikation-brak · Heltal × bråk oc nivå  nytt 3: 42/42 · synliga 47
+✓ ak7/k2/d6-multiplikation-brak · Heltal × bråk och andel  nivå 2: 37/37 · synliga 43
+✓ ak7/k2/d6-multiplikation-brak · Heltal × bråk oc nivå  nytt 1: 42/42 · synliga 49
+✓ ak7/k2/d6-multiplikation-brak · Heltal × bråk oc nivå  nytt 2: 42/42 · synliga 48
+✓ ak7/k2/d6-multiplikation-brak · Heltal × bråk oc nivå  nytt 3: 42/42 · synliga 44
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 1 nivå 1: 50/50 · synliga 57
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – bl nivå  nytt 1: 35/35 · synliga 42
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – bl nivå  nytt 2: 35/35 · synliga 39
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – bl nivå  nytt 3: 35/35 · synliga 40
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 1 nivå 2: 55/55 · synliga 70
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – bl nivå  nytt 1: 35/35 · synliga 38
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – bl nivå  nytt 2: 35/35 · synliga 39
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – bl nivå  nytt 3: 35/35 · synliga 40
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad 1 nivå 1: 0/6 · synliga 37 · ej täckta 13
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad nivå  nytt 1: 0/4 · synliga 26 · ej täckta 10
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad nivå  nytt 2: 0/4 · synliga 24 · ej täckta 8
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad nivå  nytt 3: 0/4 · synliga 27 · ej täckta 11
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad 1 nivå 2: 0/4 · synliga 34 · ej täckta 10
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad nivå  nytt 1: 0/4 · synliga 32 · ej täckta 8
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad nivå  nytt 2: 0/4 · synliga 32 · ej täckta 8
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad nivå  nytt 3: 0/4 · synliga 32 · ej täckta 8
+✓ ak7/k2/d6-multiplikation-brak · Multiplikation med bland nivå 1: 4/4 · synliga 10
+✓ ak7/k2/d6-multiplikation-brak · Multiplikation m nivå  nytt 1: 4/4 · synliga 12
+✓ ak7/k2/d6-multiplikation-brak · Multiplikation m nivå  nytt 2: 4/4 · synliga 10
+✓ ak7/k2/d6-multiplikation-brak · Multiplikation m nivå  nytt 3: 4/4 · synliga 12
+✓ ak7/k2/d6-multiplikation-brak · Multiplikation med bland nivå 2: 4/4 · synliga 12
+✓ ak7/k2/d6-multiplikation-brak · Multiplikation m nivå  nytt 1: 4/4 · synliga 10
+✓ ak7/k2/d6-multiplikation-brak · Multiplikation m nivå  nytt 2: 4/4 · synliga 10
+✓ ak7/k2/d6-multiplikation-brak · Multiplikation m nivå  nytt 3: 4/4 · synliga 12
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt (1 undantagna med prövat skäl)
+      undantagen: ak7/k1/d6-multiplikation/index.html — inga uppgifter på momentsidan
+  ✓ V11: alla 66 anmälda mätvärden blev verkliga värden
+
+✓ NÄMNARE-GRIND GRÖN · 34 blad mätta

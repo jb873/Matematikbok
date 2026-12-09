@@ -1,0 +1,98 @@
+BRYTNING-GRIND — K-D strukturerad brytning · K-E korta rutor som växer · K-F strecket mellan huvuduppgifter
+
+✓ ak7/k2/d6-multiplikation-brak · …h andel av ett antal –  niva 1: 8 rader, 2 uppgifter, 44 rutor, 8 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · …h andel av ett antal –  nytt 1: 7 rader, 2 uppgifter, 38 rutor, 7 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · …h andel av ett antal –  nytt 2: 7 rader, 2 uppgifter, 38 rutor, 7 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · …h andel av ett antal –  nytt 3: 7 rader, 2 uppgifter, 38 rutor, 7 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · … och andel – blad 2 (sv niva 2: 6 rader, 2 uppgifter, 33 rutor, 6 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · … och andel – blad 2 (sv nytt 1: 7 rader, 2 uppgifter, 38 rutor, 7 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · … och andel – blad 2 (sv nytt 2: 7 rader, 2 uppgifter, 38 rutor, 7 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · … och andel – blad 2 (sv nytt 3: 7 rader, 2 uppgifter, 38 rutor, 7 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 1 niva 1: 7 rader, 2 uppgifter, 42 rutor, 7 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 1 niv nytt 1: 5 rader, 1 uppgifter, 30 rutor, 5 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 1 niv nytt 2: 5 rader, 1 uppgifter, 30 rutor, 5 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 1 niv nytt 3: 5 rader, 1 uppgifter, 30 rutor, 5 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 2 (sv niva 2: 13 rader, 3 uppgifter, 42 rutor, 13 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 2 (sv nytt 1: 5 rader, 1 uppgifter, 30 rutor, 5 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 2 (sv nytt 2: 5 rader, 1 uppgifter, 30 rutor, 5 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 2 (sv nytt 3: 5 rader, 1 uppgifter, 30 rutor, 5 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad 1 niva 1: 6 rader, 2 uppgifter, 0 rutor, 6 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad 1 niva  nytt 1: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad 1 niva  nytt 2: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad 1 niva  nytt 3: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad 2 (tre  niva 2: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad 2 (tre  nytt 1: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad 2 (tre  nytt 2: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad 2 (tre  nytt 3: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · …ltiplikation med blanda niva 1: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · …ltiplikation med blanda nytt 1: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · …ltiplikation med blanda nytt 2: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · …ltiplikation med blanda nytt 3: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · …on med blandad form – s niva 2: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · …on med blandad form – s nytt 1: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · …on med blandad form – s nytt 2: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · …on med blandad form – s nytt 3: 4 rader, 1 uppgifter, 0 rutor, 4 bokstäver, 0=/0 fria svar
+✓ ak7/k2/d6-multiplikation-brak · K-L 1366x768: 134 kedjor, var och en på en rad
+✓ ak7/k2/d6-multiplikation-brak · K-L 1536x864: 134 kedjor, var och en på en rad
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=1A @1366x768 · Små tal: 17 rader, 5 uppgifter, 19 rutor, 17 bokstäver, 13=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=1A @1366x768 · Små tal: 17 rader, 5 uppgifter, 19 rutor, 17 bokstäver, 13=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=1A @1536x864 · Små tal: 17 rader, 5 uppgifter, 19 rutor, 17 bokstäver, 13=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=1A @1536x864 · Små tal: 17 rader, 5 uppgifter, 19 rutor, 17 bokstäver, 13=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=2A @1366x768 · Små tal: 39 rader, 5 uppgifter, 65 rutor, 34 bokstäver, 25=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=2A @1366x768 · Små tal: 39 rader, 5 uppgifter, 65 rutor, 34 bokstäver, 25=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=2A @1536x864 · Små tal: 39 rader, 5 uppgifter, 65 rutor, 34 bokstäver, 25=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=2A @1536x864 · Små tal: 39 rader, 5 uppgifter, 65 rutor, 34 bokstäver, 25=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=3A @1366x768 · Små tal: 0 rader, 4 uppgifter, 4 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=3A @1366x768 · Små tal: 0 rader, 4 uppgifter, 4 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=3A @1536x864 · Små tal: 0 rader, 4 uppgifter, 4 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=3A @1536x864 · Små tal: 0 rader, 4 uppgifter, 4 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=4A @1366x768 · Små tal: 10 rader, 6 uppgifter, 6 rutor, 8 bokstäver, 3=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=4A @1366x768 · Små tal: 10 rader, 6 uppgifter, 6 rutor, 8 bokstäver, 3=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=4A @1536x864 · Små tal: 10 rader, 6 uppgifter, 6 rutor, 8 bokstäver, 3=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=4A @1536x864 · Små tal: 10 rader, 6 uppgifter, 6 rutor, 8 bokstäver, 3=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=stora&blad=1A @1366x768 · Stora tal: 14 rader, 4 uppgifter, 16 rutor, 14 bokstäver, 9=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=stora&blad=1A @1366x768 · Stora tal: 14 rader, 4 uppgifter, 16 rutor, 14 bokstäver, 9=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=stora&blad=1A @1536x864 · Stora tal: 14 rader, 4 uppgifter, 16 rutor, 14 bokstäver, 9=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=stora&blad=1A @1536x864 · Stora tal: 14 rader, 4 uppgifter, 16 rutor, 14 bokstäver, 9=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=stora&blad=2A @1366x768 · Stora tal: 8 rader, 3 uppgifter, 7 rutor, 8 bokstäver, 6=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=stora&blad=2A @1366x768 · Stora tal: 8 rader, 3 uppgifter, 7 rutor, 8 bokstäver, 6=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=stora&blad=2A @1536x864 · Stora tal: 8 rader, 3 uppgifter, 7 rutor, 8 bokstäver, 6=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=stora&blad=2A @1536x864 · Stora tal: 8 rader, 3 uppgifter, 7 rutor, 8 bokstäver, 6=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=stora&blad=3A @1366x768 · Stora tal: 0 rader, 4 uppgifter, 4 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=stora&blad=3A @1366x768 · Stora tal: 0 rader, 4 uppgifter, 4 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=stora&blad=3A @1536x864 · Stora tal: 0 rader, 4 uppgifter, 4 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=stora&blad=3A @1536x864 · Stora tal: 0 rader, 4 uppgifter, 4 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=stora&blad=4A @1366x768 · Stora tal: 6 rader, 5 uppgifter, 2 rutor, 3 bokstäver, 0=/1 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=stora&blad=4A @1366x768 · Stora tal: 6 rader, 5 uppgifter, 2 rutor, 3 bokstäver, 0=/1 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=stora&blad=4A @1536x864 · Stora tal: 6 rader, 5 uppgifter, 2 rutor, 3 bokstäver, 0=/1 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=stora&blad=4A @1536x864 · Stora tal: 6 rader, 5 uppgifter, 2 rutor, 3 bokstäver, 0=/1 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=storasma&blad=1A @1366x768 · Stora och små tal: 13 rader, 4 uppgifter, 19 rutor, 13 bokstäver, 11=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=storasma&blad=1A @1366x768 · Stora och små tal: 13 rader, 4 uppgifter, 19 rutor, 13 bokstäver, 11=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=storasma&blad=1A @1536x864 · Stora och små tal: 13 rader, 4 uppgifter, 19 rutor, 13 bokstäver, 11=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=storasma&blad=1A @1536x864 · Stora och små tal: 13 rader, 4 uppgifter, 19 rutor, 13 bokstäver, 11=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=storasma&blad=2A @1366x768 · Stora och små tal: 8 rader, 3 uppgifter, 11 rutor, 8 bokstäver, 6=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=storasma&blad=2A @1366x768 · Stora och små tal: 8 rader, 3 uppgifter, 11 rutor, 8 bokstäver, 6=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=storasma&blad=2A @1536x864 · Stora och små tal: 8 rader, 3 uppgifter, 11 rutor, 8 bokstäver, 6=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=storasma&blad=2A @1536x864 · Stora och små tal: 8 rader, 3 uppgifter, 11 rutor, 8 bokstäver, 6=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=storasma&blad=3A @1366x768 · Stora och små tal: 0 rader, 5 uppgifter, 5 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=storasma&blad=3A @1366x768 · Stora och små tal: 0 rader, 5 uppgifter, 5 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=storasma&blad=3A @1536x864 · Stora och små tal: 0 rader, 5 uppgifter, 5 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=storasma&blad=3A @1536x864 · Stora och små tal: 0 rader, 5 uppgifter, 5 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=storasma&blad=4A @1366x768 · Stora och små tal: 6 rader, 5 uppgifter, 2 rutor, 3 bokstäver, 0=/1 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=storasma&blad=4A @1366x768 · Stora och små tal: 6 rader, 5 uppgifter, 2 rutor, 3 bokstäver, 0=/1 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=storasma&blad=4A @1536x864 · Stora och små tal: 6 rader, 5 uppgifter, 2 rutor, 3 bokstäver, 0=/1 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=storasma&blad=4A @1536x864 · Stora och små tal: 6 rader, 5 uppgifter, 2 rutor, 3 bokstäver, 0=/1 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?test=sma-test1 @1366x768 · Små tal, Test 1: 8 rader, 7 uppgifter, 10 rutor, 3 bokstäver, 5=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?test=sma-test1 @1536x864 · Små tal, Test 1: 8 rader, 7 uppgifter, 10 rutor, 3 bokstäver, 5=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?test=stora-test1 @1366x768 · Stora tal, Test 1: 8 rader, 7 uppgifter, 8 rutor, 3 bokstäver, 5=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?test=stora-test1 @1536x864 · Stora tal, Test 1: 8 rader, 7 uppgifter, 8 rutor, 3 bokstäver, 5=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?test=storasma-test1 @1366x768 · Stora och små tal, Test 1: 8 rader, 7 uppgifter, 10 rutor, 3 bokstäver, 4=/0 fria svar
+✓ ak7/k1/d6-multiplikation/uppgift.html?test=storasma-test1 @1536x864 · Stora och små tal, Test 1: 8 rader, 7 uppgifter, 10 rutor, 3 bokstäver, 4=/0 fria svar
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt (2 undantagna med prövat skäl)
+      undantagen: ak7/k1/d6-multiplikation/index.html @1366x768 — inga uppgifter på momentsidan
+      undantagen: ak7/k1/d6-multiplikation/index.html @1536x864 — inga uppgifter på momentsidan
+  ✓ V11: alla 516 anmälda mätvärden blev verkliga värden
+
+✓ BRYTNING-GRIND GRÖN · 86 blad, 704 rader, 298 uppgifter, 1265 rutor

@@ -23,6 +23,8 @@ Varje punkt säger vad som brister, var det mättes och när.
   avsnitts- och momentsidor i k4 och ak8/k3 utan blad). Övriga verktyg: 23 sidor per brott, mätt med k1 d5:s nya sidor
   på disk (`verktyg/grindlogg/sidlist-be0e819.txt`). 2026-12-08 (k1 d5): samma 13, samma sidor; `blad-k1-d5.js` står
   bland motorfilerna som ingen sida laddar, som d1–d4:s gamla filer (`verktyg/grindlogg/sidlist-b796385.txt`).
+  2026-12-09 (k1 d6): samma 13; 24 sidor per brott (d6:s uppgiftssida tillkom) och 7 motorfiler som ingen sida laddar
+  (`blad-k1-d6.js` tillkom, som d5:s) (`verktyg/grindlogg/sidlist-bfeaf4d.txt`).
 
 - [x] ~~**Kontrollera ger bort facit i valrutan (2026-12-08, kontroll-svepet, svar punkt 5).**~~ **Rättat 2026-12-09
   (Joachims order "ja, rätta det"):** i `blad-karna-b.js` visas de rätta alternativen bara i en valruta där eleven valt
@@ -197,7 +199,8 @@ Varje punkt säger vad som brister, var det mättes och när.
   Taluppfattning. Elevtext-låset står på 1 711 nya mallar. 2026-12-08, efter k1 d4 och d5 i nytt format: 2 504 nya
   och 160 borttagna (d5:s blad, test och banker väntar på godkännande som de andra). Efter åttans moment 2 v2: 2 663 nya
   och 239 borttagna (v2:s texter nya, v1:s typvalstexter borta). Efter k1 d4 v2 (2026-12-09): 2 670 nya och 239
-  borttagna (d4 v2:s nya texter, bland dem "Räcker grädden?" och "Hur mycket grädde blir över?").
+  borttagna (d4 v2:s nya texter, bland dem "Räcker grädden?" och "Hur mycket grädde blir över?"). Efter k1 d6
+  (2026-12-09): 2 708 nya och 250 borttagna (`verktyg/grindlogg/d6-elevtext-bfeaf4d.txt`).
 
 ## Kapitel 1 åk 7 i nytt format (Joachim 2026-12-06)
 
@@ -239,7 +242,9 @@ Varje punkt säger vad som brister, var det mättes och när.
   **d4: stängt 2026-12-08** (nattens order punkt 5): alla fyra löven (`bd-vaxla:rakna`, `bd-tillbrak:rakna`,
   `bd-hundra:rakna`, `bd-forlang:rakna`) har bank (`blad-k1-d4-metod.js`, källan `k1d4`, 8 uppgifter och nya tal
   efter filens talregler). **d5: stängt 2026-12-08** (order k1 d5): `mult-rakna:pow10` och `div-rakna:pow10` har
-  bank (`blad-k1-d5-metod.js`, källan `k1d5`, 8 uppgifter var och nya tal efter filens talregler).
+  bank (`blad-k1-d5-metod.js`, källan `k1d5`, 8 uppgifter var och nya tal efter filens talregler). **d6: stängt
+  2026-12-09** (order k1 d6): `mult-rakna:stora`, `:sma` och `:storasma` har bank (`blad-k1-d6-metod.js`, källan
+  `k1d6`, 8 uppgifter var och nya tal efter filens talregler); generatorerna i `blad-k1-d6.js` är borttagna.
 - [x] **d4 flyttad till bladkärnan b (Joachim 2026-12-08, svar på morgonrapporten punkt 2).** Stängd här. Två nya
   former i formkedjan, byggda av de befintliga rutorna: blandad form (`{form:'blandad', svar:'1 3/4'}`, heltalsruta +
   bråk i enklaste form) och bråk med given nämnare (`{form:'taljare', namnare:100, svar:15}`); regeln står i
@@ -266,6 +271,32 @@ Varje punkt säger vad som brister, var det mättes och när.
   och den äldre bråkkärnan `blad-karna.js` (åttans nio sidor i `ak8/k1/` och `ak7-k2-ram.html`) har var sin rad
   `value === data-enhet`. Ordern sa "i kärnan", och den äldre bråkkärnan rörs inte (punkt 2), så de är inte
   ändrade. Fråga till Joachim: ska regeln också gälla där (en rad per fil, samma tabell som kärnan b)?
+- [x] **d6 i nytt format: byggd 2026-12-09 (order "k1 d6 Multiplikation i nytt format").** Underlag
+  `doc/innehall/k1-d6-multiplikation.md` och `k1-d6-metodtraning.md` (kopior av de kontrollerade filerna, md5 lika).
+  Tre moment, ett per löv: Stora tal, Små tal, Stora och små tal, Blad 1–4 i A och B (`blad-k1-d6-moment.js`), Test 1
+  per moment, en film per moment (nycklarna `ak7-k1-d6-<moment>` i `forelasningar.js`). Avsnitt 4 punkt 1–8 byggda:
+  mellanledet "7 · 1000 · 3 · 0,1" rättas på värde; Stora tals grupp 2 på Stora och små tal Blad 1; d5-raderna står i A;
+  problemuppgifterna fördelade; bladet Decimaltal större än 1 är Små tal Blad 2 ordagrant (flyttat ur `blad-k1-d6.js`,
+  JSON lika); den gamla adressen `?blad=decimal-a/-b` leder dit (med `?retur=`), och åttans länk (ak8/k3 d1 Blad 1)
+  går direkt till `uppgift.html?moment=sma&blad=2A`; "Du vet att" på Blad 4; d5-kopian, generatorerna och "Knepet"
+  borttagna ur `blad-k1-d6.js`. Luckmeningen "0,04 · 6:  4 · 6 = 24. Svaret har ▢ decimaler." har ett tabbtecken
+  (talföljdens mellanrum, `karna-b-talfoljd.css` på uppgiftssidan). Facit omräknat ur uttrycken: 223 rader, 0 fel.
+  Röktest: 24 blad och 3 test, tom Kontrollera markerar 0, facit allt rätt, fel 0; bankerna 8 uppgifter och nya tal,
+  loggade på lövet. Grindar (`verktyg/grindlogg/d6-*-bfeaf4d.txt`, en i taget): gröna nämnare, flerruts, brytning,
+  keypad, momentsida, kontroll, loggning, notation, mellanled, uppgift, minus, figur; smalruta röd, se nästa punkt.
+- [ ] **d6: lästalets svarsruta klipper 48 000 000** (Stora och små tal Blad 3A uppgift 1; 3B har 12 000 000).
+  Svarsrutan i lästalet är fast (74 px inuti) och rymmer sju siffror; talet rullar i rutan och rättas rätt. Samma
+  ruta på den gamla sidans Problemuppgifter. Smalruta-svepet: 2 (`d6-smalruta-bfeaf4d.txt`; de övriga 92 är k2
+  d6-multiplikation-brak, samma som i hela svepet c1ed1f4). Lästalet (`problem`) har ingen bred ruta; `enkel` och
+  `text` har `rad.bred` (bredden efter facit, `ovn-langsvar`). **Fråga till Joachim:** ska `problem` få `rad.bred`
+  på samma sätt? Det är nytt i kärnan och inte gjort (ordern: "stanna och fråga").
+- [ ] **d6: elevernas resultat.** Den gamla sidan hade nivåraden med prefixet `k1d6`; de nya bladen använder NivaRad
+  med samma prefix och momentets id (`k1d6_naddNiva<n>_stora|sma|storasma`). Blad 1 och 2 är alltid öppna. Det
+  gamla bladet Decimaltal större än 1 loggade redan på `mult-rakna:sma`, som Små tal Blad 2 gör.
+- [ ] **Ny elevtext i d6 (2026-12-09), väntar på godkännande i elevtextlistan:** momentens namn (Stora tal, Små tal,
+  Stora och små tal), bladens och testens rubriker och lästal ur filen, filmernas titlar (den gamla sidans) och
+  bankernas rubriker (bladens rubrik för samma form). De fyra äldre titlarna i punkten "14 äldre elevtexter" står inte
+  längre på `ak7/k1/d6-multiplikation/index.html` (sidan är momentsidan); tre av dem är nu momentens namn.
 - [ ] **d5: Division har ingen föreläsning.** Momentsidan visar "Föreläsningar — Kommer senare" för Division med 10,
   100 och 1000 (ordern); Multiplikation visar filmen. Filmen läggs in i `js/data/forelasningar.js` när den finns.
 - [ ] **d5: den långa enheten "kartonger"** (Division Blad 3A uppgift 6) fick inte plats i enhetsrutan (90 px, sju

@@ -1,0 +1,18 @@
+MELLANLED-GRIND — en uppgift som begär mellanled måste ha plats för det
+
+✓ ak7/k2/d6-multiplikation-brak · Stora tal nivå 1 · "1. Beräkna – förkorta korsvis innan beräkning" [data:kravt] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak · Stora tal nivå 1 · "2. Beräkna – förkorta korsvis innan beräkning (svårare)" [data:kravt] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak · Stora tal nivå 1 nytt 1 · "1. Beräkna – förkorta korsvis innan beräkning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak · Stora tal nivå 1 nytt 2 · "1. Beräkna – förkorta korsvis innan beräkning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak · Stora tal nivå 1 nytt 3 · "1. Beräkna – förkorta korsvis innan beräkning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak · Stora tal nivå 2 · "1. Beräkna – ta bort ett mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak · Stora tal nivå 2 nytt 1 · "1. Beräkna – ta bort ett mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak · Stora tal nivå 2 nytt 2 · "1. Beräkna – ta bort ett mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak · Stora tal nivå 2 nytt 3 · "1. Beräkna – ta bort ett mellanled" [data:kravt] 4 rader, alla med plats
+
+LEGACY-VOKABULÄR (2 poster — mål: noll)
+  ✓ "talsorterna var för sig" — alla sådana grupper bär nu flaggan; posten kan tas bort
+  ✓ "dubbla och halvera" — alla sådana grupper bär nu flaggan; posten kan tas bort
+
+9 grupper med mellanledskrav i DATAN · ingen drift
+✓ MELLANLED-GRIND GRÖN

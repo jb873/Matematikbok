@@ -1,0 +1,8 @@
+FIGUR-GRIND — en figur utan formgivning är inte oformad, den är svart
+
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 132 anmälda mätvärden blev verkliga värden
+
+✓ FIGUR-GRIND GRÖN · 0 sidor med figurer, 0 figurer, 0 ytor, 0 linjer, 0 texter

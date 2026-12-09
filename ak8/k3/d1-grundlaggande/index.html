@@ -99,11 +99,12 @@ if(window.Arbetsyta) window.Arbetsyta.retur();
 var T = { titel: { titel: 'Grundläggande färdigheter' }.titel, stod: { etikett: 'Stöd:' }.etikett, byta: { etikett: 'Byta form' }.etikett,
           blad: { etikett: 'Blad' }.etikett };
 /* LÄNKARNA. Retur: adressen hit sett från sidan som öppnas (tre nivåer upp till roten). Bladen öppnas i variant A;
-   variant B väljs i kapitel 1-sidans vänsterspalt. */
+   variant B väljs i kapitel 1-sidans vänsterspalt. Blad 1 (Decimaltal större än 1) är sedan 2026-12-09 k1 d6:s Små tal
+   Blad 2 på uppgiftssidan, där A och B är växeln (Joachims order k1 d6). */
 var HIT = '../../../ak8/k3/d1-grundlaggande/index.html';
 var RADER = [
   { nr: T.stod, namn: T.byta, href: '../../../ak7/k4/d1-procent/uppgift.html?stod=byta-form&retur=' + encodeURIComponent(HIT) },
-  { nr: T.blad + ' 1', namn: '', href: '../../../ak7/k1/d6-multiplikation/index.html?blad=decimal-a&retur=' + encodeURIComponent(HIT) },
+  { nr: T.blad + ' 1', namn: '', href: '../../../ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=2A&retur=' + encodeURIComponent(HIT) },
   { nr: T.blad + ' 2', namn: '', href: '../../../ak7/k1/d8-avrundning/index.html?blad=miniraknare-a&retur=' + encodeURIComponent(HIT) }
 ];
 var MOMENT = [ { titel: T.titel, ar: 8, roll: 'karna', id: 'grundlaggande' } ];

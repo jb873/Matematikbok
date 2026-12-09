@@ -1,0 +1,35 @@
+FLERRUTS-GRIND — sista rutan rätt, övriga fel: raden får inte bli ✓; tallinje/talföljd/hopp visar status per ruta
+
+✓ ak7/k1/d6-multiplikation/uppgift.html · Stora tal: 4/4 flerrutsrader provade
+✓ ak7/k1/d6-multiplikation/uppgift.html · Stora tal: 4/4 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · …h andel av ett antal –  nivå 1: 4/4 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · …h andel av ett antal –  nytt 1: 2/2 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · …h andel av ett antal –  nytt 2: 4/4 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · …h andel av ett antal –  nytt 3: 4/4 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · … och andel – blad 2 (sv nivå 2: 3/3 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · … och andel – blad 2 (sv nytt 1: 3/3 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · … och andel – blad 2 (sv nytt 2: 3/3 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · … och andel – blad 2 (sv nytt 3: 3/3 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 1 nivå 1: 7/7 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 1 niv nytt 1: 4/4 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 1 niv nytt 2: 5/5 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 1 niv nytt 3: 4/4 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 2 (sv nivå 2: 10/10 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 2 (sv nytt 1: 4/4 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 2 (sv nytt 2: 5/5 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 2 (sv nytt 3: 4/4 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · …ltiplikation med blanda nivå 1: 3/3 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · …ltiplikation med blanda nytt 1: 3/3 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · …ltiplikation med blanda nytt 2: 3/3 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · …ltiplikation med blanda nytt 3: 3/3 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · …on med blandad form – s nivå 2: 4/4 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · …on med blandad form – s nytt 1: 3/3 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · …on med blandad form – s nytt 2: 4/4 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · …on med blandad form – s nytt 3: 4/4 flerrutsrader provade
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt (1 undantagna med prövat skäl)
+      undantagen: ak7/k1/d6-multiplikation/index.html — inga rutor på momentsidan
+  ✓ V11: alla 52 anmälda mätvärden blev verkliga värden
+
+✓ FLERRUTS-GRIND GRÖN · 104 rader provade

@@ -51,6 +51,11 @@
     // k1 Del 5 Multiplikation och division med 10, 100 och 1000 (Joachim 2026-12-08): den gamla sidans film, under
     // momentet Multiplikation. Division har ingen film ("Kommer senare" på momentsidan).
     'ak7-k1-d5': [ { id: 'EDaUvrAVXy4', titel: 'Multiplikation med 10, 100 och 1000' } ],
+    // k1 Del 6 Multiplikation med stora och små tal (Joachim 2026-12-09): den gamla sidans tre filmer, en per moment
+    // (källans tabell i avsnitt 3), flyttade ordagrant ur blad-k1-d6.js. Momentsidan visar momentets nyckel.
+    'ak7-k1-d6-stora':    [ { id: 'a1VbnML4Q_M', titel: 'Multiplikation med stora tal' } ],
+    'ak7-k1-d6-sma':      [ { id: 'Ahtpc80E_wk', titel: 'Multiplikation med små tal' } ],
+    'ak7-k1-d6-storasma': [ { id: 'EocXr32R-jY', titel: 'Multiplikation med stora och små tal' } ],
     'ak7-k3-d1': [],
     'ak7-k3-d3': [],
     'ak7-k3-d4': [],
