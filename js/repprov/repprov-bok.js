@@ -10,6 +10,9 @@
      - keypaden (AK8_UI, samma som provbyggarens), hel och upplåst, nederst på uppslagets andra sida.
 
    Sidan: RepprovBok.oppna({ prov: '<id>', tillbaka: '<kapitelsidan>' }), och innehall/prov.js bredvid sidan:
+   Med vaxel: [{ b: 'A', href, aktiv }, …] (terminsprovets böcker, Joachim 2026-12-10) står växeln Bok A / Bok B i
+   rälen under provets namn (och i topplisten på smal skärm): bladens växel i utseendet, en länk per variant (egen
+   klass, rp-vaxel-knapp: grindarna klickar .blad-nav-btn för att byta blad på sidan, och en länk lämnar sidan).
    Bok.niva('prov', RepprovBok.bokdata()). Se ak7/k3/repetition-taluppfattning/. */
 (function(){
 'use strict';
@@ -341,10 +344,22 @@ function byggRam(){
   if(!app) return;
   var namn = Repprov.kortTitel(def);
   // Rälen till vänster (dator): provets namn och uppgifterna på uppslaget under Stäng och Innehåll, Avsluta provet nederst
-  railText = h('div', { class: 'rp-rail' }, h('div', { class: 'rp-rail-namn', text: TEXT.rail.rubrik }),
+  railText = h('div', { class: 'rp-rail' }, h('div', { class: 'rp-rail-namn', text: def.rail || TEXT.rail.rubrik }),
     h('div', { class: 'rp-rail-namn', text: namn }), h('div', { class: 'rp-rail-uppg' }));
   var topp = app.querySelector('.las-vanster .las-topp'), botten = app.querySelector('.las-vanster .las-botten');
   if(topp) topp.appendChild(railText);
+  // VÄXELN (Joachim 2026-12-10, nattorder del 1): varianterna A och B är två prov; växeln byter sida (en länk per variant)
+  var vaxel = function(klass){
+    return h('nav', { class: 'rp-vaxel ' + klass, 'aria-label': 'Variant' }, (cfg.vaxel || []).map(function(v){
+      return h('a', { class: 'rp-vaxel-knapp' + (v.aktiv ? ' is-active' : ''), href: v.href, 'aria-current': v.aktiv ? 'page' : null },
+        h('span', { class: 'rp-vaxel-nr', text: v.b }), 'Bok ' + v.b);
+    }));
+  };
+  if(cfg.vaxel && cfg.vaxel.length > 1){
+    railText.insertBefore(vaxel('rp-vaxel-rail'), railText.querySelector('.rp-rail-uppg'));
+    var tl = app.querySelector('.topplist');
+    if(tl) tl.appendChild(vaxel('rp-vaxel-topp'));
+  }
   var avslutaKnapp = function(klass){
     return h('button', { type: 'button', class: 'rp-avsluta ' + klass, hidden: true, onclick: function(){ visaDialog(true); } },
       h('span', { class: 'rp-avsluta-ikon', 'aria-hidden': 'true', text: '■' }), ' ' + TEXT.avsluta.titel);

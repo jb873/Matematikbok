@@ -114,6 +114,9 @@ function blad(){
     if(!fs.existsSync(d)) return;
     fs.readdirSync(d).filter(f => /\.html$/.test(f) && f !== 'index.html').forEach(f => ut.push(kap + '/' + f));
   });
+  // REPETITIONSPROVENS SIDOR UTANFÖR KAPITLEN (Terminsprovets bok.html, nattorder 2026-12-10): provsidan har rutor och
+  // ska mätas av svepen som de andra provsidorna, fast den inte står i en delkapitelmapp
+  alla().filter(p => ut.indexOf(p) < 0 && /js\/repprov\/repprov-bok\.js/.test(fs.readFileSync(path.join(ROOT, p), 'utf8'))).forEach(p => ut.push(p));
   return ut.filter(p => !GAMLA.has(p)).sort();
 }
 

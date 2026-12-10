@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matematik · Terminsprov</title>
+<link rel="stylesheet" href="../../js/bok/bok.css?v=2cb365a4">
+<link rel="stylesheet" href="../../js/motor/keypad.css?v=854b92c9">
+<link rel="stylesheet" href="../../js/repprov/repprov.css?v=488e17ab">
+</head>
+<body>
+<!-- TERMINSPROVETS BOK (Joachim 2026-12-10, nattorder del 3): en bok i Terminsprovet är ett repetitionsprov i
+     bokskalet, i variant A och B. Den här sidan öppnar alla böcker: ?prov=<id> (ak7-tp-<fält>-<nr>-a eller -b). Provens
+     data: js/data/repprov/ak7-tp-*.js. Växeln Bok A / Bok B står i rälen. Stäng leder tillbaka till ?retur= (en
+     relativ adress), annars till Terminsprovets momentsida. Se KONVENTIONER, TERMINSPROV och REPETITIONSPROV. -->
+<script src="../../js/data/k1-taxonomi.js?v=e484b69d"></script>
+<script src="../../js/mastery-karna.js?v=9bb61aab"></script>
+<script src="../../js/mastery.js?v=cbd38426"></script>
+<script src="../../js/motor/blad/ak8-blad-ui.js?v=25be6b72"></script>
+<script src="../../js/provbyggare/provbyggar-motor.js?v=c8222971"></script>
+<script src="../../js/repprov/repprov-karna.js?v=9ed3dbc3"></script>
+<script src="../../js/repprov/faktortrad.js?v=7754ecf6"></script>
+<script src="../../js/data/repprov/ak7-tp-tal-1.js?v=1fdf459e"></script>
+<script src="../../js/data/repprov/ak7-tp-tal-2.js?v=9516ab03"></script>
+<script src="../../js/data/repprov/ak7-tp-tal-3.js?v=0ece483e"></script>
+<script src="../../js/data/repprov/ak7-tp-tal-4.js?v=b223ab7d"></script>
+<script src="../../js/data/repprov/ak7-tp-tal-5.js?v=3948ca72"></script>
+<script src="../../js/data/repprov/ak7-tp-tal-6.js?v=6a7da2ca"></script>
+<script src="../../js/bok/bok.js?v=37630fea"></script>
+<script src="../../js/repprov/repprov-bok.js?v=4dae4adf"></script>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var id = q.get('prov') || '', bok = id.replace(/-[ab]$/, '');
+  if(!Repprov.hamta(id)){ id = 'ak7-tp-tal-1-a'; bok = 'ak7-tp-tal-1'; }
+  // tillbaka: ?retur= (bara en relativ adress, som Arbetsyta.retur), annars momentsidan
+  var r = q.get('retur') || '', retur = r && !/^[a-z][a-z0-9+.\-]*:|^\/|^\\/i.test(r.replace(/[\u0000- ]/g, '')) ? r : 'index.html';
+  var vaxel = ['a', 'b'].filter(function(v){ return Repprov.hamta(bok + '-' + v); }).map(function(v){
+    return { b: v.toUpperCase(), aktiv: id === bok + '-' + v,
+      href: 'bok.html?prov=' + bok + '-' + v + '&retur=' + encodeURIComponent(retur) };
+  });
+  RepprovBok.oppna({ prov: id, tillbaka: retur, vaxel: vaxel });
+})();
+</script>
+<script src="../../js/elevfeedback.js?v=6ddfcedb" defer></script>
+</body>
+</html>

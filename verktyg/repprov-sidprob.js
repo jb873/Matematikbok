@@ -16,6 +16,8 @@
    LÄGE 'flerruts' — i varje uppgift med flera deluppgifter fylls den FÖRSTA fel och resten rätt:
                      uppgiften får inte räknas som rätt, och poängen ska vara exakt max − antal felfyllda.
                      (Provet har en ruta per deluppgift; "raden" är uppgiften.)
+   LÄGE 'noll'     — terminsprovets rök (Joachim 2026-12-10): varje deluppgift fylls fel (som flerruts första del);
+                     poängen ska bli 0.
 
    LÄGE 'kontroll' — kontroll-svepets fråga (en obesvarad ruta är inte fel): BARA uppgift 1 besvaras, rätt,
                      och provet avslutas. Varje uppgift bläddras sedan fram igen: ingen tom ruta får en markering
@@ -52,7 +54,7 @@ function probe(lage){
   function komma(x, dec){ return (dec != null ? Number(x).toFixed(dec) : String(x)).replace('.', ','); }
   function facit(d){
     if(d.luckor || d.ordning) return (d.luckor || d.ordning).map(function(x){ return komma(x); });
-    if(d.mellanled || d.overslag) return d.led || null;
+    if(d.mellanled || d.metodled || d.overslag) return d.led || null;
     if(d.intervall) return komma((d.intervall[0] + d.intervall[1]) / 2);
     if(d.mellan) return komma(Math.round(((d.mellan[0] + d.mellan[1]) / 2) * 1e9) / 1e9);
     if(d.svar != null) return komma([].concat(d.svar)[0], d.decimaler);
@@ -60,7 +62,7 @@ function probe(lage){
   }
   function felSvar(d){
     if(d.luckor || d.ordning){ var l = facit(d); l[0] = komma((d.luckor || d.ordning)[0] + 7); return l; }
-    if(d.mellanled) return komma([].concat(d.svar)[0] + 7);
+    if(d.mellanled || d.metodled) return komma([].concat(d.svar)[0] + 7);
     if(d.intervall) return komma(d.intervall[1] + 7);   // utanför intervallet (mitten + 7 kan ligga inom)
     if(d.mellan) return komma(d.mellan[1] + 7);
     var f = facit(d); return f == null ? null : komma(Number(f.replace(',', '.')) + 7, d.decimaler);
@@ -127,7 +129,7 @@ function probe(lage){
       if(rutor.length !== vantat){ ut.fel.push('uppgift ' + u.nr + d.bokstav + ': ' + rutor.length + ' rutor, väntat ' + vantat); continue; }
       fore[u.nr] = (fore[u.nr] || '') + delEl.textContent;
       if(LAGE === 'kontroll' && (x.i > 0 || k > 0)) continue;   // bara en del besvaras
-      var fel = LAGE === 'flerruts' && u.delar.length > 1 && k === 0;
+      var fel = LAGE === 'noll' || (LAGE === 'flerruts' && u.delar.length > 1 && k === 0);
       if(d.typ === 'faktortrad'){
         // fel: starttalet markeras som primtal (ett sammansatt tal är inget primtal)
         var t = fel ? await feltTrad(rutor[0]) : await byggTrad(rutor[0], d.tal);

@@ -1,0 +1,26 @@
+MOMENTSIDE-GRIND — trädet, Test och inga gamla sidor
+
+✓ ak7/k1/d1-positionssystem/index.html  (Tiosystemet 19 löv, Storlek och ordning 19 löv, Räkna i positionssystemet 19 löv, Tals egenskaper 19 löv; Test: Kommer senare)
+✓ ak7/k1/d2-fyraraknesatt/index.html  (Addition och subtraktion 37 löv, Multiplikation 37 löv, Division 37 löv, Prioriteringsregeln 37 löv; Test: Kommer senare)
+✓ ak7/k1/d3-negativa-tal/index.html  (Negativa tal 6 löv, FMultiplikation och division med negativa tal 6 löv; Test: Kommer senare)
+✓ ak7/k1/d4-brak-decimal/index.html  (Bråkform och decimalform 4 löv, Tiondelar och hundradelar 4 löv; Test: Kommer senare)
+✓ ak7/k1/d5-tiopotenser/index.html  (Multiplikation med 10, 100 och 1000 2 löv, Division med 10, 100 och 1000 2 löv; 2 test)
+✓ ak7/k1/d6-multiplikation/index.html  (Stora tal 3 löv, Små tal 3 löv, Stora och små tal 3 löv; 3 test)
+✓ ak7/k1/d7-division/index.html  (Stora tal 3 löv, Små tal 3 löv, Stora och små tal 3 löv; 3 test)
+✓ ak7/k1/d8-avrundning/index.html  (Avrundning 2 löv, Överslagsräkning 2 löv; 2 test)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/index.html  (Tolka och teckna uttryck 19 löv, Prioriteringsregeln 19 löv, Räkna med uttryck 19 löv; 6 test)
+✓ ak7/k3/d2-monster-nyformat/index.html  (Fortsätta talföljder Metodträning: Kommer senare, Hitta differensen Metodträning: Kommer senare, Välja korrekt uttryck Metodträning: Kommer senare, Skapa uttryck Metodträning: Kommer senare, Räkna med uttryck Metodträning: Kommer senare; Test: Kommer senare)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/index.html  (Samma variabel 29 löv, Negativa tal 29 löv, Siffertermer och två variabler 29 löv, Negativa termer och tillämpning 29 löv, FParenteser 29 löv; 8 test)
+✓ ak7/k3/d5-problemlosning-nyformat/index.html  (Nivå 1 30 löv; 2 test)
+✓ ak7/k4/andelen/index.html  (Andelen 7 löv, FAndel, del och hela med miniräknare Metodträning: Kommer senare; 1 test)
+✓ ak7/k4/d2-problemlosning/index.html  (Problemlösning Metodträning: Kommer senare; 1 test)
+✓ ak7/k4/d3-pluggtillprov/index.html  (Plugg till prov utan Metodträning (undantag: Plugg till prov har bara momentet med dokumenten); ingen Test-rad)
+✓ ak7/k4/delen/index.html  (Delen 7 löv, FAndel, del och hela med miniräknare Metodträning: Kommer senare; 1 test)
+✓ ak7/k4/det-hela/index.html  (Det hela 7 löv, FAndel, del och hela med miniräknare Metodträning: Kommer senare; 1 test)
+✓ ak7/k4/grunder/index.html  (Procent och byta form 7 löv; 1 test)
+✓ ak7/terminsprov/index.html  (Taluppfattning utan Metodträning (undantag: Terminsprovet har bara fälten med böckerna), Bråk utan Metodträning (undantag: Terminsprovet har bara fälten med böckerna); ingen Test-rad)
+✓ ak8/k3/d1-grundlaggande/index.html  (Grundläggande färdigheter 7 löv; Test: Kommer senare)
+✓ ak8/k3/d2-repetition/index.html  (Repetition från åk 7 28 löv; 1 test)
+✓ ak8/k3/d3-miniraknare/index.html  (Andel, del och hela med miniräknare Metodträning: Kommer senare; Test: Kommer senare)
+
+22 momentsidor mätta, 0 med brott.

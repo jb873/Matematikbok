@@ -19,6 +19,7 @@
      radvis: true                      delarna står på en rad
    Fälten för elevtext heter som elevtext-låsets fält (titel, sub, rubrik, fraga), så att låset ser dem.
    Bokens titel är titeln utan "Repetition · " ("Taluppfattning åk 7"); kortTitel sätter en annan.
+   overrad: raden ovanför bokens titel (standard "Repetitionstest"); rail: rälens rubrik (standard "Repetition").
    En del är en fri ruta för slutsvaret (inga mellanled, ingen kontrollknapp):
      { fraga, svar }                   talet; likvärdiga skrivsätt godtas (42,5 = 42,50, 1 000 = 1000)
      { fraga, svar, decimaler: n }     avrundat svar: exakt värde med n decimaler (BESLUT 2026-11-27)
@@ -30,6 +31,10 @@
      { …, mellanled: true }            "Skriv mellanleden": svaret är en kedja där något led före slutsvaret har fler
                                        räknetecken än frågan (47 + 38 = 40 + 30 + 7 + 8 = 70 + 15 = 85). Bara 85, eller
                                        47 + 38 = 85, är fel. led: innehållsfilens facitkedja, som grinden rättar.
+     { …, metodled: true }             METODLEDSREGELN (Joachim 2026-12-10, nattorder del 3): minst ett led före
+                                       slutsvaret, och varje led har uttryckets värde (296 + 147 = 300 + 143 = 443).
+                                       Ledet ska ha ett räknetecken och vara något annat än frågan: bara 443, eller
+                                       296 + 147 = 443, är fel, liksom ett led med ett annat värde. led: facitkedjan.
      { …, intervall, overslag: true }  "Gör en överslagsräkning" (Joachim 2026-12-05): ett ensamt svar räcker inte. Före
                                        svaret står ett led med avrundade tal (20 · 30 = 600): ledet har ett räknetecken,
                                        och varje tal i det slutar på 0 eller 5 eller har färre värdesiffror än uppgiftens
@@ -37,6 +42,8 @@
      { …, lov: '<löv>' }               delens eget löv (Mult/div: a–d multiplikation, e–h division). Delen loggar där;
                                        ett försök per löv och uppgift. Uppgiftens alla löv står i samma moment.
      likhet: false                     rutan står efter frågan, utan =; tecken: '≈' i stället för =
+   Uppgiften kan ha moment: '<namn>' (Joachim 2026-12-10, nattorder del 3): uppgiften står i det momentet. Behövs
+   när samma löv står i flera av provets moment (terminsprovets böcker: momenttabellen i innehållsfilen).
    poang per del, standard 1.
    MOMENTEN (Joachim 2026-12-05): med `moment` är ett moment en grupp av befintliga löv, i listans ordning, och varje
    uppgifts löv står i exakt ett moment. Poängen summeras per moment; varje uppgift loggar på sitt eget löv. Ett
@@ -85,6 +92,7 @@ function uppgiftPoang(u){ return (u.delar || []).reduce(function(s, d){ return s
 // Uppgiftens moment: med def.moment gruppens namn (nyckeln), annars uppgiftens löv
 function momentAv(def, u){
   if(def.moment){
+    if(u.moment) return u.moment;   // uppgiftens eget moment (samma löv i flera moment)
     for(var i = 0; i < def.moment.length; i++) if((def.moment[i].lov || []).indexOf(u.lov) >= 0) return def.moment[i].namn;
     return u.lov;   // ett löv utan moment — repprov-grind fäller det
   }
@@ -180,6 +188,22 @@ function avrundatLed(d, led){
     return vardesiffror(t) < jamfor;
   });
 }
+/* METODLEDEN (Joachim 2026-12-10): minst ett led före slutsvaret som har ett räknetecken och inte är frågan
+   själv, och varje led har uttryckets värde (facit). Kedjans likheter prövas redan av lasSvar. */
+function utanMellanrum(s){ return String(s).replace(/[\s   ]/g, '').replace(/[−–—]/g, '-').replace(/[×*]/g, '·').replace(/[:÷]/g, '/'); }
+// Varje led har uttryckets värde (facit): också med ≈ mellan leden, där kedjan annars får byta värde
+function ledenHarVardet(d, svar){
+  var led = String(svar).split(/[=≈]/), facit = [].concat(d.svar)[0];
+  if(led[0].replace(/[\s   ]/g, '') === '') led = led.slice(1);
+  return led.every(function(l){ var v = raknaLed(l); return v != null && lika(v, facit); });
+}
+function harMetodled(d, svar){
+  var led = String(svar).split(/[=≈]/);
+  if(led[0].replace(/[\s   ]/g, '') === '') led = led.slice(1);
+  if(led.length < 2 || !ledenHarVardet(d, svar)) return false;
+  var fraga = utanMellanrum(d.fraga || '');
+  return led.slice(0, -1).some(function(l){ return antalTecken(l) > 0 && utanMellanrum(l) !== fraga; });
+}
 function harOverslag(d, svar){
   var led = String(svar).split(/[=≈]/);
   if(led[0].replace(/[\s   ]/g, '') === '') led = led.slice(1);
@@ -202,7 +226,9 @@ function rattaDel(d, svar){
   if(svar == null || Array.isArray(svar) || String(svar).trim() === '') return Array.isArray(svar) ? 'fel' : 'tom';
   var tal = lasSvar(svar);
   if(!tal) return 'fel';
-  if(d.mellanled && !harMellanled(d, svar)) return 'fel';
+  // MELLANLEDEN: också här har varje led uttryckets värde (terminsprovets rök, Joachim 2026-12-10)
+  if(d.mellanled && (!harMellanled(d, svar) || (d.svar != null && !ledenHarVardet(d, svar)))) return 'fel';
+  if(d.metodled && !harMetodled(d, svar)) return 'fel';
   if(d.overslag && !harOverslag(d, svar)) return 'fel';
   if(d.intervall) return tal.varde >= d.intervall[0] - 1e-9 && tal.varde <= d.intervall[1] + 1e-9 ? 'ratt' : 'fel';
   if(d.mellan) return tal.varde > d.mellan[0] + 1e-9 && tal.varde < d.mellan[1] - 1e-9 ? 'ratt' : 'fel';
@@ -349,7 +375,7 @@ function tidText(ts){
 window.Repprov = {
   registrera: registrera, hamta: hamta, kortTitel: kortTitel, alla: function(){ return Object.keys(PROV).map(hamta); },
   moment: moment, momentAv: momentAv, momentRubrik: momentRubrik, maxPoang: maxPoang, uppgiftPoang: uppgiftPoang, nod: nod, momentNamn: momentNamn,
-  lasTal: lasTal, rattaDel: rattaDel, lovAv: lovAv, uppgiftLov: uppgiftLov, antalRutor: antalRutor, harMellanled: harMellanled, harOverslag: harOverslag, ratta: ratta, farg: farg, tranaMer: tranaMer,
+  lasTal: lasTal, rattaDel: rattaDel, lovAv: lovAv, uppgiftLov: uppgiftLov, antalRutor: antalRutor, harMellanled: harMellanled, harMetodled: harMetodled, harOverslag: harOverslag, ratta: ratta, farg: farg, tranaMer: tranaMer,
   las: las, spara: spara, status: status, starta: starta, sparaSvar: sparaSvar, avsluta: avsluta, tidText: tidText, tidKort: tidKort, namn: namn,
   nyckel: nyckel
 };

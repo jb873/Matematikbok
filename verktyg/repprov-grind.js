@@ -8,6 +8,8 @@
                  är ett löv loggas inte (varning: föreslå ett löv)
      MOMENT      provets moment (moment: [{ namn, lov }]) är grupper av befintliga löv: varje löv finns och är ett löv,
                  inget löv står i två moment, och varje uppgifts löv står i exakt ett moment (Joachim 2026-12-05).
+                 En uppgift med eget moment (moment: '<namn>', terminsprovet 2026-12-10): momentet finns och har
+                 uppgiftens löv. Ett löv får stå i flera moment bara om varje uppgift på lövet har sitt eget moment.
                  MOMENTGRUPPEN prövas med ett eget litet prov: två uppgifter på två löv i samma moment ger ett moment
                  med summerad poäng, och var uppgift loggar på sitt eget löv
      FACIT       varje deluppgift har ett facit (svar, intervall, mellan, luckor, ordning eller faktorträd), och facit
@@ -15,6 +17,8 @@
      LUCKOR      luckornas tal satta i texten ger en sann likhet (grinden räknar själv: tiondelar, hundradelar, hel)
      ORDNING     facit är talraden (intro) i storleksordning; samma tal i annan ordning är fel
      MELLANLED   innehållsfilens facitkedja (led) rättas som rätt; bara slutsvaret, eller frågan = slutsvaret, är fel
+     METODLED    samma sak för metodledsregeln (Joachim 2026-12-10), och ett led med ett annat värde är fel
+     TALFÖLJD    luckor i en talföljd utan = (2,96  2,98  ☐  3,02  ☐): talen med luckorna har samma steg
      ÖVERSLAG    en deluppgift med intervall (överslag) godtar inte det exakta svaret utan ett led med avrundade tal:
                  "576" och "18 · 32 = 576" är fel, facits överslag (led) är rätt (Joachim 2026-12-05)
      DELENS LÖV  ett löv per del finns, är ett löv och står i samma moment som uppgiftens
@@ -35,7 +39,8 @@
                                          --sabba lucka     luckornas tal blir tio gånger för stora
                                          --sabba ordning   storleksordningen vänds
                                          --sabba overslag  exakt svar utan överslag: överslagens krav tas bort
-   KÖR:  node verktyg/repprov-grind.js [--sabba primtal|facit|lov|lucka|ordning|overslag]
+                                         --sabba metodled  metodledens krav tas bort: ett ensamt svar godtas
+   KÖR:  node verktyg/repprov-grind.js [--sabba primtal|facit|lov|lucka|ordning|overslag|metodled]
    Exit 1 vid brott. Ingen nätväg, ingen fil ändras. */
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -60,6 +65,7 @@ const fel = (x) => brott.push(x);
 const prov = R.alla();
 if (sabba === 'primtal') { const d = prov.flatMap(p => p.uppgifter.flatMap(u => u.delar)).find(d => d.typ === 'faktortrad'); if (d) d.tal = 17; }
 if (sabba === 'lucka') { const d = prov.flatMap(p => p.uppgifter.flatMap(u => u.delar)).find(d => d.luckor); if (d) d.luckor = d.luckor.map(x => x * 10); }
+if (sabba === 'metodled') prov.forEach(p => p.uppgifter.forEach(u => u.delar.forEach(d => { delete d.metodled; })));
 if (sabba === 'overslag') prov.forEach(p => p.uppgifter.forEach(u => u.delar.forEach(d => { delete d.overslag; })));
 if (sabba === 'ordning') { const d = prov.flatMap(p => p.uppgifter.flatMap(u => u.delar)).find(d => d.ordning); if (d) d.ordning = d.ordning.slice().reverse(); }
 if (sabba === 'lov') { prov[0].uppgifter[0].lov = 'finns:inte'; }
@@ -90,6 +96,8 @@ for (const p of prov) {
   const tax = window[p.taxonomi || 'K1_TAXONOMI'];
   if (!tax) { fel(`${namn}: taxonomin ${p.taxonomi} finns inte`); continue; }
   if (!p.uppgifter || !p.uppgifter.length) fel(`${namn}: provet har inga uppgifter`);
+  // ett löv får stå i flera moment om varje uppgift på lövet har sitt eget moment (terminsprovet, 2026-12-10)
+  const egetMoment = l => p.uppgifter.filter(u => u.lov === l || (u.delar || []).some(d => d.lov === l)).every(u => u.moment);
   if (p.moment) {
     const sett = {};
     for (const m of p.moment) {
@@ -99,7 +107,7 @@ for (const p of prov) {
         const n = R.nod(p, l);
         if (!n) fel(`${namn}: MOMENT – "${m.namn}": noden ${l} finns inte i ${p.taxonomi} (inga nya noder)`);
         else if (n.niva !== 'lovnod') fel(`${namn}: MOMENT – "${m.namn}": ${l} är inte ett löv`);
-        if (sett[l]) fel(`${namn}: MOMENT – ${l} står i både "${sett[l]}" och "${m.namn}"`);
+        if (sett[l] && !egetMoment(l)) fel(`${namn}: MOMENT – ${l} står i både "${sett[l]}" och "${m.namn}" (och en uppgift på lövet saknar moment)`);
         sett[l] = m.namn;
       }
     }
@@ -109,7 +117,10 @@ for (const p of prov) {
   for (const u of p.uppgifter) {
     const n = R.nod(p, u.lov);
     if (!n) fel(`${namn} uppgift ${u.nr}: TAGG – noden ${u.lov} finns inte i ${p.taxonomi}`);
-    if (p.moment) { const i = p.moment.filter(m => (m.lov || []).includes(u.lov)).length;
+    if (p.moment && u.moment) { const m = p.moment.find(x => x.namn === u.moment);
+      if (!m) fel(`${namn} uppgift ${u.nr}: MOMENT – momentet "${u.moment}" finns inte i provets lista`);
+      else if (!(m.lov || []).includes(u.lov)) fel(`${namn} uppgift ${u.nr}: MOMENT – lövet ${u.lov} står inte i "${u.moment}"`); }
+    else if (p.moment) { const i = p.moment.filter(m => (m.lov || []).includes(u.lov)).length;
       if (i !== 1) fel(`${namn} uppgift ${u.nr}: MOMENT – lövet ${u.lov} står i ${i} moment (ska vara exakt ett)`); }
     else if (n.niva !== 'lovnod') varningar.push(`${namn} uppgift ${u.nr}: taggen ${u.lov} är inte ett löv – loggas inte (föreslå ett löv)`);
     if (!u.delar || !u.delar.length) fel(`${namn} uppgift ${u.nr}: inga deluppgifter`);
@@ -120,7 +131,7 @@ for (const p of prov) {
         const dn = R.nod(p, d.lov);
         if (!dn) fel(`${var_}: DELENS LÖV – noden ${d.lov} finns inte`);
         else if (dn.niva !== 'lovnod') fel(`${var_}: DELENS LÖV – ${d.lov} är inte ett löv`);
-        if (p.moment) { const mu = p.moment.find(m => m.lov.includes(u.lov)), md = p.moment.find(m => m.lov.includes(d.lov));
+        if (p.moment) { const mu = u.moment ? p.moment.find(m => m.namn === u.moment) : p.moment.find(m => m.lov.includes(u.lov)), md = mu && mu.lov.includes(d.lov) ? mu : p.moment.find(m => m.lov.includes(d.lov));
           if (!md || mu !== md) fel(`${var_}: DELENS LÖV – ${d.lov} står inte i uppgiftens moment`); }
       }
       if (d.luckor || d.ordning) {
@@ -134,6 +145,15 @@ for (const p of prov) {
           // LUCKOR: sätt talen i texten och räkna varje led (ord för talsorterna blir tal)
           if ((d.fraga.match(/☐/g) || []).length !== d.luckor.length) fel(`${var_}: LUCKOR – ${d.luckor.length} tal för ${(d.fraga.match(/☐/g) || []).length} rutor`);
           let i = 0;
+          if (!/=/.test(d.fraga)) {
+            // TALFÖLJD (terminsprovet 2026-12-10): talen med luckorna har samma steg
+            const tal = d.fraga.replace(/☐/g, () => String(d.luckor[i++]).replace('.', ',')).trim().split(/\s{2,}/).map(x => varde(x));
+            const steg = tal.slice(1).map((x, k) => x - tal[k]);
+            if (tal.some(x => x == null) || tal.length < 3) fel(`${var_}: TALFÖLJD – grinden kan inte läsa "${d.fraga}"`);
+            else if (steg.some(x => Math.abs(x - steg[0]) > 1e-9)) fel(`${var_}: TALFÖLJD – ${tal.join(' ; ')} har inte samma steg`);
+            else faktaKoll++;
+            continue;
+          }
           const t = d.fraga.replace(/☐/g, () => '(' + String(d.luckor[i++]).replace('.', ',') + ')')
             .replace(/(\([^)]*\)|\d+(?:,\d+)?)\s*tiondelar/g, '($1 / 10)').replace(/(\([^)]*\)|\d+(?:,\d+)?)\s*hundradelar/g, '($1 / 100)')
             .replace(/(\d+)\s*hel(a)?\b/g, '$1');
@@ -143,7 +163,7 @@ for (const p of prov) {
           else faktaKoll++;
         } else {
           // ORDNING: talraden i storleksordning
-          const rad = String(u.intro || '').trim().split(/\s{2,}/).map(x => Number(x.replace(/\s/g, '').replace(',', '.')));
+          const rad = String(u.intro || '').trim().split(/\s{2,}/).map(x => Number(x.replace(/\s/g, '').replace(/[−–]/g, '-').replace(',', '.')));
           const sorterad = rad.slice().sort((a, b) => a - b);
           if (sorterad.join() !== d.ordning.join()) fel(`${var_}: ORDNING – facit ${d.ordning.join(' ; ')} är inte talraden ${rad.join(' ; ')} i storleksordning`);
           else faktaKoll++;
@@ -176,18 +196,25 @@ for (const p of prov) {
       else if (d.mellan) facit = komma(Math.round(((d.mellan[0] + d.mellan[1]) / 2) * 1e9) / 1e9);
       else if (d.svar != null) facit = komma([].concat(d.svar)[0], d.decimaler);
       else { fel(`${var_}: FACIT – deluppgiften har inget facit`); continue; }
-      if (d.mellanled || d.overslag) {
-        // MELLANLED och ÖVERSLAG: facits kedja (led) är rätt; bara slutsvaret, eller frågan = slutsvaret, är fel
+      if (d.mellanled || d.metodled || d.overslag) {
+        // MELLANLED, METODLED och ÖVERSLAG: facits kedja (led) är rätt; bara slutsvaret, eller frågan = slutsvaret, är fel
         if (!d.led) fel(`${var_}: MELLANLED – kedjan (led) ur innehållsfilen saknas`);
         else if (R.rattaDel(d, d.led) !== 'ratt') fel(`${var_}: MELLANLED – facitkedjan "${d.led}" rättas inte som rätt`);
         if (R.rattaDel(d, facit) !== 'fel') fel(`${var_}: MELLANLED – bara slutsvaret ${facit} godtas`);
         if (R.rattaDel(d, d.fraga + ' = ' + facit) !== 'fel') fel(`${var_}: MELLANLED – "${d.fraga} = ${facit}" godtas utan mellanled`);
+        // METODLED: ett led med ett annat värde är fel (kedjan stämmer inte med uttrycket)
+        if (d.mellanled && d.led) { const fel1 = d.led.replace(/\d+/, x => String(Number(x) + 1)).replace(/=/g, '≈');
+          if (R.rattaDel(d, d.fraga + ' ≈ ' + fel1) !== 'fel') fel(`${var_}: MELLANLED – "${d.fraga} ≈ ${fel1}" godtas (ett led med ett annat värde)`); }
+        if (d.metodled && d.led) { const fel1 = d.led.replace(/\d+/, x => String(Number(x) + 1)).replace(/=/g, '≈');
+          if (R.rattaDel(d, d.fraga + ' ≈ ' + fel1) !== 'fel') fel(`${var_}: METODLED – "${d.fraga} ≈ ${fel1}" godtas (ett led med ett annat värde)`); }
       } else {
         if (R.rattaDel(d, facit) !== 'ratt') fel(`${var_}: FACIT – facit "${facit}" rättas inte som rätt`);
         if (d.led && R.rattaDel(d, d.led) !== 'ratt') fel(`${var_}: FACIT – innehållsfilens kedja "${d.led}" rättas inte som rätt`);
       }
+      // SKRIV MELLANLEDEN (uppgiftens text): ett ensamt slutsvar godtas inte, vilken regel delen än har
+      if (/Skriv mellanleden/.test(u.rubrik || '') && d.svar != null && R.rattaDel(d, facit) !== 'fel') fel(`${var_}: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret ${facit} godtas`);
       // FACIT MOT FRÅGAN: där frågan är ett uttryck räknar grinden ut det själv
-      const v = varde(d.fraga);
+      const v = d.likhet === false ? null : varde(d.fraga);   // en etikett eller mening (likhet: false) är inget uttryck
       if (v != null && d.svar != null) {
         const ratt = d.decimaler != null ? Math.round(v * 10 ** d.decimaler) / 10 ** d.decimaler : v;
         if (![].concat(d.svar).some(x => Math.abs(x - ratt) < 1e-9)) fel(`${var_}: FACIT – ${d.fraga} ${d.decimaler != null ? '≈' : '='} ${komma(ratt, d.decimaler)}, facit säger ${komma([].concat(d.svar)[0], d.decimaler)}`);
@@ -231,6 +258,7 @@ const likv = [[{ svar: 42.5 }, '42,50', 'ratt'], [{ svar: 42.5 }, '42.5', 'ratt'
   [{ fraga: '47 + 38', svar: 85, mellanled: true }, '40 + 30 + 7 + 8 = 70 + 15 = 86', 'fel'],
   [{ fraga: '4 · 27', svar: 108, mellanled: true }, '4 · 20 + 4 · 7 = 80 + 28 = 108', 'ratt'],
   [{ fraga: '4 · 27', svar: 108, mellanled: true }, '4 · 20 + 4 · 7 = 80 + 27 = 108', 'fel'],
+  [{ fraga: '4 · 27', svar: 108, mellanled: true }, '4 · 20 + 4 · 7 ≈ 80 + 27 ≈ 108', 'fel'],   // ett led med fel värde, också med ≈
   // LUCKORNA och ORDNINGEN: alla rutor rätt; talen, inte uttryck
   [{ luckor: [12, 1.2] }, ['12', '1,2'], 'ratt'], [{ luckor: [12, 1.2] }, ['12', '1,20'], 'ratt'], [{ luckor: [12, 1.2] }, ['12', ''], 'fel'],
   [{ luckor: [12, 1.2] }, ['', ''], 'tom'], [{ luckor: [12, 1.2] }, ['1,2', '12'], 'fel'], [{ luckor: [10] }, ['5 + 5'], 'fel'],
@@ -248,6 +276,12 @@ const likv = [[{ svar: 42.5 }, '42,50', 'ratt'], [{ svar: 42.5 }, '42.5', 'ratt'
   [{ fraga: '623 + 875', intervall: [1400, 1600], overslag: true }, '623 + 875 = 1 498', 'fel'],
   [{ fraga: '38 + 26 + 29', intervall: [90, 100], overslag: true }, '40 + 30 + 30 = 100', 'ratt'],
   [{ fraga: '38 + 26 + 29', intervall: [90, 100], overslag: true }, '38 + 26 + 29 = 93', 'fel'],
+  // METODLEDEN (Joachim 2026-12-10): minst ett led före svaret, inte frågan själv, och varje led har uttryckets värde
+  [{ fraga: '296 + 147', svar: 443, metodled: true }, '296 + 147 = 300 + 143 = 443', 'ratt'],
+  [{ fraga: '296 + 147', svar: 443, metodled: true }, '300 + 143 = 443', 'ratt'],
+  [{ fraga: '296 + 147', svar: 443, metodled: true }, '443', 'fel'], [{ fraga: '296 + 147', svar: 443, metodled: true }, '296 + 147 = 443', 'fel'],
+  [{ fraga: '296 + 147', svar: 443, metodled: true }, '296 + 147 ≈ 300 + 140 ≈ 443', 'fel'],
+  [{ fraga: '296 + 147', svar: 443, metodled: true }, '443 = 443', 'fel'],
   [{ ordning: [1, 2, 3] }, ['1', '2', '3'], 'ratt'], [{ ordning: [1, 2, 3] }, ['1', '3', '2'], 'fel'], [{ svar: 4 }, ['4'], 'fel']];
 for (const [d, s, v] of likv) if (R.rattaDel(d, s) !== v) fel(`LIKVÄRDIGT: ${JSON.stringify(d)} med "${s}" blir ${R.rattaDel(d, s)}, ska vara ${v}`);
 
@@ -313,15 +347,20 @@ for (const p of prov) {
   localStorage.removeItem(R.nyckel(p.id));
   R.starta(p.id, 1000);
   const forsta = p.uppgifter[0], d0 = forsta.delar[0];
-  R.sparaSvar(p.id, d0.nyckel, d0.typ === 'faktortrad' ? rattTrad(d0.tal) : '999999');
+  R.sparaSvar(p.id, d0.nyckel, d0.typ === 'faktortrad' ? rattTrad(d0.tal) : (d0.luckor || d0.ordning) ? ['999999'] : '999999');
   const f = R.avsluta(p.id, 2000);
   if (poster.length !== (R.nod(p, forsta.lov) && R.nod(p, forsta.lov).niva === 'lovnod' ? 1 : 0)) fel(`${p.id}: LOGGNINGEN – ${poster.length} försök loggade för en besvarad uppgift`);
   if (poster.some(x => x.lov)) fel(`${p.id}: LOGGNINGEN – försöket fick ett lövfält (färgar metodträningens träd)`);
   if (window.__aktuellLov !== 'nf-drill-lov') fel(`${p.id}: LOGGNINGEN – window.__aktuellLov återställdes inte`);
   const st = R.status(p.id, 2000 + 1000);
-  if (!st.sparrad || st.kanIgen !== 2000 + p.sparrTimmar * 3600e3) fel(`${p.id}: SPÄRREN – ${JSON.stringify(st)}`);
-  if (R.starta(p.id, 3000) !== null) fel(`${p.id}: SPÄRREN – provet kunde startas under spärren`);
-  if (R.status(p.id, 2000 + p.sparrTimmar * 3600e3 + 1).sparrad) fel(`${p.id}: SPÄRREN – spärren släpper inte efter ${p.sparrTimmar} h`);
+  if (!p.sparrTimmar) {
+    // INGEN SPÄRR (terminsprovet, Joachim 2026-12-10): provet kan göras om direkt efter avslut
+    if (st.sparrad || R.starta(p.id, 3000) === null) fel(`${p.id}: SPÄRREN – provet har sparrTimmar 0 men kunde inte startas igen`);
+  } else {
+    if (!st.sparrad || st.kanIgen !== 2000 + p.sparrTimmar * 3600e3) fel(`${p.id}: SPÄRREN – ${JSON.stringify(st)}`);
+    if (R.starta(p.id, 3000) !== null) fel(`${p.id}: SPÄRREN – provet kunde startas under spärren`);
+    if (R.status(p.id, 2000 + p.sparrTimmar * 3600e3 + 1).sparrad) fel(`${p.id}: SPÄRREN – spärren släpper inte efter ${p.sparrTimmar} h`);
+  }
   if (!f || R.las(p.id).forsok.length !== 1) fel(`${p.id}: avslutet sparades inte i försöksloggen`);
   window[p.store || 'Mastery'] = gammal; window.__aktuellLov = undefined;
   localStorage.removeItem(R.nyckel(p.id));

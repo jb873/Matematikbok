@@ -261,6 +261,42 @@ och hur det backas.
   gäller överslagsraden, och raderna delar rättning. Backa: villkor på radtyp i `jamforMellan`. Kommatecknen
   normaliseras nu alla, inte bara det första.
 
+**Del 3, Terminsprov Taluppfattning (sex böcker i A och B)**
+- [ ] **N10. Varje uppgift har sitt moment (`moment: '<namn>'`), innehållsfilens avsnitt.** Skäl: momenttabellerna har
+  samma löv i flera moment (bok 2: `add-rakna:rakna` i tre), och kärnan valde förut momentet efter lövet. Grinden
+  godtar ett löv i flera moment bara om varje uppgift på lövet har sitt moment. Backa: `if(u.moment)` i
+  `Repprov.momentAv` och fältet i datafilerna.
+- [ ] **N11. Metodledsregeln: ledet ska ha ett räknetecken och får inte vara frågan själv** (296 + 147 = 443 och
+  443 = 443 är fel), men frågan i annan ordning räknas som ett led (147 + 296 = 443 är rätt). Skäl: ordern säger "minst
+  ett led före svaret"; att skriva om frågan är inget led, som i mellanledsregeln. Omkastningen är själva metoden i
+  "Räkna smart" (37 + 63 + 48), så den kan inte fällas generellt. Backa: `harMetodled` i `repprov-karna.js`.
+- [ ] **N12. Varje led har uttryckets värde också i mellanledsregeln, också med ≈ mellan leden.** Skäl: röktestet
+  kräver att en kedja med ett led av fel värde är fel; med = fällde kedjan det redan, med ≈ inte. Gäller också
+  repetitionsprovet Taluppfattning (inget av dess facit ändras). Backa: `ledenHarVardet` i mellanledsraden i `rattaDel`.
+- [ ] **N13. Etiketter och meningar (`likhet: false`) står med rutan efter, utan =:** talnamnen ("arton tusendelar"),
+  "Vilket värde har siffran 4?" (talet), "3,9 och 4", "Minsta"/"Största" och problemlösningens frågor (ingen fråga i
+  rutans rad, uppgiftens text står i rubriken). Grinden räknar inte en etikett som ett uttryck ("7 438" är inte frågan
+  7438). Backa: `likhet` i generatorn (`delAv`).
+- [ ] **N14. Överslagsuppgiften i problemlösningen (bok 6 uppg 11) har facits uttryck "19 · 48" före rutan**, som "38 +
+  26 + 29" i repetitionsprovet. Skäl: överslagsregeln jämför ledet med uppgiftens tal. Backa: tom `fraga`.
+- [ ] **N15. Talföljderna (bok 1 uppg 7) är luckor utan =;** grinden prövar att talen har samma steg (ny kontroll i
+  `repprov-grind.js`, ingen ny form). Backa: kontrollen TALFÖLJD.
+- [ ] **N16. Spärren: grinden godtar `sparrTimmar: 0`** (provet kan startas igen direkt); förut krävde den en spärr.
+  Backa: grenen INGEN SPÄRR i `repprov-grind.js`.
+- [ ] **N17. Växeln Bok A / Bok B står i rälen (topplisten på smal skärm)**, inte i topplisten som N6 sa: bokens
+  topplist syns bara på smal skärm. Rälens rubrik är "Terminsprov" (`rail`), raden ovanför titeln "Terminsprov ·
+  Taluppfattning" och titeln "Positionssystem · Bok A". Växelns knappar ser ut som bladens `.blad-nav-btn` men har en egen klass (`rp-vaxel-knapp`): keypad-grinden klickar varje `.blad-nav-btn` för att byta blad, och växelns länk lämnade sidan mitt i mätningen. Backa: `vaxel` i `RepprovBok.oppna`, `rail`/`overrad`/`kortTitel`
+  i datan.
+- [ ] **N18. Datafilerna är genererade ur innehållsfilerna** (generatorn finns inte i repot; den läser tabellen
+  Momenten, uppgifterna med ‹löv›, facit och märkningen). Skäl: tolv prov för hand vore tolv chanser till skrivfel.
+  Backa: inget att backa; filerna kan redigeras för hand.
+- [ ] **N19. Tallinjebilderna (bok 1 uppg 6 A och B) är ritade i provet Taluppfattnings stil** (vit, svart axel, röda
+  pilar), med ett streck per hundradel och långa streck vid de utskrivna talen; pil C pekar mitt mellan 3,51 och 3,52
+  (B: 5,81 och 5,82). Backa: bilderna i `ak7/terminsprov/bilder/`.
+- [ ] **N20. Startuppslagets text och resultatets knapp är repetitionsprovets** ("Ett test för att repetera äldre
+  moment …", platshållaren "Träna på detta i dagens uppgift →"). Ingen ny text i natt. Backa: inget; en egen text per
+  prov behöver ett beslut.
+
 ## Kapitel 1 åk 7 i nytt format (Joachim 2026-12-06)
 
 - [x] **Steg 1, förslaget `doc/k1-migrering-forslag.md`: besluten B1–B6 tagna (Joachim 2026-12-06)**, inskrivna i

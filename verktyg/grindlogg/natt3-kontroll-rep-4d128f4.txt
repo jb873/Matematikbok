@@ -1,0 +1,11 @@
+KONTROLL-SVEP — en obesvarad ruta är inte fel
+
+✓ ak7/k3/repetition-taluppfattning · prov (64 rutor, 63 lämnades tomma, avslutat; 1 uppgift loggad)
+
+PER ÅRSKURS
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 4 anmälda mätvärden blev verkliga värden
+
+✓ KONTROLL-SVEP GRÖNT · 1 blad på 1 sidor

@@ -110,8 +110,23 @@ body.repprov-sida > .hero-banner, body.repprov-sida > main.sida { display: none 
 
 /* ---------- Rälen och Avsluta provet ---------- */
 .rp-rail { margin-top: 18px; text-align: center; color: var(--list-dampad); font-size: 12px; line-height: 1.3; }
-.rp-rail-namn { font-family: var(--rubrik); letter-spacing: .04em; color: var(--list-text); opacity: .8; }
+.rp-rail-namn { font-family: var(--rubrik); letter-spacing: .04em; color: var(--list-text); opacity: .8; overflow-wrap: anywhere; hyphens: auto; }
+/* ett långt namn (terminsprovets böcker, 2026-12-10) bryts i rälen i stället för att klippas; ett namn som får plats står som förut */
 .rp-rail-uppg { margin-top: 8px; }
+/* VÄXELN Bok A / Bok B (terminsprovet, Joachim 2026-12-10): bladens växel (som .blad-nav-btn på uppgiftssidan, egen klass),
+   i rälens färger. Den aktiva varianten är ljus. */
+.rp-vaxel { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+.rp-vaxel-knapp { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 8px;
+  border: 1px solid rgba(232, 227, 213, .28); color: var(--list-text); font-family: var(--rubrik); font-size: 12px;
+  letter-spacing: .03em; text-decoration: none; white-space: nowrap; }
+.rp-vaxel-knapp:hover { background: rgba(232, 227, 213, .1); }
+.rp-vaxel-nr { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px;
+  border-radius: 50%; background: rgba(232, 227, 213, .16); font-size: 10px; font-weight: 600; }
+.rp-vaxel-knapp.is-active { background: var(--list-text); border-color: var(--list-text); color: var(--list); }
+.rp-vaxel-knapp.is-active .rp-vaxel-nr { background: var(--list); color: var(--list-text); }
+.rp-vaxel-rail { flex-direction: column; align-items: center; gap: 5px; }
+.rp-vaxel-topp { margin-top: 0; }
+.bokapp:not(.smal) .rp-vaxel-topp { display: none; }
 .rp-avsluta {
   font-family: var(--text); font-size: 14px; line-height: 1.2; cursor: pointer; width: 76px; padding: 7px 4px;
   border: 1.5px solid #c98b80; border-radius: 8px; background: #f6e4df; color: #7a2418;

@@ -6,6 +6,7 @@
 (function(){
   var M = {
     "ak7/k3/repetition-taluppfattning/innehall/prov.js": "79f3a00f",
+    "ak7/terminsprov/innehall/prov.js": "5321b97c",
     "fonts/fonts.css": "d5d13317",
     "js/bok/bok.css": "2cb365a4",
     "js/bok/bok.js": "37630fea",
@@ -29,6 +30,12 @@
     "js/data/k4-taxonomi.js": "7ce213fd",
     "js/data/ova-koppling.js": "6a80b819",
     "js/data/repprov/ak7-taluppfattning.js": "6d3689d6",
+    "js/data/repprov/ak7-tp-tal-1.js": "1fdf459e",
+    "js/data/repprov/ak7-tp-tal-2.js": "9516ab03",
+    "js/data/repprov/ak7-tp-tal-3.js": "0ece483e",
+    "js/data/repprov/ak7-tp-tal-4.js": "b223ab7d",
+    "js/data/repprov/ak7-tp-tal-5.js": "3948ca72",
+    "js/data/repprov/ak7-tp-tal-6.js": "6a7da2ca",
     "js/data/spec-villkor-k2.js": "37c37edd",
     "js/data/spec-villkor.js": "58fc89e2",
     "js/elevfeedback.js": "6ddfcedb",
@@ -226,10 +233,10 @@
     "js/provbyggare/provbyggar-motor.css": "1b0699ab",
     "js/provbyggare/provbyggar-motor.js": "c8222971",
     "js/repprov/faktortrad.js": "7754ecf6",
-    "js/repprov/repprov-bok.js": "897074f5",
-    "js/repprov/repprov-karna.js": "e32490b8",
+    "js/repprov/repprov-bok.js": "4dae4adf",
+    "js/repprov/repprov-karna.js": "9ed3dbc3",
     "js/repprov/repprov-samling.js": "9f3e3ab4",
-    "js/repprov/repprov.css": "10cde2cf",
+    "js/repprov/repprov.css": "488e17ab",
     "stil.css": "684accc0"
   };
   var s = document.currentScript, rot = s && s.src ? s.src.replace(/js\/versionsmarken\.js(?:[?#].*)?$/, '') : '';
