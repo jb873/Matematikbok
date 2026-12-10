@@ -1592,7 +1592,9 @@ function bladHTML(blad){
         }
         html += '<div class="prob-svar-rad">';
         html += '<span class="prob-label">Svar:</span>';
-        html += '<input class="ovn-in" data-svar="' + rad.svar + '" '
+        /* LÄSTALETS SVARSRUTA VÄXER (K-E, Joachim 2026-12-10): rutans mått är golvet och den växer med innehållet —
+           "48 000 000" (k1 d6) klipptes i den fasta rutan. Klassen ovn-lastalsvar sätter rutan i VAXER. */
+        html += '<input class="ovn-in ovn-lastalsvar" data-svar="' + rad.svar + '" '
           + 'inputmode="decimal" autocomplete="off">';
         /* rad.enhet === '' (TILLÄGG 2026-12-07, k1 d3): lästalet har ingen enhet i facit ("På vilken våning står
            hissen nu?" → −2) — ingen enhetsruta. Alla andra lästal som förut. */
@@ -2734,7 +2736,9 @@ function bygg_blad(rotEl, blad){
   // blad använder). Golvet är rutans EGEN css-bredd, så tomma rutor ser ut precis som förut.
   // Rutor med bara ett tal (data-svar) rörs inte: de ska hålla sin form i uppställningar och rutnät.
   // OBS: rutnätens rutor (pyramid, magisk kvadrat) står UTANFÖR — de ska hålla sin form i rutnätet.
-  var VAXER = '.ovn-in[data-forenkla]:not(.alg-ruta),.ovn-in[data-omkrets],.ovn-in[data-skriv],.ovn-in[data-likben],.ovn-in[data-likbas],.ovn-in[data-insatt],.ovn-in[data-mellanvarde],.ovn-in[data-prioled],.ovn-in[data-fritext],.ovn-in[data-mellanuttryck],.ovn-in[data-forlled],.ovn-in[data-forlbrak],.ovn-in[data-forlprod],.ovn-in[data-oppet],.ovn-in[data-uttryck],.ovn-in[data-sida],.ovn-in[data-form],.ovn-in[data-text],.ovn-in[data-mellan],.ovn-in[data-parentesmellan],.ovn-in[data-oms],.ovn-in.ovn-ordna-in,.ovn-in.ovn-tabellruta,.ovn-in.ovn-oppen-in,.ovn-in[data-pform],.ovn-in.ovn-foljd-in';   /* tabellcell och öppen följd: måttet är golv */   /* ordna-rutan: 56 px klippte fyrsiffriga tal */
+  var VAXER = '.ovn-in[data-forenkla]:not(.alg-ruta),.ovn-in[data-omkrets],.ovn-in[data-skriv],.ovn-in[data-likben],.ovn-in[data-likbas],.ovn-in[data-insatt],.ovn-in[data-mellanvarde],.ovn-in[data-prioled],.ovn-in[data-fritext],.ovn-in[data-mellanuttryck],.ovn-in[data-forlled],.ovn-in[data-forlbrak],.ovn-in[data-forlprod],.ovn-in[data-oppet],.ovn-in[data-uttryck],.ovn-in[data-sida],.ovn-in[data-form],.ovn-in[data-text],.ovn-in[data-mellan],.ovn-in[data-parentesmellan],.ovn-in[data-oms],.ovn-in.ovn-ordna-in,.ovn-in.ovn-tabellruta,.ovn-in.ovn-oppen-in,.ovn-in[data-pform],.ovn-in.ovn-foljd-in,.ovn-in.ovn-lastalsvar';   /* tabellcell och öppen följd: måttet är golv */   /* ordna-rutan: 56 px klippte fyrsiffriga tal */
+  /* LÄSTALETS SVARSRUTA (Joachim 2026-12-10, K-E): golvet är rutans mått, den växer med talet. Bara problem-raden;
+     problemTid:s timmar och minuter (två siffror i 70 px) står kvar som förut. */
   /* TALFÖLJDSRUTAN (Joachim 2026-12-06, RUTAN VÄXER FÖRBI KLIPPNING gäller den också, i k1 och i Mönster): 60 px är golv.
      Mätt 2026-12-06: "1 000" behövde 47 px i en ruta som gav 44 (k1 d1 Storlek och ordning, Mönster Fortsätta talföljder). */
   // Listan är kärnans EGEN utsaga om vilka rutor som ska växa, och ytkontraktet läser den här

@@ -284,16 +284,16 @@ Varje punkt säger vad som brister, var det mättes och när.
   Röktest: 24 blad och 3 test, tom Kontrollera markerar 0, facit allt rätt, fel 0; bankerna 8 uppgifter och nya tal,
   loggade på lövet. Grindar (`verktyg/grindlogg/d6-*-bfeaf4d.txt`, en i taget): gröna nämnare, flerruts, brytning,
   keypad, momentsida, kontroll, loggning, notation, mellanled, uppgift, minus, figur; smalruta röd, se nästa punkt.
-- [ ] **d6: lästalets svarsruta klipper 48 000 000** (Stora och små tal Blad 3A uppgift 1; 3B har 12 000 000).
-  Svarsrutan i lästalet är fast (74 px inuti) och rymmer sju siffror; talet rullar i rutan och rättas rätt. Samma
-  ruta på den gamla sidans Problemuppgifter. Smalruta-svepet: 2 (`d6-smalruta-bfeaf4d.txt`; de övriga 92 är k2
-  d6-multiplikation-brak, samma som i hela svepet c1ed1f4). Lästalet (`problem`) har ingen bred ruta; `enkel` och
-  `text` har `rad.bred` (bredden efter facit, `ovn-langsvar`). **Fråga till Joachim:** ska `problem` få `rad.bred`
-  på samma sätt? Det är nytt i kärnan och inte gjort (ordern: "stanna och fråga").
+- [x] **d6: lästalets svarsruta klipper 48 000 000 — rättat (Joachim 2026-12-10: "ja", K-E).** Lästalets svarsruta
+  (`problem`) växer nu med innehållet i `blad-karna-b.js`: klassen `ovn-lastalsvar` står i VAXER, golvet är rutans eget
+  mått (90 px). Gäller alla lästal i kärna b. `problemTid` (timmar och minuter, två siffror i 70 px) är som förut.
+  Smalruta-svepet (`lastal-smalruta-<del>-fdb3d54.txt`): d6 alla blad grönt, lästalsrutan "växer" (44 provade);
+  ett blad per delkapitel med lästal, d2 addsub 3, d3 negativa 4, d4 brakdec 3 (omkörd, `-d4-om-`), d5 mult 3,
+  d7 och d10, gröna, rutan "ryms". 48 000 000 i Stora och små tal 3A: 90 → 109 px, inget klipp.
 - [ ] **d6: elevernas resultat.** Den gamla sidan hade nivåraden med prefixet `k1d6`; de nya bladen använder NivaRad
   med samma prefix och momentets id (`k1d6_naddNiva<n>_stora|sma|storasma`). Blad 1 och 2 är alltid öppna. Det
   gamla bladet Decimaltal större än 1 loggade redan på `mult-rakna:sma`, som Små tal Blad 2 gör.
-- [ ] **Ny elevtext i d6 (2026-12-09), väntar på godkännande i elevtextlistan:** momentens namn (Stora tal, Små tal,
+- [ ] **Ny elevtext i d6 (2026-12-09), väntar tills beslutet om elevtextlåset är taget (Joachim 2026-12-10):** momentens namn (Stora tal, Små tal,
   Stora och små tal), bladens och testens rubriker och lästal ur filen, filmernas titlar (den gamla sidans) och
   bankernas rubriker (bladens rubrik för samma form). De fyra äldre titlarna i punkten "14 äldre elevtexter" står inte
   längre på `ak7/k1/d6-multiplikation/index.html` (sidan är momentsidan); tre av dem är nu momentens namn.

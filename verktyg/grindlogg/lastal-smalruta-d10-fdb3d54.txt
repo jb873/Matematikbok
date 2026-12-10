@@ -1,0 +1,23 @@
+SMALRUTE-SVEP — måttet ska vara ett golv, inte ett tak · mätt vid 1366x768 och 1536x864
+
+✓ brak-cell                ryms         css  90 px · tom  90 px · 16 provade
+     1366x768: "1234" 90 -> 90 px (css 90)
+     1536x864: "1234" 90 -> 90 px (css 90)
+✓ bred                     växer        css 160 px · tom 160 px · 132 provade
+     1366x768: "hundratal" 160 -> 160 px (css 160)
+     1536x864: "hundratal" 160 -> 160 px (css 160)
+✓ enhet                    ryms         css  90 px · tom  90 px · 16 provade
+     1366x768: "1234" 90 -> 90 px (css 90)
+     1536x864: "1234" 90 -> 90 px (css 90)
+✓ mult-upp-ans             ryms         css  40 px · tom  40 px · 26 provade
+     1366x768: "8" 40 -> 40 px (css 40)
+     1536x864: "8" 40 -> 40 px (css 40)
+✓ ovn-in                   krymper 220  css  90 px · tom  90 px · 656 provade
+     1366x768: "tiotal" 90 -> 90 px (css 90)
+     1536x864: "tiotal" 90 -> 90 px (css 90)
+     krymper på: ak7/k1/d10-pluggtillprov/index.html
+✓ ovn-lastalsvar           ryms         css  90 px · tom  90 px · 16 provade
+     1366x768: "1234" 90 -> 90 px (css 90)
+     1536x864: "1234" 90 -> 90 px (css 90)
+
+✓ SMALRUTE-SVEP GRÖNT · 6 ruttyper på 1 sidor
