@@ -1,0 +1,64 @@
+BRYTNING-GRIND — K-D strukturerad brytning · K-E korta rutor som växer · K-F strecket mellan huvuduppgifter
+
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=1A @1366x768 · Små tal: 19 rader, 5 uppgifter, 21 rutor, 19 bokstäver, 15=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=1A @1366x768 · Små tal: 19 rader, 5 uppgifter, 21 rutor, 19 bokstäver, 15=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=1A @1536x864 · Små tal: 19 rader, 5 uppgifter, 21 rutor, 19 bokstäver, 15=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=1A @1536x864 · Små tal: 19 rader, 5 uppgifter, 21 rutor, 19 bokstäver, 15=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2A @1366x768 · Små tal: 20 rader, 5 uppgifter, 84 rutor, 20 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2A @1366x768 · Små tal: 20 rader, 5 uppgifter, 84 rutor, 20 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2A @1536x864 · Små tal: 20 rader, 5 uppgifter, 84 rutor, 20 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2A @1536x864 · Små tal: 20 rader, 5 uppgifter, 84 rutor, 20 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=3A @1366x768 · Små tal: 0 rader, 5 uppgifter, 5 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=3A @1366x768 · Små tal: 0 rader, 5 uppgifter, 5 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=3A @1536x864 · Små tal: 0 rader, 5 uppgifter, 5 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=3A @1536x864 · Små tal: 0 rader, 5 uppgifter, 5 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=4A @1366x768 · Små tal: 11 rader, 6 uppgifter, 31 rutor, 9 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=4A @1366x768 · Små tal: 11 rader, 6 uppgifter, 31 rutor, 9 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=4A @1536x864 · Små tal: 11 rader, 6 uppgifter, 31 rutor, 9 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=4A @1536x864 · Små tal: 11 rader, 6 uppgifter, 31 rutor, 9 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=1A @1366x768 · Stora tal: 14 rader, 4 uppgifter, 16 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=1A @1366x768 · Stora tal: 14 rader, 4 uppgifter, 16 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=1A @1536x864 · Stora tal: 14 rader, 4 uppgifter, 16 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=1A @1536x864 · Stora tal: 14 rader, 4 uppgifter, 16 rutor, 14 bokstäver, 11=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=2A @1366x768 · Stora tal: 9 rader, 3 uppgifter, 7 rutor, 9 bokstäver, 5=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=2A @1366x768 · Stora tal: 9 rader, 3 uppgifter, 7 rutor, 9 bokstäver, 5=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=2A @1536x864 · Stora tal: 9 rader, 3 uppgifter, 7 rutor, 9 bokstäver, 5=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=2A @1536x864 · Stora tal: 9 rader, 3 uppgifter, 7 rutor, 9 bokstäver, 5=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=3A @1366x768 · Stora tal: 0 rader, 5 uppgifter, 6 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=3A @1366x768 · Stora tal: 0 rader, 5 uppgifter, 6 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=3A @1536x864 · Stora tal: 0 rader, 5 uppgifter, 6 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=3A @1536x864 · Stora tal: 0 rader, 5 uppgifter, 6 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=4A @1366x768 · Stora tal: 4 rader, 5 uppgifter, 2 rutor, 0 bokstäver, 0=/1 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=4A @1366x768 · Stora tal: 4 rader, 5 uppgifter, 2 rutor, 0 bokstäver, 0=/1 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=4A @1536x864 · Stora tal: 4 rader, 5 uppgifter, 2 rutor, 0 bokstäver, 0=/1 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=4A @1536x864 · Stora tal: 4 rader, 5 uppgifter, 2 rutor, 0 bokstäver, 0=/1 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=1A @1366x768 · Stora och små tal: 15 rader, 4 uppgifter, 34 rutor, 15 bokstäver, 5=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=1A @1366x768 · Stora och små tal: 15 rader, 4 uppgifter, 34 rutor, 15 bokstäver, 5=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=1A @1536x864 · Stora och små tal: 15 rader, 4 uppgifter, 34 rutor, 15 bokstäver, 5=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=1A @1536x864 · Stora och små tal: 15 rader, 4 uppgifter, 34 rutor, 15 bokstäver, 5=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=2A @1366x768 · Stora och små tal: 8 rader, 3 uppgifter, 10 rutor, 7 bokstäver, 7=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=2A @1366x768 · Stora och små tal: 8 rader, 3 uppgifter, 10 rutor, 7 bokstäver, 7=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=2A @1536x864 · Stora och små tal: 8 rader, 3 uppgifter, 10 rutor, 7 bokstäver, 7=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=2A @1536x864 · Stora och små tal: 8 rader, 3 uppgifter, 10 rutor, 7 bokstäver, 7=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=3A @1366x768 · Stora och små tal: 0 rader, 5 uppgifter, 5 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=3A @1366x768 · Stora och små tal: 0 rader, 5 uppgifter, 5 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=3A @1536x864 · Stora och små tal: 0 rader, 5 uppgifter, 5 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=3A @1536x864 · Stora och små tal: 0 rader, 5 uppgifter, 5 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=4A @1366x768 · Stora och små tal: 6 rader, 5 uppgifter, 2 rutor, 3 bokstäver, 0=/1 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=4A @1366x768 · Stora och små tal: 6 rader, 5 uppgifter, 2 rutor, 3 bokstäver, 0=/1 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=4A @1536x864 · Stora och små tal: 6 rader, 5 uppgifter, 2 rutor, 3 bokstäver, 0=/1 fria svar
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=4A @1536x864 · Stora och små tal: 6 rader, 5 uppgifter, 2 rutor, 3 bokstäver, 0=/1 fria svar
+✓ ak7/k1/d7-division/uppgift.html?test=sma-test1 @1366x768 · Små tal, Test 1: 8 rader, 7 uppgifter, 12 rutor, 3 bokstäver, 3=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?test=sma-test1 @1536x864 · Små tal, Test 1: 8 rader, 7 uppgifter, 12 rutor, 3 bokstäver, 3=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?test=stora-test1 @1366x768 · Stora tal, Test 1: 7 rader, 7 uppgifter, 6 rutor, 2 bokstäver, 3=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?test=stora-test1 @1536x864 · Stora tal, Test 1: 7 rader, 7 uppgifter, 6 rutor, 2 bokstäver, 3=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?test=storasma-test1 @1366x768 · Stora och små tal, Test 1: 6 rader, 7 uppgifter, 10 rutor, 0 bokstäver, 1=/0 fria svar
+✓ ak7/k1/d7-division/uppgift.html?test=storasma-test1 @1536x864 · Stora och små tal, Test 1: 6 rader, 7 uppgifter, 10 rutor, 0 bokstäver, 1=/0 fria svar
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt (2 undantagna med prövat skäl)
+      undantagen: ak7/k1/d7-division/index.html @1366x768 — inga uppgifter på momentsidan
+      undantagen: ak7/k1/d7-division/index.html @1536x864 — inga uppgifter på momentsidan
+  ✓ V11: alla 324 anmälda mätvärden blev verkliga värden
+
+✓ BRYTNING-GRIND GRÖN · 54 blad, 466 rader, 262 uppgifter, 948 rutor

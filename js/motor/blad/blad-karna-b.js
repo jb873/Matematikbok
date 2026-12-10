@@ -298,7 +298,10 @@ function brakUt(s){
   if(s == null) return s;
   /* ORDGRÄNSER: utan dem fångas "r/k" ur "kr/kg" och enheten blir ett bråk. Snedstrecket räknas
      bara när hela termen står på var sida — "4b/5" ja, "kr/kg" nej. */
-  return String(s).replace(/(^|[^\w])(\d*[a-zA-Z]?)\s*\/\s*(\d*[a-zA-Z]?)(?![\w])/g, function(m, f, t, n){
+  /* ETT HELT TAL PÅ VAR SIDA (K-H, 2026-12-10): talet får ha tusentalsgrupper och decimaler, som i den delade punkten
+     (AK8_UI.mattextUt, DEL). Förr var termen bara siffror utan mellanrum och komma, och talet klipptes: "1,8 / 0,06"
+     blev "1," följt av bråket 8/0 och ",06", och "36 000 / 90" blev "36 " följt av 000/90 (k1 d7:s flerval). */
+  return String(s).replace(/(^|[^\w])(\d+(?:[  ]\d{3})*(?:,\d+)?[a-zA-Z]?|[a-zA-Z]?)\s*\/\s*(\d+(?:[  ]\d{3})*(?:,\d+)?[a-zA-Z]?|[a-zA-Z]?)(?![\w])/g, function(m, f, t, n){
     if(!t || !n) return m;                       // inte ett bråk: lämna som det är
     return f + '<span class="ovn-brak"><span class="ovn-brak-taljare">' + t
       + '</span><span class="ovn-brak-strecket"></span><span class="ovn-brak-namnare">' + n

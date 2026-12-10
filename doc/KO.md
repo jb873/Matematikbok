@@ -336,6 +336,14 @@ Varje punkt säger vad som brister, var det mättes och när.
   markerar 0. Grindar (`verktyg/grindlogg/d7-*-620c72d.txt`, en i taget): gröna smalruta, brytning, keypad, notation,
   momentsida, loggning, mellanled (d7 och d5), uppgift, minus, figur; röda bara de kända (kontroll 20, flerruts 124,
   nämnare 6, koppling 1, sidlist 13).
+- [x] **d7:s flerval visade kvoterna klippta, lagat 2026-12-10 (hittat under order 3).** Bladkärnans `brakUt` läste
+  bara siffror utan mellanrum och komma som bråkets delar, så "1,8 / 0,06" blev "1," följt av bråket 8/0 och ",06", och
+  "36 000 / 90" blev "36 " följt av 000/90. Det gällde valrutorna med `matte` (frågan och alternativen) i d7 Stora tal
+  1A, 1B, 4B, Små tal 1A, 1B, 4A, 4B och Stora och små tal 1A, 1B, 2A, 2B, 4A, 4B — ungefär 40 texter, som byggdes
+  i order 2 och inte syntes i röken. Nu läser `brakUt` ett helt tal (tusentalsgrupper och decimaler), som den delade
+  punkten `AK8_UI.mattextUt` redan gjorde (K-H). Bara texter som förut klipptes ritas annorlunda. Grindar
+  (`verktyg/grindlogg/brakut-*-c7b9ca4.txt`): notation i hela boken röd bara på nians fyra kända, minus i hela boken
+  grön, brytning d7 grön.
 - [ ] **d7: elevernas resultat.** Den gamla sidan hade nivåraden med prefixet `k1d7` och låset `k1d7_naddNiva3_smaforl`
   (borta, ordern); de nya bladen använder NivaRad med prefixet `k1d7` och momentets id
   (`k1d7_naddNiva<n>_stora|sma|storasma`). Blad 1 och 2 är alltid öppna. De gamla nycklarna står kvar orörda.
