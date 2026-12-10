@@ -128,7 +128,8 @@ const PROBE7 = `(function(){
   function faktorer(n, antal){ var d = [], x = n; for(var p = 2; d.length < antal - 1 && p <= x; p++){ while(x % p === 0 && d.length < antal - 1){ d.push(p); x /= p; } } d.push(x); return d.join('\\u00b7'); }
   function fyll(inp, b){
     var d = inp.dataset, v = null;
-    if(d.svar !== undefined) v = String(d.svar).replace('.', ',');
+    // AVRUNDAD RUTA (Joachim 2026-12-10, nattorder del 2 punkt 5): rutan kräver nollorna (3,0), så facit med nollor (data-visa)
+    if(d.svar !== undefined) v = d.decimaler !== undefined && d.visa !== undefined ? d.visa : String(d.svar).replace('.', ',');
     else if(d.uttryck !== undefined) v = dec(d.uttryck).split('|')[0];
     else if(d.form !== undefined) v = dec(d.form).split('|')[0];
     else if(d.fritext !== undefined) v = dec(d.fritext).split('|')[0];

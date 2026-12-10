@@ -68,9 +68,21 @@ function jamforMellan(a, b){
       .replace(/:/g, '/')                       // : = division (K-H2)
       .replace(/\u2212/g, '-')
       .replace(/[\s=]/g, '')
-      .replace(',', '.');
+      .replace(/,/g, '.');
   }
-  return norm(a) === norm(b);
+  /* TERMER OCH FAKTORER BYTER PLATS (Joachim 2026-12-10, nattorder del 2 punkt 1): ett led utan minus och parenteser
+     godtas i varje ordning där termerna (+) och faktorerna (·) kan byta plats; delat med står kvar sist
+     ("20 · 50 / 10" = "50 · 20 / 10", "1800 + 3200 + 900" = "900 + 1800 + 3200"). Ett led med minus eller
+     parentes jämförs som det står. */
+  function kanon(x){
+    if(/[-()]/.test(x)) return x;
+    return x.split('+').map(function(term){
+      var d = term.split('/'); if(d.length > 2) return term;
+      var f = d[0].split('·').sort().join('·');
+      return d.length === 2 ? f + '/' + d[1] : f;
+    }).sort().join('+');
+  }
+  return norm(a) === norm(b) || kanon(norm(a)) === kanon(norm(b));
 }
 // (hjälpare ur k1-d1, flyttade till kärnan 2026-09-19)
 function jamforUttryck(a, godkanda){
@@ -398,6 +410,11 @@ function avrundatBesked(inp){
   var v = parseFloat(s.replace(',', '.')), facit = parseFloat(inp.dataset.svar), steg = Math.pow(10, -d);
   if(antal !== d) return { ok: false, besked: AVRUNDA_BESKED.decimaler };
   if(Math.abs(v - facit) < steg / 1000) return { ok: true, besked: null };
+  /* "Nästan" BARA NÄR DET FINNS DECIMALER ATT AVRUNDA (Joachim 2026-12-10, nattorder del 2 punkt 3): talet som avrundas
+     har decimaler (uppgiftens text har ett decimaltal, 37,46 ≈ 38). Ett helt tal till tiotal (4 872 ≈ 4 870) får inte
+     beskedet: där är 4 871 inget avrundningssteg för mycket. */
+  var radText = (inp.closest('.ovn-rad') || {}).textContent || '';
+  if(d === 0 && !/\d,\d/.test(radText)) return { ok: false, besked: null };
   if(Math.abs(Math.abs(v - facit) - steg) < steg / 1000) return { ok: false, besked: AVRUNDA_BESKED.nastan };
   return { ok: false, besked: null };
 }
@@ -2545,7 +2562,8 @@ function bladHTML(blad){
       } else if(rad.typ === 'mellan'){
         // [Vänster]  = [mellanled-input]  = [svar-input]
         html += '<span class="ovn-text ovn-num">' + rad.vansterText + '</span>';
-        html += '<input class="ovn-in bred" data-mellan="' + rad.mellan
+        // FACIT VISAR FÖRSTA LEDET (Joachim 2026-12-10, nattorder del 2 punkt 4), som överslagsraden: data-visa.
+        html += '<input class="ovn-in bred" data-mellan="' + rad.mellan + '" data-visa="' + String(rad.mellan).split('|')[0]
           + '" inputmode="text" autocomplete="off">';
         html += '<span class="ovn-text">=</span>';
         html += '<input class="ovn-in" data-svar="' + rad.svar

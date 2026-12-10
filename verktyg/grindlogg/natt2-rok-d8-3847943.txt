@@ -1,0 +1,55 @@
+ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=1A | tom | {"markerade_efter_tom_kontroll":0,"sammanf":"Du fick 0 av 16 rätt. Titta på de rödmarkerade rutorna.","fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=1A | rok | {"url":"?moment=avrundning&blad=1A","h2":"Avrundning","ratt":"✓Allt rätt!16 av 16 — jättebra jobbat!","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=1A | rokfel | {"url":"?moment=avrundning&blad=1A","h2":"Avrundning","ratt":"Du fick 0 av 16 rätt. Titta på de rödmarkerade rutorna.","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=1B | tom | {"markerade_efter_tom_kontroll":0,"sammanf":"Du fick 0 av 16 rätt. Titta på de rödmarkerade rutorna.","fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=1B | rok | {"url":"?moment=avrundning&blad=1B","h2":"Avrundning","ratt":"✓Allt rätt!16 av 16 — jättebra jobbat!","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=1B | rokfel | {"url":"?moment=avrundning&blad=1B","h2":"Avrundning","ratt":"Du fick 0 av 16 rätt. Titta på de rödmarkerade rutorna.","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=2A | tom | {"markerade_efter_tom_kontroll":0,"sammanf":"Du fick 0 av 60 rätt. Titta på de rödmarkerade rutorna.","fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=2A | rok | {"url":"?moment=avrundning&blad=2A","h2":"Avrundning","ratt":"✓Allt rätt!60 av 60 — jättebra jobbat!","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=2A | rokfel | {"url":"?moment=avrundning&blad=2A","h2":"Avrundning","ratt":"Du fick 0 av 60 rätt. Titta på de rödmarkerade rutorna.","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=2B | tom | {"markerade_efter_tom_kontroll":0,"sammanf":"Du fick 0 av 60 rätt. Titta på de rödmarkerade rutorna.","fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=2B | rok | {"url":"?moment=avrundning&blad=2B","h2":"Avrundning","ratt":"✓Allt rätt!60 av 60 — jättebra jobbat!","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=2B | rokfel | {"url":"?moment=avrundning&blad=2B","h2":"Avrundning","ratt":"Du fick 0 av 60 rätt. Titta på de rödmarkerade rutorna.","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=3A | tom | {"markerade_efter_tom_kontroll":0,"sammanf":"Du fick 0 av 5 rätt. Titta på de rödmarkerade rutorna.","fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=3A | rok | {"url":"?moment=avrundning&blad=3A","h2":"Avrundning","ratt":"✓Allt rätt!5 av 5 — jättebra jobbat!","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=3A | rokfel | {"url":"?moment=avrundning&blad=3A","h2":"Avrundning","ratt":"Du fick 0 av 5 rätt. Titta på de rödmarkerade rutorna.","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=3B | tom | {"markerade_efter_tom_kontroll":0,"sammanf":"Du fick 0 av 5 rätt. Titta på de rödmarkerade rutorna.","fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=3B | rok | {"url":"?moment=avrundning&blad=3B","h2":"Avrundning","ratt":"✓Allt rätt!5 av 5 — jättebra jobbat!","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=3B | rokfel | {"url":"?moment=avrundning&blad=3B","h2":"Avrundning","ratt":"Du fick 0 av 5 rätt. Titta på de rödmarkerade rutorna.","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=4A | tom | {"markerade_efter_tom_kontroll":0,"sammanf":"Du fick 0 av 6 rätt. Titta på de rödmarkerade rutorna.","fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=4A | rok | {"url":"?moment=avrundning&blad=4A","h2":"Avrundning","ratt":"✓Allt rätt!6 av 6 — jättebra jobbat!","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=4A | rokfel | {"url":"?moment=avrundning&blad=4A","h2":"Avrundning","ratt":"Du fick 0 av 6 rätt. Titta på de rödmarkerade rutorna.","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=4B | tom | {"markerade_efter_tom_kontroll":0,"sammanf":"Du fick 0 av 6 rätt. Titta på de rödmarkerade rutorna.","fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=4B | rok | {"url":"?moment=avrundning&blad=4B","h2":"Avrundning","ratt":"✓Allt rätt!6 av 6 — jättebra jobbat!","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=4B | rokfel | {"url":"?moment=avrundning&blad=4B","h2":"Avrundning","ratt":"Du fick 0 av 6 rätt. Titta på de rödmarkerade rutorna.","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1A | tom | {"markerade_efter_tom_kontroll":0,"sammanf":"Du fick 0 av 22 rätt. Titta på de rödmarkerade rutorna.","fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1A | rok | {"url":"?moment=overslag&blad=1A","h2":"Överslagsräkning","ratt":"✓Allt rätt!22 av 22 — jättebra jobbat!","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1A | rokfel | {"url":"?moment=overslag&blad=1A","h2":"Överslagsräkning","ratt":"Du fick 0 av 22 rätt. Titta på de rödmarkerade rutorna.","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1B | tom | {"markerade_efter_tom_kontroll":0,"sammanf":"Du fick 0 av 22 rätt. Titta på de rödmarkerade rutorna.","fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1B | rok | {"url":"?moment=overslag&blad=1B","h2":"Överslagsräkning","ratt":"✓Allt rätt!22 av 22 — jättebra jobbat!","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1B | rokfel | {"url":"?moment=overslag&blad=1B","h2":"Överslagsräkning","ratt":"Du fick 0 av 22 rätt. Titta på de rödmarkerade rutorna.","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=2A | tom | {"markerade_efter_tom_kontroll":0,"sammanf":"Du fick 0 av 10 rätt. Titta på de rödmarkerade rutorna.","fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=2A | rok | {"url":"?moment=overslag&blad=2A","h2":"Överslagsräkning","ratt":"✓Allt rätt!10 av 10 — jättebra jobbat!","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=2A | rokfel | {"url":"?moment=overslag&blad=2A","h2":"Överslagsräkning","ratt":"Du fick 0 av 10 rätt. Titta på de rödmarkerade rutorna.","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=2B | tom | {"markerade_efter_tom_kontroll":0,"sammanf":"Du fick 0 av 10 rätt. Titta på de rödmarkerade rutorna.","fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=2B | rok | {"url":"?moment=overslag&blad=2B","h2":"Överslagsräkning","ratt":"✓Allt rätt!10 av 10 — jättebra jobbat!","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=2B | rokfel | {"url":"?moment=overslag&blad=2B","h2":"Överslagsräkning","ratt":"Du fick 0 av 10 rätt. Titta på de rödmarkerade rutorna.","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=3A | tom | {"markerade_efter_tom_kontroll":0,"sammanf":"Du fick 0 av 9 rätt. Titta på de rödmarkerade rutorna.","fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=3A | rok | {"url":"?moment=overslag&blad=3A","h2":"Överslagsräkning","ratt":"✓Allt rätt!9 av 9 — jättebra jobbat!","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=3A | rokfel | {"url":"?moment=overslag&blad=3A","h2":"Överslagsräkning","ratt":"Du fick 0 av 9 rätt. Titta på de rödmarkerade rutorna.","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=3B | tom | {"markerade_efter_tom_kontroll":0,"sammanf":"Du fick 0 av 9 rätt. Titta på de rödmarkerade rutorna.","fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=3B | rok | {"url":"?moment=overslag&blad=3B","h2":"Överslagsräkning","ratt":"✓Allt rätt!9 av 9 — jättebra jobbat!","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=3B | rokfel | {"url":"?moment=overslag&blad=3B","h2":"Överslagsräkning","ratt":"Du fick 0 av 9 rätt. Titta på de rödmarkerade rutorna.","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=4A | tom | {"markerade_efter_tom_kontroll":0,"sammanf":"Du fick 0 av 6 rätt. Titta på de rödmarkerade rutorna.","fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=4A | rok | {"url":"?moment=overslag&blad=4A","h2":"Överslagsräkning","ratt":"✓Allt rätt!6 av 6 — jättebra jobbat!","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=4A | rokfel | {"url":"?moment=overslag&blad=4A","h2":"Överslagsräkning","ratt":"Du fick 0 av 6 rätt. Titta på de rödmarkerade rutorna.","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=4B | tom | {"markerade_efter_tom_kontroll":0,"sammanf":"Du fick 0 av 6 rätt. Titta på de rödmarkerade rutorna.","fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=4B | rok | {"url":"?moment=overslag&blad=4B","h2":"Överslagsräkning","ratt":"✓Allt rätt!6 av 6 — jättebra jobbat!","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=4B | rokfel | {"url":"?moment=overslag&blad=4B","h2":"Överslagsräkning","ratt":"Du fick 0 av 6 rätt. Titta på de rödmarkerade rutorna.","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?test=avrundning-test1 | tom | {"markerade_efter_tom_kontroll":0,"sammanf":"Du fick 0 av 11 rätt. Titta på de rödmarkerade rutorna.","fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?test=avrundning-test1 | rok | {"url":"?test=avrundning-test1","h2":"Avrundning, Test 1","ratt":"✓Allt rätt!11 av 11 — jättebra jobbat!","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?test=avrundning-test1 | rokfel | {"url":"?test=avrundning-test1","h2":"Avrundning, Test 1","ratt":"Du fick 0 av 11 rätt. Titta på de rödmarkerade rutorna.","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?test=overslag-test1 | tom | {"markerade_efter_tom_kontroll":0,"sammanf":"Du fick 0 av 12 rätt. Titta på de rödmarkerade rutorna.","fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?test=overslag-test1 | rok | {"url":"?test=overslag-test1","h2":"Överslagsräkning, Test 1","ratt":"✓Allt rätt!12 av 12 — jättebra jobbat!","over":0,"bred":false,"fel":[]}
+ak7/k1/d8-avrundning/uppgift.html?test=overslag-test1 | rokfel | {"url":"?test=overslag-test1","h2":"Överslagsräkning, Test 1","ratt":"Du fick 0 av 12 rätt. Titta på de rödmarkerade rutorna.","over":0,"bred":false,"fel":[]}
+RÖK-KLAR

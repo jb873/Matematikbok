@@ -1,0 +1,30 @@
+KONTROLL-SVEP — en obesvarad ruta är inte fel
+
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=1A (12 rutor, 11 lämnades tomma, 4 valrutnät varav 4 obesvarade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=1B (12 rutor, 11 lämnades tomma, 4 valrutnät varav 4 obesvarade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=2A (55 rutor, 54 lämnades tomma, 5 valrutnät varav 5 obesvarade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=2B (55 rutor, 54 lämnades tomma, 5 valrutnät varav 5 obesvarade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=3A (5 rutor, 4 lämnades tomma)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=3B (5 rutor, 4 lämnades tomma)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=4A (4 rutor, 3 lämnades tomma, 2 valrutnät varav 2 obesvarade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=4B (4 rutor, 3 lämnades tomma, 2 valrutnät varav 2 obesvarade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1A (20 rutor, 19 lämnades tomma, 2 valrutnät varav 2 obesvarade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1B (20 rutor, 19 lämnades tomma, 2 valrutnät varav 2 obesvarade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=2A (6 rutor, 5 lämnades tomma, 3 valrutnät varav 3 obesvarade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=2B (6 rutor, 5 lämnades tomma, 3 valrutnät varav 3 obesvarade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=3A (8 rutor, 7 lämnades tomma, 1 valrutnät varav 1 obesvarade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=3B (8 rutor, 7 lämnades tomma, 1 valrutnät varav 1 obesvarade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=4A (2 rutor, 1 lämnades tomma, 4 valrutnät varav 4 obesvarade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=4B (2 rutor, 1 lämnades tomma, 4 valrutnät varav 4 obesvarade)
+✓ ak7/k1/d8-avrundning/uppgift.html?test=avrundning-test1 (9 rutor, 8 lämnades tomma, 2 valrutnät varav 2 obesvarade)
+✓ ak7/k1/d8-avrundning/uppgift.html?test=overslag-test1 (10 rutor, 9 lämnades tomma, 2 valrutnät varav 2 obesvarade)
+
+PER ÅRSKURS
+  ak7: 18 blad, 0 ger bort facit
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt (1 undantagna med prövat skäl)
+      undantagen: ak7/k1/d8-avrundning/index.html — inga uppgifter på momentsidan
+  ✓ V11: alla 108 anmälda mätvärden blev verkliga värden
+
+✓ KONTROLL-SVEP GRÖNT · 18 blad på 19 sidor

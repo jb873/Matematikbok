@@ -220,8 +220,9 @@ var AVRBLAD = {
 };
 
 /* ═════════════ MOMENT 2 ÖVERSLAGSRÄKNING ═════════════ */
-/* Ledet i facit: vid addition och multiplikation båda ordningarna (källans "mellanledet godtas som … eller …"); vid
-   subtraktion och division, tre termer och "19 · 52 / 11" bara ledet som facit skriver. */
+/* Ledet i facit: vid addition och multiplikation båda ordningarna (källans "mellanledet godtas som … eller …").
+   Kärnan godtar dessutom varje ordning där termer och faktorer kan byta plats, också tre termer och "19 · 52 / 11"
+   (Joachim 2026-12-10, nattorder del 2 punkt 1); subtraktion och division står som facit skriver. */
 var OVSBLAD = {
   '1A': [
     o2(R.hundratal, [ ovs('387 + 512', '400 + 500|500 + 400', 900), ovs('1 238 + 671', '1200 + 700|700 + 1200', 1900),

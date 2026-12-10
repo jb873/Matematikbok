@@ -108,8 +108,10 @@ function grans(v){ var p = stegAv(v); return arAvrundat(v - p / 2, p); }
 
 var DRA = {
   /* AVRUNDNING: hela tal med fyra eller fem siffror avrundas till tiotal, hundratal eller tusental; decimaltal med två
-     eller tre decimaler avrundas till heltal, tiondelar eller hundradelar. Tusendelar kräver ett tal med fyra decimaler
-     (0,0952), som bankens uppgift. Två av åtta uppgifter (3 och 6) har en nia som slår om (9 995 ≈ 10 000,
+     eller tre decimaler avrundas till heltal, tiondelar eller hundradelar. TUSENDELARNA (Joachim 2026-12-10, nattorder
+     del 2 punkt 2: "två till tre decimaler, enligt talregeln"): ett tal med högst tre decimaler är redan avrundat till
+     tusendelar, så bankens åttonde form drar ett tal mellan 0 och 1 med tre decimaler och avrundar till hundradelar
+     (0,467 ≈ 0,47), närmast bankens 0,0952. Bankens egen uppgift 8 står kvar ordagrant. Två av åtta uppgifter (3 och 6) har en nia som slår om (9 995 ≈ 10 000,
      12,95 ≈ 13,0). Bara det korrekt avrundade värdet med rätt antal decimaler godkänns (rutans decimaler). */
   hel: function(steg){ return function(rnd){
     var v = ri(rnd, 1000, 99999); if(arAvrundat(v, steg) || slarOm(v, steg)) return null;
@@ -119,8 +121,8 @@ var DRA = {
     var v = ri(rnd, 10, 999) * 100 - ri(rnd, 1, 5); if(v < 1000) return null;
     return avrUppg(v, 10); },
   // Heltal: talet är minst 1 (0,47 till heltal blir 0, och det är inte bankens form).
-  dec: function(steg, minDec, maxDec){ return function(rnd){
-    var d = ri(rnd, minDec, maxDec), heltal = steg >= 1 || rnd() >= 0.3 ? ri(rnd, 1, 99) : 0;
+  dec: function(steg, minDec, maxDec, noll){ return function(rnd){
+    var d = ri(rnd, minDec, maxDec), heltal = noll ? 0 : steg >= 1 || rnd() >= 0.3 ? ri(rnd, 1, 99) : 0;
     var v = rund(heltal + ri(rnd, 1, Math.pow(10, d) - 1) / Math.pow(10, d));
     if(decimaler(v) !== d || arAvrundat(v, steg) || slarOm(v, steg)) return null;
     return avrUppg(v, steg); }; },
@@ -169,7 +171,7 @@ function dra(fn){ return function(rnd){ var x = fn(rnd); if(!x || upptagen(x)) r
 var LOV = {
   'avrundning': { nod: 'avr-avrundning:begrepp', namn: LOVNAMN.avrundning, formaga: 'BEGREPP',
                   former: [DRA.hel(100), DRA.hel(1000), DRA.helNia, DRA.dec(0.1, 2, 3), DRA.dec(0.01, 3, 3), DRA.decNia,
-                           DRA.dec(1, 2, 3), DRA.dec(0.001, 4, 4)] },
+                           DRA.dec(1, 2, 3), DRA.dec(0.01, 3, 3, true)] },
   'overslag':   { nod: 'avr-overslag:rakna', namn: LOVNAMN.overslag, formaga: 'RAKNA',
                   former: [DRA.add, DRA.sub, DRA.mult('tva', 'tva'), DRA.mult('dec', 'tva'), DRA.mult('noll', 'tre'),
                            DRA.div(false), DRA.div(true), DRA.mult('tva', 'noll')] }

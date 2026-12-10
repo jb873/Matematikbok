@@ -1,0 +1,11 @@
+MELLANLED-GRIND — en uppgift som begär mellanled måste ha plats för det
+
+✓ ak7/k3/d7-pluggtillprov · 2Negativa tal› · "3. Beräkna – visa mellanled" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k3/d7-pluggtillprov · 2Negativa tal› · "4. Beräkna – visa mellanled" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+
+LEGACY-VOKABULÄR (2 poster — mål: noll)
+  ✓ "talsorterna var för sig" — alla sådana grupper bär nu flaggan; posten kan tas bort
+  ✓ "dubbla och halvera" — alla sådana grupper bär nu flaggan; posten kan tas bort
+
+2 grupper med mellanledskrav i DATAN · ingen drift
+✓ MELLANLED-GRIND GRÖN

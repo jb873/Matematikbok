@@ -1,0 +1,43 @@
+FLERRUTS-GRIND — sista rutan rätt, övriga fel: raden får inte bli ✓; tallinje/talföljd/hopp visar status per ruta
+
+✓ ak7/k1/d10-pluggtillprov · Talsystem – tiosystemet: 5/5 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · Talsystem – tallinjer: 5/5 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · Talsystem – jobba med tal: 5/5 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · Metoder i de fyra räknesätten: 6/6 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · Prioriteringsregeln: 8/8 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · Bråk och decimaltal: 4/4 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · Överslagsräkning: 23/23 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · Talsystem – tiosystemet: 5/5 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · Talsystem – tallinjer: 5/5 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · Talsystem – jobba med tal: 5/5 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · plugg: 1Tiosystemet›: 5/5 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · plugg: 2Tallinjer›: 5/5 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · plugg: 3Jobba med tal›: 5/5 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · plugg: 4Metoder i de fyra räkn: 6/6 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · plugg: 7Prioriteringsregeln›: 8/8 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · plugg: 10Bråk och decimaltal›: 4/4 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · plugg: 13Överslagsräkning›: 23/23 flerrutsrader provade
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html · Addition och subtraktion: 9/9 flerrutsrader provade
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html · Addition och subtraktion: 9/9 flerrutsrader provade
+✓ ak7/k1/d3-negativa-tal/uppgift.html · Negativa tal: 7/7 flerrutsrader provade
+✓ ak7/k1/d3-negativa-tal/uppgift.html · Negativa tal: 7/7 flerrutsrader provade
+✓ ak7/k1/d4-brak-decimal/uppgift.html · Bråkform och decimalform: 7/7 flerrutsrader provade
+✓ ak7/k1/d4-brak-decimal/uppgift.html · Bråkform och decimalform: 7/7 flerrutsrader provade
+✓ ak7/k1/d6-multiplikation/uppgift.html · Stora tal: 4/4 flerrutsrader provade
+✓ ak7/k1/d6-multiplikation/uppgift.html · Stora tal: 4/4 flerrutsrader provade
+✓ ak7/k1/d7-division/uppgift.html · Stora tal: 4/4 flerrutsrader provade
+✓ ak7/k1/d7-division/uppgift.html · Stora tal: 4/4 flerrutsrader provade
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt (8 undantagna med prövat skäl)
+      undantagen: ak7/k1/d1-positionssystem/index.html — inga rutor på momentsidan
+      undantagen: ak7/k1/d2-fyraraknesatt/index.html — inga rutor på momentsidan
+      undantagen: ak7/k1/d3-negativa-tal/index.html — inga rutor på momentsidan
+      undantagen: ak7/k1/d4-brak-decimal/index.html — inga rutor på momentsidan
+      undantagen: ak7/k1/d5-tiopotenser/index.html — inga rutor på momentsidan
+      undantagen: ak7/k1/d6-multiplikation/index.html — inga rutor på momentsidan
+      undantagen: ak7/k1/d7-division/index.html — inga rutor på momentsidan
+      undantagen: ak7/k1/d8-avrundning/index.html — inga rutor på momentsidan
+  ✓ V11: alla 54 anmälda mätvärden blev verkliga värden
+
+✓ FLERRUTS-GRIND GRÖN · 189 rader provade

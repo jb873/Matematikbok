@@ -245,6 +245,22 @@ och hur det backas.
   `<bok>-b`) i en datafil per bok; växeln Bok A / Bok B står i bokens topplist (byggs i del 3). Skäl: tjugo provsidor
   med samma innehåll vore tjugo kopior. Backa: en mapp per bok som `ak7/k3/repetition-taluppfattning/`.
 
+**Del 2, d8:s småsaker**
+- [ ] **N7. Bankens åttonde form (tusendelar) drar ett tal mellan 0 och 1 med tre decimaler och avrundar till
+  hundradelar** (0,467 ≈ 0,47). Skäl: "två till tre decimaler, enligt talregeln" — ett tal med högst tre decimaler är
+  redan avrundat till tusendelar, så formen kan inte både ha tusendelar och talregelns decimaler. Bankens egen uppgift
+  8 (0,0952 till tusendelar) står kvar ordagrant. Backa: `DRA.dec(0.001, 4, 4)` i `LOV.avrundning`
+  (`blad-k1-d8-metod.js`).
+- [ ] **N8. "Nästan – avrunda först i sista steget" visas när svaret har decimaler, eller när talet i uppgiftens rad
+  är ett decimaltal** (7,483 till heltal: 8 ger "Nästan"; 4 872 till tiotal: 4 871 ger facit). Skäl: "när det finns
+  decimaler att avrunda"; Petras 37,46 ≈ 37,5 ≈ 38 är just det fallet. Kärnan läser radens text (`avrundatBesked`).
+  Backa: villkoret `d === 0` i `avrundatBesked` (`blad-karna-b.js`).
+- [ ] **N9. Termer och faktorer byter plats i kärnans `jamforMellan`, alltså på alla överslagsrader och
+  mellanledsrader**, inte bara d8: d10 och k3 d7 (överslag, ett led) och d2 och d10 (`mellan`, talsorterna) godtar nu
+  också termerna i annan ordning. Ett led med minus eller parentes jämförs som förut (k3 d7:s "−6 + 2"). Skäl: regeln
+  gäller överslagsraden, och raderna delar rättning. Backa: villkor på radtyp i `jamforMellan`. Kommatecknen
+  normaliseras nu alla, inte bara det första.
+
 ## Kapitel 1 åk 7 i nytt format (Joachim 2026-12-06)
 
 - [x] **Steg 1, förslaget `doc/k1-migrering-forslag.md`: besluten B1–B6 tagna (Joachim 2026-12-06)**, inskrivna i
@@ -393,21 +409,26 @@ och hur det backas.
   bara de kända (kontroll 20, flerruts 124, nämnare 5 i stället för 6, koppling 1, sidlist 13) — se punkterna nedan.
   Kopplings-låset: `avr-overslag` står i `ova-koppling.js` (tränas av d8:s blad), och DEEPLINK hoppar över dämpade kort
   (`kommer`/`drillKommer`), som synlig-grinden redan gör; prövat att ett odämpat löv utan drill fortfarande fäller.
-- [ ] **d8: elevernas resultat.** Den gamla sidan hade nivåraden med prefixet `k1d8` (NavRamDelkapitel); de nya bladen
+- [x] **d8: elevernas resultat** (Joachim 2026-12-10, nattorder del 2 punkt 6: de gamla nycklarna får stå kvar orörda). Den gamla sidan hade nivåraden med prefixet `k1d8` (NavRamDelkapitel); de nya bladen
   använder NivaRad med samma prefix och momentets id (`k1d8_naddNiva<n>_avrundning|overslag`). Blad 1 och 2 är alltid
   öppna. De gamla nycklarna står kvar orörda.
 - [ ] **Ny elevtext i d8 (2026-12-10), väntar tills beslutet om elevtextlåset är taget:** momentens namn, bladens och
   testens rubriker, intron och lästal ur filen och bankernas rubriker. Elevtext-låset: 2 760 nya och 268 borttagna
   (`verktyg/grindlogg/d8-elevtext-b783496.txt`); de 14 borttagna är d8:s gamla texter.
-- [ ] **d8: tre saker att se på (2026-12-10, inget ändrat).** (1) Summor med tre termer och "19 · 52 / 11" godtar bara
+- [x] ~~**d8: tre saker att se på (2026-12-10, inget ändrat).** (1) Summor med tre termer och "19 · 52 / 11" godtar bara
   facits ordning; ordern nämner addition och multiplikation med två tal. (2) Bankens tusendelar drar tal med fyra
   decimaler (0,0952), talregeln säger två till tre. (3) Formkedjans besked "Nästan – avrunda först i sista steget" kan
-  visas också vid avrundning av hela tal.
-- [ ] **Mellanledsradens facit (`mellan`) visar hela listan** "a|b" i d2 (Addition och subtraktion) och d10. Förslag:
-  visa det första ledet, som överslagsraden nu gör (`data-visa`). Inte ändrat; syns på sidor utanför ordern.
-- [ ] **Nämnar-grinden fyller `data-svar` också i rutor med `decimaler`** (2026-12-10). En sådan ruta kräver nollorna
+  visas också vid avrundning av hela tal.~~ **Byggt 2026-12-10 (nattorder del 2 punkt 1–3):** varje ordning där termer och
+  faktorer kan byta plats godtas (kärnans `jamforMellan`); bankens åttonde form drar tal med tre decimaler (beslut N7);
+  "Nästan" bara när talet har decimaler (beslut N8).
+- [x] ~~**Mellanledsradens facit (`mellan`) visar hela listan** "a|b" i d2 (Addition och subtraktion) och d10. Förslag:
+  visa det första ledet, som överslagsraden nu gör (`data-visa`). Inte ändrat; syns på sidor utanför ordern.~~ **Byggt
+  2026-12-10 (nattorder del 2 punkt 4):** facit visar det första ledet (d2 Addition och subtraktion 1A: "rätt svar:
+  500 + 110 + 13").
+- [x] ~~**Nämnar-grinden fyller `data-svar` också i rutor med `decimaler`** (2026-12-10). En sådan ruta kräver nollorna
   ("3,0"), så d8 Avrundning 1A blir 14 av 16 med facit; samma orsak som de gamla 53/60 på miniräknarbladet. Röken fyller
-  `data-visa` och får allt rätt. Grinden är inte ändrad.
+  `data-visa` och får allt rätt. Grinden är inte ändrad.~~ **Rättat 2026-12-10 (nattorder del 2 punkt 5):** grinden
+  fyller `data-visa` i en ruta med `decimaler`; d8 Avrundning 1A 16 av 16.
 - [ ] **Flerruts-grinden öppnar bara uppgiftssidans första vy** (2026-12-10). Miniräknarbladets 24 flerrutsrader mättes
   förut på d8:s momentsida; nu ligger de på Avrundning Blad 2 och mäts inte där (röken: 60 av 60 med facit, fel 0).
 - [ ] **d7: elevernas resultat.** Den gamla sidan hade nivåraden med prefixet `k1d7` och låset `k1d7_naddNiva3_smaforl`
