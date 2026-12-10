@@ -5401,9 +5401,7 @@ const OVNING_RENDERS = {
   'avr-avrundning':{
     begrepp: (b)=> renderAvrAvrundning(b)
   },
-  'avr-overslag':{
-    rakna: (b)=> renderAvrOverslag(b)
-  },
+  // avr-overslag: ingen drill i ramen (drillKommer, Joachim 2026-12-10) — banken k1d8:overslag i Metodträning.
   // Potenser (åk8, greenfield) — potens-drill.js. En parametriserad motor, sju gen-typer.
   'pot-begrepp':{
     skriva:   (b)=> renderPotSkriva(b),
@@ -9417,13 +9415,13 @@ function repSkippaPanel(){
 <script src="js/motor/metod/metod-negativa.js?v=172c61ba"></script>
 <script src="js/motor/metod/metod-negativa-ak8.js?v=2963250c"></script>
 <script src="js/motor/metod/metod-brak-decimal.js?v=f9afe335"></script>
-<script src="js/motor/metod/metod-avrundning.js?v=7252c23a"></script>
+<script src="js/motor/metod/metod-avrundning.js?v=d79a9c53"></script>
 <script src="js/motor/metod/metod-d1-tillagg.js?v=9edcf38a"></script>
 <script src="js/motor/potens/potens-drill.js?v=0c75f410"></script>
 <script src="js/motor/potens/tio-prefix-drill.js?v=3cccf0dd"></script>
 <script src="js/motor/kvrot/kvrot-drill.js?v=d3606d47"></script>
 <!-- Taxonomin (bok-delkapitel via visning.utbudslista) — provbyggaren driver väljaren ur den, som kartan/delkapitel-sidorna. -->
-<script src="js/data/k1-taxonomi.js?v=c6d4143e"></script>
+<script src="js/data/k1-taxonomi.js?v=e484b69d"></script>
 <script src="js/data/k1-fardiga-test.js?v=b3733c0a"></script>
 <!-- Mastery-loggning (elev-lokal, localStorage). Observerar getTutorScore; rör ej drill-logik. -->
 <script src="js/mastery-karna.js?v=9bb61aab"></script>

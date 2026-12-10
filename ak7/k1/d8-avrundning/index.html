@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Matematik · Avrundning och överslagsräkning</title>
+<title>Matematik · Taluppfattning · Avrundning och överslagsräkning</title>
+<!-- MOMENTSIDAN för k1 Del 8 Avrundning och överslagsräkning i det nya formatet (Joachim 2026-12-10; d7 som mall).
+     Samma adress som den gamla sidan, så kapitelsidans kort leder hit; den gamla adressen ?blad=miniraknare-a och
+     miniraknare-b (åttans länk förr) leder till Avrundning Blad 2A och 2B. Skalet: js/motor/arbetsyta/momentsida.js.
+     Momenten, bladen och testen: js/motor/blad/blad-k1-d8-moment.js (ritas av bladkärnan b, blad-karna-b.js);
+     metodträningen: js/motor/blad/blad-k1-d8-metod.js (två löv med egna banker). Uppgiftssidan: uppgift.html. -->
 <link rel="stylesheet" href="../../../fonts/fonts.css?v=d5d13317">
 <link rel="stylesheet" href="../../../js/motor/blad/ak7-delkapitel-kanon.css?v=3ed76829">
-<link rel="stylesheet" href="../../../js/motor/blad/ak7-k1blad-kanon.css?v=4b120c41">
-<!-- Valrutorna (sant/falskt, flerval) i blad 1.1/1.2: bladkärnans grundstil (2026-12-04). -->
-<link rel="stylesheet" href="../../../js/motor/blad/karna-b-grund.css?v=032f15ca">
 <link rel="stylesheet" href="../../../js/motor/navram/navram.css?v=6ee6b4b0">
-<!-- Keypadens formgivning: DELAD fil. Låg förr som en ordagrann kopia här. -->
-<link rel="stylesheet" href="../../../js/motor/keypad.css?v=854b92c9">
+<link rel="stylesheet" href="../../../js/motor/arbetsyta/momentsida.css?v=366c3675">
 <style>
-/* Sidspecifika + isärdrivna regler (kvar efter css-flytten 2026-09-19). Det delade ligger i ak7-delkapitel-kanon.css + ak7-k1blad-kanon.css, länkade ovan. */
 :root{
   --ink:#12110f; --ink-soft:#3d3630; --ink-faint:#7a6e65;
   --paper:#f6f1e8; --paper-lt:#faf7f1; --paper-dk:#ede6d6;
@@ -21,97 +21,11 @@
   --gold:#9a7228; --gold-lt:#c49a40;
   --blue:#1b4b8a; --blue-lt:#2560a8;
   --green:#2d6a4f;
-
   --serif:'Cormorant Garamond', Georgia, serif;
   --cinzel:'Cinzel', 'Times New Roman', serif;
   --body:'Source Serif 4', Georgia, serif;
 }
-/* Variabler som motorns CSS refererar till (.ovn-in, .ovn-sammanf.delvis, .ovn-in.enhet.correct m.fl.) men som saknades
-   i den här sidfamiljen — bråksidorna fick dem 2025, k1-sidorna aldrig: .ovn-in hade INGEN kant här (border: none).
-   Samma block som i bråksidorna. Rättat 2026-09-20. */
-:root{
-  --c-rakna:#16a34a;
-  --success:#16a34a; --success-bg:#dcfce7;
-  --error:#dc2626;   --error-bg:#fee2e2;
-  --bg-warm:#f3ecdd;
-  --mono:'Source Serif 4',Georgia,serif;
-  --rod:#b23b2e; --rod-lt:#c0392b;
-  --las:#9a9388;
-}
-
-.placeholder-note{
-  display:flex;gap:13px;align-items:flex-start;
-  background:var(--paper-dk);border-radius:5px;padding:15px 17px;
-  font-size:13px;color:var(--ink-soft);line-height:1.6;
-}
-.placeholder-note .pn-icon{font-size:17px;flex-shrink:0;}
-/* ── FLIKRAD (delkapitlets undersidor) ── */.tab-row{
-  max-width:920px;margin:0 auto;padding:28px 28px 0;
-  display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;
-  border-bottom:1px solid var(--paper-dk);
-  -webkit-overflow-scrolling:touch;
-}
-.tab-btn{
-  flex-shrink:0;
-  font-family:var(--cinzel);font-size:12px;font-weight:500;letter-spacing:.06em;
-  color:var(--ink-faint);background:none;border:none;cursor:pointer;
-  padding:13px 17px;border-bottom:3px solid transparent;
-  transition:color .15s, border-color .15s;white-space:nowrap;
-}
-@keyframes panelIn{from{opacity:0}to{opacity:1}}
-@keyframes fadeUp{
-  from{opacity:0;transform:translateY(18px)}
-  to{opacity:1;transform:translateY(0)}
-}
-.ovn-grupp-rubrik{
-  font-family:'Source Serif 4',Georgia,serif;
-  font-size:21px;font-weight:700;
-  color:var(--ink);margin-bottom:14px;
-  letter-spacing:-.005em;
-}
-.ovn-in{
-  width:90px;height:42px;text-align:center;
-  font-family:'Source Serif 4',Georgia,serif;font-size:20px;font-weight:600;
-  border:2px solid var(--c-rakna);border-radius:6px;
-  background:#fff;color:var(--c-rakna);outline:none;padding:0 6px;
-  font-feature-settings:'tnum';
-  transition:background .2s, border-color .2s, color .2s;
-}
-/* Pulserande blink när rättning sker */@keyframes ovn-pulse{
-  0%   { transform:scale(1);   }
-  40%  { transform:scale(1.08);}
-  100% { transform:scale(1);   }
-}
-@keyframes ovn-mark-in{
-  from{ transform:scale(0); opacity:0; }
-  to  { transform:scale(1); opacity:1; }
-}
-/* Skärmtangentbord – samma stil som öva-delen */
-/* Delad AK8_UI-keypad (migrerad från egen .ovn-keypad). ALLTID fixed nedtill; keypad-clearance.js
-   sätter mätt body-padding. Universella nav-paletten (--paper-lt m.fl.) finns i sidans :root. */
-.kp-kbrakbtn{color:var(--navy);}
-.kp-kbrak{display:inline-flex;flex-direction:column;align-items:center;line-height:1;gap:1.5px;}
-.kp-kbrak-f{width:13px;height:7px;border:1.4px solid currentColor;border-radius:2px;}
-.kp-kbrak-l{width:18px;height:2.5px;background:currentColor;}
-@keyframes konfetti-fall{
-  0%   { transform:translateY(0) rotate(0deg);   opacity:1; }
-  100% { transform:translateY(110vh) rotate(720deg); opacity:1; }
-}
-@media print{
-  .topnav,.hero,.tab-row,.lecture-list,.lecture-player,footer,
-    .keypad,.ovn-keypad,.ovn-kontroll-rad,.ovn-skriv-ut,
-    .konfetti-lager,.ovn-mark{display:none !important;}
-}
-.blad-nav-btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--cinzel,'Cinzel');font-size:12.5px;letter-spacing:.03em;color:var(--ink-soft,#3d3630);background:var(--paper-lt,#faf7f1);border:1px solid var(--paper-dk,#ede6d6);border-radius:8px;padding:9px 15px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,box-shadow .15s;}
-.blad-nav-btn:hover{border-color:var(--gold-lt,#c49a40);color:var(--ink,#12110f);}
-.blad-nav-nr{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;flex-shrink:0;background:var(--paper-dk,#ede6d6);color:var(--ink-faint,#7a6e65);font-family:var(--cinzel,'Cinzel');font-size:11px;font-weight:600;transition:background .15s,color .15s;}
-.blad-nav-btn.is-active{background:var(--navy,#0f1e2e);border-color:var(--navy,#0f1e2e);color:#fff;box-shadow:0 3px 10px rgba(15,30,46,.18);}
-.blad-nav-btn.is-active .blad-nav-nr{background:var(--gold-lt,#c49a40);color:var(--navy,#0f1e2e);}
-.fard-skill-titel{font-family:var(--serif,'Cormorant Garamond');font-size:15.5px;font-weight:500;color:var(--ink,#12110f);line-height:1.25;}
-/* ── TEST-platshållare ── */.test-note{max-width:920px;margin:24px auto;padding:28px;background:var(--paper-lt,#faf7f1);border:1px solid var(--paper-dk,#ede6d6);border-left:4px solid var(--gold,#9a7228);border-radius:6px;text-align:center;color:var(--ink-soft,#3d3630);}
-.test-note h3{font-family:var(--serif,'Cormorant Garamond');font-size:22px;font-weight:500;color:var(--ink,#12110f);margin-bottom:8px;}
-.test-note p{font-size:14px;line-height:1.6;max-width:480px;margin:0 auto 16px;}
-.test-note a{display:inline-block;font-family:var(--cinzel,'Cinzel');font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--navy,#0f1e2e);padding:10px 20px;border-radius:5px;text-decoration:none;}
+/* Momentsidans formgivning (skalet): js/motor/arbetsyta/momentsida.css. */
 </style>
 </head>
 <body>
@@ -129,354 +43,113 @@
   </div>
 </nav>
 
-<header class="hero">
-  <div class="hero-eyebrow">Delkapitel 8 · Kapitel 1</div>
-  <h1 class="hero-title">Avrundning och <em>överslagsräkning</em></h1>
-  <p class="hero-desc">Välj en flik för att se föreläsningar eller arbeta med övningar. Övningsbladen går att fylla i digitalt eller skriva ut.</p>
-  <a class="hero-back" href="../../../ak7-k1.html">← Alla delkapitel</a>
+<div class="nf-topp"><a class="nf-tillbaka" id="nf-tillbaka" href="../../../ak7-k1.html">← Tillbaka</a></div>
+<header class="nf-huvud">
+  <span class="nf-kapitel">Taluppfattning</span>
+  <h1>Avrundning och överslagsräkning</h1>
 </header>
 
-<!-- FLIKRAD (val-rad) — flik-växlingen wireas av blad-k1-d8.js via #tab-row -->
-<div class="tab-row" id="tab-row">
-  <button class="tab-btn" data-tab="forelasningar">Föreläsning</button>
-  <button class="tab-btn is-active" data-tab="ova">Öva</button>
-  <button class="tab-btn" data-tab="fardighet">Färdighetsträning</button>
-  <button class="tab-btn" data-tab="test">Test</button>
-</div>
-
-<!-- NAVIGATIONSRAMEN ritas hit (lagerväxlare + två spalter). Flikraden ovan
-     göms av navram-delkapitel.js men står KVAR — motorfilen läser #tab-row. -->
 <div id="navram"></div>
 
-<!-- PANEL: FÖRELÄSNING -->
-<section class="tab-panel" data-panel="forelasningar">
-  <div class="lecture-list" id="lecture-list"></div>
-  <div class="lecture-player" id="lecture-player">
-    <div class="lecture-frame" id="lecture-frame"></div>
-    <a class="lecture-yt-link" id="lecture-yt-link" href="#" target="_blank" rel="noopener">
-      Filmen startar inte? Öppna den på YouTube ↗
-    </a>
+<!-- Vyerna byggs här och flyttas in i ramens ytor (samma mönster som referenssidan). Mina kunskaper: kapitel 1:s
+     kunskapslägessida (karta och självskattning), som förut. -->
+<div id="scener" hidden>
+  <div class="nr-scen" id="scen-moment"></div>
+  <div class="nr-mview is-on" id="mv-kunskapslage">
+    <iframe class="nr-karta-frame" id="karta-frame" title="Kunskapsläge" loading="lazy"
+            src="../kunskapslage/index.html?embed=1"></iframe>
   </div>
-</section>
-
-<!-- PANEL: ÖVA — blad-nav + ett blad i taget (renderas av blad-k1-d8.js in i sheet-*) -->
-<section class="tab-panel is-active" data-panel="ova">
-  <div class="blad-nav" id="blad-nav" role="tablist" aria-label="Delkapitlets blad"></div>
-  <div id="blad-avrundning" class="blad-mount" hidden><div class="ovn-wrap" id="sheet-avrundning"></div></div>
-  <div id="blad-overslag" class="blad-mount" hidden><div class="ovn-wrap" id="sheet-overslag"></div></div>
-  <div id="blad-problem" class="blad-mount" hidden><div class="ovn-wrap" id="sheet-problem"></div></div>
-  <!-- Blad 1.2 Avrunda miniräknarens svar, variant A och B (Joachim 2026-12-04; länkas från procent åk 8, moment 1) -->
-  <div id="blad-miniraknare-a" class="blad-mount" hidden><div class="ovn-wrap" id="sheet-miniraknare-a"></div></div>
-  <div id="blad-miniraknare-b" class="blad-mount" hidden><div class="ovn-wrap" id="sheet-miniraknare-b"></div></div>
-</section>
-
-<!-- PANEL: FÄRDIGHETSTRÄNING -->
-<section class="tab-panel" data-panel="fardighet">
-  <div class="fard-layout">
-    <div class="fard-lista" id="fardighet-lista" role="tablist" aria-label="Färdigheter"></div>
-    <div class="fard-scen" id="fard-scen">
-      <div class="fard-tom" id="fard-tom"><p>Välj en färdighet till vänster</p></div>
-      <iframe class="fard-frame" id="fard-frame" title="Färdighetsdrill" loading="lazy"></iframe>
-    </div>
+  <div class="nr-mview" id="mv-sjalvskattning">
+    <iframe class="nr-karta-frame" id="sjalv-frame" title="Självskattning" loading="lazy"
+            src="../kunskapslage/index.html?embed=1&amp;tab=sjalv"></iframe>
   </div>
-</section>
-
-<!-- PANEL: TEST (delens test — blad-filen renderar sheet-test) -->
-<section class="tab-panel" data-panel="test">
-  <!-- #sheet-test döljs men behålls: blad-k1-d8.js renderar BLAD_TOM hit (blad-filen orörd).
-       Synligt innehåll = provbyggar-länken, samma mönster som d1/d2/d6/d7. -->
-  <div class="ovn-wrap" id="sheet-test" style="display:none"></div>
-  <div class="test-note">
-    <h3>Delens test byggs</h3>
-    <p>Det här delkapitlet har ännu inget eget prov. Testa dig via kapitlets provbyggare, eller träna riktat i Färdighetsträningen så länge.</p>
-    <a href="../../../ak7-k1-ram.html?view=test-config&del=d8">Till kapitlets provbyggare →</a>
-  </div>
-</section>
+</div>
 
 <footer>
   <div>Digitalt läromedel i matematik</div>
-  <span>Delkapitel 8</span>
+  <span>Avrundning och överslagsräkning</span>
 </footer>
 
-<script src="../../../js/motor/blad/ak8-blad-ui.js?v=25be6b72"></script>
-<script src="../../../js/motor/blad/blad-karna-b.js?v=7b7480ad"></script>
-<script src="../../../js/motor/blad/blad-k1-d8.js?v=faef9595"></script>
-
-<!-- TAXONOMI: delad nodstruktur (en källa, alla vyer) -->
-<script src="../../../js/data/k1-taxonomi.js?v=c6d4143e"></script>
-<script src="../../../js/data/k1-fardiga-test.js?v=b3733c0a"></script>
-<!-- MASTERY-store (k1): blad 1.2 Avrunda miniräknarens svar loggar avr-avrundning:begrepp (planens BESLUT: kapitel 1
-     är hemvist). Utan storen är data-logg inert. -->
-<script src="../../../js/mastery-karna.js?v=9bb61aab"></script>
-<script src="../../../js/mastery.js?v=cbd38426"></script>
-
-<!-- SKAL: blad-nav (Öva) + Färdighetsträning ur taxonomin. Körs efter blad-filen. Motorn orörd. -->
-<!-- NAVIGATIONSRAMEN: delad nivårad + ram + delkapitel-receptet -->
+<script src="../../../js/data/k1-taxonomi.js?v=e484b69d"></script>
+<script src="../../../js/data/forelasningar.js?v=921d627b"></script>
+<script src="../../../js/motor/blad/blad-k1-d8-moment.js?v=a6cfe045"></script>
+<script src="../../../js/motor/blad/blad-k1-d8-metod.js?v=9523a01d"></script>
 <script src="../../../js/motor/blad/nivarad.js?v=c84c8bdb"></script>
 <script src="../../../js/motor/navram/navram.js?v=35d66bdb"></script>
-<script src="../../../js/motor/navram/navram-delkapitel.js?v=5864a7c7"></script>
-
+<script src="../../../js/motor/arbetsyta/arbetsyta.js?v=86fe90de"></script>
+<script src="../../../js/motor/arbetsyta/momentsida.js?v=5c6ab64f"></script>
 <script>
+/* MOMENTSIDAN: skalet (momentsida.js) bär märket, de fällbara sektionerna och ramen; här står delkapitlets innehåll —
+   momenten och bladen. Tillbaka: Arbetsyta.retur (?retur=, annars kapitelsidan). */
 (function(){
-  var RAM='../../../ak7-k1-ram.html';
-  function fardighetUrTaxonomi(utbudslistaId){
-    var t = window.K1_TAXONOMI, noder = (t && t.noder) || [];
-    var rader = noder.filter(function(n){ return n.niva === 'lovnod' && n.visning && n.visning.utbudslista === utbudslistaId; });
-    var grupper = {};
-    rader.forEach(function(n){ var v = n.visning; if(!grupper[v.grupp]) grupper[v.grupp] = { rubrik: v.grupp, ordning: v.gruppordning, rader: [] }; grupper[v.grupp].rader.push(n); });
-    return Object.keys(grupper).map(function(k){ return grupper[k]; }).sort(function(a, b){ return a.ordning - b.ordning; })
-      .map(function(gr){ gr.rader.sort(function(a, b){ return a.visning.radordning - b.visning.radordning; });
-        return { ko: gr.rubrik, drills: gr.rader.map(function(n){ var v = n.visning; return { titel: (v.titel || n.namn), formaga: v.etikett, ko: n.id.split(':')[0], formagaKey: v.formagaKey || undefined, niva: v.niva || undefined, kommer: !!v.kommer }; }) }; });
-  }
-  var OVA=[
-    {titel:'Avrundning', mount:'avrundning'},
-    {titel:'Överslagsräkning', mount:'overslag'},
-    {titel:'Problemlösning', mount:'problem', kommer:true},   // bladet är en platshållare ("Byggs snart") → oklickbar tills innehåll finns
-    {titel:'Avrunda miniräknarens svar A', mount:'miniraknare-a', grupp:'Avrunda miniräknarens svar', variant:'Variant A'},
-    {titel:'Avrunda miniräknarens svar B', mount:'miniraknare-b', grupp:'Avrunda miniräknarens svar', variant:'Variant B'}
-  ];
-  var navEl=document.getElementById('blad-nav');
-  if(navEl){
-    var mounts=[], knappar=[];
-    function visa(i){ OVA.forEach(function(b,j){ if(mounts[j]) mounts[j].hidden=(j!==i); if(knappar[j]){ var on=(j===i); knappar[j].classList.toggle('is-active',on); knappar[j].setAttribute('aria-selected',on?'true':'false'); } }); }
-    OVA.forEach(function(b,i){
-      mounts[i]=document.getElementById('blad-'+b.mount);
-      var btn=document.createElement('button'); btn.type='button'; btn.className='blad-nav-btn'; btn.setAttribute('role','tab'); btn.title=b.titel;
-      btn.innerHTML='<span class="blad-nav-nr">'+(i+1)+'</span>'+b.titel;
-      if(b.kommer){ btn.classList.add('is-kommer'); btn.disabled=true; btn.setAttribute('aria-disabled','true'); }   // tomt blad: platsen syns, men leder inte in i tomrum (samma regel som färdighetskortens visning.kommer)
-      btn.onclick=function(){ visa(i); };
-      navEl.appendChild(btn); knappar[i]=btn;
-    });
-    visa(0);
-  }
-  var fardEl=document.getElementById('fardighet-lista'), frame=document.getElementById('fard-frame'), scen=document.getElementById('fard-scen');
-  if(fardEl){
-    var alla=[];
-    function oppna(btn,p){
-      alla.forEach(function(b){ b.classList.remove('is-active'); b.setAttribute('aria-selected','false'); });
-      btn.classList.add('is-active'); btn.setAttribute('aria-selected','true');
-      var fk=p.formagaKey||p.formaga, url=RAM+'?ko='+encodeURIComponent(p.ko)+'&formaga='+encodeURIComponent(fk)+'&embed=1';
-      if(p.niva&&p.niva<3) url+='&maxniva='+p.niva;
-      if(frame){ frame.style.height=''; frame.src=url; } if(scen) scen.classList.add('har-drill');
-    }
-    fardighetUrTaxonomi('d8').forEach(function(g){
-      var gr=document.createElement('div'); gr.className='fard-grupp';
-      var rub=document.createElement('div'); rub.className='fard-ko'; rub.textContent=g.ko; gr.appendChild(rub);
-      g.drills.forEach(function(p){
-        var b=document.createElement('button'); b.type='button'; b.className='fard-skill'; b.setAttribute('role','tab');
-        if(p.kommer){ b.classList.add('is-kommer'); b.disabled=true; b.setAttribute('aria-disabled','true'); }   // visning.kommer: platsen syns, men leder inte in i tomrum
-        b.innerHTML='<span class="fard-skill-titel">'+p.titel+'</span><span class="fard-skill-formaga">'+p.formaga+'</span>';
-        b.onclick=function(){ oppna(b,p); };
-        gr.appendChild(b); alla.push(b);
-      });
-      fardEl.appendChild(gr);
-    });
-  }
-  window.addEventListener('message', function(e){
-    if(!frame || !e || !e.data || typeof e.data.__fardHeight !== 'number') return;
-    if(e.source !== frame.contentWindow) return;
-    frame.style.height = Math.max(320, Math.min(e.data.__fardHeight, 2200)) + 'px';
+'use strict';
+var M = window.Momentsida, el = M.el;
+var TAX = (window.K1_TAXONOMI && window.K1_TAXONOMI.noder) || [];
+var ELEVENS_AR = 7;
+/* DEN GAMLA ADRESSEN (åttans länk förr, ak8/k3/d1-grundlaggande): ?blad=miniraknare-a | miniraknare-b är bladet Avrunda
+   miniräknarens svar, nu Avrundning Blad 2A och 2B (källans avsnitt 4 punkt 5); ?retur= följer med. */
+var GAMLA = { 'miniraknare-a': '2A', 'miniraknare-b': '2B' }, q0 = new URLSearchParams(location.search), gb = GAMLA[q0.get('blad')];
+if(gb){ location.replace('uppgift.html?moment=avrundning&blad=' + gb + (q0.get('retur') ? '&retur=' + encodeURIComponent(q0.get('retur')) : '')); return; }
+/* METODTRÄNING: två löv med egna banker ur källan (blad-k1-d8-metod.js). TEST: "<momentet>, Test 1" för båda
+   momenten (blad-k1-d8-moment.js), öppnade på uppgiftssidan (?test=<id>). Aldrig provbyggaren. */
+var METOD = window.BLAD_K1_D8_METOD ? window.BLAD_K1_D8_METOD.trad() : null;
+if(window.Arbetsyta) window.Arbetsyta.retur();
+
+/* ── MOMENTEN: Avrundning och Överslagsräkning, Blad 1–4 i A och B (doc/innehall/k1-d8-avrundning.md). Avrundning
+   Blad 2 är bladet Avrunda miniräknarens svar. Filmer saknas (källans avsnitt 4, punkt 7): Föreläsningar står
+   "Kommer senare". ── */
+var MOMENT = [
+  { id: 'avrundning', data: window.BLAD_K1_D8_AVRUNDNING, roll: 'karna', film: false },
+  { id: 'overslag',   data: window.BLAD_K1_D8_OVERSLAG,   roll: 'karna', film: false }
+].map(function(m){ return { id: m.id, titel: m.data ? m.data.MOMENT.titel : m.id, ar: 7, roll: m.roll, film: m.film,
+                            bladen: m.data ? m.data.MOMENT.blad : [],
+                            niva: m.data ? { prefix: m.data.MOMENT.nivaPrefix, id: m.data.MOMENT.nivaId } : null }; });
+
+var scen = document.getElementById('scen-moment');
+
+function visaMoment(m){
+  scen.innerHTML = '';
+  // Uppgifter ÖPPEN, Föreläsningar och Metodträning ihopfällda; trädet är detsamma under båda momenten.
+  var S1 = M.sektion(scen, 'Uppgifter');
+  var S2 = m.film ? M.sektion(scen, 'Föreläsningar') : null;
+  if(!m.film) M.sektionKommer(scen, 'Föreläsningar');
+  var S3 = M.metodtraning(scen, METOD);
+  // UPPGIFTER — ett blad per rad, "Blad 1" … utan titel; Blad A/B väljs med växeln på uppgiftssidan. SPÄRREN (NivaRad,
+  // §3) — ett blad som inte är nått står med 🔒, utan länk.
+  var l1 = el('div', 'nf-lista');
+  m.bladen.forEach(function(b){
+    var oppet = !window.NivaRad || !m.niva || window.NivaRad.nadd(m.niva.prefix, m.niva.id, b.nr);
+    var a = el(oppet ? 'a' : 'span', 'nf-blad' + (oppet ? '' : ' is-locked'));
+    if(oppet) a.href = 'uppgift.html?moment=' + m.id + '&blad=' + b.nr + 'A';
+    else a.setAttribute('aria-disabled', 'true');
+    a.appendChild(el('span', 'nf-nr', 'Blad ' + b.nr)); a.appendChild(el('span', null, b.titel + (oppet ? '' : ' 🔒')));
+    l1.appendChild(a);
   });
-
-  /* NAVIGATIONSRAMEN monteras SIST: receptet speglar #blad-nav, #fardighet-lista och
-     filmlistan, så de måste vara byggda först. Sidans logik är oförändrad — varje variant
-     i vänsterspalten delegerar klicket till originalknappen. */
-  /* BLAD 1.2 MED VARIANT A OCH B (2026-12-04): de tre äldre bladen får var sin fasta rubrik med en rad ("varje flik får
-     sin rubrik", Joachim 2026-10-31, som receptets nästlade grupper på d3), och "Avrunda miniräknarens svar" är en egen rubrik med sina
-     två varianter (receptets cfg.uppgifter, "sidor med A/B-varianter"). Klicket delegeras
-     till blad-nav-knappen, som för de andra bladen. Bladen byggs i skriptet nedan; det körs före klicket. */
-  var uppgifter = null;
-  if(window.NavRamDelkapitel && knappar && knappar.length){
-    var grupper = {};
-    uppgifter = [];
-    OVA.forEach(function(b, i){
-      var v = { titel: b.variant || b.titel, kommer: !!b.kommer, valj: function(){ window.NavRamDelkapitel.visaPanel('ova'); knappar[i].click(); } };
-      if(!b.grupp){ uppgifter.push({ rubrik: b.titel, fast: true, varianter: [v] }); return; }
-      if(!grupper[b.grupp]){ grupper[b.grupp] = { rubrik: b.grupp, fast: true, varianter: [] }; uppgifter.push(grupper[b.grupp]); }
-      grupper[b.grupp].varianter.push(v);
-    });
+  S1.body.appendChild(l1);
+  // FÖRELÄSNINGAR — föreläsningsmodulens egen yta (js/data/forelasningar.js, nyckeln ak7-k1-d8-<moment>); YouTube
+  // laddas först när eleven klickar play.
+  if(S2){
+    S2.body.parentNode.classList.add('nf-forel');
+    var p2 = el('div'); S2.body.appendChild(p2);
+    if(window.FOREL) window.FOREL.renderFlik(p2, 'ak7-k1-d8-' + m.id);
+    S2.satt(false);
   }
-  if(window.NavRamDelkapitel) window.NavRamDelkapitel.montera(uppgifter ? { nivaPrefix: 'k1d8', uppgifter: uppgifter } : { nivaPrefix: 'k1d8' });
+  S1.satt(true); if(S3) S3.satt(false);
+}
 
-  /* DJUPLÄNK (2026-12-04, procent åk 8 moment 1 länkar hit): ?blad=<mount> öppnar det bladet — vänsterspaltens rad
-     klickas, så markeringen följer med — och ?retur= (en relativ adress, som Arbetsyta.retur) blir målet för
-     "← Alla delkapitel", så att eleven kommer tillbaka till åttans moment. Utan parametrarna som förut. */
-  (function(){
-    var q = new URLSearchParams(location.search), qb = q.get('blad'), qr = q.get('retur');
-    if(qr && !/^[a-z][a-z0-9+.\-]*:|^\/|^\\/i.test(qr.replace(/[\u0000- ]/g, ''))){
-      var tb = document.querySelector('.hero-back'); if(tb) tb.href = qr;
-    }
-    var bi = qb ? OVA.map(function(b){ return b.mount; }).indexOf(qb) : -1;
-    if(bi < 0) return;
-    var huvud = document.querySelector('#navram .nr-huvud'), rader = huvud ? huvud.querySelectorAll('.nr-rad') : [];
-    if(rader[bi]) rader[bi].click(); else if(knappar && knappar[bi]) knappar[bi].click();
-  })();
+var moment = MOMENT.map(function(m){
+  return { titel: M.horisont(m, TAX, ELEVENS_AR) + m.titel, id: m.id, kommer: false, valj: function(){ visaMoment(m); } };
+});
+
+var TESTER = window.BLAD_K1_D8_TEST ? window.BLAD_K1_D8_TEST.TESTER.map(function(t){ return { id: t.id, titel: t.titel }; }) : [];
+
+M.montera({
+  vard: document.getElementById('navram'), rubrik: 'Avrundning och överslagsräkning', moment: moment, tester: TESTER,
+  mina: [ { titel: 'Kunskapsläge', sub: '', vy: 'mv-kunskapslage' },
+          { titel: 'Självskattning', sub: '', vy: 'mv-sjalvskattning' } ]
+});
 })();
 </script>
-
-<!-- Öva-blad för avrundning + överslag, GENERERADE på sidan (blad-filen under js/motor/ orörd).
-     Samma mekaniska regel + talintervall som Färdighetsträningens renderAvrHelatal/Decimaltal/
-     Narmevarde; avrAvrunda är inline-kopia av ramens (rad 9437, ~4 rader) eftersom generatorn där
-     är motor-/ram-intern och inte återanvändbar (Joachim: sid-generator, samma regel). Interleavat,
-     inga nivåer, självrättande via 'enkel'-raden. Global bygg_blad överskuggar BLAD_TOM-stubben. -->
-<script>
-(function(){
-  // Avrundning – identisk med ramens avrAvrunda (flyttals-nudge). Ingen ny matematik.
-  function avrAvrunda(n, step){ var q = n/step; var r = Math.round(q + (q >= 0 ? 1e-9 : -1e-9)); return Math.round(r*step*1e6)/1e6; }
-  function ri(lo, hi){ return lo + Math.floor(Math.random()*(hi - lo + 1)); }
-  function komma(x){ return String(x).replace('.', ','); }
-  function redanAvrundat(n, step){ var r = n/step; return Math.abs(r - Math.round(r)) < 1e-9; }
-  function shuf(a){ a = a.slice(); for(var i = a.length-1; i > 0; i--){ var j = Math.floor(Math.random()*(i+1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-
-  // AVRUNDNING – hela tal (steg 10/100/1000) + decimaler (heltal/tiondel/hundradel), samma intervall
-  // som renderAvrHelatal/renderAvrDecimaltal. Hoppar tal som redan är avrundade (som avrRoundEngine).
-  function avrHel(step, posNamn){
-    var lo, hi; if(step === 10){ lo = 23; hi = 989; } else if(step === 100){ lo = 212; hi = 9849; } else { lo = 2456; hi = 89789; }
-    var n, g = 0; do { n = ri(lo, hi); g++; } while(redanAvrundat(n, step) && g < 60);
-    return { typ:'enkel', vansterText:'Avrunda ' + n + ' till närmaste ' + posNamn + ':', svar: avrAvrunda(n, step) };
-  }
-  function avrDec(step, posNamn, div){
-    var lo, hi; if(step === 1){ lo = 11; hi = 989; } else if(step === 0.1){ lo = 105; hi = 9899; } else { lo = 1015; hi = 98999; }
-    var n, g = 0; do { n = Math.round(ri(lo, hi)/div * 1e6)/1e6; g++; } while(redanAvrundat(n, step) && g < 60);
-    return { typ:'enkel', vansterText:'Avrunda ' + komma(n) + ' till närmaste ' + posNamn + ':', svar: avrAvrunda(n, step) };
-  }
-  var AVR_BLAD = {
-    titel:'Avrundning',
-    intro:'Avrunda talet till den plats som står i uppgiften. Fyll i svaret och tryck på Kontrollera. Bladet är blandat – hela tal och decimaltal om vartannat.',
-    grupper:[ { rubrik:'Avrunda talet', rader: shuf([
-      avrHel(10,'tiotal'), avrHel(10,'tiotal'), avrHel(100,'hundratal'), avrHel(100,'hundratal'), avrHel(1000,'tusental'),
-      avrDec(1,'heltal',10), avrDec(1,'heltal',10), avrDec(0.1,'tiondel',100), avrDec(0.1,'tiondel',100), avrDec(0.01,'hundradel',1000), avrDec(0.01,'hundradel',1000), avrHel(1000,'tusental')
-    ]) } ]
-  };
-
-  // ÖVERSLAG – avrunda operanderna till angiven plats, räkna sedan. Deterministiskt svar (ett tal),
-  // så det kan självrättas; samma talstorlekar som renderAvrNarmevarde. (FT-drillen använder flerval;
-  // ett självrättande blad behöver ett entydigt svar → avrunda-operanderna-tekniken.)
-  function ovrAddSub(){
-    var op = Math.random() < 0.5 ? '+' : '−', place = Math.random() < 0.5 ? 10 : 100;
-    var lo, hi; if(place === 10){ lo = 13; hi = 89; } else { lo = 140; hi = 860; }
-    var a = ri(lo, hi), b = ri(lo, hi);
-    if(op === '−' && a < b){ var t = a; a = b; b = t; }
-    var ra = avrAvrunda(a, place), rb = avrAvrunda(b, place);
-    var pn = place === 10 ? 'tiotal' : 'hundratal';
-    return { typ:'enkel', vansterText:'Avrunda båda till närmaste ' + pn + ' och räkna: ' + a + ' ' + op + ' ' + b + ' ≈', svar: (op === '+' ? ra + rb : ra - rb) };
-  }
-  function ovrMult(){
-    var place = Math.random() < 0.5 ? 10 : 100, big, small = ri(3, 9);
-    if(place === 10){ big = ri(12, 79); } else { big = ri(210, 690); }
-    while(redanAvrundat(big, place)) big += 1;
-    var pn = place === 10 ? 'tiotal' : 'hundratal';
-    return { typ:'enkel', vansterText:'Avrunda ' + big + ' till närmaste ' + pn + ' och räkna: ' + big + ' · ' + small + ' ≈', svar: avrAvrunda(big, place) * small };
-  }
-  var OVR_BLAD = {
-    titel:'Överslagsräkning',
-    intro:'Gör ett överslag: avrunda först talen, räkna sedan i huvudet. Fyll i ditt överslag och tryck på Kontrollera.',
-    grupper:[ { rubrik:'Gör ett överslag', rader: shuf([
-      ovrAddSub(), ovrAddSub(), ovrAddSub(), ovrAddSub(), ovrAddSub(),
-      ovrMult(), ovrMult(), ovrMult(), ovrMult(), ovrMult()
-    ]) } ]
-  };
-
-  function mount(id, blad){ var el = document.getElementById(id); if(el && typeof bygg_blad === 'function') bygg_blad(el, blad); }
-  mount('sheet-avrundning', AVR_BLAD);
-  mount('sheet-overslag', OVR_BLAD);
-
-  /* BLAD 1.2 AVRUNDA MINIRÄKNARENS SVAR (Joachim 2026-12-04), variant A och B — fast innehåll, inte genererat.
-     Källa: doc/innehall/k1-d8-blad-avrunda-miniraknarens-svar.md, kontrollräknad av ramverkschatten 2026-12-04,
-     ordagrant. Hemvist kapitel 1 d8; länkas från procent åk 8, moment 1 (planens BESLUT 2026-11-27).
-     PROCENTRADEN "visning ≈ ▢ = ▢ %" är den befintliga formkedjan (flerled med en form per led) med ≈ som första
-     tecken: decimalrutan och procentrutan. "≈ ▢ kr": formkedjan utan visning, tecknet före rutan, enheten efter.
-     AVRUNDNINGSREGELN (BESLUT 2026-11-27): rutorna bär antalet decimaler (formRuta f.decimaler, blad-karna-b.js) — bara
-     det korrekt avrundade värdet med exakt så många decimaler godkänns, avslutande nolla inräknad (0,300 = 30,0 %,
-     1,00 = 100 %). En enhet fel i sista siffran: "Nästan – avrunda först i sista steget". Fel antal decimaler:
-     "Avrunda som uppgiften säger". Uppgift 5: valrutan A–D och en fortsättningsrad "Rätt svar: visning ≈ ▢ = ▢ %".
-     MASTERY: kapitel 1:s store (js/mastery.js), lövet avr-avrundning:begrepp "Avrundning" (d8). */
-  var M12 = (function(){
-    var NOD = 'avr-avrundning:begrepp';
-    var T = {
-      titel: { titel: 'Avrunda miniräknarens svar' }.titel,
-      intro: { intro: 'Miniräknaren visar svaret. Du ska inte räkna, bara avrunda som uppgiften säger.' }.intro,
-      r1: { rubrik: 'Avrunda till hundradelar och skriv i procent (hela procent)' }.rubrik,
-      m1: { text: 'Titta på tusendelssiffran. Är den 5 eller mer avrundar du uppåt.' }.text,
-      r2: { rubrik: 'Avrunda till tusendelar och skriv i procent med en decimal' }.rubrik,
-      m2: { text: 'Titta på tiotusendelssiffran. Är den 5 eller mer avrundar du uppåt.' }.text,
-      r3: { rubrik: 'Avrunda till hela tal' }.rubrik,
-      r5: { rubrik: 'Hitta felet. Vad har eleven gjort? Skriv sedan det rätta svaret.' }.rubrik,
-      m5: { text: 'Svarsalternativ i varje uppgift: A Strukit decimalerna i stället för att avrunda.   B Fel antal decimaler.   C Avrundat för tidigt.   D Inget fel.' }.text,
-      visar: { text: 'Miniräknaren visar' }.text,
-      ratt: { etikett: 'Rätt svar:' }.etikett,
-      hela: { text: 'Svara i hela procent.' }.text,
-      endec: { text: 'Svara i procent med en decimal.' }.text,
-      kr: { text: 'Avrunda till hela kronor.' }.text,
-      g: { text: 'Avrunda till hela gram.' }.text,
-      elever: { text: 'Avrunda till hela elever.' }.text
-    };
-    var ENH = { kr: 'kr', g: 'g', elever: 'elever' };
-    // Procentraden: visning ≈ decimaltal = procent %. hel = hela procent (hundradelar), annars en decimal (tusendelar).
-    // Uppgiftens text (fraga) står på bokstavens rad och kedjan hel på raden under.
-    // LOGGNINGEN (Joachim 2026-12-05): ett försök per procentrad, rätt bara om både decimalrutan och procentrutan är rätt
-    // (rad.loggRad, bladkärnan).
-    function pr(fraga, visning, d, p, hel){
-      return { typ: 'flerled', fraga: fraga, vansterText: visning, loggRad: true, led: [
-        { tecken: '≈', form: 'decimal', svar: d, decimaler: hel ? 2 : 3 },
-        { form: 'procent', svar: p, decimaler: hel ? 0 : 1 } ] };
-    }
-    function visar(visning, extra){ return T.visar + ' ' + visning + '.' + (extra ? ' ' + extra : ''); }
-    function hp(visning, d, p){ return pr(visar(visning), visning, d, p, true); }          // uppgift 1
-    function dp(visning, d, p){ return pr(visar(visning), visning, d, p, false); }         // uppgift 2
-    function bl(visning, hel, d, p){ return pr(visar(visning, hel ? T.hela : T.endec), visning, d, p, hel); }   // uppgift 4
-    function ht(visning, enh, svar){                                                        // uppgift 3 och 4 g
-      return { typ: 'flerled', fraga: visar(visning, T[enh]), led: [ { tecken: '≈', form: 'decimal', svar: svar, decimaler: 0, enhet: ENH[enh] } ] };
-    }
-    function fel(fraga, ratt, visning, d, p, hel){
-      var r = pr(null, visning, d, p, hel); delete r.fraga; r.etikett = T.ratt; r.forts = true;   // "Rätt svar: visning ≈ ▢ = ▢ %" på en rad
-      return [ { typ: 'valruta', matte: true, fraga: fraga, alt: ['A', 'B', 'C', 'D'], ratt: [ratt] }, r ];
-    }
-    function g(rubrik, rader, meningar){ var gr = { rubrik: rubrik, rader: rader, logg: NOD }; if(meningar) gr.meningar = meningar; return gr; }
-    function blad(gr){ return { titel: T.titel, intro: T.intro, grupper: gr }; }
-    var A = blad([
-      g(T.r1, [ hp('0,368421053', 0.37, 37), hp('0,294117647', 0.29, 29), hp('0,425', 0.43, 43),
-                hp('0,307692308', 0.31, 31), hp('0,578947368', 0.58, 58), hp('0,260869565', 0.26, 26) ], [T.m1]),
-      g(T.r2, [ dp('0,583333333', 0.583, 58.3), dp('0,272727273', 0.273, 27.3), dp('0,299625468', 0.3, 30),
-                dp('0,0875', 0.088, 8.8), dp('0,142857143', 0.143, 14.3), dp('0,472222222', 0.472, 47.2) ], [T.m2]),
-      g(T.r3, [ ht('347,826087', 'kr', 348), ht('59,5', 'g', 60), ht('1249,8', 'kr', 1250),
-                ht('26,66666667', 'elever', 27), ht('412,48', 'g', 412), ht('186,5', 'elever', 187) ]),
-      g('', [ bl('0,47826087', true, 0.48, 48), bl('0,47826087', false, 0.478, 47.8), bl('0,869565217', false, 0.87, 87),
-              bl('0,869565217', true, 0.87, 87), bl('0,9995', true, 1, 100), bl('0,0449', true, 0.04, 4),
-              ht('33,33333333', 'kr', 33), bl('0,269230769', false, 0.269, 26.9) ]),
-      g(T.r5, [].concat(
-        fel('Miniräknaren visar 0,678. Svara i hela procent. Lisa svarar 67 %.', 'A', '0,678', 0.68, 68, true),
-        fel('Miniräknaren visar 0,416666667. Svara i procent med en decimal. Omar svarar 42 %.', 'B', '0,416666667', 0.417, 41.7, false),
-        fel('Svara i hela procent. Miniräknaren visar 0,666666667 för andelen 2/3. Kim avrundar först 1/3 ≈ 0,33 och räknar sedan 2 · 0,33 = 0,66 = 66 %.', 'C', '0,666666667', 0.67, 67, true),
-        fel('Svara i hela procent. Miniräknaren visar 0,2349. Sam avrundar först 0,2349 ≈ 0,235 och sedan 0,235 ≈ 0,24 = 24 %.', 'C', '0,2349', 0.23, 23, true),
-        fel('Miniräknaren visar 0,2996. Svara i procent med en decimal. Ida svarar 30,0 %.', 'D', '0,2996', 0.3, 30, false)), [T.m5])
-    ]);
-    var B = blad([
-      g(T.r1, [ hp('0,421052632', 0.42, 42), hp('0,352941176', 0.35, 35), hp('0,575', 0.58, 58),
-                hp('0,384615385', 0.38, 38), hp('0,684210526', 0.68, 68), hp('0,391304348', 0.39, 39) ], [T.m1]),
-      g(T.r2, [ dp('0,916666667', 0.917, 91.7), dp('0,454545455', 0.455, 45.5), dp('0,799812734', 0.8, 80),
-                dp('0,0375', 0.038, 3.8), dp('0,285714286', 0.286, 28.6), dp('0,361111111', 0.361, 36.1) ], [T.m2]),
-      g(T.r3, [ ht('391,3043478', 'kr', 391), ht('74,5', 'g', 75), ht('2499,7', 'kr', 2500),
-                ht('53,33333333', 'elever', 53), ht('287,52', 'g', 288), ht('142,5', 'elever', 143) ]),
-      g('', [ bl('0,565217391', true, 0.57, 57), bl('0,565217391', false, 0.565, 56.5), bl('0,199554566', false, 0.2, 20),
-              bl('0,199554566', true, 0.2, 20), bl('0,9996', true, 1, 100), bl('0,0551', true, 0.06, 6),
-              ht('66,66666667', 'kr', 67), bl('0,192307692', false, 0.192, 19.2) ]),
-      g(T.r5, [].concat(
-        fel('Miniräknaren visar 0,589. Svara i hela procent. Lisa svarar 58 %.', 'A', '0,589', 0.59, 59, true),
-        fel('Miniräknaren visar 0,316666667. Svara i procent med en decimal. Omar svarar 32 %.', 'B', '0,316666667', 0.317, 31.7, false),
-        fel('Svara i hela procent. Miniräknaren visar 0,833333333 för andelen 5/6. Kim avrundar först 1/6 ≈ 0,17 och räknar sedan 5 · 0,17 = 0,85 = 85 %.', 'C', '0,833333333', 0.83, 83, true),
-        fel('Svara i hela procent. Miniräknaren visar 0,4449. Sam avrundar först 0,4449 ≈ 0,445 och sedan 0,445 ≈ 0,45 = 45 %.', 'C', '0,4449', 0.44, 44, true),
-        fel('Miniräknaren visar 0,0996. Svara i procent med en decimal. Ida svarar 10,0 %.', 'D', '0,0996', 0.1, 10, false)), [T.m5])
-    ]);
-    return { A: A, B: B };
-  })();
-  window.BLAD_K1_D8_MINIRAKNARE = M12;
-  mount('sheet-miniraknare-a', M12.A);
-  mount('sheet-miniraknare-b', M12.B);
-})();
-</script>
-
-<script src="../../../js/motor/keypad-clearance.js?v=3acb2b62"></script>
 <script src="../../../js/elevfeedback.js?v=6ddfcedb" defer></script>
 </body>
 </html>

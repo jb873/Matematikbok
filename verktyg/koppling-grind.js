@@ -149,7 +149,8 @@ function surfade() {
     const w = {}, ctx = { window: w }; vm.createContext(ctx); vm.runInContext(read(f), ctx);
     for (const n of ((w[key] && w[key].noder) || [])) {
       if (n.niva === 'lovnod' && n.visning && n.visning.utbudslista)
-        out.push({ id: n.id, prefix: String(n.id).split(':')[0], formaga: n.visning.formagaKey || n.visning.etikett, area, utbud: n.visning.utbudslista });
+        out.push({ id: n.id, prefix: String(n.id).split(':')[0], formaga: n.visning.formagaKey || n.visning.etikett, area, utbud: n.visning.utbudslista,
+                   dampad: !!(n.visning.kommer || n.visning.drillKommer) });
     }
   }
   return out;
@@ -189,8 +190,11 @@ function osynliga() {
 }
 function deeplink() {
   const k1r = k1Renderare(read('ak7-k1-ram.html')), k2r = k2Renderare(read('ak7-k2-ram.html'));
-  const noder = surfade(), brott = [];
+  const noder = surfade(), brott = [], dampade = [];
   for (const n of noder) {
+    /* DÄMPAT KORT (Joachim 2026-12-10, k1 d8): visning.kommer / drillKommer = kortet i hubben är dämpat och oklickbart,
+       så det finns ingen djuplänk att bryta (som i synlig-grind och nivatak-svep). Står som upplysning, inte brott. */
+    if (n.dampad && n.area === 'k1') { dampade.push(n.id); continue; }
     if (n.area === 'k1') {
       if (!k1r[n.prefix]) brott.push({ id: n.id, why: 'ingen OVNING_RENDERS[' + n.prefix + ']' });
       else if (!k1r[n.prefix].has(n.formaga)) brott.push({ id: n.id, why: 'OVNING_RENDERS[' + n.prefix + '] saknar formågan «' + n.formaga + '»' });
@@ -216,7 +220,7 @@ function deeplink() {
   // ÖVERFLÖD (info): renderare utan surfad k1/k2-nod (kan vara ak8/ak9/provbyggar-only → ej fatal).
   const surfPrefix = new Set(noder.map(n => n.prefix));
   const overflow = [...Object.keys(k1r), ...k2r].filter(k => !surfPrefix.has(k)).sort();
-  return { brott, lint, overflow, antalKort: noder.length };
+  return { brott, lint, overflow, dampade, antalKort: noder.length };
 }
 
 // ── Kör ─────────────────────────────────────────────────────────────────────────────────────────
@@ -268,6 +272,7 @@ if (!bara || bara === '--deeplink') {
     r.lint.forEach(p => console.log('      ' + p));
     fel += r.lint.length;
   }
+  if (r.dampade.length) console.log('  ⓘ dämpade kort utan djuplänk (visning.kommer / drillKommer, ej fatal): ' + r.dampade.join(', '));
   if (r.overflow.length) console.log('  ⓘ renderare utan surfad k1/k2-nod (ej fatal — kan vara ak8/ak9/provbyggar-only): ' + r.overflow.join(', '));
   // OSYNLIG: byggd drill som ingen hub kan lista
   const o = osynliga();

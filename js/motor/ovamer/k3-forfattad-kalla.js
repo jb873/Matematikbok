@@ -250,6 +250,26 @@
       delkapitel: { namn: 'Division med stora och små tal', adress: 'ak7/k1/d7-division/index.html', arskurs: 7, kapitel: 1 },
       knapprader: '.nf-yta .ovn-kontroll-rad',
       montering: 'nf-mount'
+    },
+    /* Kapitel 1 Del 8 Avrundning och överslagsräkning åk7, metodträningens banker (js/motor/blad/blad-k1-d8-metod.js,
+       Joachim 2026-12-10): referens = lövet ('avrundning', 'overslag'). Ritas med bladkärnan b (blad-karna-b.js), som
+       d8:s blad: avrundningsregelns ruta (formkedjan med decimaler) och överslagsraden. Nya tal efter filens talregler
+       (NyaTal.medTalregel); d8:s blad och test laddas så att deras uppgifter inte dras. Mastery: k1-storen. */
+    'k1d8': {
+      css: ['js/motor/blad/ak7-delkapitel-kanon.css', 'js/motor/blad/ak7-k1blad-kanon.css', 'js/motor/blad/karna-b-grund.css',
+            'js/motor/keypad.css'],
+      stil: ':root{--navy:#0f1e2e;--navy-mid:#1a3045;--blue:#1b4b8a;--blue-lt:#2560a8;--green:#2d6a4f;'
+          + "--body:'Source Serif 4',Georgia,serif;--c-rakna:#16a34a;--rod:#b23b2e;--rod-lt:#c0392b;--las:#9a9388;}"
+          + ".fk-drill{--mono:'Source Serif 4',Georgia,serif;}"
+          + '.fk-drill .fk-d8-blad{max-width:900px;margin:18px auto 0;padding:0 28px;}',
+      skript: ['js/mastery.js', 'js/motor/blad/blad-karna-b.js', 'js/motor/ovamer/nya-tal.js',
+               'js/motor/blad/blad-k1-d8-moment.js', 'js/motor/blad/blad-k1-d8-metod.js'],
+      hamta: function(ref){ return window.BLAD_K1_D8_METOD && window.BLAD_K1_D8_METOD.drillKalla(ref); },
+      knappsats: function(){ return document.getElementById('ovn-keypad-shared'); },
+      krav: ['js/motor/blad/ak8-blad-ui.js'],
+      delkapitel: { namn: 'Avrundning och överslagsräkning', adress: 'ak7/k1/d8-avrundning/index.html', arskurs: 7, kapitel: 1 },
+      knapprader: '.nf-yta .ovn-kontroll-rad',
+      montering: 'nf-mount'
     }
   };
   /* NYA TAL EFTER BANKEN (KONVENTIONER, METODTRÄNING; Joachim 2026-11-25): ett löv som bär `mall` (mallarna, lövets

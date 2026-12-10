@@ -27,4 +27,6 @@ window.OVA_KOPPLING = {
   'vaxla-antal':    'blad:blad-k1-d1:Tiosystemet',             // position:enhet — "Vilket tal ska stå i rutan?"
   'faktor-produkt': 'blad:blad-k1-d1:Tals egenskaper',         // primtal:baklanges — "Vilket tal har faktoriserats?"
   'konstruera-delbar': 'blad:blad-k1-d1:Tals egenskaper',      // delbarhet:konstruera — "Skriv tre tal som är delbara med …"
+  // ── åk7 k1, del 8 (Joachim 2026-12-10): lövet har ingen drill i ramen (drillKommer); bladen och banken tränar det ──
+  'avr-overslag':   'blad:blad-k1-d8-moment:Överslagsräkning',  // avr-overslag:rakna
 };

@@ -265,19 +265,10 @@ function renderAvrDecimaltal(body, backFn){
 }
 
 // ============================================================
-// KO 2: ÖVERSLAGSRÄKNING  (byggs senare – platshållare)
+// KO 2: ÖVERSLAGSRÄKNING — ingen drill i ramen (Joachim 2026-12-10, k1 d8 i nytt format)
+// Stubbdrillen ("byggs inom kort") är borttagen när lövet fick sin bank (js/motor/blad/blad-k1-d8-metod.js,
+// källan k1d8:overslag), som nås från Metodträning på momentsidan. Lövet bär visning.drillKommer i taxonomin.
 // ============================================================
-function renderAvrOverslag(body){
-  body.innerHTML = '<div class="stub-card">'
-    + '<h2>Överslagsräkning</h2>'
-    + '<p>Den här övningen byggs inom kort. Då får du träna på att göra överslagsberäkningar '
-    + 'i addition, subtraktion, multiplikation och division – genom att avrunda talen först '
-    + 'och räkna med de enkla talen i huvudet.</p>'
-    + '<div style="margin-top:18px;">'
-      + '<button class="btn" onclick="navTo(\'del\',{delId:\'avrundning\'})">Tillbaka till delen</button>'
-    + '</div>'
-  + '</div>';
-}
 
 // ============================================================
 // SJÄLVSKATTNINGSMATRIS – AVRUNDNING OCH ÖVERSLAGSRÄKNING

@@ -248,16 +248,20 @@ Varje punkt säger vad som brister, var det mättes och när.
   **d7: stängt 2026-12-10** (order k1 d7): Stora tal, Små tal och Stora och små tal med Blad 1–4 i A och B och Test 1
   per moment ur `doc/innehall/k1-d7-division.md` (`blad-k1-d7-moment.js`). Förlängningsbladets nivåer är blad;
   `blad-k1-d7.js` laddas inte längre av sidorna, d5-kopian, generatorerna, introt och exemplet är borttagna.
-- [ ] **d8, fråga till Joachim (2026-12-10, före order 3): överslagsraden behöver två delar som inte finns.**
+  **d8: stängt 2026-12-10** (order 3, k1 d8): Avrundning och Överslagsräkning med Blad 1–4 i A och B och Test 1 per
+  moment ur `doc/innehall/k1-d8-avrundning.md` (`blad-k1-d8-moment.js`). Den sista delen: B6 gäller inte längre något
+  delkapitel i k1.
+- [x] ~~**d8, fråga till Joachim (2026-12-10, före order 3): överslagsraden behöver två delar som inte finns.**
   Bladkärnans `overslag` ritar bara "uttryck ≈ ▢ = ▢". d8 har lästal med fråga ovanför raden och enhet efter svaret
   ("48,90 + 31,50 + 19,95 ≈ ▢ = ▢ kr", Överslag Blad 3 och 4, Test 1 uppgift 7) och blandade rader med egen
   instruktion ("Avrunda varje tal till tusental. 7 912 − 2 087 ≈ ▢ = ▢"). Förslag: `overslag` får `fraga` (på
-  bokstavens rad, kedjan under) och `enhet` (efter svarsrutan), som formkedjan redan har dem. d8 byggs inte förrän svaret finns.
-- [ ] **B3: d2 Addition och d8 Avrundning och Överslag flyttas sist**, först när deras blad är skrivna (inget fryses
+  bokstavens rad, kedjan under) och `enhet` (efter svarsrutan), som formkedjan redan har dem. d8 byggs inte förrän svaret finns.~~
+  **Besvarat och byggt 2026-12-10** (Joachim: "ja"): `overslag` har `fraga` och `enhet`; KONVENTIONER "ÖVERSLAGSRADEN".
+- [x] **B3: d2 Addition och d8 Avrundning och Överslag flyttas sist**, först när deras blad är skrivna (inget fryses
   ur en generator). Den gamla sidan gäller för dem tills dess. **d2: stängt 2026-12-07** (nattens order punkt 3): de
   genererade bladen är ersatta av skrivna blad, Moment 1–4 (Addition och subtraktion, Multiplikation, Division,
   Prioriteringsregeln) med Blad 1–4 i A och B ur `doc/innehall/k1-d2-fyra-raknesatt.md` (`blad-k1-d2-moment.js`).
-  Kvar: d8.
+  **d8: stängt 2026-12-10** (order 3): de genererade bladen och provbyggartestet är ersatta av skrivna blad och Test 1.
 - [ ] **B1, tillfälligt undantag:** varje löv utan bank öppnar dagens generatordrill. Löven får ingen
   färg av drillen, eftersom drillens försök inte bär något lov-fält; trädet står rött ("inga försök") tills banken
   finns. **d1: stängt 2026-12-07** — 18 löv har bank (`blad-k1-d1-metod.js`, källan `k1d1`; 11 löv med nya tal
@@ -275,6 +279,11 @@ Varje punkt säger vad som brister, var det mättes och när.
   `k1d6`, 8 uppgifter var och nya tal efter filens talregler); generatorerna i `blad-k1-d6.js` är borttagna.
   **d7: stängt 2026-12-10** (order k1 d7): `div-rakna:stora`, `:sma` och `:storasma` har bank (`blad-k1-d7-metod.js`,
   källan `k1d7`, 8 uppgifter var och nya tal efter filens talregler; provat 3000 dragningar per form, 0 fel).
+  **d8: stängt 2026-12-10** (order 3): `avr-avrundning:begrepp` och `avr-overslag:rakna` har bank
+  (`blad-k1-d8-metod.js`, källan `k1d8`, 8 uppgifter var och nya tal efter filens talregler; provat 3000 dragningar
+  per form i alla 16 former, 0 fel; i drillen 20 varv per bank, facit allt rätt, ett försök per ruta på lövet).
+  Överslagslövets `kommer` och stubbdrillen är borttagna. Lövet har ingen drill i ramen och bär `drillKommer` (Joachim
+  2026-12-10, som k3): kortet i navet är dämpat, lövet räknas som byggt i kunskapsläget, banken nås från Metodträning.
 - [x] **d4 flyttad till bladkärnan b (Joachim 2026-12-08, svar på morgonrapporten punkt 2).** Stängd här. Två nya
   former i formkedjan, byggda av de befintliga rutorna: blandad form (`{form:'blandad', svar:'1 3/4'}`, heltalsruta +
   bråk i enklaste form) och bråk med given nämnare (`{form:'taljare', namnare:100, svar:15}`); regeln står i
@@ -344,6 +353,40 @@ Varje punkt säger vad som brister, var det mättes och när.
   punkten `AK8_UI.mattextUt` redan gjorde (K-H). Bara texter som förut klipptes ritas annorlunda. Grindar
   (`verktyg/grindlogg/brakut-*-c7b9ca4.txt`): notation i hela boken röd bara på nians fyra kända, minus i hela boken
   grön, brytning d7 grön.
+- [x] **d8 i nytt format: byggd 2026-12-10 (order 3, "k1 d8 Avrundning och överslagsräkning i nytt format").**
+  Underlag `doc/innehall/k1-d8-avrundning.md` och `k1-d8-metodtraning.md` (kopior av de kontrollerade filerna, md5
+  lika). Avsnitt 4 punkt 1–8. Två moment, ett per löv: Avrundning (`avr-avrundning:begrepp`) och Överslagsräkning
+  (`avr-overslag:rakna`), Blad 1–4 i A och B och Test 1 per moment (`blad-k1-d8-moment.js`). Miniräknarbladet är
+  Avrundning Blad 2 ordagrant, med sitt intro; den gamla adressen (`index.html?blad=miniraknare-a|b`) leder dit och
+  behåller `retur`, och åttans länk (`ak8/k3/d1-grundlaggande`) pekar dit. Föreläsningar och Dagens träning står som
+  "Kommer senare"; platshållaren om division är borta med `blad-k1-d8.js` (borttagen, ingen sida eller verktyg laddade
+  den). **Överslagsraden i kärnan** (svar Joachim "ja"): `fraga` på bokstavens rad och raden under, `enhet` efter
+  svaret; ledet rättas mot facits led, där båda ordningarna står vid addition och multiplikation, och facitraden visar
+  det första (`data-visa`). Raderna i d10 och k3 d7 har ett led och ritas som förut. Facit omräknat: 86 rader, 0 fel;
+  309 textdelar jämförda med filen. Röktest: 16 blad och 2 test, facit allt rätt, fel svar 0 rätt, tom Kontrollera
+  markerar 0; överslag med bara svaret: svaret rätt, ledet omarkerat; andra ordningen rätt; fel led rött med "rätt
+  svar". Grindar (`verktyg/grindlogg/d8-*-b783496.txt`, en i taget): gröna smalruta, brytning, keypad, notation,
+  momentsida, loggning (d8 mäts nu), mellanled (d8, d10, k3 d7), uppgift, minus, figur, synlig (båda löven); röda
+  bara de kända (kontroll 20, flerruts 124, nämnare 5 i stället för 6, koppling 1, sidlist 13) — se punkterna nedan.
+  Kopplings-låset: `avr-overslag` står i `ova-koppling.js` (tränas av d8:s blad), och DEEPLINK hoppar över dämpade kort
+  (`kommer`/`drillKommer`), som synlig-grinden redan gör; prövat att ett odämpat löv utan drill fortfarande fäller.
+- [ ] **d8: elevernas resultat.** Den gamla sidan hade nivåraden med prefixet `k1d8` (NavRamDelkapitel); de nya bladen
+  använder NivaRad med samma prefix och momentets id (`k1d8_naddNiva<n>_avrundning|overslag`). Blad 1 och 2 är alltid
+  öppna. De gamla nycklarna står kvar orörda.
+- [ ] **Ny elevtext i d8 (2026-12-10), väntar tills beslutet om elevtextlåset är taget:** momentens namn, bladens och
+  testens rubriker, intron och lästal ur filen och bankernas rubriker. Elevtext-låset: 2 760 nya och 268 borttagna
+  (`verktyg/grindlogg/d8-elevtext-b783496.txt`); de 14 borttagna är d8:s gamla texter.
+- [ ] **d8: tre saker att se på (2026-12-10, inget ändrat).** (1) Summor med tre termer och "19 · 52 / 11" godtar bara
+  facits ordning; ordern nämner addition och multiplikation med två tal. (2) Bankens tusendelar drar tal med fyra
+  decimaler (0,0952), talregeln säger två till tre. (3) Formkedjans besked "Nästan – avrunda först i sista steget" kan
+  visas också vid avrundning av hela tal.
+- [ ] **Mellanledsradens facit (`mellan`) visar hela listan** "a|b" i d2 (Addition och subtraktion) och d10. Förslag:
+  visa det första ledet, som överslagsraden nu gör (`data-visa`). Inte ändrat; syns på sidor utanför ordern.
+- [ ] **Nämnar-grinden fyller `data-svar` också i rutor med `decimaler`** (2026-12-10). En sådan ruta kräver nollorna
+  ("3,0"), så d8 Avrundning 1A blir 14 av 16 med facit; samma orsak som de gamla 53/60 på miniräknarbladet. Röken fyller
+  `data-visa` och får allt rätt. Grinden är inte ändrad.
+- [ ] **Flerruts-grinden öppnar bara uppgiftssidans första vy** (2026-12-10). Miniräknarbladets 24 flerrutsrader mättes
+  förut på d8:s momentsida; nu ligger de på Avrundning Blad 2 och mäts inte där (röken: 60 av 60 med facit, fel 0).
 - [ ] **d7: elevernas resultat.** Den gamla sidan hade nivåraden med prefixet `k1d7` och låset `k1d7_naddNiva3_smaforl`
   (borta, ordern); de nya bladen använder NivaRad med prefixet `k1d7` och momentets id
   (`k1d7_naddNiva<n>_stora|sma|storasma`). Blad 1 och 2 är alltid öppna. De gamla nycklarna står kvar orörda.
@@ -559,7 +602,7 @@ Varje punkt säger vad som brister, var det mättes och när.
 - [x] **Blad 1.1:s löv** `mult-rakna:sma` "Små tal" är rätt, ingen ny nod (BESLUT Joachim 2026-12-05).
 - [x] **Blad 1.2 loggar ett försök per procentrad**, rätt bara om både decimalrutan och procentrutan är rätt (BESLUT
   Joachim 2026-12-05, byggt samma dag: `rad.loggRad` i bladkärnan).
-- [ ] **Loggningen i k1 d6 och d8 mäts inte av loggningsgrinden** (`loggnings-grind.js` mäter k1 d10, balansmetoden och
+- [ ] **Loggningen i k1 d6 och d8 mäts inte av loggningsgrinden** (**d8 mäts sedan 2026-12-10**, `d8-loggning-b783496.txt`) (`loggnings-grind.js` mäter k1 d10, balansmetoden och
   kapitel 4). Mätt i röken: blad 1.1 39 försök per blad (2026-12-04); blad 1.2 31 försök från rutorna per blad, ett per
   procentrad (24) och ett per avrundningsruta (7), plus flervalen (2026-12-05).
 - [x] **Vänsterspalten på k1 d6 och d8** med rubrik och rad med samma namn ("Avrundning" / "Avrundning"): godkänt
@@ -575,6 +618,7 @@ Varje punkt säger vad som brister, var det mättes och när.
     2. "Små tal"
     3. "Stora och små tal"
     4. "Problemuppgifter"
+  - **d8: texterna 5–14 finns inte längre** (d8 i nytt format 2026-12-10); de står kvar här tills d6-delen är läst.
   - `ak7/k1/d8-avrundning/index.html`, bladens titlar:
     5. "Avrundning"
     6. "Överslagsräkning"
@@ -614,7 +658,9 @@ Varje punkt säger vad som brister, var det mättes och när.
 - [ ] **`brakUt` läser bara heltal.** "289 / 0,34" blir bråket 289/0 följt av ",34". I Delen och Det hela med
   miniräknare skrivs de bråken därför i datan (`delat()`, KONVENTIONER). Andra texter i boken har samma mönster, till
   exempel "8/0,1" i `blad-ak8-d1.js` och "8 / 0,5" i `blad-k1-d10.js`. Det är inte undersökt om de går genom
-  `brakUt`. En rättelse av `brakUt` kan synas på fler sidor, så den kräver en egen order.
+  `brakUt`. En rättelse av `brakUt` kan synas på fler sidor, så den kräver en egen order. **2026-12-10 (b783496):**
+  `brakUt` läser nu ett helt tal på var sida, tusentalsgrupper och decimaler (K-H, punkten "d7:s flerval" ovan); notation
+  i hela boken är grön utom nians kända. `delat()` i Delen och Det hela står kvar.
 
 ## Äldre kö (Joachim 2026-11-10/11: "Behåll i kön och gör inte nu")
 

@@ -11,7 +11,10 @@
      mult/div-uppställning tränas på högstadiet, alternativa add/sub-metoder kräver taluppfattning, negativa tal/bråk/prio/avrundning nytt.
      ALLA lövnoder bär fältet (även osurfade) — ramens default används inte för någon k1-nod.
    visning.kommer: true = plats utan innehåll (drillen är en stubb). Hubben visar kortet dämpat och oklickbart;
-     synlig-grind kräver att den INTE renderar. Ta bort flaggan när drillen finns. (avr-overslag:rakna, 2026-09-19.)
+     synlig-grind kräver att den INTE renderar. Ta bort flaggan när drillen finns. (avr-overslag:rakna, 2026-09-19; borttagen 2026-12-10 när lövet fick sin bank.)
+   visning.drillKommer: true = lövet är byggt (bladen loggar dit, banken finns i Metodträning) men ramen har ingen drill;
+     kortet i navet är dämpat, lövet räknas som byggt i kunskapsläget (som k3). avr-overslag:rakna, Joachim 2026-12-10:
+     stubbdrillen och generatorn är borttagna.
    REGENERERA när ramens DELAR/DELAR_KO/OVNING_RENDERS ändras. Motorer/Arkiv orörda. */
 window.K1_TAXONOMI = {
   "noder": [
@@ -2198,10 +2201,10 @@ window.K1_TAXONOMI = {
       },
       "nivamodell": "nytt", "roll": "karna",
       "formaga": "RAKNA",
-      "generator": "renderAvrOverslag",
+      "generator": null,
       "begrepp": "Överslagsberäkningar i addition, subtraktion, multiplikation och division.",
       "visning": {
-        "kommer": true, "utbudslista": "d8",
+        "utbudslista": "d8", "drillKommer": true,
         "grupp": "Avrundning och överslag",
         "gruppordning": 0,
         "radordning": 1,

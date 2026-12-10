@@ -1,0 +1,252 @@
+NÄMNARE-GRIND — nämnaren = synliga svarsenheter · inga dolda · rätt ifyllt = full pott
+
+✓ addsub-brak.html · 1Blad 1: 20/20 · synliga 20 · fyllda 20
+✓ addsub-brak.html · 2Blad 2: 13/13 · synliga 13 · fyllda 13
+✓ berakningar.html · 110, 100 och 1000: 16/16 · synliga 16 · fyllda 16
+✓ berakningar.html · 2Små tal: 16/16 · synliga 16 · fyllda 16
+✓ berakningar.html · 3Stora tal: 12/12 · synliga 12 · fyllda 12
+✓ berakningar.html · 4Stora och små tal: 12/12 · synliga 12 · fyllda 12
+✓ div-brak.html · 1Blad 1: 3/15 · synliga 15 · fyllda 3 · ej täckta 12
+✓ div-brak.html · 2Blad 2: 10/13 · synliga 13 · fyllda 10 · ej täckta 3
+✓ grunder.html · 1Tiosystemet: 17/17 · synliga 17 · fyllda 17
+✓ grunder.html · 2Räkna i positionssystemet: 33/33 · synliga 33 · fyllda 33
+✓ grunder.html · 3Storlek och ordning: 21/21 · synliga 21 · fyllda 21
+✓ grundpotenser.html · 1Grundpotenser: 10/38 · synliga 38 · fyllda 10 · ej täckta 28
+✓ kvadratrotter.html · (enda): 35/35 · synliga 35 · fyllda 35
+✓ mult-brak.html · 1Blad 1: 22/22 · synliga 22 · fyllda 22
+✓ mult-brak.html · 2Blad 2: 9/9 · synliga 9 · fyllda 9
+✓ negativa-tal.html · 1Grunder: 22/24 · synliga 24 · fyllda 22 · ej täckta 2
+✓ negativa-tal.html · 2Addition och subtraktion: 32/50 · synliga 50 · fyllda 32 · ej täckta 18
+✓ negativa-tal.html · 3Multiplikation och division: 43/48 · synliga 48 · fyllda 43 · ej täckta 5
+✓ potenser.html · 1Potenser grund: 18/36 · synliga 36 · fyllda 18 · ej täckta 18
+✓ potenser.html · 2Multiplikation och division: 17/25 · synliga 25 · fyllda 16 · ej täckta 9
+✓ potenser.html · 3Prioriteringsregeln med pot: 8/10 · synliga 10 · fyllda 8 · ej täckta 2
+✓ rakna-med-brak.html · 1Grunder i bråk: 33/43 · synliga 43 · fyllda 31 · ej täckta 12
+✓ tiopotenser.html · 1Tiopotenser: 21/31 · synliga 31 · fyllda 18 · ej täckta 13
+✓ ak7/k1/d1-positionssystem/uppgift.html · Tiosystemet: 25/25 · synliga 25
+? ak7/k1/d1-positionssystem/uppgift.html · Tiosystemet: ONÅBAR (ingen flik/nav visar bladet)
+✓ ak7/k1/d10-pluggtillprov · Talsystem – tiosystemet: 43/43 · synliga 43
+✓ ak7/k1/d10-pluggtillprov · plugg: 1Tiosystemet›: 43/43 · synliga 43
+✓ ak7/k1/d10-pluggtillprov · plugg: 2Tallinjer›: 23/23 · synliga 23
+✓ ak7/k1/d10-pluggtillprov · plugg: 3Jobba med tal›: 47/47 · synliga 47
+✓ ak7/k1/d10-pluggtillprov · plugg: 4Metoder i de fyra rä: 30/30 · synliga 30 (varav 3 uppställningar)
+✓ ak7/k1/d10-pluggtillprov · plugg: 5Multiplikation med 1: 12/12 · synliga 12
+✓ ak7/k1/d10-pluggtillprov · plugg: 6Multiplikation med s: 21/21 · synliga 21
+✓ ak7/k1/d10-pluggtillprov · plugg: 7Prioriteringsregeln›: 16/16 · synliga 16
+✓ ak7/k1/d10-pluggtillprov · plugg: 8Delbarhet›: 4/4 · synliga 4
+✓ ak7/k1/d10-pluggtillprov · plugg: 9Faktorisera›: 10/10 · synliga 10
+✓ ak7/k1/d10-pluggtillprov · plugg: 10Bråk och decimaltal: 24/24 · synliga 24
+✓ ak7/k1/d10-pluggtillprov · plugg: 11Negativa tal›: 9/9 · synliga 9
+✓ ak7/k1/d10-pluggtillprov · plugg: 12Avrundning›: 19/19 · synliga 19
+✓ ak7/k1/d10-pluggtillprov · plugg: 13Överslagsräkning›: 46/46 · synliga 46
+✓ ak7/k1/d10-pluggtillprov · plugg: 14Lästal›: 24/24 · synliga 24
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html · Addition och subtraktion: 28/29 · synliga 29 · ej täckta 1
+? ak7/k1/d2-fyraraknesatt/uppgift.html · Addition och subtraktion: ONÅBAR (ingen flik/nav visar bladet)
+✓ ak7/k1/d3-negativa-tal/uppgift.html · Negativa tal: 30/30 · synliga 30 (varav 3 teckenrutor)
+? ak7/k1/d3-negativa-tal/uppgift.html · Negativa tal: ONÅBAR (ingen flik/nav visar bladet)
+✓ ak7/k1/d4-brak-decimal/uppgift.html · Bråkform och decimalform: 22/22 · synliga 22
+? ak7/k1/d4-brak-decimal/uppgift.html · Bråkform och decimalform: ONÅBAR (ingen flik/nav visar bladet)
+✓ ak7/k1/d5-tiopotenser/uppgift.html · Multiplikation med 10, 100 o: 14/14 · synliga 14
+? ak7/k1/d5-tiopotenser/uppgift.html · Multiplikation med 10, 100 o: ONÅBAR (ingen flik/nav visar bladet)
+✓ ak7/k1/d6-multiplikation/uppgift.html · Stora tal: 18/18 · synliga 18 (varav 1 teckenrutor)
+? ak7/k1/d6-multiplikation/uppgift.html · Stora tal: ONÅBAR (ingen flik/nav visar bladet)
+✓ ak7/k1/d7-division/uppgift.html · Stora tal: 18/18 · synliga 18
+? ak7/k1/d7-division/uppgift.html · Stora tal: ONÅBAR (ingen flik/nav visar bladet)
+✗ ak7/k1/d8-avrundning/uppgift.html · Avrundning: 14/16 · synliga 16
+     allt fyllt ur data men 14 av 16
+? ak7/k1/d8-avrundning/uppgift.html · Avrundning: ONÅBAR (ingen flik/nav visar bladet)
+✓ ak7/k2/d1-andel-antal · Andel och antal: 0/39 · synliga 68 · ej täckta 68
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal – nivå 1 nivå 1: 18/18 · synliga 30
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal – nivå  nytt 1: 18/18 · synliga 30
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal – nivå  nytt 2: 18/18 · synliga 30
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal – nivå  nytt 3: 18/18 · synliga 30
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal – nivå 1 nivå 2: 14/14 · synliga 30
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal – nivå  nytt 1: 14/14 · synliga 30
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal – nivå  nytt 2: 14/14 · synliga 30
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal – nivå  nytt 3: 14/14 · synliga 30
+✓ ak7/k2/d2-byta-form · Blandad form och bråkfor nivå 1: 8/8 · synliga 20
+✓ ak7/k2/d2-byta-form · Blandad form och nivå  nytt 1: 8/8 · synliga 20
+✓ ak7/k2/d2-byta-form · Blandad form och nivå  nytt 2: 8/8 · synliga 20
+✓ ak7/k2/d2-byta-form · Blandad form och nivå  nytt 3: 8/8 · synliga 20
+✓ ak7/k2/d2-byta-form · Blandad form och bråkfor nivå 2: 11/11 · synliga 29
+✓ ak7/k2/d2-byta-form · Blandad form och nivå  nytt 1: 11/11 · synliga 29
+✓ ak7/k2/d2-byta-form · Blandad form och nivå  nytt 2: 11/11 · synliga 29
+✓ ak7/k2/d2-byta-form · Blandad form och nivå  nytt 3: 11/11 · synliga 29
+✓ ak7/k2/d2-byta-form · Räkna med former – nivå  nivå 1: 9/9 · synliga 15 (varav 6 formkedjor)
+✓ ak7/k2/d2-byta-form · Räkna med former nivå  nytt 1: 9/9 · synliga 15 (varav 6 formkedjor)
+✓ ak7/k2/d2-byta-form · Räkna med former nivå  nytt 2: 9/9 · synliga 15 (varav 6 formkedjor)
+✓ ak7/k2/d2-byta-form · Räkna med former nivå  nytt 3: 9/9 · synliga 15 (varav 6 formkedjor)
+✓ ak7/k2/d2-byta-form · Räkna med former – nivå  nivå 2: 9/9 · synliga 9 (varav 9 formkedjor)
+✓ ak7/k2/d2-byta-form · Räkna med former nivå  nytt 1: 9/9 · synliga 9 (varav 9 formkedjor)
+✓ ak7/k2/d2-byta-form · Räkna med former nivå  nytt 2: 9/9 · synliga 9 (varav 9 formkedjor)
+✓ ak7/k2/d2-byta-form · Räkna med former nivå  nytt 3: 9/9 · synliga 9 (varav 9 formkedjor)
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga – nivå 1 nivå 1: 15/15 · synliga 33
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga – nivå  nivå  nytt 1: 15/15 · synliga 33
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga – nivå  nivå  nytt 2: 15/15 · synliga 33
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga – nivå  nivå  nytt 3: 15/15 · synliga 33
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga – nivå 1 nivå 2: 20/20 · synliga 32
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga – nivå  nivå  nytt 1: 20/20 · synliga 32
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga – nivå  nivå  nytt 2: 20/20 · synliga 32
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga – nivå  nivå  nytt 3: 20/20 · synliga 32
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta – nivå 1 nivå 1: 13/16 · synliga 46 · ej täckta 6
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta – nivå  nivå  nytt 1: 13/16 · synliga 46 · ej täckta 6
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta – nivå  nivå  nytt 2: 13/16 · synliga 46 · ej täckta 6
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta – nivå  nivå  nytt 3: 13/16 · synliga 46 · ej täckta 6
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta – nivå 1 nivå 2: 7/7 · synliga 31
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta – nivå  nivå  nytt 1: 7/7 · synliga 31
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta – nivå  nivå  nytt 2: 7/7 · synliga 31
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta – nivå  nivå  nytt 3: 7/7 · synliga 31
+✓ ak7/k2/d4-jamfora-brak · Jämföra bråk: 27/30 · synliga 39 · ej täckta 3
+✓ ak7/k2/d5-addsub-brak · Addition och subtraktion med: 61/61 · synliga 84
+✓ ak7/k2/d5-addsub-brak · Addition och subtrakti nytt 1: 61/61 · synliga 82
+✓ ak7/k2/d5-addsub-brak · Addition och subtrakti nytt 2: 61/61 · synliga 83
+✓ ak7/k2/d5-addsub-brak · Addition och subtrakti nytt 3: 61/61 · synliga 79
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna –  nivå 1: 120/120 · synliga 131
+✓ ak7/k2/d5-addsub-brak · Förläng båda näm nivå  nytt 1: 120/120 · synliga 131
+✓ ak7/k2/d5-addsub-brak · Förläng båda näm nivå  nytt 2: 120/120 · synliga 130
+✓ ak7/k2/d5-addsub-brak · Förläng båda näm nivå  nytt 3: 120/120 · synliga 129
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna –  nivå 2: 129/129 · synliga 140
+✓ ak7/k2/d5-addsub-brak · Förläng båda näm nivå  nytt 1: 129/129 · synliga 139
+✓ ak7/k2/d5-addsub-brak · Förläng båda näm nivå  nytt 2: 129/129 · synliga 139
+✓ ak7/k2/d5-addsub-brak · Förläng båda näm nivå  nytt 3: 125/125 · synliga 133
+✓ ak7/k2/d5-addsub-brak · Räkna med blandad form – nivå 1: 7/7 · synliga 15
+✓ ak7/k2/d5-addsub-brak · Räkna med blanda nivå  nytt 1: 10/10 · synliga 23
+✓ ak7/k2/d5-addsub-brak · Räkna med blanda nivå  nytt 2: 10/10 · synliga 24
+✓ ak7/k2/d5-addsub-brak · Räkna med blanda nivå  nytt 3: 10/10 · synliga 20
+✓ ak7/k2/d5-addsub-brak · Räkna med blandad form – nivå 2: 6/6 · synliga 12
+✓ ak7/k2/d5-addsub-brak · Räkna med blanda nivå  nytt 1: 7/7 · synliga 14
+✓ ak7/k2/d5-addsub-brak · Räkna med blanda nivå  nytt 2: 7/7 · synliga 15
+✓ ak7/k2/d5-addsub-brak · Räkna med blanda nivå  nytt 3: 7/7 · synliga 14
+✓ ak7/k2/d6-multiplikation-brak · Heltal × bråk och andel  nivå 1: 49/49 · synliga 57
+✓ ak7/k2/d6-multiplikation-brak · Heltal × bråk oc nivå  nytt 1: 42/42 · synliga 48
+✓ ak7/k2/d6-multiplikation-brak · Heltal × bråk oc nivå  nytt 2: 42/42 · synliga 48
+✓ ak7/k2/d6-multiplikation-brak · Heltal × bråk oc nivå  nytt 3: 42/42 · synliga 47
+✓ ak7/k2/d6-multiplikation-brak · Heltal × bråk och andel  nivå 2: 37/37 · synliga 43
+✓ ak7/k2/d6-multiplikation-brak · Heltal × bråk oc nivå  nytt 1: 42/42 · synliga 49
+✓ ak7/k2/d6-multiplikation-brak · Heltal × bråk oc nivå  nytt 2: 42/42 · synliga 48
+✓ ak7/k2/d6-multiplikation-brak · Heltal × bråk oc nivå  nytt 3: 42/42 · synliga 44
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 1 nivå 1: 50/50 · synliga 57
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – bl nivå  nytt 1: 35/35 · synliga 42
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – bl nivå  nytt 2: 35/35 · synliga 39
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – bl nivå  nytt 3: 35/35 · synliga 40
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 1 nivå 2: 55/55 · synliga 70
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – bl nivå  nytt 1: 35/35 · synliga 38
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – bl nivå  nytt 2: 35/35 · synliga 39
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – bl nivå  nytt 3: 35/35 · synliga 40
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad 1 nivå 1: 0/6 · synliga 37 · ej täckta 13
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad nivå  nytt 1: 0/4 · synliga 26 · ej täckta 10
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad nivå  nytt 2: 0/4 · synliga 24 · ej täckta 8
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad nivå  nytt 3: 0/4 · synliga 27 · ej täckta 11
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad 1 nivå 2: 0/4 · synliga 34 · ej täckta 10
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad nivå  nytt 1: 0/4 · synliga 32 · ej täckta 8
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad nivå  nytt 2: 0/4 · synliga 32 · ej täckta 8
+✓ ak7/k2/d6-multiplikation-brak · Stora tal – blad nivå  nytt 3: 0/4 · synliga 32 · ej täckta 8
+✓ ak7/k2/d6-multiplikation-brak · Multiplikation med bland nivå 1: 4/4 · synliga 10
+✓ ak7/k2/d6-multiplikation-brak · Multiplikation m nivå  nytt 1: 4/4 · synliga 12
+✓ ak7/k2/d6-multiplikation-brak · Multiplikation m nivå  nytt 2: 4/4 · synliga 10
+✓ ak7/k2/d6-multiplikation-brak · Multiplikation m nivå  nytt 3: 4/4 · synliga 12
+✓ ak7/k2/d6-multiplikation-brak · Multiplikation med bland nivå 2: 4/4 · synliga 12
+✓ ak7/k2/d6-multiplikation-brak · Multiplikation m nivå  nytt 1: 4/4 · synliga 10
+✓ ak7/k2/d6-multiplikation-brak · Multiplikation m nivå  nytt 2: 4/4 · synliga 10
+✓ ak7/k2/d6-multiplikation-brak · Multiplikation m nivå  nytt 3: 4/4 · synliga 12
+✓ ak7/k2/d7-division-brak · Division med bråk: 48/48 · synliga 90
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html · Per styck och per gång: 14/14 · synliga 14
+? ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html · Per styck och per gång: ONÅBAR (ingen flik/nav visar bladet)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html · Fortsätta talföljder: 66/66 · synliga 66
+? ak7/k3/d2-monster-nyformat/uppgift.html · Fortsätta talföljder: ONÅBAR (ingen flik/nav visar bladet)
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html · Upprepad addition: 21/21 · synliga 21
+? ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html · Upprepad addition: ONÅBAR (ingen flik/nav visar bladet)
+✓ ak7/k3/d7-pluggtillprov · plugg: 1Prioriteringsregeln›: 24/24 · synliga 24
+✓ ak7/k3/d7-pluggtillprov · plugg: 2Negativa tal›: 18/18 · synliga 18
+✓ ak7/k3/d7-pluggtillprov · plugg: 3Multiplikation och d: 14/14 · synliga 14
+✓ ak7/k4/d1-procent/uppgift.html · Procent och byta form: 57/57 · synliga 57
+? ak7/k4/d1-procent/uppgift.html · Procent och byta form: ONÅBAR (ingen flik/nav visar bladet)
+✓ ak7/k4/d2-problemlosning/uppgift.html · Problemlösning: 12/12 · synliga 12
+✓ ak7/k4/d3-pluggtillprov/uppgift.html · Plugg Procent och byta form: 56/56 · synliga 56
+? ak7/k4/d3-pluggtillprov/uppgift.html · Plugg Procent och byta form: ONÅBAR (ingen flik/nav visar bladet)
+✓ ak8/k2/d1-algebraiska-uttryck · Tolka uttryck – blad 1: 8/8 · synliga 8
+✓ ak8/k2/d1-algebraiska-uttryck · Tolka uttryck – blad 1 nytt 1: 8/8 · synliga 8
+✓ ak8/k2/d1-algebraiska-uttryck · Tolka uttryck – blad 1 nytt 2: 8/8 · synliga 8
+✓ ak8/k2/d1-algebraiska-uttryck · Tolka uttryck – blad 1 nytt 3: 8/8 · synliga 8
+✓ ak8/k2/d1-algebraiska-uttryck · Tolka uttryck – blad 2: 5/5 · synliga 5
+✓ ak8/k2/d1-algebraiska-uttryck · Tolka uttryck – blad 2 nytt 1: 5/5 · synliga 5
+✓ ak8/k2/d1-algebraiska-uttryck · Tolka uttryck – blad 2 nytt 2: 5/5 · synliga 5
+✓ ak8/k2/d1-algebraiska-uttryck · Tolka uttryck – blad 2 nytt 3: 5/5 · synliga 5
+✓ ak8/k2/d1-algebraiska-uttryck · Skriva uttryck – blad 1: 8/8 · synliga 8
+✓ ak8/k2/d1-algebraiska-uttryck · Skriva uttryck – blad  nytt 1: 8/8 · synliga 8
+✓ ak8/k2/d1-algebraiska-uttryck · Skriva uttryck – blad  nytt 2: 8/8 · synliga 8
+✓ ak8/k2/d1-algebraiska-uttryck · Skriva uttryck – blad  nytt 3: 8/8 · synliga 8
+✓ ak8/k2/d1-algebraiska-uttryck · Skriva uttryck – blad 2: 9/9 · synliga 9
+✓ ak8/k2/d1-algebraiska-uttryck · Skriva uttryck – blad  nytt 1: 9/9 · synliga 9
+✓ ak8/k2/d1-algebraiska-uttryck · Skriva uttryck – blad  nytt 2: 9/9 · synliga 9
+✓ ak8/k2/d1-algebraiska-uttryck · Skriva uttryck – blad  nytt 3: 9/9 · synliga 9
+✓ ak8/k2/d1-algebraiska-uttryck · Skriva uttryck – blad 3: 10/10 · synliga 10
+✓ ak8/k2/d1-algebraiska-uttryck · Skriva uttryck – blad  nytt 1: 10/10 · synliga 10
+✓ ak8/k2/d1-algebraiska-uttryck · Skriva uttryck – blad  nytt 2: 10/10 · synliga 10
+✓ ak8/k2/d1-algebraiska-uttryck · Skriva uttryck – blad  nytt 3: 10/10 · synliga 10
+✓ ak8/k2/d1-algebraiska-uttryck · Beräkna med uttryck – blad 1: 18/18 · synliga 18
+✓ ak8/k2/d1-algebraiska-uttryck · Beräkna med uttryck –  nytt 1: 18/18 · synliga 18
+✓ ak8/k2/d1-algebraiska-uttryck · Beräkna med uttryck –  nytt 2: 18/18 · synliga 18
+✓ ak8/k2/d1-algebraiska-uttryck · Beräkna med uttryck –  nytt 3: 18/18 · synliga 18
+✓ ak8/k2/d1-algebraiska-uttryck · Beräkna med uttryck – blad 2: 16/16 · synliga 16
+✓ ak8/k2/d1-algebraiska-uttryck · Beräkna med uttryck –  nytt 1: 16/16 · synliga 16
+✓ ak8/k2/d1-algebraiska-uttryck · Beräkna med uttryck –  nytt 2: 16/16 · synliga 16
+✓ ak8/k2/d1-algebraiska-uttryck · Beräkna med uttryck –  nytt 3: 16/16 · synliga 16
+✓ ak8/k2/d1-algebraiska-uttryck · Förenkla uttryck – blad 1: 13/13 · synliga 13
+✓ ak8/k2/d1-algebraiska-uttryck · Förenkla uttryck – bla nytt 1: 13/13 · synliga 13
+✓ ak8/k2/d1-algebraiska-uttryck · Förenkla uttryck – bla nytt 2: 13/13 · synliga 13
+✓ ak8/k2/d1-algebraiska-uttryck · Förenkla uttryck – bla nytt 3: 13/13 · synliga 13
+✓ ak8/k2/d1-algebraiska-uttryck · Förenkla uttryck – blad 2: 14/14 · synliga 14
+✓ ak8/k2/d1-algebraiska-uttryck · Förenkla uttryck – bla nytt 1: 14/14 · synliga 14
+✓ ak8/k2/d1-algebraiska-uttryck · Förenkla uttryck – bla nytt 2: 14/14 · synliga 14
+✓ ak8/k2/d1-algebraiska-uttryck · Förenkla uttryck – bla nytt 3: 14/14 · synliga 14
+✓ ak8/k2/d1-algebraiska-uttryck · Förenkla uttryck – blad 3: 18/18 · synliga 19
+✓ ak8/k2/d1-algebraiska-uttryck · Förenkla uttryck – bla nytt 1: 18/18 · synliga 19
+✓ ak8/k2/d1-algebraiska-uttryck · Förenkla uttryck – bla nytt 2: 18/18 · synliga 19
+✓ ak8/k2/d1-algebraiska-uttryck · Förenkla uttryck – bla nytt 3: 18/18 · synliga 19
+✓ ak8/k2/d3-parentes · Uttryck med minus eller plus: 67/67 · synliga 67
+✓ ak8/k2/d3-parentes · Uttryck med minus eller plus: 52/54 · synliga 54 · ej täckta 2
+✓ ak8/k2/d3-parentes · Uttryck med minus eller plus: 30/30 · synliga 30
+✓ ak8/k2/d3-parentes · Multiplikation med parentes : 28/28 · synliga 28
+✓ ak8/k2/d3-parentes · Multiplikation med parentes : 27/27 · synliga 27
+✓ ak8/k2/d3-parentes · Multiplikation med parentes : 44/44 · synliga 44
+✓ ak8/k2/d3-parentes · Multiplikation med parentes : 28/28 · synliga 28
+✓ ak8/k3/d2-repetition/uppgift.html · Repetition från åk 7: 100/100 · synliga 100
+? ak8/k3/d2-repetition/uppgift.html · Repetition från åk 7: ONÅBAR (ingen flik/nav visar bladet)
+✗ ak8/k3/d3-miniraknare/uppgift.html · Andel, del och hela med mini: 12/74 · synliga 12
+     NÄMNAREN 74 > synliga svarsenheter 12 (rutor 0 + grids 12 + knapprader 0 + val 0 + uppställningar 0 + formkedjor 0 + teckenrutor 0)
+     DOLDA i visat blad: rutor 71, grids 0
+     allt fyllt ur data men 12 av 74
+? ak8/k3/d3-miniraknare/uppgift.html · Andel, del och hela med mini: ONÅBAR (ingen flik/nav visar bladet)
+✓ ak7/k3/repetition-taluppfattning · prov: 58/58 · synliga 64 · 20 uppgifter (rättas vid avslut)
+
+V14 — mätpunkter per sida
+  ✗ 1 NY röd: sida i listan gav NOLL mätpunkter, utan skäl och utan etikett:
+      ak7/k3/d5-problemlosning-nyformat/uppgift.html
+      En oavsiktlig nolla är ett fynd att utreda — skriv inte bort den som skäl.
+      undantagen: ak7/k1/d1-positionssystem/index.html — inga uppgifter på momentsidan
+      undantagen: ak7/k1/d2-fyraraknesatt/index.html — inga uppgifter på momentsidan
+      undantagen: ak7/k1/d3-negativa-tal/index.html — inga uppgifter på momentsidan
+      undantagen: ak7/k1/d4-brak-decimal/index.html — inga uppgifter på momentsidan
+      undantagen: ak7/k1/d5-tiopotenser/index.html — inga uppgifter på momentsidan
+      undantagen: ak7/k1/d6-multiplikation/index.html — inga uppgifter på momentsidan
+      undantagen: ak7/k1/d7-division/index.html — inga uppgifter på momentsidan
+      undantagen: ak7/k1/d8-avrundning/index.html — inga uppgifter på momentsidan
+      undantagen: ak7/k3/d1-algebraiska-uttryck-nyformat/index.html — inga uppgifter på momentsidan
+      undantagen: ak7/k3/d2-monster-nyformat/index.html — inga uppgifter på momentsidan
+      undantagen: ak7/k3/d3-forenkla-uttryck-nyformat/index.html — inga uppgifter på momentsidan
+      undantagen: ak7/k3/d4-ekvationer/index.html — fri kedja: antalet rader är elevens val, så nämnaren "synliga svarsenheter" är rörlig med flit
+      undantagen: ak7/k3/d5-problemlosning-nyformat/index.html — inga uppgifter på momentsidan
+      undantagen: ak7/k4/andelen/index.html — inga uppgifter på momentsidan
+      undantagen: ak7/k4/d2-problemlosning/index.html — inga uppgifter på momentsidan
+      undantagen: ak7/k4/d3-pluggtillprov/index.html — inga uppgifter på momentsidan
+      undantagen: ak7/k4/delen/index.html — inga uppgifter på momentsidan
+      undantagen: ak7/k4/det-hela/index.html — inga uppgifter på momentsidan
+      undantagen: ak7/k4/grunder/index.html — inga uppgifter på momentsidan
+      undantagen: ak8/k2/d5-ekvationer-steg1/index.html — fri kedja: antalet rader är elevens val, så nämnaren "synliga svarsenheter" är rörlig med flit
+      undantagen: ak8/k3/d1-grundlaggande/index.html — inga uppgifter på momentsidan
+      undantagen: ak8/k3/d2-repetition/index.html — inga uppgifter på momentsidan
+      undantagen: ak8/k3/d3-miniraknare/index.html — inga uppgifter på momentsidan
+  ✓ V11: alla 400 anmälda mätvärden blev verkliga värden
+
+✗ NÄMNARE-GRIND RÖD (5) · 215 blad mätta

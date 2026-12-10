@@ -1,0 +1,46 @@
+BRYTNING-GRIND — K-D strukturerad brytning · K-E korta rutor som växer · K-F strecket mellan huvuduppgifter
+
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=1A @1366x768 · Avrundning: 16 rader, 4 uppgifter, 12 rutor, 16 bokstäver, 12=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=1A @1366x768 · Avrundning: 16 rader, 4 uppgifter, 12 rutor, 16 bokstäver, 12=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=1A @1536x864 · Avrundning: 16 rader, 4 uppgifter, 12 rutor, 16 bokstäver, 12=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=1A @1536x864 · Avrundning: 16 rader, 4 uppgifter, 12 rutor, 16 bokstäver, 12=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=2A @1366x768 · Avrundning: 36 rader, 5 uppgifter, 55 rutor, 31 bokstäver, 31=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=2A @1366x768 · Avrundning: 36 rader, 5 uppgifter, 55 rutor, 31 bokstäver, 31=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=2A @1536x864 · Avrundning: 36 rader, 5 uppgifter, 55 rutor, 31 bokstäver, 31=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=2A @1536x864 · Avrundning: 36 rader, 5 uppgifter, 55 rutor, 31 bokstäver, 31=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=3A @1366x768 · Avrundning: 5 rader, 5 uppgifter, 5 rutor, 0 bokstäver, 5=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=3A @1366x768 · Avrundning: 5 rader, 5 uppgifter, 5 rutor, 0 bokstäver, 5=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=3A @1536x864 · Avrundning: 5 rader, 5 uppgifter, 5 rutor, 0 bokstäver, 5=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=3A @1536x864 · Avrundning: 5 rader, 5 uppgifter, 5 rutor, 0 bokstäver, 5=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=4A @1366x768 · Avrundning: 4 rader, 4 uppgifter, 3 rutor, 2 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=4A @1366x768 · Avrundning: 4 rader, 4 uppgifter, 3 rutor, 2 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=4A @1536x864 · Avrundning: 4 rader, 4 uppgifter, 3 rutor, 2 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=4A @1536x864 · Avrundning: 4 rader, 4 uppgifter, 3 rutor, 2 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1A @1366x768 · Överslagsräkning: 12 rader, 4 uppgifter, 20 rutor, 12 bokstäver, 10=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1A @1366x768 · Överslagsräkning: 12 rader, 4 uppgifter, 20 rutor, 12 bokstäver, 10=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1A @1536x864 · Överslagsräkning: 12 rader, 4 uppgifter, 20 rutor, 12 bokstäver, 10=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1A @1536x864 · Överslagsräkning: 12 rader, 4 uppgifter, 20 rutor, 12 bokstäver, 10=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=2A @1366x768 · Överslagsräkning: 7 rader, 4 uppgifter, 6 rutor, 6 bokstäver, 3=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=2A @1366x768 · Överslagsräkning: 7 rader, 4 uppgifter, 6 rutor, 6 bokstäver, 3=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=2A @1536x864 · Överslagsräkning: 7 rader, 4 uppgifter, 6 rutor, 6 bokstäver, 3=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=2A @1536x864 · Överslagsräkning: 7 rader, 4 uppgifter, 6 rutor, 6 bokstäver, 3=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=3A @1366x768 · Överslagsräkning: 5 rader, 5 uppgifter, 8 rutor, 0 bokstäver, 4=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=3A @1366x768 · Överslagsräkning: 5 rader, 5 uppgifter, 8 rutor, 0 bokstäver, 4=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=3A @1536x864 · Överslagsräkning: 5 rader, 5 uppgifter, 8 rutor, 0 bokstäver, 4=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=3A @1536x864 · Överslagsräkning: 5 rader, 5 uppgifter, 8 rutor, 0 bokstäver, 4=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=4A @1366x768 · Överslagsräkning: 5 rader, 5 uppgifter, 2 rutor, 0 bokstäver, 1=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=4A @1366x768 · Överslagsräkning: 5 rader, 5 uppgifter, 2 rutor, 0 bokstäver, 1=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=4A @1536x864 · Överslagsräkning: 5 rader, 5 uppgifter, 2 rutor, 0 bokstäver, 1=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=4A @1536x864 · Överslagsräkning: 5 rader, 5 uppgifter, 2 rutor, 0 bokstäver, 1=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?test=avrundning-test1 @1366x768 · Avrundning, Test 1: 9 rader, 7 uppgifter, 8 rutor, 5 bokstäver, 6=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?test=avrundning-test1 @1536x864 · Avrundning, Test 1: 9 rader, 7 uppgifter, 8 rutor, 5 bokstäver, 6=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?test=overslag-test1 @1366x768 · Överslagsräkning, Test 1: 7 rader, 7 uppgifter, 10 rutor, 0 bokstäver, 5=/0 fria svar
+✓ ak7/k1/d8-avrundning/uppgift.html?test=overslag-test1 @1536x864 · Överslagsräkning, Test 1: 7 rader, 7 uppgifter, 10 rutor, 0 bokstäver, 5=/0 fria svar
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt (2 undantagna med prövat skäl)
+      undantagen: ak7/k1/d8-avrundning/index.html @1366x768 — inga uppgifter på momentsidan
+      undantagen: ak7/k1/d8-avrundning/index.html @1536x864 — inga uppgifter på momentsidan
+  ✓ V11: alla 216 anmälda mätvärden blev verkliga värden
+
+✓ BRYTNING-GRIND GRÖN · 36 blad, 392 rader, 172 uppgifter, 480 rutor

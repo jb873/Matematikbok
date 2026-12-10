@@ -2503,14 +2503,23 @@ function bladHTML(blad){
         html += '</div>';
       } else if(rad.typ === 'overslag'){
         // [Vänster] (≈ eller =) [mellanled-input] = [svar-input]
+        /* FRÅGA OCH ENHET (TILLÄGG, Joachim 2026-12-10, k1 d8 — svar på frågan före order 3): rad.fraga står på
+           bokstavens rad och raden hel under, som formkedjans fråga ("Elin köper tre varor … Avrunda varje pris till
+           tiotal." och sedan "48,90 + 31,50 + 19,95 ≈ ▢ = ▢ kr"); rad.enhet står efter svarsrutan, i samma omslutning
+           (K-K). data-visa = facits FÖRSTA led, som facitraden visar när ledet är fel: mellan kan vara en lista med
+           båda ordningarna ("400 + 500|500 + 400"). Utan fraga och enhet ritas raden som förut. */
         var mellanTecken = rad.tecken || '=';
-        html += '<span class="ovn-text ovn-num">' + rad.vansterText + '</span>';
-        html += '<span class="ovn-text" style="margin:0 2px;">' + mellanTecken + '</span>';
-        html += '<input class="ovn-in bred" data-mellan="' + rad.mellan
-          + '" inputmode="text" autocomplete="off">';
-        html += '<span class="ovn-text">=</span>';
-        html += '<input class="ovn-in" data-svar="' + rad.svar
-          + '" inputmode="decimal" autocomplete="off">';
+        var _ov = '<span class="ovn-text ovn-num">' + rad.vansterText + '</span>'
+          + '<span class="ovn-text" style="margin:0 2px;">' + mellanTecken + '</span>'
+          + '<input class="ovn-in bred" data-mellan="' + rad.mellan + '" data-visa="' + String(rad.mellan).split('|')[0]
+          + '" inputmode="text" autocomplete="off">'
+          + '<span class="ovn-text">=</span>';
+        var _ovSvar = '<input class="ovn-in" data-svar="' + rad.svar + '" inputmode="decimal" autocomplete="off">';
+        _ov += rad.enhet ? '<span class="ovn-enhetsruta">' + _ovSvar + '<span class="ovn-text"> ' + rad.enhet + '</span></span>' : _ovSvar;
+        if(rad.fraga){
+          html = fragaPaRaden(html, bokstav, matteUt(rad.fraga));
+          html += '<div class="ovn-formkedja" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">' + _ov + '</div>';
+        } else html += _ov;
       } else if(rad.typ === 'prio'){
         // Lodrät uppställning: uppgiftsrad överst, sedan steg-rad(er) med
         // [vänsterled-ruta] = [svar-ruta]. Vänsterledet rättas på värde, svaret exakt.
@@ -3315,7 +3324,7 @@ function bygg_blad(rotEl, blad){
         else if(inp.dataset.uttryck !== undefined) facit = inp.dataset.visa;
         else if(inp.dataset.form !== undefined) facit = inp.dataset.visa;
         else if(inp.dataset.text !== undefined) facit = inp.dataset.visa;
-        else if(inp.dataset.mellan) facit = inp.dataset.mellan;
+        else if(inp.dataset.mellan) facit = inp.dataset.visa || inp.dataset.mellan;   // överslagsraden: facits första led
         else if(inp.dataset.enhet) facit = inp.dataset.enhet;
         else if(inp.dataset.term !== undefined) facit = 'summan ska bli ' + inp.dataset.term.replace('.', ',');
         else if(inp.dataset.tvatal !== undefined) facit = inp.dataset.tvatal.split(',').join(' och ');

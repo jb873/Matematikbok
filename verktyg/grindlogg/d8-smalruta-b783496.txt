@@ -1,0 +1,24 @@
+SMALRUTE-SVEP — måttet ska vara ett golv, inte ett tak · mätt vid 1366x768 och 1536x864
+
+✓ bred                     växer        css 160 px · tom 160 px · 19 provade
+     1366x768: "400 + 500" 160 -> 160 px (css 160)
+     1536x864: "1200 + 700" 160 -> 160 px (css 160)
+     1366x768: "1800 + 3200 + 900" 160 -> 172 px (css 160)
+✓ enhet                    ryms         css  90 px · tom  90 px · 6 provade
+     1366x768: "1234" 90 -> 90 px (css 90)
+     1536x864: "1234" 90 -> 90 px (css 90)
+     1366x768: "1234" 90 -> 90 px (css 90)
+✓ lucka                    ryms         css  80 px · tom  80 px · 8 provade
+     1366x768: "1234" 80 -> 80 px (css 80)
+     1536x864: "1234" 80 -> 80 px (css 80)
+     1366x768: "1234" 80 -> 80 px (css 80)
+✓ ovn-in                   växer        css  90 px · tom  90 px · 261 provade
+     1366x768: "1234" 90 -> 90 px (css 90)
+     1536x864: "1234" 90 -> 90 px (css 90)
+     1366x768: "1234" 90 -> 90 px (css 90)
+✓ ovn-lastalsvar           ryms         css  90 px · tom  90 px · 6 provade
+     1366x768: "1234" 90 -> 90 px (css 90)
+     1536x864: "1234" 90 -> 90 px (css 90)
+     1366x768: "1234" 90 -> 90 px (css 90)
+
+✓ SMALRUTE-SVEP GRÖNT · 5 ruttyper på 11 sidor

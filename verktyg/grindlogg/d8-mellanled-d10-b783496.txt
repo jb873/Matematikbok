@@ -1,0 +1,22 @@
+MELLANLED-GRIND — en uppgift som begär mellanled måste ha plats för det
+
+✓ ak7/k1/d10-pluggtillprov · 4. Metoder i de fyra räkne · "2. Beräkna med talsorterna var för sig" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 4. Metoder i de fyra räkne · "6. Beräkna med talsorterna var för sig" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 7. Prioriteringsregeln · "1. Beräkna" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 7. Prioriteringsregeln · "2. Beräkna" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 7. Prioriteringsregeln · "3. Beräkna" [data:kravt] 2 rader, alla med plats · genvägen stängd (2 provade)
+✓ ak7/k1/d10-pluggtillprov · 13. Överslagsräkning · "1. Beräkna med överslagsräkning" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 13. Överslagsräkning · "2. Beräkna med överslagsräkning" [data:kravt] 2 rader, alla med plats · genvägen stängd (2 provade)
+✓ ak7/k1/d10-pluggtillprov · 13. Överslagsräkning · "3. Beräkna med överslagsräkning" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 13. Överslagsräkning · "4. Beräkna med överslagsräkning" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 13. Överslagsräkning · "5. Beräkna med överslagsräkning" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 13. Överslagsräkning · "6. Beräkna med överslagsräkning" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 13. Överslagsräkning · "7. Beräkna med överslagsräkning" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 13. Överslagsräkning · "8. Beräkna med överslagsräkning" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+
+LEGACY-VOKABULÄR (2 poster — mål: noll)
+  ✓ "talsorterna var för sig" — alla sådana grupper bär nu flaggan; posten kan tas bort
+  ✓ "dubbla och halvera" — alla sådana grupper bär nu flaggan; posten kan tas bort
+
+13 grupper med mellanledskrav i DATAN · ingen drift
+✓ MELLANLED-GRIND GRÖN

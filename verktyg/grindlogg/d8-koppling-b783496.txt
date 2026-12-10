@@ -1,0 +1,31 @@
+── BAKÅT: mastery-nycklar → taxonomi ──
+  ✓ alla loggnycklar motsvarar noder i taxonomin.
+
+── FRAMÅT: generator → öva/drill-koppling (åk7 k1) ──
+  ✓ alla 68 generatorer kopplade (88 noder drill-täckta, 14 blad-deklarerade).
+
+── DEEPLINK: färdighetskort → drill-renderare ──
+  ✗ surfade kort UTAN drill-renderare (öppnar startsida/översikt i st f drillen):
+      alg-forenkla-parentes:problem  — visning.formagaKey «problemlosning» ≠ id-suffix «problem» (autogenererat fält som ljuger)
+  ⓘ renderare utan surfad k1/k2-nod (ej fatal — kan vara ak8/ak9/provbyggar-only): gp-rakna, pot-addsub, pot-begrepp, pot-multdiv, tio-rakna
+
+── OSYNLIG: lövnod med drill-renderare men visning:null (byggt men inte nåbart) ──
+  ✓ ingen byggd drill saknar visning (8 pickers/aggregat undantagna).
+  ⓘ undantag: add-metoder:metod (picker "Välj metod")
+  ⓘ undantag: sub-metoder:metod (picker "Välj metod")
+  ⓘ undantag: mult-begrepp:metod (dubblett av primtal:metod (faktorträd, listad i d1))
+  ⓘ undantag: mult-metoder:metod (picker "Välj metod")
+  ⓘ undantag: mult-rakna:rakna (aggregat "Blandade beräkningar" (pow10/stora/sma listas var för sig))
+  ⓘ undantag: div-metoder:metod (picker "Välj metod")
+  ⓘ undantag: div-rakna:rakna (aggregat "Blandade beräkningar")
+  ⓘ undantag: prio-lagar:rakna (picker "Räknelagar" (lagarna listas var för sig))
+
+── NIVÅTAK: drillens tak = nodens band · nodens nyckel loggas ──
+  ✓ alla 8 band-noder: drillens tak = bandets nivåantal.
+  ✗ avr-overslag:rakna: NEJ (ingen getTutorScore) — renderAvrOverslag
+  ✓ visning.niva = 1 ⇔ drillen saknar klättring (17 en-nivå-noder deklarerade).
+  ⓘ statiskt oavgjorda (dispatch på argument / nyckel via variabel): 31 — se node verktyg/nivatak-svep.js
+  ⓘ deklarerade platser utan drill (visning.kommer): 24 — k3 alg-talfoljd:resonera, k3 alg-differens:resonera, k3 alg-monster-uttryck:kommunikation, k3 alg-monster-rakna:rakna, k3 alg-samla-faktor:rakna, k3 alg-forenkla-parentes:resonera, k3 alg-forenkla-parentes:rakna, k3 alg-forenkla-parentes:begrepp, k3 alg-forenkla-parentes:problemlosning, k3 alg-multiplicera-parentes:rakna, k3 alg-multiplicera-tva-parenteser:rakna, k3 alg-ekv-ensidig:rakna, k3 alg-ekv-badaled:rakna, k3 alg-ekv-namnare:rakna, k3 alg-prob-instruktion:problem, k3 alg-prob-delar:problem, k3 alg-prob-foljd:problem, k3 alg-prob-likhet:problem, k3 alg-prob-vinklar:problem, k3 alg-prob-omkrets:problem, k3 alg-prob-area:problem, k3 alg-prob-procent:problem, k3 alg-prob-forhallande:problem, k3 alg-prob-system:problem
+
+────────────────────────────────────────
+Kopplings-låset: 2 brott.

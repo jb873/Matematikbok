@@ -1,0 +1,26 @@
+UPPGIFT-GRIND — K-A bokstav · K-A egen rad · K-B beräkna-kedjan · K-C två rutor
+
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=1A (8 uppgifter)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=1B (8 uppgifter)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=2A (10 uppgifter)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=2B (10 uppgifter)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=3A (10 uppgifter)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=3B (10 uppgifter)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=4A (8 uppgifter)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=4B (8 uppgifter)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1A (8 uppgifter)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1B (8 uppgifter)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=2A (8 uppgifter)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=2B (8 uppgifter)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=3A (10 uppgifter)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=3B (10 uppgifter)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=4A (10 uppgifter)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=4B (10 uppgifter)
+✓ ak7/k1/d8-avrundning/uppgift.html?test=avrundning-test1 (7 uppgifter)
+✓ ak7/k1/d8-avrundning/uppgift.html?test=overslag-test1 (7 uppgifter)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 2 anmälda mätvärden blev verkliga värden
+
+✓ UPPGIFT-GRIND GRÖN · 19 sidor, 158 uppgifter
