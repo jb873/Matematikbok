@@ -297,6 +297,55 @@ och hur det backas.
   moment …", platshållaren "Träna på detta i dagens uppgift →"). Ingen ny text i natt. Backa: inget; en egen text per
   prov behöver ett beslut.
 
+**Del 4, bråk i fria rutan (format A)**
+- [ ] **N21. Svaret sparas som text med bråken inom hakparentes** (`[3/4]`, blandad form `2[1/3]`, k2 d7:s bråk
+  `[([3/4])/([1/2])]`), och sidan bygger de staplade bråken igen ur texten. Skäl: bladens bråkruta bär uttrycket som
+  "21/3" för 2 1/3, och det går inte att skilja från 21/3; provets svar sparas mellan besöken. Bladens kod är orörd.
+  Backa: `serialisera`/`sattSvar` i `repprov-bok.js` och `brakText` i kärnan.
+- [ ] **N22. Formerna:** enklaste form och blandad form godtar ett heltal när värdet är helt; bråkform godtar likvärdiga
+  bråk (15/20 för 3/4); decimalform godtar ett heltal; tal godtar heltal och decimaltal men inte ett bråk. Skäl:
+  innehållsfilens definitioner (enklaste form: täljare och nämnare utan gemensam faktor; blandad form: bråkdelen mindre
+  än 1 och i enklaste form). Backa: tabellen `FORMER` i `repprov-karna.js`.
+- [ ] **N23. Beskedet "Skriv svaret i <form>" visas efter avslut, under rutan**, bara när formen är delens enda fel;
+  för formen tal: "Skriv svaret som ett tal" ("i tal" är inte svenska). Skäl: provet rättas först vid avslut och har
+  inga besked per ruta i övrigt. Beskedet visar alltså att värdet var rätt. Backa: `rp-besked` i `ritaRutor`.
+- [ ] **N24. Handskrivet 3/4 och 2 1/3 och "av" som gånger gäller bara bråkprov** (`brak: true` på provet), så att
+  Taluppfattnings tal med mellanrum (1 000) läses som förut. I ett bråkprov är också ett handskrivet / ett bråkstreck,
+  inte ett räknetecken: "28/4 · 3" har ett räknetecken (skriv 28 : 4 · 3 för två). Ett staplat bråk är alltid ett
+  bråk, också i Taluppfattning (bråkknappen fanns redan där). Backa: flaggan `brak`.
+- [ ] **N25. Chrome i bakgrunden uppdaterades i natt (158.0.8127.108 väntar på omstart), och headless-Chrome slutade
+  svara runt 23.19.** Proberna och grindarna efter det kördes med Edge (`CHROME=…/msedge.exe`, samma Chromium;
+  `verktyg/cdp-kor.js` läser `CHROME`). Inget i repot är ändrat för det. Backa: starta om Chrome, så kör grindarna som
+  förut.
+- [ ] **Om mätningen av del 4 (ingen åtgärd):** del 4 och del 5 delar kärnan, bokens fil, grinden och sidproben, så
+  del 5:s stöd i dem (delade noder och STORE-REGELN, N27, kvoten som staplat bråk, `visa`) följer med i del 4:s commit;
+  det är verkningslöst utan bråkdata. Del 4:s webbläsargrindar (natt4-*) kördes medan del 5 byggdes i samma träd;
+  repprov-grinden och Taluppfattnings rök kördes om på del 4:s slutliga träd (natt4-repprov-slut, natt4-rok-tal-slut).
+  Elevtext-loggen (3072 nya) räknar redan Bråk-texterna. Del 5:s filer (datan, bilderna, sidans skript) kom i del 5.
+
+**Del 5, Terminsprov Bråk (fyra böcker i A och B)**
+- [ ] **N26. Två löv i en tagg:** uppgiften loggar på det första lövet (‹brak-forlanga, bd-forlang› → brak-forlanga).
+  Med ‹brak-add, brak-sub› och bokstavsdelar loggar varje del på lövet för sitt tecken (+ → brak-add, − → brak-sub).
+  Skäl: provet loggar ett försök per uppgift och löv, och de andra paren (tillbrak/hundra, lika/riktmark, mgn/likformig,
+  div-bb/div-inv) går inte att skilja säkert per del. Backa: generatorn (`uppgiftAv` i genbrak.py) och datafilerna.
+- [ ] **N27. Metodled i bråkprov:** ett led före slutsvaret räknas också utan räknetecken, om det varken är frågan eller
+  slutsvaret (5/12 + 1/12 = 6/12 = 1/2). Skäl: facit i bok 2 uppgift 2 och bok 3 uppgift 1 har sådana kedjor, och med
+  bråkstrecket oräknat hade facit självt underkänts. "5/12 + 1/12 = 1/2" och "1/2 = 1/2" är fortfarande fel. Backa:
+  `harMetodled` i `repprov-karna.js`.
+- [ ] **N28. bd-forlang:rakna står inte i bok 1:s moment** "Förlänga och förkorta": lövet finns bara i K1 och är inte
+  en av K2:s delade noder (delatMed har bd-vaxla, bd-tillbrak, bd-hundra). Uppgift 5 loggar på brak-forlanga. Backa:
+  lägg till noden i K2:s delatMed (ett taxonomibeslut), och generera om.
+- [ ] **N29. "Svara i … form." står efter rutan** (delens `enhet`, som enheten i Taluppfattning), och frågan står utan
+  den. Backa: generatorn.
+- [ ] **N30. Kvoten "(4/5) / 7" ritas som k2 d7:s staplade bråk** med visningens markup (`.ovn-kbrak-visa`, som i åttans
+  d8), i `repprov-bok.js` (`kvotFraga`), bara i bråkprov. Backa: `kvotFraga`.
+- [ ] **N31. "Vilket …"-frågorna (bok 1 uppgift 8, bok 3 uppgift 9) och lästalen har rutan utan =** ("4/7 = 7/4" hade
+  varit fel matematik). Backa: generatorn (`likhetAv`).
+- [ ] **ÖPPEN FRÅGA (inget beslut): bok 1 uppgift 10, tallinjen.** Uppgiften säger "Svara i bråkform eller blandad form",
+  men facit binder formen per pil (A enklaste form, B och C blandad form). Provet rättar efter facit, så 5/4 för B är
+  fel med beskedet "Skriv svaret i blandad form". Vill du att B och C godtar båda formerna, ändra facits form (t.ex.
+  `form: bråkform eller blandad form`, en ny form) eller uppgiftens text.
+
 ## Kapitel 1 åk 7 i nytt format (Joachim 2026-12-06)
 
 - [x] **Steg 1, förslaget `doc/k1-migrering-forslag.md`: besluten B1–B6 tagna (Joachim 2026-12-06)**, inskrivna i

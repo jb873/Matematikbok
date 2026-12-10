@@ -53,10 +53,13 @@ function probe(lage){
     return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none'; }
   function komma(x, dec){ return (dec != null ? Number(x).toFixed(dec) : String(x)).replace('.', ','); }
   function facit(d){
+    // visa: facit som innehållsfilen skriver det (bråkprovet: 3 2/5, 29/9; ordningens bråk), nattorder del 5
+    if(d.ordning && Array.isArray(d.visa)) return d.visa.slice();
     if(d.luckor || d.ordning) return (d.luckor || d.ordning).map(function(x){ return komma(x); });
     if(d.mellanled || d.metodled || d.overslag) return d.led || null;
     if(d.intervall) return komma((d.intervall[0] + d.intervall[1]) / 2);
     if(d.mellan) return komma(Math.round(((d.mellan[0] + d.mellan[1]) / 2) * 1e9) / 1e9);
+    if(d.visa != null) return String(d.visa);
     if(d.svar != null) return komma([].concat(d.svar)[0], d.decimaler);
     return null;
   }
@@ -65,6 +68,7 @@ function probe(lage){
     if(d.mellanled || d.metodled) return komma([].concat(d.svar)[0] + 7);
     if(d.intervall) return komma(d.intervall[1] + 7);   // utanför intervallet (mitten + 7 kan ligga inom)
     if(d.mellan) return komma(d.mellan[1] + 7);
+    if(d.svar != null) return komma([].concat(d.svar)[0] + 7, d.decimaler);
     var f = facit(d); return f == null ? null : komma(Number(f.replace(',', '.')) + 7, d.decimaler);
   }
   function primtal(n){ if(n < 2) return false; for(var p = 2; p * p <= n; p++) if(n % p === 0) return false; return true; }

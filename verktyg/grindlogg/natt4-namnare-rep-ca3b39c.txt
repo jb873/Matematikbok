@@ -1,0 +1,9 @@
+NÄMNARE-GRIND — nämnaren = synliga svarsenheter · inga dolda · rätt ifyllt = full pott
+
+✓ ak7/k3/repetition-taluppfattning · prov: 58/58 · synliga 64 · 20 uppgifter (rättas vid avslut)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 2 anmälda mätvärden blev verkliga värden
+
+✓ NÄMNARE-GRIND GRÖN · 1 blad mätta

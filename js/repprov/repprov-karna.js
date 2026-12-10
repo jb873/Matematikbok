@@ -42,6 +42,9 @@
      { …, lov: '<löv>' }               delens eget löv (Mult/div: a–d multiplikation, e–h division). Delen loggar där;
                                        ett försök per löv och uppgift. Uppgiftens alla löv står i samma moment.
      likhet: false                     rutan står efter frågan, utan =; tecken: '≈' i stället för =
+     { …, form: '<form>' }             SVARSFORMEN (Joachim 2026-12-10, nattorder del 4): enklaste form, blandad form,
+                                       bråkform, decimalform eller tal. Rätt värde i fel form är fel (formBesked).
+   BRÅK I RUTAN (nattorder del 4): brak: true på provet gör det till ett bråkprov (se BRÅK I RUTAN nedan).
    Uppgiften kan ha moment: '<namn>' (Joachim 2026-12-10, nattorder del 3): uppgiften står i det momentet. Behövs
    när samma löv står i flera av provets moment (terminsprovets böcker: momenttabellen i innehållsfilen).
    poang per del, standard 1.
@@ -64,7 +67,10 @@ function registrera(def){
   def.sparrTimmar = def.sparrTimmar == null ? 24 : def.sparrTimmar;
   def.miniraknare = !!def.miniraknare;
   (def.uppgifter || []).forEach(function(u){
-    (u.delar || []).forEach(function(d, i){ d.nyckel = u.nr + '-' + i; d.bokstav = u.delar.length > 1 && !u.utanBokstav ? 'abcdefghijklmnop'.charAt(i) : ''; });
+    (u.delar || []).forEach(function(d, i){
+      d.nyckel = u.nr + '-' + i; d.bokstav = u.delar.length > 1 && !u.utanBokstav ? 'abcdefghijklmnop'.charAt(i) : '';
+      if(d.brak == null) d.brak = !!def.brak;    // bråkprovet: delarna läser bråk (BRÅK I RUTAN)
+    });
   });
   PROV[def.id] = def;
   return def;
@@ -74,7 +80,22 @@ function kortTitel(def){ return def.kortTitel || String(def.titel || '').replace
 
 /* ---------- Taxonomin: momentens namn ---------- */
 
-function taxonomi(def){ var t = window[def.taxonomi || 'K1_TAXONOMI']; return (t && t.noder) || []; }
+/* Provets taxonomi, med de delade noderna (delatMed, Joachim 2026-12-10, nattorder del 5): K2 delar bråk↔decimal
+   (bd-*) med K1, som noder i K1 ("single-source, dubblas ej"). De står i provet som i taxonomins egen lista, och
+   loggas i sin hemvist (STORE-REGELN, storeFor). */
+function taxonomi(def){
+  var t = window[def.taxonomi || 'K1_TAXONOMI'], ut = (t && t.noder) || [];
+  var delade = [];
+  ut.forEach(function(n){
+    var dm = n.delatMed, kalla = dm && dm.kalla && window[String(dm.kalla).toUpperCase().replace(/-/g, '_')];
+    if(!kalla || !kalla.noder || !dm.noder) return;
+    kalla.noder.forEach(function(k){ if(dm.noder.indexOf(k.id) >= 0) delade.push(k); });
+  });
+  return delade.length ? ut.concat(delade) : ut;
+}
+// STORE-REGELN (k2-taxonomi.js): en delad nod loggas i exakt en store, sin hemvist. Bråk↔decimal (bd-*) loggas i
+// k1-storen (window.Mastery), via bd-prefixet som provbyggarens logg-hook; allt annat i provets store.
+function storeFor(def, lov){ return /^bd-/.test(lov) ? window.Mastery : window[def.store || 'Mastery']; }
 function nod(def, id){ var n = taxonomi(def); for(var i = 0; i < n.length; i++) if(n[i].id === id) return n[i]; return null; }
 function momentNamn(def, id){
   if(def.momentnamn && def.momentnamn[id]) return def.momentnamn[id];
@@ -132,9 +153,63 @@ function lasTal(s){
 }
 var lika = function(a, b){ return Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(a), Math.abs(b)); };
 
+/* BRÅK I RUTAN (format A, Joachim 2026-12-10, nattorder del 4). Den fria rutan tar bråk: bråkknappen lägger ett
+   staplat bråk i rutan (AK8_UI.brakIRuta, KONVENTIONER "Divisionsknappen"), och blandad form skrivs som ett heltal
+   tätt intill bråket (K-I). Rutans text sparas med det staplade bråket inom hakparentes: [3/4], [9/12] + [2/12],
+   2[1/3] (blandad form), [(3 · 5)/(4 · 5)] (ett bråk med uttryck, k2 d7:s staplade bråk). I ett bråkprov (d.brak)
+   läses också handskrivet 3/4 som ett bråk och 2 1/3 som blandad form (bråkdelen mindre än 1), och "av" som
+   multiplikation (3/4 av 28). Bråkstrecket räknas inte som räknetecken i mellanledsregeln (antalTecken). */
+var MR = '[\\s   ]';
+function brakText(s, brak){
+  var t = String(s).replace(/[−–—]/g, '-');
+  t = t.replace(new RegExp('(\\d+)' + MR + '*\\[' + MR + '*(\\d+)' + MR + '*/' + MR + '*(\\d+)' + MR + '*\\]', 'g'), '($1+$2/$3)');
+  for(var i = 0; i < 8 && /\[[^\[\]]*\]/.test(t); i++) t = t.replace(/\[([^\[\]]*)\]/g, '($1)');
+  if(brak){
+    t = t.replace(new RegExp('(^|[^\\d.,\\s   ])(' + MR + '*)(\\d+)' + MR + '+(\\d+)' + MR + '*/' + MR + '*(\\d+)', 'g'),
+      function(m, f, mr, h, a, b){ return +a < +b ? f + mr + '(' + h + '+' + a + '/' + b + ')' : m; });
+    t = t.replace(/(^|[^a-zåäö])av(?![a-zåäö])/gi, '$1·');
+  }
+  return t;
+}
+// Slutsvaret och dess form: { varde, decimaler?, form: 'heltal'|'decimal'|'brak'|'blandad', t, n } eller null.
+// Utan brak: bara tal (som lasTal).
+function lasSlut(s, brak){
+  if(s == null) return null;
+  var tal = lasTal(s);
+  if(tal) return { varde: tal.varde, decimaler: tal.decimaler, form: tal.decimaler ? 'decimal' : 'heltal' };
+  var t = String(s).replace(/[\s   ]+/g, ' ').replace(/[−–—]/g, '-').trim(), m;
+  var stapl = /\[/.test(t);
+  if(!brak && !stapl) return null;
+  var tecken = function(x){ return x ? -1 : 1; };
+  if((m = /^(-?) ?(\d+) ?\[ ?(\d+) ?\/ ?(\d+) ?\]$/.exec(t)) || (brak && (m = /^(-?) ?(\d+) (\d+) ?\/ ?(\d+)$/.exec(t)) && +m[3] < +m[4])){
+    if(!+m[4]) return null;
+    return { varde: tecken(m[1]) * (+m[2] + m[3] / m[4]), form: 'blandad', hel: +m[2], t: +m[3], n: +m[4] };
+  }
+  if((m = /^(-?) ?\[ ?(\d[\d ]*?) ?\/ ?(\d[\d ]*?) ?\]$/.exec(t)) || (brak && (m = /^(-?) ?(\d[\d ]*?) ?\/ ?(\d[\d ]*?)$/.exec(t)))){
+    var p = +m[2].replace(/ /g, ''), q = +m[3].replace(/ /g, '');
+    if(!q) return null;
+    return { varde: tecken(m[1]) * p / q, form: 'brak', t: p, n: q };
+  }
+  return null;
+}
+function sgd(a, b){ a = Math.abs(a); b = Math.abs(b); while(b){ var r = a % b; a = b; b = r; } return a; }
+/* SVARSFORMEN (Joachim 2026-12-10, nattorder del 4): d.form per deluppgift. enklaste form: ett bråk vars täljare och
+   nämnare saknar gemensam faktor (ett heltal när värdet är helt); blandad form: ett heltal och ett bråk mindre än 1
+   i enklaste form (ett heltal när värdet är helt); bråkform: ett bråk; decimalform: ett decimaltal (eller heltal);
+   tal: ett tal utan bråkstreck. Rätt värde i fel form är fel. */
+var FORMER = {
+  'enklaste form': function(x){ return (x.form === 'brak' && x.n > 1 && sgd(x.t, x.n) === 1) || x.form === 'heltal'; },
+  'blandad form':  function(x){ return (x.form === 'blandad' && x.t > 0 && x.t < x.n && sgd(x.t, x.n) === 1) || x.form === 'heltal'; },
+  'bråkform':      function(x){ return x.form === 'brak'; },
+  'decimalform':   function(x){ return x.form === 'decimal' || x.form === 'heltal'; },
+  'tal':           function(x){ return x.form === 'decimal' || x.form === 'heltal'; }
+};
+function formOk(d, slut){ var f = FORMER[d.form]; return !f || !!(slut && f(slut)); }
+
 // Ett leds värde: tal, · × * : / + − och parenteser. Allt annat (en bokstav, en mening) är inget värde: null.
-function raknaLed(s){
-  var t = String(s).replace(/[\s   ]/g, '').replace(/[−–—]/g, '-').replace(/[·×*]/g, '*').replace(/[:÷]/g, '/').replace(/,/g, '.');
+// Bråken läses först (brakText).
+function raknaLed(s, brak){
+  var t = brakText(s, brak).replace(/[\s   ]/g, '').replace(/[−–—]/g, '-').replace(/[·×*]/g, '*').replace(/[:÷]/g, '/').replace(/,/g, '.');
   if(!t || !/^[\d.+\-*/()]+$/.test(t) || !/\d/.test(t)) return null;
   try { var v = Function('"use strict";return (' + t + ')')(); return typeof v === 'number' && isFinite(v) ? v : null; }
   catch(e){ return null; }
@@ -143,30 +218,34 @@ function raknaLed(s){
    får visa vägen: "50 · 20 = 1000", "= 1000", "50 · 20 ≈ 1000". Slutsvaret är det sista ledet och rättas som förut.
    Varje led före det ska gå att räkna, och ett = ska stå mellan lika värden (≈ får stå mellan olika). En kedja
    som inte håller ("50 · 20 = 900") är fel, också om slutsvaret ligger rätt. Utan = eller ≈: bara talet. */
-function lasSvar(s){
+// brak: slutsvaret får vara ett bråk eller i blandad form (lasSlut); ett staplat bråk läses alltid
+function lasSvar(s, brak){
   var str = String(s);
-  if(!/[=≈]/.test(str)) return lasTal(str);
+  if(!/[=≈]/.test(str)) return lasSlut(str, brak);
   var led = str.split(/([=≈])/);
   if(led[0].replace(/[\s   ]/g, '') === '') led = led.slice(2);   // "= 1000": ett inledande tecken utan led
-  var sista = lasTal(led[led.length - 1]);
+  var sista = lasSlut(led[led.length - 1], brak);
   if(!sista) return null;
   var varden = [];
-  for(var i = 0; i < led.length; i += 2){ var v = raknaLed(led[i]); if(v == null) return null; varden.push(v); }
+  for(var i = 0; i < led.length; i += 2){ var v = raknaLed(led[i], brak); if(v == null) return null; varden.push(v); }
   for(var k = 1; k < led.length; k += 2) if(led[k] === '=' && !lika(varden[(k - 1) / 2], varden[(k + 1) / 2])) return null;
   return sista;
 }
 
-// Räknetecknen i ett led (förtecknet först räknas inte)
-function antalTecken(s){
-  var t = String(s).replace(/[\s   ]/g, '').replace(/[−–—]/g, '-').replace(/^-/, '');
+// Räknetecknen i ett led (förtecknet först räknas inte). I ett bråkprov är bråkstrecket inget räknetecken, varken
+// staplat eller skrivet med /, och "av" är ett gångertecken (BRÅK I RUTAN).
+function antalTecken(s, brak){
+  var t = String(s).replace(/[\[\]]/g, '');
+  if(brak) t = t.replace(/\//g, ' ').replace(/(^|[^a-zåäö])av(?![a-zåäö])/gi, '$1·');
+  t = t.replace(/[\s   ]/g, '').replace(/[−–—]/g, '-').replace(/^-/, '');
   return (t.match(/[+\-·×*:÷/]/g) || []).length;
 }
 // MELLANLEDEN: något led före slutsvaret har fler räknetecken än frågan
 function harMellanled(d, svar){
   var led = String(svar).split(/[=≈]/);
   if(led[0].replace(/[\s   ]/g, '') === '') led = led.slice(1);
-  var fore = led.slice(0, -1), n = antalTecken(d.fraga || '');
-  return fore.some(function(l){ return antalTecken(l) > n; });
+  var fore = led.slice(0, -1), n = antalTecken(d.fraga || '', d.brak);
+  return fore.some(function(l){ return antalTecken(l, d.brak) > n; });
 }
 /* ÖVERSLAGET (Joachim 2026-12-05): ett led före slutsvaret med avrundade tal. Ett tal är avrundat om det slutar på
    0 eller 5, eller har färre värdesiffror än uppgiftens tal på samma plats (har ledet inte lika många tal som
@@ -190,19 +269,24 @@ function avrundatLed(d, led){
 }
 /* METODLEDEN (Joachim 2026-12-10): minst ett led före slutsvaret som har ett räknetecken och inte är frågan
    själv, och varje led har uttryckets värde (facit). Kedjans likheter prövas redan av lasSvar. */
-function utanMellanrum(s){ return String(s).replace(/[\s   ]/g, '').replace(/[−–—]/g, '-').replace(/[×*]/g, '·').replace(/[:÷]/g, '/'); }
+function utanMellanrum(s){ return String(s).replace(/[\s   \[\]]/g, '').replace(/[−–—]/g, '-').replace(/[×*]/g, '·').replace(/[:÷]/g, '/'); }
 // Varje led har uttryckets värde (facit): också med ≈ mellan leden, där kedjan annars får byta värde
 function ledenHarVardet(d, svar){
   var led = String(svar).split(/[=≈]/), facit = [].concat(d.svar)[0];
   if(led[0].replace(/[\s   ]/g, '') === '') led = led.slice(1);
-  return led.every(function(l){ var v = raknaLed(l); return v != null && lika(v, facit); });
+  return led.every(function(l){ var v = raknaLed(l, d.brak); return v != null && lika(v, facit); });
 }
 function harMetodled(d, svar){
   var led = String(svar).split(/[=≈]/);
   if(led[0].replace(/[\s   ]/g, '') === '') led = led.slice(1);
   if(led.length < 2 || !ledenHarVardet(d, svar)) return false;
-  var fraga = utanMellanrum(d.fraga || '');
-  return led.slice(0, -1).some(function(l){ return antalTecken(l) > 0 && utanMellanrum(l) !== fraga; });
+  var fraga = utanMellanrum(d.fraga || ''), slut = utanMellanrum(led[led.length - 1]);
+  // I ett bråkprov är också ett bråk före slutsvaret ett led (5/12 + 1/12 = 6/12 = 1/2), fast bråkstrecket inte
+  // är ett räknetecken: ledet är varken frågan eller slutsvaret (beslut N27, nattorder del 5)
+  return led.slice(0, -1).some(function(l){
+    var u = utanMellanrum(l);
+    return u !== fraga && (antalTecken(l, d.brak) > 0 || (d.brak && u !== slut));
+  });
 }
 function harOverslag(d, svar){
   var led = String(svar).split(/[=≈]/);
@@ -210,21 +294,26 @@ function harOverslag(d, svar){
   return led.slice(0, -1).some(function(l){ return avrundatLed(d, l); });
 }
 
-// Flera rutor (luckor, ordning): svaret är en lista, en sträng per ruta
-function rattaRutor(facit, svar){
+// Flera rutor (luckor, ordning): svaret är en lista, en sträng per ruta. I ett bråkprov får rutan bära ett bråk;
+// med d.form har varje ruta den formen.
+function rattaRutor(facit, svar, d){
+  d = d || {};
   var lista = Array.isArray(svar) ? svar : [];
   if(!lista.some(function(v){ return v != null && String(v).trim() !== ''; })) return 'tom';
-  for(var i = 0; i < facit.length; i++){ var t = lasTal(lista[i]); if(!t || !lika(t.varde, facit[i])) return 'fel'; }
+  for(var i = 0; i < facit.length; i++){
+    var t = lasSlut(lista[i], d.brak);
+    if(!t || !lika(t.varde, facit[i]) || !formOk(d, t)) return 'fel';
+  }
   return 'ratt';
 }
 
 // En dels status: 'ratt', 'fel' eller 'tom' (inte besvarad).
 function rattaDel(d, svar){
   if(d.typ === 'faktortrad') return window.Faktortrad ? window.Faktortrad.ratta(d.tal, svar) : 'tom';
-  if(d.luckor) return rattaRutor(d.luckor, svar);
-  if(d.ordning) return rattaRutor(d.ordning, svar);
+  if(d.luckor) return rattaRutor(d.luckor, svar, d);
+  if(d.ordning) return rattaRutor(d.ordning, svar, d);
   if(svar == null || Array.isArray(svar) || String(svar).trim() === '') return Array.isArray(svar) ? 'fel' : 'tom';
-  var tal = lasSvar(svar);
+  var tal = lasSvar(svar, d.brak);
   if(!tal) return 'fel';
   // MELLANLEDEN: också här har varje led uttryckets värde (terminsprovets rök, Joachim 2026-12-10)
   if(d.mellanled && (!harMellanled(d, svar) || (d.svar != null && !ledenHarVardet(d, svar)))) return 'fel';
@@ -236,13 +325,23 @@ function rattaDel(d, svar){
   var vardeOk = facit.some(function(f){
     // provbyggarens rättning (gradeSub, typ numeric) där den finns; samma jämförelse annars
     var PM = window.ProvbyggarMotor;
-    if(PM && PM.gradeSub) return PM.gradeSub({ type: 'numeric', answer: f }, String(tal.varde)).status === 'correct' && lika(tal.varde, f);
+    if(PM && PM.gradeSub && tal.form !== 'brak' && tal.form !== 'blandad') return PM.gradeSub({ type: 'numeric', answer: f }, String(tal.varde)).status === 'correct' && lika(tal.varde, f);
     return lika(tal.varde, f);
   });
   if(!vardeOk) return 'fel';
   // AVRUNDADE SVAR (BESLUT 2026-11-27): exakt det antal decimaler uppgiften anger, avslutande nolla inräknad
   if(d.decimaler != null && tal.decimaler !== d.decimaler) return 'fel';
+  // SVARSFORMEN: rätt värde i fel form är fel
+  if(!formOk(d, tal)) return 'fel';
   return 'ratt';
+}
+// Beskedet efter avslut (Joachim 2026-12-10, nattorder del 4): "Skriv svaret i <form>" när delen bara är fel för att
+// slutsvaret står i fel form; annars null
+function formBesked(d, svar){
+  if(!d || !d.form || !FORMER[d.form] || d.luckor || d.ordning || rattaDel(d, svar) !== 'fel') return null;
+  var utan = {}; for(var k in d) utan[k] = d[k]; utan.form = null;
+  if(rattaDel(utan, svar) !== 'ratt') return null;
+  return d.form === 'tal' ? 'Skriv svaret som ett tal' : 'Skriv svaret i ' + d.form;
 }
 
 // Hela provet: { poang, max, delar: {nyckel: status}, uppgifter: {nr: {poang, max, status}}, moment: [{nod, namn, poang, max, andel, farg}] }
@@ -334,13 +433,13 @@ function avsluta(id, nu){
   if(!s.pagaende) return null;
   nu = nu == null ? Date.now() : nu;
   var res = ratta(def, s.pagaende.svar);
-  var store = window[def.store || 'Mastery'], loggade = [];
+  var loggade = [];
   var lov = window.__aktuellLov; window.__aktuellLov = null;
   try {
     def.uppgifter.forEach(function(u){
       var up = res.uppgifter[u.nr];
       uppgiftLov(u).forEach(function(l){
-        var st = up.lov[l], n = nod(def, l);
+        var st = up.lov[l], n = nod(def, l), store = storeFor(def, l);
         if(st === 'tom' || !n || n.niva !== 'lovnod' || !store || !store.loggaForsok) return;
         store.loggaForsok(l, st);
         loggade.push([l, st]);
@@ -375,7 +474,7 @@ function tidText(ts){
 window.Repprov = {
   registrera: registrera, hamta: hamta, kortTitel: kortTitel, alla: function(){ return Object.keys(PROV).map(hamta); },
   moment: moment, momentAv: momentAv, momentRubrik: momentRubrik, maxPoang: maxPoang, uppgiftPoang: uppgiftPoang, nod: nod, momentNamn: momentNamn,
-  lasTal: lasTal, rattaDel: rattaDel, lovAv: lovAv, uppgiftLov: uppgiftLov, antalRutor: antalRutor, harMellanled: harMellanled, harMetodled: harMetodled, harOverslag: harOverslag, ratta: ratta, farg: farg, tranaMer: tranaMer,
+  lasTal: lasTal, rattaDel: rattaDel, lovAv: lovAv, uppgiftLov: uppgiftLov, antalRutor: antalRutor, harMellanled: harMellanled, harMetodled: harMetodled, lasSlut: lasSlut, formBesked: formBesked, storeFor: storeFor, brakText: brakText, harOverslag: harOverslag, ratta: ratta, farg: farg, tranaMer: tranaMer,
   las: las, spara: spara, status: status, starta: starta, sparaSvar: sparaSvar, avsluta: avsluta, tidText: tidText, tidKort: tidKort, namn: namn,
   nyckel: nyckel
 };

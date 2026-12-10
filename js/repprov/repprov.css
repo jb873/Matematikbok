@@ -85,6 +85,26 @@ body.repprov-sida > .hero-banner, body.repprov-sida > main.sida { display: none 
 .repprov-sida .ovn-brak-namnare { padding: 1px 7px 0; }
 .repprov-sida .ovn-brak-strecket { height: 2px; background: currentColor; width: 100%; min-width: 22px; border-radius: 1px; }
 .repprov-sida .ovn-brak .rp-in { height: 1.55em; margin: 1px 0; }
+/* BRÅK I RUTAN (nattorder del 4): bladens uttryckscell med staplade bråk (AK8_UI.brakIRuta), med bladens regler
+   (ak7-delkapitel-kanon.css och ak8-blad-ui.css, som provets sida inte laddar), i provets rutas kant och bakgrund */
+.repprov-sida .ovn-ruta-uttryck { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 2px; padding: 2px 4px; max-width: 100%; box-sizing: border-box;
+  border: 1.5px solid var(--rp-kant); border-radius: 6px; background: #fffdf8; vertical-align: middle; }
+.repprov-sida .ovn-ruta-uttryck:has(input:disabled) { background: rgba(255, 253, 248, .55); }
+.repprov-sida .ovn-ruta-uttryck:has(input:disabled) .ak8-in { background: transparent; }
+.repprov-sida .ovn-ruta-uttryck:focus-within { outline: 2px solid var(--fokus); outline-offset: 1px; }
+.repprov-sida .ovn-ruta-uttryck .ak8-in { font: inherit; border: 1px solid #d6cfc2; border-radius: 4px; min-width: 0; padding: 1px 3px; box-sizing: content-box;
+  text-align: center; background: #fff; color: var(--black); font-variant-numeric: lining-nums tabular-nums; }
+.repprov-sida .ovn-ruta-uttryck .ak8-in:focus { outline: 1.5px solid var(--fokus); }
+.repprov-sida .ovn-ruta-uttryck .ak8-in:disabled { background: transparent; -webkit-text-fill-color: var(--black); opacity: 1; }
+.repprov-sida .ovn-ruta-uttryck .ak8-exprtxt { border-color: transparent; background: transparent; }
+.repprov-sida .ovn-ruta-uttryck .ovn-brak { margin: 0 3px; }
+.repprov-sida .ovn-ruta-uttryck .ovn-brak-taljare, .repprov-sida .ovn-ruta-uttryck .ovn-brak-namnare { padding: 0 2px; }
+.repprov-sida .ovn-ruta-uttryck .ak8-expr { display: inline-flex; align-items: center; gap: 1px; }
+.repprov-sida .ovn-kbrak { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 5px; gap: 2px; }
+.repprov-sida .ovn-kbrak-topp, .repprov-sida .ovn-kbrak-botten { display: inline-flex; align-items: center; }
+.repprov-sida .ovn-kbrak-streck { height: 2px; background: currentColor; width: 100%; min-width: 40px; border-radius: 1px; }
+/* Beskedet efter avslut när bara svarsformen är fel */
+.rp-besked { flex-basis: 100%; margin: .1em 0 0 2.2em; color: var(--dampad); font-style: italic; }
 
 /* ---------- Resultatet ---------- */
 .rp-overrad { font-family: var(--rubrik); letter-spacing: .08em; color: var(--rp-guld); margin: 0; }

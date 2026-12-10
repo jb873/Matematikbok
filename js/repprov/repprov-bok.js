@@ -126,10 +126,103 @@ function innehall(){
    border-box med inre marginal, och grow räknar med bladens rutor — det som ändå sticker ut läggs till, så att
    inget av svaret klipps. En ruta som inte syns mäts inte (den växer när uppslaget visas). */
 function vaxa(inp){
-  if(!window.AK8_UI || !inp.getBoundingClientRect().width) return;
+  if(!window.AK8_UI || inp.__brakCell || !inp.getBoundingClientRect().width) return;   // en bråkcells ruta är dold
   AK8_UI.vaxMedGolv(inp);
   for(var i = 0; i < 2 && inp.scrollWidth > inp.clientWidth; i++)
     inp.style.width = Math.ceil(inp.getBoundingClientRect().width + inp.scrollWidth - inp.clientWidth + 2) + 'px';
+}
+
+/* BRÅK I RUTAN (format A, Joachim 2026-12-10, nattorder del 4): bråkknappen gör rutan till bladens uttryckscell med
+   ett staplat bråk (AK8_UI.brakIRuta, samma som bladens "Divisionsknappen"); fler bråk, och k2 d7:s staplade bråk
+   med bråk i täljare och nämnare, byggs med samma knapp i cellen (bladens keypad). Provet sparar cellens text med
+   bråken inom hakparentes (serialisera: [3/4] + [1/6], blandad form 2[1/3], [([3/4])/([1/2])]) och bygger cellen
+   igen ur den (byggCell), så att ett sparat svar står staplat när eleven kommer tillbaka och efter avslut. Kärnan
+   läser formatet (Repprov, BRÅK I RUTAN). */
+function brakSida(x){ x = String(x).trim(); return /[+\-−–·*\/:\s\[]/.test(x.replace(/^[−-]\d+(?:[.,]\d+)?$/, '0')) ? '(' + x + ')' : x; }
+function serialisera(expr){
+  var s = '';
+  [].forEach.call(expr.children, function(ch){
+    if(ch.classList.contains('ak8-exprtxt')) s += ch.value;
+    else if(ch.classList.contains('ovn-brak') && ch.querySelector('.ak8-frt'))
+      s += '[' + brakSida(ch.querySelector('.ak8-frt').value) + '/' + brakSida(ch.querySelector('.ak8-frn').value) + ']';
+    else if(ch.classList.contains('ovn-kbrak')){
+      var topp = ch.querySelector('.ovn-kbrak-topp .ak8-expr'), botten = ch.querySelector('.ovn-kbrak-botten .ak8-expr');
+      s += '[(' + (topp ? serialisera(topp) : '') + ')/(' + (botten ? serialisera(botten) : '') + ')]';
+    }
+  });
+  return s;
+}
+// Rutans svar: cellens text, eller rutans; en cell utan något ifyllt är en tom ruta
+function rutansSvar(inp){
+  if(!inp.__brakCell) return inp.value.trim();
+  var s = serialisera(inp.__brakCell).trim();
+  return s.replace(/[\s\[\]\/()]/g, '') ? s : '';
+}
+// Den sparade texten tolkad: [text, bråk, text, …]; ett bråk är { t: [...], n: [...] } med samma slags lista
+function tolka(s){
+  var ut = [''], i = 0;
+  while(i < s.length){
+    if(s.charAt(i) !== '['){ ut[ut.length - 1] += s.charAt(i++); continue; }
+    var dj = 0, j = i;
+    for(; j < s.length; j++){ if(s.charAt(j) === '[') dj++; else if(s.charAt(j) === ']' && !--dj) break; }
+    if(j >= s.length){ ut[ut.length - 1] += s.slice(i).replace(/[\[\]]/g, ''); break; }
+    var inre = s.slice(i + 1, j), k = -1, b = 0, p = 0;
+    for(var x = 0; x < inre.length && k < 0; x++){
+      var c = inre.charAt(x);
+      if(c === '[') b++; else if(c === ']') b--; else if(c === '(') p++; else if(c === ')') p--;
+      else if(c === '/' && !b && !p) k = x;
+    }
+    if(k < 0) ut[ut.length - 1] += inre.replace(/[\[\]]/g, '');
+    else ut.push({ t: tolkaSida(inre.slice(0, k)), n: tolkaSida(inre.slice(k + 1)) }, '');
+    i = j + 1;
+  }
+  return ut;
+}
+function tolkaSida(x){ x = x.trim(); var m = /^\((.*)\)$/.exec(x); return tolka(m ? m[1] : x); }
+function enkel(lista){ return lista.length === 1; }   // bara text: täljare eller nämnare i ett vanligt bråk
+function cellEl(tag, klass, barn){ var e = document.createElement(tag); e.className = klass; (barn || []).forEach(function(b){ e.appendChild(b); }); return e; }
+function textRuta(v, klass){ var i = cellEl('input', 'ak8-in ' + klass); i.setAttribute('inputmode', 'text'); i.setAttribute('autocomplete', 'off'); i.value = v; return i; }
+// bladens bråkmarkup (AK8_UI fracHTML, och brakDar:s komplexa bråk)
+function brakNod(b){
+  if(enkel(b.t) && enkel(b.n))
+    return cellEl('span', 'ovn-brak', [cellEl('span', 'ovn-brak-taljare', [textRuta(b.t[0], 'fr-ruta ak8-frt')]),
+      cellEl('span', 'ovn-brak-strecket'), cellEl('span', 'ovn-brak-namnare', [textRuta(b.n[0], 'fr-ruta ak8-frn')])]);
+  var sida = function(lista){ var e = cellEl('span', 'ak8-expr ak8-kbsub'); foljd(lista, true).forEach(function(n){ e.appendChild(n); }); return e; };
+  var kb = cellEl('span', 'ovn-kbrak', [cellEl('span', 'ovn-kbrak-topp', [sida(b.t)]), cellEl('span', 'ovn-kbrak-streck'), cellEl('span', 'ovn-kbrak-botten', [sida(b.n)])]);
+  kb.setAttribute('data-byggd', '1');
+  return kb;
+}
+// En lista som noder: text, bråk, text … (i ett komplext bråks sida: ingen tom text före det första bråket)
+function foljd(lista, iSida){
+  var ut = [];
+  lista.forEach(function(x, i){
+    if(typeof x === 'string'){ if(x || !iSida || i > 0 || lista.length === 1) ut.push(textRuta(x, 'ak8-exprtxt')); }
+    else { var n = brakNod(x); if(iSida) n.setAttribute('data-byggd', '1'); ut.push(n); }
+  });
+  return ut;
+}
+function cellBort(inp){
+  var cell = inp.__brakCell; if(!cell) return;
+  inp.setAttribute('style', inp.__stilFore || ''); if(!inp.getAttribute('style')) inp.removeAttribute('style');
+  inp.removeAttribute('tabindex'); inp.__brakCell = null; cell.remove();
+}
+// Rutan med ett sparat svar: en cell med staplade bråk om svaret har bråk, annars rutans text
+function sattSvar(inp, v){
+  v = v == null ? '' : String(v);
+  if(inp.__brakCell && rutansSvar(inp) === v) return;
+  cellBort(inp);
+  var lista = v.indexOf('[') < 0 ? [v] : tolka(v);
+  if(lista.length < 3 || !window.AK8_UI || !AK8_UI.brakIRuta){ inp.value = lista.length < 3 ? lista[0] : v.replace(/[\[\]]/g, ''); return; }
+  inp.value = lista[0];
+  inp.__bygger = true;                  // cellen synkar rutan när den byggs: det sparar inget
+  try { AK8_UI.brakIRuta(inp); } finally { inp.__bygger = false; }
+  var cell = inp.__brakCell; if(!cell) return;
+  // cellen är text, bråk, text: det första bråket och texten efter det byts mot det sparade
+  var forst = cell.querySelector('.ovn-brak'), efter = forst.nextElementSibling;
+  var noder = foljd(lista.slice(1));
+  noder.forEach(function(n, i){ if(i && n.classList.contains('ovn-brak')) n.setAttribute('data-byggd', '1'); cell.insertBefore(n, forst); });
+  forst.remove(); efter.remove();
+  [].forEach.call(cell.querySelectorAll('.ak8-in'), function(r){ r.style.width = (Math.max(2, String(r.value).length) + 1.2) + 'ch'; });
 }
 
 // En svarsruta. Som bladens uttrycksrutor (AK8_UI): mellanrum kring räknetecken och =, och rutan växer med
@@ -138,6 +231,8 @@ function ruta(d, etikett, spara){
   var inp = h('input', { type: 'text', class: 'rp-in', inputmode: 'decimal', autocomplete: 'off', disabled: true,
     'aria-label': etikett, 'data-nyckel': d.nyckel });
   inp.addEventListener('input', function(){
+    if(inp.__bygger) return;
+    if(inp.__brakCell){ spara(); return; }
     if(window.AK8_UI) AK8_UI.autoSpace(inp);
     vaxa(inp);
     spara();
@@ -163,6 +258,19 @@ function lucktext(s, ny){
   return ut;
 }
 
+/* DIVISION SOM STAPLAT BRÅK (k2 d7, nattorder del 5): ett bråkprovs kvot "(4/5) / 7", "3 / (2/5)" står som
+   k2 d7:s staplade bråk: täljaren över nämnaren, med visningens markup (.ovn-kbrak-visa, som åttans d8), och
+   bråken i dem staplas av mattextUt. Annars null: frågan står som text. */
+function kvotFraga(d){
+  if(!d.brak || !d.fraga) return null;
+  var m = /^\s*(\([^()]*\)|[^\s()\/]+)\s*\/\s*(\([^()]*\)|[^\s()\/]+)\s*$/.exec(d.fraga);
+  if(!m || !/[()]/.test(d.fraga)) return null;
+  var sida = function(x){ return mattext(x.replace(/^\((.*)\)$/, '$1').trim()); };
+  return h('span', { class: 'rp-fraga' }, h('span', { class: 'ovn-kbrak ovn-kbrak-visa' },
+    h('span', { class: 'ovn-kbrak-topp', text: sida(m[1]) }), h('span', { class: 'ovn-kbrak-streck' }),
+    h('span', { class: 'ovn-kbrak-botten', text: sida(m[2]) })));
+}
+
 function delEl(d, rutor){
   var bokstav = d.bokstav && h('span', { class: 'rp-bokstav', text: d.bokstav + ')' });
   if(d.typ === 'faktortrad'){
@@ -175,21 +283,23 @@ function delEl(d, rutor){
   // Flera rutor: en per ☐ (luckor), eller en per tal (ordning). Svaret sparas som en lista.
   if(d.luckor || d.ordning){
     var inps = [];
-    var spara = function(){ Repprov.sparaSvar(def.id, d.nyckel, inps.map(function(i){ return i.value.trim(); })); };
+    var spara = function(){ Repprov.sparaSvar(def.id, d.nyckel, inps.map(rutansSvar)); };
     var ny = function(){ var i = ruta(d, etikett + ' ' + (inps.length + 1), spara); inps.push(i); return i; };
     var innehall = d.ordning ? d.ordning.map(function(){ return ny(); }) : lucktext(d.fraga, ny);
     rutor.push({ del: d, inps: inps, lista: true });
     return h('div', { class: 'rp-del rp-del-luckor' + (d.ordning ? ' rp-del-ordning' : ''), 'data-nyckel': d.nyckel }, bokstav,
       mt(h('span', { class: 'rp-lucktext' }, innehall)));
   }
-  var inp = ruta(d, etikett, function(){ Repprov.sparaSvar(def.id, d.nyckel, inp.value.trim()); });
-  rutor.push({ del: d, inps: [inp] });
+  var inp = ruta(d, etikett, function(){ Repprov.sparaSvar(def.id, d.nyckel, rutansSvar(inp)); });
+  // beskedet efter avslut när bara svarsformen är fel ("Skriv svaret i blandad form", nattorder del 4)
+  var besked = h('p', { class: 'rp-besked', hidden: true });
+  rutor.push({ del: d, inps: [inp], besked: besked });
   // Ett uttryck står med = (eller tecken) före rutan; en mening ("Skriv ett tal mellan …") står med rutan efter
   var mening = d.likhet === false || /[.?:]\s*$/.test(d.fraga || '');
   return h('div', { class: 'rp-del' + (mening ? ' rp-del-mening' : ''), 'data-nyckel': d.nyckel }, bokstav,
-    d.fraga && mt(h('span', { class: 'rp-fraga', text: mattext(d.fraga) })),
+    d.fraga && mt(kvotFraga(d) || h('span', { class: 'rp-fraga', text: mattext(d.fraga) })),
     !mening && h('span', { class: 'rp-lika', text: d.tecken || '=' }),
-    inp, d.enhet && h('span', { class: 'rp-enhet', text: d.enhet }));
+    inp, d.enhet && h('span', { class: 'rp-enhet', text: d.enhet }), besked);
 }
 
 // Ett block med en uppgift, eller en del av den (data.delar: delarnas index; faktorträden står ett per block).
@@ -283,7 +393,11 @@ function ritaRutor(){
       var v = svar[r.del.nyckel];
       if(r.inps){
         var lista = r.lista ? (Array.isArray(v) ? v : []) : [v];
-        r.inps.forEach(function(inp, i){ inp.value = lista[i] == null ? '' : lista[i]; inp.disabled = !oppen; vaxa(inp); });
+        r.inps.forEach(function(inp, i){
+          sattSvar(inp, lista[i]); inp.disabled = !oppen; vaxa(inp);
+          if(inp.__brakCell) [].forEach.call(inp.__brakCell.querySelectorAll('input'), function(c){ c.disabled = !oppen; });
+        });
+        if(r.besked){ var b = !oppen && st.senaste ? Repprov.formBesked(r.del, v) : null; r.besked.textContent = b || ''; r.besked.hidden = !b; }
       }
       else { r.trad.satt(v || null); r.trad.lasa(!oppen); }
     });

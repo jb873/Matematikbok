@@ -23,6 +23,9 @@
                  "576" och "18 · 32 = 576" är fel, facits överslag (led) är rätt (Joachim 2026-12-05)
      DELENS LÖV  ett löv per del finns, är ett löv och står i samma moment som uppgiftens
      LIKVÄRDIGT  42,50 = 42,5, 1 000 = 1000 och 42.5 godtas; ett avrundat svar med fel antal decimaler godtas inte
+     BRÅK        bråk i rutan (nattorder del 4): staplade bråk [3/4] och blandad form 2[1/3], i ett bråkprov också 3/4 och
+                 2 1/3; bråkstrecket är inget räknetecken; "av" är gånger; ett led med fel värde är fel; rätt värde i fel
+                 form är fel, med beskedet "Skriv svaret i <form>"
      FAKTORTRÄD  starttalet är ett heltal som inte är ett primtal; det rätta trädet rättas som rätt, och trädets
                  regler fäller: faktorn 1, 1 markerat som primtal, en gren som slutar omarkerad, fel produkt, och
                  en uppdelning som inte stämmer — Joachims sabotage 18 → 3 · 5, 5 → 2 · 3 (primtalen ger 18) är fel
@@ -53,7 +56,7 @@ global.window = global;
 global.localStorage = { getItem: k => (k in minne ? minne[k] : null), setItem: (k, v) => { minne[k] = String(v); }, removeItem: k => { delete minne[k]; } };
 global.document = { addEventListener() {}, querySelector() { return null; }, getElementById() { return null }, querySelectorAll() { return []; } };
 const las = f => require(path.join(ROT, f));
-['js/data/k1-taxonomi.js', 'js/provbyggare/provbyggar-motor.js', 'js/repprov/repprov-karna.js', 'js/repprov/faktortrad.js'].forEach(las);
+['js/data/k1-taxonomi.js', 'js/data/k2-taxonomi.js', 'js/provbyggare/provbyggar-motor.js', 'js/repprov/repprov-karna.js', 'js/repprov/faktortrad.js'].forEach(las);
 const DATA = path.join(ROT, 'js/data/repprov');
 fs.readdirSync(DATA).filter(f => f.endsWith('.js')).forEach(f => las('js/data/repprov/' + f));
 
@@ -80,6 +83,15 @@ function varde(fraga) {
   let t = String(fraga).replace(/(\d)[\s  ](?=\d{3}\b)/g, '$1').replace(/·/g, '*').replace(/:/g, '/').replace(/[−–]/g, '-').replace(/,/g, '.');
   if (!/^[\d.+\-*/() ]+$/.test(t) || !/\d/.test(t)) return null;
   try { const v = Function('"use strict";return (' + t + ')')(); return Number.isFinite(v) ? v : null; } catch (e) { return null; }
+}
+// BRÅKPROVET (nattorder del 5): grinden läser blandad form (2 1/4 = 2 + 1/4, bråkdelen mindre än 1) och "av" (gånger)
+// själv, oberoende av kärnans läsning
+function vardeB(fraga, brak) {
+  if (!brak || !fraga) return varde(fraga);
+  const t = String(fraga).replace(/[−–]/g, '-')
+    .replace(/(^|[^\d,])(\d+)[\s ]+(\d+)\s*\/\s*(\d+)/g, (m, f, h, a, b) => +a < +b ? f + '(' + h + '+' + a + '/' + b + ')' : m)
+    .replace(/(^|[^a-zåäö])av(?![a-zåäö])/g, '$1·');
+  return varde(t);
 }
 const komma = (x, dec) => (dec != null ? Number(x).toFixed(dec) : String(x)).replace('.', ',');
 function primfaktorer(n) { const f = []; for (let p = 2; n > 1; p++) while (n % p === 0) { f.push(p); n /= p; } return f; }
@@ -135,7 +147,7 @@ for (const p of prov) {
           if (!md || mu !== md) fel(`${var_}: DELENS LÖV – ${d.lov} står inte i uppgiftens moment`); }
       }
       if (d.luckor || d.ordning) {
-        const lista = (d.luckor || d.ordning).map(x => komma(x));
+        const lista = d.ordning && Array.isArray(d.visa) ? d.visa.slice() : (d.luckor || d.ordning).map(x => komma(x));
         if (R.rattaDel(d, lista) !== 'ratt') fel(`${var_}: FACIT – luckorna ${lista.join(' ; ')} rättas inte som rätt`);
         if (R.rattaDel(d, lista.map(() => '')) !== 'tom' || R.rattaDel(d, undefined) !== 'tom') fel(`${var_}: tomma rutor är inte obesvarade`);
         const ettFel = lista.slice(); ettFel[ettFel.length - 1] = komma((d.luckor || d.ordning)[lista.length - 1] + 1);
@@ -157,13 +169,14 @@ for (const p of prov) {
           const t = d.fraga.replace(/☐/g, () => '(' + String(d.luckor[i++]).replace('.', ',') + ')')
             .replace(/(\([^)]*\)|\d+(?:,\d+)?)\s*tiondelar/g, '($1 / 10)').replace(/(\([^)]*\)|\d+(?:,\d+)?)\s*hundradelar/g, '($1 / 100)')
             .replace(/(\d+)\s*hel(a)?\b/g, '$1');
-          const led = t.split('=').map(x => varde(x.trim()));
-          if (led.some(v => v == null)) fel(`${var_}: LUCKOR – grinden kan inte räkna "${t}"`);
-          else if (led.some(v => Math.abs(v - led[0]) > 1e-9)) fel(`${var_}: LUCKOR – "${t}" är inte en sann likhet`);
+          // flera likheter i en del ("3/4 = ☐/☐   och   5/6 = ☐/☐"): var och en för sig
+          const likheter = t.split(/\s+och\s+/).map(x => x.split('=').map(y => vardeB(y.trim(), p.brak)));
+          if (likheter.some(led => led.length < 2 || led.some(v => v == null))) fel(`${var_}: LUCKOR – grinden kan inte räkna "${t}"`);
+          else if (likheter.some(led => led.some(v => Math.abs(v - led[0]) > 1e-9))) fel(`${var_}: LUCKOR – "${t}" är inte en sann likhet`);
           else faktaKoll++;
         } else {
           // ORDNING: talraden i storleksordning
-          const rad = String(u.intro || '').trim().split(/\s{2,}/).map(x => Number(x.replace(/\s/g, '').replace(/[−–]/g, '-').replace(',', '.')));
+          const rad = String(u.intro || '').trim().split(/\s{2,}/).map(x => p.brak ? vardeB(x, true) : Number(x.replace(/\s/g, '').replace(/[−–]/g, '-').replace(',', '.')));
           const sorterad = rad.slice().sort((a, b) => a - b);
           if (sorterad.join() !== d.ordning.join()) fel(`${var_}: ORDNING – facit ${d.ordning.join(' ; ')} är inte talraden ${rad.join(' ; ')} i storleksordning`);
           else faktaKoll++;
@@ -194,6 +207,7 @@ for (const p of prov) {
       let facit;
       if (d.intervall) facit = komma((d.intervall[0] + d.intervall[1]) / 2);
       else if (d.mellan) facit = komma(Math.round(((d.mellan[0] + d.mellan[1]) / 2) * 1e9) / 1e9);
+      else if (d.visa != null) facit = String(d.visa);   // bråkprovet: facit som innehållsfilen skriver det (3 2/5)
       else if (d.svar != null) facit = komma([].concat(d.svar)[0], d.decimaler);
       else { fel(`${var_}: FACIT – deluppgiften har inget facit`); continue; }
       if (d.mellanled || d.metodled || d.overslag) {
@@ -214,7 +228,7 @@ for (const p of prov) {
       // SKRIV MELLANLEDEN (uppgiftens text): ett ensamt slutsvar godtas inte, vilken regel delen än har
       if (/Skriv mellanleden/.test(u.rubrik || '') && d.svar != null && R.rattaDel(d, facit) !== 'fel') fel(`${var_}: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret ${facit} godtas`);
       // FACIT MOT FRÅGAN: där frågan är ett uttryck räknar grinden ut det själv
-      const v = d.likhet === false ? null : varde(d.fraga);   // en etikett eller mening (likhet: false) är inget uttryck
+      const v = d.likhet === false ? null : vardeB(d.fraga, p.brak);   // en etikett eller mening (likhet: false) är inget uttryck
       if (v != null && d.svar != null) {
         const ratt = d.decimaler != null ? Math.round(v * 10 ** d.decimaler) / 10 ** d.decimaler : v;
         if (![].concat(d.svar).some(x => Math.abs(x - ratt) < 1e-9)) fel(`${var_}: FACIT – ${d.fraga} ${d.decimaler != null ? '≈' : '='} ${komma(ratt, d.decimaler)}, facit säger ${komma([].concat(d.svar)[0], d.decimaler)}`);
@@ -284,6 +298,38 @@ const likv = [[{ svar: 42.5 }, '42,50', 'ratt'], [{ svar: 42.5 }, '42.5', 'ratt'
   [{ fraga: '296 + 147', svar: 443, metodled: true }, '443 = 443', 'fel'],
   [{ ordning: [1, 2, 3] }, ['1', '2', '3'], 'ratt'], [{ ordning: [1, 2, 3] }, ['1', '3', '2'], 'fel'], [{ svar: 4 }, ['4'], 'fel']];
 for (const [d, s, v] of likv) if (R.rattaDel(d, s) !== v) fel(`LIKVÄRDIGT: ${JSON.stringify(d)} med "${s}" blir ${R.rattaDel(d, s)}, ska vara ${v}`);
+
+// BRÅK I RUTAN (Joachim 2026-12-10, nattorder del 4): staplade bråk inom [], handskrivna bråk i ett bråkprov (brak),
+// bråkstrecket är inget räknetecken, "av" är gånger, varje led har värdet, och svarsformen rättas per del
+{
+  const plus = { fraga: '3/4 + 1/6', svar: 11 / 12, brak: true, metodled: true, form: 'enklaste form' };
+  const bland = { fraga: '1/2 + 1 5/6', svar: 7 / 3, brak: true, form: 'blandad form' };
+  const av = { fraga: '3/4 av 28', svar: 21, brak: true, mellanled: true };
+  const forl = { fraga: '3/4', svar: 0.75, brak: true, mellanled: true, form: 'bråkform' };
+  const kvot = { fraga: '3/4 : 1/2', svar: 1.5, brak: true, mellanled: true, form: 'blandad form' };
+  const brak = [
+    [plus, '[3/4] + [1/6] = [9/12] + [2/12] = [11/12]', 'ratt'], [plus, '3/4 + 1/6 = 9/12 + 2/12 = 11/12', 'ratt'],
+    [plus, '[3/4]+[1/6]=[9/12]+[2/12]=[11/12]', 'ratt'], [plus, '[9/12] + [2/12] = [11/12]', 'ratt'],
+    [plus, '[11/12]', 'fel'], [plus, '[3/4] + [1/6] = [11/12]', 'fel'],                                    // ensamt svar, frågan = svaret
+    [plus, '[3/4] + [1/6] = [9/12] + [3/12] = [11/12]', 'fel'],                                             // ett led med fel värde
+    [plus, '[3/4] + [1/6] = [9/12] + [2/12] = [22/24]', 'fel'],                                             // rätt värde, fel form
+    [plus, '[3/4] + [1/6] = [9/12] + [2/12] = 0,9167', 'fel'],
+    [bland, '2[1/3]', 'ratt'], [bland, '2 1/3', 'ratt'], [bland, '[7/3]', 'fel'], [bland, '7/3', 'fel'], [bland, '2[2/6]', 'fel'],
+    [bland, '[1/2] + 1[5/6] = [3/6] + 1[5/6] = 1[8/6] = 2[2/6] = 2[1/3]', 'ratt'],
+    [av, '[3/4] av 28 = 28 : 4 · 3 = 7 · 3 = 21', 'ratt'], [av, '21', 'fel'], [av, '[3/4] · 28 = 21', 'fel'],
+    [forl, '[(3 · 5)/(4 · 5)] = [15/20]', 'ratt'], [forl, '[15/20]', 'fel'], [forl, '[3/4] = [15/20]', 'fel'],
+    [forl, '[(3 · 5)/(4 · 5)] = 0,75', 'fel'],
+    [kvot, '[([3/4])/([1/2])] = [(3 · 2)/(4 · 1)] = [6/4] = 1[1/2]', 'ratt'], [kvot, '1[1/2]', 'fel'],
+    [{ ordning: [0.5, 2 / 3, 0.75], brak: true }, ['[1/2]', '[2/3]', '[3/4]'], 'ratt'],
+    [{ ordning: [0.5, 2 / 3, 0.75], brak: true }, ['[1/2]', '[3/4]', '[2/3]'], 'fel'],
+    [{ svar: 1200 / 4, brak: true }, '1 200/4', 'ratt'],                                                    // 1200/4, inte blandad form 1 + 200/4
+    [{ svar: 1000 }, '1 000', 'ratt'], [{ svar: 2.5, form: 'tal' }, '2,5', 'ratt'], [{ svar: 2.5, brak: true, form: 'tal' }, '5/2', 'fel'],
+    [{ svar: 2.5, brak: true, form: 'decimalform' }, '2[1/2]', 'fel'], [{ svar: 3, brak: true, form: 'enklaste form' }, '3', 'ratt']];
+  for (const [d, s, v] of brak) if (R.rattaDel(d, s) !== v) fel(`BRÅK: ${JSON.stringify(d)} med ${JSON.stringify(s)} blir ${R.rattaDel(d, s)}, ska vara ${v}`);
+  const besked = [[plus, '[3/4] + [1/6] = [9/12] + [2/12] = [22/24]', 'Skriv svaret i enklaste form'], [bland, '[7/3]', 'Skriv svaret i blandad form'],
+    [bland, '[8/3]', null], [plus, '[22/24]', null], [{ svar: 2.5, brak: true, form: 'tal' }, '5/2', 'Skriv svaret som ett tal']];
+  for (const [d, s, v] of besked) if (R.formBesked(d, s) !== v) fel(`BRÅK – beskedet: ${JSON.stringify(s)} ger ${JSON.stringify(R.formBesked(d, s))}, ska vara ${JSON.stringify(v)}`);
+}
 
 // FAKTORTRÄDET, Joachims sabotage (2026-12-05): 18 → 3 · 5, 5 → 2 · 3. Primtalen 3 · 2 · 3 ger 18, men 3 · 5 är inte 18.
 {
