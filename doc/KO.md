@@ -345,6 +345,11 @@ och hur det backas.
   men facit binder formen per pil (A enklaste form, B och C blandad form). Provet rättar efter facit, så 5/4 för B är
   fel med beskedet "Skriv svaret i blandad form". Vill du att B och C godtar båda formerna, ändra facits form (t.ex.
   `form: bråkform eller blandad form`, en ny form) eller uppgiftens text.
+- [ ] **ÖPPEN PUNKT: rälens boknamn bryts mitt i ordet** ("Multiplikati|on och division", "Grundförstå|else"): rälen
+  är smal, och `overflow-wrap: anywhere` bryter utan bindestreck (Chromium avstavar inte på Windows). Fanns redan i
+  del 3. Förslag: ett mindre typsnitt i `.rp-rail-namn` eller kortTitel utan boknamnet. Inte ändrat i natt.
+- [ ] **ÖPPEN PUNKT: elevtexterna.** Elevtext-låset har 3072 nya mallar (Taluppfattning och Bråk, rubriker, frågor,
+  "Svara i … form.", "Skriv svaret i …"). De väntar på "Godkänn elevtexterna".
 
 ## Kapitel 1 åk 7 i nytt format (Joachim 2026-12-06)
 
