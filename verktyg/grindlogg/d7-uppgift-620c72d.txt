@@ -1,0 +1,35 @@
+UPPGIFT-GRIND — K-A bokstav · K-A egen rad · K-B beräkna-kedjan · K-C två rutor
+
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=1A (8 uppgifter)
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=1B (8 uppgifter)
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=2A (6 uppgifter)
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=2B (6 uppgifter)
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=3A (10 uppgifter)
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=3B (10 uppgifter)
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=4A (10 uppgifter)
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=4B (10 uppgifter)
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=1A (10 uppgifter)
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=1B (10 uppgifter)
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2A (10 uppgifter)
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2B (10 uppgifter)
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=3A (10 uppgifter)
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=3B (10 uppgifter)
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=4A (12 uppgifter)
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=4B (12 uppgifter)
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=1A (8 uppgifter)
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=1B (8 uppgifter)
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=2A (6 uppgifter)
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=2B (6 uppgifter)
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=3A (10 uppgifter)
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=3B (10 uppgifter)
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=4A (10 uppgifter)
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=4B (10 uppgifter)
+✓ ak7/k1/d7-division/uppgift.html?test=stora-test1 (7 uppgifter)
+✓ ak7/k1/d7-division/uppgift.html?test=sma-test1 (7 uppgifter)
+✓ ak7/k1/d7-division/uppgift.html?test=storasma-test1 (7 uppgifter)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 2 anmälda mätvärden blev verkliga värden
+
+✓ UPPGIFT-GRIND GRÖN · 28 sidor, 241 uppgifter

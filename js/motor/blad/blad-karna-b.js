@@ -893,6 +893,34 @@ var FORL_BESKED = {
   rakna:   { hint: 'Räkna ut multiplikationen i täljaren och i nämnaren.' },
   storre:  { hint: 'Förläng med det minsta talet som gör nämnaren till ett heltal.' }
 };
+/* FÖRLÄNGNINGEN RÄTTAS PÅ VÄRDE (Joachim 2026-12-10, k1 d7, KONVENTIONER "Mellanled rättas på värde"): varje faktor
+   godtas om täljaren och nämnaren förlängs med SAMMA tal och nämnaren blir ett heltal (55,2 / 0,3 med 10, 30 eller 100).
+   Ledet efter är det förlängda bråket med den faktorn. Förr prövades båda rutorna mot datans faktor, den minsta
+   tiopotensen; datans faktor är nu bara facit. */
+function forlKandidater(varde, del){            // "55,2 · 10" mot delen 55,2 → [10]; null om det inte är en produkt
+  var bitar = String(varde).split(/[·*x×]/);
+  if(bitar.length !== 2) return null;
+  var a = evalUttryck(bitar[0]), b = evalUttryck(bitar[1]), k = [];
+  if(Math.abs(a - del) < 1e-9 && b > 0) k.push(b);
+  if(Math.abs(b - del) < 1e-9 && a > 0) k.push(a);
+  return k;
+}
+function forlHeltal(namnare, k){ var x = namnare * k; return Math.abs(x - Math.round(x)) < 1e-9 && Math.round(x) !== 0; }
+/* Radens faktor: ur förlängningsledet (täljaren först, sedan nämnaren), annars ur det förlängda bråkets nämnare,
+   annars ur dess täljare, sist datans. Bara en faktor som ger ett heltal i nämnaren räknas. */
+function forlRad(rad){
+  var led = rad.querySelectorAll('.ovn-in[data-forlled]'), fb = rad.querySelectorAll('.ovn-in[data-forlbrak]');
+  var dT = evalUttryck(decodeURIComponent(led[0].dataset.forlled)), dN = evalUttryck(decodeURIComponent(led[1].dataset.forlled));
+  function giltiga(inp, del){ return (forlKandidater(inp.value, del) || []).filter(function(k){ return forlHeltal(dN, k); }); }
+  var kT = giltiga(led[0], dT), kN = giltiga(led[1], dN);
+  var k = kT.filter(function(a){ return !kN.length || kN.some(function(b){ return Math.abs(a - b) < 1e-9; }); })[0];
+  if(k === undefined) k = kT[0];
+  if(k === undefined) k = kN[0];
+  if(k === undefined && fb[1] && String(fb[1].value).trim() !== ''){ var kb = evalUttryck(fb[1].value) / dN; if(forlHeltal(dN, kb)) k = kb; }
+  if(k === undefined && fb[0] && String(fb[0].value).trim() !== ''){ var ka = evalUttryck(fb[0].value) / dT; if(forlHeltal(dN, ka)) k = ka; }
+  if(k === undefined) k = Number(led[0].dataset.forlfaktor);
+  return { dT: dT, dN: dN, k: k, kT: kT, led: led };
+}
 
 /* Svenskt talformat utan flyttalsskräp: 2,268 · 100 är 226,8 och inget annat. */
 /* Koefficienten i en täljare som bär en variabel: 'x' → 1, '3x' → 3, '0,5x' → 0,5. */
@@ -2957,33 +2985,29 @@ function bygg_blad(rotEl, blad){
         ok = !_harTecken && !isNaN(_pv) && Math.abs(_pv - _pf) < 1e-9;
         if(!ok) _besked = FORL_BESKED.produkt.hint;
       } else if(inp.dataset.forlled !== undefined){
-        /* LED 1: delen multiplicerad med faktorn, utskrivet. Faktorn är datans — den minsta
-           tiopotens som gör nämnaren till ett heltal — så "samma tal i täljare och nämnare" följer
-           av att båda rutorna prövas mot den. */
-        var _fd = evalUttryck(decodeURIComponent(inp.dataset.forlled));
-        var _ff = Number(inp.dataset.forlfaktor);
-        var _delar = String(inp.value).split(/[·*x×]/);
+        /* LED 1: delen multiplicerad med en faktor, utskrivet. Faktorn godtas om den gör nämnaren till ett heltal
+           och är densamma i täljaren och nämnaren (forlRad, på värde — Joachim 2026-12-10). */
+        var _fr = forlRad(inp.closest('.ovn-brak-rad'));
+        var _arN = inp === _fr.led[1];
+        var _kand = forlKandidater(inp.value, _arN ? _fr.dN : _fr.dT);
         ok = false;
-        if(_delar.length === 2){
-          var _a = evalUttryck(_delar[0]), _b = evalUttryck(_delar[1]);
-          var narA = Math.abs(_a - _fd) < 1e-9, narB = Math.abs(_b - _ff) < 1e-9;
-          var narA2 = Math.abs(_a - _ff) < 1e-9, narB2 = Math.abs(_b - _fd) < 1e-9;
-          ok = (narA && narB) || (narA2 && narB2);
-          if(!ok){
-            var harDelen = narA || narB2;
-            _besked = harDelen ? FORL_BESKED.faktor.hint : FORL_BESKED.utskriven.hint;
-          }
+        if(_kand){
+          ok = _kand.some(function(k){
+            if(!forlHeltal(_fr.dN, k)) return false;
+            // nämnaren: samma faktor som täljaren, när täljaren har en
+            return !_arN || !_fr.kT.length || _fr.kT.some(function(t){ return Math.abs(t - k) < 1e-9; });
+          });
+          if(!ok) _besked = _kand.length ? FORL_BESKED.faktor.hint : FORL_BESKED.utskriven.hint;
         } else if(String(inp.value).trim() !== '') _besked = FORL_BESKED.utskriven.hint;
       } else if(inp.dataset.forlbrak !== undefined){
-        /* LED 2: det förlängda talet, strikt. 552 godtas, 5520 inte — värdet ska vara uträknat,
-           inte förlängt en gång till. */
+        /* LED 2: det förlängda bråket med radens faktor (ur led 1), strikt uträknat. 552 / 3 efter "· 10" godtas,
+           5520 inte — värdet ska vara uträknat med faktorn i ledet före. */
+        var _fr2 = forlRad(inp.closest('.ovn-brak-rad'));
+        var _fbAlla = inp.closest('.ovn-brak-rad').querySelectorAll('.ovn-in[data-forlbrak]');
+        var _fdel = inp === _fbAlla[1] ? _fr2.dN : _fr2.dT;
         var _fv = evalUttryck(inp.value);
-        var _facit = evalUttryck(inp.dataset.forlbrak);
-        ok = !isNaN(_fv) && Math.abs(_fv - _facit) < 1e-9;
-        if(!ok && !isNaN(_fv)){
-          _besked = (_fv > _facit && Math.abs(_fv % _facit) < 1e-9)
-            ? FORL_BESKED.storre.hint : FORL_BESKED.rakna.hint;
-        }
+        ok = !isNaN(_fv) && Math.abs(_fv - _fdel * _fr2.k) < 1e-9 * Math.max(1, Math.abs(_fdel * _fr2.k));
+        if(!ok && !isNaN(_fv)) _besked = FORL_BESKED.rakna.hint;
       } else if(inp.dataset.mellanvarde !== undefined){
         // TILLAGT LED: ett steg på vägen, alltså samma värde som svaret.
         var _mv = evalUttryck(inp.value);

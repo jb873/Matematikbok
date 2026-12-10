@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matematik · Taluppfattning · Division med stora och små tal</title>
+<!-- UPPGIFTSSIDAN för k1 Del 7 Division med stora och små tal i det nya formatet (doc/KONVENTIONER.md
+     "Uppgiftssidan (arbetsytan)"; d6 som mall). Ett blad per sida, Blad A/B som växel: ?moment=stora|sma|storasma&blad=1A …
+     Moment 1–3 med Blad 1–4 i A och B och Test 1 per moment (?test=stora-test1|sma-test1|storasma-test1) (Joachim
+     2026-12-10): blad-k1-d7-moment.js, ordagrant ur doc/innehall/k1-d7-division.md och k1-d7-metodtraning.md.
+     Bladet ritas av bladkärnan (blad-karna-b.js). Spärren: NivaRad (§3). Skalet: js/motor/arbetsyta/. -->
+<link rel="stylesheet" href="../../../fonts/fonts.css?v=d5d13317">
+<link rel="stylesheet" href="../../../js/motor/blad/ak7-delkapitel-kanon.css?v=3ed76829">
+<link rel="stylesheet" href="../../../js/motor/blad/ak7-k1blad-kanon.css?v=4b120c41">
+<link rel="stylesheet" href="../../../js/motor/blad/karna-b-grund.css?v=032f15ca">
+<!-- Tabbtecknet i luckmeningen ("0,84 / 4:  84 / 4 = 21. Svaret har ▢ decimaler.") är talföljdens fasta mellanrum. -->
+<link rel="stylesheet" href="../../../js/motor/blad/karna-b-talfoljd.css?v=106d0a89">
+<link rel="stylesheet" href="../../../js/motor/blad/karna-b-ordna.css?v=c1db8b4f">
+<link rel="stylesheet" href="../../../js/motor/blad/tecken.css?v=1d1f4add">
+<link rel="stylesheet" href="../../../js/motor/keypad.css?v=854b92c9">
+<link rel="stylesheet" href="../../../js/motor/arbetsyta/arbetsyta.css?v=c44f5219">
+<style>
+:root{
+  --ink:#12110f; --ink-soft:#3d3630; --ink-faint:#7a6e65;
+  --paper:#f6f1e8; --paper-lt:#faf7f1; --paper-dk:#ede6d6;
+  --navy:#0f1e2e; --navy-mid:#1a3045;
+  --gold:#9a7228; --gold-lt:#c49a40;
+  --blue:#1b4b8a; --blue-lt:#2560a8;
+  --green:#2d6a4f;
+  --serif:'Cormorant Garamond', Georgia, serif;
+  --cinzel:'Cinzel', 'Times New Roman', serif;
+  --body:'Source Serif 4', Georgia, serif;
+  --c-rakna:#16a34a;
+  --success:#16a34a; --success-bg:#dcfce7;
+  --error:#dc2626;   --error-bg:#fee2e2;
+  --bg-warm:#f3ecdd;
+  --mono:'Source Serif 4',Georgia,serif;
+  --rod:#b23b2e; --rod-lt:#c0392b;
+  --las:#9a9388;
+}
+/* Skalets formgivning (arbetsytan): arbetsyta.css. Bladkärnans: karna-b-grund.css. */
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="nav-brand">Matematik<span class="nav-sep">·</span><span>Åk 7</span></div>
+  <div class="nav-crumbs">
+    <a href="../../../index.html">Matematikbok</a>
+    <span class="crumb-sep">›</span>
+    <a href="../../../ak7.html">Årskurs 7</a>
+    <span class="crumb-sep">›</span>
+    <a href="../../../ak7-k1.html">Kapitel 1</a>
+    <span class="crumb-sep">›</span>
+    <a href="index.html">Division med stora och små tal</a>
+  </div>
+</nav>
+
+<div class="nf-topp"><a class="nf-tillbaka" id="nf-tillbaka" href="index.html">← Tillbaka</a></div>
+<main class="nf-yta" id="nf-yta">
+  <!-- Blad A/B som växel (kanonens bladnavigering) + "Föreläsning"; filmen fälls ut överst, under raden. -->
+  <div class="nf-verktyg" id="nf-verktyg">
+    <div class="blad-nav" id="nf-bladnav" role="tablist" aria-label="Bladets varianter"></div>
+    <button type="button" class="blad-nav-btn nf-genomgang" id="nf-genomgang" aria-expanded="false" hidden>Föreläsning</button>
+  </div>
+  <section class="nf-film" id="nf-film" hidden></section>
+</main>
+
+<footer>
+  <div>Digitalt läromedel i matematik</div>
+  <span>Division med stora och små tal</span>
+</footer>
+
+<!-- MASTERY (k1-storen). Varje grupp loggar på momentets löv (div-rakna:stora, :sma, :storasma). -->
+<script src="../../../js/mastery-karna.js?v=9bb61aab"></script>
+<script src="../../../js/mastery.js?v=cbd38426"></script>
+<!-- MOTOR: bladkärnan och dess UI -->
+<script src="../../../js/motor/blad/ak8-blad-ui.js?v=25be6b72"></script>
+<script src="../../../js/motor/blad/blad-karna-b.js?v=211d66e5"></script>
+<script src="../../../js/motor/blad/blad-k1-d7-moment.js?v=9c166dd7"></script>
+<script src="../../../js/motor/blad/nivarad.js?v=c84c8bdb"></script>
+<script src="../../../js/data/forelasningar.js?v=921d627b"></script>
+<script src="../../../js/motor/arbetsyta/arbetsyta.js?v=86fe90de"></script>
+
+<script>
+/* ── VAD SOM VISAS: ?moment=<id>&blad=<nr><variant>, t.ex. ?moment=sma&blad=2A, eller ?test=<id>. Utan moment:
+   Stora tal. Bladen kommer ur datafilen; sidan väljer bara vilket. Skalet (Arbetsyta) bär
+   Tillbaka, växeln, Föreläsning och placeringen av knappsatsen och knappraden. ── */
+(function(){
+  var AY = window.Arbetsyta;
+  var q = AY.retur();
+  /* TEST (?test=stora-test1 | sma-test1 | storasma-test1, KONVENTIONER "Arbetssidan", TEST): Joachims författade test, ett blad utan
+     växel — som k3 d3:s test. Tillbaka: momentsidan. Aldrig provbyggaren. */
+  var TESTEN = window.BLAD_K1_D7_TEST;
+  if(q.get('test') && TESTEN && window.bygg_blad){
+    var tid = TESTEN.test(q.get('test')) ? q.get('test') : 'stora-test1', tb = TESTEN.test(tid);
+    var nav0 = document.getElementById('nf-bladnav'); if(nav0) nav0.hidden = true;
+    document.title = 'Matematik · Taluppfattning · ' + tb.titel;
+    AY.vaxel({ nav: nav0, yta: document.getElementById('nf-yta'), varianter: [''], start: '',
+      id: function(){ return 'sheet-' + tid; }, etikett: function(){ return tb.titel; },
+      rita: function(mnt){ window.bygg_blad(mnt, tb); },
+      vidVisa: function(){
+        window.NF_BLAD = tid;
+        var kp = document.getElementById('ovn-keypad-shared');
+        if(kp && window.AK8_UI && AK8_UI.keypadBokstaver) AK8_UI.keypadBokstaver(kp, window.bladBokstaver(tb));
+      } });
+    var kpT = document.getElementById('ovn-keypad-shared');
+    if(kpT) AY.placera({ keypad: kpT, knapprader: '.nf-yta .ovn-kontroll-rad' });
+    return;
+  }
+  var MOMENTEN = { stora: window.BLAD_K1_D7_STORA, sma: window.BLAD_K1_D7_SMA, storasma: window.BLAD_K1_D7_STORASMA };
+  var momentId = MOMENTEN[q.get('moment')] ? q.get('moment') : 'stora', DATA = MOMENTEN[momentId];
+  // Tillbaka utan ?retur=: till momentsidan med DETTA moment öppet.
+  if(!q.get('retur')) document.getElementById('nf-tillbaka').href = 'index.html?moment=' + momentId;
+  var yta = document.getElementById('nf-yta'), nav = document.getElementById('nf-bladnav');
+  if(!DATA || !window.bygg_blad) return;
+  var m = /^(\d)([A-Za-z])?$/.exec(q.get('blad') || '') || [];
+  var MO = DATA.MOMENT;
+  var info = MO.blad.filter(function(b){ return String(b.nr) === m[1]; })[0] || MO.blad[0];
+  var start = (m[2] || 'A').toUpperCase(), data = {}, NR = window.NivaRad;
+  /* SPÄRREN (NivaRad, KONVENTIONER §3): Blad 1 och 2 alltid öppna, Blad 3 och 4 vid 80 % rätt på bladet före. En
+     direktlänk till ett låst blad går tillbaka till momentsidan. */
+  if(NR && MO.nivaPrefix && !NR.nadd(MO.nivaPrefix, MO.nivaId, info.nr)){ location.replace(document.getElementById('nf-tillbaka').href); return; }
+  // Alla moment har A och B. Bokstaven bara vid flera varianter (K-A).
+  var varianter = MO.varianter;
+  if(varianter.length < 2) nav.hidden = true;
+  document.title = 'Matematik · Taluppfattning · ' + MO.titel + ' · Blad ' + info.nr;
+  AY.vaxel({ nav: nav, yta: yta, varianter: varianter, start: start,
+    id: function(b){ return 'sheet-' + momentId + '-' + info.nr + b; },
+    rita: function(mnt, b){
+      data[b] = DATA.blad(info.nr + b);
+      // Varje Kontrollera: rätta rutor av alla → NivaRad, som låser upp nästa blad när kravet nås (80 % på rutor).
+      data[b].onResultat = function(ratt, totalt){
+        if(NR && MO.nivaPrefix) NR.klarade(MO.nivaPrefix, MO.nivaId, info.nr, MO.blad.length, ratt, totalt, MO.nivaKrav);
+      };
+      window.bygg_blad(mnt, data[b]);
+    },
+    vidVisa: function(b){
+      window.NF_BLAD = info.nr + b;
+      var kp = document.getElementById('ovn-keypad-shared');
+      if(kp && window.AK8_UI && AK8_UI.keypadBokstaver) AK8_UI.keypadBokstaver(kp, window.bladBokstaver(data[b]));
+      try { var r = q.get('retur'); history.replaceState(null, '', '?moment=' + momentId + '&blad=' + info.nr + b + (r ? '&retur=' + encodeURIComponent(r) : '')); } catch(e){}
+    } });
+  /* FÖRELÄSNING: ingen film per blad — filmerna står på momentsidan. */
+  AY.film({ knapp: document.getElementById('nf-genomgang'), yta: document.getElementById('nf-film'), video: null });
+  var kp = document.getElementById('ovn-keypad-shared');
+  if(kp) AY.placera({ keypad: kp, knapprader: '.nf-yta .ovn-kontroll-rad' });
+})();
+</script>
+
+<script src="../../../js/motor/keypad-clearance.js?v=3acb2b62"></script>
+<script src="../../../js/elevfeedback.js?v=6ddfcedb" defer></script>
+</body>
+</html>

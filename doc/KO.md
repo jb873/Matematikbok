@@ -24,7 +24,9 @@ Varje punkt säger vad som brister, var det mättes och när.
   på disk (`verktyg/grindlogg/sidlist-be0e819.txt`). 2026-12-08 (k1 d5): samma 13, samma sidor; `blad-k1-d5.js` står
   bland motorfilerna som ingen sida laddar, som d1–d4:s gamla filer (`verktyg/grindlogg/sidlist-b796385.txt`).
   2026-12-09 (k1 d6): samma 13; 24 sidor per brott (d6:s uppgiftssida tillkom) och 7 motorfiler som ingen sida laddar
-  (`blad-k1-d6.js` tillkom, som d5:s) (`verktyg/grindlogg/sidlist-bfeaf4d.txt`).
+  (`blad-k1-d6.js` tillkom, som d5:s) (`verktyg/grindlogg/sidlist-bfeaf4d.txt`). 2026-12-10 (k1 d7): samma 13; 25
+  sidor per brott (d7:s uppgiftssida tillkom) och 8 motorfiler som ingen sida laddar (`blad-k1-d7.js` tillkom)
+  (`verktyg/grindlogg/d7-sidlist-620c72d.txt`).
 
 - [x] **Alla svarsrutor växer (order Breda rutor, Joachim 2026-12-10: "inget nytt beslut", K-E och golvregeln).**
   Bladkärnan b: `BLAD_VAXER` är `.ovn-in`, så varje svarsruta växer, också de breda (`ovn-langsvar`: bredden efter
@@ -217,7 +219,8 @@ Varje punkt säger vad som brister, var det mättes och när.
   och 160 borttagna (d5:s blad, test och banker väntar på godkännande som de andra). Efter åttans moment 2 v2: 2 663 nya
   och 239 borttagna (v2:s texter nya, v1:s typvalstexter borta). Efter k1 d4 v2 (2026-12-09): 2 670 nya och 239
   borttagna (d4 v2:s nya texter, bland dem "Räcker grädden?" och "Hur mycket grädde blir över?"). Efter k1 d6
-  (2026-12-09): 2 708 nya och 250 borttagna (`verktyg/grindlogg/d6-elevtext-bfeaf4d.txt`).
+  (2026-12-09): 2 708 nya och 250 borttagna (`verktyg/grindlogg/d6-elevtext-bfeaf4d.txt`). Efter k1 d7 (2026-12-10):
+  2 739 nya och 254 borttagna (`verktyg/grindlogg/d7-elevtext-620c72d.txt`).
 
 ## Kapitel 1 åk 7 i nytt format (Joachim 2026-12-06)
 
@@ -242,6 +245,9 @@ Varje punkt säger vad som brister, var det mättes och när.
   10, 100 och 1000 med Blad 1–4 i A och B och Test 1 per moment ur `doc/innehall/k1-d5-tiopotenser.md`
   (`blad-k1-d5-moment.js`). Divisionsgrundbladets grupp 4 på Blad 4A. `blad-k1-d5.js` laddas inte längre av sidorna;
   kopiorna av d6:s blad och de oanvända generatorerna är borttagna ur den, och den står kvar som de andra.
+  **d7: stängt 2026-12-10** (order k1 d7): Stora tal, Små tal och Stora och små tal med Blad 1–4 i A och B och Test 1
+  per moment ur `doc/innehall/k1-d7-division.md` (`blad-k1-d7-moment.js`). Förlängningsbladets nivåer är blad;
+  `blad-k1-d7.js` laddas inte längre av sidorna, d5-kopian, generatorerna, introt och exemplet är borttagna.
 - [ ] **d8, fråga till Joachim (2026-12-10, före order 3): överslagsraden behöver två delar som inte finns.**
   Bladkärnans `overslag` ritar bara "uttryck ≈ ▢ = ▢". d8 har lästal med fråga ovanför raden och enhet efter svaret
   ("48,90 + 31,50 + 19,95 ≈ ▢ = ▢ kr", Överslag Blad 3 och 4, Test 1 uppgift 7) och blandade rader med egen
@@ -267,6 +273,8 @@ Varje punkt säger vad som brister, var det mättes och när.
   bank (`blad-k1-d5-metod.js`, källan `k1d5`, 8 uppgifter var och nya tal efter filens talregler). **d6: stängt
   2026-12-09** (order k1 d6): `mult-rakna:stora`, `:sma` och `:storasma` har bank (`blad-k1-d6-metod.js`, källan
   `k1d6`, 8 uppgifter var och nya tal efter filens talregler); generatorerna i `blad-k1-d6.js` är borttagna.
+  **d7: stängt 2026-12-10** (order k1 d7): `div-rakna:stora`, `:sma` och `:storasma` har bank (`blad-k1-d7-metod.js`,
+  källan `k1d7`, 8 uppgifter var och nya tal efter filens talregler; provat 3000 dragningar per form, 0 fel).
 - [x] **d4 flyttad till bladkärnan b (Joachim 2026-12-08, svar på morgonrapporten punkt 2).** Stängd här. Två nya
   former i formkedjan, byggda av de befintliga rutorna: blandad form (`{form:'blandad', svar:'1 3/4'}`, heltalsruta +
   bråk i enklaste form) och bråk med given nämnare (`{form:'taljare', namnare:100, svar:15}`); regeln står i
@@ -312,6 +320,32 @@ Varje punkt säger vad som brister, var det mättes och när.
   Smalruta-svepet (`lastal-smalruta-<del>-fdb3d54.txt`): d6 alla blad grönt, lästalsrutan "växer" (44 provade);
   ett blad per delkapitel med lästal, d2 addsub 3, d3 negativa 4, d4 brakdec 3 (omkörd, `-d4-om-`), d5 mult 3,
   d7 och d10, gröna, rutan "ryms". 48 000 000 i Stora och små tal 3A: 90 → 109 px, inget klipp.
+- [x] **d7 i nytt format: byggd 2026-12-10 (order "k1 d7 Division i nytt format").** Underlag
+  `doc/innehall/k1-d7-division.md` och `k1-d7-metodtraning.md` (kopior av de kontrollerade filerna, md5 lika). Tre
+  moment, ett per löv: Stora tal, Små tal, Stora och små tal, Blad 1–4 i A och B och Test 1 per moment
+  (`blad-k1-d7-moment.js`). Filmerna: "Division med stora tal" på Stora tal, "Division med små tal" på Små tal, båda på
+  Stora och små tal (`ak7-k1-d7-<moment>` i `forelasningar.js`). Avsnitt 4 punkt 1–12: förlängningsbladets nivåer är
+  blad, låset och nyckeln `k1d7_naddNiva3_smaforl` borta; grupperna flyttade enligt punkt 6; d5-raderna i A; de två
+  multiplikationslästalen strukna; "Vilket tal saknas?" i stället för "Hur mycket är x?" (också i Små tal, Test 1
+  uppgift 4, som metodfilen skrev med den gamla frågan); 3,9 i stället för 3,90. **Punkt 4 i kärnan:** förlängningsraden
+  rättas på värde, varje faktor som ger nämnaren ett heltal godtas, ledet efter ska vara bråket förlängt med den faktorn
+  (`forlRad`, `blad-karna-b.js`; KONVENTIONER "Mellanled rättas på värde"). Prövat: 55,2/0,3 med 10, 30, 100 och
+  100 · 55,2 rätt; olika faktorer, faktorn 5 och fel led efter fel; d5:s förlängning (Division 2A/2B) rättas som förut.
+  `flerruts-grind.js` provar ett fel värde som inte längre kan vara en giltig faktor. Facit omräknat ur uttrycken: 233
+  rader, 0 fel. Röktest efter rutändringen: 24 blad och 3 test, facit allt rätt, fel svar 0 rätt, tom Kontrollera
+  markerar 0. Grindar (`verktyg/grindlogg/d7-*-620c72d.txt`, en i taget): gröna smalruta, brytning, keypad, notation,
+  momentsida, loggning, mellanled (d7 och d5), uppgift, minus, figur; röda bara de kända (kontroll 20, flerruts 124,
+  nämnare 6, koppling 1, sidlist 13).
+- [ ] **d7: elevernas resultat.** Den gamla sidan hade nivåraden med prefixet `k1d7` och låset `k1d7_naddNiva3_smaforl`
+  (borta, ordern); de nya bladen använder NivaRad med prefixet `k1d7` och momentets id
+  (`k1d7_naddNiva<n>_stora|sma|storasma`). Blad 1 och 2 är alltid öppna. De gamla nycklarna står kvar orörda.
+- [ ] **Ny elevtext i d7 (2026-12-10), väntar tills beslutet om elevtextlåset är taget:** momentens namn, bladens och
+  testens rubriker och lästal ur filen, filmernas titlar och bankernas rubriker. Elevtext-låset: 2 739 nya och 254
+  borttagna (`verktyg/grindlogg/d7-elevtext-620c72d.txt`).
+- [ ] **Förlängningens besked efter punkt 4 (2026-12-10), förslag på ny elevtext:** beskedet `faktor` säger "Multiplicera
+  täljaren och nämnaren med samma tal — det minsta av 10, 100 och 1000 som gör nämnaren till ett heltal.", men nu godtas
+  varje faktor som gör nämnaren till ett heltal. Förslag: "Multiplicera täljaren och nämnaren med samma tal, så att
+  nämnaren blir ett heltal." Beskedet `storre` ("Förläng med det minsta talet …") används inte längre. Inget är ändrat.
 - [ ] **d6: elevernas resultat.** Den gamla sidan hade nivåraden med prefixet `k1d6`; de nya bladen använder NivaRad
   med samma prefix och momentets id (`k1d6_naddNiva<n>_stora|sma|storasma`). Blad 1 och 2 är alltid öppna. Det
   gamla bladet Decimaltal större än 1 loggade redan på `mult-rakna:sma`, som Små tal Blad 2 gör.

@@ -56,6 +56,12 @@
     'ak7-k1-d6-stora':    [ { id: 'a1VbnML4Q_M', titel: 'Multiplikation med stora tal' } ],
     'ak7-k1-d6-sma':      [ { id: 'Ahtpc80E_wk', titel: 'Multiplikation med små tal' } ],
     'ak7-k1-d6-storasma': [ { id: 'EocXr32R-jY', titel: 'Multiplikation med stora och små tal' } ],
+    // k1 Del 7 Division med stora och små tal (Joachim 2026-12-10): den gamla sidans två filmer, flyttade ordagrant ur
+    // blad-k1-d7.js. "Division med stora tal" på Stora tal, "Division med små tal" på Små tal, båda på Stora och små tal.
+    'ak7-k1-d7-stora':    [ { id: '_Vp4ALmm7AM', titel: 'Division med stora tal' } ],
+    'ak7-k1-d7-sma':      [ { id: 'Tj8Z3GAw20k', titel: 'Division med små tal' } ],
+    'ak7-k1-d7-storasma': [ { id: '_Vp4ALmm7AM', titel: 'Division med stora tal' },
+                            { id: 'Tj8Z3GAw20k', titel: 'Division med små tal' } ],
     'ak7-k3-d1': [],
     'ak7-k3-d3': [],
     'ak7-k3-d4': [],

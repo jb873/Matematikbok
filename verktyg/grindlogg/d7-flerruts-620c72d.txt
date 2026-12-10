@@ -1,0 +1,176 @@
+FLERRUTS-GRIND — sista rutan rätt, övriga fel: raden får inte bli ✓; tallinje/talföljd/hopp visar status per ruta
+
+✗ ak8/k1/addsub-brak.html · 1Blad 1: 17/20 flerrutsrader provade · OPROVADE 3 rader (räknade men inte provade) · ej täckta 3 (kedjerad (blir inte grön av rätt svar: 2/5) ; kedjerad (blir inte grön av rätt svar: 23/20) ; kedjerad (blir inte grön av rätt svar: 47/100))
+✓ ak8/k1/addsub-brak.html · 2Blad 2: 13/13 flerrutsrader provade
+✗ ak8/k1/div-brak.html · 1Blad 1: 3/15 flerrutsrader provade · OPROVADE 12 rader (räknade men inte provade) · ej täckta 12 (47 ; 613 ; 2xy)
+✗ ak8/k1/div-brak.html · 2Blad 2: 10/13 flerrutsrader provade · OPROVADE 3 rader (räknade men inte provade) · ej täckta 3 (342 ; 476 ; 384)
+✓ ak8/k1/grunder.html · 1Tiosystemet: 4/4 flerrutsrader provade
+✓ ak8/k1/grunder.html · 2Räkna i positionssystemet: 3/3 flerrutsrader provade
+✓ ak8/k1/grunder.html · 3Storlek och ordning: 9/9 flerrutsrader provade
+✗ ak8/k1/grundpotenser.html · 1Grundpotenser: 0/36 flerrutsrader provade · OPROVADE 36 rader (räknade men inte provade) · ej täckta 15 (4·105 · 2·106 ; 3·104 · 3·109 ; 5·106 · 3·1011)
+✓ ak8/k1/kvadratrotter.html · (enda): 4/4 flerrutsrader provade
+✓ ak8/k1/kvadratrotter.html · (enda) nytt 1: 4/4 flerrutsrader provade
+✓ ak8/k1/kvadratrotter.html · (enda) nytt 2: 4/4 flerrutsrader provade
+✓ ak8/k1/kvadratrotter.html · (enda) nytt 3: 4/4 flerrutsrader provade
+✓ ak8/k1/mult-brak.html · 1Blad 1: 22/22 flerrutsrader provade
+✓ ak8/k1/mult-brak.html · 2Blad 2: 9/9 flerrutsrader provade
+✓ ak8/k1/negativa-tal.html · 1Grunder: 7/7 flerrutsrader provade
+✗ ak8/k1/negativa-tal.html · 2Addition och subtraktion: 4/12 flerrutsrader provade · OPROVADE 8 rader (räknade men inte provade)
+✗ ak8/k1/potenser.html · 1Potenser grund: 9/23 flerrutsrader provade · OPROVADE 14 rader (räknade men inte provade) · ej täckta 2 ((12 − 5)2 ; (7 + 4)2)
+✗ ak8/k1/potenser.html · 2Multiplikation och division: 4/12 flerrutsrader provade · OPROVADE 8 rader (räknade men inte provade) · ej täckta 8 (34 · 35 ; 25 · 26 ; 52 · 57)
+✓ ak8/k1/potenser.html · 3Prioriteringsregeln med poten: 10/10 flerrutsrader provade
+✗ ak8/k1/rakna-med-brak.html · 1Grunder i bråk: 0/7 flerrutsrader provade · OPROVADE 7 rader (räknade men inte provade) · ej täckta 7 (13 ; 45 ; 29)
+✗ ak8/k1/tiopotenser.html · 1Tiopotenser: 8/14 flerrutsrader provade · OPROVADE 6 rader (räknade men inte provade) · ej täckta 6 (104 · 105 ; 107 · 106 ; 100 · 108)
+✓ ak7/k1/d10-pluggtillprov · Talsystem – tiosystemet: 5/5 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · Talsystem – tallinjer: 5/5 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · Talsystem – jobba med tal: 5/5 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · Metoder i de fyra räknesätten: 6/6 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · Prioriteringsregeln: 8/8 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · Bråk och decimaltal: 4/4 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · Överslagsräkning: 23/23 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · Talsystem – tiosystemet: 5/5 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · Talsystem – tallinjer: 5/5 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · Talsystem – jobba med tal: 5/5 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · plugg: 1Tiosystemet›: 5/5 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · plugg: 2Tallinjer›: 5/5 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · plugg: 3Jobba med tal›: 5/5 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · plugg: 4Metoder i de fyra räkn: 6/6 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · plugg: 7Prioriteringsregeln›: 8/8 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · plugg: 10Bråk och decimaltal›: 4/4 flerrutsrader provade
+✓ ak7/k1/d10-pluggtillprov · plugg: 13Överslagsräkning›: 23/23 flerrutsrader provade
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html · Addition och subtraktion: 9/9 flerrutsrader provade
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html · Addition och subtraktion: 9/9 flerrutsrader provade
+✓ ak7/k1/d3-negativa-tal/uppgift.html · Negativa tal: 7/7 flerrutsrader provade
+✓ ak7/k1/d3-negativa-tal/uppgift.html · Negativa tal: 7/7 flerrutsrader provade
+✓ ak7/k1/d4-brak-decimal/uppgift.html · Bråkform och decimalform: 7/7 flerrutsrader provade
+✓ ak7/k1/d4-brak-decimal/uppgift.html · Bråkform och decimalform: 7/7 flerrutsrader provade
+✓ ak7/k1/d6-multiplikation/uppgift.html · Stora tal: 4/4 flerrutsrader provade
+✓ ak7/k1/d6-multiplikation/uppgift.html · Stora tal: 4/4 flerrutsrader provade
+✓ ak7/k1/d7-division/uppgift.html · Stora tal: 4/4 flerrutsrader provade
+✓ ak7/k1/d7-division/uppgift.html · Stora tal: 4/4 flerrutsrader provade
+✓ ak7/k1/d8-avrundning · Avrunda miniräknarens svar: 24/24 flerrutsrader provade
+✓ ak7/k1/d8-avrundning · Avrunda miniräknarens svar: 24/24 flerrutsrader provade
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal – nivå 1 nivå 1: 6/6 flerrutsrader provade
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal – nivå 1  nytt 1: 6/6 flerrutsrader provade
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal – nivå 1  nytt 2: 6/6 flerrutsrader provade
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal – nivå 1  nytt 3: 6/6 flerrutsrader provade
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal – nivå 2 nivå 2: 6/6 flerrutsrader provade
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal – nivå 2  nytt 1: 6/6 flerrutsrader provade
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal – nivå 2  nytt 2: 6/6 flerrutsrader provade
+✓ ak7/k2/d2-byta-form · Bråk ↔ decimal – nivå 2  nytt 3: 6/6 flerrutsrader provade
+✓ ak7/k2/d2-byta-form · …ad form och bråkform –  nivå 1: 8/8 flerrutsrader provade
+✓ ak7/k2/d2-byta-form · …ad form och bråkform –  nytt 1: 8/8 flerrutsrader provade
+✓ ak7/k2/d2-byta-form · …ad form och bråkform –  nytt 2: 8/8 flerrutsrader provade
+✓ ak7/k2/d2-byta-form · …ad form och bråkform –  nytt 3: 8/8 flerrutsrader provade
+✓ ak7/k2/d2-byta-form · …ad form och bråkform –  nivå 2: 11/11 flerrutsrader provade
+✓ ak7/k2/d2-byta-form · …ad form och bråkform –  nytt 1: 11/11 flerrutsrader provade
+✓ ak7/k2/d2-byta-form · …ad form och bråkform –  nytt 2: 11/11 flerrutsrader provade
+✓ ak7/k2/d2-byta-form · …ad form och bråkform –  nytt 3: 11/11 flerrutsrader provade
+✓ ak7/k2/d2-byta-form · Räkna med former – nivå  nivå 1: 9/9 flerrutsrader provade
+✓ ak7/k2/d2-byta-form · Räkna med former – nivå  nytt 1: 9/9 flerrutsrader provade
+✓ ak7/k2/d2-byta-form · Räkna med former – nivå  nytt 2: 9/9 flerrutsrader provade
+✓ ak7/k2/d2-byta-form · Räkna med former – nivå  nytt 3: 9/9 flerrutsrader provade
+✓ ak7/k2/d2-byta-form · Räkna med former – nivå  nivå 2: 9/9 flerrutsrader provade
+✓ ak7/k2/d2-byta-form · Räkna med former – nivå  nytt 1: 9/9 flerrutsrader provade
+✓ ak7/k2/d2-byta-form · Räkna med former – nivå  nytt 2: 9/9 flerrutsrader provade
+✓ ak7/k2/d2-byta-form · Räkna med former – nivå  nytt 3: 9/9 flerrutsrader provade
+✓ ak7/k2/d4-jamfora-brak · Jämföra bråk: 12/12 flerrutsrader provade
+✓ ak7/k2/d5-addsub-brak · …traktion med bråk – Stencil 1: 17/17 flerrutsrader provade
+✓ ak7/k2/d5-addsub-brak · …traktion med bråk – Ste nytt 1: 16/16 flerrutsrader provade
+✓ ak7/k2/d5-addsub-brak · …traktion med bråk – Ste nytt 2: 17/17 flerrutsrader provade
+✓ ak7/k2/d5-addsub-brak · …traktion med bråk – Ste nytt 3: 17/17 flerrutsrader provade
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna –  nivå 1: 8/8 flerrutsrader provade
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna –  nytt 1: 8/8 flerrutsrader provade
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna –  nytt 2: 8/8 flerrutsrader provade
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna –  nytt 3: 8/8 flerrutsrader provade
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna –  nivå 2: 7/7 flerrutsrader provade
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna –  nytt 1: 7/7 flerrutsrader provade
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna –  nytt 2: 7/7 flerrutsrader provade
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna –  nytt 3: 7/7 flerrutsrader provade
+✓ ak7/k2/d5-addsub-brak · …kna med blandad form –  nivå 1: 4/4 flerrutsrader provade
+✓ ak7/k2/d5-addsub-brak · …kna med blandad form –  nytt 1: 5/5 flerrutsrader provade
+✓ ak7/k2/d5-addsub-brak · …kna med blandad form –  nytt 2: 7/7 flerrutsrader provade
+✓ ak7/k2/d5-addsub-brak · …kna med blandad form –  nytt 3: 7/7 flerrutsrader provade
+✓ ak7/k2/d5-addsub-brak · …kna med blandad form –  nivå 2: 3/3 flerrutsrader provade
+✓ ak7/k2/d5-addsub-brak · …kna med blandad form –  nytt 1: 4/4 flerrutsrader provade
+✓ ak7/k2/d5-addsub-brak · …kna med blandad form –  nytt 2: 3/3 flerrutsrader provade
+✓ ak7/k2/d5-addsub-brak · …kna med blandad form –  nytt 3: 4/4 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · …h andel av ett antal –  nivå 1: 4/4 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · …h andel av ett antal –  nytt 1: 2/2 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · …h andel av ett antal –  nytt 2: 4/4 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · …h andel av ett antal –  nytt 3: 4/4 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · … och andel – blad 2 (sv nivå 2: 3/3 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · … och andel – blad 2 (sv nytt 1: 3/3 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · … och andel – blad 2 (sv nytt 2: 3/3 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · … och andel – blad 2 (sv nytt 3: 3/3 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 1 nivå 1: 7/7 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 1 niv nytt 1: 4/4 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 1 niv nytt 2: 5/5 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 1 niv nytt 3: 4/4 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 2 (sv nivå 2: 10/10 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 2 (sv nytt 1: 4/4 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 2 (sv nytt 2: 5/5 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk – blad 2 (sv nytt 3: 4/4 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · …ltiplikation med blanda nivå 1: 3/3 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · …ltiplikation med blanda nytt 1: 3/3 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · …ltiplikation med blanda nytt 2: 3/3 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · …ltiplikation med blanda nytt 3: 3/3 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · …on med blandad form – s nivå 2: 4/4 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · …on med blandad form – s nytt 1: 3/3 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · …on med blandad form – s nytt 2: 4/4 flerrutsrader provade
+✓ ak7/k2/d6-multiplikation-brak · …on med blandad form – s nytt 3: 4/4 flerrutsrader provade
+✓ ak7/k2/d7-division-brak · Division med bråk: 42/42 flerrutsrader provade
+✓ ak7/k3/d2-monster-nyformat/uppgift.html · Fortsätta talföljder: 22/22 flerrutsrader provade
+✓ ak7/k3/d2-monster-nyformat/uppgift.html · Fortsätta talföljder: 22/22 flerrutsrader provade
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html · Upprepad addition: 1/1 flerrutsrader provade
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html · Upprepad addition: 1/1 flerrutsrader provade
+✓ ak7/k3/d7-pluggtillprov · Negativa tal: 6/6 flerrutsrader provade
+✓ ak7/k3/d7-pluggtillprov · plugg: 2Negativa tal›: 6/6 flerrutsrader provade
+✗ ak7/k4/d1-procent/uppgift.html · Procent och byta form: 10/10 flerrutsrader provade · status per ruta saknas: [✗✗✗✗✗✗✗✗ / fel,fel,fel,fel,fel,fel,fel,fel]
+✗ ak7/k4/d1-procent/uppgift.html · Procent och byta form: 10/10 flerrutsrader provade · status per ruta saknas: [✗✗✗✗✗✗✗✗ / fel,fel,fel,fel,fel,fel,fel,fel]
+✓ ak7/k4/d3-pluggtillprov/uppgift.html · Plugg Procent och byta form: 11/11 flerrutsrader provade
+✓ ak7/k4/d3-pluggtillprov/uppgift.html · Plugg Procent och byta form: 11/11 flerrutsrader provade
+✓ ak8/k2/d1-algebraiska-uttryck · Förenkla uttryck – blad 3: 3/3 flerrutsrader provade
+✓ ak8/k2/d1-algebraiska-uttryck · Förenkla uttryck – blad  nytt 1: 3/3 flerrutsrader provade
+✓ ak8/k2/d1-algebraiska-uttryck · Förenkla uttryck – blad  nytt 2: 3/3 flerrutsrader provade
+✓ ak8/k2/d1-algebraiska-uttryck · Förenkla uttryck – blad  nytt 3: 3/3 flerrutsrader provade
+✓ ak8/k2/d3-parentes · …lus framför parentes – nivå 1: 4/4 flerrutsrader provade
+✓ ak8/k2/d3-parentes · …lus framför parentes – nivå 3: 3/3 flerrutsrader provade
+✓ ak8/k2/d3-parentes · …ikation med parentes – nivå 1: 1/1 flerrutsrader provade
+✓ ak8/k2/d3-parentes · …ikation med parentes – nivå 2: 2/2 flerrutsrader provade
+✓ ak8/k2/d3-parentes · …ikation med parentes – nivå 3: 4/4 flerrutsrader provade
+✓ ak8/k3/d2-repetition/uppgift.html · Repetition från åk 7: 26/26 flerrutsrader provade
+✓ ak8/k3/d2-repetition/uppgift.html · Repetition från åk 7: 26/26 flerrutsrader provade
+✗ ak8/k3/d3-miniraknare/uppgift.html · … del och hela med miniräknare: 12/12 flerrutsrader provade · status per ruta saknas: [---- / -,-,-,-] ; [---- / -,-,-,-] ; [-- / -,-]
+✗ ak8/k3/d3-miniraknare/uppgift.html · … del och hela med miniräknare: 12/12 flerrutsrader provade · status per ruta saknas: [---- / -,-,-,-] ; [---- / -,-,-,-] ; [-- / -,-]
+✓ ak7/k3/repetition-taluppfattning · prov: 15/15 uppgifter med flera deluppgifter provade (en fel, resten rätt → 43/58)
+
+V14 — mätpunkter per sida
+  ✗ 1 NY röd: sida i listan gav NOLL mätpunkter, utan skäl och utan etikett:
+      ak7/k3/d5-problemlosning-nyformat/uppgift.html
+      En oavsiktlig nolla är ett fynd att utreda — skriv inte bort den som skäl.
+      undantagen: ak7/k1/d1-positionssystem/index.html — inga rutor på momentsidan
+      undantagen: ak7/k1/d2-fyraraknesatt/index.html — inga rutor på momentsidan
+      undantagen: ak7/k1/d3-negativa-tal/index.html — inga rutor på momentsidan
+      undantagen: ak7/k1/d4-brak-decimal/index.html — inga rutor på momentsidan
+      undantagen: ak7/k1/d5-tiopotenser/index.html — inga rutor på momentsidan
+      undantagen: ak7/k1/d6-multiplikation/index.html — inga rutor på momentsidan
+      undantagen: ak7/k1/d7-division/index.html — inga rutor på momentsidan
+      undantagen: ak7/k3/d1-algebraiska-uttryck-nyformat/index.html — inga rutor på momentsidan
+      undantagen: ak7/k3/d2-monster-nyformat/index.html — inga rutor på momentsidan
+      undantagen: ak7/k3/d3-forenkla-uttryck-nyformat/index.html — inga rutor på momentsidan
+      undantagen: ak7/k3/d4-ekvationer/index.html — fri kedja: ingen facit per rad att fylla ur — grinden fyller 0 och jämför mot ett facit som inte finns
+      undantagen: ak7/k3/d5-problemlosning-nyformat/index.html — inga rutor på momentsidan
+      undantagen: ak7/k4/andelen/index.html — inga rutor på momentsidan
+      undantagen: ak7/k4/d2-problemlosning/index.html — inga rutor på momentsidan
+      undantagen: ak7/k4/d3-pluggtillprov/index.html — inga rutor på momentsidan
+      undantagen: ak7/k4/delen/index.html — inga rutor på momentsidan
+      undantagen: ak7/k4/det-hela/index.html — inga rutor på momentsidan
+      undantagen: ak7/k4/grunder/index.html — inga rutor på momentsidan
+      undantagen: ak8/k2/d5-ekvationer-steg1/index.html — fri kedja: ingen facit per rad att fylla ur — grinden fyller 0 och jämför mot ett facit som inte finns
+      undantagen: ak8/k3/d1-grundlaggande/index.html — inga rutor på momentsidan
+      undantagen: ak8/k3/d2-repetition/index.html — inga rutor på momentsidan
+      undantagen: ak8/k3/d3-miniraknare/index.html — inga rutor på momentsidan
+  ✓ V11: alla 288 anmälda mätvärden blev verkliga värden
+
+✗ FLERRUTS-GRIND RÖD (124) · 1112 rader provade

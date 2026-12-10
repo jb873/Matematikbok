@@ -327,7 +327,9 @@ const PROBE7 = `(function(){
       if(d.forlprod !== undefined){ ratt = d.forlprod; felv = plus1(ratt); }   // produktledet: ett tal
       else if(d.forlled !== undefined){
         ratt = decodeURIComponent(d.forlled) + ' · ' + d.forlfaktor;
-        felv = decodeURIComponent(d.forlled) + ' · ' + (Number(d.forlfaktor) * 10);   // fel faktor
+        /* FEL FAKTOR: en tiondel av datans faktor ger aldrig ett heltal i nämnaren (datans faktor är den minsta som
+           gör det). Förr faktorn · 10 — men sedan förlängningen rättas på värde (Joachim 2026-12-10) är den rätt. */
+        felv = decodeURIComponent(d.forlled) + ' · ' + String(Number(d.forlfaktor) / 10).replace('.', ',');
       } else if(d.forlbrak !== undefined){ ratt = d.forlbrak; felv = plus1(ratt); }
       else if(d.forenkla !== undefined){ ratt = d.visa; felv = ratt + ' + 1'; }
       else if(d.ordna !== undefined){ ratt = String(d.ordna).replace('.', ','); felv = plus1(ratt); }

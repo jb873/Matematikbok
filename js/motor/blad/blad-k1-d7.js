@@ -1,5 +1,9 @@
 /* FAMILJ A · ARBETSSIDANS MOTOR — ak7-k1-d7-division.html
-   Byte-identiskt utbrutet (hela scriptet, logik orörd). Egen generation. */
+   Byte-identiskt utbrutet (hela scriptet, logik orörd). Egen generation.
+   UTFASAD 2026-12-10 (Joachim, order k1 d7): d7 står i nytt format (blad-k1-d7-moment.js, blad-k1-d7-metod.js); ingen
+   sida laddar filen längre. Borttagna (källans avsnitt 4 punkt 12): kopian av d5 (Division med 10, 100 och 1000),
+   generatorerna (metodträningens banker är byggda) och förlängningsbladets intro och exempel. Förlängningsbladets
+   nivåer är blad i blad-k1-d7-moment.js (Små tal Blad 2 och 4), utan lås. */
 // ---- FLIKVÄXLING ----
 var tabRow = document.getElementById('tab-row');
 tabRow.querySelectorAll('.tab-btn').forEach(function(btn){
@@ -98,228 +102,8 @@ function stopPlayer(){
 // UPPGIFTSDATA – stencilerna från Joachim
 // ============================================================
 // ============================================================
-// HJÄLPARE FÖR GENERERING
-// ============================================================
-function gRand(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
-function gPick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
-function gShuffle(arr){
-  var a = arr.slice();
-  for(var i = a.length - 1; i > 0; i--){
-    var j = Math.floor(Math.random() * (i + 1));
-    var t = a[i]; a[i] = a[j]; a[j] = t;
-  }
-  return a;
-}
-function gNum(n){
-  var r = Math.round(n * 1e6) / 1e6;
-  var s = String(r).replace('.', ',');
-  if(Math.abs(r) >= 10000 && s.indexOf(',') === -1){
-    var neg = s.charAt(0) === '−' || s.charAt(0) === '-';
-    var bas = neg ? s.slice(1) : s;
-    bas = bas.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
-    s = (neg ? '−' : '') + bas;
-  }
-  return s;
-}
-
-// ============================================================
-// MÖNSTER för division
-// ============================================================
-// Division skrivs som "a / b" i radens vansterText. Vi använder "/" som
-// divisionstecken i texten – elev läser det som "delat på".
-
-function monsterDivTio_HelaPoten(){
-  // 40/10, 750/100, 83/100 -> heltal / tiopotens
-  var pot = gPick([10, 100, 1000]);
-  // Välj täljare så att resultatet blir antingen heltal eller decimaltal med
-  // 1-3 decimaler – aldrig orimligt
-  var taljare;
-  if(pot === 10) taljare = gRand(20, 99) + (Math.random() < 0.4 ? 0 : gRand(1,9)/10);
-  else if(pot === 100) taljare = gRand(50, 990);
-  else taljare = gRand(60, 9900);
-  taljare = Math.round(taljare * 10) / 10;
-  return {typ:'enkel', vansterText: gNum(taljare) + ' / ' + gNum(pot) + ' =',
-          svar: Math.round((taljare/pot) * 1e6) / 1e6};
-}
-function monsterDivTio_DecimalPoten(){
-  // 0,5/10, 5,5/100, 703,8/1000, 67/1000
-  var pot = gPick([10, 100, 1000]);
-  // täljare är decimaltal
-  var heltal = gRand(0, 999);
-  var dec = gRand(1, 99);
-  var taljare = parseFloat(heltal + '.' + (dec < 10 ? '0'+dec : dec));
-  taljare = Math.round(taljare * 100) / 100;
-  return {typ:'enkel', vansterText: gNum(taljare) + ' / ' + gNum(pot) + ' =',
-          svar: Math.round((taljare/pot) * 1e6) / 1e6};
-}
-function monsterDivTio_Lucka(){
-  // 450/__ = 45  /  __ /10 = 55  /  25/__ = 0,25  /  ___ /100 = 2,5
-  // Form: täljare/pot = svar – välj vilken som saknas
-  var pot = gPick([10, 100, 1000]);
-  var svar = gRand(2, 99);
-  if(Math.random() < 0.4) svar = svar / 10; // decimalsvar ibland
-  svar = Math.round(svar * 100) / 100;
-  var taljare = Math.round(svar * pot * 100) / 100;
-  var form = gPick(['taljare','namnare']);
-  if(form === 'taljare'){
-    // täljaren saknas
-    return {typ:'lucka', text: '__ / ' + gNum(pot) + ' = ' + gNum(svar), svar: taljare};
-  } else {
-    // nämnaren saknas
-    return {typ:'lucka', text: gNum(taljare) + ' / __ = ' + gNum(svar), svar: pot};
-  }
-}
-
-// Små tal: heltal / decimaltal
-function monsterDivSma_HeltalTiondel(){
-  // 12/0,1, 7/0,5, 19,76/0,1, 34/0,5, 43/0,01
-  var d = gPick([0.1, 0.5, 0.01, 0.25]);
-  var taljare;
-  if(d === 0.5) taljare = gRand(2, 99);                       // hela tal
-  else if(d === 0.25) taljare = gPick([1,2,3,4,5,6,7,8,9,10]); // heltal som funkar fint
-  else if(d === 0.1) taljare = gRand(2, 199);
-  else taljare = gRand(2, 99); // 0,01
-  return {typ:'enkel', vansterText: gNum(taljare) + ' / ' + gNum(d) + ' =',
-          svar: Math.round((taljare/d) * 1e6) / 1e6};
-}
-function monsterDivSma_DecHel(){
-  // 6/0,2, 4/0,25, 9/0,2, 7/0,25, 3/0,02
-  var d = gPick([0.2, 0.25, 0.02]);
-  var taljare = gRand(2, 49);
-  return {typ:'enkel', vansterText: gNum(taljare) + ' / ' + gNum(d) + ' =',
-          svar: Math.round((taljare/d) * 1e6) / 1e6};
-}
-
-// Stora tal: stora heltal / hundratal eller tusental
-function monsterDivStora_HelaHundra(){
-  // 90 000/300, 600 000/200, 120 000 000/40 000
-  var typer = [
-    function(){ return [gRand(2,9)*10000, gRand(2,9)*100]; },     // 90000/300
-    function(){ return [gRand(2,9)*100000, gRand(2,9)*100]; },    // 600000/200
-    function(){ return [gRand(12,90)*10000000, gRand(2,9)*10000]; } // 120 000 000/40 000
-  ];
-  var p = gPick(typer)();
-  // Säkerställ att resultatet är ett "snällt" tal (heltal)
-  // försök igen om kvoten inte är heltal
-  for(var k=0; k<5 && p[0] % p[1] !== 0; k++){
-    p = gPick(typer)();
-  }
-  if(p[0] % p[1] !== 0){
-    // sista utvägen: justera täljaren
-    p[0] = Math.floor(p[0]/p[1]) * p[1];
-  }
-  return {typ:'enkel', vansterText: gNum(p[0]) + ' / ' + gNum(p[1]) + ' =',
-          svar: Math.round((p[0]/p[1]) * 1e6) / 1e6};
-}
-function monsterDivStora_Bland(){
-  // 750 000/300, 72 000/900, 33 000 000/11 000, 1 208 000/200
-  var basVal = gPick([100, 200, 300, 500, 900, 1000, 11000]);
-  var kvot = gRand(40, 990);
-  var taljare = basVal * kvot;
-  return {typ:'enkel', vansterText: gNum(taljare) + ' / ' + gNum(basVal) + ' =', svar: kvot};
-}
-
-// ============================================================
-// GENERATORER PER BLAD
-// ============================================================
-function generera_BLAD_TIOPOTENSER(variant){
-  var g1, g2, g3;
-  if(variant === 'B'){
-    var alla = [monsterDivTio_HelaPoten, monsterDivTio_DecimalPoten];
-    g1 = []; for(var i=0;i<4;i++) g1.push(gPick(alla)());
-    g2 = []; for(var j=0;j<4;j++) g2.push(gPick(alla)());
-  } else {
-    g1 = [monsterDivTio_HelaPoten(), monsterDivTio_HelaPoten(),
-          monsterDivTio_HelaPoten(), monsterDivTio_HelaPoten()];
-    g2 = [monsterDivTio_DecimalPoten(), monsterDivTio_DecimalPoten(),
-          monsterDivTio_DecimalPoten(), monsterDivTio_DecimalPoten()];
-  }
-  g3 = []; for(var k=0;k<4;k++) g3.push(monsterDivTio_Lucka());
-  return {
-    titel:'Division med 10, 100 och 1000',
-    intro:'Räkna ut talen. När du är klar, tryck på Kontrollera.',
-    grupper:[
-      {rubrik:'Beräkna', rader: g1},
-      {rubrik:'Beräkna', rader: g2},
-      {rubrik:'Beräkna – vilket tal saknas?', rader: g3}
-    ]
-  };
-}
-
-function generera_BLAD_SMA(variant){
-  var g1, g2;
-  if(variant === 'B'){
-    var alla = [monsterDivSma_HeltalTiondel, monsterDivSma_DecHel];
-    g1 = []; for(var i=0;i<5;i++) g1.push(gPick(alla)());
-    g2 = []; for(var j=0;j<5;j++) g2.push(gPick(alla)());
-  } else {
-    g1 = []; for(var i=0;i<5;i++) g1.push(monsterDivSma_HeltalTiondel());
-    g2 = []; for(var j=0;j<5;j++) g2.push(monsterDivSma_DecHel());
-  }
-  return {
-    titel:'Division med små tal',
-    intro:'Räkna ut talen. När du är klar, tryck på Kontrollera.',
-    grupper:[
-      {rubrik:'Beräkna', rader: g1},
-      {rubrik:'Beräkna', rader: g2}
-    ]
-  };
-}
-
-function generera_BLAD_STORA(variant){
-  var g1, g2;
-  if(variant === 'B'){
-    var alla = [monsterDivStora_HelaHundra, monsterDivStora_Bland];
-    g1 = []; for(var i=0;i<3;i++) g1.push(gPick(alla)());
-    g2 = []; for(var j=0;j<4;j++) g2.push(gPick(alla)());
-  } else {
-    g1 = []; for(var i=0;i<3;i++) g1.push(monsterDivStora_HelaHundra());
-    g2 = []; for(var j=0;j<4;j++) g2.push(monsterDivStora_Bland());
-  }
-  return {
-    titel:'Division med stora tal',
-    intro:'Räkna ut talen. När du är klar, tryck på Kontrollera.',
-    grupper:[
-      {rubrik:'Beräkna', rader: g1},
-      {rubrik:'Beräkna', rader: g2}
-    ]
-  };
-}
-
-// ============================================================
 // GRUNDBLAD – Joachims original
 // ============================================================
-var GRUND_BLAD_TIOPOTENSER = {
-  titel:'Division med 10, 100 och 1000',
-  intro:'Räkna ut talen. När du är klar, tryck på Kontrollera.',
-  grupper:[
-    {rubrik:'Beräkna', rader:[
-      {typ:'enkel', vansterText:'40 / 10 =',  svar:4},
-      {typ:'enkel', vansterText:'45 / 10 =',  svar:4.5},
-      {typ:'enkel', vansterText:'750 / 100 =', svar:7.5},
-      {typ:'enkel', vansterText:'83 / 100 =',  svar:0.83}
-    ]},
-    {rubrik:'Beräkna', rader:[
-      {typ:'enkel', vansterText:'0,5 / 10 =',     svar:0.05},
-      {typ:'enkel', vansterText:'5,5 / 100 =',    svar:0.055},
-      {typ:'enkel', vansterText:'703,8 / 1000 =', svar:0.7038},
-      {typ:'enkel', vansterText:'67 / 1000 =',    svar:0.067}
-    ]},
-    {rubrik:'Beräkna – vilket tal saknas?', rader:[
-      {typ:'lucka', text:'450 / __ = 45',    svar:10},
-      {typ:'lucka', text:'550 / __ = 55',    svar:10},
-      {typ:'lucka', text:'25 / __ = 0,25',   svar:100},
-      {typ:'lucka', text:'250 / __ = 2,5',   svar:100}
-    ]},
-    {rubrik:'Beräkna', rader:[
-      {typ:'brak', taljare:'2,7 · 10', namnare:'1000', svar:0.027},
-      {typ:'brak', taljare:'0,607 · 100', namnare:'10', svar:6.07},
-      {typ:'brakLucka', taljare:'706 · __', namnare:'100 000', luckaPos:'taljare', hoger:'0,0706', svar:10},
-      {typ:'brakLucka', taljare:'78 · 100', namnare:'__', luckaPos:'namnare', hoger:'7,8', svar:1000}
-    ]}
-  ]
-};
-
 var GRUND_BLAD_SMA = {
   titel:'Division med små tal',
   intro:'Räkna ut talen. När du är klar, tryck på Kontrollera.',
@@ -377,10 +161,6 @@ var GRUND_BLAD_STORA = {
 };
 
 // Småtal med förlängning och Lästal är ännu inte byggda
-function brakHTML(t, n){
-  return '<span class="ovn-brak"><span class="ovn-brak-taljare">' + t
-    + '</span><span class="ovn-brak-strecket"></span><span class="ovn-brak-namnare">' + n + '</span></span>';
-}
 var GRUND_BLAD_SMAFORL = {
   titel:'Division med små tal – med förlängning',
   nivaPrefix:'k1d7',
@@ -388,10 +168,6 @@ var GRUND_BLAD_SMAFORL = {
     /* NIVÅ 1 — tre grupper om fyra. Faktorn i datan är den minsta tiopotens som gör nämnaren till
        ett heltal; rättaren prövar båda leden mot den, och svaret på värde. */
     1:{
-      intro:'Förläng bråket så att nämnaren blir ett heltal. Multiplicera täljaren och nämnaren med samma tal, 10, 100 eller 1000.',
-      /* Bråken staplade även i exemplet: sidan laddar heltalskärnan, så markupen skrivs här
-         i stället för att låna fracSpan ur bråkkärnan (som den här sidan inte laddar). */
-      exempel:'<strong>Exempel:</strong> ' + brakHTML('4,2 · 10', '0,6 · 10') + ' = ' + brakHTML('42', '6') + ' = 7',
       grupper:[
         {rubrik:'Beräkna med förlängning', mellanled:'kravt', logg:'div-rakna:sma', rader:[
           {typ:'brakForl', taljare:'55,2', namnare:'0,3',  faktor:10,  svar:184},
@@ -418,8 +194,6 @@ var GRUND_BLAD_SMAFORL = {
        "visa mellanled" här, och uppgiften handlar om att se vilket tal som ger kvoten.
        Grupp 2 är förlängning som nivå 1, med tvåsiffriga nämnare (13, 16, 12, 15). */
     2:{
-      intro:'Förläng bråket så att nämnaren blir ett heltal. Multiplicera täljaren och nämnaren med samma tal, 10, 100 eller 1000.',
-      exempel:'<strong>Exempel:</strong> ' + brakHTML('4,2 · 10', '0,6 · 10') + ' = ' + brakHTML('42', '6') + ' = 7',
       grupper:[
         {rubrik:'Hur mycket är x?', logg:'div-rakna:sma', rader:[
           {typ:'brakLucka', luckaPos:'taljare', taljare:'__', namnare:'0,1', hoger:'19', svar:1.9},
@@ -439,8 +213,6 @@ var GRUND_BLAD_SMAFORL = {
        led först (prod:true), och därefter är raden nivå 1. Ledet styrs av datan, inte av
        rubriken: en uppgift utan produkt får inget sådant led. */
     3:{
-      intro:'Förläng bråket så att nämnaren blir ett heltal. Multiplicera täljaren och nämnaren med samma tal, 10, 100 eller 1000.',
-      exempel:'<strong>Exempel:</strong> ' + brakHTML('4,2 · 10', '0,6 · 10') + ' = ' + brakHTML('42', '6') + ' = 7',
       grupper:[
         {rubrik:'Beräkna med förlängning', mellanled:'kravt', logg:'div-rakna:sma', rader:[
           {typ:'brakForl', prod:true, taljare:'900 · 0,4', namnare:'0,03',      faktor:100,  svar:12000},
@@ -493,44 +265,9 @@ var GRUND_BLAD_LASTAL = {
 };
 
 // ============================================================
-// ORKESTRERING
+// ORKESTRERING – grundbladen rakt av (generatorerna borttagna 2026-12-10)
 // ============================================================
-var GENERATORER = {
-  sma:         { gen: generera_BLAD_SMA,         grund: GRUND_BLAD_SMA },
-  stora:       { gen: generera_BLAD_STORA,       grund: GRUND_BLAD_STORA }
-};
-
-function harBesokt(sheetId){
-  try{ return sessionStorage.getItem('besokt_div_' + sheetId) === '1'; }
-  catch(e){ return false; }
-}
-function markeraBesokt(sheetId){
-  try{ sessionStorage.setItem('besokt_div_' + sheetId, '1'); } catch(e){}
-}
-
-function byggSheet(sheetId, variant, kanVaraGrundblad){
-  var rotEl = document.getElementById('sheet-' + sheetId);
-  if(!rotEl) return;
-  var def = GENERATORER[sheetId];
-  var blad;
-  if(def){
-    if(kanVaraGrundblad && !harBesokt(sheetId)){
-      blad = Object.assign({}, def.grund, {kanGenerera:true, genId:sheetId});
-      markeraBesokt(sheetId);
-    } else {
-      blad = def.gen(variant || 'A');
-      blad.kanGenerera = true;
-      blad.genId = sheetId;
-    }
-  } else if(sheetId === 'smaforl'){
-    blad = GRUND_BLAD_SMAFORL;
-  } else if(sheetId === 'lastal'){
-    blad = GRUND_BLAD_LASTAL;
-  }
-  if(blad) bygg_blad(rotEl, blad);
-}
-
-byggSheet('sma',         'A', true);
-byggSheet('stora',       'A', true);
+bygg_blad(document.getElementById('sheet-sma'),     GRUND_BLAD_SMA);
+bygg_blad(document.getElementById('sheet-stora'),   GRUND_BLAD_STORA);
 bygg_blad(document.getElementById('sheet-smaforl'), GRUND_BLAD_SMAFORL);
 bygg_blad(document.getElementById('sheet-lastal'),  GRUND_BLAD_LASTAL);
