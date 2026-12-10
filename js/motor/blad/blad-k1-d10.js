@@ -937,6 +937,16 @@ function renderTallinjeDok(){
     });
   });
 
+  /* RUTAN VÄXER ("Breda rutor", Joachim 2026-12-10: måttet är ett golv i varje svarsruta). Tallinjens svarsruta
+     hade ingen växt alls: yt-kontraktet mätte "12341234" 84 px i en ruta som ger 64. Markupens 80 px är golvet. */
+  function tlVax(inp){
+    if(inp.dataset.golv == null){ var w = Math.round(inp.getBoundingClientRect().width); if(w > 0) inp.dataset.golv = String(w); }
+    if(window.AK8_UI && AK8_UI.vaxMedGolv) AK8_UI.vaxMedGolv(inp);
+  }
+  rot.querySelectorAll('[data-tlsvar]').forEach(function(inp){
+    inp.addEventListener('input', function(){ tlVax(inp); });
+  });
+
   rot.querySelector('[data-tl-kontroll]').addEventListener('click', function(){
     var ratt = 0, totalt = 0;
     rot.querySelectorAll('[data-tlsvar]').forEach(function(inp){
@@ -996,7 +1006,7 @@ function renderTallinjeDok(){
 
   rot.querySelector('[data-tl-reset]').addEventListener('click', function(){
     rot.querySelectorAll('[data-tlsvar]').forEach(function(inp){
-      inp.value=''; inp.classList.remove('correct','wrong');
+      inp.value=''; inp.classList.remove('correct','wrong'); tlVax(inp);
     });
     rot.querySelectorAll('.ovn-mark, .ovn-fasit').forEach(function(f){ f.remove(); });
     rot.querySelectorAll('.tl-valgrid').forEach(function(grid){

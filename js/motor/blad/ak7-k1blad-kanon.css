@@ -227,9 +227,13 @@
 .alg-magisk-wrap{display:flex;justify-content:center;width:100%;padding:8px 0;}
 /* 116 px är utgångsbredd, inte ett tak: minmax(0,116px) låter kolumnerna krympa lika mycket i en
    smal vy i stället för att dra rutnätet ut ur spalten (mätt på ak7/k3/d3 vid 360 px). */
-.alg-magisk{display:grid;grid-template-columns:repeat(3,minmax(0,116px));gap:6px;max-width:100%;}
-/* Rutans eget golv (min-width:84px) höll emot krympningen och sköt ut rutnätet ur spalten. */
-.alg-magisk .alg-ruta{min-width:0;}
+.alg-magisk{display:grid;grid-template-columns:repeat(3,minmax(0,max-content));gap:6px;max-width:100%;}
+/* Rutans eget golv (min-width:84px) höll emot krympningen och sköt ut rutnätet ur spalten.
+   MÅTTET ÄR ETT GOLV ("Breda rutor", Joachim 2026-12-10): rutan växer med det eleven skriver, och
+   kolumnen växer med rutan (max-content). Förr var kolumnen 116 px som tak, och en ruta som växte
+   lade sig över grannen (mätt: "11x + 10y − 3x + 7 − 2y", högerkant 837 px, grannen börjar 747).
+   I en smal vy delar kolumnerna lika på platsen som förut, och rutan följer kolumnen (max-width). */
+.alg-magisk .alg-ruta{min-width:0;width:116px;max-width:100%;justify-self:center;}
 .alg-ruta{min-width:84px;height:42px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;
   font-family:'Source Serif 4',Georgia,serif;font-size:17px;text-align:center;
   border:1.5px solid var(--navy,#0f1e2e);border-radius:6px;background:#fff;padding:0 6px;}
@@ -242,7 +246,9 @@ input.alg-ruta{width:100%;}
 /* Lika breda rutor → radernas antal ger pyramidformen. 124 px är utgångsbredden, inte ett tak:
    i en smal vy krymper alla rutor i raden lika mycket (min-width:0 släpper flexboxens golv), och
    pyramiden håller sig inom bladets spalt i stället för att dra ut sidan i sidled. */
-.alg-pyramid .alg-ruta{flex:0 1 124px;width:124px;min-width:0;}
+/* Basen är rutans bredd (auto), inte 124 px: en fast flex-bas vann över bredden som växten sätter,
+   och rutan klippte ("Breda rutor", Joachim 2026-12-10: måttet är ett golv). Tom ruta som förut. */
+.alg-pyramid .alg-ruta{flex:0 1 auto;width:124px;min-width:0;}
 /* Telefon: tre rutor på en rad ryms bara om stilen krymper med dem. Mätt vid 360 px — "3x + 1"
    tog 63 px i en ruta med 59 px innanmäte. */
 @media(max-width:430px){ .alg-pyramid .alg-ruta, .alg-magisk .alg-ruta{font-size:14px;padding:0 3px;} }

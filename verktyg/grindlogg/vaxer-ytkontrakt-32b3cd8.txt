@@ -1,0 +1,286 @@
+YT-KONTRAKT — keypad · tecken · autospace · grow · bråk · minus · tusental · platshållare · division
+
+✓ ak7/k1/d10-pluggtillprov · UPPSTÄLLNING 1366x768: 3 uppställningar ryms, full storlek
+✓ ak7/k1/d10-pluggtillprov · UPPSTÄLLNING 1536x864: 3 uppställningar ryms, full storlek
+✓ ak7/k1/d10-pluggtillprov · UPPSTÄLLNING 360x800: 3 uppställningar ryms
+✓ ak7/k1/d10-pluggtillprov · 1. Tiosystemet (42 rutor, 6 uttryck)
+✗ ak7/k1/d10-pluggtillprov · 2. Tallinjer
+     GROW: "12341234" behöver 84 px men rutan ger 64 — ovn-in[data-tlsvar]
+✓ ak7/k1/d10-pluggtillprov · 3. Jobba med tal (47 rutor, 0 uttryck)
+✓ ak7/k1/d10-pluggtillprov · 4. Metoder i de fyra räkne (27 rutor, 6 uttryck, 3 uppställningar)
+✓ ak7/k1/d10-pluggtillprov · 5. Multiplikation med 10,  (12 rutor, 0 uttryck)
+✓ ak7/k1/d10-pluggtillprov · 6. Multiplikation med stor (21 rutor, 0 uttryck)
+✓ ak7/k1/d10-pluggtillprov · 7. Prioriteringsregeln (16 rutor, 0 uttryck)
+✓ ak7/k1/d10-pluggtillprov · 10. Bråk och decimaltal (24 rutor, 0 uttryck)
+✓ ak7/k1/d10-pluggtillprov · 11. Negativa tal (9 rutor, 0 uttryck)
+✓ ak7/k1/d10-pluggtillprov · 12. Avrundning (19 rutor, 0 uttryck)
+✓ ak7/k1/d10-pluggtillprov · 13. Överslagsräkning (46 rutor, 23 uttryck)
+✓ ak7/k1/d10-pluggtillprov · 14. Lästal (24 rutor, 0 uttryck)
+✓ ak7/k1/d7-division · Stora tal (11 rutor, 0 uttryck)
+✓ ak7/k1/d7-division · Stora tal nytt 1 (7 rutor, 0 uttryck)
+✓ ak7/k1/d7-division · Stora tal nytt 2 (7 rutor, 0 uttryck)
+✓ ak7/k1/d7-division · Stora tal nytt 3 (7 rutor, 0 uttryck)
+✓ ak7/k1/d7-division · Små tal (17 rutor, 0 uttryck)
+✓ ak7/k1/d7-division · Små tal nytt 1 (10 rutor, 0 uttryck)
+✓ ak7/k1/d7-division · Små tal nytt 2 (10 rutor, 0 uttryck)
+✓ ak7/k1/d7-division · Små tal nytt 3 (10 rutor, 0 uttryck)
+✓ ak7/k1/d7-division · Med förlängning niva 1 (60 rutor, 0 uttryck)
+✓ ak7/k1/d7-division · Med förlängning niva 2 (24 rutor, 0 uttryck)
+✓ ak7/k1/d7-division · Med förlängning niva 3 (28 rutor, 0 uttryck)
+✓ ak7/k1/d7-division · Lästal (12 rutor, 0 uttryck)
+✓ ak7/k1/d8-avrundning · Avrundning (12 rutor, 0 uttryck)
+✓ ak7/k1/d8-avrundning · Överslagsräkning (10 rutor, 0 uttryck)
+✓ ak7/k1/d8-avrundning · Variant A (55 rutor, 0 uttryck)
+✓ ak7/k1/d8-avrundning · Variant B (55 rutor, 0 uttryck)
+✓ ak7/k2/d1-andel-antal · Andel och antal (68 rutor, 0 uttryck)
+✗ ak7/k2/d2-byta-form · Bråk ↔ decimal niva 1
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in brak-cell friv-t[data-mellan,data-golv]
+✗ ak7/k2/d2-byta-form · Bråk ↔ decimal niva  nytt 1
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in brak-cell friv-t[data-mellan,data-golv]
+✗ ak7/k2/d2-byta-form · Bråk ↔ decimal niva  nytt 2
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in brak-cell friv-t[data-mellan,data-golv]
+✗ ak7/k2/d2-byta-form · Bråk ↔ decimal niva  nytt 3
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in brak-cell friv-t[data-mellan,data-golv]
+✗ ak7/k2/d2-byta-form · Bråk ↔ decimal niva 2
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in brak-cell friv-t[data-mellan,data-golv]
+✗ ak7/k2/d2-byta-form · Bråk ↔ decimal niva  nytt 1
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in brak-cell friv-t[data-mellan,data-golv]
+✗ ak7/k2/d2-byta-form · Bråk ↔ decimal niva  nytt 2
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in brak-cell friv-t[data-mellan,data-golv]
+✗ ak7/k2/d2-byta-form · Bråk ↔ decimal niva  nytt 3
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in brak-cell friv-t[data-mellan,data-golv]
+✓ ak7/k2/d2-byta-form · Blandad form niva 1 (20 rutor, 0 uttryck)
+✓ ak7/k2/d2-byta-form · Blandad form niva 1 nytt 1 (20 rutor, 0 uttryck)
+✓ ak7/k2/d2-byta-form · Blandad form niva 1 nytt 2 (20 rutor, 0 uttryck)
+✓ ak7/k2/d2-byta-form · Blandad form niva 1 nytt 3 (20 rutor, 0 uttryck)
+✓ ak7/k2/d2-byta-form · Blandad form niva 2 (29 rutor, 0 uttryck)
+✓ ak7/k2/d2-byta-form · Blandad form niva 2 nytt 1 (29 rutor, 0 uttryck)
+✓ ak7/k2/d2-byta-form · Blandad form niva 2 nytt 2 (29 rutor, 0 uttryck)
+✓ ak7/k2/d2-byta-form · Blandad form niva 2 nytt 3 (29 rutor, 0 uttryck)
+✓ ak7/k2/d2-byta-form · Räkna med former niva 1 (21 rutor, 12 uttryck)
+✓ ak7/k2/d2-byta-form · Räkna med form niva  nytt 1 (21 rutor, 12 uttryck)
+✓ ak7/k2/d2-byta-form · Räkna med form niva  nytt 2 (21 rutor, 12 uttryck)
+✓ ak7/k2/d2-byta-form · Räkna med form niva  nytt 3 (21 rutor, 12 uttryck)
+✓ ak7/k2/d2-byta-form · Räkna med former niva 2 (18 rutor, 18 uttryck)
+✓ ak7/k2/d2-byta-form · Räkna med form niva  nytt 1 (18 rutor, 18 uttryck)
+✓ ak7/k2/d2-byta-form · Räkna med form niva  nytt 2 (18 rutor, 18 uttryck)
+✓ ak7/k2/d2-byta-form · Räkna med form niva  nytt 3 (18 rutor, 18 uttryck)
+✗ ak7/k2/d3-forlanga-forkorta · Förlänga niva 1
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in ml-cell ml-t[data-mellan,data-golv]
+✗ ak7/k2/d3-forlanga-forkorta · Förlänga niva 1 nytt 1
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in ml-cell ml-t[data-mellan,data-golv]
+✗ ak7/k2/d3-forlanga-forkorta · Förlänga niva 1 nytt 2
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in ml-cell ml-t[data-mellan,data-golv]
+✗ ak7/k2/d3-forlanga-forkorta · Förlänga niva 1 nytt 3
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in ml-cell ml-t[data-mellan,data-golv]
+✗ ak7/k2/d3-forlanga-forkorta · Förlänga niva 2
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in ml-cell ml-t[data-mellan,data-golv]
+✗ ak7/k2/d3-forlanga-forkorta · Förlänga niva 2 nytt 1
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in ml-cell ml-t[data-mellan,data-golv]
+✗ ak7/k2/d3-forlanga-forkorta · Förlänga niva 2 nytt 2
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in ml-cell ml-t[data-mellan,data-golv]
+✗ ak7/k2/d3-forlanga-forkorta · Förlänga niva 2 nytt 3
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in ml-cell ml-t[data-mellan,data-golv]
+✗ ak7/k2/d3-forlanga-forkorta · Förkorta niva 1
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in ml-cell ml-t[data-mellan,data-golv]
+✗ ak7/k2/d3-forlanga-forkorta · Förkorta niva 1 nytt 1
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in ml-cell ml-t[data-mellan,data-golv]
+✗ ak7/k2/d3-forlanga-forkorta · Förkorta niva 1 nytt 2
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in ml-cell ml-t[data-mellan,data-golv]
+✗ ak7/k2/d3-forlanga-forkorta · Förkorta niva 1 nytt 3
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in ml-cell ml-t[data-mellan,data-golv]
+✗ ak7/k2/d3-forlanga-forkorta · Förkorta niva 2
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in ml-cell ml-t[data-mellan,data-golv]
+✗ ak7/k2/d3-forlanga-forkorta · Förkorta niva 2 nytt 1
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in ml-cell ml-t[data-mellan,data-golv]
+✗ ak7/k2/d3-forlanga-forkorta · Förkorta niva 2 nytt 2
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in ml-cell ml-t[data-mellan,data-golv]
+✗ ak7/k2/d3-forlanga-forkorta · Förkorta niva 2 nytt 3
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in ml-cell ml-t[data-mellan,data-golv]
+✓ ak7/k2/d4-jamfora-brak · Jämföra bråk (24 rutor, 0 uttryck)
+✓ ak7/k2/d5-addsub-brak · Förläng en nämnare (84 rutor, 0 uttryck)
+✓ ak7/k2/d5-addsub-brak · Förläng en nämnare nytt 1 (84 rutor, 0 uttryck)
+✓ ak7/k2/d5-addsub-brak · Förläng en nämnare nytt 2 (84 rutor, 0 uttryck)
+✓ ak7/k2/d5-addsub-brak · Förläng en nämnare nytt 3 (82 rutor, 0 uttryck)
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarn niva 1 (130 rutor, 0 uttryck)
+✓ ak7/k2/d5-addsub-brak · Förläng båda n niva  nytt 1 (130 rutor, 0 uttryck)
+✓ ak7/k2/d5-addsub-brak · Förläng båda n niva  nytt 2 (130 rutor, 0 uttryck)
+✓ ak7/k2/d5-addsub-brak · Förläng båda n niva  nytt 3 (131 rutor, 0 uttryck)
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarn niva 2 (140 rutor, 0 uttryck)
+✓ ak7/k2/d5-addsub-brak · Förläng båda n niva  nytt 1 (138 rutor, 0 uttryck)
+✓ ak7/k2/d5-addsub-brak · Förläng båda n niva  nytt 2 (137 rutor, 0 uttryck)
+✓ ak7/k2/d5-addsub-brak · Förläng båda n niva  nytt 3 (137 rutor, 0 uttryck)
+✓ ak7/k2/d5-addsub-brak · Blandad form niva 1 (21 rutor, 0 uttryck)
+✓ ak7/k2/d5-addsub-brak · Blandad form niva 1 nytt 1 (19 rutor, 0 uttryck)
+✓ ak7/k2/d5-addsub-brak · Blandad form niva 1 nytt 2 (23 rutor, 0 uttryck)
+✓ ak7/k2/d5-addsub-brak · Blandad form niva 1 nytt 3 (22 rutor, 0 uttryck)
+✓ ak7/k2/d5-addsub-brak · Blandad form niva 2 (12 rutor, 0 uttryck)
+✓ ak7/k2/d5-addsub-brak · Blandad form niva 2 nytt 1 (15 rutor, 0 uttryck)
+✓ ak7/k2/d5-addsub-brak · Blandad form niva 2 nytt 2 (15 rutor, 0 uttryck)
+✓ ak7/k2/d5-addsub-brak · Blandad form niva 2 nytt 3 (15 rutor, 0 uttryck)
+✓ ak7/k2/d6-multiplikation-brak · Heltal & andel niva 1 (56 rutor, 0 uttryck)
+✓ ak7/k2/d6-multiplikation-brak · Heltal & andel niva  nytt 1 (42 rutor, 0 uttryck)
+✓ ak7/k2/d6-multiplikation-brak · Heltal & andel niva  nytt 2 (47 rutor, 0 uttryck)
+✓ ak7/k2/d6-multiplikation-brak · Heltal & andel niva  nytt 3 (46 rutor, 0 uttryck)
+✓ ak7/k2/d6-multiplikation-brak · Heltal & andel niva 2 (42 rutor, 0 uttryck)
+✓ ak7/k2/d6-multiplikation-brak · Heltal & andel niva  nytt 1 (50 rutor, 0 uttryck)
+✓ ak7/k2/d6-multiplikation-brak · Heltal & andel niva  nytt 2 (49 rutor, 0 uttryck)
+✓ ak7/k2/d6-multiplikation-brak · Heltal & andel niva  nytt 3 (47 rutor, 0 uttryck)
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk niva 1 (56 rutor, 0 uttryck)
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk niva 1 nytt 1 (40 rutor, 0 uttryck)
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk niva 1 nytt 2 (42 rutor, 0 uttryck)
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk niva 1 nytt 3 (42 rutor, 0 uttryck)
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk niva 2 (70 rutor, 0 uttryck)
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk niva 2 nytt 1 (40 rutor, 0 uttryck)
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk niva 2 nytt 2 (38 rutor, 0 uttryck)
+✓ ak7/k2/d6-multiplikation-brak · Bråk × bråk niva 2 nytt 3 (42 rutor, 0 uttryck)
+✗ ak7/k2/d6-multiplikation-brak · Stora tal niva 1
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in ml-cell kors-cell[data-tal,data-roll,data-mellan,data-golv]
+✗ ak7/k2/d6-multiplikation-brak · Stora tal niva 1 nytt 1
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in ml-cell kors-cell[data-tal,data-roll,data-mellan,data-golv]
+✗ ak7/k2/d6-multiplikation-brak · Stora tal niva 1 nytt 2
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in ml-cell kors-cell[data-tal,data-roll,data-mellan,data-golv]
+✗ ak7/k2/d6-multiplikation-brak · Stora tal niva 1 nytt 3
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in ml-cell kors-cell[data-tal,data-roll,data-mellan,data-golv]
+✗ ak7/k2/d6-multiplikation-brak · Stora tal niva 2
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in ml-cell kors-cell[data-tal,data-roll,data-mellan,data-golv]
+✗ ak7/k2/d6-multiplikation-brak · Stora tal niva 2 nytt 1
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in ml-cell kors-cell[data-tal,data-roll,data-mellan,data-golv]
+✗ ak7/k2/d6-multiplikation-brak · Stora tal niva 2 nytt 2
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in ml-cell kors-cell[data-tal,data-roll,data-mellan,data-golv]
+✗ ak7/k2/d6-multiplikation-brak · Stora tal niva 2 nytt 3
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in ml-cell kors-cell[data-tal,data-roll,data-mellan,data-golv]
+✓ ak7/k2/d6-multiplikation-brak · Blandad form niva 1 (10 rutor, 0 uttryck)
+✓ ak7/k2/d6-multiplikation-brak · Blandad form niva 1 nytt 1 (8 rutor, 0 uttryck)
+✓ ak7/k2/d6-multiplikation-brak · Blandad form niva 1 nytt 2 (10 rutor, 0 uttryck)
+✓ ak7/k2/d6-multiplikation-brak · Blandad form niva 1 nytt 3 (10 rutor, 0 uttryck)
+✓ ak7/k2/d6-multiplikation-brak · Blandad form niva 2 (12 rutor, 0 uttryck)
+✓ ak7/k2/d6-multiplikation-brak · Blandad form niva 2 nytt 1 (10 rutor, 0 uttryck)
+✓ ak7/k2/d6-multiplikation-brak · Blandad form niva 2 nytt 2 (12 rutor, 0 uttryck)
+✓ ak7/k2/d6-multiplikation-brak · Blandad form niva 2 nytt 3 (10 rutor, 0 uttryck)
+✓ ak7/k2/d7-division-brak · Division med bråk (90 rutor, 0 uttryck)
+✓ ak7/k3/d4-ekvationer · 1En operation (12 rutor, 12 uttryck)
+✓ ak7/k3/d4-ekvationer · 2Två operationer (12 rutor, 12 uttryck)
+✓ ak7/k3/d4-ekvationer · 3Variabel i båda leden (12 rutor, 12 uttryck)
+✓ ak7/k3/repetition-taluppfattning · uppgift 1 (3 rutor, 0 uttryck)
+✓ ak7/k3/repetition-taluppfattning · uppgift 2+3+4 (10 rutor, 0 uttryck)
+✓ ak7/k3/repetition-taluppfattning · uppgift 5+6 (10 rutor, 0 uttryck)
+✓ ak7/k3/repetition-taluppfattning · uppgift 7 (8 rutor, 0 uttryck)
+✓ ak7/k3/repetition-taluppfattning · uppgift 8+9 (5 rutor, 0 uttryck)
+✓ ak7/k3/repetition-taluppfattning · uppgift 10 (3 rutor, 0 uttryck)
+✓ ak7/k3/repetition-taluppfattning · uppgift 11 (4 rutor, 0 uttryck)
+✓ ak7/k3/repetition-taluppfattning · uppgift 13 (3 rutor, 0 uttryck)
+✓ ak7/k3/repetition-taluppfattning · uppgift 14+15+16+17 (7 rutor, 0 uttryck)
+✓ ak7/k3/repetition-taluppfattning · uppgift 18 (4 rutor, 0 uttryck)
+✓ ak7/k3/repetition-taluppfattning · uppgift 19+20 (3 rutor, 0 uttryck)
+✓ ak8/k1/addsub-brak.html · 1Blad 1 (40 rutor, 40 uttryck)
+✓ ak8/k1/addsub-brak.html · 2Blad 2 (26 rutor, 26 uttryck)
+✓ ak8/k1/berakningar.html · 110, 100 och 1000 (16 rutor, 0 uttryck)
+✓ ak8/k1/berakningar.html · 2Små tal (24 rutor, 16 uttryck)
+✓ ak8/k1/berakningar.html · 3Stora tal (12 rutor, 0 uttryck)
+✓ ak8/k1/berakningar.html · 4Stora och små tal (24 rutor, 24 uttryck)
+✓ ak8/k1/div-brak.html · 1Blad 1 (32 rutor, 12 uttryck)
+✓ ak8/k1/div-brak.html · 2Blad 2 (26 rutor, 20 uttryck)
+✓ ak8/k1/grunder.html · 1Tiosystemet (16 rutor, 0 uttryck)
+✓ ak8/k1/grunder.html · 2Räkna i positionssystemet (36 rutor, 0 uttryck)
+✓ ak8/k1/grunder.html · 3Storlek och ordning (40 rutor, 0 uttryck)
+✓ ak8/k1/grundpotenser.html · 1Grundpotenser (146 rutor, 58 uttryck)
+✓ ak8/k1/kvadratrotter.html · (enda) (39 rutor, 0 uttryck)
+✓ ak8/k1/kvadratrotter.html · (enda) nytt 1 (39 rutor, 0 uttryck)
+✓ ak8/k1/kvadratrotter.html · (enda) nytt 2 (39 rutor, 0 uttryck)
+✓ ak8/k1/kvadratrotter.html · (enda) nytt 3 (39 rutor, 0 uttryck)
+✓ ak8/k1/mult-brak.html · 1Blad 1 (44 rutor, 44 uttryck)
+✓ ak8/k1/mult-brak.html · 2Blad 2 (18 rutor, 18 uttryck)
+✓ ak8/k1/negativa-tal.html · 1Grunder (37 rutor, 0 uttryck)
+✓ ak8/k1/negativa-tal.html · 2Addition och subtraktion (65 rutor, 8 uttryck)
+✓ ak8/k1/negativa-tal.html · 3Multiplikation och divisi (54 rutor, 1 uttryck)
+✓ ak8/k1/potenser.html · 1Potenser grund (69 rutor, 35 uttryck)
+✓ ak8/k1/potenser.html · 2Multiplikation och divisi (52 rutor, 36 uttryck)
+✓ ak8/k1/potenser.html · 3Prioriteringsregeln med p (20 rutor, 20 uttryck)
+✓ ak8/k1/rakna-med-brak.html · 1Grunder i bråk (101 rutor, 0 uttryck)
+✓ ak8/k1/tiopotenser.html · 1Tiopotenser (53 rutor, 37 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 (8 rutor, 0 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 nytt 1 (8 rutor, 0 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 nytt 2 (8 rutor, 0 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 nytt 3 (8 rutor, 0 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 (5 rutor, 3 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 nytt 1 (5 rutor, 3 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 nytt 2 (5 rutor, 3 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 nytt 3 (5 rutor, 3 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 (5 rutor, 5 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 nytt 1 (5 rutor, 5 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 nytt 2 (5 rutor, 5 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 nytt 3 (5 rutor, 5 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 (9 rutor, 9 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 nytt 1 (9 rutor, 9 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 nytt 2 (9 rutor, 9 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 nytt 3 (9 rutor, 9 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 3 (10 rutor, 9 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 3 nytt 1 (10 rutor, 9 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 3 nytt 2 (10 rutor, 9 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 3 nytt 3 (10 rutor, 9 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 (18 rutor, 0 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 nytt 1 (18 rutor, 0 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 nytt 2 (18 rutor, 0 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 nytt 3 (18 rutor, 0 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 (16 rutor, 1 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 nytt 1 (16 rutor, 1 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 nytt 2 (16 rutor, 1 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 nytt 3 (16 rutor, 1 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 (13 rutor, 13 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 nytt 1 (13 rutor, 13 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 nytt 2 (13 rutor, 13 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 1 nytt 3 (13 rutor, 13 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 (14 rutor, 14 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 nytt 1 (14 rutor, 14 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 nytt 2 (14 rutor, 14 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 2 nytt 3 (14 rutor, 14 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 3 (19 rutor, 19 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 3 nytt 1 (19 rutor, 19 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 3 nytt 2 (19 rutor, 19 uttryck)
+✓ ak8/k2/d1-algebraiska-uttryck · Blad 3 nytt 3 (19 rutor, 19 uttryck)
+✓ ak8/k2/d3-parentes · Nivå 1 (61 rutor, 51 uttryck)
+✓ ak8/k2/d3-parentes · Nivå 2 (54 rutor, 54 uttryck)
+✓ ak8/k2/d3-parentes · Nivå 3 (30 rutor, 28 uttryck)
+✓ ak8/k2/d3-parentes · Nivå 1 (25 rutor, 19 uttryck)
+✓ ak8/k2/d3-parentes · Nivå 2 (24 rutor, 24 uttryck)
+✓ ak8/k2/d3-parentes · Nivå 3 (44 rutor, 44 uttryck)
+✓ ak8/k2/d3-parentes · Fördjupning (28 rutor, 28 uttryck)
+✓ ak8/k2/d3-parentes · 1Minus eller plus framför  (30 rutor, 28 uttryck)
+✓ ak8/k2/d3-parentes · 2Multiplikation med parent (28 rutor, 28 uttryck)
+✓ ak8/k2/d3-parentes · 1Nivå 1 (28 rutor, 28 uttryck)
+✓ ak8/k2/d3-parentes · 2Nivå 2 (28 rutor, 28 uttryck)
+✓ ak8/k2/d3-parentes · 3Nivå 3 (28 rutor, 28 uttryck)
+✓ ak8/k2/d3-parentes · 1Nivå 1 (25 rutor, 19 uttryck)
+✓ ak8/k2/d3-parentes · 2Nivå 2 (24 rutor, 24 uttryck)
+✓ ak8/k2/d3-parentes · 3Nivå 3 (44 rutor, 44 uttryck)
+✓ ak8/k2/d3-parentes · 4Fördjupning (28 rutor, 28 uttryck)
+✓ ak8/k2/d5-ekvationer-steg1 · Nivå 1 (18 rutor, 18 uttryck)
+✓ ak8/k2/d5-ekvationer-steg1 · Nivå 2 (18 rutor, 18 uttryck)
+✓ ak8/k2/d5-ekvationer-steg1 · Nivå 3 (26 rutor, 26 uttryck)
+✓ ak8/k2/d5-ekvationer-steg1 · 1Nivå 1 (19 rutor, 19 uttryck)
+✓ ak8/k2/d5-ekvationer-steg1 · 2Nivå 2 (19 rutor, 19 uttryck)
+✓ ak8/k2/d5-ekvationer-steg1 · 3Nivå 3 (27 rutor, 27 uttryck)
+
+V14 — mätpunkter per sida
+  ✗ 11 NY röd: sida i listan gav NOLL mätpunkter, utan skäl och utan etikett:
+      ak7/k1/d1-positionssystem/index.html
+      ak7/k1/d2-fyraraknesatt/index.html
+      ak7/k1/d3-negativa-tal/index.html
+      ak7/k1/d4-brak-decimal/index.html
+      ak7/k1/d5-tiopotenser/index.html
+      ak7/k1/d6-multiplikation/index.html
+      ak7/k3/d1-algebraiska-uttryck-nyformat/index.html
+      ak7/k3/d2-monster-nyformat/index.html
+      ak7/k3/d3-forenkla-uttryck-nyformat/index.html
+      ak7/k3/d5-problemlosning-nyformat/index.html
+      ak7/k3/d7-pluggtillprov/index.html
+      En oavsiktlig nolla är ett fynd att utreda — skriv inte bort den som skäl.
+  ✗ 4 känd röd (räknas som brott, orsaken känd):
+      [väntar genomgång] ak9/k1/rakna-med-brak-akr9-ova.html — nians struktur inte genomtänkt än — städas när nian arbetas igenom
+      [väntar genomgång] ak9/k1/rakna-med-brak-fordjupning.html — nians struktur inte genomtänkt än — städas när nian arbetas igenom
+      [väntar genomgång] ak9/k1/rakna-med-brak-ova.html — nians struktur inte genomtänkt än — städas när nian arbetas igenom
+      [väntar genomgång] ak9/k1/tal-och-berakna-ova.html — nians struktur inte genomtänkt än — städas när nian arbetas igenom
+  ✓ V11: alla 450 anmälda mätvärden blev verkliga värden
+
+✗ YT-KONTRAKT RÖTT (48) · 225 ytor på 60 sidor

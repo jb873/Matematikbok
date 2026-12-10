@@ -102,7 +102,7 @@
 .ovn-ftrad .ft-meny .ft-prim{border-color:#5b8a4a;background:#2d4a26;}
 .ovn-ftrad .ft-meny .ft-prim.pa{background:#4e7d30;}
 .ovn-ftrad .ft-meny button[hidden]{display:none;}
-/* DEN LÅNGA SVARSRUTAN (rad.bred i enkel och text med enhet, k1 d1 2026-12-07): rutan är fast och växer inte, så
-   den får en bredd efter sitt facit (nattens order 1d): facits tecken (--facit-ch, satt av kärnan; siffrorna är
-   tabellsiffror, 1ch var) + padding, kant och luft. Aldrig smalare än den vanliga rutan. Ingen regel för andra rutor. */
+/* DEN LÅNGA SVARSRUTAN (rad.bred i enkel och text med enhet, k1 d1 2026-12-07): bredden efter facit är GOLVET, och
+   rutan växer med det eleven skriver (Joachim 2026-12-10, K-E). Golvet följer facit (nattens order 1d): facits tecken (--facit-ch, satt av kärnan; siffrorna är
+   tabellsiffror, 1ch var) + padding, kant och luft. Aldrig smalare än den vanliga rutan. */
 .ovn-in.ovn-langsvar{width:max(90px, calc(var(--facit-ch, 8) * 1ch + 30px));}

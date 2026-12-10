@@ -1,0 +1,28 @@
+BRYTNING-GRIND — K-D strukturerad brytning · K-E korta rutor som växer · K-F strecket mellan huvuduppgifter
+
+✓ ak7/k1/d10-pluggtillprov · Talsystem – tiosystemet: 25 rader, 12 uppgifter, 19 rutor, 19 bokstäver, 9=/10 fria svar
+✓ ak7/k1/d10-pluggtillprov · Talsystem – tallinjer: 0 rader, 0 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d10-pluggtillprov · Talsystem – jobba med tal: 37 rader, 11 uppgifter, 30 rutor, 37 bokstäver, 8=/24 fria svar
+✓ ak7/k1/d10-pluggtillprov · Metoder i de fyra räknesätten: 24 rader, 8 uppgifter, 21 rutor, 24 bokstäver, 21=/0 fria svar
+✓ ak7/k1/d10-pluggtillprov · …division med 10, 100 och 1000: 12 rader, 4 uppgifter, 12 rutor, 12 bokstäver, 12=/0 fria svar
+✓ ak7/k1/d10-pluggtillprov · …ivision med stora och små tal: 21 rader, 7 uppgifter, 21 rutor, 21 bokstäver, 21=/0 fria svar
+✓ ak7/k1/d10-pluggtillprov · Prioriteringsregeln: 8 rader, 3 uppgifter, 16 rutor, 8 bokstäver, 8=/0 fria svar
+✓ ak7/k1/d10-pluggtillprov · Delbarhet: 4 rader, 4 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d10-pluggtillprov · Faktorisera: 0 rader, 0 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d10-pluggtillprov · : 12 rader, 6 uppgifter, 0 rutor, 8 bokstäver, 8=/0 fria svar
+✓ ak7/k1/d10-pluggtillprov · Bråk och decimaltal: 20 rader, 5 uppgifter, 24 rutor, 20 bokstäver, 4=/0 fria svar
+✓ ak7/k1/d10-pluggtillprov · Negativa tal: 9 rader, 3 uppgifter, 9 rutor, 9 bokstäver, 9=/0 fria svar
+✓ ak7/k1/d10-pluggtillprov · Avrundning: 19 rader, 6 uppgifter, 19 rutor, 19 bokstäver, 9=/10 fria svar
+✓ ak7/k1/d10-pluggtillprov · Överslagsräkning: 23 rader, 8 uppgifter, 23 rutor, 23 bokstäver, 23=/0 fria svar
+✓ ak7/k1/d10-pluggtillprov · Lästal: 0 rader, 1 uppgifter, 16 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d10-pluggtillprov · Talsystem – tiosystemet: 25 rader, 12 uppgifter, 19 rutor, 19 bokstäver, 9=/10 fria svar
+✓ ak7/k1/d10-pluggtillprov · Talsystem – tallinjer: 0 rader, 0 uppgifter, 0 rutor, 0 bokstäver, 0=/0 fria svar
+✓ ak7/k1/d10-pluggtillprov · Talsystem – jobba med tal: 37 rader, 11 uppgifter, 30 rutor, 37 bokstäver, 8=/24 fria svar
+✓ ak7/k1/d10-pluggtillprov · K-U 1366x768: 3 uppställningar, hela
+✓ ak7/k1/d10-pluggtillprov · K-U 1536x864: 3 uppställningar, hela
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 108 anmälda mätvärden blev verkliga värden
+
+✓ BRYTNING-GRIND GRÖN · 18 blad, 276 rader, 101 uppgifter, 259 rutor

@@ -26,6 +26,21 @@ Varje punkt säger vad som brister, var det mättes och när.
   2026-12-09 (k1 d6): samma 13; 24 sidor per brott (d6:s uppgiftssida tillkom) och 7 motorfiler som ingen sida laddar
   (`blad-k1-d6.js` tillkom, som d5:s) (`verktyg/grindlogg/sidlist-bfeaf4d.txt`).
 
+- [x] **Alla svarsrutor växer (order Breda rutor, Joachim 2026-12-10: "inget nytt beslut", K-E och golvregeln).**
+  Bladkärnan b: `BLAD_VAXER` är `.ovn-in`, så varje svarsruta växer, också de breda (`ovn-langsvar`: bredden efter
+  facit är golvet), talrutorna, luckorna, bråkets rutor och rutnätens rutor; en bredd i rutans markup (style) är golvet
+  (luckan i det staplade bråket 64 px, timmar och minuter 70 px). Hela boken: `AK8_UI.grow` räknade `scrollWidth + 6`
+  och lämnade texten 1–10 px bortom kanten i rutor med utfyllnad och ram (k2:s bråkceller och mellanledsrutor, åttans
+  byggda bråk); nu mäts texten i rutans typsnitt (`textKrav`). Pyramiden (`ak7-k1blad-kanon.css`) hade en fast flex-bas
+  och växte inte; den magiska kvadraten växte in över grannen (kolumnen hade 116 px som tak), nu växer kolumnen med.
+  Tallinjens svarsruta på k1 d10 hade ingen växt (yt-kontraktet). Mätt: smalruta 1748 → 0 (58 ruttyper, 397 sidor),
+  brytning 4 (nians kända), yt-kontrakt 48 → 47 (alla 47 är autospace-punkten under Äldre kö), d10 grönt
+  (`verktyg/grindlogg/vaxer-*-32b3cd8.txt`). Skärmbilder: d1 Storlek och ordning 2A, d7 Små tal 2A och Stora tal 3A,
+  k3 d3 pyramiden och kvadraten.
+- [ ] **Smalruta-svepet ser inte en ruta som inte kan växa när facit ryms** (2026-12-10). Svepet provar rutans facit
+  eller "1234"/"12 + 15"; ryms texten i tomma rutan mäts aldrig växten. Pyramiden i k3 d3 stod grön men klippte en
+  längre text (hittat med skärmbild). Förslag: prova också facit plus några tecken. Grinden är inte ändrad.
+
 - [x] ~~**Kontrollera ger bort facit i valrutan (2026-12-08, kontroll-svepet, svar punkt 5).**~~ **Rättat 2026-12-09
   (Joachims order "ja, rätta det"):** i `blad-karna-b.js` visas de rätta alternativen bara i en valruta där eleven valt
   något; en obesvarad valruta är obesvarad vid Kontrollera, som teckenrutan. En besvarad valruta rättas som förut.
@@ -113,10 +128,12 @@ Varje punkt säger vad som brister, var det mättes och när.
     frivilligt led räknas inte, rätt led blir rätt, fel led blir fel. Proben skriver nu kärnans facit för ledet
     (`MellanledRattare.facitTermer`, som facitvisningen). k3 d3 nytt format: 52 sidor, 1266 försök, grönt; sabotagen
     tyst, dubbel och nod fäller.
-  - smalruta 1838 (1810 före 1c, nu fler sidor mätta): samma ruttyper som förut (bråkceller, `fr-ruta`, mellanled,
+  - ~~smalruta 1838 (1810 före 1c, nu fler sidor mätta): samma ruttyper som förut (bråkceller, `fr-ruta`, mellanled,
     `ml-cell`); `ovn-in` klipper "tiotal" på `ak7/k1/d6-multiplikation`; `brak-cell` på procentens uppgiftssida
     (`andelen_mr` 2A, `blad=1A`); `forlang-in` (fast, 42 px, kapitel 2:s bråksidor). Kedjan mätte c1ed1f4, före k1 d2–d4 och åttans
-    blandade blad; deras egna mätningar står i punkterna för d2, d3 och d4.
+    blandade blad; deras egna mätningar står i punkterna för d2, d3 och d4.~~ **Rättat 2026-12-10 (order Breda rutor):
+    smalruta grönt i hela boken, 58 ruttyper på 397 sidor** (`verktyg/grindlogg/vaxer-smalruta-32b3cd8.txt`), se punkten
+    "Alla svarsrutor växer" nedan.
   - notation 4 och brytning 4: nians fyra kända. Åttans k3 d1/d3 och repetitionssidan fälls inte längre (1b).
 - [ ] **Notation- och brytningsgrinden mäter inte repetitionsprovets egen rendering** (efter "Starta testet", `rp-*`).
   Provets facit och innehåll mäts av `repprov-grind.js`; brytningen och notationen i provet är omätta. Mätt 2026-12-07.
@@ -225,6 +242,11 @@ Varje punkt säger vad som brister, var det mättes och när.
   10, 100 och 1000 med Blad 1–4 i A och B och Test 1 per moment ur `doc/innehall/k1-d5-tiopotenser.md`
   (`blad-k1-d5-moment.js`). Divisionsgrundbladets grupp 4 på Blad 4A. `blad-k1-d5.js` laddas inte längre av sidorna;
   kopiorna av d6:s blad och de oanvända generatorerna är borttagna ur den, och den står kvar som de andra.
+- [ ] **d8, fråga till Joachim (2026-12-10, före order 3): överslagsraden behöver två delar som inte finns.**
+  Bladkärnans `overslag` ritar bara "uttryck ≈ ▢ = ▢". d8 har lästal med fråga ovanför raden och enhet efter svaret
+  ("48,90 + 31,50 + 19,95 ≈ ▢ = ▢ kr", Överslag Blad 3 och 4, Test 1 uppgift 7) och blandade rader med egen
+  instruktion ("Avrunda varje tal till tusental. 7 912 − 2 087 ≈ ▢ = ▢"). Förslag: `overslag` får `fraga` (på
+  bokstavens rad, kedjan under) och `enhet` (efter svarsrutan), som formkedjan redan har dem. d8 byggs inte förrän svaret finns.
 - [ ] **B3: d2 Addition och d8 Avrundning och Överslag flyttas sist**, först när deras blad är skrivna (inget fryses
   ur en generator). Den gamla sidan gäller för dem tills dess. **d2: stängt 2026-12-07** (nattens order punkt 3): de
   genererade bladen är ersatta av skrivna blad, Moment 1–4 (Addition och subtraktion, Multiplikation, Division,
@@ -359,10 +381,11 @@ Varje punkt säger vad som brister, var det mättes och när.
   − 1·6."; `mult-metoder:faktorer` fick begreppet "Dela upp en faktor i faktorer: 25·16 = 25·4·4 = 100·4." (förut
   "Dela upp en faktor: 19·8 = 20·8 − 1·8.", som beskrev kompensationen). Bankens rubrik "Beräkna genom att dela upp i
   faktorer" är bladens rubrik för samma typ (filen har bara uppgiften).
-- [ ] **Smalruta-svepet, d2 (2026-12-07): 1 rött på 0,1 px.** Avskriftsrutan "(4 + 6) · 3" (Prioriteringsregeln Blad 2,
+- [x] ~~**Smalruta-svepet, d2 (2026-12-07): 1 rött på 0,1 px.** Avskriftsrutan "(4 + 6) · 3" (Prioriteringsregeln Blad 2,
   1536 × 864): tom ruta 96 px (inre 80 px), texten 80,1 px. Svepet avrundar texten uppåt till 81 px; rutan växer bara
   när texten går förbi kanten (scrollWidth), så den växer inte. Ingen synlig klippning. Grinden och kärnan är inte
-  ändrade. Mellanleden i flerled och mellan växer (`BLAD_VAXER`).
+  ändrade. Mellanleden i flerled och mellan växer (`BLAD_VAXER`).~~ **Löst 2026-12-10 (order Breda rutor):** växten
+  mäter texten i rutans typsnitt (`AK8_UI.grow`, `textKrav`), så rutan växer också på bråkdelar av en pixel.
 - [ ] **`js/motor/blad/blad-k1-d2.js` laddas inte längre av d2:s sidor** (som `blad-k1-d1.js`); filen står kvar.
   Den gamla sidans inbäddade lästal (Problemlösning, 24 lästal) och Öva-flikarna visas inte. d2:s 9 filmer står nu i
   `js/data/forelasningar.js` (`ak7-k1-d2`), ordagrant.
@@ -398,10 +421,12 @@ Varje punkt säger vad som brister, var det mättes och när.
   svar får den långa rutan (`rad.bred` → klassen `ovn-langsvar`, 160 px). Smalruta-svepets kopia på d1:s 32 blad,
   båda storlekarna: grönt. Nattens order 1d (2026-12-07): bredden följer facit (`--facit-ch`, facits antal tecken),
   ingen fast bredd och ingen regel för andra rutor; "1999,999" får 113 px och ryms (smalruta-svepet, d1, grönt).
-- [ ] **AK8_UI tar bort `bred` från en ruta vars facit mäts smalare än golvet + 10 px** (`ak8-blad-ui.js`, vid
+- [x] ~~**AK8_UI tar bort `bred` från en ruta vars facit mäts smalare än golvet + 10 px** (`ak8-blad-ui.js`, vid
   bindningen). En fast ruta (data-svar) växer inte, så ett facit på 75–84 px klipps i 74 px. Mätningen görs när
   webbtypsnittet kanske inte är laddat: på d1 Storlek och ordning Blad 2 behöll B sin breda ruta och A tappade den.
-  Gäller alla sidor med bladkärnan; inte ändrat (sidor utanför ordern). d1:s långa svar använder `ovn-langsvar`.
+  Gäller alla sidor med bladkärnan; inte ändrat (sidor utanför ordern). d1:s långa svar använder `ovn-langsvar`.~~
+  **Löst 2026-12-10 (order Breda rutor):** varje svarsruta växer nu, så en ruta som tappat `bred` växer med facit i
+  stället för att klippa. Själva borttagningen är kvar och ofarlig.
 - [x] **Smalruta-svepet mäter inte uppgiftssidorna i nytt format.** Det öppnar `verktyg/sidor.js` `blad()`,
   delkapitlens index.html; sedan flytten är d1:s index.html en momentsida utan rutor (samma som k3:s och k4:s
   uppgiftssidor). Mätningen ovan gjordes med en kopia av svepet med d1:s och Mönsters uppgiftsadresser.
@@ -497,8 +522,9 @@ Varje punkt säger vad som brister, var det mättes och när.
   procentrad (24) och ett per avrundningsruta (7), plus flervalen (2026-12-05).
 - [x] **Vänsterspalten på k1 d6 och d8** med rubrik och rad med samma namn ("Avrundning" / "Avrundning"): godkänt
   (Joachim 2026-12-05).
-- [ ] **Stora tal på k1 d6: facit "48000000" klipps** (smalruta-svep, 84 px text i 74 px ruta). Rutan är en fast
-  svarsruta (data-svar), som hålls i sitt mått med avsikt; samma på HEAD a82ed3c. Mätt 2026-12-05.
+- [x] ~~**Stora tal på k1 d6: facit "48000000" klipps** (smalruta-svep, 84 px text i 74 px ruta). Rutan är en fast
+  svarsruta (data-svar), som hålls i sitt mått med avsikt; samma på HEAD a82ed3c. Mätt 2026-12-05.~~ **Löst
+  2026-12-10:** alla svarsrutor växer (order Breda rutor); smalruta-svepet grönt.
 - [ ] **14 äldre elevtexter i k1 d6 och d8 väntar på Joachims läsning** (Joachim 2026-12-05). De godkändes 2026-12-04 av
   misstag, eftersom godkännandet görs per fil, och är tillbaka som ogodkända i elevtext-låset (1219 → 1233). {} står för
   tal och ord som sätts in.
@@ -555,7 +581,8 @@ Flyttad hit ur chattens minne 2026-11-26. Inte ommätt sedan dess.
 - [ ] Nämnar-grindens Nytt blad-ben för åttans kvadratrot (PROBE8 mäter åttan i två pass men saknar benet).
 - [ ] `GRUND_BL_N1`/`GRUND_BL_N2` saknas i d2:s talbank (`blad-k2-d2.js`, `BLAD_K2_D2` — namnen heter `GRUND_BLANDAD_N*`).
 - [ ] `radBlandadBada` i `blad-k2-d2.js` är död kod.
-- [ ] AUTOSPACE i ledrutorna i k2 d2 (friv-t), d3 (ml-t) och d6 (kors-cell) — yt-kontrakt rött sedan före v3.
+- [ ] AUTOSPACE i ledrutorna i k2 d2 (friv-t), d3 (ml-t) och d6 (kors-cell) — yt-kontrakt rött sedan före v3. 2026-12-10:
+  47 brott, de enda röda i yt-kontraktet (`verktyg/grindlogg/vaxer-ytkontrakt-32b3cd8.txt`).
 - [ ] Luckan i kontroll-svep på k2 d3: grinden fyller bara svaret i en mellanledsrad, raden blir fel och facit räknas
   som "på tom ruta".
 - [ ] De 21 ogranskade elevtexterna i `js/motor/blad/gen-ak8-alg1.js` — aldrig godkända i elevtext-låset; bara "alla

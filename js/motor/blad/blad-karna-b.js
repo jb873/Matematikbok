@@ -1593,7 +1593,7 @@ function bladHTML(blad){
         html += '<div class="prob-svar-rad">';
         html += '<span class="prob-label">Svar:</span>';
         /* LÄSTALETS SVARSRUTA VÄXER (K-E, Joachim 2026-12-10): rutans mått är golvet och den växer med innehållet —
-           "48 000 000" (k1 d6) klipptes i den fasta rutan. Klassen ovn-lastalsvar sätter rutan i VAXER. */
+           "48 000 000" (k1 d6) klipptes i den fasta rutan. Som alla svarsrutor (VAXER); klassen märker lästalets ruta. */
         html += '<input class="ovn-in ovn-lastalsvar" data-svar="' + rad.svar + '" '
           + 'inputmode="decimal" autocomplete="off">';
         /* rad.enhet === '' (TILLÄGG 2026-12-07, k1 d3): lästalet har ingen enhet i facit ("På vilken våning står
@@ -1932,9 +1932,9 @@ function bladHTML(blad){
             + '" inputmode="text" autocomplete="off">';
           html += '<span class="ovn-text">=</span>';
         }
-        /* rad.bred (TILLÄGG 2026-12-07, k1 d1): den breda rutan för ett långt svar ("1999,999"), som ryms utan att rutan
-           växer (fasta svarsrutor växer inte). Klassen ovn-langsvar, inte bred: AK8_UI tar bort bred från en ruta vars
-           facit mäts smalare än golvet + 10 px, och en fast ruta får då inte plats. Bredden följer facit (nattens order
+        /* rad.bred (TILLÄGG 2026-12-07, k1 d1): den breda rutan för ett långt svar ("1999,999"). Bredden efter facit är
+           GOLVET, och rutan växer med det eleven skriver (Joachim 2026-12-10, K-E: alla svarsrutor växer). Klassen ovn-langsvar, inte bred: AK8_UI tar bort bred från en ruta vars
+           facit mäts smalare än golvet + 10 px, och rutan stod då smalare än facit från start. Bredden följer facit (nattens order
            1d, 2026-12-07): --facit-ch = facits antal tecken (karna-b-grund.css). Utan som förut. */
         html += '<input class="ovn-in' + (rad.bred ? ' ovn-langsvar" style="--facit-ch:' + String(rad.svar).length : '') + '" data-svar="' + rad.svar
           + '" inputmode="decimal" autocomplete="off">';
@@ -2384,7 +2384,7 @@ function bladHTML(blad){
         /* ENHETEN EFTER RUTAN (TILLÄGG 2026-11-26, procent åk7: "Hur många procent …? ▢ %"): rutan och enheten i
            samma omslutning, så att K-K:s svarspar tar med enheten. En kort talruta (K-E). Utan enhet som förut. */
         /* rad.ensam och rad.bred (TILLÄGG 2026-12-07, k1 d1 lästal): ensam = frågan står i rubriken, raden är rutan och
-           enheten; bred = den breda rutan (ett stort tal, "150 000 000 km", ryms utan att rutan växer). Utan som förut. */
+           enheten; bred = den breda rutan (ett stort tal, "150 000 000 km"; bredden efter facit är golvet, rutan växer). Utan som förut. */
         if(!rad.ensam) html += '<span class="ovn-text" style="flex:1;min-width:160px;">' + brakUt(rad.fraga) + '</span>';
         html += '<span class="ovn-enhetsruta"><input class="ovn-in' + (rad.bred ? ' ovn-langsvar" style="--facit-ch:' + String(rad.svar).length : '') + '" data-svar="' + rad.svar
           + '" inputmode="decimal" autocomplete="off"><span class="ovn-text"> ' + rad.enhet + '</span></span>';
@@ -2732,18 +2732,15 @@ function bygg_blad(rotEl, blad){
   });
 
   // Valruta-knappar: enkel- eller flerval
-  // ── VÄXANDE RUTOR: uttrycksrutor växer med innehållet (AK8_UI.grow — samma funktion som åttans
-  // blad använder). Golvet är rutans EGEN css-bredd, så tomma rutor ser ut precis som förut.
-  // Rutor med bara ett tal (data-svar) rörs inte: de ska hålla sin form i uppställningar och rutnät.
-  // OBS: rutnätens rutor (pyramid, magisk kvadrat) står UTANFÖR — de ska hålla sin form i rutnätet.
-  var VAXER = '.ovn-in[data-forenkla]:not(.alg-ruta),.ovn-in[data-omkrets],.ovn-in[data-skriv],.ovn-in[data-likben],.ovn-in[data-likbas],.ovn-in[data-insatt],.ovn-in[data-mellanvarde],.ovn-in[data-prioled],.ovn-in[data-fritext],.ovn-in[data-mellanuttryck],.ovn-in[data-forlled],.ovn-in[data-forlbrak],.ovn-in[data-forlprod],.ovn-in[data-oppet],.ovn-in[data-uttryck],.ovn-in[data-sida],.ovn-in[data-form],.ovn-in[data-text],.ovn-in[data-mellan],.ovn-in[data-parentesmellan],.ovn-in[data-oms],.ovn-in.ovn-ordna-in,.ovn-in.ovn-tabellruta,.ovn-in.ovn-oppen-in,.ovn-in[data-pform],.ovn-in.ovn-foljd-in,.ovn-in.ovn-lastalsvar';   /* tabellcell och öppen följd: måttet är golv */   /* ordna-rutan: 56 px klippte fyrsiffriga tal */
-  /* LÄSTALETS SVARSRUTA (Joachim 2026-12-10, K-E): golvet är rutans mått, den växer med talet. Bara problem-raden;
-     problemTid:s timmar och minuter (två siffror i 70 px) står kvar som förut. */
-  /* TALFÖLJDSRUTAN (Joachim 2026-12-06, RUTAN VÄXER FÖRBI KLIPPNING gäller den också, i k1 och i Mönster): 60 px är golv.
-     Mätt 2026-12-06: "1 000" behövde 47 px i en ruta som gav 44 (k1 d1 Storlek och ordning, Mönster Fortsätta talföljder). */
+  // ── VÄXANDE RUTOR: VARJE SVARSRUTA växer med innehållet (AK8_UI.grow — samma funktion som åttans blad använder).
+  // Golvet är rutans EGET mått, så tomma rutor ser ut precis som förut (KONVENTIONER K-E och "Måttet är ett golv, inte
+  // ett tak"). ALLA SVARSRUTOR (Joachim 2026-12-10, "inget nytt beslut"): regeln gäller redan alla svarsrutor i kärnan b,
+  // också de breda (ovn-langsvar: bredden efter facit är golvet) och de fasta talrutorna (data-svar), luckorna,
+  // enhetsrutan, bråkets rutor och rutnätens rutor. Förr växte bara uttrycksrutorna och några till, uppräknade här.
+  // Uppställningens siffror (uppstallning-yta.js, .mult-upp-ans) är inga .ovn-in och rörs inte.
+  var VAXER = '.ovn-in';
   // Listan är kärnans EGEN utsaga om vilka rutor som ska växa, och ytkontraktet läser den här
-  // i stället för att gissa: en ruta som medvetet hålls fast (uppställningens data-svar) ska inte
-  // fällas för att den inte växer, och en som ska växa ska inte slippa undan.
+  // i stället för att gissa.
   window.BLAD_VAXER = VAXER;
   // EN mätning, EN funktion: AK8_UI.vaxMedGolv läser rutans eget mått och använder det som golv.
   // Förr mättes bredden här, med 90 px som reserv när mätningen gav 0 — och en ruta som låg i en
@@ -2751,6 +2748,13 @@ function bygg_blad(rotEl, blad){
   // Nu hoppas en osynlig ruta över i stället för att gissa; nästa gång den syns mäts den rätt.
   function vaxRuta(inp){
     if(!inp || !window.AK8_UI || !AK8_UI.vaxMedGolv) return;
+    /* MARKUPENS EGEN BREDD ÄR GOLVET (2026-12-10): luckan i ett staplat bråk (64 px), timmar och minuter (70 px), den
+       långa enhetsrutan (calc) bär sin bredd i style. egetMatt mäter utan inline-bredd och fick då klassens mått;
+       här mäts rutan MED sin bredd innan den växt första gången. En osynlig ruta mäts nästa gång den syns. */
+    if(inp.dataset.golv == null && inp.dataset.golvEget){
+      var _gw = Math.round(inp.getBoundingClientRect().width);
+      if(_gw > 0) inp.dataset.golv = String(_gw);
+    }
     AK8_UI.vaxMedGolv(inp);
     /* KLIPPT EFTER VÄXTEN (2026-12-04): grow() räknar scrollWidth + 6, men rutan här är border-box med 6 px
        utfyllnad och 2 px ram per sida, så texten kan stå kvar bortom kanten. MÄTT på k1 d8 Avrunda
@@ -2795,6 +2799,8 @@ function bygg_blad(rotEl, blad){
   if(window.AK8_UI && AK8_UI.smalaRutor) AK8_UI.smalaRutor(rotEl);
 
   rotEl.querySelectorAll(VAXER).forEach(function(inp){
+    if(inp.tagName !== 'INPUT') return;
+    if(inp.style.width && inp.dataset.golv == null) inp.dataset.golvEget = '1';
     // mellanledet är ett uttryck (3 + 4 · 2 − 8) även utan data-vars — det ska ha mellanrum
     var uttrycksruta = inp.matches('[data-vars],[data-mellan],[data-oms],[data-prioled]');
     vaxRuta(inp);

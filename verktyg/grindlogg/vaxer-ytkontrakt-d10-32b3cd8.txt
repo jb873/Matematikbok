@@ -1,0 +1,23 @@
+YT-KONTRAKT — keypad · tecken · autospace · grow · bråk · minus · tusental · platshållare · division
+
+✓ ak7/k1/d10-pluggtillprov · UPPSTÄLLNING 1366x768: 3 uppställningar ryms, full storlek
+✓ ak7/k1/d10-pluggtillprov · UPPSTÄLLNING 1536x864: 3 uppställningar ryms, full storlek
+✓ ak7/k1/d10-pluggtillprov · UPPSTÄLLNING 360x800: 3 uppställningar ryms
+✓ ak7/k1/d10-pluggtillprov · 1. Tiosystemet (42 rutor, 6 uttryck)
+✓ ak7/k1/d10-pluggtillprov · 2. Tallinjer (17 rutor, 0 uttryck)
+✓ ak7/k1/d10-pluggtillprov · 3. Jobba med tal (47 rutor, 0 uttryck)
+✓ ak7/k1/d10-pluggtillprov · 4. Metoder i de fyra räkne (27 rutor, 6 uttryck, 3 uppställningar)
+✓ ak7/k1/d10-pluggtillprov · 5. Multiplikation med 10,  (12 rutor, 0 uttryck)
+✓ ak7/k1/d10-pluggtillprov · 6. Multiplikation med stor (21 rutor, 0 uttryck)
+✓ ak7/k1/d10-pluggtillprov · 7. Prioriteringsregeln (16 rutor, 0 uttryck)
+✓ ak7/k1/d10-pluggtillprov · 10. Bråk och decimaltal (24 rutor, 0 uttryck)
+✓ ak7/k1/d10-pluggtillprov · 11. Negativa tal (9 rutor, 0 uttryck)
+✓ ak7/k1/d10-pluggtillprov · 12. Avrundning (19 rutor, 0 uttryck)
+✓ ak7/k1/d10-pluggtillprov · 13. Överslagsräkning (46 rutor, 23 uttryck)
+✓ ak7/k1/d10-pluggtillprov · 14. Lästal (24 rutor, 0 uttryck)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 24 anmälda mätvärden blev verkliga värden
+
+✓ YT-KONTRAKT GRÖNT · 12 ytor på 1 sidor

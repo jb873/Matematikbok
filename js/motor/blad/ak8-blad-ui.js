@@ -217,6 +217,29 @@
     var helRad = h.width - pad - 40;        // 40 px: etikett/tecken som följer med på den egna raden
     return Math.max(340, Math.floor(Math.max(kvarPaRaden, helRad)));
   }
+  // TEXTEN MÄTS, INTE BARA RUTANS SCROLLBREDD ("Breda rutor", Joachim 2026-12-10: måttet är ett golv i
+  // varje svarsruta). grow räknade scrollWidth + 6, och i en ruta med utfyllnad och ram (border-box)
+  // stod texten kvar bortom kanten. MÄTT med smalruta-svepet: k2:s bråkceller "1234" behöver 42 px och
+  // fick 32, åttans byggda bråk "144" behöver 27 och fick 22, mellanledsrutorna i k2 d3 växte inte alls.
+  // Kravet är textens bredd i rutans typsnitt plus utfyllnad och ram; rutan blir aldrig smalare än det,
+  // upp till taket. En tom ruta har inget krav, så den ser ut precis som förut.
+  var _matCtx = null;
+  function textKrav(inp){
+    if(!inp.value) return 0;
+    if(!_matCtx){ try{ _matCtx = document.createElement('canvas').getContext('2d'); }catch(e){} if(!_matCtx) return 0; }
+    var cs = getComputedStyle(inp);
+    _matCtx.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    var krav = Math.ceil(_matCtx.measureText(inp.value).width) + 2;
+    if(cs.boxSizing === 'border-box'){
+      krav += (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0)
+            + (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.borderRightWidth) || 0);
+    }
+    return krav;
+  }
+  function tackText(inp, tak){
+    var krav = textKrav(inp), w = parseFloat(inp.style.width) || 0;
+    if(krav > w) inp.style.width = Math.min(krav, tak) + 'px';
+  }
   function grow(inp, opts){
     if(!inp) return;
     // Stående bråk-ruta (fr-ruta): KOMPAKT – storlek efter täljare/nämnare, INTE utdragen till textbredd.
@@ -229,11 +252,14 @@
         // än formen klipptes tyst. Samma felklass som exponentrutan: ett mått utan koppling.
         var golvB = egetMatt(inp);
         inp.style.width = '1ch';
-        inp.style.width = Math.max(golvB, Math.min(inp.scrollWidth + 6, takFor(inp))) + 'px';
+        var takB = takFor(inp);
+        inp.style.width = Math.max(golvB, Math.min(inp.scrollWidth + 6, takB)) + 'px';
+        tackText(inp, takB);
         return;
       }
       inp.style.width = '1ch';
       inp.style.width = Math.max(18, Math.min(inp.scrollWidth + 2, 120)) + 'px';
+      tackText(inp, 120);
       return;
     }
     var min = (opts && opts.min) || (inp.classList.contains('ak8-exprtxt') ? 16 : (inp.classList.contains('ak8-pexp') ? 26 : inp.classList.contains('ak8-in-sm') ? 34 : 74));
@@ -246,7 +272,9 @@
       if(ex && !ex.querySelector('.ovn-brak, .ak8-pot') && ex.querySelectorAll('.ak8-exprtxt').length === 1) min = 74;
     }
     inp.style.width = '1ch';
-    inp.style.width = Math.max(min, Math.min(inp.scrollWidth + 6, takFor(inp))) + 'px';
+    var tak = takFor(inp);
+    inp.style.width = Math.max(min, Math.min(inp.scrollWidth + 6, tak)) + 'px';
+    tackText(inp, tak);
   }
 
   // VÄXT MED RUTANS EGET MÅTT SOM GOLV — för kärnor utanför åttans blad (sjuans bråk-släkt), där

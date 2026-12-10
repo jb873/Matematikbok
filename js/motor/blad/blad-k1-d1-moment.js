@@ -33,7 +33,7 @@ var NAMN = {
 function ordForm(w){ return /tal$/.test(w) ? [w, w + 'et'] : [w, w + 'ar', w + 'en']; }
 function ord(fraga, svar){ return { typ: 'ordtext', fraga: fraga, svar: svar, accept: ordForm(svar) }; }
 function ordEnsam(svar){ return { typ: 'ordtext', fraga: '', ensam: true, svar: svar, accept: ordForm(svar) }; }
-function lang(v){ return String(v).replace(/^-/, '').length >= 7; }   // långt svar → den breda rutan (ryms utan att växa)
+function lang(v){ return String(v).replace(/^-/, '').length >= 7; }   // långt svar → den breda rutan (facit är golvet, rutan växer)
 function enk(text, svar){ var r = { typ: 'enkel', vansterText: text, svar: svar }; if(lang(svar)) r.bred = true; return r; }
 function txt(fraga, svar, enhet){ var r = { typ: 'text', fraga: fraga, svar: svar }; if(enhet) r.enhet = enhet; return r; }
 function svar(v, enhet){ var r = { typ: 'text', fraga: '', ensam: true, svar: v }; if(enhet){ r.enhet = enhet; if(lang(v)) r.bred = true; } return r; }
