@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matematik · Åk 7 · Terminsprov</title>
+<!-- TERMINSPROV (Joachim 2026-12-10, nattorder del 1): ett eget kapitel i åk 7, mellan Algebra och Procent i
+     kapitellistan (ak7.html). Formen är den befintliga momentsidan (skalet js/motor/arbetsyta/momentsida.js, som i
+     k1 Fyra räknesätt): vänsterspalten har provets tre fält (Taluppfattning, Bråk, Algebra), och högerspalten visar
+     fältets böcker där andra momentsidor visar Blad 1–4. En bok är ett repetitionsprov i bokskalet (bok.html bredvid
+     sidan, ?prov=<id>), i variant A och B. Ingen spärr. Se KONVENTIONER, TERMINSPROV. -->
+<link rel="stylesheet" href="../../fonts/fonts.css?v=d5d13317">
+<link rel="stylesheet" href="../../js/motor/blad/ak7-delkapitel-kanon.css?v=3ed76829">
+<link rel="stylesheet" href="../../js/motor/navram/navram.css?v=6ee6b4b0">
+<link rel="stylesheet" href="../../js/motor/arbetsyta/momentsida.css?v=366c3675">
+<style>
+:root{
+  --ink:#12110f; --ink-soft:#3d3630; --ink-faint:#7a6e65;
+  --paper:#f6f1e8; --paper-lt:#faf7f1; --paper-dk:#ede6d6;
+  --navy:#0f1e2e; --navy-mid:#1a3045;
+  --gold:#9a7228; --gold-lt:#c49a40;
+  --blue:#1b4b8a; --blue-lt:#2560a8;
+  --green:#2d6a4f;
+  --serif:'Cormorant Garamond', Georgia, serif;
+  --cinzel:'Cinzel', 'Times New Roman', serif;
+  --body:'Source Serif 4', Georgia, serif;
+}
+/* Momentsidans formgivning (skalet): js/motor/arbetsyta/momentsida.css. */
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="nav-brand">Matematik<span class="nav-sep">·</span><span>Åk 7</span></div>
+  <div class="nav-crumbs">
+    <a href="../../index.html">Matematikbok</a>
+    <span class="crumb-sep">›</span>
+    <a href="../../ak7.html">Årskurs 7</a>
+    <span class="crumb-sep">›</span>
+    <span class="crumb-current">Terminsprov</span>
+  </div>
+</nav>
+
+<div class="nf-topp"><a class="nf-tillbaka" id="nf-tillbaka" href="../../ak7.html">← Tillbaka</a></div>
+<header class="nf-huvud">
+  <span class="nf-kapitel">Prov</span>
+  <h1>Terminsprov</h1>
+</header>
+
+<div id="navram"></div>
+
+<!-- Vyerna byggs här och flyttas in i ramens ytor. Mina kunskaper: kunskapslägessidorna för kapitel 1 och 2, de
+     kapitel provets böcker repeterar. -->
+<div id="scener" hidden>
+  <div class="nr-scen" id="scen-moment"></div>
+  <div class="nr-mview is-on" id="mv-tal">
+    <iframe class="nr-karta-frame" title="Kunskapsläge Taluppfattning" loading="lazy"
+            src="../k1/kunskapslage/index.html?embed=1"></iframe>
+  </div>
+  <div class="nr-mview" id="mv-brak">
+    <iframe class="nr-karta-frame" title="Kunskapsläge Bråk" loading="lazy"
+            src="../k2/kunskapslage/index.html?embed=1"></iframe>
+  </div>
+</div>
+
+<footer>
+  <div>Digitalt läromedel i matematik</div>
+  <span>Terminsprov</span>
+</footer>
+
+<script src="../../js/motor/navram/navram.js?v=35d66bdb"></script>
+<script src="../../js/motor/arbetsyta/arbetsyta.js?v=86fe90de"></script>
+<script src="../../js/motor/arbetsyta/momentsida.js?v=5c6ab64f"></script>
+<script>
+/* MOMENTSIDAN: skalet (momentsida.js) bär ramen och de fällbara sektionerna; här står provets fält och böcker.
+   Tillbaka: Arbetsyta.retur (?retur=, annars årskurssidan). */
+(function(){
+'use strict';
+var M = window.Momentsida, el = M.el;
+if(window.Arbetsyta) window.Arbetsyta.retur();
+
+/* ── FÄLTEN OCH BÖCKERNA (Joachim 2026-12-10). Varje bok är två prov, <prov>-a och <prov>-b, i provets data
+   (js/data/repprov/<prov>.js, laddad av bok.html). En bok vars data inte finns än står med "Kommer senare", utan
+   länk. Algebra har inga böcker än: fältet står med, och raden säger "Kommer senare". ── */
+var FALT = [
+  { id: 'taluppfattning', titel: 'Taluppfattning', bocker: [
+    { nr: 1, titel: 'Positionssystem',                       prov: 'ak7-tp-tal-1' },
+    { nr: 2, titel: 'Addition och subtraktion',              prov: 'ak7-tp-tal-2' },
+    { nr: 3, titel: 'Multiplikation och division',           prov: 'ak7-tp-tal-3' },
+    { nr: 4, titel: 'Negativa tal och prioriteringsregeln',  prov: 'ak7-tp-tal-4' },
+    { nr: 5, titel: 'Avrundning och överslagsräkning',       prov: 'ak7-tp-tal-5' },
+    { nr: 6, titel: 'Problemlösning',                        prov: 'ak7-tp-tal-6' } ] },
+  { id: 'brak', titel: 'Bråk', bocker: [
+    { nr: 1, titel: 'Grundförståelse',                       prov: 'ak7-tp-brak-1' },
+    { nr: 2, titel: 'Addition och subtraktion',              prov: 'ak7-tp-brak-2' },
+    { nr: 3, titel: 'Multiplikation och division',           prov: 'ak7-tp-brak-3' },
+    { nr: 4, titel: 'Problemlösning',                        prov: 'ak7-tp-brak-4' } ] },
+  { id: 'algebra', titel: 'Algebra', bocker: [] }
+];
+// Vilka böcker som har innehåll: provets data, listad här (samma id som i js/data/repprov/).
+var BYGGDA = {};
+
+var scen = document.getElementById('scen-moment');
+
+function visaFalt(f){
+  scen.innerHTML = '';
+  var S1 = M.sektion(scen, 'Uppgifter');
+  // UPPGIFTER — en bok per rad där andra momentsidor har Blad 1–4. Bok A öppnas; A och B väljs med växeln i boken,
+  // som på bladens uppgiftssida. Ingen spärr: alla byggda böcker är öppna.
+  var l1 = el('div', 'nf-lista');
+  f.bocker.forEach(function(b){
+    var byggd = !!BYGGDA[b.prov];
+    var a = el(byggd ? 'a' : 'span', 'nf-blad' + (byggd ? '' : ' is-kommer'));
+    if(byggd) a.href = 'bok.html?prov=' + b.prov + '-a&retur=' + encodeURIComponent('index.html?moment=' + f.id);
+    else a.setAttribute('aria-disabled', 'true');
+    a.appendChild(el('span', 'nf-nr', 'Bok ' + b.nr));
+    a.appendChild(el('span', null, b.titel));
+    if(!byggd) a.appendChild(el('span', 'nf-chip soon', 'Kommer senare'));
+    l1.appendChild(a);
+  });
+  S1.body.appendChild(l1);
+  S1.satt(true);
+}
+
+var moment = FALT.map(function(f){
+  if(!f.bocker.length) return { titel: f.titel + '<span class="nf-chip soon">Kommer senare</span>', id: f.id, kommer: true };
+  return { titel: f.titel, id: f.id, kommer: false, valj: function(){ visaFalt(f); } };
+});
+
+// Bara fälten med böckerna (som Plugg till prov): ingen rad för Dagens träning och Test (utanTraning).
+M.montera({ vard: document.getElementById('navram'), rubrik: 'Terminsprov', moment: moment, tester: [], utanTraning: true,
+  mina: [ { titel: 'Taluppfattning', sub: '', vy: 'mv-tal' },
+          { titel: 'Bråk', sub: '', vy: 'mv-brak' } ] });
+})();
+</script>
+<script src="../../js/elevfeedback.js?v=6ddfcedb" defer></script>
+</body>
+</html>

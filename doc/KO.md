@@ -222,6 +222,29 @@ Varje punkt säger vad som brister, var det mättes och när.
   (2026-12-09): 2 708 nya och 250 borttagna (`verktyg/grindlogg/d6-elevtext-bfeaf4d.txt`). Efter k1 d7 (2026-12-10):
   2 739 nya och 254 borttagna (`verktyg/grindlogg/d7-elevtext-620c72d.txt`).
 
+## Nattens beslut 2026-12-10, att utvärdera
+
+Nattordern (Joachim 2026-12-10) gav mandat att fatta egna beslut där ordern inte räcker. Varje beslut står här med skäl
+och hur det backas.
+
+**Del 1, kapitlet Terminsprov (ramen)**
+- [ ] **N1. Kortet i `ak7.html` har inget kapitelnummer; det säger "Prov".** Skäl: kapitlen behåller sina nummer (ordern),
+  och "Kapitel 5" mellan 3 och 4 vore fel. Geometri (6), Statistik (7) och Läsårsprovet (8) är orörda, så numren hoppar
+  från 4 till 6. Backa: ge kortet `nr` igen (fältet `nr:null` i `KAPITEL`), raden `card-num` visar då "Kapitel n".
+- [ ] **N2. Adressen är `ak7/terminsprov/`, och kortet öppnar momentsidan direkt** (ingen kapitelsida `ak7-k5.html`).
+  Skäl: ordern säger att formen är momentsidan; en kapitelsida med ett enda kort vore ett extra klick. Backa: en
+  kapitelsida med ett kort som leder hit.
+- [ ] **N3. Bokraderna heter "Bok 1 Positionssystem" …**, som "Blad 1" på andra momentsidor. En bok utan innehåll står
+  grå med "Kommer senare" (skalets `is-kommer`), Algebra-fältet med "Kommer senare". Backa: texten i `FALT`
+  (`ak7/terminsprov/index.html`).
+- [ ] **N4. Mina kunskaper visar kunskapsläget för kapitel 1 (Taluppfattning) och kapitel 2 (Bråk)**, de kapitel
+  böckerna repeterar och loggar till. Backa: listan `mina` på sidan.
+- [ ] **N5. Momentsida-grinden: Terminsprovet står i `UTAN_METOD`**, som Plugg till prov (beviset `utanTraning: true`
+  i sidans källa). Backa: ta bort raden i `verktyg/momentsida-grind.js`.
+- [ ] **N6. En boksida för alla böcker, `ak7/terminsprov/bok.html?prov=<id>`**, och A och B som två prov (`<bok>-a`,
+  `<bok>-b`) i en datafil per bok; växeln Bok A / Bok B står i bokens topplist (byggs i del 3). Skäl: tjugo provsidor
+  med samma innehåll vore tjugo kopior. Backa: en mapp per bok som `ak7/k3/repetition-taluppfattning/`.
+
 ## Kapitel 1 åk 7 i nytt format (Joachim 2026-12-06)
 
 - [x] **Steg 1, förslaget `doc/k1-migrering-forslag.md`: besluten B1–B6 tagna (Joachim 2026-12-06)**, inskrivna i
