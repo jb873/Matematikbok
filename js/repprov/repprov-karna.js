@@ -42,6 +42,7 @@
      { …, lov: '<löv>' }               delens eget löv (Mult/div: a–d multiplikation, e–h division). Delen loggar där;
                                        ett försök per löv och uppgift. Uppgiftens alla löv står i samma moment.
      likhet: false                     rutan står efter frågan, utan =; tecken: '≈' i stället för =
+     uttryck, forenkla, insatt, rader  ALGEBRA I RUTAN (Joachim 2026-12-11), se rattaDel nedan
      { …, form: '<form>' }             SVARSFORMEN (Joachim 2026-12-10, nattorder del 4): enklaste form, blandad form,
                                        bråkform, decimalform eller tal. Rätt värde i fel form är fel (formBesked).
    BRÅK I RUTAN (nattorder del 4): brak: true på provet gör det till ett bråkprov (se BRÅK I RUTAN nedan).
@@ -246,7 +247,7 @@ function antalTecken(s, brak){
 function harMellanled(d, svar){
   var led = String(svar).split(/[=≈]/);
   if(led[0].replace(/[\s   ]/g, '') === '') led = led.slice(1);
-  var fore = led.slice(0, -1), n = antalTecken(d.fraga || '', d.brak);
+  var fore = led.slice(0, -1), n = antalTecken(d.insatt ? algText(d.insatt.uttryck) : (d.fraga || ''), d.brak);
   return fore.some(function(l){ return antalTecken(l, d.brak) > n; });
 }
 /* ÖVERSLAGET (Joachim 2026-12-05): ett led före slutsvaret med avrundade tal. Ett tal är avrundat om det slutar på
@@ -309,14 +310,111 @@ function rattaRutor(facit, svar, d){
   return 'ratt';
 }
 
+/* ALGEBRA I RUTAN (Joachim 2026-12-11, order Terminsprov Algebra: "ingen ny komponent, koppla det som redan finns").
+   Rättarna är plattformens egna; här kopplas de in, ingen av dem ändras:
+     { …, uttryck: true }      UTTRYCK SOM SVAR: bladens rättning av data-uttryck (blad-karna-b.js: jamforUttryck,
+                               jamforForenkla, jamforFler; ensamtTal, trivialFaktorisering, utraknat). svar: facits
+                               uttryck. Likvärdiga uttryck godtas, ett ensamt tal underkänns.
+     { …, forenkla: true }     FÖRENKLA: AlgBrak.gradePoly mot facit (svar), med bokstavsordningen och undantaget för
+                               negativ första term. Rätt värde i fel form är fel, med förenklingsrättningens besked
+                               (formBesked: "Rätt värde – skriv svaret i bokstavsordning.").
+     { …, insatt: { uttryck, varden } }   INSÄTTNING: som bladens (BLAD_INSATT.godkand): det första ledet är uttrycket
+                               med talet insatt, leden rättas på värde (mellanled/metodled som förut). Mellanledsregeln
+                               räknar uttryckets räknetecken, inte frågans text ("4x + 11 när x = 7").
+     { …, rader: 'ekvation' }  RADERNA (ekvationssidans radfunktion, k3 d4): svaret är en lista med rader [vl, hl], bråk
+                               som [t|n]. Rättas av EkvRattare.domKedja i läget utskriven med sistaRaden: varje rad har
+                               samma lösning, sista raden är variabel = lösningen, och raderna är minst balansmetodens
+                               1 + 2n. Med ekvation: { vl, hl } står ekvationen tryckt först (bok 4); en elev som
+                               skriver av den som första rad får det (facit står så). Utan den är elevens första rad
+                               ekvationen, och den ska ha facits lösning (svar). variabel: bokstaven (standard x).
+     { …, rader: 'utrakning' } varje led (radernas vänster- och högerled i ordning) har samma värde, svar, och det
+                               sista är talet. Något led före svaret har ett räknetecken: ett ensamt svar är fel. Det
+                               första ledet får vara uttrycket (radUttryck, likvärdiga godtas: bok 2 uppgift 7).
+     { …, svarEnhet: 'år' }    facit har en enhet som rutan inte visar ("7 år"): svaret godtas med och utan den. */
+function algText(s){
+  var t = String(s == null ? '' : s);
+  for(var i = 0; i < 8 && /\[[^\[\]]*\]/.test(t); i++) t = t.replace(/\[([^\[\]]*)\]/g, '($1)');   // staplat bråk: [x/3]
+  return t.trim();
+}
+function rattaUttryck(godk, svar){
+  var W = window, u = algText(svar);
+  godk = [].concat(godk).map(String);
+  if(!u || !W.jamforUttryck) return 'fel';
+  var ok = W.jamforUttryck(u, godk) || godk.some(function(g){ return W.jamforForenkla(u, g); }) || godk.some(function(g){ return W.jamforFler(u, g); });
+  if(ok && W.ensamtTal(u) && !godk.some(W.ensamtTal)) ok = false;
+  if(ok && W.trivialFaktorisering(u, godk)) ok = false;
+  if(ok && W.utraknat(u, godk)) ok = false;
+  return ok ? 'ratt' : 'fel';
+}
+function gradeForenkla(d, svar){
+  var A = window.AlgBrak;
+  return A ? A.gradePoly(algText(svar), String(d.svar)) : { status: 'fel' };
+}
+function utanSvarEnhet(d, s){
+  if(!d.svarEnhet) return s;
+  var e = String(d.svarEnhet).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return String(s).replace(new RegExp('[\\s   ]*' + e + '\\s*$'), '');
+}
+function insattOk(d, svar){
+  var led = String(svar).split(/[=≈]/);
+  if(led[0].replace(/[\s   ]/g, '') === '') led = led.slice(1);
+  var BI = window.BLAD_INSATT;
+  return led.length > 1 && !!BI && BI.godkand(algText(led[0]), d.insatt.uttryck, d.insatt.varden);
+}
+// Radernas text: [t|n] är ett staplat bråk (EkvKedja.las med ra), som rättarna läser som (t)/(n)
+function radText(s){ return String(s == null ? '' : s).replace(/\[([^\[\]|]*)\|([^\[\]|]*)\]/g, '($1)/($2)').trim(); }
+function raderAv(svar){
+  return (Array.isArray(svar) ? svar : []).map(function(r){ r = Array.isArray(r) ? r : []; return { vl: radText(r[0]), hl: radText(r[1]) }; })
+    .filter(function(r){ return r.vl !== '' || r.hl !== ''; });
+}
+function rattaEkvation(d, rader){
+  var EP = window.EkvParser, ER = window.EkvRattare, v = d.variabel || 'x', uppg;
+  if(!EP || !ER) return 'fel';
+  if(d.ekvation){
+    uppg = { vl: d.ekvation.vl, hl: d.ekvation.hl };
+    if(rader.length && EP.upprepar(uppg, rader[0])) rader = rader.slice(1);
+  } else {
+    uppg = rader[0]; rader = rader.slice(1);
+    var e = EP.parseEkvation(uppg.vl, uppg.hl, { variabel: v });
+    if(!EP.harUnikLosning(e) || !lika(EP.losningAv(e), +[].concat(d.svar)[0])) return 'fel';
+  }
+  if(!rader.length) return 'fel';
+  return ER.domKedja({ vl: uppg.vl, hl: uppg.hl, variabel: v }, rader, { lage: 'utskriven', regler: { sistaRaden: true } }).klar ? 'ratt' : 'fel';
+}
+function rattaUtrakning(d, rader){
+  var led = [], facit = +[].concat(d.svar)[0];
+  rader.forEach(function(r){ [r.vl, r.hl].forEach(function(c){ c.split('=').forEach(function(x){ x = x.trim(); if(x) led.push(x); }); }); });
+  if(led.length) led[led.length - 1] = utanSvarEnhet(d, led[led.length - 1]);
+  if(led.length && /[a-zåäö]/i.test(led[0])){
+    if(!d.radUttryck || rattaUttryck(d.radUttryck, led[0]) !== 'ratt') return 'fel';
+    led = led.slice(1);
+  }
+  if(led.length < 2) return 'fel';
+  if(!led.every(function(l){ var x = raknaLed(l, false); return x != null && lika(x, facit); })) return 'fel';
+  var slut = lasSlut(led[led.length - 1], false);
+  if(!slut || !lika(slut.varde, facit)) return 'fel';
+  return led.slice(0, -1).some(function(l){ return antalTecken(l) > 0; }) ? 'ratt' : 'fel';
+}
+function rattaRader(d, svar){
+  if(!Array.isArray(svar)) return svar == null || String(svar).trim() === '' ? 'tom' : 'fel';
+  var rader = raderAv(svar);
+  if(!rader.length) return 'tom';
+  return d.rader === 'ekvation' ? rattaEkvation(d, rader) : rattaUtrakning(d, rader);
+}
+
 // En dels status: 'ratt', 'fel' eller 'tom' (inte besvarad).
 function rattaDel(d, svar){
   if(d.typ === 'faktortrad') return window.Faktortrad ? window.Faktortrad.ratta(d.tal, svar) : 'tom';
+  if(d.rader) return rattaRader(d, svar);
   if(d.luckor) return rattaRutor(d.luckor, svar, d);
   if(d.ordning) return rattaRutor(d.ordning, svar, d);
   if(svar == null || Array.isArray(svar) || String(svar).trim() === '') return Array.isArray(svar) ? 'fel' : 'tom';
+  if(d.uttryck) return rattaUttryck(d.svar, svar);
+  if(d.forenkla) return gradeForenkla(d, svar).status === 'ratt' ? 'ratt' : 'fel';
+  svar = utanSvarEnhet(d, svar);
   var tal = lasSvar(svar, d.brak);
   if(!tal) return 'fel';
+  if(d.insatt && !insattOk(d, svar)) return 'fel';
   // MELLANLEDEN: också här har varje led uttryckets värde (terminsprovets rök, Joachim 2026-12-10)
   if(d.mellanled && (!harMellanled(d, svar) || (d.svar != null && !ledenHarVardet(d, svar)))) return 'fel';
   if(d.metodled && !harMetodled(d, svar)) return 'fel';
@@ -340,6 +438,12 @@ function rattaDel(d, svar){
 // Beskedet efter avslut (Joachim 2026-12-10, nattorder del 4): "Skriv svaret i <form>" när delen bara är fel för att
 // slutsvaret står i fel form; annars null
 function formBesked(d, svar){
+  // FÖRENKLA: förenklingsrättningens besked när värdet är rätt men formen inte (ordningen, lika termer …)
+  if(d && d.forenkla){
+    if(svar == null || Array.isArray(svar) || String(svar).trim() === '') return null;
+    var g = gradeForenkla(d, svar);
+    return g.status === 'form' && g.besked ? g.besked : null;
+  }
   if(!d || !d.form || !FORMER[d.form] || d.luckor || d.ordning || rattaDel(d, svar) !== 'fel') return null;
   var utan = {}; for(var k in d) utan[k] = d[k]; utan.form = null;
   if(rattaDel(utan, svar) !== 'ratt') return null;
@@ -476,7 +580,7 @@ function tidText(ts){
 window.Repprov = {
   registrera: registrera, hamta: hamta, kortTitel: kortTitel, alla: function(){ return Object.keys(PROV).map(hamta); },
   moment: moment, momentAv: momentAv, momentRubrik: momentRubrik, maxPoang: maxPoang, uppgiftPoang: uppgiftPoang, nod: nod, momentNamn: momentNamn,
-  lasTal: lasTal, rattaDel: rattaDel, lovAv: lovAv, uppgiftLov: uppgiftLov, antalRutor: antalRutor, harMellanled: harMellanled, harMetodled: harMetodled, lasSlut: lasSlut, formBesked: formBesked, storeFor: storeFor, brakText: brakText, harOverslag: harOverslag, ratta: ratta, farg: farg, tranaMer: tranaMer,
+  lasTal: lasTal, rattaDel: rattaDel, lovAv: lovAv, uppgiftLov: uppgiftLov, antalRutor: antalRutor, harMellanled: harMellanled, harMetodled: harMetodled, lasSlut: lasSlut, formBesked: formBesked, storeFor: storeFor, brakText: brakText, harOverslag: harOverslag, raderAv: raderAv, ratta: ratta, farg: farg, tranaMer: tranaMer,
   las: las, spara: spara, status: status, starta: starta, sparaSvar: sparaSvar, avsluta: avsluta, tidText: tidText, tidKort: tidKort, namn: namn,
   nyckel: nyckel
 };

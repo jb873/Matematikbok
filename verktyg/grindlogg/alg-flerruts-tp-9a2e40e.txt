@@ -1,0 +1,9 @@
+FLERRUTS-GRIND — sista rutan rätt, övriga fel: raden får inte bli ✓; tallinje/talföljd/hopp visar status per ruta
+
+✓ ak7/terminsprov/bok.html · prov: 15/15 uppgifter med flera deluppgifter provade (en fel, resten rätt → 28/43)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 2 anmälda mätvärden blev verkliga värden
+
+✓ FLERRUTS-GRIND GRÖN · 15 rader provade

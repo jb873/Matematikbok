@@ -18,7 +18,11 @@
      ORDNING     facit är talraden (intro) i storleksordning; samma tal i annan ordning är fel
      MELLANLED   innehållsfilens facitkedja (led) rättas som rätt; bara slutsvaret, eller frågan = slutsvaret, är fel
      METODLED    samma sak för metodledsregeln (Joachim 2026-12-10), och ett led med ett annat värde är fel
-     TALFÖLJD    luckor i en talföljd utan = (2,96  2,98  ☐  3,02  ☐): talen med luckorna har samma steg
+     TALFÖLJD    luckor i en talföljd utan = (2,96  2,98  ☐  3,02  ☐): talen med luckorna har samma steg, eller en
+                 ökning som växer lika mycket varje gång (algebrans mönster: 30  31  33  36  ☐)
+     ALGEBRA     uttryck, förenkla, insättning och rader (Joachim 2026-12-11): facit rätt, likvärdiga uttryck rätt, ett
+                 ensamt tal fel, fel värde fel, förenklat i fel ordning fel med beskedet, ett ensamt svar på en
+                 radformsuppgift fel, en ekvationsrad med annan lösning fel, balansmetodens radkrav som facit säger
      ÖVERSLAG    en deluppgift med intervall (överslag) godtar inte det exakta svaret utan ett led med avrundade tal:
                  "576" och "18 · 32 = 576" är fel, facits överslag (led) är rätt (Joachim 2026-12-05)
      DELENS LÖV  ett löv per del finns, är ett löv och står i samma moment som uppgiftens
@@ -56,7 +60,11 @@ global.window = global;
 global.localStorage = { getItem: k => (k in minne ? minne[k] : null), setItem: (k, v) => { minne[k] = String(v); }, removeItem: k => { delete minne[k]; } };
 global.document = { addEventListener() {}, querySelector() { return null; }, getElementById() { return null }, querySelectorAll() { return []; } };
 const las = f => require(path.join(ROT, f));
-['js/data/k1-taxonomi.js', 'js/data/k2-taxonomi.js', 'js/provbyggare/provbyggar-motor.js', 'js/repprov/repprov-karna.js', 'js/repprov/faktortrad.js'].forEach(las);
+['js/data/k1-taxonomi.js', 'js/data/k2-taxonomi.js', 'js/data/k3-taxonomi.js', 'js/provbyggare/provbyggar-motor.js', 'js/repprov/repprov-karna.js', 'js/repprov/faktortrad.js',
+  // ALGEBRA I RUTAN (2026-12-11): plattformens egna rättare, som provsidan laddar dem
+  'js/motor/alg-brak.js', 'js/motor/ekvationer-balans/ekv-parser.js', 'js/motor/ekvationer-balans/ekv-rattare.js'].forEach(las);
+// bladens kärna är globala funktioner (ett klassiskt script): körs i det globala rummet, som på sidan
+require('vm').runInThisContext(fs.readFileSync(path.join(ROT, 'js/motor/blad/blad-karna-b.js'), 'utf8'), { filename: 'blad-karna-b.js' });
 const DATA = path.join(ROT, 'js/data/repprov');
 fs.readdirSync(DATA).filter(f => f.endsWith('.js')).forEach(f => las('js/data/repprov/' + f));
 
@@ -102,7 +110,81 @@ function rattTrad(tal) {
   return nod(tal, true);
 }
 
-let antalDelar = 0, faktaKoll = 0;
+let antalDelar = 0, faktaKoll = 0, ordningsKoll = 0;
+/* ALGEBRA I RUTAN (Joachim 2026-12-11, order Terminsprov Algebra): uttryck, förenkla och rader prövas med kärnans
+   rättning, som kopplar bladens och ekvationssidans rättare. Ordern: facit ger allt rätt, ett fel svar ger 0, ett ensamt
+   svar på en radformsuppgift ger fel, en ekvationsrad med annan lösning ger fel, ett förenklat svar i fel ordning ger
+   beskedet. Insättningen (insatt) går genom mellanledens prov nedan, och prövas dessutom här. */
+const ORDNINGSBESKED = 'Rätt värde – skriv svaret i bokstavsordning.';
+const plus1 = s => String(s).replace(/\d+/, x => String(Number(x) + 1));
+// termerna i omvänd ordning: "500 − 85x" → "−85x + 500"; ett uttryck med en term: null
+function omvand(s) {
+  const t = String(s).trim().split(/ (?=[+−] )/);
+  if (t.length < 2) return null;
+  const tecken = t.map((x, i) => i === 0 ? (x.startsWith('−') ? ['−', x.slice(1)] : ['+', x]) : [x[0], x.slice(2)]);
+  return tecken.reverse().map(([tk, x], i) => i === 0 ? (tk === '−' ? '−' : '') + x : ' ' + tk + ' ' + x).join('');
+}
+const brakRad = r => r.map(c => String(c).replace(/(\S+)\/(\S+)/g, '[$1|$2]'));   // facits 3x/3 som radens staplade bråk
+function algebraDel(p, u, d, var_) {
+  const r = (s) => R.rattaDel(d, s);
+  if (r('') !== 'tom' || r(undefined) !== 'tom') fel(`${var_}: ALGEBRA – ett tomt svar är inte obesvarat`);
+  if (d.uttryck) {
+    if (r(d.svar) !== 'ratt') fel(`${var_}: UTTRYCK – facit "${d.svar}" rättas inte som rätt`);
+    const o = omvand(d.svar); if (o && r(o) !== 'ratt') fel(`${var_}: UTTRYCK – det likvärdiga "${o}" rättas inte som rätt`);
+    if (r('12') !== 'fel') fel(`${var_}: UTTRYCK – ett ensamt tal godtas`);
+    if (r(plus1(d.svar)) !== 'fel') fel(`${var_}: UTTRYCK – fel uttryck "${plus1(d.svar)}" godtas`);
+    return;
+  }
+  if (d.forenkla) {
+    if (r(d.svar) !== 'ratt') fel(`${var_}: FÖRENKLA – facit "${d.svar}" rättas inte som rätt`);
+    if (R.formBesked(d, d.svar) !== null) fel(`${var_}: FÖRENKLA – facit får ett besked`);
+    if (r(plus1(d.svar)) !== 'fel') fel(`${var_}: FÖRENKLA – fel svar "${plus1(d.svar)}" godtas`);
+    if (d.fraga && /[a-z]/.test(d.fraga) && !/[.?]$/.test(d.fraga) && r(d.fraga.replace(/^Förenkla\.\s*/, '')) !== 'fel') fel(`${var_}: FÖRENKLA – uppgiften oförenklad godtas`);
+    const o = omvand(d.svar);
+    if (o) {
+      const g = window.AlgBrak.gradePoly(o, d.svar);
+      const vantat = g.status === 'ratt' ? 'ratt' : 'fel';
+      if (r(o) !== vantat) fel(`${var_}: FÖRENKLA – "${o}" blir ${r(o)}, gradePoly säger ${g.status}`);
+      if (g.form === 'ordning') { ordningsKoll++; if (R.formBesked(d, o) !== ORDNINGSBESKED) fel(`${var_}: FÖRENKLA – "${o}" ger beskedet ${JSON.stringify(R.formBesked(d, o))}`); }
+    }
+    return;
+  }
+  // RADERNA
+  const led = d.led;
+  if (!Array.isArray(led) || !led.length) { fel(`${var_}: RADER – facits rader (led) saknas`); return; }
+  if (r(led) !== 'ratt') fel(`${var_}: RADER – facits rader rättas inte som rätt: ${JSON.stringify(led)}`);
+  if (r(led.map(brakRad)) !== 'ratt') fel(`${var_}: RADER – facits rader med staplade bråk rättas inte som rätt`);
+  if (r([['', '']]) !== 'tom' || r([]) !== 'tom') fel(`${var_}: RADER – tomma rader är inte obesvarade`);
+  const sista = led[led.length - 1];
+  if (r([sista]) !== 'fel') fel(`${var_}: RADER – bara sista raden ${JSON.stringify(sista)} godtas`);
+  if (d.rader === 'ekvation') {
+    const EP = window.EkvParser, krav = EP.minstaAntalRader(led[0][0], led[0][1], { lage: 'utskriven' });
+    if (krav !== d.minRader) fel(`${var_}: RADER – balansmetoden kräver ${krav} rader för ${led[0].join(' = ')}, facit säger ${d.minRader}`);
+    if (led.length < d.minRader) fel(`${var_}: RADER – facit har ${led.length} rader, kravet är ${d.minRader}`);
+    if (d.ekvation && r(led.slice(1)) !== 'ratt') fel(`${var_}: RADER – raderna under den tryckta ekvationen rättas inte som rätt`);
+    if (r([led[0], sista]) !== 'fel') fel(`${var_}: RADER – ekvationen och svaret utan mellanled godtas`);
+    // en rad med en annan lösning: talet i en rad i mitten (eller den första raden) ändras
+    const i = d.ekvation ? Math.max(1, led.length - 2) : 0, ny = led.map(x => x.slice());
+    ny[i][1] = plus1(ny[i][1]);
+    if (r(ny) !== 'fel') fel(`${var_}: RADER – en rad med en annan lösning godtas: ${JSON.stringify(ny[i])}`);
+    const fs1 = led.map(x => x.slice()); fs1[fs1.length - 1][1] = plus1(fs1[fs1.length - 1][1]);
+    if (r(fs1) !== 'fel') fel(`${var_}: RADER – ett fel svar på sista raden godtas`);
+    if (!d.ekvation) { const andra = led.map(x => x.slice()); andra[0][1] = plus1(andra[0][1]);
+      if (r(andra.slice(0, 1).concat([[d.variabel, String([].concat(d.svar)[0])]])) !== 'fel') fel(`${var_}: RADER – en ekvation med en annan lösning godtas`); }
+  } else {
+    const f = [].concat(d.svar)[0];
+    if (d.svarEnhet) { const e = led.map(x => x.slice()); const k = e[e.length - 1]; if (k[1]) k[1] += ' ' + d.svarEnhet; else k[0] += ' ' + d.svarEnhet;
+      if (r(e) !== 'ratt') fel(`${var_}: RADER – svaret med enheten ${d.svarEnhet} rättas inte som rätt`); }
+    if (r([['', String(f)]]) !== 'fel' || r([[String(f), '']]) !== 'fel') fel(`${var_}: RADER – ett ensamt svar godtas`);
+    const ff = led.map(x => x.map(c => c === String(f) ? String(f + 1) : c));
+    if (r(ff) !== 'fel') fel(`${var_}: RADER – ett fel svar godtas`);
+    if (d.radUttryck) {
+      if (r(led.slice(1)) !== 'ratt') fel(`${var_}: RADER – uträkningen utan uttrycksraden rättas inte som rätt (raden "får vara" uttrycket)`);
+      const fu = led.map(x => x.slice()); fu[0][0] = plus1(fu[0][0]);
+      if (r(fu) !== 'fel') fel(`${var_}: RADER – fel uttryck på första raden godtas`);
+    }
+  }
+}
 for (const p of prov) {
   const namn = `${p.id}`;
   const tax = window[p.taxonomi || 'K1_TAXONOMI'];
@@ -146,6 +228,7 @@ for (const p of prov) {
         if (p.moment) { const mu = u.moment ? p.moment.find(m => m.namn === u.moment) : p.moment.find(m => m.lov.includes(u.lov)), md = mu && mu.lov.includes(d.lov) ? mu : p.moment.find(m => m.lov.includes(d.lov));
           if (!md || mu !== md) fel(`${var_}: DELENS LÖV – ${d.lov} står inte i uppgiftens moment`); }
       }
+      if (d.uttryck || d.forenkla || d.rader) { algebraDel(p, u, d, var_); continue; }
       if (d.luckor || d.ordning) {
         const lista = d.ordning && Array.isArray(d.visa) ? d.visa.slice() : (d.luckor || d.ordning).map(x => komma(x));
         if (R.rattaDel(d, lista) !== 'ratt') fel(`${var_}: FACIT – luckorna ${lista.join(' ; ')} rättas inte som rätt`);
@@ -162,7 +245,9 @@ for (const p of prov) {
             const tal = d.fraga.replace(/☐/g, () => String(d.luckor[i++]).replace('.', ',')).trim().split(/\s{2,}/).map(x => varde(x));
             const steg = tal.slice(1).map((x, k) => x - tal[k]);
             if (tal.some(x => x == null) || tal.length < 3) fel(`${var_}: TALFÖLJD – grinden kan inte läsa "${d.fraga}"`);
-            else if (steg.some(x => Math.abs(x - steg[0]) > 1e-9)) fel(`${var_}: TALFÖLJD – ${tal.join(' ; ')} har inte samma steg`);
+            // samma steg, eller (algebrans mönster, 2026-12-11) en ökning som växer lika mycket varje gång (30 31 33 36)
+            else if (steg.some(x => Math.abs(x - steg[0]) > 1e-9) && steg.slice(1).map((x, k) => x - steg[k]).some((x, k, a) => Math.abs(x - a[0]) > 1e-9))
+              fel(`${var_}: TALFÖLJD – ${tal.join(' ; ')} har varken samma steg eller en jämnt växande ökning`);
             else faktaKoll++;
             continue;
           }
@@ -225,6 +310,10 @@ for (const p of prov) {
         if (R.rattaDel(d, facit) !== 'ratt') fel(`${var_}: FACIT – facit "${facit}" rättas inte som rätt`);
         if (d.led && R.rattaDel(d, d.led) !== 'ratt') fel(`${var_}: FACIT – innehållsfilens kedja "${d.led}" rättas inte som rätt`);
       }
+      // INSÄTTNINGEN (2026-12-11): utan avskriften med talet insatt först är kedjan fel, fast leden har rätt värde
+      if (d.insatt && d.led) { const utan = d.led.split(' = ').slice(1).join(' = ');
+        if (utan.includes('=') && R.rattaDel(d, utan) !== 'fel') fel(`${var_}: INSÄTTNING – "${utan}" godtas utan avskriften med talet insatt`);
+        if (R.rattaDel(d, d.insatt.uttryck + ' = ' + d.led) !== 'fel') fel(`${var_}: INSÄTTNING – uttrycket med bokstaven först godtas`); }
       // SKRIV MELLANLEDEN (uppgiftens text): ett ensamt slutsvar godtas inte, vilken regel delen än har
       if (/Skriv mellanleden/.test(u.rubrik || '') && d.svar != null && R.rattaDel(d, facit) !== 'fel') fel(`${var_}: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret ${facit} godtas`);
       // FACIT MOT FRÅGAN: där frågan är ett uttryck räknar grinden ut det själv
@@ -334,6 +423,38 @@ for (const [d, s, v] of likv) if (R.rattaDel(d, s) !== v) fel(`LIKVÄRDIGT: ${JS
     [bland, '[8/3]', null], [plus, '[22/24]', null], [{ svar: 2.5, brak: true, form: 'tal' }, '5/2', 'Skriv svaret som ett tal'],
     [{ svar: 7 / 4, brak: true, form: 'enklaste form' }, '[7/4]', 'Skriv svaret i enklaste form']];
   for (const [d, s, v] of besked) if (R.formBesked(d, s) !== v) fel(`BRÅK – beskedet: ${JSON.stringify(s)} ger ${JSON.stringify(R.formBesked(d, s))}, ska vara ${JSON.stringify(v)}`);
+}
+
+// ALGEBRA I RUTAN (Joachim 2026-12-11): fasta fall, oberoende av provens data
+{
+  const ford = { fraga: '6x + 9 + 2x + 5', svar: '8x + 14', forenkla: true }, neg = { fraga: '7 + 2x − 6x', svar: '7 − 4x', forenkla: true };
+  const fall = [[ford, '8x + 14', 'ratt'], [ford, '8x+14', 'ratt'], [ford, '14 + 8x', 'fel'], [ford, '8x + 13', 'fel'], [ford, '6x + 2x + 14', 'fel'],
+    [neg, '7 − 4x', 'ratt'], [neg, '−4x + 7', 'ratt'], [{ svar: '−6x', forenkla: true }, '-6x', 'ratt'], [{ svar: '2,3x', forenkla: true }, '2,3x', 'ratt'],
+    [{ svar: 'x/3', uttryck: true }, '[x/3]', 'ratt'], [{ svar: 'x/3', uttryck: true }, 'x/3', 'ratt'], [{ svar: 'x/3', uttryck: true }, '3', 'fel'],
+    [{ svar: '500 − 85x', uttryck: true }, '500 − 85 · x', 'ratt'], [{ svar: '6y', uttryck: true }, 'y · 6', 'ratt'], [{ svar: '6y', uttryck: true }, '6x', 'fel'],
+    [{ fraga: 'x/4 + 5x när x = 8', svar: 42, mellanled: true, insatt: { uttryck: 'x/4 + 5x', varden: { x: 8 } } }, '[8/4] + 5 · 8 = 2 + 40 = 42', 'ratt'],
+    [{ fraga: 'x/4 + 5x när x = 8', svar: 42, mellanled: true, insatt: { uttryck: 'x/4 + 5x', varden: { x: 8 } } }, '2 + 40 = 42', 'fel'],
+    [{ fraga: '4x + 11 när x = 7', svar: 39, mellanled: true, insatt: { uttryck: '4x + 11', varden: { x: 7 } } }, '7 · 4 + 11 = 28 + 11 = 39', 'ratt'],
+    [{ fraga: '4x + 11 när x = 7', svar: 39, mellanled: true, insatt: { uttryck: '4x + 11', varden: { x: 7 } } }, '39', 'fel'],
+    [{ svar: 7, svarEnhet: 'år' }, '7 år', 'ratt'], [{ svar: 7, svarEnhet: 'år' }, '7', 'ratt'], [{ svar: 7, svarEnhet: 'år' }, '8 år', 'fel'],
+    // raderna: en elev som skriver av den tryckta ekvationen, en vändning, ett avbrott och en annan bokstav
+    [{ rader: 'ekvation', svar: 12, ekvation: { vl: 'x + 7', hl: '19' } }, [['x + 7', '19'], ['x + 7 − 7', '19 − 7'], ['x', '12']], 'ratt'],
+    [{ rader: 'ekvation', svar: 12, ekvation: { vl: 'x + 7', hl: '19' } }, [['x', '12']], 'fel'],
+    [{ rader: 'ekvation', svar: 12, ekvation: { vl: 'x + 7', hl: '19' } }, [['x + 7 − 7', '19 − 7'], ['12', 'x']], 'fel'],
+    [{ rader: 'ekvation', svar: 12, ekvation: { vl: 'x + 7', hl: '19' } }, [['x + 7 − 7', '19 − 7'], ['', ''], ['x', '12']], 'ratt'],
+    [{ rader: 'ekvation', svar: 20, variabel: 'n' }, [['5n + 3', '103'], ['5n + 3 − 3', '103 − 3'], ['5n', '100'], ['[5n|5]', '[100|5]'], ['n', '20']], 'ratt'],
+    [{ rader: 'ekvation', svar: 20, variabel: 'n' }, [['5x + 3', '103'], ['5x + 3 − 3', '103 − 3'], ['5x', '100'], ['5x/5', '100/5'], ['x', '20']], 'fel'],
+    [{ rader: 'ekvation', svar: 20, variabel: 'n' }, [['5n', '100'], ['5n/5', '100/5'], ['n', '20']], 'ratt'],
+    [{ rader: 'ekvation', svar: 20, variabel: 'n' }, [['n', '20']], 'fel'], [{ rader: 'ekvation', svar: 20, variabel: 'n' }, '20', 'fel'],
+    [{ rader: 'utrakning', svar: 29 }, [['28 + 1', '29']], 'ratt'], [{ rader: 'utrakning', svar: 29 }, [['28 + 1 = 29', '']], 'ratt'],
+    [{ rader: 'utrakning', svar: 29 }, [['29', '']], 'fel'], [{ rader: 'utrakning', svar: 29 }, [['28 + 1', '30']], 'fel'],
+    [{ rader: 'utrakning', svar: 29 }, [['29', '29']], 'fel'], [{ rader: 'utrakning', svar: 29 }, [['x + 1', '29']], 'fel'],
+    [{ rader: 'utrakning', svar: 105, radUttryck: '4n + 5' }, [['5 + 4n', ''], ['4 · 25 + 5', '100 + 5'], ['', '105']], 'ratt'],
+    [{ rader: 'utrakning', svar: 105, radUttryck: '4n + 5' }, [['4n + 5', '105']], 'fel']];
+  for (const [d, s, v] of fall) if (R.rattaDel(d, s) !== v) fel(`ALGEBRA: ${JSON.stringify(d)} med ${JSON.stringify(s)} blir ${R.rattaDel(d, s)}, ska vara ${v}`);
+  if (R.formBesked(ford, '14 + 8x') !== ORDNINGSBESKED) fel('ALGEBRA – beskedet för "14 + 8x": ' + JSON.stringify(R.formBesked(ford, '14 + 8x')));
+  if (R.formBesked(ford, '8x + 13') !== null) fel('ALGEBRA – ett fel värde får ett besked');
+  if (!ordningsKoll) fel('ALGEBRA – inget förenklat svar i provens data prövades i fel ordning');
 }
 
 // FAKTORTRÄDET, Joachims sabotage (2026-12-05): 18 → 3 · 5, 5 → 2 · 3. Primtalen 3 · 2 · 3 ger 18, men 3 · 5 är inte 18.

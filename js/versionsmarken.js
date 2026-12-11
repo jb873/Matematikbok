@@ -30,6 +30,11 @@
     "js/data/k4-taxonomi.js": "7ce213fd",
     "js/data/ova-koppling.js": "6a80b819",
     "js/data/repprov/ak7-taluppfattning.js": "6d3689d6",
+    "js/data/repprov/ak7-tp-alg-1.js": "5a4eab84",
+    "js/data/repprov/ak7-tp-alg-2.js": "6829f40c",
+    "js/data/repprov/ak7-tp-alg-3.js": "3469be41",
+    "js/data/repprov/ak7-tp-alg-4.js": "bbcbb99d",
+    "js/data/repprov/ak7-tp-alg-5.js": "fd44af4f",
     "js/data/repprov/ak7-tp-brak-1.js": "2ada7e67",
     "js/data/repprov/ak7-tp-brak-2.js": "1c9f83c2",
     "js/data/repprov/ak7-tp-brak-3.js": "e2ab6aee",
@@ -237,10 +242,10 @@
     "js/provbyggare/provbyggar-motor.css": "1b0699ab",
     "js/provbyggare/provbyggar-motor.js": "c8222971",
     "js/repprov/faktortrad.js": "7754ecf6",
-    "js/repprov/repprov-bok.js": "b7db4ce1",
-    "js/repprov/repprov-karna.js": "8a8a0a85",
+    "js/repprov/repprov-bok.js": "6c9a7265",
+    "js/repprov/repprov-karna.js": "ee92bce5",
     "js/repprov/repprov-samling.js": "9f3e3ab4",
-    "js/repprov/repprov.css": "8be75027",
+    "js/repprov/repprov.css": "4d42b569",
     "stil.css": "684accc0"
   };
   var s = document.currentScript, rot = s && s.src ? s.src.replace(/js\/versionsmarken\.js(?:[?#].*)?$/, '') : '';

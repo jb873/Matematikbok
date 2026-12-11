@@ -212,3 +212,52 @@ button.ft-nod:disabled { cursor: default; }
 .ft-meny .ft-prim { border-color: #5b8a4a; background: #2d4a26; }
 .ft-meny .ft-prim.pa { background: #4e7d30; }
 .ft-meny button[hidden] { display: none; }
+
+/* ---------- Algebran (Joachim 2026-12-11, order Terminsprov Algebra) ----------
+   RADERNA: ekvationssidans rutnät (js/motor/ekvationer-balans/ekv-kedja.css: VL · = · HL · status, likhetstecknen under
+   varandra), här avgränsat till provets radruta och i provets utseende (rutorna som .rp-in). ekv-kedja.css laddas inte:
+   den har globala regler för .sida, .uppgift och .btn, och bokskalets sidor heter också .sida. */
+.rp-del-rader { align-items: flex-start; }
+.rp-del-rader > .rp-bokstav, .rp-del-rader > .rp-fraga { padding-top: .25em; }
+.rp-del-rader > .rp-fraga { min-width: 0; }
+.rp-rader { flex: 1 1 16em; min-width: 0; }
+.rp-rader .eq-grid { display: grid; grid-template-columns: minmax(5.4em, max-content) auto minmax(5.4em, max-content) auto;
+  justify-content: start; align-items: center; gap: .3em .4em; font-feature-settings: 'tnum'; }
+.rp-rader .eq-vl, .rp-rader .eq-uppg-vl { justify-self: end; }
+.rp-rader .eq-hl, .rp-rader .eq-uppg-hl { justify-self: start; }
+.rp-rader .eq-eq, .rp-rader .eq-uppg-eq { justify-self: center; color: var(--dampad); }
+.rp-rader .eq-uppg-vl, .rp-rader .eq-uppg-hl, .rp-rader .eq-uppg-eq { font-weight: 700; padding: 0 .3em; }
+.rp-rader .eq-status { width: 0; }
+.rp-rader .sida { position: static; display: inline-flex; flex-direction: row; flex-wrap: nowrap; align-items: center;
+  width: auto; height: auto; min-width: 5.4em; min-height: 1.8em; padding: 0 .3em; box-sizing: border-box; font-size: 1em;
+  line-height: 1.2; background: #fffdf8; border: 1.5px solid var(--rp-kant); border-radius: 6px; }
+.rp-rader .sida-vl { justify-content: flex-end; }
+.rp-rader .sida-hl { justify-content: flex-start; }
+.rp-rader .sida:focus-within { outline: 2px solid var(--fokus); outline-offset: 1px; }
+.rp-rader .seg-text { font: inherit; color: var(--black); border: 0; background: transparent; padding: 0 .1em; outline: none;
+  text-align: center; width: auto; min-width: .6em; field-sizing: content; }
+/* Rutans text växer med innehållet (field-sizing), så att de tomma textrutorna kring ett staplat bråk inte gör raden
+   bredare än sidan; en ensam textruta fyller rutan, så att ett klick var som helst i den hamnar i texten */
+.rp-rader .sida > .seg-text:only-child { flex: 1 1 auto; width: 100%; min-width: 0; }
+.rp-rader .sida-vl > .seg-text:only-child { text-align: right; }
+.rp-rader .sida-hl > .seg-text:only-child { text-align: left; }
+.rp-rader-rad { display: flex; align-items: flex-end; gap: .5em; }
+.rp-rader-rad > .rp-enhet { padding-bottom: .3em; }
+.rp-rader .seg-brak { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: .1em .15em; }
+.rp-rader .brak-tal { font: inherit; font-size: .85em; color: var(--black); border: 0; background: transparent; outline: none;
+  text-align: center; width: auto; min-width: 1.2em; padding: 0; field-sizing: content; }
+.rp-rader .brak-streck { height: 1.5px; width: 100%; min-width: 1.6em; background: var(--black); margin: 1px 0; }
+.rp-rader input:disabled { background: transparent; color: var(--black); -webkit-text-fill-color: var(--black); opacity: 1; }
+.repprov-sida:not(.rp-pagaende) .rp-rader .sida { background: rgba(255, 253, 248, .55); }
+.rp-rader-fot { display: flex; align-items: center; gap: .8em; margin: .35em 0 0; }
+.rp-ny-rad { font: inherit; font-size: .85em; cursor: pointer; padding: .15em .7em; border: 1px solid var(--rp-kant);
+  border-radius: 6px; background: transparent; color: var(--dampad); }
+.rp-ny-rad:hover { background: rgba(154, 114, 40, .08); }
+.rp-ny-rad[hidden] { display: none; }
+/* Uppgiftens text (ett lästal, figurens text) och figuren (SvgAlgebraFigur, bladens mått ur ak7-k1blad-kanon.css) */
+.rp-text { margin: 0 0 .6em; max-width: 34em; }
+.rp-figur { margin: .1em 0 .6em; }
+.repprov-sida .af-svg { max-width: 300px; width: 100%; height: auto; display: block; }
+.repprov-sida .af-yta { fill: rgba(196, 154, 64, .16); }
+.repprov-sida .af-kant { stroke: var(--navy, #0f1e2e); stroke-width: 2; stroke-linejoin: round; }
+.repprov-sida .af-matt { font-family: 'Source Serif 4', Georgia, serif; font-size: 15px; font-style: italic; fill: var(--ink, #2b2620); }

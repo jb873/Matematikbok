@@ -30,6 +30,9 @@
    Facit läses ur provets data (svar, intervall, mellan, luckor, ordning, faktorträd; med mellanled
    innehållsfilens kedja) — samma tolkning som verktyg/repprov-grind.js, som prövar rättningen i node.
 
+   ALGEBRAN (2026-12-11): en deluppgift med rader är en ruta (.rp-rader): proben fyller facits rader, en per rad i
+   rutnätet, och lägger till rader med "+ Ny rad". Uttryck och förenklade svar fylls som de står i facit.
+
    BLOCKEN (2026-12-05): proben går bokens block med uppgifter (RepprovBok.poster(): ett faktorträd per block)
    och hittar varje del på sin data-nyckel. En del med luckor eller ordning har flera rutor (Repprov.antalRutor);
    i läget 'flerruts' fylls då delens första ruta fel. */
@@ -53,6 +56,10 @@ function probe(lage){
     return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none'; }
   function komma(x, dec){ return (dec != null ? Number(x).toFixed(dec) : String(x)).replace('.', ','); }
   function facit(d){
+    // ALGEBRAN (2026-12-11): uttrycket och det förenklade svaret som de står; raderna som facits rader (utan den tryckta
+    // ekvationen, som står i rutnätet)
+    if(d.rader) return d.ekvation ? d.led.slice(1) : d.led;
+    if(d.uttryck || d.forenkla) return String(d.svar);
     // visa: facit som innehållsfilen skriver det (bråkprovet: 3 2/5, 29/9; ordningens bråk), nattorder del 5
     if(d.ordning && Array.isArray(d.visa)) return d.visa.slice();
     if(d.luckor || d.ordning) return (d.luckor || d.ordning).map(function(x){ return komma(x); });
@@ -64,6 +71,9 @@ function probe(lage){
     return null;
   }
   function felSvar(d){
+    if(d.rader){ var fr = facit(d).map(function(r){ return r.slice(); }), sr = fr[fr.length - 1];
+      if(sr[1]) sr[1] = komma([].concat(d.svar)[0] + 7); else sr[0] = komma([].concat(d.svar)[0] + 7); return fr; }
+    if(d.uttryck || d.forenkla) return String(d.svar).replace(/[0-9]+/, function(x){ return String(Number(x) + 7); });
     if(d.luckor || d.ordning){ var l = facit(d); l[0] = komma((d.luckor || d.ordning)[0] + 7); return l; }
     if(d.mellanled || d.metodled) return komma([].concat(d.svar)[0] + 7);
     if(d.intervall) return komma(d.intervall[1] + 7);   // utanför intervallet (mitten + 7 kan ligga inom)
@@ -73,6 +83,15 @@ function probe(lage){
   }
   function primtal(n){ if(n < 2) return false; for(var p = 2; p * p <= n; p++) if(n % p === 0) return false; return true; }
   function skriv(inp, v){ inp.value = v; inp.dispatchEvent(new Event('input', { bubbles: true })); }
+  // RADERNA: en rad per facitrad ("+ Ny rad" där rutnätet har för få), varje led i radens första textruta
+  async function fyllRader(rr, lista){
+    var grid = rr.querySelector('.eq-grid'), ny = rr.querySelector('.rp-ny-rad');
+    var vl = function(){ return grid.querySelectorAll('.eq-vl .sida'); };
+    while(vl().length < lista.length && ny){ ny.click(); await vanta(10); }
+    var vs = vl(), hs = grid.querySelectorAll('.eq-hl .sida');
+    for(var i = 0; i < vs.length; i++){ var x = lista[i] || ['', ''];
+      [[vs[i], x[0]], [hs[i], x[1]]].forEach(function(p){ var t = p[0].querySelector('.seg-text'); fokus(t); skriv(t, p[1]); }); }
+  }
   function fokus(el){ el.dispatchEvent(new FocusEvent('focus')); el.dispatchEvent(new FocusEvent('focusin', { bubbles: true })); }
   // Faktorträdet byggs med elevens knappar: dela av den minsta primfaktorn i taget.
   async function byggTrad(ft, tal){
@@ -127,7 +146,7 @@ function probe(lage){
       var rad = raderPer[u.nr];
       if(!rad){ rad = raderPer[u.nr] = { nr: u.nr, delar: u.delar.length, synliga: 0, dolda: 0 }; ut.uppgifter.push(rad); }
       if(!delEl){ ut.fel.push('uppgift ' + u.nr + d.bokstav + ': delen syns inte'); continue; }
-      var rutor = [].slice.call(delEl.querySelectorAll('input.rp-in, .ft'));
+      var rutor = [].slice.call(delEl.querySelectorAll('input.rp-in, .ft, .rp-rader'));
       rutor.forEach(function(r){ var s = synlig(r) && !(r.disabled); if(s) rad.synliga++; else rad.dolda++; });
       var vantat = d.typ === 'faktortrad' ? 1 : Repprov.antalRutor(d);
       if(rutor.length !== vantat){ ut.fel.push('uppgift ' + u.nr + d.bokstav + ': ' + rutor.length + ' rutor, väntat ' + vantat); continue; }
@@ -141,8 +160,9 @@ function probe(lage){
       } else {
         var v = fel ? felSvar(d) : facit(d);
         if(v == null){ ut.fel.push('uppgift ' + u.nr + d.bokstav + ': inget facit'); continue; }
-        var lista = Array.isArray(v) ? v : [v];
-        rutor.forEach(function(r, j){ fokus(r); skriv(r, lista[j]); });
+        if(d.rader) await fyllRader(rutor[0], v);
+        else { var lista = Array.isArray(v) ? v : [v];
+          rutor.forEach(function(r, j){ fokus(r); skriv(r, lista[j]); }); }
       }
       if(fel) felfyllda++;
     }
@@ -176,9 +196,9 @@ function probe(lage){
       if(!(await visaPost(pj))){ ut.fel.push('uppgift ' + pj.nr + ' syns inte efter avslut'); continue; }
       var delar = pj.nycklar.map(function(n){ return document.querySelector('.scen > .uppslag .rp-del[data-nyckel="' + n + '"]'); }).filter(Boolean);
       efter[pj.nr] = (efter[pj.nr] || '') + delar.map(function(e){ return e.textContent; }).join('');
-      [].concat.apply([], delar.map(function(e){ return [].slice.call(e.querySelectorAll('input.rp-in, .ft')); })).forEach(function(r){
+      [].concat.apply([], delar.map(function(e){ return [].slice.call(e.querySelectorAll('input.rp-in, .ft, .rp-rader')); })).forEach(function(r){
         ut.rutor++;
-        var tom = r.tagName === 'INPUT' ? !r.value : !r.querySelector('.ft-in');
+        var tom = r.tagName === 'INPUT' ? !r.value : r.classList.contains('rp-rader') ? ![].some.call(r.querySelectorAll('input'), function(i){ return i.value; }) : !r.querySelector('.ft-in');
         if(!tom) return;
         ut.tomma++;
         var m = [r].concat([].slice.call(r.querySelectorAll('*'))).some(function(x){ return MARK.test(String(x.className && x.className.baseVal != null ? x.className.baseVal : x.className)); })

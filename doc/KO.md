@@ -239,7 +239,8 @@ punkterna står vid punkterna nedan.
   kapitelsida med ett kort som leder hit.
 - [x] **N3. Bokraderna heter "Bok 1 Positionssystem" …**, som "Blad 1" på andra momentsidor. En bok utan innehåll står
   grå med "Kommer senare" (skalets `is-kommer`), Algebra-fältet med "Kommer senare". Backa: texten i `FALT`
-  (`ak7/terminsprov/index.html`).
+  (`ak7/terminsprov/index.html`). **2026-12-11:** Algebra-fältet har sina fem böcker (order Terminsprov Algebra), och
+  "Kommer senare" står inte längre där.
 - [x] **N4. Mina kunskaper visar kunskapsläget för kapitel 1 (Taluppfattning) och kapitel 2 (Bråk)**, de kapitel
   böckerna repeterar och loggar till. Backa: listan `mina` på sidan.
 - [x] **N5. Momentsida-grinden: Terminsprovet står i `UTAN_METOD`**, som Plugg till prov (beviset `utanTraning: true`
@@ -363,11 +364,57 @@ punkterna står vid punkterna nedan.
   (0,875); samma räl i Repetition Taluppfattning krymper Taluppfattning (0,875), som förut bröts mitt i ordet.
 - [ ] **ÖPPEN PUNKT: elevtexterna.** Elevtext-låset har 3072 nya mallar (Taluppfattning och Bråk, rubriker, frågor,
   "Svara i … form.", "Skriv svaret i …"). De väntar på "Godkänn elevtexterna". 2026-12-11: 3073, med terminsprovets
-  starttext (N20).
+  starttext (N20). 2026-12-11, efter Algebra: 3271 nya och 268 borttagna (`verktyg/grindlogg/alg-elevtext-9a2e40e.txt`),
+  med algebraböckernas rubriker, uppgifter och facit och radrutornas "+ Ny rad" och "rad i lösningen" (A14).
 - [ ] **ÖPPEN PUNKT (2026-12-11, inget beslut): yt-kontraktet är rött på K2 Byta form, bladet Bråk ↔ decimal** (8 ytor:
   AUTOSPACE, "3+4" blir inte "3 + 4" i bråkcellen `friv-t`). Felet fanns före nattens arbete (samma 8 på b4f4522 och på
   fa6bda7); det märktes när grinden kördes på sidan för N28. Inte ändrat: utanför ordern. Logg:
   `verktyg/grindlogg/morgon-yt-k2d2-fa6bda7.txt`.
+
+## Terminsprov Algebra, fem böcker i A och B (order Joachim 2026-12-11)
+
+Byggt ordagrant ur `doc/innehall/plugg-slutprov-algebra-*.md`: Uttryck, Mönster, Förenkla, Balansmetoden,
+Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. Fria rutan kopplar plattformens rättare
+(KONVENTIONER: ALGEBRA I FRIA RUTAN). Beslut där ordern eller filerna inte räckte, med hur de backas:
+
+- [ ] **A1. Stickfiguren (Mönster uppgift 4) står som text**, som innehållsfilen skriver den ("(Figur: en figurserie av
+  stickor. Figur 1 har 9 stickor …)"). Skäl: att rita den kräver en ny figurfamilj i `SvgAlgebraFigur`, och ordern säger
+  ingen ny komponent. Triangeln (Förenkla uppgift 6) ritas med den befintliga `sidtriangel`. Förslag: en stickfigur som
+  egen order. Backa: fältet `intro` i datan.
+- [ ] **A2. Förslag, inte gjort: Mina kunskaper visar fortfarande kapitel 1 och 2** (N4). Algebraböckerna loggar i
+  kapitel 3:s store (`MasteryK3`), så kapitel 3:s kunskapsläge hör hemma i listan `mina` på momentsidan. Inte ändrat:
+  ordern sa inget om Mina kunskaper.
+- [ ] **A3. En ekvationsrad rättas inte mot uppgiftens ekvation när ekvationen inte står tryckt** (Problemlösning, Mönster
+  uppgift 6): elevens första rad ska ha facits lösning, och alla rader samma lösning. En annan ekvation med samma
+  lösning godtas alltså. Skäl: uppgiftens ekvation kan skrivas på många sätt (x + x + 8 = 46, 2x + 8 = 46, 8 + 2x = 46),
+  och plattformen har ingen rättning av att ställa upp en ekvation. Backa: `rattaEkvation` i `repprov-karna.js`.
+- [ ] **A4. Den tryckta ekvationen (Balansmetoden) får skrivas av som första rad**: facit står så, och raden hoppas över.
+  Utan den räknas raderna från den tryckta ekvationen. Backa: `upprepar` i `rattaEkvation`.
+- [ ] **A5. Radkravet räknas av balansmetoden** (`EkvParser.minstaAntalRader`, utskrivet läge, 1 + 2 rader per steg),
+  inte ur datans `minRader`, som bara är facits antal. Grinden prövar att de är lika. Fler rader än kravet godtas.
+- [ ] **A6. I en uträkning får bara första raden ha bokstäver, och bara när den är uppgiftens uttryck** (`radUttryck`,
+  likvärdiga godtas: Mönster uppgift 7, 4n + 5). Övriga led är tal. Skäl: facit; ett led med n har inget värde förrän
+  talet är insatt. Backa: `rattaUtrakning`.
+- [ ] **A7. Facit med enhet ("7 år", "105 platser") godtas med och utan enheten** (`svarEnhet`). I radrutorna står
+  enheten efter sista raden (`enhet`), som i facit. Backa: `utanSvarEnhet`.
+- [ ] **A8. Förenkla visar förenklingsrättningens alla besked för rätt värde i fel form**, inte bara bokstavsordningen
+  (också "Rätt värde – men två termer hör ihop. Slå ihop dem." och de andra i `AlgBrak`). Skäl: samma rättning; beskedet
+  visar att värdet var rätt, som "Skriv svaret i <form>" (N23). Backa: `formBesked` i kärnan.
+- [ ] **A9. Ekvationsrättarens besked per rad visas inte, och raderna färgas inte efter avslut**; deluppgiften är rätt
+  eller fel som andra rutor. Skäl: provet har inga besked per ruta utom formbeskedet. Förslag: visa radernas status
+  efter avslut, som ekvationssidan.
+- [ ] **A10. En uppgift med flera deluppgifter, där någon har rader, står med en deluppgift per block**, så att raderna
+  får plats och kan flyttas till nästa sida. Backa: `bokdata` i `repprov-bok.js`.
+- [ ] **A11. Två löv i taggen och flera deluppgifter: varje deluppgift loggar på lövet i sin ordning** (Uttryck uppgift
+  7: a på alg-skriva, b på alg-berakna; Förenkla 5 och 6). En uppgift med två löv och en enda deluppgift (Mönster
+  uppgift 7) loggar på det första, som N26. Backa: generatorn.
+- [ ] **A12. Rutorna i raderna växer med texten** (`field-sizing: content`). Safari och äldre Firefox har inte det; där
+  är rutorna fasta och texten rullar. Ingen åtgärd.
+- [ ] **A13. Talföljderna står med ett mellanslag mellan talen** (11 20 29 38), som i Taluppfattning (N15); filens
+  bredare mellanrum syns inte. Grindens TALFÖLJD godtar nu också en konstant andra differens (30 31 33 36, filens
+  "ökningen ökar med 1"). Backa: kontrollen TALFÖLJD i `repprov-grind.js`.
+- [ ] **A14. Nya elevtexter:** knappen "+ Ny rad" (ekvationssidans) och etiketten "rad i lösningen" (skärmläsarens namn
+  på en rad), utöver böckernas rubriker och uppgifter. De står i elevtextpunkten (ÖPPEN PUNKT: elevtexterna).
 
 ## Kapitel 1 åk 7 i nytt format (Joachim 2026-12-06)
 

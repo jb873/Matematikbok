@@ -81,7 +81,7 @@ if(window.Arbetsyta) window.Arbetsyta.retur();
 
 /* ── FÄLTEN OCH BÖCKERNA (Joachim 2026-12-10). Varje bok är två prov, <prov>-a och <prov>-b, i provets data
    (js/data/repprov/<prov>.js, laddad av bok.html). En bok vars data inte finns än står med "Kommer senare", utan
-   länk. Algebra har inga böcker än: fältet står med, och raden säger "Kommer senare". ── */
+   länk. Algebra (Joachim 2026-12-11, order Terminsprov Algebra): fem böcker, K3 och MasteryK3. ── */
 var FALT = [
   { id: 'taluppfattning', titel: 'Taluppfattning', bocker: [
     { nr: 1, titel: 'Positionssystem',                       prov: 'ak7-tp-tal-1' },
@@ -95,11 +95,17 @@ var FALT = [
     { nr: 2, titel: 'Addition och subtraktion',              prov: 'ak7-tp-brak-2' },
     { nr: 3, titel: 'Multiplikation och division',           prov: 'ak7-tp-brak-3' },
     { nr: 4, titel: 'Problemlösning',                        prov: 'ak7-tp-brak-4' } ] },
-  { id: 'algebra', titel: 'Algebra', bocker: [] }
+  { id: 'algebra', titel: 'Algebra', bocker: [
+    { nr: 1, titel: 'Uttryck',                               prov: 'ak7-tp-alg-1' },
+    { nr: 2, titel: 'Mönster',                               prov: 'ak7-tp-alg-2' },
+    { nr: 3, titel: 'Förenkla',                              prov: 'ak7-tp-alg-3' },
+    { nr: 4, titel: 'Balansmetoden',                         prov: 'ak7-tp-alg-4' },
+    { nr: 5, titel: 'Problemlösning',                        prov: 'ak7-tp-alg-5' } ] }
 ];
 // Vilka böcker som har innehåll: provets data, listad här (samma id som i js/data/repprov/).
 var BYGGDA = { 'ak7-tp-tal-1': true, 'ak7-tp-tal-2': true, 'ak7-tp-tal-3': true, 'ak7-tp-tal-4': true, 'ak7-tp-tal-5': true,
-               'ak7-tp-tal-6': true, 'ak7-tp-brak-1': true, 'ak7-tp-brak-2': true, 'ak7-tp-brak-3': true, 'ak7-tp-brak-4': true };
+               'ak7-tp-tal-6': true, 'ak7-tp-brak-1': true, 'ak7-tp-brak-2': true, 'ak7-tp-brak-3': true, 'ak7-tp-brak-4': true,
+               'ak7-tp-alg-1': true, 'ak7-tp-alg-2': true, 'ak7-tp-alg-3': true, 'ak7-tp-alg-4': true, 'ak7-tp-alg-5': true };
 
 var scen = document.getElementById('scen-moment');
 

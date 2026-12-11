@@ -13,6 +13,8 @@
    Med vaxel: [{ b: 'A', href, aktiv }, …] (terminsprovets böcker, Joachim 2026-12-10) står växeln Bok A / Bok B i
    rälen under provets namn (och i topplisten på smal skärm): bladens växel i utseendet, en länk per variant (egen
    klass, rp-vaxel-knapp: grindarna klickar .blad-nav-btn för att byta blad på sidan, och en länk lämnar sidan).
+   ALGEBRAN (Joachim 2026-12-11): radrutan för deluppgifter med rader (raderDel), figuren (figur), uppgiftens text som
+   stycke (introEl) och provets bokstäver på knappsatsen (keypadBokstaver).
    Med start: 'terminsprov' (Joachim 2026-12-11, N20) står terminsprovets egen text på startuppslaget
    (TEXT.startTerminsprov) i stället för repetitionsprovets.
    Bok.niva('prov', RepprovBok.bokdata()). Se ak7/k3/repetition-taluppfattning/. */
@@ -69,7 +71,9 @@ var TEXT = {
   ingetRes:   { intro: 'Resultatet visas här när du har avslutat testet.' },
   tranaKnapp: { titel: 'Träna på detta i dagens uppgift →' },
   perMoment:  { rubrik: 'Poäng per moment' },
-  exempelRuta: { rubrik: 'Exempel' }
+  exempelRuta: { rubrik: 'Exempel' },
+  nyRad:      { titel: '+ Ny rad' },                 // samma knapp som ekvationssidans (EKV_TEXT.nyRad)
+  rad:        { etikett: 'rad i lösningen' }
 };
 function fyll(t, v){ return String(t).replace(/\{(\w+)\}/g, function(m, k){ return v && v[k] != null ? v[k] : m; }); }
 var ROMERSK = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
@@ -93,7 +97,8 @@ function bokdata(){
       avsnitt.push(forra);
     }
     // Flera faktorträd står ett per block, så att bokskalet kan vända sida mellan dem (ett träd är högt)
-    var trad = u.delar.filter(function(d){ return d.typ === 'faktortrad'; }).length > 1;
+    // Raderna (algebran, 2026-12-11) står också en del per block: varje radruta är hög och kan växa
+    var trad = u.delar.filter(function(d){ return d.typ === 'faktortrad'; }).length > 1 || (u.delar.length > 1 && u.delar.some(function(d){ return d.rader; }));
     var alla = u.delar.map(function(d, i){ return i; });
     (trad ? alla.map(function(i){ return [i]; }) : [alla]).forEach(function(g, j){
       var id = 'rp-u' + u.nr + (j ? '-' + j : '');
@@ -282,6 +287,7 @@ function delEl(d, rutor){
     return h('div', { class: 'rp-del rp-del-trad', 'data-nyckel': d.nyckel }, bokstav,
       d.fraga && mt(h('span', { class: 'rp-fraga', text: mattext(d.fraga) })), t.el);
   }
+  if(d.rader) return raderDel(d, rutor, bokstav);
   var etikett = (d.bokstav ? d.bokstav + ') ' : d.fraga && d.fraga.length < 12 ? d.fraga + ' ' : '') + 'svar';
   // Flera rutor: en per ☐ (luckor), eller en per tal (ordning). Svaret sparas som en lista.
   if(d.luckor || d.ordning){
@@ -305,6 +311,75 @@ function delEl(d, rutor){
     inp, d.enhet && h('span', { class: 'rp-enhet', text: d.enhet }), besked);
 }
 
+/* RADERNA (Joachim 2026-12-11, order Terminsprov Algebra): ekvationssidans radfunktion från k3 d4 (js/motor/
+   ekvationer-balans/ekv-kedja.js, EkvKedja), som den är: raderna i ett rutnät med likhetstecknen under varandra,
+   bråkknappen bygger ett staplat bråk i raden, och "+ Ny rad" lägger till en rad. ekvationer-balans.js laddas inte
+   (den monterar en egen sida och en egen knappsats). Bok 4: ekvationen står tryckt först i rutnätet, som på
+   ekvationssidan. Raderna från början: lika många som facits (utan den tryckta ekvationen), så att uppslaget har
+   plats för lösningen; fler rader växer nedåt inom sidan. Svaret sparas som en lista med rader [vl, hl], bråken som
+   [t|n] (EkvKedja.las med ra), och läses tillbaka till rader med staplade bråk. Kärnan rättar (Repprov, rader). */
+function radSida(sida){ return window.EkvKedja ? EkvKedja.las(sida, { ra: true }) : ''; }
+function fyllSida(sida, text, vars){
+  var K = window.EkvKedja, delar = String(text || '').split(/\[([^\[\]|]*)\|([^\[\]|]*)\]/), sista = null;
+  sida.replaceChildren();
+  for(var i = 0; i < delar.length; i += 3){
+    var t = K.textSeg({ vars: vars, etikett: TEXT.rad.etikett }); t.value = delar[i].trim(); K.autoStorlek(t); sida.appendChild(t); sista = t;
+    if(i + 2 < delar.length){
+      var b = K.brakSeg({ vars: vars }); b._tIn.value = delar[i + 1]; b._nIn.value = delar[i + 2];
+      K.autoStorlek(b._tIn); K.autoStorlek(b._nIn); sida.appendChild(b);
+    }
+  }
+  return sista;
+}
+function raderDel(d, rutor, bokstav){
+  var K = window.EkvKedja, vars = d.variabel || def.keypadBokstaver || 'x';
+  var grid = h('div', { class: 'eq-grid' }), rader = [];
+  if(d.ekvation) [['eq-uppg-vl', d.ekvation.vl], ['eq-uppg-eq', '='], ['eq-uppg-hl', d.ekvation.hl], ['eq-status', '']].forEach(function(c){
+    grid.appendChild(mt(h('div', { class: c[0], text: mattext(c[1]) })));
+  });
+  var lasa = false;
+  var nyRad = function(){ var r = K.rad(grid, { vars: vars, etikett: TEXT.rad.etikett }); rader.push(r); if(lasa) laas(true); return r; };
+  var varde = function(){
+    var v = rader.map(function(r){ return [radSida(r.vlSida), radSida(r.hlSida)]; });
+    return v.some(function(r){ return r[0] || r[1]; }) ? v : '';
+  };
+  var knapp = h('button', { type: 'button', class: 'rp-ny-rad', onclick: function(){ var r = nyRad(); r.fokus(); } }, TEXT.nyRad.titel);
+  var laas = function(pa){
+    lasa = pa; knapp.hidden = pa;
+    [].forEach.call(grid.querySelectorAll('input'), function(i){ i.disabled = pa; });
+  };
+  var forst = Math.max(1, (Array.isArray(d.led) ? d.led.length : 2) - (d.ekvation ? 1 : 0));
+  for(var i = 0; i < forst; i++) nyRad();
+  grid.addEventListener('input', function(){ Repprov.sparaSvar(def.id, d.nyckel, varde()); });
+  rutor.push({ del: d, rader: {
+    satt: function(v){
+      var lista = Array.isArray(v) ? v : [];
+      if(JSON.stringify(varde() || []) === JSON.stringify(lista.length ? lista : [])) return;
+      while(rader.length < lista.length) nyRad();
+      rader.forEach(function(r, i){ var x = lista[i] || ['', '']; fyllSida(r.vlSida, x[0], vars); fyllSida(r.hlSida, x[1], vars); });
+      laas(lasa);
+    },
+    lasa: laas } });
+  return h('div', { class: 'rp-del rp-del-rader', 'data-nyckel': d.nyckel }, bokstav,
+    d.fraga && !d.ekvation && h('span', { class: 'rp-fraga', text: mattext(d.fraga) }),
+    // enheten ("Elsa: … år") står till höger om raderna, vid den sista
+    h('div', { class: 'rp-rader' }, h('div', { class: 'rp-rader-rad' }, grid, d.enhet && h('span', { class: 'rp-enhet', text: d.enhet })),
+      h('div', { class: 'rp-rader-fot' }, knapp)));
+}
+
+/* FIGUREN (algebran, 2026-12-11): innehållsfilens "(Figur: en triangel med sidorna …)" ritas med plattformens
+   figur (js/motor/figur/svg-algebrafigur.js, SvgAlgebraFigur.sidtriangel), som på bladen. */
+function figur(f){
+  var F = window.SvgAlgebraFigur;
+  if(!F || !F[f.typ]) return null;
+  return h('div', { class: 'rp-figur', html: F[f.typ]({ sidor: f.sidor }) });
+}
+// Uppgiftens text: en mening (ett lästal, figurens text) står som ett stycke; annars är det en talrad
+function introEl(t){
+  if(/[.?!)]$/.test(t.trim())) return mt(h('p', { class: 'rp-text', text: mattext(t) }));
+  return h('p', { class: 'rp-taltrad' }, t.trim().split(/\s{2,}/).map(function(x){ return h('span', { text: mattext(x) }); }));
+}
+
 // Ett block med en uppgift, eller en del av den (data.delar: delarnas index; faktorträden står ett per block).
 // Numret, instruktionen, talraden och bilden står i uppgiftens första block.
 function uppgift(data){
@@ -316,8 +391,9 @@ function uppgift(data){
     forst && u.exempel && exempel(u),
     forst && h('div', { class: 'rp-nr', text: String(u.nr) }),
     forst && u.rubrik && mt(h('p', { class: 'rp-instr', text: mattext(u.rubrik) })),
-    forst && u.intro && h('p', { class: 'rp-taltrad' }, u.intro.trim().split(/\s{2,}/).map(function(t){ return h('span', { text: mattext(t) }); })),
+    forst && u.intro && introEl(u.intro),
     forst && u.bild && h('img', { class: 'rp-bild', src: u.bild, alt: '' }),
+    forst && u.figur && figur(u.figur),
     h('div', { class: 'rp-delar' }, idx.map(function(i){ return delEl(u.delar[i], rutor); })));
   uppgiftEl[data.id || ('rp-u' + u.nr)] = { el: el, rutor: rutor };
   return el;
@@ -402,6 +478,7 @@ function ritaRutor(){
         });
         if(r.besked){ var b = !oppen && st.senaste ? Repprov.formBesked(r.del, v) : null; r.besked.textContent = b || ''; r.besked.hidden = !b; }
       }
+      else if(r.rader){ r.rader.lasa(false); r.rader.satt(v); r.rader.lasa(!oppen); }
       else { r.trad.satt(v || null); r.trad.lasa(!oppen); }
     });
   });
@@ -436,7 +513,7 @@ function starta(){
   ritaStart(); ritaRutor();
   gaTillPost('rp-u' + def.uppgifter[0].nr);
   setTimeout(function(){
-    var f = document.querySelector('.scen > .uppslag .rp-in:not([disabled])');
+    var f = document.querySelector('.scen > .uppslag .rp-in:not([disabled]), .scen > .uppslag .rp-rader input:not([disabled])');
     if(f) f.focus({ preventScroll: true });
   }, 50);
 }
@@ -523,7 +600,14 @@ function byggRam(){
     var w = h('div', { html: AK8_UI.keypadHTML() }), kp = w.firstChild;
     kp.classList.add('rp-keypad', 'keypad-hidden');
     app.appendChild(kp);
-    AK8_UI.bindKeypad(app);
+    // ALGEBRAN (2026-12-11): provets bokstäver på knappsatsen (keypadBokstaver: 'xyn'), som bladens; rättaren läser dem
+    if(def.keypadBokstaver && AK8_UI.keypadBokstaver) AK8_UI.keypadBokstaver(kp, def.keypadBokstaver);
+    // Radernas rutor bygger sitt eget bråk (ekvationssidans EkvKedja.byggare); utanför raderna som förut. Ett bråk i
+    // radens bråk byggs inte (som i kedjan).
+    AK8_UI.bindKeypad(app, { byggare: function(k, akt){
+      if(!akt || !akt.closest || !akt.closest('.rp-rader') || !window.EkvKedja) return false;
+      return EkvKedja.byggare(k, akt) || k === 'frac';
+    } });
     kp.classList.add('keypad-hidden');        // syns först när en ruta har fokus (som i provbyggaren)
     var uppdatera = function(){
       var af = document.activeElement, skrivbar = !!(af && af.tagName === 'INPUT' && app.contains(af) && !af.disabled);
