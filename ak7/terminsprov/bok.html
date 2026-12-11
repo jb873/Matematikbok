@@ -6,21 +6,21 @@
 <title>Matematik · Terminsprov</title>
 <link rel="stylesheet" href="../../js/bok/bok.css?v=2cb365a4">
 <link rel="stylesheet" href="../../js/motor/keypad.css?v=854b92c9">
-<link rel="stylesheet" href="../../js/repprov/repprov.css?v=82a22f85">
+<link rel="stylesheet" href="../../js/repprov/repprov.css?v=8be75027">
 </head>
 <body>
 <!-- TERMINSPROVETS BOK (Joachim 2026-12-10, nattorder del 3): en bok i Terminsprovet är ett repetitionsprov i
      bokskalet, i variant A och B. Den här sidan öppnar alla böcker: ?prov=<id> (ak7-tp-<fält>-<nr>-a eller -b). Provens
      data: js/data/repprov/ak7-tp-*.js (Bråk: bråkprov med K2 och MasteryK2, nattorder del 5). Växeln Bok A / Bok B står i rälen. Stäng leder tillbaka till ?retur= (en
      relativ adress), annars till Terminsprovets momentsida. Se KONVENTIONER, TERMINSPROV och REPETITIONSPROV. -->
-<script src="../../js/data/k2-taxonomi.js?v=574c7534"></script>
+<script src="../../js/data/k2-taxonomi.js?v=00e6805e"></script>
 <script src="../../js/data/k1-taxonomi.js?v=e484b69d"></script>
 <script src="../../js/mastery-karna.js?v=9bb61aab"></script>
 <script src="../../js/mastery.js?v=cbd38426"></script>
 <script src="../../js/mastery-k2.js?v=f9bb346c"></script>
 <script src="../../js/motor/blad/ak8-blad-ui.js?v=25be6b72"></script>
 <script src="../../js/provbyggare/provbyggar-motor.js?v=c8222971"></script>
-<script src="../../js/repprov/repprov-karna.js?v=ec99d7c6"></script>
+<script src="../../js/repprov/repprov-karna.js?v=8a8a0a85"></script>
 <script src="../../js/repprov/faktortrad.js?v=7754ecf6"></script>
 <script src="../../js/data/repprov/ak7-tp-tal-1.js?v=1fdf459e"></script>
 <script src="../../js/data/repprov/ak7-tp-tal-2.js?v=9516ab03"></script>
@@ -28,12 +28,12 @@
 <script src="../../js/data/repprov/ak7-tp-tal-4.js?v=b223ab7d"></script>
 <script src="../../js/data/repprov/ak7-tp-tal-5.js?v=3948ca72"></script>
 <script src="../../js/data/repprov/ak7-tp-tal-6.js?v=6a7da2ca"></script>
-<script src="../../js/data/repprov/ak7-tp-brak-1.js?v=bbea3136"></script>
+<script src="../../js/data/repprov/ak7-tp-brak-1.js?v=2ada7e67"></script>
 <script src="../../js/data/repprov/ak7-tp-brak-2.js?v=1c9f83c2"></script>
 <script src="../../js/data/repprov/ak7-tp-brak-3.js?v=e2ab6aee"></script>
 <script src="../../js/data/repprov/ak7-tp-brak-4.js?v=ac4ddf16"></script>
 <script src="../../js/bok/bok.js?v=37630fea"></script>
-<script src="../../js/repprov/repprov-bok.js?v=8dc316a0"></script>
+<script src="../../js/repprov/repprov-bok.js?v=b7db4ce1"></script>
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
@@ -45,7 +45,7 @@
     return { b: v.toUpperCase(), aktiv: id === bok + '-' + v,
       href: 'bok.html?prov=' + bok + '-' + v + '&retur=' + encodeURIComponent(retur) };
   });
-  RepprovBok.oppna({ prov: id, tillbaka: retur, vaxel: vaxel });
+  RepprovBok.oppna({ prov: id, tillbaka: retur, vaxel: vaxel, start: 'terminsprov' });
 })();
 </script>
 <script src="../../js/elevfeedback.js?v=6ddfcedb" defer></script>

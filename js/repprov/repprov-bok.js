@@ -13,6 +13,8 @@
    Med vaxel: [{ b: 'A', href, aktiv }, …] (terminsprovets böcker, Joachim 2026-12-10) står växeln Bok A / Bok B i
    rälen under provets namn (och i topplisten på smal skärm): bladens växel i utseendet, en länk per variant (egen
    klass, rp-vaxel-knapp: grindarna klickar .blad-nav-btn för att byta blad på sidan, och en länk lämnar sidan).
+   Med start: 'terminsprov' (Joachim 2026-12-11, N20) står terminsprovets egen text på startuppslaget
+   (TEXT.startTerminsprov) i stället för repetitionsprovets.
    Bok.niva('prov', RepprovBok.bokdata()). Se ak7/k3/repetition-taluppfattning/. */
 (function(){
 'use strict';
@@ -43,6 +45,7 @@ function h(tag, attr){
    {n}, {p}, {tid} och liknande fylls i. Provets egna uppgifter står i provets data. */
 var TEXT = {
   start:      { intro: 'Ett test för att repetera äldre moment. Du räknar själv — det finns ingen kontrollknapp på vägen. Tryck på <strong>Avsluta</strong> när du är klar, då rättas testet.' },
+  startTerminsprov: { intro: 'Öva inför terminsprovet. Skriv dina uträkningar i rutorna. Provet rättas när du avslutar.' },
   upplagg:    { etikett: '{n} uppgifter · {p} poäng' },
   raknareAv:  { etikett: 'Miniräknare: <strong>av</strong> — huvudräkning' },
   raknarePa:  { etikett: 'Miniräknare: <strong>på</strong>' },
@@ -340,7 +343,7 @@ function ritaStart(){
     knapp = h('button', { type: 'button', class: 'rp-knapp', onclick: starta }, st.pagaende ? TEXT.fortsatt.titel : TEXT.starta.titel);
   }
   startEl.replaceChildren.apply(startEl, [
-    h('p', { class: 'rp-intro', html: TEXT.start.intro }),
+    h('p', { class: 'rp-intro', html: (cfg.start === 'terminsprov' ? TEXT.startTerminsprov : TEXT.start).intro }),
     h('p', { class: 'rp-upplagg', text: antalText() }),
     h('p', { class: 'rp-raknare', html: def.miniraknare ? TEXT.raknarePa.etikett : TEXT.raknareAv.etikett }),
     rad,
@@ -453,15 +456,33 @@ function avsluta(){
 
 /* ---------- Ramen runt boken ---------- */
 
+/* RÄLENS NAMN (Joachim 2026-12-11): bryt aldrig mitt i ett ord. Namnet står ord för ord (ett ord bryts inte), raden
+   bryts mellan orden och blir högre; ett ord som ensamt är bredare än rälen krymps på just den raden tills det får plats. */
+function railNamn(text){
+  var ord = String(text).split(/\s+/).filter(Boolean), el = h('div', { class: 'rp-rail-namn' });
+  ord.forEach(function(o, i){ if(i) el.appendChild(document.createTextNode(' ')); el.appendChild(h('span', { class: 'rp-rail-ord', text: o })); });
+  return el;
+}
+function passaRailNamn(){
+  if(!railText) return;
+  [].forEach.call(railText.querySelectorAll('.rp-rail-ord'), function(o){
+    o.style.fontSize = '';
+    var bredd = o.parentNode.clientWidth;
+    if(!bredd) return;                                           // rälen syns inte (smal skärm)
+    for(var f = 1, n = 0; o.getBoundingClientRect().width > bredd && n < 40; n++){ f -= .025; o.style.fontSize = f + 'em'; }
+  });
+}
 function byggRam(){
   app = document.querySelector('.bokapp');
   if(!app) return;
   var namn = Repprov.kortTitel(def);
   // Rälen till vänster (dator): provets namn och uppgifterna på uppslaget under Stäng och Innehåll, Avsluta provet nederst
-  railText = h('div', { class: 'rp-rail' }, h('div', { class: 'rp-rail-namn', text: def.rail || TEXT.rail.rubrik }),
-    h('div', { class: 'rp-rail-namn', text: namn }), h('div', { class: 'rp-rail-uppg' }));
+  railText = h('div', { class: 'rp-rail' }, railNamn(def.rail || TEXT.rail.rubrik), railNamn(namn), h('div', { class: 'rp-rail-uppg' }));
   var topp = app.querySelector('.las-vanster .las-topp'), botten = app.querySelector('.las-vanster .las-botten');
   if(topp) topp.appendChild(railText);
+  passaRailNamn();
+  window.addEventListener('resize', passaRailNamn);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(passaRailNamn);
   // VÄXELN (Joachim 2026-12-10, nattorder del 1): varianterna A och B är två prov; växeln byter sida (en länk per variant)
   var vaxel = function(klass){
     return h('nav', { class: 'rp-vaxel ' + klass, 'aria-label': 'Variant' }, (cfg.vaxel || []).map(function(v){

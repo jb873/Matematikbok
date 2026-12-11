@@ -324,10 +324,15 @@ for (const [d, s, v] of likv) if (R.rattaDel(d, s) !== v) fel(`LIKVÄRDIGT: ${JS
     [{ ordning: [0.5, 2 / 3, 0.75], brak: true }, ['[1/2]', '[3/4]', '[2/3]'], 'fel'],
     [{ svar: 1200 / 4, brak: true }, '1 200/4', 'ratt'],                                                    // 1200/4, inte blandad form 1 + 200/4
     [{ svar: 1000 }, '1 000', 'ratt'], [{ svar: 2.5, form: 'tal' }, '2,5', 'ratt'], [{ svar: 2.5, brak: true, form: 'tal' }, '5/2', 'fel'],
-    [{ svar: 2.5, brak: true, form: 'decimalform' }, '2[1/2]', 'fel'], [{ svar: 3, brak: true, form: 'enklaste form' }, '3', 'ratt']];
+    [{ svar: 2.5, brak: true, form: 'decimalform' }, '2[1/2]', 'fel'], [{ svar: 3, brak: true, form: 'enklaste form' }, '3', 'ratt'],
+    // enklaste form är blandad form när värdet är större än 1 (Joachim 2026-12-11)
+    [{ svar: 7 / 4, brak: true, form: 'enklaste form' }, '[7/4]', 'fel'], [{ svar: 7 / 4, brak: true, form: 'enklaste form' }, '1[3/4]', 'ratt'],
+    [{ svar: 7 / 4, brak: true, form: 'enklaste form' }, '1 3/4', 'ratt'], [{ svar: 7 / 4, brak: true, form: 'enklaste form' }, '1[6/8]', 'fel'],
+    [{ svar: 3 / 4, brak: true, form: 'enklaste form' }, '[3/4]', 'ratt'], [{ svar: 3 / 4, brak: true, form: 'enklaste form' }, '[6/8]', 'fel']];
   for (const [d, s, v] of brak) if (R.rattaDel(d, s) !== v) fel(`BRÅK: ${JSON.stringify(d)} med ${JSON.stringify(s)} blir ${R.rattaDel(d, s)}, ska vara ${v}`);
   const besked = [[plus, '[3/4] + [1/6] = [9/12] + [2/12] = [22/24]', 'Skriv svaret i enklaste form'], [bland, '[7/3]', 'Skriv svaret i blandad form'],
-    [bland, '[8/3]', null], [plus, '[22/24]', null], [{ svar: 2.5, brak: true, form: 'tal' }, '5/2', 'Skriv svaret som ett tal']];
+    [bland, '[8/3]', null], [plus, '[22/24]', null], [{ svar: 2.5, brak: true, form: 'tal' }, '5/2', 'Skriv svaret som ett tal'],
+    [{ svar: 7 / 4, brak: true, form: 'enklaste form' }, '[7/4]', 'Skriv svaret i enklaste form']];
   for (const [d, s, v] of besked) if (R.formBesked(d, s) !== v) fel(`BRÅK – beskedet: ${JSON.stringify(s)} ger ${JSON.stringify(R.formBesked(d, s))}, ska vara ${JSON.stringify(v)}`);
 }
 

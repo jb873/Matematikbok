@@ -90,8 +90,8 @@ window.K2_TAXONOMI = {
       "grupp": "brak", "implemented": true,
       "delatMed": {
         "kalla": "k1-taxonomi",
-        "beskrivning": "Bråk↔decimal återanvänds rakt av ur k1-Del4 (single-source, dubblas ej).",
-        "noder": ["bd-vaxla:rakna", "bd-tillbrak:rakna", "bd-hundra:rakna"]
+        "beskrivning": "Bråk↔decimal återanvänds rakt av ur k1-Del4 (single-source, dubblas ej). bd-forlang:rakna tillagd (Joachim 2026-12-11, N28; syns också i Byta form och självskattningen).",
+        "noder": ["bd-vaxla:rakna", "bd-tillbrak:rakna", "bd-hundra:rakna", "bd-forlang:rakna"]
       }
     },
     {

@@ -227,94 +227,103 @@ Varje punkt säger vad som brister, var det mättes och när.
 Nattordern (Joachim 2026-12-10) gav mandat att fatta egna beslut där ordern inte räcker. Varje beslut står här med skäl
 och hur det backas.
 
+**Utvärderat (Joachim 2026-12-11): N1–N31 godkända, utom N20**, som fick en egen text (se N20). Svaren på de öppna
+punkterna står vid punkterna nedan.
+
 **Del 1, kapitlet Terminsprov (ramen)**
-- [ ] **N1. Kortet i `ak7.html` har inget kapitelnummer; det säger "Prov".** Skäl: kapitlen behåller sina nummer (ordern),
+- [x] **N1. Kortet i `ak7.html` har inget kapitelnummer; det säger "Prov".** Skäl: kapitlen behåller sina nummer (ordern),
   och "Kapitel 5" mellan 3 och 4 vore fel. Geometri (6), Statistik (7) och Läsårsprovet (8) är orörda, så numren hoppar
   från 4 till 6. Backa: ge kortet `nr` igen (fältet `nr:null` i `KAPITEL`), raden `card-num` visar då "Kapitel n".
-- [ ] **N2. Adressen är `ak7/terminsprov/`, och kortet öppnar momentsidan direkt** (ingen kapitelsida `ak7-k5.html`).
+- [x] **N2. Adressen är `ak7/terminsprov/`, och kortet öppnar momentsidan direkt** (ingen kapitelsida `ak7-k5.html`).
   Skäl: ordern säger att formen är momentsidan; en kapitelsida med ett enda kort vore ett extra klick. Backa: en
   kapitelsida med ett kort som leder hit.
-- [ ] **N3. Bokraderna heter "Bok 1 Positionssystem" …**, som "Blad 1" på andra momentsidor. En bok utan innehåll står
+- [x] **N3. Bokraderna heter "Bok 1 Positionssystem" …**, som "Blad 1" på andra momentsidor. En bok utan innehåll står
   grå med "Kommer senare" (skalets `is-kommer`), Algebra-fältet med "Kommer senare". Backa: texten i `FALT`
   (`ak7/terminsprov/index.html`).
-- [ ] **N4. Mina kunskaper visar kunskapsläget för kapitel 1 (Taluppfattning) och kapitel 2 (Bråk)**, de kapitel
+- [x] **N4. Mina kunskaper visar kunskapsläget för kapitel 1 (Taluppfattning) och kapitel 2 (Bråk)**, de kapitel
   böckerna repeterar och loggar till. Backa: listan `mina` på sidan.
-- [ ] **N5. Momentsida-grinden: Terminsprovet står i `UTAN_METOD`**, som Plugg till prov (beviset `utanTraning: true`
+- [x] **N5. Momentsida-grinden: Terminsprovet står i `UTAN_METOD`**, som Plugg till prov (beviset `utanTraning: true`
   i sidans källa). Backa: ta bort raden i `verktyg/momentsida-grind.js`.
-- [ ] **N6. En boksida för alla böcker, `ak7/terminsprov/bok.html?prov=<id>`**, och A och B som två prov (`<bok>-a`,
+- [x] **N6. En boksida för alla böcker, `ak7/terminsprov/bok.html?prov=<id>`**, och A och B som två prov (`<bok>-a`,
   `<bok>-b`) i en datafil per bok; växeln Bok A / Bok B står i bokens topplist (byggs i del 3). Skäl: tjugo provsidor
   med samma innehåll vore tjugo kopior. Backa: en mapp per bok som `ak7/k3/repetition-taluppfattning/`.
 
 **Del 2, d8:s småsaker**
-- [ ] **N7. Bankens åttonde form (tusendelar) drar ett tal mellan 0 och 1 med tre decimaler och avrundar till
+- [x] **N7. Bankens åttonde form (tusendelar) drar ett tal mellan 0 och 1 med tre decimaler och avrundar till
   hundradelar** (0,467 ≈ 0,47). Skäl: "två till tre decimaler, enligt talregeln" — ett tal med högst tre decimaler är
   redan avrundat till tusendelar, så formen kan inte både ha tusendelar och talregelns decimaler. Bankens egen uppgift
   8 (0,0952 till tusendelar) står kvar ordagrant. Backa: `DRA.dec(0.001, 4, 4)` i `LOV.avrundning`
   (`blad-k1-d8-metod.js`).
-- [ ] **N8. "Nästan – avrunda först i sista steget" visas när svaret har decimaler, eller när talet i uppgiftens rad
+- [x] **N8. "Nästan – avrunda först i sista steget" visas när svaret har decimaler, eller när talet i uppgiftens rad
   är ett decimaltal** (7,483 till heltal: 8 ger "Nästan"; 4 872 till tiotal: 4 871 ger facit). Skäl: "när det finns
   decimaler att avrunda"; Petras 37,46 ≈ 37,5 ≈ 38 är just det fallet. Kärnan läser radens text (`avrundatBesked`).
   Backa: villkoret `d === 0` i `avrundatBesked` (`blad-karna-b.js`).
-- [ ] **N9. Termer och faktorer byter plats i kärnans `jamforMellan`, alltså på alla överslagsrader och
+- [x] **N9. Termer och faktorer byter plats i kärnans `jamforMellan`, alltså på alla överslagsrader och
   mellanledsrader**, inte bara d8: d10 och k3 d7 (överslag, ett led) och d2 och d10 (`mellan`, talsorterna) godtar nu
   också termerna i annan ordning. Ett led med minus eller parentes jämförs som förut (k3 d7:s "−6 + 2"). Skäl: regeln
   gäller överslagsraden, och raderna delar rättning. Backa: villkor på radtyp i `jamforMellan`. Kommatecknen
   normaliseras nu alla, inte bara det första.
 
 **Del 3, Terminsprov Taluppfattning (sex böcker i A och B)**
-- [ ] **N10. Varje uppgift har sitt moment (`moment: '<namn>'`), innehållsfilens avsnitt.** Skäl: momenttabellerna har
+- [x] **N10. Varje uppgift har sitt moment (`moment: '<namn>'`), innehållsfilens avsnitt.** Skäl: momenttabellerna har
   samma löv i flera moment (bok 2: `add-rakna:rakna` i tre), och kärnan valde förut momentet efter lövet. Grinden
   godtar ett löv i flera moment bara om varje uppgift på lövet har sitt moment. Backa: `if(u.moment)` i
   `Repprov.momentAv` och fältet i datafilerna.
-- [ ] **N11. Metodledsregeln: ledet ska ha ett räknetecken och får inte vara frågan själv** (296 + 147 = 443 och
+- [x] **N11. Metodledsregeln: ledet ska ha ett räknetecken och får inte vara frågan själv** (296 + 147 = 443 och
   443 = 443 är fel), men frågan i annan ordning räknas som ett led (147 + 296 = 443 är rätt). Skäl: ordern säger "minst
   ett led före svaret"; att skriva om frågan är inget led, som i mellanledsregeln. Omkastningen är själva metoden i
   "Räkna smart" (37 + 63 + 48), så den kan inte fällas generellt. Backa: `harMetodled` i `repprov-karna.js`.
-- [ ] **N12. Varje led har uttryckets värde också i mellanledsregeln, också med ≈ mellan leden.** Skäl: röktestet
+- [x] **N12. Varje led har uttryckets värde också i mellanledsregeln, också med ≈ mellan leden.** Skäl: röktestet
   kräver att en kedja med ett led av fel värde är fel; med = fällde kedjan det redan, med ≈ inte. Gäller också
   repetitionsprovet Taluppfattning (inget av dess facit ändras). Backa: `ledenHarVardet` i mellanledsraden i `rattaDel`.
-- [ ] **N13. Etiketter och meningar (`likhet: false`) står med rutan efter, utan =:** talnamnen ("arton tusendelar"),
+- [x] **N13. Etiketter och meningar (`likhet: false`) står med rutan efter, utan =:** talnamnen ("arton tusendelar"),
   "Vilket värde har siffran 4?" (talet), "3,9 och 4", "Minsta"/"Största" och problemlösningens frågor (ingen fråga i
   rutans rad, uppgiftens text står i rubriken). Grinden räknar inte en etikett som ett uttryck ("7 438" är inte frågan
   7438). Backa: `likhet` i generatorn (`delAv`).
-- [ ] **N14. Överslagsuppgiften i problemlösningen (bok 6 uppg 11) har facits uttryck "19 · 48" före rutan**, som "38 +
+- [x] **N14. Överslagsuppgiften i problemlösningen (bok 6 uppg 11) har facits uttryck "19 · 48" före rutan**, som "38 +
   26 + 29" i repetitionsprovet. Skäl: överslagsregeln jämför ledet med uppgiftens tal. Backa: tom `fraga`.
-- [ ] **N15. Talföljderna (bok 1 uppg 7) är luckor utan =;** grinden prövar att talen har samma steg (ny kontroll i
+- [x] **N15. Talföljderna (bok 1 uppg 7) är luckor utan =;** grinden prövar att talen har samma steg (ny kontroll i
   `repprov-grind.js`, ingen ny form). Backa: kontrollen TALFÖLJD.
-- [ ] **N16. Spärren: grinden godtar `sparrTimmar: 0`** (provet kan startas igen direkt); förut krävde den en spärr.
+- [x] **N16. Spärren: grinden godtar `sparrTimmar: 0`** (provet kan startas igen direkt); förut krävde den en spärr.
   Backa: grenen INGEN SPÄRR i `repprov-grind.js`.
-- [ ] **N17. Växeln Bok A / Bok B står i rälen (topplisten på smal skärm)**, inte i topplisten som N6 sa: bokens
+- [x] **N17. Växeln Bok A / Bok B står i rälen (topplisten på smal skärm)**, inte i topplisten som N6 sa: bokens
   topplist syns bara på smal skärm. Rälens rubrik är "Terminsprov" (`rail`), raden ovanför titeln "Terminsprov ·
   Taluppfattning" och titeln "Positionssystem · Bok A". Växelns knappar ser ut som bladens `.blad-nav-btn` men har en egen klass (`rp-vaxel-knapp`): keypad-grinden klickar varje `.blad-nav-btn` för att byta blad, och växelns länk lämnade sidan mitt i mätningen. Backa: `vaxel` i `RepprovBok.oppna`, `rail`/`overrad`/`kortTitel`
   i datan.
-- [ ] **N18. Datafilerna är genererade ur innehållsfilerna** (generatorn finns inte i repot; den läser tabellen
+- [x] **N18. Datafilerna är genererade ur innehållsfilerna** (generatorn finns inte i repot; den läser tabellen
   Momenten, uppgifterna med ‹löv›, facit och märkningen). Skäl: tolv prov för hand vore tolv chanser till skrivfel.
   Backa: inget att backa; filerna kan redigeras för hand.
-- [ ] **N19. Tallinjebilderna (bok 1 uppg 6 A och B) är ritade i provet Taluppfattnings stil** (vit, svart axel, röda
+- [x] **N19. Tallinjebilderna (bok 1 uppg 6 A och B) är ritade i provet Taluppfattnings stil** (vit, svart axel, röda
   pilar), med ett streck per hundradel och långa streck vid de utskrivna talen; pil C pekar mitt mellan 3,51 och 3,52
   (B: 5,81 och 5,82). Backa: bilderna i `ak7/terminsprov/bilder/`.
-- [ ] **N20. Startuppslagets text och resultatets knapp är repetitionsprovets** ("Ett test för att repetera äldre
-  moment …", platshållaren "Träna på detta i dagens uppgift →"). Ingen ny text i natt. Backa: inget; en egen text per
-  prov behöver ett beslut.
+- [x] ~~**N20. Startuppslagets text och resultatets knapp är repetitionsprovets** ("Ett test för att repetera äldre
+  moment …", platshållaren "Träna på detta i dagens uppgift →").~~ **Rättat 2026-12-11 (Joachim: "startsidan i
+  Terminsprov får en egen text i stället för repetitionsprovets"):** startuppslaget säger "Öva inför terminsprovet.
+  Skriv dina uträkningar i rutorna. Provet rättas när du avslutar." (`TEXT.startTerminsprov` i `repprov-bok.js`;
+  sidan öppnar boken med `start: 'terminsprov'`). Repetitionsprovet har sin text som förut. Resultatets knapp är
+  oförändrad (ordern gällde startsidan).
 
 **Del 4, bråk i fria rutan (format A)**
-- [ ] **N21. Svaret sparas som text med bråken inom hakparentes** (`[3/4]`, blandad form `2[1/3]`, k2 d7:s bråk
+- [x] **N21. Svaret sparas som text med bråken inom hakparentes** (`[3/4]`, blandad form `2[1/3]`, k2 d7:s bråk
   `[([3/4])/([1/2])]`), och sidan bygger de staplade bråken igen ur texten. Skäl: bladens bråkruta bär uttrycket som
   "21/3" för 2 1/3, och det går inte att skilja från 21/3; provets svar sparas mellan besöken. Bladens kod är orörd.
   Backa: `serialisera`/`sattSvar` i `repprov-bok.js` och `brakText` i kärnan.
-- [ ] **N22. Formerna:** enklaste form och blandad form godtar ett heltal när värdet är helt; bråkform godtar likvärdiga
+- [x] **N22. Formerna:** enklaste form och blandad form godtar ett heltal när värdet är helt; bråkform godtar likvärdiga
   bråk (15/20 för 3/4); decimalform godtar ett heltal; tal godtar heltal och decimaltal men inte ett bråk. Skäl:
   innehållsfilens definitioner (enklaste form: täljare och nämnare utan gemensam faktor; blandad form: bråkdelen mindre
-  än 1 och i enklaste form). Backa: tabellen `FORMER` i `repprov-karna.js`.
-- [ ] **N23. Beskedet "Skriv svaret i <form>" visas efter avslut, under rutan**, bara när formen är delens enda fel;
+  än 1 och i enklaste form). Backa: tabellen `FORMER` i `repprov-karna.js`. **Ändrat 2026-12-11 (Joachim: "svaret
+  ska vid beräkning alltid vara i enklaste form och då ska svaret vara i blandad form om bråket är större än 1"):**
+  enklaste form är blandad form när värdet är större än 1; 7/4 är fel, 1 3/4 rätt. Alla facit med enklaste form är
+  mindre än 1, så ingen datafil ändras.
+- [x] **N23. Beskedet "Skriv svaret i <form>" visas efter avslut, under rutan**, bara när formen är delens enda fel;
   för formen tal: "Skriv svaret som ett tal" ("i tal" är inte svenska). Skäl: provet rättas först vid avslut och har
   inga besked per ruta i övrigt. Beskedet visar alltså att värdet var rätt. Backa: `rp-besked` i `ritaRutor`.
-- [ ] **N24. Handskrivet 3/4 och 2 1/3 och "av" som gånger gäller bara bråkprov** (`brak: true` på provet), så att
+- [x] **N24. Handskrivet 3/4 och 2 1/3 och "av" som gånger gäller bara bråkprov** (`brak: true` på provet), så att
   Taluppfattnings tal med mellanrum (1 000) läses som förut. I ett bråkprov är också ett handskrivet / ett bråkstreck,
   inte ett räknetecken: "28/4 · 3" har ett räknetecken (skriv 28 : 4 · 3 för två). Ett staplat bråk är alltid ett
   bråk, också i Taluppfattning (bråkknappen fanns redan där). Backa: flaggan `brak`.
-- [ ] **N25. Chrome i bakgrunden uppdaterades i natt (158.0.8127.108 väntar på omstart), och headless-Chrome slutade
-  svara runt 23.19.** Proberna och grindarna efter det kördes med Edge (`CHROME=…/msedge.exe`, samma Chromium;
+- [x] **N25. Chrome i bakgrunden uppdaterades i natt (158.0.8127.108 väntar på omstart), och headless-Chrome slutade
+  svara runt 23.19.** (Joachim 2026-12-11: inget att göra; kör med Edge tills Chrome har startats om.) Proberna och grindarna efter det kördes med Edge (`CHROME=…/msedge.exe`, samma Chromium;
   `verktyg/cdp-kor.js` läser `CHROME`). Inget i repot är ändrat för det. Backa: starta om Chrome, så kör grindarna som
   förut.
 - [ ] **Om mätningen av del 4 (ingen åtgärd):** del 4 och del 5 delar kärnan, bokens fil, grinden och sidproben, så
@@ -324,32 +333,41 @@ och hur det backas.
   Elevtext-loggen (3072 nya) räknar redan Bråk-texterna. Del 5:s filer (datan, bilderna, sidans skript) kom i del 5.
 
 **Del 5, Terminsprov Bråk (fyra böcker i A och B)**
-- [ ] **N26. Två löv i en tagg:** uppgiften loggar på det första lövet (‹brak-forlanga, bd-forlang› → brak-forlanga).
+- [x] **N26. Två löv i en tagg:** uppgiften loggar på det första lövet (‹brak-forlanga, bd-forlang› → brak-forlanga).
   Med ‹brak-add, brak-sub› och bokstavsdelar loggar varje del på lövet för sitt tecken (+ → brak-add, − → brak-sub).
   Skäl: provet loggar ett försök per uppgift och löv, och de andra paren (tillbrak/hundra, lika/riktmark, mgn/likformig,
   div-bb/div-inv) går inte att skilja säkert per del. Backa: generatorn (`uppgiftAv` i genbrak.py) och datafilerna.
-- [ ] **N27. Metodled i bråkprov:** ett led före slutsvaret räknas också utan räknetecken, om det varken är frågan eller
+- [x] **N27. Metodled i bråkprov:** ett led före slutsvaret räknas också utan räknetecken, om det varken är frågan eller
   slutsvaret (5/12 + 1/12 = 6/12 = 1/2). Skäl: facit i bok 2 uppgift 2 och bok 3 uppgift 1 har sådana kedjor, och med
   bråkstrecket oräknat hade facit självt underkänts. "5/12 + 1/12 = 1/2" och "1/2 = 1/2" är fortfarande fel. Backa:
   `harMetodled` i `repprov-karna.js`.
-- [ ] **N28. bd-forlang:rakna står inte i bok 1:s moment** "Förlänga och förkorta": lövet finns bara i K1 och är inte
-  en av K2:s delade noder (delatMed har bd-vaxla, bd-tillbrak, bd-hundra). Uppgift 5 loggar på brak-forlanga. Backa:
-  lägg till noden i K2:s delatMed (ett taxonomibeslut), och generera om.
-- [ ] **N29. "Svara i … form." står efter rutan** (delens `enhet`, som enheten i Taluppfattning), och frågan står utan
+- [x] ~~**N28. bd-forlang:rakna står inte i bok 1:s moment** "Förlänga och förkorta".~~ **Rättat 2026-12-11
+  (Joachim: "lägg bd-forlang:rakna till K2:s delatMed och generera om bok 1:s moment"):** noden står i `brak-byta.delatMed`
+  i `k2-taxonomi.js`, och bok 1 (A och B) har den i momentet. Joachim godkände 2026-12-11 att lövet därmed också syns
+  som en färdighetsrad i K2 Del 2 Byta form och som en rad under Byta form i K2:s självskattning och kunskapsläge.
+  Uppgift 5 loggar fortfarande på brak-forlanga (N26).
+- [x] **N29. "Svara i … form." står efter rutan** (delens `enhet`, som enheten i Taluppfattning), och frågan står utan
   den. Backa: generatorn.
-- [ ] **N30. Kvoten "(4/5) / 7" ritas som k2 d7:s staplade bråk** med visningens markup (`.ovn-kbrak-visa`, som i åttans
+- [x] **N30. Kvoten "(4/5) / 7" ritas som k2 d7:s staplade bråk** med visningens markup (`.ovn-kbrak-visa`, som i åttans
   d8), i `repprov-bok.js` (`kvotFraga`), bara i bråkprov. Backa: `kvotFraga`.
-- [ ] **N31. "Vilket …"-frågorna (bok 1 uppgift 8, bok 3 uppgift 9) och lästalen har rutan utan =** ("4/7 = 7/4" hade
+- [x] **N31. "Vilket …"-frågorna (bok 1 uppgift 8, bok 3 uppgift 9) och lästalen har rutan utan =** ("4/7 = 7/4" hade
   varit fel matematik). Backa: generatorn (`likhetAv`).
-- [ ] **ÖPPEN FRÅGA (inget beslut): bok 1 uppgift 10, tallinjen.** Uppgiften säger "Svara i bråkform eller blandad form",
-  men facit binder formen per pil (A enklaste form, B och C blandad form). Provet rättar efter facit, så 5/4 för B är
-  fel med beskedet "Skriv svaret i blandad form". Vill du att B och C godtar båda formerna, ändra facits form (t.ex.
-  `form: bråkform eller blandad form`, en ny form) eller uppgiftens text.
-- [ ] **ÖPPEN PUNKT: rälens boknamn bryts mitt i ordet** ("Multiplikati|on och division", "Grundförstå|else"): rälen
-  är smal, och `overflow-wrap: anywhere` bryter utan bindestreck (Chromium avstavar inte på Windows). Fanns redan i
-  del 3. Förslag: ett mindre typsnitt i `.rp-rail-namn` eller kortTitel utan boknamnet. Inte ändrat i natt.
+- [x] ~~**ÖPPEN FRÅGA: bok 1 uppgift 10, tallinjen** ("Svara i bråkform eller blandad form", facit binder formen
+  per pil).~~ **Besvarat 2026-12-11 (Joachim):** "svaret ska vid beräkning alltid vara i enklaste form och då ska svaret
+  vara i blandad form om bråket är större än 1". Facit står kvar: A 3/4, B och C i blandad form; 5/4 för B är fel med
+  beskedet. Ingen ny form i FORMER; enklaste form kräver nu blandad form över 1 (N22).
+- [x] ~~**ÖPPEN PUNKT: rälens boknamn bryts mitt i ordet**~~ **Rättat 2026-12-11 (Joachim: "bryt aldrig mitt i ett
+  ord"):** namnet bryts bara mellan orden och raden blir högre; ett ord som ensamt är bredare än rälen (80 px) krymps på
+  just den raden (`railNamn`/`passaRailNamn` i `repprov-bok.js`, `.rp-rail-ord` i `repprov.css`). Rälen är kolumnens
+  bredd, inte det längsta ordets. Vid 1366×768 krymps Positionssystem (0,85), Grundförståelse (0,8) och Multiplikation
+  (0,875); samma räl i Repetition Taluppfattning krymper Taluppfattning (0,875), som förut bröts mitt i ordet.
 - [ ] **ÖPPEN PUNKT: elevtexterna.** Elevtext-låset har 3072 nya mallar (Taluppfattning och Bråk, rubriker, frågor,
-  "Svara i … form.", "Skriv svaret i …"). De väntar på "Godkänn elevtexterna".
+  "Svara i … form.", "Skriv svaret i …"). De väntar på "Godkänn elevtexterna". 2026-12-11: 3073, med terminsprovets
+  starttext (N20).
+- [ ] **ÖPPEN PUNKT (2026-12-11, inget beslut): yt-kontraktet är rött på K2 Byta form, bladet Bråk ↔ decimal** (8 ytor:
+  AUTOSPACE, "3+4" blir inte "3 + 4" i bråkcellen `friv-t`). Felet fanns före nattens arbete (samma 8 på b4f4522 och på
+  fa6bda7); det märktes när grinden kördes på sidan för N28. Inte ändrat: utanför ordern. Logg:
+  `verktyg/grindlogg/morgon-yt-k2d2-fa6bda7.txt`.
 
 ## Kapitel 1 åk 7 i nytt format (Joachim 2026-12-06)
 

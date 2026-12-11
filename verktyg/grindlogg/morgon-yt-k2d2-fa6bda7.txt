@@ -1,0 +1,40 @@
+YT-KONTRAKT — keypad · tecken · autospace · grow · bråk · minus · tusental · platshållare · division
+
+✗ ak7/k2/d2-byta-form · Bråk ↔ decimal niva 1
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in brak-cell friv-t[data-mellan,data-golv]
+✗ ak7/k2/d2-byta-form · Bråk ↔ decimal niva  nytt 1
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in brak-cell friv-t[data-mellan,data-golv]
+✗ ak7/k2/d2-byta-form · Bråk ↔ decimal niva  nytt 2
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in brak-cell friv-t[data-mellan,data-golv]
+✗ ak7/k2/d2-byta-form · Bråk ↔ decimal niva  nytt 3
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in brak-cell friv-t[data-mellan,data-golv]
+✗ ak7/k2/d2-byta-form · Bråk ↔ decimal niva 2
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in brak-cell friv-t[data-mellan,data-golv]
+✗ ak7/k2/d2-byta-form · Bråk ↔ decimal niva  nytt 1
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in brak-cell friv-t[data-mellan,data-golv]
+✗ ak7/k2/d2-byta-form · Bråk ↔ decimal niva  nytt 2
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in brak-cell friv-t[data-mellan,data-golv]
+✗ ak7/k2/d2-byta-form · Bråk ↔ decimal niva  nytt 3
+     AUTOSPACE: "3+4" blev "3+4" i ovn-in brak-cell friv-t[data-mellan,data-golv]
+✓ ak7/k2/d2-byta-form · Blandad form niva 1 (20 rutor, 0 uttryck)
+✓ ak7/k2/d2-byta-form · Blandad form niva 1 nytt 1 (20 rutor, 0 uttryck)
+✓ ak7/k2/d2-byta-form · Blandad form niva 1 nytt 2 (20 rutor, 0 uttryck)
+✓ ak7/k2/d2-byta-form · Blandad form niva 1 nytt 3 (20 rutor, 0 uttryck)
+✓ ak7/k2/d2-byta-form · Blandad form niva 2 (29 rutor, 0 uttryck)
+✓ ak7/k2/d2-byta-form · Blandad form niva 2 nytt 1 (29 rutor, 0 uttryck)
+✓ ak7/k2/d2-byta-form · Blandad form niva 2 nytt 2 (29 rutor, 0 uttryck)
+✓ ak7/k2/d2-byta-form · Blandad form niva 2 nytt 3 (29 rutor, 0 uttryck)
+✓ ak7/k2/d2-byta-form · Räkna med former niva 1 (21 rutor, 12 uttryck)
+✓ ak7/k2/d2-byta-form · Räkna med form niva  nytt 1 (21 rutor, 12 uttryck)
+✓ ak7/k2/d2-byta-form · Räkna med form niva  nytt 2 (21 rutor, 12 uttryck)
+✓ ak7/k2/d2-byta-form · Räkna med form niva  nytt 3 (21 rutor, 12 uttryck)
+✓ ak7/k2/d2-byta-form · Räkna med former niva 2 (18 rutor, 18 uttryck)
+✓ ak7/k2/d2-byta-form · Räkna med form niva  nytt 1 (18 rutor, 18 uttryck)
+✓ ak7/k2/d2-byta-form · Räkna med form niva  nytt 2 (18 rutor, 18 uttryck)
+✓ ak7/k2/d2-byta-form · Räkna med form niva  nytt 3 (18 rutor, 18 uttryck)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 48 anmälda mätvärden blev verkliga värden
+
+✗ YT-KONTRAKT RÖTT (8) · 24 ytor på 1 sidor

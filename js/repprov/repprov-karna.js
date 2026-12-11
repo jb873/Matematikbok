@@ -194,11 +194,13 @@ function lasSlut(s, brak){
 }
 function sgd(a, b){ a = Math.abs(a); b = Math.abs(b); while(b){ var r = a % b; a = b; b = r; } return a; }
 /* SVARSFORMEN (Joachim 2026-12-10, nattorder del 4): d.form per deluppgift. enklaste form: ett bråk vars täljare och
-   nämnare saknar gemensam faktor (ett heltal när värdet är helt); blandad form: ett heltal och ett bråk mindre än 1
+   nämnare saknar gemensam faktor, och blandad form när värdet är större än 1 (Joachim 2026-12-11: "svaret ska vid
+   beräkning alltid vara i enklaste form och då ska svaret vara i blandad form om bråket är större än 1"; ett heltal
+   när värdet är helt); blandad form: ett heltal och ett bråk mindre än 1
    i enklaste form (ett heltal när värdet är helt); bråkform: ett bråk; decimalform: ett decimaltal (eller heltal);
    tal: ett tal utan bråkstreck. Rätt värde i fel form är fel. */
 var FORMER = {
-  'enklaste form': function(x){ return (x.form === 'brak' && x.n > 1 && sgd(x.t, x.n) === 1) || x.form === 'heltal'; },
+  'enklaste form': function(x){ return (x.form === 'brak' && x.n > 1 && Math.abs(x.t) < x.n && sgd(x.t, x.n) === 1) || FORMER['blandad form'](x); },
   'blandad form':  function(x){ return (x.form === 'blandad' && x.t > 0 && x.t < x.n && sgd(x.t, x.n) === 1) || x.form === 'heltal'; },
   'bråkform':      function(x){ return x.form === 'brak'; },
   'decimalform':   function(x){ return x.form === 'decimal' || x.form === 'heltal'; },

@@ -19,7 +19,7 @@ Repprov.registrera({
   moment: [
     { namn: 'Blandad form och bråkform', lov: ['brak-blandad:rakna'] },
     { namn: 'Bråkform och decimalform', lov: ['bd-vaxla:rakna', 'brak-blandad:dec-blandad', 'bd-tillbrak:rakna', 'bd-hundra:rakna'] },
-    { namn: 'Förlänga och förkorta', lov: ['brak-forlanga:rakna', 'brak-forkorta:rakna', 'brak-mgn:rakna', 'brak-likformig:rakna'] },
+    { namn: 'Förlänga och förkorta', lov: ['brak-forlanga:rakna', 'bd-forlang:rakna', 'brak-forkorta:rakna', 'brak-mgn:rakna', 'brak-likformig:rakna'] },
     { namn: 'Jämföra bråk', lov: ['brak-jmf-lika:begrepp', 'brak-jmf-riktmark:begrepp', 'brak-jmf-ordna:resonera'] },
     { namn: 'Bråk på tallinjen', lov: ['andel-tallinje:begrepp'] }
   ],
@@ -82,7 +82,7 @@ Repprov.registrera({
   moment: [
     { namn: 'Blandad form och bråkform', lov: ['brak-blandad:rakna'] },
     { namn: 'Bråkform och decimalform', lov: ['bd-vaxla:rakna', 'brak-blandad:dec-blandad', 'bd-tillbrak:rakna', 'bd-hundra:rakna'] },
-    { namn: 'Förlänga och förkorta', lov: ['brak-forlanga:rakna', 'brak-forkorta:rakna', 'brak-mgn:rakna', 'brak-likformig:rakna'] },
+    { namn: 'Förlänga och förkorta', lov: ['brak-forlanga:rakna', 'bd-forlang:rakna', 'brak-forkorta:rakna', 'brak-mgn:rakna', 'brak-likformig:rakna'] },
     { namn: 'Jämföra bråk', lov: ['brak-jmf-lika:begrepp', 'brak-jmf-riktmark:begrepp', 'brak-jmf-ordna:resonera'] },
     { namn: 'Bråk på tallinjen', lov: ['andel-tallinje:begrepp'] }
   ],
