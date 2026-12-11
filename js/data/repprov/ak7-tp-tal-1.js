@@ -35,12 +35,12 @@ Repprov.registrera({
       delar: [
         { fraga: 'Skriv det största udda talet.', svar: 4207, likhet: false },
         { fraga: 'Skriv det minsta jämna talet.', svar: 2074, likhet: false } ] },
-    { nr: 3, lov: 'position:begrepp', moment: 'Siffrans värde och utvecklad form', rubrik: 'Vilket värde har siffran 4? Svara med ett tal.',
+    { nr: 3, lov: 'position:begrepp', moment: 'Siffrans värde och utvecklad form', rubrik: 'Vilket värde har siffran 4? Svara med ord, till exempel 4 tiotal.',
       delar: [
-        { fraga: '7 438', svar: 400, likhet: false },
-        { fraga: '0,546', svar: 0.04, likhet: false },
-        { fraga: '42 917', svar: 40000, likhet: false },
-        { fraga: '3,0004', svar: 0.0004, likhet: false } ] },
+        { fraga: '7 438', ord: ['4 hundratal', 'fyra hundratal'], visa: '4 hundratal', likhet: false },
+        { fraga: '0,546', ord: ['4 hundradelar', 'fyra hundradelar'], visa: '4 hundradelar', likhet: false },
+        { fraga: '42 917', ord: ['4 tiotusental', 'fyra tiotusental'], visa: '4 tiotusental', likhet: false },
+        { fraga: '3,0004', ord: ['4 tiotusendelar', 'fyra tiotusendelar'], visa: '4 tiotusendelar', likhet: false } ] },
     { nr: 4, lov: 'position:begrepp', moment: 'Siffrans värde och utvecklad form', rubrik: 'Siffran 5 flyttas till en annan plats. Hur många gånger större eller mindre blir siffrans värde?',
       delar: [
         { fraga: 'Från tiondelsplatsen till tiotalsplatsen. Hur många gånger större blir värdet?', svar: 100, likhet: false },
@@ -85,17 +85,19 @@ Repprov.registrera({
         { fraga: 'det minsta tresiffriga tal som är delbart med både 3 och 5', svar: 105, likhet: false },
         { fraga: 'det största tvåsiffriga tal som är delbart med både 4 och 9', svar: 72, likhet: false },
         { fraga: 'det minsta tal du ska lägga till 241 för att summan ska bli delbar med 3', svar: 2, likhet: false } ] },
-    { nr: 14, lov: 'primtal:begrepp', moment: 'Primtal och primtalsfaktorisering', rubrik: 'Skriv talet.',
+    { nr: 14, lov: 'primtal:begrepp', moment: 'Primtal och primtalsfaktorisering', rubrik: 'Primtal.',
       delar: [
-        { fraga: 'det enda primtalet mellan 90 och 100', svar: 97, likhet: false },
-        { fraga: 'det största primtalet som är mindre än 60', svar: 59, likhet: false } ] },
+        { fraga: 'Vilka är de tre första primtalen?', valfriOrdning: [2, 3, 5], likhet: false },
+        { fraga: 'Markera primtalen. Tryck på talen.', markera: [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30], ratt: [23, 29] },
+        { fraga: 'Skriv talet: det enda primtalet mellan 90 och 100', svar: 97, likhet: false },
+        { fraga: 'Skriv talet: det största primtalet som är mindre än 60', svar: 59, likhet: false } ] },
     { nr: 15, lov: 'primtal:metod', moment: 'Primtal och primtalsfaktorisering', rubrik: 'Primtalsfaktorisera talen. Gör faktorträden.',
       delar: [
         { typ: 'faktortrad', tal: 60 },
         { typ: 'faktortrad', tal: 45 },
         { typ: 'faktortrad', tal: 98 },
         { typ: 'faktortrad', tal: 150 } ] },
-    { nr: 16, lov: 'primtal:baklanges', moment: 'Primtal och primtalsfaktorisering', rubrik: 'Vilket tal har primtalsfaktoriseringen?',
+    { nr: 16, lov: 'primtal:baklanges', moment: 'Primtal och primtalsfaktorisering', rubrik: 'Vilket tal är skrivet i primtalsfaktorer?',
       delar: [
         { fraga: '2 · 2 · 3 · 13', svar: 156 },
         { fraga: '3 · 5 · 5 · 7', svar: 525 } ] },
@@ -131,12 +133,12 @@ Repprov.registrera({
       delar: [
         { fraga: 'Skriv det största udda talet.', svar: 8503, likhet: false },
         { fraga: 'Skriv det minsta jämna talet.', svar: 3058, likhet: false } ] },
-    { nr: 3, lov: 'position:begrepp', moment: 'Siffrans värde och utvecklad form', rubrik: 'Vilket värde har siffran 7? Svara med ett tal.',
+    { nr: 3, lov: 'position:begrepp', moment: 'Siffrans värde och utvecklad form', rubrik: 'Vilket värde har siffran 7? Svara med ord, till exempel 7 tiotal.',
       delar: [
-        { fraga: '3 715', svar: 700, likhet: false },
-        { fraga: '0,278', svar: 0.07, likhet: false },
-        { fraga: '75 604', svar: 70000, likhet: false },
-        { fraga: '5,0007', svar: 0.0007, likhet: false } ] },
+        { fraga: '3 715', ord: ['7 hundratal', 'sju hundratal'], visa: '7 hundratal', likhet: false },
+        { fraga: '0,278', ord: ['7 hundradelar', 'sju hundradelar'], visa: '7 hundradelar', likhet: false },
+        { fraga: '75 604', ord: ['7 tiotusental', 'sju tiotusental'], visa: '7 tiotusental', likhet: false },
+        { fraga: '5,0007', ord: ['7 tiotusendelar', 'sju tiotusendelar'], visa: '7 tiotusendelar', likhet: false } ] },
     { nr: 4, lov: 'position:begrepp', moment: 'Siffrans värde och utvecklad form', rubrik: 'Siffran 6 flyttas till en annan plats. Hur många gånger större eller mindre blir siffrans värde?',
       delar: [
         { fraga: 'Från hundradelsplatsen till hundratalsplatsen. Hur många gånger större blir värdet?', svar: 10000, likhet: false },
@@ -181,17 +183,19 @@ Repprov.registrera({
         { fraga: 'det minsta tresiffriga tal som är delbart med både 6 och 7', svar: 126, likhet: false },
         { fraga: 'det största tvåsiffriga tal som är delbart med både 3 och 8', svar: 96, likhet: false },
         { fraga: 'det minsta tal du ska lägga till 358 för att summan ska bli delbar med 9', svar: 2, likhet: false } ] },
-    { nr: 14, lov: 'primtal:begrepp', moment: 'Primtal och primtalsfaktorisering', rubrik: 'Skriv talet.',
+    { nr: 14, lov: 'primtal:begrepp', moment: 'Primtal och primtalsfaktorisering', rubrik: 'Primtal.',
       delar: [
-        { fraga: 'det enda primtalet mellan 80 och 88', svar: 83, likhet: false },
-        { fraga: 'det största primtalet som är mindre än 50', svar: 47, likhet: false } ] },
+        { fraga: 'Vilka är de tre första primtalen?', valfriOrdning: [2, 3, 5], likhet: false },
+        { fraga: 'Markera primtalen. Tryck på talen.', markera: [30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40], ratt: [31, 37] },
+        { fraga: 'Skriv talet: det enda primtalet mellan 80 och 88', svar: 83, likhet: false },
+        { fraga: 'Skriv talet: det största primtalet som är mindre än 50', svar: 47, likhet: false } ] },
     { nr: 15, lov: 'primtal:metod', moment: 'Primtal och primtalsfaktorisering', rubrik: 'Primtalsfaktorisera talen. Gör faktorträden.',
       delar: [
         { typ: 'faktortrad', tal: 72 },
         { typ: 'faktortrad', tal: 75 },
         { typ: 'faktortrad', tal: 66 },
         { typ: 'faktortrad', tal: 140 } ] },
-    { nr: 16, lov: 'primtal:baklanges', moment: 'Primtal och primtalsfaktorisering', rubrik: 'Vilket tal har primtalsfaktoriseringen?',
+    { nr: 16, lov: 'primtal:baklanges', moment: 'Primtal och primtalsfaktorisering', rubrik: 'Vilket tal är skrivet i primtalsfaktorer?',
       delar: [
         { fraga: '2 · 3 · 5 · 11', svar: 330 },
         { fraga: '2 · 2 · 2 · 17', svar: 136 } ] },

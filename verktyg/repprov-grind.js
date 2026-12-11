@@ -125,6 +125,64 @@ function omvand(s) {
   return tecken.reverse().map(([tk, x], i) => i === 0 ? (tk === '−' ? '−' : '') + x : ' ' + tk + ' ' + x).join('');
 }
 const brakRad = r => r.map(c => String(c).replace(/(\S+)\/(\S+)/g, '[$1|$2]'));   // facits 3x/3 som radens staplade bråk
+/* ORDSVAR, VALFRI ORDNING OCH MARKERA (Joachim 2026-12-11, Taluppfattning bok 1 v2): kärnans rättning med bladens
+   jamforFritext och valruta. Facit ger rätt, ett fel svar ger fel, och grinden räknar facit själv där den kan:
+   talsorten för siffrans plats, de första primtalen och primtalen bland talen. */
+const TALSORT = { 4: 'tiotusental', 3: 'tusental', 2: 'hundratal', 1: 'tiotal', 0: 'ental', '-1': 'tiondelar', '-2': 'hundradelar', '-3': 'tusendelar', '-4': 'tiotusendelar' };
+const ORDTAL = { 1: 'en', 2: 'två', 3: 'tre', 4: 'fyra', 5: 'fem', 6: 'sex', 7: 'sju', 8: 'åtta', 9: 'nio' };
+function v2Del(p, u, d, var_) {
+  const r = (s) => R.rattaDel(d, s);
+  if (d.ord) {
+    if (!Array.isArray(d.ord) || !d.ord.length) { fel(`${var_}: ORDSVAR – inga godtagna svar`); return; }
+    d.ord.forEach(o => { if (r(o) !== 'ratt') fel(`${var_}: ORDSVAR – "${o}" rättas inte som rätt`); });
+    const stor = '  ' + d.ord[d.ord.length - 1].toUpperCase().replace(/ /g, '   ') + ' ';
+    if (r(stor) !== 'ratt') fel(`${var_}: ORDSVAR – versaler och extra mellanslag ("${stor}") godtas inte`);
+    if (r('') !== 'tom') fel(`${var_}: ORDSVAR – ett tomt svar är inte obesvarat`);
+    // talsorten för siffrans plats: "Vilket värde har siffran 4?" och talet 7 438 → 4 hundratal
+    const sm = /siffran (\d)/.exec(u.rubrik || ''), tal = String(d.fraga).replace(/[  ]/g, '');
+    const i = sm ? tal.indexOf(sm[1]) : -1;
+    if (i < 0 || tal.indexOf(sm[1], i + 1) >= 0) { fel(`${var_}: ORDSVAR – grinden hittar inte en ensam siffra ${sm && sm[1]} i ${d.fraga}`); return; }
+    const komma = tal.indexOf(','), exp = (komma < 0 ? tal.length : komma) - i - (komma < 0 || i < komma ? 1 : 0);
+    const ratt = sm[1] + ' ' + TALSORT[exp];
+    if (!d.ord.includes(ratt) || !d.ord.includes(ORDTAL[sm[1]] + ' ' + TALSORT[exp])) fel(`${var_}: ORDSVAR – siffran ${sm[1]} i ${d.fraga} är ${ratt}, facit säger ${d.ord.join(' / ')}`);
+    else faktaKoll++;
+    const annan = sm[1] + ' ' + TALSORT[exp + 1];
+    if (r(annan) !== 'fel') fel(`${var_}: ORDSVAR – fel talsort "${annan}" godtas`);
+    const varde = komma2(Number(sm[1]) * 10 ** exp);
+    if (r(varde) !== 'fel') fel(`${var_}: ORDSVAR – värdet som tal (${varde}) godtas, fast uppgiften säger "Svara med ord"`);
+    return;
+  }
+  if (d.valfriOrdning) {
+    const f = d.valfriOrdning.map(x => komma2(x));
+    if (r(f) !== 'ratt') fel(`${var_}: VALFRI ORDNING – facit ${f.join(' ; ')} rättas inte som rätt`);
+    if (f.length > 1 && r(f.slice().reverse()) !== 'ratt') fel(`${var_}: VALFRI ORDNING – facit i omvänd ordning godtas inte`);
+    if (r(f.map(() => '')) !== 'tom' || r(undefined) !== 'tom') fel(`${var_}: VALFRI ORDNING – tomma rutor är inte obesvarade`);
+    const dubbel = f.slice(); dubbel[dubbel.length - 1] = f[0];
+    if (f.length > 1 && r(dubbel) !== 'fel') fel(`${var_}: VALFRI ORDNING – samma tal två gånger (${dubbel.join(' ; ')}) godtas`);
+    const ettFel = f.slice(); ettFel[ettFel.length - 1] = komma2(d.valfriOrdning[f.length - 1] + 1);
+    if (r(ettFel) !== 'fel') fel(`${var_}: VALFRI ORDNING – ett fel tal godtas`);
+    if (f.length > 1 && r(f.slice(0, -1).concat([''])) !== 'fel') fel(`${var_}: VALFRI ORDNING – en tom ruta bland ifyllda godtas`);
+    // "de tre första primtalen": grinden räknar dem
+    const m = /(\S+) första primtalen/.exec(d.fraga || '');
+    if (m) { const n = d.valfriOrdning.length, pr = []; for (let k = 2; pr.length < n; k++) if (PM.isPrime(k)) pr.push(k);
+      if (pr.join() !== d.valfriOrdning.slice().sort((a, b) => a - b).join()) fel(`${var_}: VALFRI ORDNING – de ${n} första primtalen är ${pr.join(', ')}, facit säger ${d.valfriOrdning.join(', ')}`); else faktaKoll++; }
+    return;
+  }
+  if (d.markera) {
+    const ratt = d.ratt.map(String), alla = d.markera.map(String);
+    if (!ratt.length || ratt.some(x => !alla.includes(x))) { fel(`${var_}: MARKERA – facit ${ratt.join(', ')} står inte bland talen`); return; }
+    if (r(ratt) !== 'ratt' || r(ratt.slice().reverse()) !== 'ratt') fel(`${var_}: MARKERA – facit ${ratt.join(', ')} rättas inte som rätt`);
+    if (r([]) !== 'tom' || r(undefined) !== 'tom') fel(`${var_}: MARKERA – inget markerat är inte obesvarat`);
+    const extra = alla.find(x => !ratt.includes(x));
+    if (extra && r(ratt.concat([extra])) !== 'fel') fel(`${var_}: MARKERA – facit och ett tal till (${extra}) godtas`);
+    if (ratt.length > 1 && r(ratt.slice(0, -1)) !== 'fel') fel(`${var_}: MARKERA – ett rätt tal saknas och godtas ändå`);
+    if (r(alla) !== 'fel') fel(`${var_}: MARKERA – alla tal markerade godtas`);
+    if (/primtal/i.test(d.fraga || '')) { const pr = d.markera.filter(x => PM.isPrime(x)).map(String);
+      if (pr.join() !== ratt.slice().sort((a, b) => a - b).join()) fel(`${var_}: MARKERA – primtalen bland talen är ${pr.join(', ')}, facit säger ${ratt.join(', ')}`); else faktaKoll++; }
+    return;
+  }
+}
+const komma2 = x => String(Math.round(x * 1e9) / 1e9).replace('.', ',');
 function algebraDel(p, u, d, var_) {
   const r = (s) => R.rattaDel(d, s);
   if (r('') !== 'tom' || r(undefined) !== 'tom') fel(`${var_}: ALGEBRA – ett tomt svar är inte obesvarat`);
@@ -229,6 +287,7 @@ for (const p of prov) {
           if (!md || mu !== md) fel(`${var_}: DELENS LÖV – ${d.lov} står inte i uppgiftens moment`); }
       }
       if (d.uttryck || d.forenkla || d.rader) { algebraDel(p, u, d, var_); continue; }
+      if (d.ord || d.valfriOrdning || d.markera) { v2Del(p, u, d, var_); continue; }
       if (d.luckor || d.ordning) {
         const lista = d.ordning && Array.isArray(d.visa) ? d.visa.slice() : (d.luckor || d.ordning).map(x => komma(x));
         if (R.rattaDel(d, lista) !== 'ratt') fel(`${var_}: FACIT – luckorna ${lista.join(' ; ')} rättas inte som rätt`);

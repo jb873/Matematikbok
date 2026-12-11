@@ -28,6 +28,13 @@
      { typ: 'faktortrad', tal }        faktorträdet (js/repprov/faktortrad.js)
      { fraga: '… ☐ …', luckor: [a, …] } en ruta i stället för varje ☐; alla luckor rätt = delen rätt (talen, utan kedja)
      { ordning: [a, …] }               lika många rutor som tal: talen i den ordningen (storleksordning)
+     { fraga, valfriOrdning: [a, …] }  lika många rutor som tal, i valfri ordning ("de tre första primtalen"; Joachim
+                                       2026-12-11, bok 1 v2): rätt när rutorna har exakt facits tal
+     { fraga, ord: ['4 hundratal', 'fyra hundratal'] }   ORDSVAR (Joachim 2026-12-11): bladens textruta med bokstäver,
+                                       rättad med bladens jamforFritext mot de godtagna svaren (versaler och mellanslag
+                                       spelar ingen roll); visa: facit som det står
+     { fraga, markera: [tal, …], ratt: [tal, …] }   MARKERA (Joachim 2026-12-11): bladens "välj ur ruta" (valruta med
+                                       flera rätta, k1 d4 v2): eleven trycker på talen, rätt är exakt de markerade i facit
      { …, mellanled: true }            "Skriv mellanleden": svaret är en kedja där något led före slutsvaret har fler
                                        räknetecken än frågan (47 + 38 = 40 + 30 + 7 + 8 = 70 + 15 = 85). Bara 85, eller
                                        47 + 38 = 85, är fel. led: innehållsfilens facitkedja, som grinden rättar.
@@ -108,7 +115,7 @@ function lovAv(u, d){ return (d && d.lov) || u.lov; }
 // Uppgiftens löv i den ordning de först står (en uppgift med löv per del har flera)
 function uppgiftLov(u){ var ut = []; (u.delar || []).forEach(function(d){ var l = lovAv(u, d); if(ut.indexOf(l) < 0) ut.push(l); }); if(!ut.length) ut.push(u.lov); return ut; }
 // Antalet rutor i en del (luckor och ordning har flera; faktorträdet räknas som en)
-function antalRutor(d){ return d.luckor ? d.luckor.length : d.ordning ? d.ordning.length : 1; }
+function antalRutor(d){ return d.luckor ? d.luckor.length : d.ordning ? d.ordning.length : d.valfriOrdning ? d.valfriOrdning.length : 1; }
 function uppgiftPoang(u){ return (u.delar || []).reduce(function(s, d){ return s + delPoang(d); }, 0); }
 
 // Uppgiftens moment: med def.moment gruppens namn (nyckeln), annars uppgiftens löv
@@ -310,6 +317,34 @@ function rattaRutor(facit, svar, d){
   return 'ratt';
 }
 
+/* VALFRI ORDNING, ORDSVAR OCH MARKERA (Joachim 2026-12-11, Terminsprov Taluppfattning bok 1 v2: "kopplas med befintliga
+   komponenter"). Rutorna i valfri ordning: varje facittal i exakt en ruta. Ordsvaret: bladens jamforFritext (blad-karna-b.js,
+   gemener, utan mellanslag) mot de godtagna svaren. Markera: bladens valruta med flera rätta, rätt när de markerade talen
+   är exakt facits. */
+function rattaValfri(facit, svar, d){
+  var lista = Array.isArray(svar) ? svar : [];
+  if(!lista.some(function(v){ return v != null && String(v).trim() !== ''; })) return 'tom';
+  if(lista.length !== facit.length) return 'fel';
+  var kvar = facit.slice();
+  for(var i = 0; i < lista.length; i++){
+    var t = lasSlut(lista[i], d && d.brak);
+    var j = t ? kvar.findIndex(function(f){ return lika(t.varde, f); }) : -1;
+    if(j < 0) return 'fel';
+    kvar.splice(j, 1);
+  }
+  return 'ratt';
+}
+function rattaOrd(d, svar){
+  if(svar == null || Array.isArray(svar) || String(svar).trim() === '') return Array.isArray(svar) ? 'fel' : 'tom';
+  return window.jamforFritext && window.jamforFritext(String(svar), d.ord) ? 'ratt' : 'fel';
+}
+function rattaMarkera(d, svar){
+  var lista = Array.isArray(svar) ? svar.map(String) : [];
+  if(!lista.length) return 'tom';
+  var ratt = d.ratt.map(String);
+  return lista.length === ratt.length && ratt.every(function(r){ return lista.indexOf(r) >= 0; }) ? 'ratt' : 'fel';
+}
+
 /* ALGEBRA I RUTAN (Joachim 2026-12-11, order Terminsprov Algebra: "ingen ny komponent, koppla det som redan finns").
    Rättarna är plattformens egna; här kopplas de in, ingen av dem ändras:
      { …, uttryck: true }      UTTRYCK SOM SVAR: bladens rättning av data-uttryck (blad-karna-b.js: jamforUttryck,
@@ -406,6 +441,9 @@ function rattaRader(d, svar){
 function rattaDel(d, svar){
   if(d.typ === 'faktortrad') return window.Faktortrad ? window.Faktortrad.ratta(d.tal, svar) : 'tom';
   if(d.rader) return rattaRader(d, svar);
+  if(d.ord) return rattaOrd(d, svar);
+  if(d.markera) return rattaMarkera(d, svar);
+  if(d.valfriOrdning) return rattaValfri(d.valfriOrdning, svar, d);
   if(d.luckor) return rattaRutor(d.luckor, svar, d);
   if(d.ordning) return rattaRutor(d.ordning, svar, d);
   if(svar == null || Array.isArray(svar) || String(svar).trim() === '') return Array.isArray(svar) ? 'fel' : 'tom';
@@ -444,7 +482,7 @@ function formBesked(d, svar){
     var g = gradeForenkla(d, svar);
     return g.status === 'form' && g.besked ? g.besked : null;
   }
-  if(!d || !d.form || !FORMER[d.form] || d.luckor || d.ordning || rattaDel(d, svar) !== 'fel') return null;
+  if(!d || !d.form || !FORMER[d.form] || d.luckor || d.ordning || d.valfriOrdning || d.markera || d.ord || rattaDel(d, svar) !== 'fel') return null;
   var utan = {}; for(var k in d) utan[k] = d[k]; utan.form = null;
   if(rattaDel(utan, svar) !== 'ratt') return null;
   return d.form === 'tal' ? 'Skriv svaret som ett tal' : 'Skriv svaret i ' + d.form;

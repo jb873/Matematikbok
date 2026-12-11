@@ -60,6 +60,9 @@ function probe(lage){
     // ekvationen, som står i rutnätet)
     if(d.rader) return d.ekvation ? d.led.slice(1) : d.led;
     if(d.uttryck || d.forenkla) return String(d.svar);
+    // BOK 1 v2 (2026-12-11): markera = de rätta talen, valfri ordning = facits tal; ordsvaret står i visa
+    if(d.markera) return d.ratt.map(String);
+    if(d.valfriOrdning) return d.valfriOrdning.map(function(x){ return komma(x); });
     // visa: facit som innehållsfilen skriver det (bråkprovet: 3 2/5, 29/9; ordningens bråk), nattorder del 5
     if(d.ordning && Array.isArray(d.visa)) return d.visa.slice();
     if(d.luckor || d.ordning) return (d.luckor || d.ordning).map(function(x){ return komma(x); });
@@ -74,6 +77,9 @@ function probe(lage){
     if(d.rader){ var fr = facit(d).map(function(r){ return r.slice(); }), sr = fr[fr.length - 1];
       if(sr[1]) sr[1] = komma([].concat(d.svar)[0] + 7); else sr[0] = komma([].concat(d.svar)[0] + 7); return fr; }
     if(d.uttryck || d.forenkla) return String(d.svar).replace(/[0-9]+/, function(x){ return String(Number(x) + 7); });
+    if(d.markera) return d.markera.map(String).filter(function(x){ return d.ratt.map(String).indexOf(x) < 0; }).slice(0, 1);
+    if(d.valfriOrdning){ var vl = facit(d); vl[0] = komma(d.valfriOrdning[0] + 7); return vl; }
+    if(d.ord) return String(d.visa).replace(/^[0-9]+/, function(x){ return String(Number(x) + 1); });
     if(d.luckor || d.ordning){ var l = facit(d); l[0] = komma((d.luckor || d.ordning)[0] + 7); return l; }
     if(d.mellanled || d.metodled) return komma([].concat(d.svar)[0] + 7);
     if(d.intervall) return komma(d.intervall[1] + 7);   // utanför intervallet (mitten + 7 kan ligga inom)
@@ -118,12 +124,14 @@ function probe(lage){
     b.click(); await vanta(20); return null;
   }
 
+  // Direktläget (Terminsprovet, 2026-12-11): boken är startad när den öppnas, och startuppslaget har ingen knapp
   var bok = await tills(function(){ return window.RepprovBok && RepprovBok.prov && document.body.classList.contains('bok-oppen')
-    && document.querySelector('.scen > .uppslag .rp-knapp'); }, 20000);
+    && (document.querySelector('.scen > .uppslag .rp-knapp') || Repprov.las(RepprovBok.prov.id).pagaende); }, 20000);
   if(!bok){ ut.fel.push('boken öppnas inte, eller Starta testet syns inte'); return ut; }
   var def = RepprovBok.prov;
   ut.namnare = Repprov.maxPoang(def);
-  document.querySelector('.scen > .uppslag .rp-knapp').click();
+  ut.direkt = !!Repprov.las(def.id).pagaende;
+  if(!ut.direkt) document.querySelector('.scen > .uppslag .rp-knapp').click();
   if(!(await tills(function(){ return Repprov.las(def.id).pagaende; }, 3000))){ ut.fel.push('Starta testet startar inget prov'); return ut; }
 
   var enheter = 0, dolda = 0, felfyllda = 0, fore = {}, raderPer = {};
@@ -146,7 +154,7 @@ function probe(lage){
       var rad = raderPer[u.nr];
       if(!rad){ rad = raderPer[u.nr] = { nr: u.nr, delar: u.delar.length, synliga: 0, dolda: 0 }; ut.uppgifter.push(rad); }
       if(!delEl){ ut.fel.push('uppgift ' + u.nr + d.bokstav + ': delen syns inte'); continue; }
-      var rutor = [].slice.call(delEl.querySelectorAll('input.rp-in, .ft, .rp-rader'));
+      var rutor = [].slice.call(delEl.querySelectorAll('input.rp-in, .ft, .rp-rader, .rp-markera'));
       rutor.forEach(function(r){ var s = synlig(r) && !(r.disabled); if(s) rad.synliga++; else rad.dolda++; });
       var vantat = d.typ === 'faktortrad' ? 1 : Repprov.antalRutor(d);
       if(rutor.length !== vantat){ ut.fel.push('uppgift ' + u.nr + d.bokstav + ': ' + rutor.length + ' rutor, väntat ' + vantat); continue; }
@@ -161,6 +169,7 @@ function probe(lage){
         var v = fel ? felSvar(d) : facit(d);
         if(v == null){ ut.fel.push('uppgift ' + u.nr + d.bokstav + ': inget facit'); continue; }
         if(d.rader) await fyllRader(rutor[0], v);
+        else if(d.markera) [].forEach.call(rutor[0].querySelectorAll('.valruta-btn'), function(b){ if(v.indexOf(b.getAttribute('data-val')) >= 0) b.click(); });
         else { var lista = Array.isArray(v) ? v : [v];
           rutor.forEach(function(r, j){ fokus(r); skriv(r, lista[j]); }); }
       }
@@ -170,9 +179,16 @@ function probe(lage){
   ut.uppgifter.forEach(function(r){ enheter += r.synliga; dolda += r.dolda; });
   ut.enheter = enheter; ut.dolda = dolda; ut.felfyllda = felfyllda;
 
+  // Direktläget (Terminsprovet, 2026-12-11): "Avsluta och rätta" sist i boken; annars rälens "Avsluta provet"
   var avs = document.querySelector('.rp-avsluta-rail');
   if(!avs || avs.hidden){ ut.fel.push('Avsluta provet syns inte medan provet pågår'); return ut; }
-  avs.click(); await vanta(50);
+  if(ut.direkt){
+    RepprovBok.gaTillPost('rp-res-v');
+    var sist = await tills(function(){ var e = document.querySelector('.scen > .uppslag .rp-avsluta-sist'); return e && synlig(e) ? e : null; }, 4000);
+    if(!sist){ ut.fel.push('Avsluta och rätta står inte sist i boken'); return ut; }
+    sist.click();
+  } else avs.click();
+  await vanta(50);
   var dlg = document.querySelector('.rp-dialog-bakgrund');
   if(!dlg || dlg.hidden){ ut.fel.push('Avsluta provet öppnar ingen bekräftelse'); return ut; }
   dlg.querySelector('.rp-dialog-ja').click();
@@ -196,9 +212,9 @@ function probe(lage){
       if(!(await visaPost(pj))){ ut.fel.push('uppgift ' + pj.nr + ' syns inte efter avslut'); continue; }
       var delar = pj.nycklar.map(function(n){ return document.querySelector('.scen > .uppslag .rp-del[data-nyckel="' + n + '"]'); }).filter(Boolean);
       efter[pj.nr] = (efter[pj.nr] || '') + delar.map(function(e){ return e.textContent; }).join('');
-      [].concat.apply([], delar.map(function(e){ return [].slice.call(e.querySelectorAll('input.rp-in, .ft, .rp-rader')); })).forEach(function(r){
+      [].concat.apply([], delar.map(function(e){ return [].slice.call(e.querySelectorAll('input.rp-in, .ft, .rp-rader, .rp-markera')); })).forEach(function(r){
         ut.rutor++;
-        var tom = r.tagName === 'INPUT' ? !r.value : r.classList.contains('rp-rader') ? ![].some.call(r.querySelectorAll('input'), function(i){ return i.value; }) : !r.querySelector('.ft-in');
+        var tom = r.tagName === 'INPUT' ? !r.value : r.classList.contains('rp-markera') ? !r.querySelector('.is-vald') : r.classList.contains('rp-rader') ? ![].some.call(r.querySelectorAll('input'), function(i){ return i.value; }) : !r.querySelector('.ft-in');
         if(!tom) return;
         ut.tomma++;
         var m = [r].concat([].slice.call(r.querySelectorAll('*'))).some(function(x){ return MARK.test(String(x.className && x.className.baseVal != null ? x.className.baseVal : x.className)); })
@@ -222,9 +238,9 @@ function omslut(probeUttryck){
     + '  function vanta(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }\n'
     + '  async function tills(f, tak){ var t0 = Date.now(); while(Date.now() - t0 < (tak || 8000)){ var v = f(); if(v) return v; await vanta(50); } return null; }\n'
     + '  var en = function(){ return ' + probeUttryck + '; };\n'
-    + '  var ok = await tills(function(){ return window.RepprovBok && RepprovBok.prov && document.body.classList.contains("bok-oppen") && document.querySelector(".scen > .uppslag .rp-knapp"); }, 20000);\n'
+    + '  var ok = await tills(function(){ return window.RepprovBok && RepprovBok.prov && document.body.classList.contains("bok-oppen") && (document.querySelector(".scen > .uppslag .rp-knapp") || Repprov.las(RepprovBok.prov.id).pagaende); }, 20000);\n'
     + '  if(!ok) return { onerr: ["repprov: boken öppnas inte, eller Starta testet syns inte"] };\n'
-    + '  document.querySelector(".scen > .uppslag .rp-knapp").click();\n'
+    + '  if(!Repprov.las(RepprovBok.prov.id).pagaende) document.querySelector(".scen > .uppslag .rp-knapp").click();\n'
     + '  await tills(function(){ return Repprov.las(RepprovBok.prov.id).pagaende; }, 3000);\n'
     + '  var hop = null, sett = {};\n'
     + '  var upg = RepprovBok.poster();\n'

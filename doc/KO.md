@@ -365,11 +365,46 @@ punkterna står vid punkterna nedan.
 - [ ] **ÖPPEN PUNKT: elevtexterna.** Elevtext-låset har 3072 nya mallar (Taluppfattning och Bråk, rubriker, frågor,
   "Svara i … form.", "Skriv svaret i …"). De väntar på "Godkänn elevtexterna". 2026-12-11: 3073, med terminsprovets
   starttext (N20). 2026-12-11, efter Algebra: 3271 nya och 268 borttagna (`verktyg/grindlogg/alg-elevtext-9a2e40e.txt`),
-  med algebraböckernas rubriker, uppgifter och facit och radrutornas "+ Ny rad" och "rad i lösningen" (A14).
+  med algebraböckernas rubriker, uppgifter och facit och radrutornas "+ Ny rad" och "rad i lösningen" (A14). Efter bok 1 v2
+  (2026-12-11): 3275 nya och 268 borttagna (`verktyg/grindlogg/tp1-elevtext-d5885a8.txt`), med "Avsluta och rätta" och bok 1:s
+  nya texter (T5).
 - [ ] **ÖPPEN PUNKT (2026-12-11, inget beslut): yt-kontraktet är rött på K2 Byta form, bladet Bråk ↔ decimal** (8 ytor:
   AUTOSPACE, "3+4" blir inte "3 + 4" i bråkcellen `friv-t`). Felet fanns före nattens arbete (samma 8 på b4f4522 och på
   fa6bda7); det märktes när grinden kördes på sidan för N28. Inte ändrat: utanför ordern. Logg:
   `verktyg/grindlogg/morgon-yt-k2d2-fa6bda7.txt`.
+
+## Terminsprov, Joachims genomgång av Taluppfattning bok 1 (2026-12-11)
+
+Bok 1 ersatt med v2 (`doc/innehall/plugg-slutprov-taluppfattning-1-positionssystem.md` och `-B.md`), datan genererad
+om: uppgift 3 svar med ord, uppgift 14 a–d (de tre första primtalen, markera primtalen, de gamla a och b som c och d),
+uppgift 16 ny mening.
+
+- [x] **Rätta-knappen och faktorträdet: orsaken var att boken inte var startad.** Före "Starta testet" är rutor och träd
+  låsta och rälens "Avsluta provet" dold; efter start fungerade båda, också i provet Taluppfattning, som inte heller
+  hade någon knapp sist. **Joachim 2026-12-11 (fråga i terminalen): "Öppen direkt + knapp sist".** Terminsprovets
+  böcker startas när de öppnas (`direkt: true` i `ak7/terminsprov/bok.html`), och resultatsidan har "Avsluta och
+  rätta" under ett pågående försök. Repetitionsprovet är oförändrat. Faktorträdet är repetitionsprovets
+  (`faktortrad.js`), oförändrat, med reglerna där.
+- [ ] **T1. En gjord bok startas inte om när den öppnas:** den visar sitt resultat och de låsta svaren, och
+  startuppslagets "Starta testet" gör den igen (som förut). Skäl: annars försvinner resultatet när eleven öppnar boken
+  för att titta på det. Backa: villkoret `!st0.senaste` i `oppna` (`repprov-bok.js`).
+- [ ] **T2. Ordsvaret godtas också utan mellanslag** ("4hundratal"), eftersom bladens `jamforFritext` tar bort alla
+  mellanslag. Värdet som tal (400) är fel ("Svara med ord"). Knappsatsen står kvar vid rutan; ordet skrivs med
+  tangentbordet (rutan har inputmode text, så surfplattans tangentbord öppnas). Backa: `rattaOrd` i kärnan.
+- [ ] **T3. Markera: valrutans stil står som en kopia i `repprov.css`** (`.repprov-sida .rp-markera .valruta-btn`), eftersom
+  provets sida inte laddar bladens stilfiler (de har globala regler för `.ovn-in` och `.brak`). Klassnamnen och
+  beteendet (ett tryck markerar, ett till tar bort) är bladens. Backa: reglerna i `repprov.css`.
+- [ ] **T4. Talföljder i frågan fick samma mellanrum** (Algebra bok 2 uppgift 2 och 3, A och B: "8   13   18   23   …"),
+  som samma fel som bok 1 uppgift 7. Texten efter följden ("Uttryck: 8n, 5n + 3, n + 5") står efter ett större
+  mellanrum. Backa: `foljdFraga` i `repprov-bok.js`.
+- [ ] **T5. Nya elevtexter:** "Avsluta och rätta", uppgift 14:s rubrik "Primtal." och deluppgifter, uppgift 3:s och 16:s
+  nya meningar och ordsvarens facit. De står i elevtextpunkten (ÖPPEN PUNKT: elevtexterna).
+
+**Genomgången av alla böcker** (15 böcker, A och B, 30 prov):
+- Knappen: alla 30 prov startas när de öppnas och har "Avsluta och rätta" sist (en ändring i `bok.html`).
+- Faktorträd: bara Taluppfattning bok 1 (uppgift 15, A och B, fyra träd var) har träd; de är öppna från start.
+- Talföljder: Taluppfattning bok 1 uppgift 7 och Algebra bok 2 uppgift 1 (rutor i följden), Algebra bok 2 uppgift 2
+  och 3 (följden i frågan), A och B. Inga andra böcker har talföljder; repetitionsprovet har inga.
 
 ## Terminsprov Algebra, fem böcker i A och B (order Joachim 2026-12-11)
 

@@ -39,7 +39,7 @@
     "js/data/repprov/ak7-tp-brak-2.js": "1c9f83c2",
     "js/data/repprov/ak7-tp-brak-3.js": "e2ab6aee",
     "js/data/repprov/ak7-tp-brak-4.js": "ac4ddf16",
-    "js/data/repprov/ak7-tp-tal-1.js": "1fdf459e",
+    "js/data/repprov/ak7-tp-tal-1.js": "731d53ac",
     "js/data/repprov/ak7-tp-tal-2.js": "9516ab03",
     "js/data/repprov/ak7-tp-tal-3.js": "0ece483e",
     "js/data/repprov/ak7-tp-tal-4.js": "b223ab7d",
@@ -242,10 +242,10 @@
     "js/provbyggare/provbyggar-motor.css": "1b0699ab",
     "js/provbyggare/provbyggar-motor.js": "c8222971",
     "js/repprov/faktortrad.js": "7754ecf6",
-    "js/repprov/repprov-bok.js": "6c9a7265",
-    "js/repprov/repprov-karna.js": "ee92bce5",
+    "js/repprov/repprov-bok.js": "f8f12bd4",
+    "js/repprov/repprov-karna.js": "c952e171",
     "js/repprov/repprov-samling.js": "9f3e3ab4",
-    "js/repprov/repprov.css": "4d42b569",
+    "js/repprov/repprov.css": "ba397f6a",
     "stil.css": "684accc0"
   };
   var s = document.currentScript, rot = s && s.src ? s.src.replace(/js\/versionsmarken\.js(?:[?#].*)?$/, '') : '';

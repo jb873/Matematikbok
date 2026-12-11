@@ -1,6 +1,6 @@
 <!--
 KÄLLA: taluppfattningschatten 2026-12-10, plugg-slutprov-taluppfattning-1-positionssystem-B.md (variant B). Facit kontrollräknat av ramverkschatten 2026-12-10: varje svar, varje led i facits kedjor (mellanled och metodled), luckor, avrundningar och överslagsintervall. Fel: inga.
-ÄNDRINGAR (ramverkschatten): inga.
+ÄNDRINGAR (ramverkschatten, efter Joachims genomgång 2026-12-11): uppgift 3 svar med ord; uppgift 14 får två nya, enklare deluppgifter först (a de tre första primtalen, b markera primtalen) och de gamla blir c och d; uppgift 16 ny mening. Facit omräknat.
 PLACERING: doc/innehall/plugg-slutprov-taluppfattning-1-positionssystem-B.md
 -->
 
@@ -78,7 +78,7 @@ b) Skriv det minsta jämna talet.   ____
 
 ### Siffrans värde och utvecklad form
 
-**3** Vilket värde har siffran 7? Svara med ett tal. [LL 1048, LL D1:2-2, II D4, OO G57, HH KD1] ‹position:begrepp›
+**3** Vilket värde har siffran 7? Svara med ord, till exempel 7 tiotal. [LL 1048, LL D1:2-2, II D4, OO G57, HH KD1] ‹position:begrepp›
 
 a) 3 715   ____
 
@@ -164,11 +164,15 @@ c) det minsta tal du ska lägga till 358 för att summan ska bli delbar med 9   
 
 ### Primtal och primtalsfaktorisering
 
-**14** Skriv talet. [LL 2220, LL 2221, JJ KT9] ‹primtal:begrepp›
+**14** Primtal. [LL 2220, LL 2221, JJ KT9] ‹primtal:begrepp›
 
-a) det enda primtalet mellan 80 och 88   ____
+a) Vilka är de tre första primtalen?   ____   ____   ____
 
-b) det största primtalet som är mindre än 50   ____
+b) Markera primtalen. Tryck på talen.   30   31   32   33   34   35   36   37   38   39   40
+
+c) Skriv talet: det enda primtalet mellan 80 och 88   ____
+
+d) Skriv talet: det största primtalet som är mindre än 50   ____
 
 **15** Primtalsfaktorisera talen. Gör faktorträden. [GG A9, GG B9, KK TM44, KK A11, OO D6, LL 2227] ‹primtal:metod›
 
@@ -180,7 +184,7 @@ c) 66   (faktorträdet)
 
 d) 140   (faktorträdet)
 
-**16** Vilket tal har primtalsfaktoriseringen? [JJ BL58, JJ BL59] ‹primtal:baklanges›
+**16** Vilket tal är skrivet i primtalsfaktorer? [JJ BL58, JJ BL59] ‹primtal:baklanges›
 
 a) 2 · 3 · 5 · 11   ____
 
@@ -198,7 +202,7 @@ ____
 
 **2** a) 8503   b) 3058
 
-**3** a) 700   b) 0,07   c) 70 000   d) 0,0007
+**3** a) 7 hundratal   b) 7 hundradelar   c) 7 tiotusental   d) 7 tiotusendelar  (form: ord; godtas: siffran eller ordet "sju" före talsorten, t.ex. "7 hundratal" eller "sju hundratal")
 
 **4** a) 10 000   b) 100
 
@@ -220,7 +224,7 @@ ____
 
 **13** a) 126   b) 96   c) 2
 
-**14** a) 83   b) 47
+**14** a) 2, 3, 5   b) 31, 37 (markerade; inga andra)   c) 83   d) 47
 
 **15** a) 2 · 2 · 2 · 3 · 3   b) 3 · 5 · 5   c) 2 · 3 · 11   d) 2 · 2 · 5 · 7
 

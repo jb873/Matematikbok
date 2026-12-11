@@ -6,7 +6,7 @@
 <title>Matematik · Terminsprov</title>
 <link rel="stylesheet" href="../../js/bok/bok.css?v=2cb365a4">
 <link rel="stylesheet" href="../../js/motor/keypad.css?v=854b92c9">
-<link rel="stylesheet" href="../../js/repprov/repprov.css?v=4d42b569">
+<link rel="stylesheet" href="../../js/repprov/repprov.css?v=ba397f6a">
 </head>
 <body>
 <!-- TERMINSPROVETS BOK (Joachim 2026-12-10, nattorder del 3): en bok i Terminsprovet är ett repetitionsprov i
@@ -29,9 +29,9 @@
 <script src="../../js/motor/ekvationer-balans/ekv-rattare.js?v=21a6e192"></script>
 <script src="../../js/motor/ekvationer-balans/ekv-kedja.js?v=69b024cd"></script>
 <script src="../../js/motor/figur/svg-algebrafigur.js?v=138601d4"></script>
-<script src="../../js/repprov/repprov-karna.js?v=ee92bce5"></script>
+<script src="../../js/repprov/repprov-karna.js?v=c952e171"></script>
 <script src="../../js/repprov/faktortrad.js?v=7754ecf6"></script>
-<script src="../../js/data/repprov/ak7-tp-tal-1.js?v=1fdf459e"></script>
+<script src="../../js/data/repprov/ak7-tp-tal-1.js?v=731d53ac"></script>
 <script src="../../js/data/repprov/ak7-tp-tal-2.js?v=9516ab03"></script>
 <script src="../../js/data/repprov/ak7-tp-tal-3.js?v=0ece483e"></script>
 <script src="../../js/data/repprov/ak7-tp-tal-4.js?v=b223ab7d"></script>
@@ -47,7 +47,7 @@
 <script src="../../js/data/repprov/ak7-tp-alg-4.js?v=bbcbb99d"></script>
 <script src="../../js/data/repprov/ak7-tp-alg-5.js?v=fd44af4f"></script>
 <script src="../../js/bok/bok.js?v=37630fea"></script>
-<script src="../../js/repprov/repprov-bok.js?v=6c9a7265"></script>
+<script src="../../js/repprov/repprov-bok.js?v=f8f12bd4"></script>
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
@@ -59,7 +59,8 @@
     return { b: v.toUpperCase(), aktiv: id === bok + '-' + v,
       href: 'bok.html?prov=' + bok + '-' + v + '&retur=' + encodeURIComponent(retur) };
   });
-  RepprovBok.oppna({ prov: id, tillbaka: retur, vaxel: vaxel, start: 'terminsprov' });
+  // direkt: boken startas när den öppnas, och "Avsluta och rätta" står sist i boken (Joachim 2026-12-11)
+  RepprovBok.oppna({ prov: id, tillbaka: retur, vaxel: vaxel, start: 'terminsprov', direkt: true });
 })();
 </script>
 <script src="../../js/elevfeedback.js?v=6ddfcedb" defer></script>

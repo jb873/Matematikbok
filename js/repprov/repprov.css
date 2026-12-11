@@ -261,3 +261,26 @@ button.ft-nod:disabled { cursor: default; }
 .repprov-sida .af-yta { fill: rgba(196, 154, 64, .16); }
 .repprov-sida .af-kant { stroke: var(--navy, #0f1e2e); stroke-width: 2; stroke-linejoin: round; }
 .repprov-sida .af-matt { font-family: 'Source Serif 4', Georgia, serif; font-size: 15px; font-style: italic; fill: var(--ink, #2b2620); }
+
+/* Taluppfattning bok 1 v2 (Joachim 2026-12-11). TALFÖLJDEN: varje tal har rutans marginal (.rp-lucktext .rp-in), så
+   att mellanrummet mellan talen är detsamma som mellan rutorna. */
+.rp-foljd-tal { display: inline-block; margin: 0 .15em; vertical-align: middle; font-feature-settings: 'tnum'; }
+/* ORDSVARET: textrutan med bokstäver är bredare (ett ord och talsorten) */
+.rp-in.rp-in-ord { width: 9.5em; text-align: left; }
+/* RUTOR I VALFRI ORDNING: frågan, sedan rutorna med ordningens mått */
+.rp-valfri-rutor { display: inline-flex; gap: .5em; flex-wrap: wrap; }
+.rp-valfri-rutor .rp-in { width: 3.4em; }
+/* MARKERA: bladens valruta (karna-b-grund.css och ak7-k1blad-kanon.css: .valruta-grid, .valruta-btn, .is-vald), samma
+   regler här för provets sida, som inte laddar bladens stil; knapparna i provets mått */
+.repprov-sida .rp-markera { display: flex; gap: .5em; flex-wrap: wrap; margin: .35em 0 0; flex-basis: 100%; }
+.repprov-sida .rp-markera .valruta-btn { font: inherit; font-weight: 600; min-width: 2.6em; padding: .25em .6em; cursor: pointer;
+  border: 2px solid var(--line, #e5e0d8); border-radius: 10px; background: #fff; color: var(--ink, #12110f);
+  transition: background .15s, border-color .15s, color .15s; font-feature-settings: 'tnum'; }
+.repprov-sida .rp-markera .valruta-btn:hover:not(:disabled) { border-color: var(--gold-lt, #c49a40); }
+.repprov-sida .rp-markera .valruta-btn.is-vald { background: var(--gold-lt, #c49a40); border-color: var(--gold-lt, #c49a40); color: #fff; }
+.repprov-sida .rp-markera .valruta-btn:disabled { cursor: default; }
+.repprov-sida:not(.rp-pagaende) .rp-markera .valruta-btn:not(.is-vald) { background: rgba(255, 255, 255, .55); }
+.rp-del-markera { flex-wrap: wrap; }
+/* Talföljden i frågan (Algebra bok 2): talen med rutornas mellanrum, texten efter följden efter ett större mellanrum */
+.rp-fraga-foljd .rp-foljd-tal:first-child { margin-left: 0; }
+.rp-foljd-rest { display: inline-block; margin-left: 1.2em; }

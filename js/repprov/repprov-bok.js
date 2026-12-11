@@ -17,6 +17,10 @@
    stycke (introEl) och provets bokstäver på knappsatsen (keypadBokstaver).
    Med start: 'terminsprov' (Joachim 2026-12-11, N20) står terminsprovets egen text på startuppslaget
    (TEXT.startTerminsprov) i stället för repetitionsprovets.
+   Med direkt: true (Terminsprovet, Joachim 2026-12-11) startas en bok som inte är gjord när den öppnas (rutor och
+   faktorträd öppna utan "Starta testet"), och resultatsidan har "Avsluta och rätta" under ett pågående försök.
+   TALUPPFATTNING BOK 1 v2 (Joachim 2026-12-11): ordsvaret (d.ord, textruta med bokstäver), markera (d.markera, bladens
+   valruta med flera rätta) och rutor i valfri ordning (d.valfriOrdning); talföljdens tal har rutornas mellanrum.
    Bok.niva('prov', RepprovBok.bokdata()). Se ak7/k3/repetition-taluppfattning/. */
 (function(){
 'use strict';
@@ -60,6 +64,7 @@ var TEXT = {
   rail:       { rubrik: 'Repetition' },
   railUppg:   { etikett: 'Uppgift {upg} av {n}' },
   avsluta:    { titel: 'Avsluta provet' },
+  avslutaSist: { titel: 'Avsluta och rätta' },      // sist i boken, i direktläget (Terminsprovet, Joachim 2026-12-11)
   dialog:     { rubrik: 'Är du klar med testet?', intro: 'När du avslutar rättas provet. Du kan inte ändra dina svar efteråt.' },
   nej:        { titel: 'Nej, fortsätt' },
   ja:         { titel: 'Ja, avsluta och rätta' },
@@ -236,12 +241,14 @@ function sattSvar(inp, v){
 // En svarsruta. Som bladens uttrycksrutor (AK8_UI): mellanrum kring räknetecken och =, och rutan växer med
 // innehållet (K-E), med sitt CSS-mått som golv. spara: delens svar (en sträng, eller en lista för flera rutor).
 function ruta(d, etikett, spara){
-  var inp = h('input', { type: 'text', class: 'rp-in', inputmode: 'decimal', autocomplete: 'off', disabled: true,
+  // ORDSVARET (Joachim 2026-12-11): bladens textruta med bokstäver (inputmode text, som bladens fragaText)
+  var inp = h('input', { type: 'text', class: 'rp-in' + (d.ord ? ' rp-in-ord' : ''), inputmode: d.ord ? 'text' : 'decimal',
+    autocomplete: 'off', autocapitalize: d.ord ? 'off' : null, spellcheck: d.ord ? 'false' : null, disabled: true,
     'aria-label': etikett, 'data-nyckel': d.nyckel });
   inp.addEventListener('input', function(){
     if(inp.__bygger) return;
     if(inp.__brakCell){ spara(); return; }
-    if(window.AK8_UI) AK8_UI.autoSpace(inp);
+    if(window.AK8_UI && !d.ord) AK8_UI.autoSpace(inp);
     vaxa(inp);
     spara();
   });
@@ -251,6 +258,17 @@ function ruta(d, etikett, spara){
 /* LUCKORNA (innehållsfilens ☐): texten med en ruta för varje ☐. Ett bråkstreck med en ruta på ena sidan står
    staplat som bladens bråk (K-H, "65 / ☐" och "☐ / 100"); mattextUt staplar bara tal. */
 function lucktext(s, ny){
+  // TALFÖLJDEN (Joachim 2026-12-11, "Ge talen samma mellanrum som rutorna har mellan sig"): en rad med bara tal och ☐
+  // (innehållsfilens "2,96   2,98   ☐   3,02   ☐") står med varje tal i ett eget fält med rutans marginal, så att
+  // mellanrummet mellan talen är detsamma som mellan rutorna.
+  if(/^\s*(?:☐|−?\d+(?:[  ]\d{3})*(?:,\d+)?)(?:\s{2,}(?:☐|−?\d+(?:[  ]\d{3})*(?:,\d+)?))+\s*$/.test(s)){
+    var f = [];
+    s.trim().split(/\s{2,}/).forEach(function(x, i){
+      if(i) f.push(document.createTextNode(' '));
+      f.push(x === '☐' ? ny() : h('span', { class: 'rp-foljd-tal', text: mattext(x) }));
+    });
+    return f;
+  }
   var DEL = '(☐|\\d+(?:[  ]\\d{3})*(?:,\\d+)?)';
   var re = new RegExp(DEL + '\\s*/\\s*' + DEL, 'g'), ut = [], sist = 0, m;
   var bit = function(t){ t.split('☐').forEach(function(x, i){ if(i) ut.push(ny()); if(x) ut.push(document.createTextNode(mattext(x))); }); };
@@ -279,6 +297,21 @@ function kvotFraga(d){
     h('span', { class: 'ovn-kbrak-botten', text: sida(m[2]) })));
 }
 
+/* TALFÖLJDEN I FRÅGAN (Joachim 2026-12-11, samma fel som bok 1 uppgift 7: "talen står för tätt"): en fråga som börjar
+   med en talföljd ("8   13   18   23   …        Uttryck: 8n,  5n + 3,  n + 5", Algebra bok 2) står med varje tal i ett eget
+   fält med rutornas mellanrum (.rp-foljd-tal); texten efter följden står efter ett större mellanrum. Annars null. */
+function foljdFraga(s){
+  var m = /^((?:−?\d+(?:,\d+)?\s{2,}){2,}−?\d+(?:,\d+)?)(\s{2,}…)?(?:\s{2,}(\S.*))?$/.exec(String(s || '').trim());
+  if(!m) return null;
+  var ut = [];
+  m[1].split(/\s{2,}/).concat(m[2] ? ['…'] : []).forEach(function(x, i){
+    if(i) ut.push(' ');
+    ut.push(h('span', { class: 'rp-foljd-tal', text: mattext(x) }));
+  });
+  if(m[3]) ut.push(' ', h('span', { class: 'rp-foljd-rest', text: mattext(m[3].replace(/\s{2,}/g, ' ')) }));
+  return h('span', { class: 'rp-fraga rp-fraga-foljd' }, ut);
+}
+
 function delEl(d, rutor){
   var bokstav = d.bokstav && h('span', { class: 'rp-bokstav', text: d.bokstav + ')' });
   if(d.typ === 'faktortrad'){
@@ -289,7 +322,36 @@ function delEl(d, rutor){
   }
   if(d.rader) return raderDel(d, rutor, bokstav);
   var etikett = (d.bokstav ? d.bokstav + ') ' : d.fraga && d.fraga.length < 12 ? d.fraga + ' ' : '') + 'svar';
-  // Flera rutor: en per ☐ (luckor), eller en per tal (ordning). Svaret sparas som en lista.
+  // MARKERA (Joachim 2026-12-11): bladens "välj ur ruta" (k1 d4 v2): valrutans knappar, ett tryck markerar talet och
+  // ett tryck till tar bort markeringen (valrutan med flera rätta, .valruta-btn.is-vald). Svaret: de markerade talen.
+  if(d.markera){
+    var knappar = d.markera.map(function(x){
+      var b = h('button', { type: 'button', class: 'valruta-btn', 'data-val': String(x), disabled: true, 'aria-pressed': 'false', text: mattext(String(x)) });
+      b.addEventListener('click', function(){
+        b.classList.toggle('is-vald'); b.setAttribute('aria-pressed', b.classList.contains('is-vald') ? 'true' : 'false');
+        Repprov.sparaSvar(def.id, d.nyckel, valda());
+      });
+      return b;
+    });
+    var valda = function(){ return knappar.filter(function(b){ return b.classList.contains('is-vald'); }).map(function(b){ return b.getAttribute('data-val'); }); };
+    rutor.push({ del: d, markera: {
+      satt: function(v){ var l = (Array.isArray(v) ? v : []).map(String); knappar.forEach(function(b){ var p = l.indexOf(b.getAttribute('data-val')) >= 0; b.classList.toggle('is-vald', p); b.setAttribute('aria-pressed', p ? 'true' : 'false'); }); },
+      lasa: function(l){ knappar.forEach(function(b){ b.disabled = l; }); } } });
+    return h('div', { class: 'rp-del rp-del-markera', 'data-nyckel': d.nyckel }, bokstav,
+      d.fraga && mt(h('span', { class: 'rp-fraga', text: mattext(d.fraga) })),
+      h('div', { class: 'valruta-grid rp-markera', role: 'group', 'aria-label': d.fraga || null }, knappar));
+  }
+  // Flera rutor: en per ☐ (luckor), en per tal (ordning), eller en per tal i valfri ordning (valfriOrdning: frågan
+  // före rutorna). Svaret sparas som en lista.
+  if(d.valfriOrdning){
+    var vinps = [];
+    var vspara = function(){ Repprov.sparaSvar(def.id, d.nyckel, vinps.map(rutansSvar)); };
+    d.valfriOrdning.forEach(function(){ vinps.push(ruta(d, etikett + ' ' + (vinps.length + 1), vspara)); });
+    rutor.push({ del: d, inps: vinps, lista: true });
+    return h('div', { class: 'rp-del rp-del-mening rp-del-valfri', 'data-nyckel': d.nyckel }, bokstav,
+      d.fraga && mt(h('span', { class: 'rp-fraga', text: mattext(d.fraga) })),
+      h('span', { class: 'rp-valfri-rutor' }, vinps));
+  }
   if(d.luckor || d.ordning){
     var inps = [];
     var spara = function(){ Repprov.sparaSvar(def.id, d.nyckel, inps.map(rutansSvar)); };
@@ -306,7 +368,7 @@ function delEl(d, rutor){
   // Ett uttryck står med = (eller tecken) före rutan; en mening ("Skriv ett tal mellan …") står med rutan efter
   var mening = d.likhet === false || /[.?:]\s*$/.test(d.fraga || '');
   return h('div', { class: 'rp-del' + (mening ? ' rp-del-mening' : ''), 'data-nyckel': d.nyckel }, bokstav,
-    d.fraga && mt(kvotFraga(d) || h('span', { class: 'rp-fraga', text: mattext(d.fraga) })),
+    d.fraga && mt(kvotFraga(d) || foljdFraga(d.fraga) || h('span', { class: 'rp-fraga', text: mattext(d.fraga) })),
     !mening && h('span', { class: 'rp-lika', text: d.tecken || '=' }),
     inp, d.enhet && h('span', { class: 'rp-enhet', text: d.enhet }), besked);
 }
@@ -415,7 +477,8 @@ function ritaStart(){
   if(st.sparrad){
     rad = h('p', { class: 'rp-sparr', html: fyll(TEXT.sparr.intro, { tid: Repprov.tidText(st.kanIgen) }) });
     knapp = h('button', { type: 'button', class: 'rp-knapp', onclick: function(){ gaTillPost('rp-res-v'); } }, TEXT.visaRes.titel);
-  } else {
+  } else if(!(cfg.direkt && st.pagaende)){
+    // DIREKTLÄGET: boken är redan startad, så startuppslaget har ingen knapp; efter avslut startar knappen ett nytt försök
     knapp = h('button', { type: 'button', class: 'rp-knapp', onclick: starta }, st.pagaende ? TEXT.fortsatt.titel : TEXT.starta.titel);
   }
   startEl.replaceChildren.apply(startEl, [
@@ -429,6 +492,16 @@ function ritaStart(){
 function ritaResultat(){
   var st = Repprov.status(def.id), f = st.senaste;
   var namn = Repprov.kortTitel(def);
+  // DIREKTLÄGET (Terminsprovet, Joachim 2026-12-11): under ett pågående försök står "Avsluta och rätta" sist i boken,
+  // under "Resultatet visas här …"; knappen öppnar samma bekräftelse som rälens "Avsluta provet"
+  if(cfg.direkt && st.pagaende){
+    resV.replaceChildren(h('p', { class: 'rp-overrad', text: fyll(TEXT.resultat.rubrik, { namn: namn }) }),
+      h('p', { class: 'rp-intro', text: TEXT.ingetRes.intro }),
+      h('div', { class: 'rp-start-fot' }, h('button', { type: 'button', class: 'rp-knapp rp-avsluta-sist', onclick: function(){ visaDialog(true); } },
+        TEXT.avslutaSist.titel)));
+    resH.replaceChildren();
+    return;
+  }
   if(!f){
     resV.replaceChildren(h('p', { class: 'rp-overrad', text: fyll(TEXT.resultat.rubrik, { namn: namn }) }),
       h('p', { class: 'rp-intro', text: TEXT.ingetRes.intro }));
@@ -479,6 +552,7 @@ function ritaRutor(){
         if(r.besked){ var b = !oppen && st.senaste ? Repprov.formBesked(r.del, v) : null; r.besked.textContent = b || ''; r.besked.hidden = !b; }
       }
       else if(r.rader){ r.rader.lasa(false); r.rader.satt(v); r.rader.lasa(!oppen); }
+      else if(r.markera){ r.markera.satt(v); r.markera.lasa(!oppen); }
       else { r.trad.satt(v || null); r.trad.lasa(!oppen); }
     });
   });
@@ -510,7 +584,7 @@ function gaTillPost(id){ gaTillSida(window.Bok && Bok.sidaFor(id)); }
 
 function starta(){
   if(!Repprov.starta(def.id)) { ritaStart(); return; }
-  ritaStart(); ritaRutor();
+  ritaStart(); ritaRutor(); ritaResultat();
   gaTillPost('rp-u' + def.uppgifter[0].nr);
   setTimeout(function(){
     var f = document.querySelector('.scen > .uppslag .rp-in:not([disabled]), .scen > .uppslag .rp-rader input:not([disabled])');
@@ -655,6 +729,10 @@ function oppna(c){
     overrad: def.overrad || 'Repetitionstest', smulor: ['Matematik'], flikar: false,
     nivaer: [{ id: 'prov', namn: 'Prov', ikon: '' }], standardniva: 'prov' });
   byggRam();
+  // DIREKTLÄGET (cfg.direkt, Terminsprovet, Joachim 2026-12-11: "Öppen direkt + knapp sist"): en bok som inte är gjord
+  // startas när den öppnas, så att rutor och faktorträd går att använda utan "Starta testet". En gjord bok visar sitt
+  // resultat som förut; startuppslagets "Starta testet" gör den igen. Utan direkt: som förut.
+  if(cfg.direkt){ var st0 = Repprov.status(def.id); if(!st0.pagaende && !st0.senaste && !st0.sparrad) Repprov.starta(def.id); }
   ritaStart(); ritaResultat();
   // Boken öppnas direkt (hubben syns inte); Stäng, Esc och bakåt leder tillbaka till kapitelsidan
   var oppnad = false;
