@@ -62,7 +62,9 @@ global.document = { addEventListener() {}, querySelector() { return null; }, get
 const las = f => require(path.join(ROT, f));
 ['js/data/k1-taxonomi.js', 'js/data/k2-taxonomi.js', 'js/data/k3-taxonomi.js', 'js/provbyggare/provbyggar-motor.js', 'js/repprov/repprov-karna.js', 'js/repprov/faktortrad.js',
   // ALGEBRA I RUTAN (2026-12-11): plattformens egna rättare, som provsidan laddar dem
-  'js/motor/alg-brak.js', 'js/motor/ekvationer-balans/ekv-parser.js', 'js/motor/ekvationer-balans/ekv-rattare.js'].forEach(las);
+  'js/motor/alg-brak.js', 'js/motor/ekvationer-balans/ekv-parser.js', 'js/motor/ekvationer-balans/ekv-rattare.js',
+  // STICKFIGUREN (A1, 2026-12-11): mönsterfamiljerna, som provsidan ritar dem
+  'js/motor/figur/svg-monster.js'].forEach(las);
 // bladens kärna är globala funktioner (ett klassiskt script): körs i det globala rummet, som på sidan
 require('vm').runInThisContext(fs.readFileSync(path.join(ROT, 'js/motor/blad/blad-karna-b.js'), 'utf8'), { filename: 'blad-karna-b.js' });
 const DATA = path.join(ROT, 'js/data/repprov');
@@ -80,6 +82,7 @@ if (sabba === 'metodled') prov.forEach(p => p.uppgifter.forEach(u => u.delar.for
 if (sabba === 'overslag') prov.forEach(p => p.uppgifter.forEach(u => u.delar.forEach(d => { delete d.overslag; })));
 if (sabba === 'ordning') { const d = prov.flatMap(p => p.uppgifter.flatMap(u => u.delar)).find(d => d.ordning); if (d) d.ordning = d.ordning.slice().reverse(); }
 if (sabba === 'lov') { prov[0].uppgifter[0].lov = 'finns:inte'; }
+if (sabba === 'stickor') { const u = prov.flatMap(p => p.uppgifter).find(u => u.figur && u.figur.typ === 'stickor'); if (u) u.figur.start += 1; }
 
 // --sabba facit: den första del vars fråga grinden kan räkna (tallinjens A, B, C står bara i bilden)
 if (sabba === 'facit') { const d = prov.flatMap(p => p.uppgifter.flatMap(u => u.delar)).find(d => d.svar != null && varde(d.fraga) != null); if (d) d.svar = d.svar + 1; }
@@ -651,6 +654,26 @@ if (RS.rader([{ prov: 'grind-tomt', fil: 'x' }]).length) fel('SAMLINGSSIDAN – 
 // DEN KORTA TIDEN: "sön 6 dec 14.32"
 if (R.tidKort(new Date(2026, 11, 6, 14, 32).getTime()) !== 'sön 6 dec 14.32') fel('TIDEN – ' + R.tidKort(new Date(2026, 11, 6, 14, 32).getTime()) + ' (väntat "sön 6 dec 14.32")');
 
+// STICKFIGUREN (A1, Joachim 2026-12-11): figur: { typ: 'stickor', familj, start, antal } ritas med SvgMonster.figur, figur k =
+// familjens steg start + k − 1. De ritade antalen (räknade ur stickorna) ska vara datans antal (innehållsfilens figurtext),
+// facit ska ge dem för n = 1, 2, 3, och facit får inte vara familjens eget uttryck (det som står i k3:s blad).
+let stickfigurer = 0;
+for (const p of prov) for (const u of p.uppgifter) {
+  const f = u.figur;
+  if (!f || f.typ !== 'stickor') continue;
+  stickfigurer++;
+  const fam = window.SvgMonster && window.SvgMonster.FAMILJER[f.familj];
+  if (!fam || fam.slag !== 'stickor') { fel(`STICKFIGUREN – ${p.id} uppgift ${u.nr}: ${f.familj} är ingen stickfamilj i svg-monster.js`); continue; }
+  const ritat = [1, 2, 3].map(k => window.SvgMonster.figur(f.familj, f.start + k - 1).antal);
+  if (JSON.stringify(ritat) !== JSON.stringify(f.antal)) fel(`STICKFIGUREN – ${p.id} uppgift ${u.nr}: ritade ${ritat.join(', ')} stickor, figurtexten säger ${f.antal.join(', ')}`);
+  const d = u.delar[0], vid = (e, k) => varde(String(e).replace(/(\d)\s*n/g, '$1*n').replace(/n/g, '(' + k + ')'));
+  if (u.delar.length !== 1 || !d.uttryck) { fel(`STICKFIGUREN – ${p.id} uppgift ${u.nr}: väntat en deluppgift med uttryck`); continue; }
+  [1, 2, 3].forEach((k, i) => { if (vid(d.svar, k) !== f.antal[i]) fel(`STICKFIGUREN – ${p.id} uppgift ${u.nr}: facit ${d.svar} ger ${vid(d.svar, k)} för n = ${k}, figuren har ${f.antal[i]}`); });
+  if (R.rattaDel(d, fam.uttryck) === 'ratt') fel(`STICKFIGUREN – ${p.id} uppgift ${u.nr}: familjens eget uttryck ${fam.uttryck} godtas`);
+  if (R.rattaDel(d, d.svar) !== 'ratt') fel(`STICKFIGUREN – ${p.id} uppgift ${u.nr}: facit ${d.svar} godtas inte`);
+}
+if (!stickfigurer) fel('STICKFIGUREN – ingen stickfigur i proven (Mönster uppgift 4, A och B)');
+
 // VERSIONSMÄRKNINGEN (Joachim 2026-12-05): provsidans script- och css-länkar bär ?v=<filens märke>, så att en vanlig
 // omladdning aldrig blandar ny HTML med gamla skript ur cachen. Märkena sätts av verktyg/versionsmarkera.js --skriv.
 { const VM = require('./versionsmarkera'); for (const f of VM.kontroll(VM.provsidor())) fel('VERSIONSMÄRKNINGEN – ' + f + ' (kör node verktyg/versionsmarkera.js --skriv)');
@@ -664,6 +687,6 @@ if (R.tidKort(new Date(2026, 11, 6, 14, 32).getTime()) !== 'sön 6 dec 14.32') f
 
 varningar.forEach(v => console.log('  varning: ' + v));
 brott.forEach(b => console.log('  ✗ ' + b));
-const rad = `${prov.filter(p => !/^grind-/.test(p.id)).length} prov, ${antalDelar} deluppgifter (${faktaKoll} räknade mot frågan), ${kort} kort, ${samlingsrader} rader på samlingssidan`;
+const rad = `${prov.filter(p => !/^grind-/.test(p.id)).length} prov, ${antalDelar} deluppgifter (${faktaKoll} räknade mot frågan), ${kort} kort, ${samlingsrader} rader på samlingssidan, ${stickfigurer} stickfigurer`;
 if (brott.length) { console.log(`✗ REPPROV-GRIND RÖD (${brott.length}) · ${rad}`); process.exit(1); }
 console.log(`✓ REPPROV-GRIND GRÖN · ${rad}`);

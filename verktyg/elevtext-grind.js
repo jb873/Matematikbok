@@ -191,6 +191,34 @@ if (process.argv.includes('--rapport')) {
   process.exit(0);
 }
 
+// ── KOPIORNA (A9, Joachim 2026-12-11): terminsprovets radbesked och radfärger är kopior ────────────────────────
+//   Provsidan kan inte ladda ekvationssidans ekvationer-balans.js (egen knappsats) eller ekv-kedja.css (globala regler för
+//   .sida), och ekvationer-balans.js får inte röras. Därför står fyra texter i repprov-bok.js (TEXT.rad*) och fyra färger i
+//   repprov.css (.rp-rader) som kopior. Här jämförs de med originalen: en skillnad är LARM och fäller grinden, oavsett
+//   registret. --sabba kopia-text / kopia-farg ändrar en kopia i minnet (aldrig på disk) och visar att larmet går.
+const KOPIOR = { text: [['radKlar', 'klar'], ['radFel', 'fel'], ['radPagang', 'pagang'], ['radForFa', 'forFa']],
+                 farg: ['--green', '--red', '--green-dk', '--red-dk'] };
+function kopiaLarm() {
+  const las = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), larm = [];
+  const sabba = process.argv.includes('--sabba') ? process.argv[process.argv.indexOf('--sabba') + 1] : null;
+  const block = (src, start) => { const i = src.indexOf(start); return i < 0 ? '' : src.slice(i, src.indexOf('};', i)); };
+  const textI = (blk, nyckel) => { const m = new RegExp('(?:^|[\\s,{])' + nyckel + '\\s*:\\s*\\{\\s*(?:titel|hint)\\s*:\\s*\'([^\']*)\'').exec(blk); return m ? m[1] : null; };
+  let prov = block(las('js/repprov/repprov-bok.js'), 'var TEXT = {');
+  const ekv = block(las('js/motor/ekvationer-balans/ekvationer-balans.js'), 'var EKV_TEXT = {');
+  if (sabba === 'kopia-text') prov = prov.replace('Löst!', 'Löst');
+  for (const [k, o] of KOPIOR.text) {
+    const a = textI(prov, k), b = textI(ekv, o);
+    if (a == null || b == null || a !== b) larm.push('TEXTEN repprov-bok.js TEXT.' + k + ' = ' + JSON.stringify(a) + ', ekvationer-balans.js EKV_TEXT.' + o + ' = ' + JSON.stringify(b));
+  }
+  const varI = (css, sel) => { const m = sel.exec(css), ut = {}; if (m) m[1].replace(/(--[\w-]+)\s*:\s*([^;]+);/g, (x, n, v) => { ut[n] = v.trim().toLowerCase(); }); return ut; };
+  let pcss = las('js/repprov/repprov.css');
+  if (sabba === 'kopia-farg') pcss = pcss.replace('--red: #b3261e', '--red: #b3261f');
+  const p = varI(pcss, /\.rp-rader\s*\{([^}]*--green[^}]*)\}/), e = varI(las('js/motor/ekvationer-balans/ekv-kedja.css'), /:root\s*\{([^}]*)\}/);
+  for (const v of KOPIOR.farg) if (!p[v] || p[v] !== e[v]) larm.push('FÄRGEN repprov.css .rp-rader ' + v + ' = ' + p[v] + ', ekv-kedja.css :root ' + v + ' = ' + e[v]);
+  return larm;
+}
+const kopior = kopiaLarm();
+
 let added = 0, removed = 0;
 const filer = [...new Set([...Object.keys(reg), ...Object.keys(nu)])].sort();
 for (const f of filer) {
@@ -205,7 +233,11 @@ for (const f of filer) {
 }
 
 console.log('\n────────────────────────────────────────');
-if (added === 0 && removed === 0) { console.log('Elevtext-låset: allt matchar registret. 0 drift.'); process.exit(0); }
+// KOPIORNA: larmet står först och fäller grinden för sig
+kopior.forEach(x => console.log('✗ KOPIA SKILJER SIG (A9): ' + x));
+if (kopior.length) console.log('Kopiorna i terminsprovet ska vara ordagranna (KONVENTIONER: ALGEBRA I FRIA RUTAN, EFTER AVSLUT).');
+else console.log('Kopiorna (A9): ' + KOPIOR.text.length + ' texter och ' + KOPIOR.farg.length + ' färger lika med ekvationssidans.');
+if (added === 0 && removed === 0) { console.log('Elevtext-låset: allt matchar registret. 0 drift.'); process.exit(kopior.length ? 1 : 0); }
 console.log('Elevtext-låset: ' + added + ' ny(a) mall(ar) utan godkännande, ' + removed + ' borttagna.');
 console.log('En NY mall = elevtext som lagts till/ändrats. Granska den — är den din, kör --uppdatera för att godkänna.');
 // KÄND BEGRÄNSNING (Väg 1, medvetet lämnad): ren borttagning fäller INTE grinden — bara tillägg gör det.
@@ -214,4 +246,4 @@ console.log('En NY mall = elevtext som lagts till/ändrats. Granska den — är 
 // text. Att göra raderingar fällande skulle kräva omgodkännande vid varje städning → tjatig spärr → förbi-
 // kopplad spärr, vilket är sämre än blindfläcken. GRÖNT betyder därför: ingen ny elevtext har tillkommit
 // utan godkännande — INTE att registret är teckenidentiskt med källan.
-process.exit(added > 0 ? 1 : 0);   // borttag ensamt (ren radering) fäller inte grinden; tillägg gör det
+process.exit(added > 0 || kopior.length ? 1 : 0);   // borttag ensamt (ren radering) fäller inte grinden; tillägg gör det

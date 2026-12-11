@@ -81,6 +81,7 @@ var TEXT = {
   rad:        { etikett: 'rad i lösningen' },
   // EFTER AVSLUT (A9, Joachim 2026-12-11): ekvationssidans besked under raderna, samma text som där (EKV_TEXT i
   // ekvationer-balans.js, som inte laddas här: den monterar en egen knappsats). Övriga besked: EkvRattare.beskedText.
+  figurNr:    { etikett: 'figur {n}' },              // stickfigurens bildtext, som bladens (SvgMonster.treForsta)
   radKlar:    { titel: '✓ Löst!' },                    // EKV_TEXT.klar
   radFel:     { hint: 'Någon rad har inte samma värde på båda sidor – den är rödmarkerad.' },   // EKV_TEXT.fel
   radPagang:  { hint: 'De ifyllda raderna stämmer. Fortsätt tills variabeln står ensam i vänsterledet.' },   // EKV_TEXT.pagang
@@ -456,6 +457,17 @@ function raderDel(d, rutor, bokstav){
 /* FIGUREN (algebran, 2026-12-11): innehållsfilens "(Figur: en triangel med sidorna …)" ritas med plattformens
    figur (js/motor/figur/svg-algebrafigur.js, SvgAlgebraFigur.sidtriangel), som på bladen. */
 function figur(f){
+  // A1 (Joachim 2026-12-11): stickfiguren (Mönster uppgift 4) ritas med en befintlig familj i svg-monster.js
+  // (SvgMonster.figur), figur 1 = familjens steg start, i bladens mönsterrad (.monster-rad, .monster-figur, "figur n",
+  // som SvgMonster.treForsta). Antalen räknas ur det ritade; grinden prövar dem mot datans antal och facit.
+  if(f.typ === 'stickor'){
+    var M = window.SvgMonster;
+    if(!M) return null;
+    var rad = '';
+    for(var n = 1; n <= 3; n++) rad += '<figure class="monster-figur">' + M.figur(f.familj, f.start + n - 1).svg
+      + '<figcaption>' + fyll(TEXT.figurNr.etikett, { n: n }) + '</figcaption></figure>';
+    return h('div', { class: 'rp-figur monster-rad', html: rad });
+  }
   var F = window.SvgAlgebraFigur;
   if(!F || !F[f.typ]) return null;
   return h('div', { class: 'rp-figur', html: F[f.typ]({ sidor: f.sidor }) });

@@ -38,9 +38,9 @@ Repprov.registrera({
         { fraga: '5   14   23   32   …', svar: '9n − 4', uttryck: true, likhet: false },
         { fraga: '9   17   25   33   …', svar: '8n + 1', uttryck: true, likhet: false },
         { fraga: '30   26   22   18   …', svar: '34 − 4n', uttryck: true, likhet: false } ] },
-    { nr: 4, lov: 'alg-monster-uttryck:kommunikation', moment: 'Skapa uttryck', rubrik: 'Skriv ett uttryck för antalet stickor i figur n.', intro: '(Figur: en figurserie av stickor. Figur 1 har 9 stickor, figur 2 har 16 stickor och figur 3 har 23 stickor.)',
+    { nr: 4, lov: 'alg-monster-uttryck:kommunikation', moment: 'Skapa uttryck', rubrik: 'Skriv ett uttryck för antalet stickor i figur n.', figur: { typ: 'stickor', familj: 'sexhorningar', start: 3, antal: [16, 21, 26] },
       delar: [
-        { fraga: '', svar: '7n + 2', uttryck: true, likhet: false } ] },
+        { fraga: '', svar: '5n + 11', uttryck: true, likhet: false } ] },
     { nr: 5, lov: 'alg-monster-rakna:rakna', moment: 'Räkna med uttryck', rubrik: 'Beräkna. Skriv mellanleden.',
       delar: [
         { fraga: 'Talföljden beskrivs av 6n − 5. Vilket är tal nummer 40?', svar: 235, visa: '235', insatt: { uttryck: '6n − 5', varden: { n: 40 } }, mellanled: true, led: '6 · 40 − 5 = 240 − 5 = 235', likhet: false },
@@ -82,9 +82,9 @@ Repprov.registrera({
         { fraga: '28   37   46   55   …', svar: '9n + 19', uttryck: true, likhet: false },
         { fraga: '1   5   9   13   …', svar: '4n − 3', uttryck: true, likhet: false },
         { fraga: '43   39   35   31   …', svar: '47 − 4n', uttryck: true, likhet: false } ] },
-    { nr: 4, lov: 'alg-monster-uttryck:kommunikation', moment: 'Skapa uttryck', rubrik: 'Skriv ett uttryck för antalet stickor i figur n.', intro: '(Figur: en figurserie av stickor. Figur 1 har 7 stickor, figur 2 har 13 stickor och figur 3 har 19 stickor.)',
+    { nr: 4, lov: 'alg-monster-uttryck:kommunikation', moment: 'Skapa uttryck', rubrik: 'Skriv ett uttryck för antalet stickor i figur n.', figur: { typ: 'stickor', familj: 'triangelremsa', start: 3, antal: [11, 15, 19] },
       delar: [
-        { fraga: '', svar: '6n + 1', uttryck: true, likhet: false } ] },
+        { fraga: '', svar: '4n + 7', uttryck: true, likhet: false } ] },
     { nr: 5, lov: 'alg-monster-rakna:rakna', moment: 'Räkna med uttryck', rubrik: 'Beräkna. Skriv mellanleden.',
       delar: [
         { fraga: 'Talföljden beskrivs av 7n − 6. Vilket är tal nummer 30?', svar: 204, visa: '204', insatt: { uttryck: '7n − 6', varden: { n: 30 } }, mellanled: true, led: '7 · 30 − 6 = 210 − 6 = 204', likhet: false },

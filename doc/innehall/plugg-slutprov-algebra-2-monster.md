@@ -69,7 +69,7 @@ c) 30   26   22   18   …   ____
 
 **4** Skriv ett uttryck för antalet stickor i figur n. [GG 2166c, 2167c, 2174c; HH 47a, 49a; II 11c; JJ 83c; KK 86d] ‹alg-monster-uttryck:kommunikation›
 
-(Figur: en figurserie av stickor. Figur 1 har 9 stickor, figur 2 har 16 stickor och figur 3 har 23 stickor.)   ____
+(Figur: en figurserie av stickor. Figur 1 har 16 stickor, figur 2 har 21 stickor och figur 3 har 26 stickor.)   ____
 
 ### Räkna med uttryck
 
@@ -101,7 +101,7 @@ ____ (rader)
 
 **3** a) 9n − 4  (form: uttryck; likvärdiga uttryck godtas)   b) 8n + 1  (form: uttryck; likvärdiga uttryck godtas)   c) 34 − 4n  (form: uttryck; likvärdiga uttryck godtas)
 
-**4** 7n + 2  (form: uttryck; likvärdiga uttryck godtas)
+**4** 5n + 11  (form: uttryck; likvärdiga uttryck godtas)
 
 **5** a) 6 · 40 − 5 = 240 − 5 = 235  (mellanled: true; mellanledsregeln, ett led med fler räknetecken än uppgiften; insättning: avskriften med talet insatt först)   b) 4 · 75 + 9 = 300 + 9 = 309  (mellanled: true; mellanledsregeln, ett led med fler räknetecken än uppgiften; insättning: avskriften med talet insatt först)
 

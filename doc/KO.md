@@ -368,7 +368,9 @@ punkterna står vid punkterna nedan.
   med algebraböckernas rubriker, uppgifter och facit och radrutornas "+ Ny rad" och "rad i lösningen" (A14). Efter bok 1 v2
   (2026-12-11): 3275 nya och 268 borttagna (`verktyg/grindlogg/tp1-elevtext-d5885a8.txt`), med "Avsluta och rätta" och bok 1:s
   nya texter (T5). Efter A9 (2026-12-11): 3279 nya och 268 borttagna (`verktyg/grindlogg/a129-elevtext-f3273ba.txt`), med
-  radernas fyra besked efter avslut (`TEXT.radKlar`, `radFel`, `radPagang`, `radForFa`; ekvationssidans texter, A9e).
+  radernas fyra besked efter avslut (`TEXT.radKlar`, `radFel`, `radPagang`, `radForFa`; ekvationssidans texter, A9e). Efter A1
+  (2026-12-11): 3278 nya och 268 borttagna (`verktyg/grindlogg/a1b-elevtext-70cc20d.txt`): stickfigurens bildtext
+  "figur {n}" ny (som bladens), Mönster uppgift 4:s figurtext i A och B borta (figuren ritas).
 - [ ] **ÖPPEN PUNKT (2026-12-11, inget beslut): yt-kontraktet är rött på K2 Byta form, bladet Bråk ↔ decimal** (8 ytor:
   AUTOSPACE, "3+4" blir inte "3 + 4" i bråkcellen `friv-t`). Felet fanns före nattens arbete (samma 8 på b4f4522 och på
   fa6bda7); det märktes när grinden kördes på sidan för N28. Inte ändrat: utanför ordern. Logg:
@@ -429,7 +431,7 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   A1, A2 och A9 … om den inte redan är körd", men ordern finns inte i chatten eller i Hämtade filer. Inget gjort; väntar
   på ordern.~~ **Ordern kom 2026-12-11 ("Terminsprov Algebra, punkterna A1, A2 och A9"): A2 och A9 byggda, A1 rapporterad
   före bygget (se A1). A3 och A8 står kvar som de är.**
-- [ ] **A1. Stickfiguren (Mönster uppgift 4) står som text**, som innehållsfilen skriver den ("(Figur: en figurserie av
+- [x] ~~**A1. Stickfiguren (Mönster uppgift 4) står som text**, som innehållsfilen skriver den ("(Figur: en figurserie av
   stickor. Figur 1 har 9 stickor …)"). Skäl: att rita den kräver en ny figurfamilj i `SvgAlgebraFigur`, och ordern säger
   ingen ny komponent. Triangeln (Förenkla uppgift 6) ritas med den befintliga `sidtriangel`. Förslag: en stickfigur som
   egen order. Backa: fältet `intro` i datan.
@@ -445,15 +447,19 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   11, 15, 19 (4n + 7); fristaendeSexhorningar 2–4: 12, 18, 24 (6n + 6). Förslag: A sexhorningar 3–5 (16, 21, 26 stickor,
   facit 5n + 11), B triangelremsa 3–5 (11, 15, 19 stickor, facit 4n + 7). Rättningen godtar likvärdiga skrivsätt
   (5(n + 2) + 1, 16 + 5(n − 1)) och underkänner familjens eget 5n + 1. Bild: `natt/a1/a1-forslag.png` i sessionens
-  scratchpad.
+  scratchpad.~~ **Rättat 2026-12-11 (Joachims svar: "bygg Codes förslag"):** innehållsfilerna har de nya antalen och facit
+  (A: 16, 21, 26 stickor, 5n + 11; B: 11, 15, 19 stickor, 4n + 7), datan är omgenererad, och figuren ritas med
+  `SvgMonster.figur` i bladens mönsterrad (KONVENTIONER: ALGEBRA I FRIA RUTAN, STICKFIGUREN). Generatorn och
+  repprov-grinden prövar antalen mot ritningen och facit. Skärmbild: `natt/a1/bok2a-uppg4-…png` och `bok2b-uppg4-…png`.
 - [x] ~~**A2. Förslag, inte gjort: Mina kunskaper visar fortfarande kapitel 1 och 2** (N4). Algebraböckerna loggar i
   kapitel 3:s store (`MasteryK3`), så kapitel 3:s kunskapsläge hör hemma i listan `mina` på momentsidan. Inte ändrat:
   ordern sa inget om Mina kunskaper.~~ **Rättat 2026-12-11 (order A1, A2, A9):** Mina kunskaper i Terminsprov har
   Taluppfattning, Bråk och Algebra; Algebra visar `ak7/k3/kunskapslage/index.html?embed=1`, som kapitel 3:s egna
   momentsidor. Kontroll: provets alla 15 algebralöv finns som lövnoder i K3-taxonomin, och kartan färgas av loggningen.
-  Iakttagelse, inget ändrat (kapitel 3:s egen sida): räknaren överst ("0 av 4 färdigheter befästa") räknar bara de lövnoder
-  som har en övningskälla (`generator` eller `bank`, `harKalla` i `karta-motor.js`), i dag 4; provets löv utan källa
-  syns i kartan men inte i räknaren.
+- [ ] **A2a. Iakttagelse, inget ändrat (kapitel 3:s egen sida): räknaren överst i Mina kunskaper** ("0 av 4 färdigheter
+  befästa") räknar bara de lövnoder som har en övningskälla (`generator` eller `bank`, `harKalla` i `karta-motor.js`), i
+  dag 4; provets löv utan källa syns i kartan men inte i räknaren. **Joachim 2026-12-11: räknaren står kvar som den är;
+  punkten får vara öppen.**
 - [ ] **A3. En ekvationsrad rättas inte mot uppgiftens ekvation när ekvationen inte står tryckt** (Problemlösning, Mönster
   uppgift 6): elevens första rad ska ha facits lösning, och alla rader samma lösning. En annan ekvation med samma
   lösning godtas alltså. Skäl: uppgiftens ekvation kan skrivas på många sätt (x + x + 8 = 46, 2x + 8 = 46, 8 + 2x = 46),
@@ -479,19 +485,23 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   mot den gamla `rattaEkvation` på 584 svar i 36 ekvationsdelar (facit, tomma rader, avskriven ekvation, rader borttagna,
   ändrade, omvända, bara svaret, annan bokstav, tomt): samma dom överallt. Skärmbild: `natt/a1/bok4a-uppg1-avslut-true-
   1366x768.png`. Beslut där ordern inte räckte:
-  - [ ] **A9a. Bara svaret (x = 21) som enda rad utan tryckt ekvation** (Mönster 6, Problemlösning): "Skriv ut varje steg …"
+  - [x] **A9a. Bara svaret (x = 21) som enda rad utan tryckt ekvation** (Mönster 6, Problemlösning): "Skriv ut varje steg …"
     och raden röd, som ekvationssidans för få rader; rättningen var redan fel. Backa: raden "Bara svaret" i `ekvationDom`.
-  - [ ] **A9b. Fel lösning i elevens egen ekvation** (ingen tryckt ekvation): första raden röd med "Någon rad har inte samma
+  - [x] **A9b. Fel lösning i elevens egen ekvation** (ingen tryckt ekvation): första raden röd med "Någon rad har inte samma
     värde på båda sidor – den är rödmarkerad.", som en rad som inte följer.
-  - [ ] **A9c. En avskriven tryckt ekvation (A4) är grön**, eftersom den godtas.
-  - [ ] **A9d. Uträkningarna (`rader: 'utrakning'`, Mönster 7, Problemlösning) markeras inte:** ekvationssidan har inga
-    uträkningar och alltså ingen markering att låna. Förslag: egen order om de ska markeras.
-  - [ ] **A9e. Fyra texter och färgerna är kopierade.** Texterna ("✓ Löst!", "Någon rad …", "De ifyllda raderna stämmer …",
+  - [x] **A9c. En avskriven tryckt ekvation (A4) är grön**, eftersom den godtas.
+    **Joachim 2026-12-11: A9a (ensam svarsrad) och A9c (avskriven tryckt ekvation) godkända.**
+  - [x] **A9d. Uträkningarna (`rader: 'utrakning'`, Mönster 7, Problemlösning) markeras inte:** ekvationssidan har inga
+    uträkningar och alltså ingen markering att låna. **Joachim 2026-12-11: markeras inte, ingen egen order nu.**
+  - [x] **A9e. Fyra texter och färgerna är kopierade.** Texterna ("✓ Löst!", "Någon rad …", "De ifyllda raderna stämmer …",
     "Skriv ut varje steg …") står i ekvationssidans `EKV_TEXT` i `ekvationer-balans.js`, som inte kan laddas på provsidan
     (den monterar en egen knappsats); de står ordagrant i provets `TEXT.rad*`. Färgerna och statuscellens mått står i
     `ekv-kedja.css`, som inte kan laddas (globala regler för .sida, som bokskalets sidor); de står i `repprov.css`,
     avgränsade till radrutan. Förslag: flytta de fyra texterna till `ekv-rattare.js` (BESKED), som båda sidorna redan
     laddar, så att de står på ett ställe. Det ändrar ekvationssidans fil och är därför inte gjort.
+    **Joachim 2026-12-11: kopiorna står kvar (ekvationer-balans.js får inte röras); elevtext-grinden jämför dem med
+    originalen och slår larm om de skiljer sig.** Byggt: avsnittet KOPIORNA i `verktyg/elevtext-grind.js` (4 texter mot
+    `EKV_TEXT`, 4 färger mot `ekv-kedja.css` `:root`), prövat med `--sabba kopia-text` och `--sabba kopia-farg`.
 - [ ] **A10. En uppgift med flera deluppgifter, där någon har rader, står med en deluppgift per block**, så att raderna
   får plats och kan flyttas till nästa sida. Backa: `bokdata` i `repprov-bok.js`.
 - [ ] **A11. Två löv i taggen och flera deluppgifter: varje deluppgift loggar på lövet i sin ordning** (Uttryck uppgift
