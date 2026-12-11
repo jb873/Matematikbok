@@ -9,6 +9,8 @@
 
    Kör:  node verktyg/elevtext-lista.js --skriv <fil.md> [--git <git.exe>]
              skriv listan (låset ändras inte)
+         node verktyg/elevtext-lista.js --skriv <fil.md> --sedan <ÅÅÅÅ-MM-DD> [--git <git.exe>]
+             samma, med de godkända texter vars rad ändrats sedan datumet (granskning i efterhand)
          node verktyg/elevtext-lista.js --godkann <fil.md> [--git <git.exe>] [--torr]
              läs Joachims kryss och kommentarer, godkänn de kryssade rubrikernas filer med
              elevtext-grind.js --uppdatera <fil>, skriv ut kommentarerna och skriv om filen.
@@ -18,6 +20,16 @@
    så ett kryss godkänner precis de texter som står under rubriken och inga andra. Har en kryssad
    rubriks fil fått nya texter sedan listan skrevs, godkänns den INTE (Joachim har inte sett dem); den
    står kvar i den nya listan med de nya texterna.
+
+   INNEHÅLLSFILERNA (Joachim 2026-12-11): en text som står ordagrant i en innehållsfil i doc/innehall räknas
+   som godkänd och står aldrig i listan. Listan visar bara texter som Code har skrivit själv. Prövningen är
+   låsets egen (iInnehall i elevtext-grind.js).
+
+   --skriv <fil.md> --sedan <ÅÅÅÅ-MM-DD>: listan tar också med GODKÄNDA texter vars rad ändrats sedan datumet
+   (git blame), för granskning i efterhand. Datumet står i filen ("Urval: sedan …") och följer med när filen
+   skrivs om. Ett kryss över en redan godkänd text betyder "läst, får stå": den stryks ur listan.
+   Vid omskrivning står de okryssade rubrikernas texter kvar (om de finns kvar i källan) tillsammans med
+   alla ogodkända texter.
 
    Extraktionen är elevtext-grind.js egen (läses ur filen, inte kopierad), så listan och låset kan inte
    glida isär. Git behövs bara för datumen (git blame); utan git står datumet som "?". */
@@ -32,7 +44,7 @@ const LAS = (function () {
   const src = fs.readFileSync(GRIND, 'utf8'), i = src.indexOf('// ── Kör ──');
   if (i < 0) throw new Error('elevtext-lista: hittar inte "// ── Kör ──" i elevtext-grind.js');
   return new Function('require', 'process', 'console', '__filename', '__dirname',
-    src.slice(0, i) + '\nreturn { kallor, extrahera, extraheraMall, attrMall, FALT_RE, ATTR_RE, REGISTER };')
+    src.slice(0, i) + '\nreturn { kallor, extrahera, extraheraMall, attrMall, FALT_RE, ATTR_RE, REGISTER, iInnehall, INNEHALL };')
     (require, process, { log() {}, error: console.error }, GRIND, path.dirname(GRIND));
 })();
 
@@ -54,19 +66,20 @@ function medRad(rel) {
   return ut;
 }
 
-// De ogodkända mallarna just nu: [{ fil, mall, rad }]
-function nyaMallar() {
-  const reg = JSON.parse(fs.readFileSync(LAS.REGISTER, 'utf8')), nya = [];
+// Mallarna som inte står i någon innehållsfil: [{ fil, mall, rad, godkand }]. alla = false: bara de ogodkända.
+function mallar(alla) {
+  const reg = JSON.parse(fs.readFileSync(LAS.REGISTER, 'utf8')), ut = [];
   for (const f of LAS.kallor()) {
     let m; try { m = LAS.extrahera(f); } catch (e) { continue; }
     if (!m.length) continue;
-    const g = new Set(reg[f] || []), ej = m.filter(x => !g.has(x));
-    if (!ej.length) continue;
-    const r = medRad(f);   // raderna bara för filer med ogodkänt
-    for (const x of ej) nya.push({ fil: f, mall: x, rad: r.get(x) || 0 });
+    const g = new Set(reg[f] || []), val = m.filter(x => (alla || !g.has(x)) && !LAS.iInnehall(x));
+    if (!val.length) continue;
+    const r = medRad(f);
+    for (const x of val) ut.push({ fil: f, mall: x, rad: r.get(x) || 0, godkand: g.has(x) });
   }
-  return nya;
+  return ut;
 }
+const nyaMallar = () => mallar(false);
 
 // ── Var en fil syns: sidan själv, sidorna som laddar den, eller (laddas i kod) filerna som nämner den ──
 function laddasAv() {
@@ -126,12 +139,17 @@ function rubrik(g) {
   if (g.sidor.length <= 3) return g.sidor.join(' · ');
   return g.sidor.length + ' sidor: ' + [...new Set(g.poster.map(p => p.fil))].join(', ');
 }
-function skrivLista(lista, ut) {
+function skrivLista(lista, ut, sedan) {
   const tot = lista.reduce((s, g) => s + g.poster.length, 0), md = [];
+  const ej = lista.reduce((s, g) => s + g.poster.filter(p => !p.godkand).length, 0);
   md.push('# Elevtexter att godkänna', '');
   md.push('Ur elevtext-låset, ' + new Date().toISOString().slice(0, 10) + '.', '');
-  md.push('**' + tot + ' ogodkända texter** under ' + lista.length + ' rubriker. Varje text står en gång.', '');
-  md.push('- **Godkänn en rubrik** genom att kryssa i dess ruta: ändra `- [ ] Godkänd` till `- [x] Godkänd`. Krysset godkänner alla texter under rubriken.');
+  md.push('En text som står ordagrant i en innehållsfil i `' + LAS.INNEHALL + '` räknas som godkänd och står inte här. Här står bara texter som Code har skrivit själv: hjälptexter, besked, knappar, rubriker på sidorna och liknande.', '');
+  if (sedan) {
+    md.push('Urval: sedan ' + sedan + '. Listan tar med texter som Code har skrivit eller ändrat sedan ' + sedan + ', också de som redan är godkända i låset (utgångsläget 2026-12-11), och alla texter som inte är godkända.', '');
+    md.push('**' + tot + ' texter** under ' + lista.length + ' rubriker. ' + (ej ? ej + (ej === 1 ? ' av dem är inte godkänd i låset.' : ' av dem är inte godkända i låset.') : 'Alla är godkända i låset.') + ' Varje text står en gång.', '');
+  } else md.push('**' + tot + ' ogodkända texter** under ' + lista.length + ' rubriker. Varje text står en gång.', '');
+  md.push('- **Godkänn en rubrik** genom att kryssa i dess ruta: ändra `- [ ] Godkänd` till `- [x] Godkänd`. Krysset godkänner alla texter under rubriken.' + (sedan ? ' För en text som redan är godkänd betyder krysset att du har läst den och att den får stå.' : ''));
   md.push('- **Ska en text ändras:** skriv en kommentar på en egen rad direkt under texten. Kommentaren förs in i KO som en ändring att göra. En rubrik med en kommentar kan ändå kryssas, om resten är bra.');
   md.push('- **Säg "godkänn elevtexterna"** när du är klar. Då godkänns de kryssade rubrikerna, kommentarerna förs in i KO och en ny fil utan de godkända rubrikerna läggs här.');
   md.push('- **Rubriken** är sidans adress. En text i en fil som flera sidor laddar står under alla de sidorna; är de fler än tre står antalet i rubriken och adresserna under den. "Laddas i kod" är en fil som ingen sida länkar till direkt.');
@@ -188,9 +206,10 @@ function lasLista(fil) {
 
 function godkann(fil, GIT, torr) {
   const avsnitt = lasLista(fil), nya = nyaMallar(), perFil = {};
+  const sedan = (/^Urval: sedan (\d{4}-\d{2}-\d{2})\./m.exec(fs.readFileSync(fil, 'utf8')) || [])[1] || null;
   nya.forEach(n => (perFil[n.fil] = perFil[n.fil] || new Set()).add(n.mall));
   const allaFiler = [...new Set([...LAS.kallor(), ...Object.keys(JSON.parse(fs.readFileSync(LAS.REGISTER, 'utf8')))])];
-  const godkanda = [], vagrade = [], kommentarer = [];
+  const godkanda = [], vagrade = [], kommentarer = [], lasta = [];
   for (const a of avsnitt) {
     a.kommentarer.forEach(k => kommentarer.push({ nr: a.nr, rubrik: a.rubrik, kryssad: a.kryssad, fil: k.till && k.till.fil, rad: k.till && k.till.rad, text: k.till && k.till.text, kommentar: k.text }));
     if (!a.kryssad) continue;
@@ -199,7 +218,7 @@ function godkann(fil, GIT, torr) {
       const nu = perFil[f] || new Set();
       const osedda = [...nu].filter(m => !listade.has(m));
       const krock = allaFiler.filter(x => x !== f && x.includes(f));
-      if (!nu.size) { vagrade.push({ nr: a.nr, fil: f, skal: 'har inga ogodkända texter längre' }); continue; }
+      if (!nu.size) { lasta.push({ nr: a.nr, fil: f }); continue; }   // redan godkänd: läst, får stå
       if (osedda.length) { vagrade.push({ nr: a.nr, fil: f, skal: osedda.length + ' text(er) har tillkommit sedan listan skrevs', osedda }); continue; }
       if (krock.length) { vagrade.push({ nr: a.nr, fil: f, skal: 'sökvägen ingår i ' + krock.join(', ') }); continue; }
       godkanda.push({ nr: a.nr, fil: f, mallar: nu.size });
@@ -210,24 +229,43 @@ function godkann(fil, GIT, torr) {
     if (r.status !== 0) throw new Error('elevtext-grind --uppdatera ' + g.fil + ' misslyckades:\n' + r.stdout + r.stderr);
   }
   let ny = null;
-  if (!torr) ny = skrivLista(grupper(nyaMallar(), GIT), fil);
-  return { rubriker: avsnitt.length, kryssade: avsnitt.filter(a => a.kryssad).map(a => a.nr), godkanda, vagrade, kommentarer, ny };
+  if (!torr) {
+    // Den nya listan: de okryssade rubrikernas texter som finns kvar i källan och inte står i en innehållsfil,
+    // och alla ogodkända texter (en text står en gång)
+    const reg = JSON.parse(fs.readFileSync(LAS.REGISTER, 'utf8')), poster = new Map(), rader = {};
+    for (const a of avsnitt) if (!a.kryssad) for (const p of a.poster) {
+      if (!fs.existsSync(path.join(ROT, p.fil))) continue;
+      const r = rader[p.fil] || (rader[p.fil] = medRad(p.fil));
+      if (!r.has(p.mall) || LAS.iInnehall(p.mall)) continue;
+      poster.set(p.fil + '\n' + p.mall, { fil: p.fil, mall: p.mall, rad: r.get(p.mall), godkand: (reg[p.fil] || []).includes(p.mall) });
+    }
+    for (const n of nyaMallar()) poster.set(n.fil + '\n' + n.mall, n);
+    ny = skrivLista(grupper([...poster.values()], GIT), fil, sedan);
+  }
+  return { rubriker: avsnitt.length, kryssade: avsnitt.filter(a => a.kryssad).map(a => a.nr), godkanda, lasta, vagrade, kommentarer, ny };
 }
 
 // ── Kör ──
 const arg = n => { const i = process.argv.indexOf(n); return i >= 0 ? process.argv[i + 1] : null; };
 const GIT = arg('--git') || process.env.GIT || 'git';
 if (arg('--skriv')) {
-  const r = skrivLista(grupper(nyaMallar(), GIT), arg('--skriv'));
+  const sedan = arg('--sedan');
+  if (sedan && !/^\d{4}-\d{2}-\d{2}$/.test(sedan)) { console.error('elevtext-lista: --sedan vill ha ÅÅÅÅ-MM-DD'); process.exit(2); }
+  // --sedan: alla texter utanför innehållsfilerna, sedan de ogodkända plus de godkända vars rad ändrats sedan datumet
+  const lista = sedan ? grupper(mallar(true), GIT).map(g => {
+    const t0 = Date.parse(sedan + 'T00:00:00') / 1000;
+    g.poster = g.poster.filter(p => !p.godkand || p.t >= t0); if (g.poster.length) g.ny = g.poster[0].t; return g;
+  }).filter(g => g.poster.length).sort((a, b) => b.ny - a.ny || b.poster.length - a.poster.length) : grupper(nyaMallar(), GIT);
+  const r = skrivLista(lista, arg('--skriv'), sedan);
   console.log('elevtext-lista: ' + r.mallar + ' texter under ' + r.rubriker + ' rubriker i ' + arg('--skriv'));
 } else if (arg('--godkann')) {
   const torr = process.argv.includes('--torr');
   const r = godkann(arg('--godkann'), GIT, torr);
   console.log(JSON.stringify(r, null, 1));
   console.log('elevtext-lista' + (torr ? ' (torr)' : '') + ': ' + r.kryssade.length + ' kryssade av ' + r.rubriker + ' rubriker; ' +
-    r.godkanda.length + ' filer godkända (' + r.godkanda.reduce((s, g) => s + g.mallar, 0) + ' texter), ' + r.vagrade.length + ' vägrade; ' +
+    r.godkanda.length + ' filer godkända (' + r.godkanda.reduce((s, g) => s + g.mallar, 0) + ' texter), ' + r.lasta.length + ' filer redan godkända (lästa), ' + r.vagrade.length + ' vägrade; ' +
     r.kommentarer.length + ' kommentarer' + (r.ny ? '; ny lista: ' + r.ny.mallar + ' texter under ' + r.ny.rubriker + ' rubriker' : ''));
 } else {
-  console.error('Kör: node verktyg/elevtext-lista.js --skriv <fil.md> | --godkann <fil.md> [--torr] [--git <git.exe>]');
+  console.error('Kör: node verktyg/elevtext-lista.js --skriv <fil.md> [--sedan ÅÅÅÅ-MM-DD] | --godkann <fil.md> [--torr] [--git <git.exe>]');
   process.exit(2);
 }

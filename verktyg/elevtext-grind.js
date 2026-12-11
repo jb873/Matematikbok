@@ -7,6 +7,8 @@
    bokstäverna; inflätade variabler blir {}) och jämförs mot ett godkänt register (js/data/elevtext-
    register.json). En mall som inte finns i registret är DRIFT: en ny eller ändrad formulering som
    ingen har godkänt. Grinden brister tills registret uppdateras — vilket är ett medvetet, granskat steg.
+   UNDANTAG (Joachim 2026-12-11): en mall som står ordagrant i en innehållsfil i doc/innehall räknas som
+   godkänd och är inte drift (se INNEHÅLLSFILERNA nedan). Utgångsläget godkändes helt samma dag (--uppdatera).
 
    Kör:  node verktyg/elevtext-grind.js                  (kontroll: exit 1 om någon mall saknas i registret)
          node verktyg/elevtext-grind.js --uppdatera      (godkänn ALLT: skriv om hela registret)
@@ -124,6 +126,56 @@ function extrahera(rel) {
   return [...set].sort();
 }
 
+// ── INNEHÅLLSFILERNA (Joachim 2026-12-11): en elevtext som står ORDAGRANT i en innehållsfil i doc/innehall räknas
+//   som godkänd — Joachim har redan godkänt den där. Låset och listan gäller bara texter som inte står i någon
+//   innehållsfil, alltså texter Code har skrivit själv (hjälptexter, besked, knappar, rubriker på sidorna och liknande).
+//   ORDAGRANT betyder: mallens fasta text står i samma ordning, med hela ord, på en rad i innehållsfilen. {} (talet eller
+//   ordet som fylls i) får stå för upp till 60 tecken på samma rad. Formatering räknas inte: HTML-taggar och entiteter
+//   i källan, * och ` (markdown) och mellanslag i innehållsfilen, liksom HTML-kommentarerna (KÄLLA-noterna).
+//   ETT ENSAMT ORD (eller tal) räknas bara när det står som en egen del i innehållsfilen: en hel rad, rubrik, punkt
+//   eller tabellcell ("| Mönster |", "### Förenkla", "a) Elsa: …"). Annars står ett ord som "Test" eller "Röd" nästan
+//   alltid någonstans, inne i en mening.
+const INNEHALL = 'doc/innehall';
+const ENTITET = { nbsp: ' ', minus: '−', amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", times: '×', middot: '·', ndash: '–', mdash: '—', hellip: '…', thinsp: ' ', '#8239': ' ', '#160': ' ' };
+function normText(s) {
+  return String(s).replace(/\\u([0-9a-fA-F]{4})/g, (x, h) => String.fromCharCode(parseInt(h, 16)))
+    .replace(/&([a-z]+|#\d+);/g, (x, n) => ENTITET[n] !== undefined ? ENTITET[n] : x)
+    .replace(/<\/?[a-zA-Z][a-zA-Z0-9]*(?:\s[^<>]*)?\/?>/g, ' ')        // HTML-taggar (inte "3 < 5")
+    .replace(/[\u00a0\u202f\u2009]/g, ' ').replace(/[*`]/g, '').replace(/[ \t]+/g, ' ');
+}
+let innehallCache = null;
+function innehallsfiler() {
+  if (innehallCache) return innehallCache;
+  const ut = [];
+  (function ga(rel) {
+    const dir = path.join(ROOT, rel); if (!fs.existsSync(dir)) return;
+    for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
+      const r = rel + '/' + f.name;
+      if (f.isDirectory()) ga(r);
+      else if (/\.(md|txt)$/.test(f.name)) ut.push({ fil: r, text: normText(fs.readFileSync(path.join(ROOT, r), 'utf8').replace(/<!--[\s\S]*?-->/g, ' ')) });
+    }
+  })(INNEHALL);
+  return (innehallCache = ut);
+}
+// Innehållsfilen där mallen står ordagrant, eller null
+function iInnehall(mall) {
+  const t = normText(mall.slice(mall.indexOf(' | ') + 3)).trim();
+  const delar = t.split('{}').map(x => x.trim());
+  while (delar.length && !delar[0]) delar.shift();                       // {} först eller sist står för vad som helst
+  while (delar.length && !delar[delar.length - 1]) delar.pop();
+  const ord = delar.join(' ').match(/[\p{L}\p{N}]+/gu) || [];                // ord och tal räknas
+  if (!ord.length) return null;
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), B = '[\\p{L}\\p{N}]';
+  const kropp = delar.map(d => esc(d).replace(/ /g, '[ \\t]*')).join('[^\\n]{0,60}?');
+  // Ett ensamt ord: radens början (efter #, -, >, "a)", "1." eller "1 "), ett | eller två mellanslag före; radens slut,
+  // ett | eller två mellanslag efter, eller ett mellanslag efter när ordet slutar med : . ? !
+  const re = ord.length >= 2 ? new RegExp('(?<!' + B + ')' + kropp + '(?!' + B + ')', 'u')
+    : new RegExp('(?:^(?:[#>*+-]+ |[\\p{L}\\p{N}]{1,3}[.)] |\\d+ )*|\\|[ \\t]*|[ \\t]{2,})' + kropp +
+                 '(?=[ \\t]*$|[ \\t]*\\||[ \\t]{2}' + (/[:.?!]$/.test(delar[delar.length - 1]) ? '| ' : '') + ')', 'mu');
+  for (const c of innehallsfiler()) if (re.test(c.text)) return c.fil;
+  return null;
+}
+
 function byggRegister() {
   const reg = {}, list = kallor();
   sjalvrapport(list);
@@ -175,7 +227,7 @@ function proveniens(f) {
 if (process.argv.includes('--rapport')) {
   const perKat = {};
   for (const f of new Set([...Object.keys(reg), ...Object.keys(nu)])) {
-    const g = new Set(reg[f] || []), nya = (nu[f] || []).filter(x => !g.has(x)).length; if (!nya) continue;
+    const g = new Set(reg[f] || []), nya = (nu[f] || []).filter(x => !g.has(x) && !iInnehall(x)).length; if (!nya) continue;
     const kat = f.includes('/') ? f.slice(0, f.lastIndexOf('/')) : '(rot)';
     (perKat[kat] = perKat[kat] || []).push({ f: f.slice(kat === '(rot)' ? 0 : kat.length + 1), nya, p: proveniens(f) });
   }
@@ -219,11 +271,12 @@ function kopiaLarm() {
 }
 const kopior = kopiaLarm();
 
-let added = 0, removed = 0;
+let added = 0, removed = 0, iInn = 0;
 const filer = [...new Set([...Object.keys(reg), ...Object.keys(nu)])].sort();
 for (const f of filer) {
   const gammalt = new Set(reg[f] || []), nytt = new Set(nu[f] || []);
-  const nya = [...nytt].filter(x => !gammalt.has(x));
+  // En ny mall som står ordagrant i en innehållsfil är godkänd genom regeln (INNEHÅLLSFILERNA ovan): den räknas, inte larmas
+  const nya = [...nytt].filter(x => !gammalt.has(x)).filter(x => iInnehall(x) ? (iInn++, false) : true);
   const borta = [...gammalt].filter(x => !nytt.has(x));
   if (nya.length || borta.length) {
     console.log('\n' + f);
@@ -237,6 +290,7 @@ console.log('\n─────────────────────�
 kopior.forEach(x => console.log('✗ KOPIA SKILJER SIG (A9): ' + x));
 if (kopior.length) console.log('Kopiorna i terminsprovet ska vara ordagranna (KONVENTIONER: ALGEBRA I FRIA RUTAN, EFTER AVSLUT).');
 else console.log('Kopiorna (A9): ' + KOPIOR.text.length + ' texter och ' + KOPIOR.farg.length + ' färger lika med ekvationssidans.');
+console.log('Innehållsfilerna: ' + iInn + ' ny(a) mall(ar) står ordagrant i en innehållsfil i ' + INNEHALL + ' och räknas som godkända.');
 if (added === 0 && removed === 0) { console.log('Elevtext-låset: allt matchar registret. 0 drift.'); process.exit(kopior.length ? 1 : 0); }
 console.log('Elevtext-låset: ' + added + ' ny(a) mall(ar) utan godkännande, ' + removed + ' borttagna.');
 console.log('En NY mall = elevtext som lagts till/ändrats. Granska den — är den din, kör --uppdatera för att godkänna.');

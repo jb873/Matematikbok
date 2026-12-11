@@ -1,0 +1,6 @@
+elevtext-grind: skannar 333 filer (215 js, 118 html) — exkluderat: Arkiv, .claude, verktyg, fonts, node_modules, .git, mallar
+
+────────────────────────────────────────
+Kopiorna (A9): 4 texter och 4 färger lika med ekvationssidans.
+Innehållsfilerna: 0 ny(a) mall(ar) står ordagrant i en innehållsfil i doc/innehall och räknas som godkända.
+Elevtext-låset: allt matchar registret. 0 drift.

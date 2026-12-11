@@ -208,7 +208,7 @@ Varje punkt säger vad som brister, var det mättes och när.
   webbläsaren (1366×768 och 1366×633): Starta, skriv 4,7 i 1 a, samlingssidan visar "Fortsätt", provsidan "Fortsätt
   testet", rutan har 4,7 och är öppen, inget försök loggat. repprov-grind prövar raden i läget påbörjat. KONVENTIONER
   REPETITIONSPROV. Stängd.
-- [ ] **Elevtext: alla 1 711 ogodkända mallar i en fil, per sida (Joachim godkänner sida för sida).**
+- [x] ~~**Elevtext: alla 1 711 ogodkända mallar i en fil, per sida (Joachim godkänner sida för sida).**
   `elevtexter-att-godkanna.md` i Hämtade filer (2026-12-06): 86 rubriker, nyast först, med fil, rad och en
   kryssruta "- [ ] Godkänd" per rubrik (inga kommandon i filen, Joachim 2026-12-06). Joachim kryssar och kommenterar;
   på "godkänn elevtexterna" körs `verktyg/elevtext-lista.js --godkann`, kommentarerna förs in här som ändringar att
@@ -220,7 +220,7 @@ Varje punkt säger vad som brister, var det mättes och när.
   och 239 borttagna (v2:s texter nya, v1:s typvalstexter borta). Efter k1 d4 v2 (2026-12-09): 2 670 nya och 239
   borttagna (d4 v2:s nya texter, bland dem "Räcker grädden?" och "Hur mycket grädde blir över?"). Efter k1 d6
   (2026-12-09): 2 708 nya och 250 borttagna (`verktyg/grindlogg/d6-elevtext-bfeaf4d.txt`). Efter k1 d7 (2026-12-10):
-  2 739 nya och 254 borttagna (`verktyg/grindlogg/d7-elevtext-620c72d.txt`).
+  2 739 nya och 254 borttagna (`verktyg/grindlogg/d7-elevtext-620c72d.txt`).~~ **Rättat 2026-12-11 (order Elevtextlåset):** alla nuvarande texter godkända som utgångsläge (`elevtext-grind.js --uppdatera`). Texter som står ordagrant i en innehållsfil räknas som godkända; Codes egna texter sedan 2026-12-06 står i granskningslistan (ÖPPEN PUNKT: granskningslistan).
 
 ## Nattens beslut 2026-12-10, att utvärdera
 
@@ -362,7 +362,7 @@ punkterna står vid punkterna nedan.
   just den raden (`railNamn`/`passaRailNamn` i `repprov-bok.js`, `.rp-rail-ord` i `repprov.css`). Rälen är kolumnens
   bredd, inte det längsta ordets. Vid 1366×768 krymps Positionssystem (0,85), Grundförståelse (0,8) och Multiplikation
   (0,875); samma räl i Repetition Taluppfattning krymper Taluppfattning (0,875), som förut bröts mitt i ordet.
-- [ ] **ÖPPEN PUNKT: elevtexterna.** Elevtext-låset har 3072 nya mallar (Taluppfattning och Bråk, rubriker, frågor,
+- [x] ~~**ÖPPEN PUNKT: elevtexterna.** Elevtext-låset har 3072 nya mallar (Taluppfattning och Bråk, rubriker, frågor,
   "Svara i … form.", "Skriv svaret i …"). De väntar på "Godkänn elevtexterna". 2026-12-11: 3073, med terminsprovets
   starttext (N20). 2026-12-11, efter Algebra: 3271 nya och 268 borttagna (`verktyg/grindlogg/alg-elevtext-9a2e40e.txt`),
   med algebraböckernas rubriker, uppgifter och facit och radrutornas "+ Ny rad" och "rad i lösningen" (A14). Efter bok 1 v2
@@ -370,7 +370,20 @@ punkterna står vid punkterna nedan.
   nya texter (T5). Efter A9 (2026-12-11): 3279 nya och 268 borttagna (`verktyg/grindlogg/a129-elevtext-f3273ba.txt`), med
   radernas fyra besked efter avslut (`TEXT.radKlar`, `radFel`, `radPagang`, `radForFa`; ekvationssidans texter, A9e). Efter A1
   (2026-12-11): 3278 nya och 268 borttagna (`verktyg/grindlogg/a1b-elevtext-70cc20d.txt`): stickfigurens bildtext
-  "figur {n}" ny (som bladens), Mönster uppgift 4:s figurtext i A och B borta (figuren ritas).
+  "figur {n}" ny (som bladens), Mönster uppgift 4:s figurtext i A och B borta (figuren ritas).~~ **Rättat 2026-12-11 (order Elevtextlåset):** alla nuvarande texter godkända som utgångsläge (`elevtext-grind.js --uppdatera`). Texter som står ordagrant i en innehållsfil räknas som godkända; Codes egna texter sedan 2026-12-06 står i granskningslistan (ÖPPEN PUNKT: granskningslistan).
+- [x] **Order Elevtextlåset (Joachim 2026-12-11).** (1) Alla nuvarande texter godkända som utgångsläge: 244 filer, 6 911
+  mallar (`elevtext-grind.js --uppdatera`); den gamla listan i Hämtade filer (2 130 texter, inga kryss eller kommentarer)
+  tömd. (2) KONVENTIONER: en text som står ordagrant i en innehållsfil i `doc/innehall` räknas som godkänd (raden om
+  elevtext, §4). (3) `elevtext-grind.js` (`iInnehall`, avsnittet INNEHÅLLSFILERNA) och `elevtext-lista.js` (listan och
+  `--godkann` använder samma prövning; `--sedan <datum>`). Av dagens 6 911 mallar står 4 488 i en innehållsfil. KOPIORNA
+  (A9) står kvar. (4) Granskningslistan skriven (ÖPPEN PUNKT: granskningslistan).
+- [ ] **ÖPPEN PUNKT: granskningslistan (2026-12-11).** `elevtexter-att-godkanna.md` i Hämtade filer har 152 texter som Code
+  har skrivit eller ändrat sedan 2026-12-06 och som inte står i någon innehållsfil, under 30 rubriker, per sida. Alla är
+  godkända i låset (utgångsläget); ett kryss betyder "läst, får stå", en kommentar förs in här som en ändring att göra
+  ("godkänn elevtexterna"). Urvalet går på git blame: en äldre text på en rad som ändrats efter 2026-12-06 kommer med.
+  Några punkter är låsets egna extraktionsrester, inte text eleven läser: `{}flerled{}bada{}…` och
+  `{}bada{} = {}forl{}…` i `blad-k1-d4-moment.js` (fältet `fraga:` i kod) och dubbletterna med `{}` först
+  (`{}Positionssystemet`, `{}Repetition`, `{}Taluppfattning`).
 - [ ] **ÖPPEN PUNKT (2026-12-11, inget beslut): yt-kontraktet är rött på K2 Byta form, bladet Bråk ↔ decimal** (8 ytor:
   AUTOSPACE, "3+4" blir inte "3 + 4" i bråkcellen `friv-t`). Felet fanns före nattens arbete (samma 8 på b4f4522 och på
   fa6bda7); det märktes när grinden kördes på sidan för N28. Inte ändrat: utanför ordern. Logg:
@@ -410,8 +423,8 @@ uppgift 16 ny mening.
 - [x] **T4. Talföljder i frågan fick samma mellanrum** (Algebra bok 2 uppgift 2 och 3, A och B: "8   13   18   23   …"),
   som samma fel som bok 1 uppgift 7. Texten efter följden ("Uttryck: 8n, 5n + 3, n + 5") står efter ett större
   mellanrum. Backa: `foljdFraga` i `repprov-bok.js`.
-- [ ] **T5. Nya elevtexter:** "Avsluta och rätta", uppgift 14:s rubrik "Primtal." och deluppgifter, uppgift 3:s och 16:s
-  nya meningar och ordsvarens facit. De står i elevtextpunkten (ÖPPEN PUNKT: elevtexterna).
+- [x] ~~**T5. Nya elevtexter:** "Avsluta och rätta", uppgift 14:s rubrik "Primtal." och deluppgifter, uppgift 3:s och 16:s
+  nya meningar och ordsvarens facit. De står i elevtextpunkten (ÖPPEN PUNKT: elevtexterna).~~ **Rättat 2026-12-11 (order Elevtextlåset):** alla nuvarande texter godkända som utgångsläge (`elevtext-grind.js --uppdatera`). Texter som står ordagrant i en innehållsfil räknas som godkända; Codes egna texter sedan 2026-12-06 står i granskningslistan (ÖPPEN PUNKT: granskningslistan).
 
 **Joachim 2026-12-11: T1, T2 och T4 godkända.**
 
@@ -512,8 +525,8 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
 - [ ] **A13. Talföljderna står med ett mellanslag mellan talen** (11 20 29 38), som i Taluppfattning (N15); filens
   bredare mellanrum syns inte. Grindens TALFÖLJD godtar nu också en konstant andra differens (30 31 33 36, filens
   "ökningen ökar med 1"). Backa: kontrollen TALFÖLJD i `repprov-grind.js`.
-- [ ] **A14. Nya elevtexter:** knappen "+ Ny rad" (ekvationssidans) och etiketten "rad i lösningen" (skärmläsarens namn
-  på en rad), utöver böckernas rubriker och uppgifter. De står i elevtextpunkten (ÖPPEN PUNKT: elevtexterna).
+- [x] ~~**A14. Nya elevtexter:** knappen "+ Ny rad" (ekvationssidans) och etiketten "rad i lösningen" (skärmläsarens namn
+  på en rad), utöver böckernas rubriker och uppgifter. De står i elevtextpunkten (ÖPPEN PUNKT: elevtexterna).~~ **Rättat 2026-12-11 (order Elevtextlåset):** alla nuvarande texter godkända som utgångsläge (`elevtext-grind.js --uppdatera`). Texter som står ordagrant i en innehållsfil räknas som godkända; Codes egna texter sedan 2026-12-06 står i granskningslistan (ÖPPEN PUNKT: granskningslistan).
 
 ## Kapitel 1 åk 7 i nytt format (Joachim 2026-12-06)
 
@@ -666,9 +679,9 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
 - [x] **d8: elevernas resultat** (Joachim 2026-12-10, nattorder del 2 punkt 6: de gamla nycklarna får stå kvar orörda). Den gamla sidan hade nivåraden med prefixet `k1d8` (NavRamDelkapitel); de nya bladen
   använder NivaRad med samma prefix och momentets id (`k1d8_naddNiva<n>_avrundning|overslag`). Blad 1 och 2 är alltid
   öppna. De gamla nycklarna står kvar orörda.
-- [ ] **Ny elevtext i d8 (2026-12-10), väntar tills beslutet om elevtextlåset är taget:** momentens namn, bladens och
+- [x] ~~**Ny elevtext i d8 (2026-12-10), väntar tills beslutet om elevtextlåset är taget:** momentens namn, bladens och
   testens rubriker, intron och lästal ur filen och bankernas rubriker. Elevtext-låset: 2 760 nya och 268 borttagna
-  (`verktyg/grindlogg/d8-elevtext-b783496.txt`); de 14 borttagna är d8:s gamla texter.
+  (`verktyg/grindlogg/d8-elevtext-b783496.txt`); de 14 borttagna är d8:s gamla texter.~~ **Rättat 2026-12-11 (order Elevtextlåset):** alla nuvarande texter godkända som utgångsläge (`elevtext-grind.js --uppdatera`). Texter som står ordagrant i en innehållsfil räknas som godkända; Codes egna texter sedan 2026-12-06 står i granskningslistan (ÖPPEN PUNKT: granskningslistan).
 - [x] ~~**d8: tre saker att se på (2026-12-10, inget ändrat).** (1) Summor med tre termer och "19 · 52 / 11" godtar bara
   facits ordning; ordern nämner addition och multiplikation med två tal. (2) Bankens tusendelar drar tal med fyra
   decimaler (0,0952), talregeln säger två till tre. (3) Formkedjans besked "Nästan – avrunda först i sista steget" kan
@@ -688,9 +701,9 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
 - [ ] **d7: elevernas resultat.** Den gamla sidan hade nivåraden med prefixet `k1d7` och låset `k1d7_naddNiva3_smaforl`
   (borta, ordern); de nya bladen använder NivaRad med prefixet `k1d7` och momentets id
   (`k1d7_naddNiva<n>_stora|sma|storasma`). Blad 1 och 2 är alltid öppna. De gamla nycklarna står kvar orörda.
-- [ ] **Ny elevtext i d7 (2026-12-10), väntar tills beslutet om elevtextlåset är taget:** momentens namn, bladens och
+- [x] ~~**Ny elevtext i d7 (2026-12-10), väntar tills beslutet om elevtextlåset är taget:** momentens namn, bladens och
   testens rubriker och lästal ur filen, filmernas titlar och bankernas rubriker. Elevtext-låset: 2 739 nya och 254
-  borttagna (`verktyg/grindlogg/d7-elevtext-620c72d.txt`).
+  borttagna (`verktyg/grindlogg/d7-elevtext-620c72d.txt`).~~ **Rättat 2026-12-11 (order Elevtextlåset):** alla nuvarande texter godkända som utgångsläge (`elevtext-grind.js --uppdatera`). Texter som står ordagrant i en innehållsfil räknas som godkända; Codes egna texter sedan 2026-12-06 står i granskningslistan (ÖPPEN PUNKT: granskningslistan).
 - [ ] **Förlängningens besked efter punkt 4 (2026-12-10), förslag på ny elevtext:** beskedet `faktor` säger "Multiplicera
   täljaren och nämnaren med samma tal — det minsta av 10, 100 och 1000 som gör nämnaren till ett heltal.", men nu godtas
   varje faktor som gör nämnaren till ett heltal. Förslag: "Multiplicera täljaren och nämnaren med samma tal, så att
@@ -698,10 +711,10 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
 - [ ] **d6: elevernas resultat.** Den gamla sidan hade nivåraden med prefixet `k1d6`; de nya bladen använder NivaRad
   med samma prefix och momentets id (`k1d6_naddNiva<n>_stora|sma|storasma`). Blad 1 och 2 är alltid öppna. Det
   gamla bladet Decimaltal större än 1 loggade redan på `mult-rakna:sma`, som Små tal Blad 2 gör.
-- [ ] **Ny elevtext i d6 (2026-12-09), väntar tills beslutet om elevtextlåset är taget (Joachim 2026-12-10):** momentens namn (Stora tal, Små tal,
+- [x] ~~**Ny elevtext i d6 (2026-12-09), väntar tills beslutet om elevtextlåset är taget (Joachim 2026-12-10):** momentens namn (Stora tal, Små tal,
   Stora och små tal), bladens och testens rubriker och lästal ur filen, filmernas titlar (den gamla sidans) och
   bankernas rubriker (bladens rubrik för samma form). De fyra äldre titlarna i punkten "14 äldre elevtexter" står inte
-  längre på `ak7/k1/d6-multiplikation/index.html` (sidan är momentsidan); tre av dem är nu momentens namn.
+  längre på `ak7/k1/d6-multiplikation/index.html` (sidan är momentsidan); tre av dem är nu momentens namn.~~ **Rättat 2026-12-11 (order Elevtextlåset):** alla nuvarande texter godkända som utgångsläge (`elevtext-grind.js --uppdatera`). Texter som står ordagrant i en innehållsfil räknas som godkända; Codes egna texter sedan 2026-12-06 står i granskningslistan (ÖPPEN PUNKT: granskningslistan).
 - [ ] **d5: Division har ingen föreläsning.** Momentsidan visar "Föreläsningar — Kommer senare" för Division med 10,
   100 och 1000 (ordern); Multiplikation visar filmen. Filmen läggs in i `js/data/forelasningar.js` när den finns.
 - [ ] **d5: den långa enheten "kartonger"** (Division Blad 3A uppgift 6) fick inte plats i enhetsrutan (90 px, sju
@@ -715,10 +728,10 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   `k1d4_klar_*`, `k1d4_niva_*` och `k1d4_naddNiva2_*` (nivå 2 på Bråk ↔ decimal och Tiondelar & hundradelar). De nya
   bladen använder NivaRad med prefixet `k1d4` (`k1d4_naddNiva<n>_brakdec|hundra`); Blad 1 och 2 är alltid öppna, så
   ingen nivå går förlorad. De gamla nycklarna står kvar orörda.
-- [ ] **Ny elevtext i d4 (2026-12-08), väntar på godkännande i elevtextlistan:** bladens rubriker och lästal ur
+- [x] ~~**Ny elevtext i d4 (2026-12-08), väntar på godkännande i elevtextlistan:** bladens rubriker och lästal ur
   filen, metodträningens namn (Bråk → decimal, Decimal → bråk, Tiondelar och hundradelar, Förläng till hundradelar)
   och bankernas rubriker (bladens rubrik för samma typ, eftersom filen bara har uppgiften). Efter flytten till bladkärnan b
-  (2026-12-08) är bladets rubrik momentets namn (Bråkform och decimalform, Tiondelar och hundradelar).
+  (2026-12-08) är bladets rubrik momentets namn (Bråkform och decimalform, Tiondelar och hundradelar).~~ **Rättat 2026-12-11 (order Elevtextlåset):** alla nuvarande texter godkända som utgångsläge (`elevtext-grind.js --uppdatera`). Texter som står ordagrant i en innehållsfil räknas som godkända; Codes egna texter sedan 2026-12-06 står i granskningslistan (ÖPPEN PUNKT: granskningslistan).
 - [x] **d2, d3 och d4: de tunga grindarna**, körda 2026-12-08 efter kedjan, en i taget (`--sida`; loggarna
   `verktyg/grindlogg/d2-*-048db93.txt`, `d3-*-048db93.txt`, `d4-*-048db93.txt`). Gröna: flerruts, brytning, keypad,
   momentsida på alla tre; nämnare på d2 och d4; smalruta på d3; loggning på d2 (32 sidor, 606 försök) och d3 (18 sidor,
@@ -759,11 +772,11 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   inte längre evidens på faktorer. Ramen har ingen drill för 25 · 16 = 25 · 4 · 4. Förslag: kortet öppnar lövets bank
   (drill.html?bank=k1d2:mult-metoder-faktorer) eller döljs. Ändringen syns i kartan och kunskapsläget (sidor utanför
   ordern), så den är inte gjord.
-- [ ] **Ny och ändrad elevtext i d2 (2026-12-07), väntar på godkännande i elevtextlistan:** lövet
+- [x] ~~**Ny och ändrad elevtext i d2 (2026-12-07), väntar på godkännande i elevtextlistan:** lövet
   `mult-metoder:kompensation` "Kompensationsmetoden" med begreppet "Räkna med ett runt tal och kompensera: 19·6 = 20·6
   − 1·6."; `mult-metoder:faktorer` fick begreppet "Dela upp en faktor i faktorer: 25·16 = 25·4·4 = 100·4." (förut
   "Dela upp en faktor: 19·8 = 20·8 − 1·8.", som beskrev kompensationen). Bankens rubrik "Beräkna genom att dela upp i
-  faktorer" är bladens rubrik för samma typ (filen har bara uppgiften).
+  faktorer" är bladens rubrik för samma typ (filen har bara uppgiften).~~ **Rättat 2026-12-11 (order Elevtextlåset):** alla nuvarande texter godkända som utgångsläge (`elevtext-grind.js --uppdatera`). Texter som står ordagrant i en innehållsfil räknas som godkända; Codes egna texter sedan 2026-12-06 står i granskningslistan (ÖPPEN PUNKT: granskningslistan).
 - [x] ~~**Smalruta-svepet, d2 (2026-12-07): 1 rött på 0,1 px.** Avskriftsrutan "(4 + 6) · 3" (Prioriteringsregeln Blad 2,
   1536 × 864): tom ruta 96 px (inre 80 px), texten 80,1 px. Svepet avrundar texten uppåt till 81 px; rutan växer bara
   när texten går förbi kanten (scrollWidth), så den växer inte. Ingen synlig klippning. Grinden och kärnan är inte
@@ -941,9 +954,9 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   ett blad i A och B ur `ak8-procent-moment3-blandat-kontrollerad.md`, på `ak8/k3/d3-miniraknare/uppgift.html`
   (`js/motor/blad/blad-ak8-k3-d3-blandat.js`), raden "Blad 1 Blandat" efter Andelen, Delen och Det hela. Planen är
   `procent-ak8-plan-v2-moment3-d-kontrollerad.md`.
-- [ ] **Nya elevtexter på det blandade bladet väntar på godkännande:** de 24 uppgifterna, introt, etiketterna "Buss:",
+- [x] ~~**Nya elevtexter på det blandade bladet väntar på godkännande:** de 24 uppgifterna, introt, etiketterna "Buss:",
   "Byter:", "Idrott:", "Simmar:" och typvalets texter (samma som moment 2). Radnamnet **"Blandat"** är godkänt
-  (Joachim 2026-12-08, svar på morgonrapporten punkt 3).
+  (Joachim 2026-12-08, svar på morgonrapporten punkt 3).~~ **Rättat 2026-12-11 (order Elevtextlåset):** alla nuvarande texter godkända som utgångsläge (`elevtext-grind.js --uppdatera`). Texter som står ordagrant i en innehållsfil räknas som godkända; Codes egna texter sedan 2026-12-06 står i granskningslistan (ÖPPEN PUNKT: granskningslistan).
 - [x] **Det blandade bladet har ingen spärr.** Stängd: BESLUT Joachim 2026-12-08 (punkt 3), ingen spärr. Det är ett enda blad och alltid öppet. Rätta rutor sparas inte som
   nivå (NivaRad skriver bara när det finns ett blad efter).
 - [ ] **F-momentet har ingen metodträning** ("Kommer senare" på avsnittens sidor och på åttans moment 3).
