@@ -385,20 +385,31 @@ uppgift 16 ny mening.
   böcker startas när de öppnas (`direkt: true` i `ak7/terminsprov/bok.html`), och resultatsidan har "Avsluta och
   rätta" under ett pågående försök. Repetitionsprovet är oförändrat. Faktorträdet är repetitionsprovets
   (`faktortrad.js`), oförändrat, med reglerna där.
-- [ ] **T1. En gjord bok startas inte om när den öppnas:** den visar sitt resultat och de låsta svaren, och
+- [x] **T1. En gjord bok startas inte om när den öppnas:** den visar sitt resultat och de låsta svaren, och
   startuppslagets "Starta testet" gör den igen (som förut). Skäl: annars försvinner resultatet när eleven öppnar boken
   för att titta på det. Backa: villkoret `!st0.senaste` i `oppna` (`repprov-bok.js`).
-- [ ] **T2. Ordsvaret godtas också utan mellanslag** ("4hundratal"), eftersom bladens `jamforFritext` tar bort alla
+- [x] **T2. Ordsvaret godtas också utan mellanslag** ("4hundratal"), eftersom bladens `jamforFritext` tar bort alla
   mellanslag. Värdet som tal (400) är fel ("Svara med ord"). Knappsatsen står kvar vid rutan; ordet skrivs med
   tangentbordet (rutan har inputmode text, så surfplattans tangentbord öppnas). Backa: `rattaOrd` i kärnan.
-- [ ] **T3. Markera: valrutans stil står som en kopia i `repprov.css`** (`.repprov-sida .rp-markera .valruta-btn`), eftersom
+- [x] ~~**T3. Markera: valrutans stil står som en kopia i `repprov.css`** (`.repprov-sida .rp-markera .valruta-btn`), eftersom
   provets sida inte laddar bladens stilfiler (de har globala regler för `.ovn-in` och `.brak`). Klassnamnen och
-  beteendet (ett tryck markerar, ett till tar bort) är bladens. Backa: reglerna i `repprov.css`.
-- [ ] **T4. Talföljder i frågan fick samma mellanrum** (Algebra bok 2 uppgift 2 och 3, A och B: "8   13   18   23   …"),
+  beteendet (ett tryck markerar, ett till tar bort) är bladens. Backa: reglerna i `repprov.css`.~~ **Rättat 2026-12-11 (Joachim: "Kopiera inte bladens stil till provets stilfil. Ladda bladens
+  stilfil … och ta bort kopian"):** `ak7/terminsprov/bok.html` laddar bladens `ak7-k1blad-kanon.css` och `karna-b-grund.css`
+  (valknapparnas grundform står i den ena, det markerade läget i den andra), och kopiorna är borta ur `repprov.css`, också
+  algebrafigurernas (`af-*`, samma regler som i `ak7-k1blad-kanon.css`). Kontrollen: beräknad stil och läge för varje
+  element på varje uppslag i sju böcker före och efter. Identiskt utom uppgift 14:s uppslag, där valknapparna har
+  bladens stil och 14c–d flyttats 4 px nedåt. Skärmbild: `bok1a-uppg14-bladstil-1366x768.png`.
+- [ ] **T6. Förslag, inte gjort: valknapparnas typsnitt.** Bladens stil skriver `'Cormorant Garamond'`, som provsidan inte laddar,
+  så siffrorna står i webbläsarens serif, som knappsatsens (`keypad.css` skriver samma typsnitt). Att ladda bladens
+  `fonts/fonts.css` på provsidan ger knapparna bladens typsnitt men ändrar också knappsatsen och figurernas etiketter
+  (`'Source Serif 4'`), alltså mer än knapparna. Inte gjort: din kontroll var att inget annat ändras.
+- [x] **T4. Talföljder i frågan fick samma mellanrum** (Algebra bok 2 uppgift 2 och 3, A och B: "8   13   18   23   …"),
   som samma fel som bok 1 uppgift 7. Texten efter följden ("Uttryck: 8n, 5n + 3, n + 5") står efter ett större
   mellanrum. Backa: `foljdFraga` i `repprov-bok.js`.
 - [ ] **T5. Nya elevtexter:** "Avsluta och rätta", uppgift 14:s rubrik "Primtal." och deluppgifter, uppgift 3:s och 16:s
   nya meningar och ordsvarens facit. De står i elevtextpunkten (ÖPPEN PUNKT: elevtexterna).
+
+**Joachim 2026-12-11: T1, T2 och T4 godkända.**
 
 **Genomgången av alla böcker** (15 böcker, A och B, 30 prov):
 - Knappen: alla 30 prov startas när de öppnas och har "Avsluta och rätta" sist (en ändring i `bok.html`).
@@ -412,6 +423,9 @@ Byggt ordagrant ur `doc/innehall/plugg-slutprov-algebra-*.md`: Uttryck, Mönster
 Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. Fria rutan kopplar plattformens rättare
 (KONVENTIONER: ALGEBRA I FRIA RUTAN). Beslut där ordern eller filerna inte räckte, med hur de backas:
 
+- [ ] **ÖPPEN PUNKT (2026-12-11): ordern om A1, A2 och A9.** Joachims svar på rapporten om bok 1 säger "Kör sedan ordern om
+  A1, A2 och A9 … om den inte redan är körd", men ordern finns inte i chatten eller i Hämtade filer. Inget gjort; väntar
+  på ordern.
 - [ ] **A1. Stickfiguren (Mönster uppgift 4) står som text**, som innehållsfilen skriver den ("(Figur: en figurserie av
   stickor. Figur 1 har 9 stickor …)"). Skäl: att rita den kräver en ny figurfamilj i `SvgAlgebraFigur`, och ordern säger
   ingen ny komponent. Triangeln (Förenkla uppgift 6) ritas med den befintliga `sidtriangel`. Förslag: en stickfigur som

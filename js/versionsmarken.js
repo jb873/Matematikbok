@@ -245,7 +245,7 @@
     "js/repprov/repprov-bok.js": "f8f12bd4",
     "js/repprov/repprov-karna.js": "c952e171",
     "js/repprov/repprov-samling.js": "9f3e3ab4",
-    "js/repprov/repprov.css": "ba397f6a",
+    "js/repprov/repprov.css": "ada0ee3b",
     "stil.css": "684accc0"
   };
   var s = document.currentScript, rot = s && s.src ? s.src.replace(/js\/versionsmarken\.js(?:[?#].*)?$/, '') : '';
