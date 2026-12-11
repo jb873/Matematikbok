@@ -402,19 +402,38 @@ function raderAv(svar){
   return (Array.isArray(svar) ? svar : []).map(function(r){ r = Array.isArray(r) ? r : []; return { vl: radText(r[0]), hl: radText(r[1]) }; })
     .filter(function(r){ return r.vl !== '' || r.hl !== ''; });
 }
-function rattaEkvation(d, rader){
-  var EP = window.EkvParser, ER = window.EkvRattare, v = d.variabel || 'x', uppg;
-  if(!EP || !ER) return 'fel';
+/* EKVATIONENS DOM PER RAD (A9, Joachim 2026-12-11): samma dom som rättningen, med raden den gäller, så att sidan efter
+   avslut kan markera raderna som ekvationssidan i k3 d4 (EkvKedja.markera). svar: elevens rader [vl, hl] som de står,
+   tomma rader med. Ut: { status: per rad 'ok' | 'fel' | null (tom, eller inte nådd efter första felaktiga raden),
+   besked: EkvRattare-nyckel eller null, klar, fel }. klar är rättningen (rattaRader). En avskriven tryckt ekvation (A4)
+   är godkänd och får 'ok'. Utan tryckt ekvation är första raden elevens ekvation: fel lösning gör den till den felaktiga
+   raden. Raderna för få: sista ifyllda raden är röd, som på ekvationssidan. */
+function ekvationDom(d, svar){
+  var alla = (Array.isArray(svar) ? svar : []).map(function(r){ r = Array.isArray(r) ? r : []; return { vl: radText(r[0]), hl: radText(r[1]) }; });
+  var plats = [], status = alla.map(function(){ return null; }), ut = { status: status, besked: null, klar: false, fel: false };
+  alla.forEach(function(r, i){ if(r.vl !== '' || r.hl !== '') plats.push(i); });
+  var rader = plats.map(function(i){ return alla[i]; });
+  var EP = window.EkvParser, ER = window.EkvRattare, v = d.variabel || 'x', uppg, forst = 0;
+  if(!rader.length) return ut;
+  if(!EP || !ER){ ut.fel = true; return ut; }
   if(d.ekvation){
     uppg = { vl: d.ekvation.vl, hl: d.ekvation.hl };
-    if(rader.length && EP.upprepar(uppg, rader[0])) rader = rader.slice(1);
+    if(EP.upprepar(uppg, rader[0])){ status[plats[0]] = 'ok'; forst = 1; }
   } else {
-    uppg = rader[0]; rader = rader.slice(1);
+    uppg = rader[0]; forst = 1;
     var e = EP.parseEkvation(uppg.vl, uppg.hl, { variabel: v });
-    if(!EP.harUnikLosning(e) || !lika(EP.losningAv(e), +[].concat(d.svar)[0])) return 'fel';
+    if(!EP.harUnikLosning(e) || !lika(EP.losningAv(e), +[].concat(d.svar)[0])){ status[plats[0]] = 'fel'; ut.fel = true; return ut; }
+    status[plats[0]] = 'ok';
   }
-  if(!rader.length) return 'fel';
-  return ER.domKedja({ vl: uppg.vl, hl: uppg.hl, variabel: v }, rader, { lage: 'utskriven', regler: { sistaRaden: true } }).klar ? 'ratt' : 'fel';
+  var rest = rader.slice(forst);
+  // Bara svaret (x = 21) som enda rad, utan tryckt ekvation: för få rader, som ekvationssidans forFa (sista raden röd)
+  if(!rest.length && !d.ekvation && EP.arLost(uppg.vl, uppg.hl, { variabel: v })){ status[plats[0]] = 'fel'; ut.besked = 'forFa'; ut.fel = true; }
+  if(!rest.length) return ut;
+  var dom = ER.domKedja({ vl: uppg.vl, hl: uppg.hl, variabel: v }, rest, { lage: 'utskriven', regler: { sistaRaden: true } });
+  dom.status.forEach(function(s, j){ if(s === 'ok' || s === 'fel') status[plats[forst + j]] = s; });
+  if(dom.forFa && dom.sistIfylld >= 0) status[plats[forst + dom.sistIfylld]] = 'fel';
+  ut.besked = dom.besked; ut.klar = dom.klar; ut.fel = status.indexOf('fel') >= 0;
+  return ut;
 }
 function rattaUtrakning(d, rader){
   var led = [], facit = +[].concat(d.svar)[0];
@@ -434,7 +453,7 @@ function rattaRader(d, svar){
   if(!Array.isArray(svar)) return svar == null || String(svar).trim() === '' ? 'tom' : 'fel';
   var rader = raderAv(svar);
   if(!rader.length) return 'tom';
-  return d.rader === 'ekvation' ? rattaEkvation(d, rader) : rattaUtrakning(d, rader);
+  return d.rader === 'ekvation' ? (ekvationDom(d, svar).klar ? 'ratt' : 'fel') : rattaUtrakning(d, rader);
 }
 
 // En dels status: 'ratt', 'fel' eller 'tom' (inte besvarad).
@@ -618,7 +637,7 @@ function tidText(ts){
 window.Repprov = {
   registrera: registrera, hamta: hamta, kortTitel: kortTitel, alla: function(){ return Object.keys(PROV).map(hamta); },
   moment: moment, momentAv: momentAv, momentRubrik: momentRubrik, maxPoang: maxPoang, uppgiftPoang: uppgiftPoang, nod: nod, momentNamn: momentNamn,
-  lasTal: lasTal, rattaDel: rattaDel, lovAv: lovAv, uppgiftLov: uppgiftLov, antalRutor: antalRutor, harMellanled: harMellanled, harMetodled: harMetodled, lasSlut: lasSlut, formBesked: formBesked, storeFor: storeFor, brakText: brakText, harOverslag: harOverslag, raderAv: raderAv, ratta: ratta, farg: farg, tranaMer: tranaMer,
+  lasTal: lasTal, rattaDel: rattaDel, lovAv: lovAv, uppgiftLov: uppgiftLov, antalRutor: antalRutor, harMellanled: harMellanled, harMetodled: harMetodled, lasSlut: lasSlut, formBesked: formBesked, storeFor: storeFor, brakText: brakText, harOverslag: harOverslag, raderAv: raderAv, ekvationDom: ekvationDom, ratta: ratta, farg: farg, tranaMer: tranaMer,
   las: las, spara: spara, status: status, starta: starta, sparaSvar: sparaSvar, avsluta: avsluta, tidText: tidText, tidKort: tidKort, namn: namn,
   nyckel: nyckel
 };

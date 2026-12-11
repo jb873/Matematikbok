@@ -228,6 +228,18 @@ button.ft-nod:disabled { cursor: default; }
 .rp-rader .eq-eq, .rp-rader .eq-uppg-eq { justify-self: center; color: var(--dampad); }
 .rp-rader .eq-uppg-vl, .rp-rader .eq-uppg-hl, .rp-rader .eq-uppg-eq { font-weight: 700; padding: 0 .3em; }
 .rp-rader .eq-status { width: 0; }
+/* EFTER AVSLUT (A9, Joachim 2026-12-11): ekvationssidans markering (EkvKedja.markera sätter .rad-ok/.rad-fel och ✓/✗ i
+   statuscellen, färgad med var(--green)/var(--red)). Reglerna står i ekv-kedja.css, som inte kan laddas här (se ovan);
+   dess färger och mått står därför här, avgränsade till radrutan: :root-färgerna, kanten, statuscellen och
+   beskedraden (.uppg-klar/.uppg-forfa och bladets besked: 14 px, grön och röd). */
+.rp-rader { --green: #2d6a4f; --red: #b3261e; --green-dk: #26543f; --red-dk: #8f1d17; }
+.rp-rader .rad-ok .sida { border-color: var(--green); }
+.rp-rader .rad-fel .sida { border-color: var(--red); }
+.rp-rader .eq-status:not(:empty) { width: 24px; font-size: 17px; text-align: center; }
+.rp-rad-besked { font-size: 14px; margin-top: 8px; max-width: 52ch; }
+.rp-rad-besked.ok { color: var(--green-dk); }
+.rp-rad-besked.fel { color: var(--red-dk); }
+.rp-rad-besked[hidden] { display: none; }
 .rp-rader .sida { position: static; display: inline-flex; flex-direction: row; flex-wrap: nowrap; align-items: center;
   width: auto; height: auto; min-width: 5.4em; min-height: 1.8em; padding: 0 .3em; box-sizing: border-box; font-size: 1em;
   line-height: 1.2; background: #fffdf8; border: 1.5px solid var(--rp-kant); border-radius: 6px; }

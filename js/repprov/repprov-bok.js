@@ -78,7 +78,13 @@ var TEXT = {
   perMoment:  { rubrik: 'Poäng per moment' },
   exempelRuta: { rubrik: 'Exempel' },
   nyRad:      { titel: '+ Ny rad' },                 // samma knapp som ekvationssidans (EKV_TEXT.nyRad)
-  rad:        { etikett: 'rad i lösningen' }
+  rad:        { etikett: 'rad i lösningen' },
+  // EFTER AVSLUT (A9, Joachim 2026-12-11): ekvationssidans besked under raderna, samma text som där (EKV_TEXT i
+  // ekvationer-balans.js, som inte laddas här: den monterar en egen knappsats). Övriga besked: EkvRattare.beskedText.
+  radKlar:    { titel: '✓ Löst!' },                    // EKV_TEXT.klar
+  radFel:     { hint: 'Någon rad har inte samma värde på båda sidor – den är rödmarkerad.' },   // EKV_TEXT.fel
+  radPagang:  { hint: 'De ifyllda raderna stämmer. Fortsätt tills variabeln står ensam i vänsterledet.' },   // EKV_TEXT.pagang
+  radForFa:   { hint: 'Skriv ut varje steg: först operationen i båda leden, sedan resultatet.' }    // EKV_TEXT.forFa (läget utskriven)
 };
 function fyll(t, v){ return String(t).replace(/\{(\w+)\}/g, function(m, k){ return v && v[k] != null ? v[k] : m; }); }
 var ROMERSK = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
@@ -410,6 +416,23 @@ function raderDel(d, rutor, bokstav){
     lasa = pa; knapp.hidden = pa;
     [].forEach.call(grid.querySelectorAll('input'), function(i){ i.disabled = pa; });
   };
+  /* EFTER AVSLUT (A9, Joachim 2026-12-11): raderna markeras som på ekvationssidan i k3 d4, med dess egen markering
+     (EkvKedja.markera: radens kant och ✓ eller ✗). Kärnans ekvationDom ger domen per rad: raderna fram till den första
+     felaktiga, den röd, raderna efter den orörda. Beskedet under raderna som ekvationssidans: rättarens besked
+     (EkvRattare.beskedText), annars "Någon rad …", "✓ Löst!" eller "De ifyllda raderna stämmer …". dom null: inga
+     markeringar (pågående försök, eller en uträkning). */
+  var besked = h('div', { class: 'rp-rad-besked', hidden: true });
+  var visa = function(dom){
+    rader.forEach(function(r){ K.rensa(r); });
+    besked.hidden = true; besked.textContent = ''; besked.className = 'rp-rad-besked';
+    if(!dom) return;
+    rader.forEach(function(r, i){ var s = dom.status[i]; if(s === 'ok' || s === 'fel') K.markera(r, s === 'ok'); });
+    if(dom.status.every(function(s){ return s == null; })) return;
+    var text = dom.besked ? (dom.besked === 'forFa' ? TEXT.radForFa.hint : window.EkvRattare.beskedText(dom.besked, vars))
+      : dom.fel ? TEXT.radFel.hint : dom.klar ? TEXT.radKlar.titel : TEXT.radPagang.hint;
+    besked.textContent = text; besked.hidden = false;
+    besked.className = 'rp-rad-besked ' + (dom.klar ? 'ok' : (dom.besked || dom.fel) ? 'fel' : 'ok');
+  };
   var forst = Math.max(1, (Array.isArray(d.led) ? d.led.length : 2) - (d.ekvation ? 1 : 0));
   for(var i = 0; i < forst; i++) nyRad();
   grid.addEventListener('input', function(){ Repprov.sparaSvar(def.id, d.nyckel, varde()); });
@@ -421,12 +444,13 @@ function raderDel(d, rutor, bokstav){
       rader.forEach(function(r, i){ var x = lista[i] || ['', '']; fyllSida(r.vlSida, x[0], vars); fyllSida(r.hlSida, x[1], vars); });
       laas(lasa);
     },
-    lasa: laas } });
+    lasa: laas,
+    visa: visa } });
   return h('div', { class: 'rp-del rp-del-rader', 'data-nyckel': d.nyckel }, bokstav,
     d.fraga && !d.ekvation && h('span', { class: 'rp-fraga', text: mattext(d.fraga) }),
     // enheten ("Elsa: … år") står till höger om raderna, vid den sista
     h('div', { class: 'rp-rader' }, h('div', { class: 'rp-rader-rad' }, grid, d.enhet && h('span', { class: 'rp-enhet', text: d.enhet })),
-      h('div', { class: 'rp-rader-fot' }, knapp)));
+      besked, h('div', { class: 'rp-rader-fot' }, knapp)));
 }
 
 /* FIGUREN (algebran, 2026-12-11): innehållsfilens "(Figur: en triangel med sidorna …)" ritas med plattformens
@@ -551,7 +575,10 @@ function ritaRutor(){
         });
         if(r.besked){ var b = !oppen && st.senaste ? Repprov.formBesked(r.del, v) : null; r.besked.textContent = b || ''; r.besked.hidden = !b; }
       }
-      else if(r.rader){ r.rader.lasa(false); r.rader.satt(v); r.rader.lasa(!oppen); }
+      else if(r.rader){
+        r.rader.lasa(false); r.rader.satt(v); r.rader.lasa(!oppen);
+        r.rader.visa(!oppen && st.senaste && r.del.rader === 'ekvation' ? Repprov.ekvationDom(r.del, v) : null);
+      }
       else if(r.markera){ r.markera.satt(v); r.markera.lasa(!oppen); }
       else { r.trad.satt(v || null); r.trad.lasa(!oppen); }
     });

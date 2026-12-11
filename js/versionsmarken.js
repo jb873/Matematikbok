@@ -242,10 +242,10 @@
     "js/provbyggare/provbyggar-motor.css": "1b0699ab",
     "js/provbyggare/provbyggar-motor.js": "c8222971",
     "js/repprov/faktortrad.js": "7754ecf6",
-    "js/repprov/repprov-bok.js": "f8f12bd4",
-    "js/repprov/repprov-karna.js": "c952e171",
+    "js/repprov/repprov-bok.js": "04ac4bf1",
+    "js/repprov/repprov-karna.js": "24cefc2b",
     "js/repprov/repprov-samling.js": "9f3e3ab4",
-    "js/repprov/repprov.css": "ada0ee3b",
+    "js/repprov/repprov.css": "a170e15e",
     "stil.css": "684accc0"
   };
   var s = document.currentScript, rot = s && s.src ? s.src.replace(/js\/versionsmarken\.js(?:[?#].*)?$/, '') : '';

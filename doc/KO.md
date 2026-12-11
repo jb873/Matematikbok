@@ -367,7 +367,8 @@ punkterna står vid punkterna nedan.
   starttext (N20). 2026-12-11, efter Algebra: 3271 nya och 268 borttagna (`verktyg/grindlogg/alg-elevtext-9a2e40e.txt`),
   med algebraböckernas rubriker, uppgifter och facit och radrutornas "+ Ny rad" och "rad i lösningen" (A14). Efter bok 1 v2
   (2026-12-11): 3275 nya och 268 borttagna (`verktyg/grindlogg/tp1-elevtext-d5885a8.txt`), med "Avsluta och rätta" och bok 1:s
-  nya texter (T5).
+  nya texter (T5). Efter A9 (2026-12-11): 3279 nya och 268 borttagna (`verktyg/grindlogg/a129-elevtext-f3273ba.txt`), med
+  radernas fyra besked efter avslut (`TEXT.radKlar`, `radFel`, `radPagang`, `radForFa`; ekvationssidans texter, A9e).
 - [ ] **ÖPPEN PUNKT (2026-12-11, inget beslut): yt-kontraktet är rött på K2 Byta form, bladet Bråk ↔ decimal** (8 ytor:
   AUTOSPACE, "3+4" blir inte "3 + 4" i bråkcellen `friv-t`). Felet fanns före nattens arbete (samma 8 på b4f4522 och på
   fa6bda7); det märktes när grinden kördes på sidan för N28. Inte ändrat: utanför ordern. Logg:
@@ -399,10 +400,11 @@ uppgift 16 ny mening.
   algebrafigurernas (`af-*`, samma regler som i `ak7-k1blad-kanon.css`). Kontrollen: beräknad stil och läge för varje
   element på varje uppslag i sju böcker före och efter. Identiskt utom uppgift 14:s uppslag, där valknapparna har
   bladens stil och 14c–d flyttats 4 px nedåt. Skärmbild: `bok1a-uppg14-bladstil-1366x768.png`.
-- [ ] **T6. Förslag, inte gjort: valknapparnas typsnitt.** Bladens stil skriver `'Cormorant Garamond'`, som provsidan inte laddar,
+- [x] ~~**T6. Förslag, inte gjort: valknapparnas typsnitt.** Bladens stil skriver `'Cormorant Garamond'`, som provsidan inte laddar,
   så siffrorna står i webbläsarens serif, som knappsatsens (`keypad.css` skriver samma typsnitt). Att ladda bladens
   `fonts/fonts.css` på provsidan ger knapparna bladens typsnitt men ändrar också knappsatsen och figurernas etiketter
-  (`'Source Serif 4'`), alltså mer än knapparna. Inte gjort: din kontroll var att inget annat ändras.
+  (`'Source Serif 4'`), alltså mer än knapparna. Inte gjort: din kontroll var att inget annat ändras.~~
+  **Joachim 2026-12-11 (order A1, A2, A9): inte gjort, typsnittet står kvar.**
 - [x] **T4. Talföljder i frågan fick samma mellanrum** (Algebra bok 2 uppgift 2 och 3, A och B: "8   13   18   23   …"),
   som samma fel som bok 1 uppgift 7. Texten efter följden ("Uttryck: 8n, 5n + 3, n + 5") står efter ett större
   mellanrum. Backa: `foljdFraga` i `repprov-bok.js`.
@@ -423,16 +425,35 @@ Byggt ordagrant ur `doc/innehall/plugg-slutprov-algebra-*.md`: Uttryck, Mönster
 Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. Fria rutan kopplar plattformens rättare
 (KONVENTIONER: ALGEBRA I FRIA RUTAN). Beslut där ordern eller filerna inte räckte, med hur de backas:
 
-- [ ] **ÖPPEN PUNKT (2026-12-11): ordern om A1, A2 och A9.** Joachims svar på rapporten om bok 1 säger "Kör sedan ordern om
+- [x] ~~**ÖPPEN PUNKT (2026-12-11): ordern om A1, A2 och A9.** Joachims svar på rapporten om bok 1 säger "Kör sedan ordern om
   A1, A2 och A9 … om den inte redan är körd", men ordern finns inte i chatten eller i Hämtade filer. Inget gjort; väntar
-  på ordern.
+  på ordern.~~ **Ordern kom 2026-12-11 ("Terminsprov Algebra, punkterna A1, A2 och A9"): A2 och A9 byggda, A1 rapporterad
+  före bygget (se A1). A3 och A8 står kvar som de är.**
 - [ ] **A1. Stickfiguren (Mönster uppgift 4) står som text**, som innehållsfilen skriver den ("(Figur: en figurserie av
   stickor. Figur 1 har 9 stickor …)"). Skäl: att rita den kräver en ny figurfamilj i `SvgAlgebraFigur`, och ordern säger
   ingen ny komponent. Triangeln (Förenkla uppgift 6) ritas med den befintliga `sidtriangel`. Förslag: en stickfigur som
   egen order. Backa: fältet `intro` i datan.
-- [ ] **A2. Förslag, inte gjort: Mina kunskaper visar fortfarande kapitel 1 och 2** (N4). Algebraböckerna loggar i
+  **ÖPPEN PUNKT, väntar på Joachims val (order 2026-12-11: "Stanna och rapportera familjen, figurernas antal och det nya
+  facit innan du bygger").** Ordern: en befintlig stickfamilj i `svg-monster.js` vars uttryck inte finns i k3:s blad,
+  banker, test eller Terminsprovet. Sökt i 139 filer (k3:s blad, sidor, övningar, banker och test, innehållsfilerna och
+  hela Terminsprovet; skrivsätten 5n + 1, 5·n+1, 5n − 1 med −, – eller -): ALLA åtta stickfamiljers egna uttryck finns, var
+  och ett i minst tio filer (kvadrater 3n + 1, trianglar 2n + 1, sexhorningar och langaSexhorningar 5n + 1,
+  fristaendeTrianglar 3n, triangelremsa 4n − 1, kvadraterDiagonal 5n, fristaendeSexhorningar 6n). Fria uttryck finns bara
+  om figur 1 är familjens steg 2, 3 eller 4 (samma familj och ritare, figurerna numreras från ett senare steg; antalet
+  räknat ur det ritade): trianglar 2–4: 5, 7, 9 (2n + 3); trianglar 3–5: 7, 9, 11 (2n + 5); sexhorningar 3–5: 16, 21, 26
+  (5n + 11); fristaendeTrianglar 3–5: 9, 12, 15 (3n + 6); fristaendeTrianglar 4–6: 12, 15, 18 (3n + 9); triangelremsa 3–5:
+  11, 15, 19 (4n + 7); fristaendeSexhorningar 2–4: 12, 18, 24 (6n + 6). Förslag: A sexhorningar 3–5 (16, 21, 26 stickor,
+  facit 5n + 11), B triangelremsa 3–5 (11, 15, 19 stickor, facit 4n + 7). Rättningen godtar likvärdiga skrivsätt
+  (5(n + 2) + 1, 16 + 5(n − 1)) och underkänner familjens eget 5n + 1. Bild: `natt/a1/a1-forslag.png` i sessionens
+  scratchpad.
+- [x] ~~**A2. Förslag, inte gjort: Mina kunskaper visar fortfarande kapitel 1 och 2** (N4). Algebraböckerna loggar i
   kapitel 3:s store (`MasteryK3`), så kapitel 3:s kunskapsläge hör hemma i listan `mina` på momentsidan. Inte ändrat:
-  ordern sa inget om Mina kunskaper.
+  ordern sa inget om Mina kunskaper.~~ **Rättat 2026-12-11 (order A1, A2, A9):** Mina kunskaper i Terminsprov har
+  Taluppfattning, Bråk och Algebra; Algebra visar `ak7/k3/kunskapslage/index.html?embed=1`, som kapitel 3:s egna
+  momentsidor. Kontroll: provets alla 15 algebralöv finns som lövnoder i K3-taxonomin, och kartan färgas av loggningen.
+  Iakttagelse, inget ändrat (kapitel 3:s egen sida): räknaren överst ("0 av 4 färdigheter befästa") räknar bara de lövnoder
+  som har en övningskälla (`generator` eller `bank`, `harKalla` i `karta-motor.js`), i dag 4; provets löv utan källa
+  syns i kartan men inte i räknaren.
 - [ ] **A3. En ekvationsrad rättas inte mot uppgiftens ekvation när ekvationen inte står tryckt** (Problemlösning, Mönster
   uppgift 6): elevens första rad ska ha facits lösning, och alla rader samma lösning. En annan ekvation med samma
   lösning godtas alltså. Skäl: uppgiftens ekvation kan skrivas på många sätt (x + x + 8 = 46, 2x + 8 = 46, 8 + 2x = 46),
@@ -449,9 +470,28 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
 - [ ] **A8. Förenkla visar förenklingsrättningens alla besked för rätt värde i fel form**, inte bara bokstavsordningen
   (också "Rätt värde – men två termer hör ihop. Slå ihop dem." och de andra i `AlgBrak`). Skäl: samma rättning; beskedet
   visar att värdet var rätt, som "Skriv svaret i <form>" (N23). Backa: `formBesked` i kärnan.
-- [ ] **A9. Ekvationsrättarens besked per rad visas inte, och raderna färgas inte efter avslut**; deluppgiften är rätt
+- [x] ~~**A9. Ekvationsrättarens besked per rad visas inte, och raderna färgas inte efter avslut**; deluppgiften är rätt
   eller fel som andra rutor. Skäl: provet har inga besked per ruta utom formbeskedet. Förslag: visa radernas status
-  efter avslut, som ekvationssidan.
+  efter avslut, som ekvationssidan.~~ **Rättat 2026-12-11 (order A1, A2, A9):** efter avslut markeras ekvationsraderna
+  med ekvationssidans `EkvKedja.markera` (kanten grön eller röd, ✓ eller ✗): raderna fram till den första felaktiga, den
+  röd, raderna efter orörda; för få rader gör sista ifyllda raden röd. Under raderna ekvationssidans besked (KONVENTIONER:
+  ALGEBRA I FRIA RUTAN, EFTER AVSLUT). Domen per rad är kärnans nya `ekvationDom`, och rättningen läser samma dom: prövat
+  mot den gamla `rattaEkvation` på 584 svar i 36 ekvationsdelar (facit, tomma rader, avskriven ekvation, rader borttagna,
+  ändrade, omvända, bara svaret, annan bokstav, tomt): samma dom överallt. Skärmbild: `natt/a1/bok4a-uppg1-avslut-true-
+  1366x768.png`. Beslut där ordern inte räckte:
+  - [ ] **A9a. Bara svaret (x = 21) som enda rad utan tryckt ekvation** (Mönster 6, Problemlösning): "Skriv ut varje steg …"
+    och raden röd, som ekvationssidans för få rader; rättningen var redan fel. Backa: raden "Bara svaret" i `ekvationDom`.
+  - [ ] **A9b. Fel lösning i elevens egen ekvation** (ingen tryckt ekvation): första raden röd med "Någon rad har inte samma
+    värde på båda sidor – den är rödmarkerad.", som en rad som inte följer.
+  - [ ] **A9c. En avskriven tryckt ekvation (A4) är grön**, eftersom den godtas.
+  - [ ] **A9d. Uträkningarna (`rader: 'utrakning'`, Mönster 7, Problemlösning) markeras inte:** ekvationssidan har inga
+    uträkningar och alltså ingen markering att låna. Förslag: egen order om de ska markeras.
+  - [ ] **A9e. Fyra texter och färgerna är kopierade.** Texterna ("✓ Löst!", "Någon rad …", "De ifyllda raderna stämmer …",
+    "Skriv ut varje steg …") står i ekvationssidans `EKV_TEXT` i `ekvationer-balans.js`, som inte kan laddas på provsidan
+    (den monterar en egen knappsats); de står ordagrant i provets `TEXT.rad*`. Färgerna och statuscellens mått står i
+    `ekv-kedja.css`, som inte kan laddas (globala regler för .sida, som bokskalets sidor); de står i `repprov.css`,
+    avgränsade till radrutan. Förslag: flytta de fyra texterna till `ekv-rattare.js` (BESKED), som båda sidorna redan
+    laddar, så att de står på ett ställe. Det ändrar ekvationssidans fil och är därför inte gjort.
 - [ ] **A10. En uppgift med flera deluppgifter, där någon har rader, står med en deluppgift per block**, så att raderna
   får plats och kan flyttas till nästa sida. Backa: `bokdata` i `repprov-bok.js`.
 - [ ] **A11. Två löv i taggen och flera deluppgifter: varje deluppgift loggar på lövet i sin ordning** (Uttryck uppgift

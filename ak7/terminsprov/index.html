@@ -49,8 +49,8 @@
 
 <div id="navram"></div>
 
-<!-- Vyerna byggs här och flyttas in i ramens ytor. Mina kunskaper: kunskapslägessidorna för kapitel 1 och 2, de
-     kapitel provets böcker repeterar. -->
+<!-- Vyerna byggs här och flyttas in i ramens ytor. Mina kunskaper: kunskapslägessidorna för kapitel 1, 2 och 3, de
+     kapitel provets böcker repeterar (kapitel 3, Algebra: A2, Joachim 2026-12-11). -->
 <div id="scener" hidden>
   <div class="nr-scen" id="scen-moment"></div>
   <div class="nr-mview is-on" id="mv-tal">
@@ -60,6 +60,10 @@
   <div class="nr-mview" id="mv-brak">
     <iframe class="nr-karta-frame" title="Kunskapsläge Bråk" loading="lazy"
             src="../k2/kunskapslage/index.html?embed=1"></iframe>
+  </div>
+  <div class="nr-mview" id="mv-alg">
+    <iframe class="nr-karta-frame" title="Kunskapsläge Algebra" loading="lazy"
+            src="../k3/kunskapslage/index.html?embed=1"></iframe>
   </div>
 </div>
 
@@ -137,7 +141,8 @@ var moment = FALT.map(function(f){
 // Bara fälten med böckerna (som Plugg till prov): ingen rad för Dagens träning och Test (utanTraning).
 M.montera({ vard: document.getElementById('navram'), rubrik: 'Terminsprov', moment: moment, tester: [], utanTraning: true,
   mina: [ { titel: 'Taluppfattning', sub: '', vy: 'mv-tal' },
-          { titel: 'Bråk', sub: '', vy: 'mv-brak' } ] });
+          { titel: 'Bråk', sub: '', vy: 'mv-brak' },
+          { titel: 'Algebra', sub: '', vy: 'mv-alg' } ] });
 })();
 </script>
 <script src="../../js/elevfeedback.js?v=6ddfcedb" defer></script>

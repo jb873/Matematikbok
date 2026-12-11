@@ -1,0 +1,304 @@
+SIDLIST-GRIND — V9: ingen sida växer utanför mätningen
+
+BLADSIDOR PÅ DISK: 68
+
+TÄCKNING
+  ✗ kontroll-svep.js: 10 bladsida(or) utanför mätningen — tom ruta rättas inte
+      ak7/k3/d5-problemlosning-nyformat/uppgift.html
+      ak7/k4/andelen/index.html
+      ak7/k4/d2-problemlosning/index.html
+      ak7/k4/d3-pluggtillprov/index.html
+      ak7/k4/delen/index.html
+      ak7/k4/det-hela/index.html
+      ak7/k4/grunder/index.html
+      ak8/k3/d1-grundlaggande/index.html
+      ak8/k3/d2-repetition/index.html
+      ak8/k3/d3-miniraknare/index.html
+  ✗ yt-kontrakt.js: 26 bladsida(or) utanför mätningen — keypad · tecken · grow · bredd
+      ak7/k1/d1-positionssystem/uppgift.html
+      ak7/k1/d2-fyraraknesatt/uppgift.html
+      ak7/k1/d3-negativa-tal/uppgift.html
+      ak7/k1/d4-brak-decimal/uppgift.html
+      ak7/k1/d5-tiopotenser/uppgift.html
+      ak7/k1/d6-multiplikation/uppgift.html
+      ak7/k1/d7-division/uppgift.html
+      ak7/k1/d8-avrundning/uppgift.html
+      ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html
+      ak7/k3/d2-monster-nyformat/uppgift.html
+      ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html
+      ak7/k3/d5-problemlosning-nyformat/uppgift.html
+      ak7/k4/andelen/index.html
+      ak7/k4/d1-procent/uppgift.html
+      ak7/k4/d2-problemlosning/index.html
+      ak7/k4/d2-problemlosning/uppgift.html
+      ak7/k4/d3-pluggtillprov/index.html
+      ak7/k4/d3-pluggtillprov/uppgift.html
+      ak7/k4/delen/index.html
+      ak7/k4/det-hela/index.html
+      ak7/k4/grunder/index.html
+      ak8/k3/d1-grundlaggande/index.html
+      ak8/k3/d2-repetition/index.html
+      ak8/k3/d2-repetition/uppgift.html
+      ak8/k3/d3-miniraknare/index.html
+      ak8/k3/d3-miniraknare/uppgift.html
+  ✗ smalruta-svep.js: 26 bladsida(or) utanför mätningen — måttet är ett golv
+      ak7/k1/d1-positionssystem/uppgift.html
+      ak7/k1/d2-fyraraknesatt/uppgift.html
+      ak7/k1/d3-negativa-tal/uppgift.html
+      ak7/k1/d4-brak-decimal/uppgift.html
+      ak7/k1/d5-tiopotenser/uppgift.html
+      ak7/k1/d6-multiplikation/uppgift.html
+      ak7/k1/d7-division/uppgift.html
+      ak7/k1/d8-avrundning/uppgift.html
+      ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html
+      ak7/k3/d2-monster-nyformat/uppgift.html
+      ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html
+      ak7/k3/d5-problemlosning-nyformat/uppgift.html
+      ak7/k4/andelen/index.html
+      ak7/k4/d1-procent/uppgift.html
+      ak7/k4/d2-problemlosning/index.html
+      ak7/k4/d2-problemlosning/uppgift.html
+      ak7/k4/d3-pluggtillprov/index.html
+      ak7/k4/d3-pluggtillprov/uppgift.html
+      ak7/k4/delen/index.html
+      ak7/k4/det-hela/index.html
+      ak7/k4/grunder/index.html
+      ak8/k3/d1-grundlaggande/index.html
+      ak8/k3/d2-repetition/index.html
+      ak8/k3/d2-repetition/uppgift.html
+      ak8/k3/d3-miniraknare/index.html
+      ak8/k3/d3-miniraknare/uppgift.html
+  ✓ namnare-grind    64 sidor · täcker alla 64 (4 undantagna)
+  ✓ flerruts-grind   64 sidor · täcker alla 64 (4 undantagna)
+  ✓ tonad-svep       115 sidor · täcker alla 68
+  ✗ keypad-grind.js: 26 bladsida(or) utanför mätningen — keypaden är alltid helt upplåst
+      ak7/k1/d1-positionssystem/uppgift.html
+      ak7/k1/d2-fyraraknesatt/uppgift.html
+      ak7/k1/d3-negativa-tal/uppgift.html
+      ak7/k1/d4-brak-decimal/uppgift.html
+      ak7/k1/d5-tiopotenser/uppgift.html
+      ak7/k1/d6-multiplikation/uppgift.html
+      ak7/k1/d7-division/uppgift.html
+      ak7/k1/d8-avrundning/uppgift.html
+      ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html
+      ak7/k3/d2-monster-nyformat/uppgift.html
+      ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html
+      ak7/k3/d5-problemlosning-nyformat/uppgift.html
+      ak7/k4/andelen/index.html
+      ak7/k4/d1-procent/uppgift.html
+      ak7/k4/d2-problemlosning/index.html
+      ak7/k4/d2-problemlosning/uppgift.html
+      ak7/k4/d3-pluggtillprov/index.html
+      ak7/k4/d3-pluggtillprov/uppgift.html
+      ak7/k4/delen/index.html
+      ak7/k4/det-hela/index.html
+      ak7/k4/grunder/index.html
+      ak8/k3/d1-grundlaggande/index.html
+      ak8/k3/d2-repetition/index.html
+      ak8/k3/d2-repetition/uppgift.html
+      ak8/k3/d3-miniraknare/index.html
+      ak8/k3/d3-miniraknare/uppgift.html
+  ✗ mellanled-grind.js: 26 bladsida(or) utanför mätningen — en uppgift som begär mellanled har plats för det
+      ak7/k1/d1-positionssystem/uppgift.html
+      ak7/k1/d2-fyraraknesatt/uppgift.html
+      ak7/k1/d3-negativa-tal/uppgift.html
+      ak7/k1/d4-brak-decimal/uppgift.html
+      ak7/k1/d5-tiopotenser/uppgift.html
+      ak7/k1/d6-multiplikation/uppgift.html
+      ak7/k1/d7-division/uppgift.html
+      ak7/k1/d8-avrundning/uppgift.html
+      ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html
+      ak7/k3/d2-monster-nyformat/uppgift.html
+      ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html
+      ak7/k3/d5-problemlosning-nyformat/uppgift.html
+      ak7/k4/andelen/index.html
+      ak7/k4/d1-procent/uppgift.html
+      ak7/k4/d2-problemlosning/index.html
+      ak7/k4/d2-problemlosning/uppgift.html
+      ak7/k4/d3-pluggtillprov/index.html
+      ak7/k4/d3-pluggtillprov/uppgift.html
+      ak7/k4/delen/index.html
+      ak7/k4/det-hela/index.html
+      ak7/k4/grunder/index.html
+      ak8/k3/d1-grundlaggande/index.html
+      ak8/k3/d2-repetition/index.html
+      ak8/k3/d2-repetition/uppgift.html
+      ak8/k3/d3-miniraknare/index.html
+      ak8/k3/d3-miniraknare/uppgift.html
+  ✗ flik-grind.js: 26 bladsida(or) utanför mätningen — en byggd flik är klickbar, och nivålåset släpper när det ska
+      ak7/k1/d1-positionssystem/uppgift.html
+      ak7/k1/d2-fyraraknesatt/uppgift.html
+      ak7/k1/d3-negativa-tal/uppgift.html
+      ak7/k1/d4-brak-decimal/uppgift.html
+      ak7/k1/d5-tiopotenser/uppgift.html
+      ak7/k1/d6-multiplikation/uppgift.html
+      ak7/k1/d7-division/uppgift.html
+      ak7/k1/d8-avrundning/uppgift.html
+      ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html
+      ak7/k3/d2-monster-nyformat/uppgift.html
+      ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html
+      ak7/k3/d5-problemlosning-nyformat/uppgift.html
+      ak7/k4/andelen/index.html
+      ak7/k4/d1-procent/uppgift.html
+      ak7/k4/d2-problemlosning/index.html
+      ak7/k4/d2-problemlosning/uppgift.html
+      ak7/k4/d3-pluggtillprov/index.html
+      ak7/k4/d3-pluggtillprov/uppgift.html
+      ak7/k4/delen/index.html
+      ak7/k4/det-hela/index.html
+      ak7/k4/grunder/index.html
+      ak8/k3/d1-grundlaggande/index.html
+      ak8/k3/d2-repetition/index.html
+      ak8/k3/d2-repetition/uppgift.html
+      ak8/k3/d3-miniraknare/index.html
+      ak8/k3/d3-miniraknare/uppgift.html
+  ✗ navram-beteende.js: 26 bladsida(or) utanför mätningen — varje variant byter yta, och nivåraden speglar datan
+      ak7/k1/d1-positionssystem/uppgift.html
+      ak7/k1/d2-fyraraknesatt/uppgift.html
+      ak7/k1/d3-negativa-tal/uppgift.html
+      ak7/k1/d4-brak-decimal/uppgift.html
+      ak7/k1/d5-tiopotenser/uppgift.html
+      ak7/k1/d6-multiplikation/uppgift.html
+      ak7/k1/d7-division/uppgift.html
+      ak7/k1/d8-avrundning/uppgift.html
+      ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html
+      ak7/k3/d2-monster-nyformat/uppgift.html
+      ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html
+      ak7/k3/d5-problemlosning-nyformat/uppgift.html
+      ak7/k4/andelen/index.html
+      ak7/k4/d1-procent/uppgift.html
+      ak7/k4/d2-problemlosning/index.html
+      ak7/k4/d2-problemlosning/uppgift.html
+      ak7/k4/d3-pluggtillprov/index.html
+      ak7/k4/d3-pluggtillprov/uppgift.html
+      ak7/k4/delen/index.html
+      ak7/k4/det-hela/index.html
+      ak7/k4/grunder/index.html
+      ak8/k3/d1-grundlaggande/index.html
+      ak8/k3/d2-repetition/index.html
+      ak8/k3/d2-repetition/uppgift.html
+      ak8/k3/d3-miniraknare/index.html
+      ak8/k3/d3-miniraknare/uppgift.html
+  ✗ figur-grind.js: 26 bladsida(or) utanför mätningen — en figur utan formgivning är inte oformad, den är svart
+      ak7/k1/d1-positionssystem/uppgift.html
+      ak7/k1/d2-fyraraknesatt/uppgift.html
+      ak7/k1/d3-negativa-tal/uppgift.html
+      ak7/k1/d4-brak-decimal/uppgift.html
+      ak7/k1/d5-tiopotenser/uppgift.html
+      ak7/k1/d6-multiplikation/uppgift.html
+      ak7/k1/d7-division/uppgift.html
+      ak7/k1/d8-avrundning/uppgift.html
+      ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html
+      ak7/k3/d2-monster-nyformat/uppgift.html
+      ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html
+      ak7/k3/d5-problemlosning-nyformat/uppgift.html
+      ak7/k4/andelen/index.html
+      ak7/k4/d1-procent/uppgift.html
+      ak7/k4/d2-problemlosning/index.html
+      ak7/k4/d2-problemlosning/uppgift.html
+      ak7/k4/d3-pluggtillprov/index.html
+      ak7/k4/d3-pluggtillprov/uppgift.html
+      ak7/k4/delen/index.html
+      ak7/k4/det-hela/index.html
+      ak7/k4/grunder/index.html
+      ak8/k3/d1-grundlaggande/index.html
+      ak8/k3/d2-repetition/index.html
+      ak8/k3/d2-repetition/uppgift.html
+      ak8/k3/d3-miniraknare/index.html
+      ak8/k3/d3-miniraknare/uppgift.html
+  ✗ minus-grind.js: 26 bladsida(or) utanför mätningen — minus skrivs med minustecken, inte bindestreck
+      ak7/k1/d1-positionssystem/uppgift.html
+      ak7/k1/d2-fyraraknesatt/uppgift.html
+      ak7/k1/d3-negativa-tal/uppgift.html
+      ak7/k1/d4-brak-decimal/uppgift.html
+      ak7/k1/d5-tiopotenser/uppgift.html
+      ak7/k1/d6-multiplikation/uppgift.html
+      ak7/k1/d7-division/uppgift.html
+      ak7/k1/d8-avrundning/uppgift.html
+      ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html
+      ak7/k3/d2-monster-nyformat/uppgift.html
+      ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html
+      ak7/k3/d5-problemlosning-nyformat/uppgift.html
+      ak7/k4/andelen/index.html
+      ak7/k4/d1-procent/uppgift.html
+      ak7/k4/d2-problemlosning/index.html
+      ak7/k4/d2-problemlosning/uppgift.html
+      ak7/k4/d3-pluggtillprov/index.html
+      ak7/k4/d3-pluggtillprov/uppgift.html
+      ak7/k4/delen/index.html
+      ak7/k4/det-hela/index.html
+      ak7/k4/grunder/index.html
+      ak8/k3/d1-grundlaggande/index.html
+      ak8/k3/d2-repetition/index.html
+      ak8/k3/d2-repetition/uppgift.html
+      ak8/k3/d3-miniraknare/index.html
+      ak8/k3/d3-miniraknare/uppgift.html
+  ✗ uppgift-grind.js: 26 bladsida(or) utanför mätningen — uppgiftens form: bokstav, beräkna-kedja, två rutor (K-A/B/C)
+      ak7/k1/d1-positionssystem/uppgift.html
+      ak7/k1/d2-fyraraknesatt/uppgift.html
+      ak7/k1/d3-negativa-tal/uppgift.html
+      ak7/k1/d4-brak-decimal/uppgift.html
+      ak7/k1/d5-tiopotenser/uppgift.html
+      ak7/k1/d6-multiplikation/uppgift.html
+      ak7/k1/d7-division/uppgift.html
+      ak7/k1/d8-avrundning/uppgift.html
+      ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html
+      ak7/k3/d2-monster-nyformat/uppgift.html
+      ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html
+      ak7/k3/d5-problemlosning-nyformat/uppgift.html
+      ak7/k4/andelen/index.html
+      ak7/k4/d1-procent/uppgift.html
+      ak7/k4/d2-problemlosning/index.html
+      ak7/k4/d2-problemlosning/uppgift.html
+      ak7/k4/d3-pluggtillprov/index.html
+      ak7/k4/d3-pluggtillprov/uppgift.html
+      ak7/k4/delen/index.html
+      ak7/k4/det-hela/index.html
+      ak7/k4/grunder/index.html
+      ak8/k3/d1-grundlaggande/index.html
+      ak8/k3/d2-repetition/index.html
+      ak8/k3/d2-repetition/uppgift.html
+      ak8/k3/d3-miniraknare/index.html
+      ak8/k3/d3-miniraknare/uppgift.html
+
+MOTORER
+  · 7 motorfil(er) laddas bara av olänkade gamla sidor (arkiv, mäts inte):
+      js/motor/blad/blad-k3-d1.js
+      js/motor/blad/blad-k3-d2.js
+      js/motor/blad/blad-k3-d3.js
+      js/motor/blad/monster-villkor.js
+      js/motor/problemlosning/prob-blad3.js
+      js/motor/problemlosning/prob-blad4.js
+      js/motor/problemlosning/prob-blad5.js
+  ✗ 8 motorfil(er) laddas av ingen räknad bladsida — död kod, eller en sida som glömt sitt skript
+      js/motor/blad/blad-k1-d1.js
+      js/motor/blad/blad-k1-d2.js
+      js/motor/blad/blad-k1-d3.js
+      js/motor/blad/blad-k1-d5.js
+      js/motor/blad/blad-k1-d6.js
+      js/motor/blad/blad-k1-d7.js
+      js/motor/blad/blad-k1d4.js
+      js/motor/problemlosning/gen-prob-ak7.js
+  ✓ EJ_MOTOR: 2 undantagna filer finns och har skäl
+      delkapitel-skal.js — flikskalet (flikar, band, underflikar) — definierar inget blad
+      ak8-blad-ui.js — delat rut-UI (keypad, grow, markeraRutor) — definierar inget blad, men dess närvaro visar att sidan har rutor
+
+EGEN LISTA
+  ✗ hjalptext-grind.js: 5 handskrivna sidsökvägar — mängden hör i verktyg/sidor.js
+      'ak7/k3/d4-ekvationer/index.html' 'ak7/k3/d7-pluggtillprov/index.html' 'ak8/k2/d1-algebraiska-uttryck/index.html' 'ak8/k2/d3-parentes/index.html' …
+  ✗ matpunkt.js: 4 handskrivna sidsökvägar — mängden hör i verktyg/sidor.js
+      'ak9/k1/rakna-med-brak-akr9-ova.html' 'ak9/k1/rakna-med-brak-fordjupning.html' 'ak9/k1/rakna-med-brak-ova.html' 'ak9/k1/tal-och-berakna-ova.html'
+
+UNDANTAG (8) — varje rad är en skuld, inte ett godkännande
+  nians öva-sekvens — proben läser sjuans/åttans radtyper
+      namnare-grind · ak9/k1/rakna-med-brak-akr9-ova.html
+      namnare-grind · ak9/k1/rakna-med-brak-ova.html
+      namnare-grind · ak9/k1/tal-och-berakna-ova.html
+      flerruts-grind · ak9/k1/rakna-med-brak-akr9-ova.html
+      flerruts-grind · ak9/k1/rakna-med-brak-ova.html
+      flerruts-grind · ak9/k1/tal-och-berakna-ova.html
+  fördjupningssidan bygger sin bladyta inline, utan egen motorfil
+      namnare-grind · ak9/k1/rakna-med-brak-fordjupning.html
+      flerruts-grind · ak9/k1/rakna-med-brak-fordjupning.html
+
+✗ 13 brott
