@@ -377,13 +377,13 @@ punkterna står vid punkterna nedan.
   elevtext, §4). (3) `elevtext-grind.js` (`iInnehall`, avsnittet INNEHÅLLSFILERNA) och `elevtext-lista.js` (listan och
   `--godkann` använder samma prövning; `--sedan <datum>`). Av dagens 6 911 mallar står 4 488 i en innehållsfil. KOPIORNA
   (A9) står kvar. (4) Granskningslistan skriven (ÖPPEN PUNKT: granskningslistan).
-- [ ] **ÖPPEN PUNKT: granskningslistan (2026-12-11).** `elevtexter-att-godkanna.md` i Hämtade filer har 152 texter som Code
+- [x] ~~**ÖPPEN PUNKT: granskningslistan (2026-12-11).** `elevtexter-att-godkanna.md` i Hämtade filer har 152 texter som Code
   har skrivit eller ändrat sedan 2026-12-06 och som inte står i någon innehållsfil, under 30 rubriker, per sida. Alla är
   godkända i låset (utgångsläget); ett kryss betyder "läst, får stå", en kommentar förs in här som en ändring att göra
   ("godkänn elevtexterna"). Urvalet går på git blame: en äldre text på en rad som ändrats efter 2026-12-06 kommer med.
   Några punkter är låsets egna extraktionsrester, inte text eleven läser: `{}flerled{}bada{}…` och
   `{}bada{} = {}forl{}…` i `blad-k1-d4-moment.js` (fältet `fraga:` i kod) och dubbletterna med `{}` först
-  (`{}Positionssystemet`, `{}Repetition`, `{}Taluppfattning`).
+  (`{}Positionssystemet`, `{}Repetition`, `{}Taluppfattning`).~~ **Stängt 2026-12-13 (Joachim: "jag godkänner allt"; han granskar texterna i den digitala boken medan eleverna arbetar).**
 - [ ] **ÖPPEN PUNKT (2026-12-11, inget beslut): yt-kontraktet är rött på K2 Byta form, bladet Bråk ↔ decimal** (8 ytor:
   AUTOSPACE, "3+4" blir inte "3 + 4" i bråkcellen `friv-t`). Felet fanns före nattens arbete (samma 8 på b4f4522 och på
   fa6bda7); det märktes när grinden kördes på sidan för N28. Inte ändrat: utanför ordern. Logg:
@@ -546,8 +546,8 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   bok 6 Potenser skrivs. Negativa exponenter: knappsatsen skriver inte ⁻; tangentbordets 4,7 · 10^-3 läses.~~
   **Rättat 2026-12-13 (order "åtta böcker i A och B"):** innehållsfilerna märker kedjor med potenser `metodled`, och
   potensrutans exponent tar ett minus först (10⁻³).
-- [ ] **Nya elevtexter (2026-12-13):** fältens och bokens namn på `ak8/terminsprov/index.html` som inte står i en innehållsfil:
-  Terminsprov, Taluppfattning, Algebra, Procent, Potenser (ur ordern). Elevtext-låset: 5 nya, väntar på "godkänn elevtexterna".
+- [x] ~~**Nya elevtexter (2026-12-13):** fältens och bokens namn på `ak8/terminsprov/index.html` som inte står i en innehållsfil:
+  Terminsprov, Taluppfattning, Algebra, Procent, Potenser (ur ordern). Elevtext-låset: 5 nya, väntar på "godkänn elevtexterna".~~ **Godkänt 2026-12-13 (Joachim: "jag godkänner allt").**
 
 ## Terminsprov åk 8, Taluppfattning, åtta böcker i A och B (order Joachim 2026-12-13)
 
@@ -566,11 +566,11 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
 - [x] ~~**Bokens titel har "· variant A" (2026-12-13, byggt som innehållsfilen).** Innehållsfilernas rubrik slutar på
   "· variant A" / "· variant B" (åk 7:s A-filer saknar det); titeln står som rubriken.~~ **Rättat 2026-12-13
   (efterarbetet punkt 2):** rubriken utan variant i alla 16 innehållsfiler och böcker, som i åk 7; varianten står på bokraden.
-- [ ] **Nya elevtexter (2026-12-13):** bokens rad (`sub`, "Bok 6 Potenser, variant A." …, 16 st, samma mönster som åk 7),
+- [x] ~~**Nya elevtexter (2026-12-13):** bokens rad (`sub`, "Bok 6 Potenser, variant A." …, 16 st, samma mönster som åk 7),
   ramens 4 och kärnans åtta formbesked (efterarbetet punkt 3: `FORMBESKED` i `repprov-karna.js`, nu synliga för låset:
   "Skriv svaret i enklaste form", "… i blandad form", "… i bråkform", "… i decimalform", "… i grundpotensform",
   "Skriv svaret som ett tal", "… som en potens", "… som primtalsfaktorer i potensform"). Elevtext-låset: 28 nya, alla i
-  granskningslistan i Hämtade filer (181 texter under 33 rubriker), väntar på "godkänn elevtexterna".
+  granskningslistan i Hämtade filer (181 texter under 33 rubriker), väntar på "godkänn elevtexterna".~~ **Godkänt 2026-12-13 (Joachim: "jag godkänner allt"):** alla 28 i låset (`elevtext-grind.js --uppdatera`), listan omskriven: 181 texter, alla godkända.
 - [ ] **Förenklingens besked syns inte för låset (2026-12-13, iakttagelse, inget ändrat).** Kärnan visar i ett
   förenklingsprov (åk 7 Algebra) beskedet från `js/motor/alg-brak.js` (`FORMBESKED`: "Rätt värde – men två termer hör
   ihop. Slå ihop dem." …, och `OMKRETSBESKED`). Det byggs inte i kärnan och står inte i ett fält som låset ser
