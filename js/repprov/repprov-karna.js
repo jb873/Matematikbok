@@ -161,6 +161,28 @@ function lasTal(s){
 }
 var lika = function(a, b){ return Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(a), Math.abs(b)); };
 
+/* POTENSER I RUTAN (Joachim 2026-12-13, order Terminsprov åk 8): upphöjt tal (2³) och grundpotensform (4,7 · 10⁵).
+   INMATNINGEN är knappsatsens potensknapp i en vanlig ruta (AK8_UI byggarKnapp: ² direkt, siffror efter blir upphöjda),
+   samma knappsats som åttans potens- och grundpotenssidor (ak8/k1); ett fysiskt tangentbord ger 2^3. De upphöjda
+   siffrorna läses som i algebran (AlgBrak.utanUpphojt). RÄTTNINGEN följer potenssidornas regler (blad-ak8-d4.js):
+   potensform = rätt bas och rätt exponent (skrivpot: 4³ är inte 2⁶ fast värdet är detsamma), grundpotensform = rätt
+   värde och 1 ≤ koefficienten < 10 (gps: 47 · 10⁴ är inte grundpotensform). Facit skrivs som eleven ser det ('2⁶',
+   '4,7 · 10⁵'). Bara en del med form 'potensform' eller 'grundpotensform' läser potenser; andra delar som förut. */
+var POTFORMER = { 'potensform': true, 'grundpotensform': true };
+function potForm(d){ return !!(d && (POTFORMER[d.form] || d._potens)); }   // _potens: formBesked prövar värdet utan formen
+function utanUpphojt(s){ return window.AlgBrak && AlgBrak.utanUpphojt ? AlgBrak.utanUpphojt(s) : String(s); }
+// "2³", "2^3", "4,7 · 10⁵", "4,7×10^5": { varde, form: 'potens', bas, exp } eller { varde, form: 'grundpotens', k, exp }
+function lasPotens(s){
+  if(s == null) return null;
+  var t = utanUpphojt(s).replace(/[\s\u00a0\u202f\u2009]/g, '').replace(/[\u2212\u2013\u2014]/g, '-').replace(/[×*]/g, '·').replace(/,/g, '.'), m;
+  if((m = /^(\d+(?:\.\d+)?)·10\^\(?(-?\d+)\)?$/.exec(t))) return { varde: +m[1] * Math.pow(10, +m[2]), form: 'grundpotens', k: +m[1], exp: +m[2] };
+  if((m = /^(\d+(?:\.\d+)?)\^\(?(-?\d+)\)?$/.exec(t))) return { varde: Math.pow(+m[1], +m[2]), form: 'potens', bas: +m[1], exp: +m[2] };
+  return null;
+}
+// Ett facit som är en potens ('2⁶', '4,7 · 10⁵') läses; ett tal står kvar
+function facitAv(f){ return typeof f === 'string' && lasPotens(f) || f; }
+function facitVarde(f){ f = facitAv(f); return f && typeof f === 'object' ? f.varde : f; }
+
 /* BRÅK I RUTAN (format A, Joachim 2026-12-10, nattorder del 4). Den fria rutan tar bråk: bråkknappen lägger ett
    staplat bråk i rutan (AK8_UI.brakIRuta, KONVENTIONER "Divisionsknappen"), och blandad form skrivs som ett heltal
    tätt intill bråket (K-I). Rutans text sparas med det staplade bråket inom hakparentes: [3/4], [9/12] + [2/12],
@@ -181,10 +203,11 @@ function brakText(s, brak){
 }
 // Slutsvaret och dess form: { varde, decimaler?, form: 'heltal'|'decimal'|'brak'|'blandad', t, n } eller null.
 // Utan brak: bara tal (som lasTal).
-function lasSlut(s, brak){
+function lasSlut(s, brak, pot){
   if(s == null) return null;
   var tal = lasTal(s);
   if(tal) return { varde: tal.varde, decimaler: tal.decimaler, form: tal.decimaler ? 'decimal' : 'heltal' };
+  if(pot){ var p = lasPotens(s); if(p) return p; }   // POTENSER I RUTAN
   var t = String(s).replace(/[\s   ]+/g, ' ').replace(/[−–—]/g, '-').trim(), m;
   var stapl = /\[/.test(t);
   if(!brak && !stapl) return null;
@@ -212,14 +235,18 @@ var FORMER = {
   'blandad form':  function(x){ return (x.form === 'blandad' && x.t > 0 && x.t < x.n && sgd(x.t, x.n) === 1) || x.form === 'heltal'; },
   'bråkform':      function(x){ return x.form === 'brak'; },
   'decimalform':   function(x){ return x.form === 'decimal' || x.form === 'heltal'; },
-  'tal':           function(x){ return x.form === 'decimal' || x.form === 'heltal'; }
+  'tal':           function(x){ return x.form === 'decimal' || x.form === 'heltal'; },
+  // POTENSER I RUTAN (2026-12-13): potensform = en potens (basen och exponenten prövas i rattaDel); grundpotensform =
+  // koefficient · 10^exponent med 1 ≤ koefficienten < 10
+  'potensform':      function(x){ return x.form === 'potens'; },
+  'grundpotensform': function(x){ return x.form === 'grundpotens' && x.k >= 1 && x.k < 10; }
 };
 function formOk(d, slut){ var f = FORMER[d.form]; return !f || !!(slut && f(slut)); }
 
 // Ett leds värde: tal, · × * : / + − och parenteser. Allt annat (en bokstav, en mening) är inget värde: null.
 // Bråken läses först (brakText).
-function raknaLed(s, brak){
-  var t = brakText(s, brak).replace(/[\s   ]/g, '').replace(/[−–—]/g, '-').replace(/[·×*]/g, '*').replace(/[:÷]/g, '/').replace(/,/g, '.');
+function raknaLed(s, brak, pot){
+  var t = (pot ? utanUpphojt(brakText(s, brak)).replace(/\^/g, '**') : brakText(s, brak)).replace(/[\s   ]/g, '').replace(/[−–—]/g, '-').replace(/[·×*]/g, '*').replace(/[:÷]/g, '/').replace(/,/g, '.');
   if(!t || !/^[\d.+\-*/()]+$/.test(t) || !/\d/.test(t)) return null;
   try { var v = Function('"use strict";return (' + t + ')')(); return typeof v === 'number' && isFinite(v) ? v : null; }
   catch(e){ return null; }
@@ -229,15 +256,15 @@ function raknaLed(s, brak){
    Varje led före det ska gå att räkna, och ett = ska stå mellan lika värden (≈ får stå mellan olika). En kedja
    som inte håller ("50 · 20 = 900") är fel, också om slutsvaret ligger rätt. Utan = eller ≈: bara talet. */
 // brak: slutsvaret får vara ett bråk eller i blandad form (lasSlut); ett staplat bråk läses alltid
-function lasSvar(s, brak){
+function lasSvar(s, brak, pot){
   var str = String(s);
-  if(!/[=≈]/.test(str)) return lasSlut(str, brak);
+  if(!/[=≈]/.test(str)) return lasSlut(str, brak, pot);
   var led = str.split(/([=≈])/);
   if(led[0].replace(/[\s   ]/g, '') === '') led = led.slice(2);   // "= 1000": ett inledande tecken utan led
-  var sista = lasSlut(led[led.length - 1], brak);
+  var sista = lasSlut(led[led.length - 1], brak, pot);
   if(!sista) return null;
   var varden = [];
-  for(var i = 0; i < led.length; i += 2){ var v = raknaLed(led[i], brak); if(v == null) return null; varden.push(v); }
+  for(var i = 0; i < led.length; i += 2){ var v = raknaLed(led[i], brak, pot); if(v == null) return null; varden.push(v); }
   for(var k = 1; k < led.length; k += 2) if(led[k] === '=' && !lika(varden[(k - 1) / 2], varden[(k + 1) / 2])) return null;
   return sista;
 }
@@ -282,9 +309,9 @@ function avrundatLed(d, led){
 function utanMellanrum(s){ return String(s).replace(/[\s   \[\]]/g, '').replace(/[−–—]/g, '-').replace(/[×*]/g, '·').replace(/[:÷]/g, '/'); }
 // Varje led har uttryckets värde (facit): också med ≈ mellan leden, där kedjan annars får byta värde
 function ledenHarVardet(d, svar){
-  var led = String(svar).split(/[=≈]/), facit = [].concat(d.svar)[0];
+  var led = String(svar).split(/[=≈]/), facit = facitVarde([].concat(d.svar)[0]);
   if(led[0].replace(/[\s   ]/g, '') === '') led = led.slice(1);
-  return led.every(function(l){ var v = raknaLed(l, d.brak); return v != null && lika(v, facit); });
+  return led.every(function(l){ var v = raknaLed(l, d.brak, potForm(d)); return v != null && lika(v, facit); });
 }
 function harMetodled(d, svar){
   var led = String(svar).split(/[=≈]/);
@@ -469,7 +496,7 @@ function rattaDel(d, svar){
   if(d.uttryck) return rattaUttryck(d.svar, svar);
   if(d.forenkla) return gradeForenkla(d, svar).status === 'ratt' ? 'ratt' : 'fel';
   svar = utanSvarEnhet(d, svar);
-  var tal = lasSvar(svar, d.brak);
+  var tal = lasSvar(svar, d.brak, potForm(d));
   if(!tal) return 'fel';
   if(d.insatt && !insattOk(d, svar)) return 'fel';
   // MELLANLEDEN: också här har varje led uttryckets värde (terminsprovets rök, Joachim 2026-12-10)
@@ -478,11 +505,15 @@ function rattaDel(d, svar){
   if(d.overslag && !harOverslag(d, svar)) return 'fel';
   if(d.intervall) return tal.varde >= d.intervall[0] - 1e-9 && tal.varde <= d.intervall[1] + 1e-9 ? 'ratt' : 'fel';
   if(d.mellan) return tal.varde > d.mellan[0] + 1e-9 && tal.varde < d.mellan[1] - 1e-9 ? 'ratt' : 'fel';
-  var facit = [].concat(d.svar);
+  var facit = [].concat(d.svar).map(facitAv);
+  // POTENSFORM (potenssidornas skrivpot): rätt bas och rätt exponent, inte bara rätt värde
+  if(d.form === 'potensform')
+    return facit.some(function(f){ return tal.form === 'potens' && f && f.form === 'potens' && lika(tal.bas, f.bas) && lika(tal.exp, f.exp); }) ? 'ratt' : 'fel';
   var vardeOk = facit.some(function(f){
+    if(f && typeof f === 'object') return lika(tal.varde, f.varde);   // ett facit som är en potens: värdet
     // provbyggarens rättning (gradeSub, typ numeric) där den finns; samma jämförelse annars
     var PM = window.ProvbyggarMotor;
-    if(PM && PM.gradeSub && tal.form !== 'brak' && tal.form !== 'blandad') return PM.gradeSub({ type: 'numeric', answer: f }, String(tal.varde)).status === 'correct' && lika(tal.varde, f);
+    if(PM && PM.gradeSub && (tal.form === 'heltal' || tal.form === 'decimal')) return PM.gradeSub({ type: 'numeric', answer: f }, String(tal.varde)).status === 'correct' && lika(tal.varde, f);
     return lika(tal.varde, f);
   });
   if(!vardeOk) return 'fel';
@@ -502,7 +533,8 @@ function formBesked(d, svar){
     return g.status === 'form' && g.besked ? g.besked : null;
   }
   if(!d || !d.form || !FORMER[d.form] || d.luckor || d.ordning || d.valfriOrdning || d.markera || d.ord || rattaDel(d, svar) !== 'fel') return null;
-  var utan = {}; for(var k in d) utan[k] = d[k]; utan.form = null;
+  if(d.form === 'potensform'){ var p = lasSvar(utanSvarEnhet(d, svar), d.brak, true); if(p && p.form === 'potens') return null; }
+  var utan = {}; for(var k in d) utan[k] = d[k]; utan._potens = potForm(d); utan.form = null;
   if(rattaDel(utan, svar) !== 'ratt') return null;
   return d.form === 'tal' ? 'Skriv svaret som ett tal' : 'Skriv svaret i ' + d.form;
 }
@@ -637,7 +669,7 @@ function tidText(ts){
 window.Repprov = {
   registrera: registrera, hamta: hamta, kortTitel: kortTitel, alla: function(){ return Object.keys(PROV).map(hamta); },
   moment: moment, momentAv: momentAv, momentRubrik: momentRubrik, maxPoang: maxPoang, uppgiftPoang: uppgiftPoang, nod: nod, momentNamn: momentNamn,
-  lasTal: lasTal, rattaDel: rattaDel, lovAv: lovAv, uppgiftLov: uppgiftLov, antalRutor: antalRutor, harMellanled: harMellanled, harMetodled: harMetodled, lasSlut: lasSlut, formBesked: formBesked, storeFor: storeFor, brakText: brakText, harOverslag: harOverslag, raderAv: raderAv, ekvationDom: ekvationDom, ratta: ratta, farg: farg, tranaMer: tranaMer,
+  lasTal: lasTal, lasPotens: lasPotens, rattaDel: rattaDel, lovAv: lovAv, uppgiftLov: uppgiftLov, antalRutor: antalRutor, harMellanled: harMellanled, harMetodled: harMetodled, lasSlut: lasSlut, formBesked: formBesked, storeFor: storeFor, brakText: brakText, harOverslag: harOverslag, raderAv: raderAv, ekvationDom: ekvationDom, ratta: ratta, farg: farg, tranaMer: tranaMer,
   las: las, spara: spara, status: status, starta: starta, sparaSvar: sparaSvar, avsluta: avsluta, tidText: tidText, tidKort: tidKort, namn: namn,
   nyckel: nyckel
 };

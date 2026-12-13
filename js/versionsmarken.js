@@ -243,7 +243,7 @@
     "js/provbyggare/provbyggar-motor.js": "c8222971",
     "js/repprov/faktortrad.js": "7754ecf6",
     "js/repprov/repprov-bok.js": "e7d0b6e2",
-    "js/repprov/repprov-karna.js": "24cefc2b",
+    "js/repprov/repprov-karna.js": "630ed680",
     "js/repprov/repprov-samling.js": "9f3e3ab4",
     "js/repprov/repprov.css": "a170e15e",
     "stil.css": "684accc0"

@@ -1,0 +1,13 @@
+elevtext-grind: skannar 334 filer (215 js, 119 html) — exkluderat: Arkiv, .claude, verktyg, fonts, node_modules, .git, mallar
+
+ak8/terminsprov/index.html
+  + NY (ej godkänd):  rubrik | Terminsprov
+  + NY (ej godkänd):  titel | Algebra
+  + NY (ej godkänd):  titel | Procent
+  + NY (ej godkänd):  titel | Taluppfattning
+
+────────────────────────────────────────
+Kopiorna (A9): 4 texter och 4 färger lika med ekvationssidans.
+Innehållsfilerna: 8 ny(a) mall(ar) står ordagrant i en innehållsfil i doc/innehall och räknas som godkända.
+Elevtext-låset: 4 ny(a) mall(ar) utan godkännande, 0 borttagna.
+En NY mall = elevtext som lagts till/ändrats. Granska den — är den din, kör --uppdatera för att godkänna.

@@ -528,6 +528,25 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
 - [x] ~~**A14. Nya elevtexter:** knappen "+ Ny rad" (ekvationssidans) och etiketten "rad i lösningen" (skärmläsarens namn
   på en rad), utöver böckernas rubriker och uppgifter. De står i elevtextpunkten (ÖPPEN PUNKT: elevtexterna).~~ **Rättat 2026-12-11 (order Elevtextlåset):** alla nuvarande texter godkända som utgångsläge (`elevtext-grind.js --uppdatera`). Texter som står ordagrant i en innehållsfil räknas som godkända; Codes egna texter sedan 2026-12-06 står i granskningslistan (ÖPPEN PUNKT: granskningslistan).
 
+## Terminsprov åk 8, ramen (order Joachim 2026-12-13)
+
+- [x] **Kapitlet.** `ak8/terminsprov/index.html`, åk 7:s momentsida med tre fält: Taluppfattning (sju böcker, alla
+  "Kommer senare", proven `ak8-tp-tal-1` … `-7`), Algebra och Procent (fältets rad "Kommer senare"). Ingen spärr.
+  Kortet i `ak8/index.html` är platsen som hette Kapitel 4 Terminsprov: öppet, utan nummer, säger "Prov" (som åk 7);
+  Geometri 5, Sannolikhet och statistik 6, Samband 7 och Läsårsprov 8 behåller sina nummer. KONVENTIONER: TERMINSPROV ÅK 8.
+- [x] **Potenser i fria rutan.** `form: 'potensform'` och `'grundpotensform'` i `repprov-karna.js` (`lasPotens`, `FORMER`,
+  `rattaDel`, `formBesked`), knappsatsens potensknapp (`AK8_UI` byggarKnapp) och `AlgBrak.utanUpphojt`; regler som
+  potenssidornas skrivpot och gps (`blad-ak8-d4.js`). Grinden: POTENSER I RUTAN, `--sabba potens`. KONVENTIONER: POTENSER I
+  FRIA RUTAN. Stegringsregeln står i KONVENTIONER: STEGRINGEN I TERMINSPROVET.
+- [ ] **Mina kunskaper i åttans terminsprov (2026-12-13, inte ändrat).** Taluppfattning visar `ak8/k1/karta`, som inte har
+  inbäddat läge (`?embed=1`): kartans egen rubrik och ingress står i vyn, på åk 7 är de dolda. Algebra (åk 8 kapitel 2) har
+  ingen kunskapslägessida och står inte i Mina kunskaper. Att ge kartan inbäddat läge ändrar en sida utanför ordern.
+- [ ] **Potenslagarna och mellanledsregeln (2026-12-13, inget beslut).** `mellanled: true` kräver ett led med fler räknetecken
+  än frågan; 2^(3+4) har lika många som 2³ · 2⁴, så en potenslag med mellanled godtas inte med den regeln. Bestäms när
+  bok 6 Potenser skrivs. Negativa exponenter: knappsatsen skriver inte ⁻; tangentbordets 4,7 · 10^-3 läses.
+- [ ] **Nya elevtexter (2026-12-13):** fältens och bokens namn på `ak8/terminsprov/index.html` som inte står i en innehållsfil:
+  Terminsprov, Taluppfattning, Algebra, Procent, Potenser (ur ordern). Elevtext-låset: 5 nya, väntar på "godkänn elevtexterna".
+
 ## Kapitel 1 åk 7 i nytt format (Joachim 2026-12-06)
 
 - [x] **Steg 1, förslaget `doc/k1-migrering-forslag.md`: besluten B1–B6 tagna (Joachim 2026-12-06)**, inskrivna i

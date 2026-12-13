@@ -47,7 +47,8 @@
                                          --sabba ordning   storleksordningen vänds
                                          --sabba overslag  exakt svar utan överslag: överslagens krav tas bort
                                          --sabba metodled  metodledens krav tas bort: ett ensamt svar godtas
-   KÖR:  node verktyg/repprov-grind.js [--sabba primtal|facit|lov|lucka|ordning|overslag|metodled]
+                                         --sabba potens    grundpotensformens krav tas bort (POTENSER I RUTAN)
+   KÖR:  node verktyg/repprov-grind.js [--sabba primtal|facit|lov|lucka|ordning|overslag|metodled|potens]
    Exit 1 vid brott. Ingen nätväg, ingen fil ändras. */
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -485,6 +486,22 @@ for (const [d, s, v] of likv) if (R.rattaDel(d, s) !== v) fel(`LIKVÄRDIGT: ${JS
     [bland, '[8/3]', null], [plus, '[22/24]', null], [{ svar: 2.5, brak: true, form: 'tal' }, '5/2', 'Skriv svaret som ett tal'],
     [{ svar: 7 / 4, brak: true, form: 'enklaste form' }, '[7/4]', 'Skriv svaret i enklaste form']];
   for (const [d, s, v] of besked) if (R.formBesked(d, s) !== v) fel(`BRÅK – beskedet: ${JSON.stringify(s)} ger ${JSON.stringify(R.formBesked(d, s))}, ska vara ${JSON.stringify(v)}`);
+}
+
+// POTENSER I RUTAN (Joachim 2026-12-13, order Terminsprov åk 8): upphöjt tal och grundpotensform, med potenssidornas
+// regler (blad-ak8-d4.js): potensform = rätt bas och exponent, grundpotensform = rätt värde och 1 ≤ koefficienten < 10.
+// Knappsatsen skriver exponenten upphöjd (2³); ett tangentbord ger 2^3. Delar utan potensform läser rutan som förut.
+{
+  const pf = { svar: '2⁷', form: 'potensform' }, gf = { svar: '4,7 · 10⁵', form: 'grundpotensform' };
+  if (sabba === 'potens') gf.form = null;   // --sabba potens: grundpotensformen prövas inte, 47 · 10⁴ och 470 000 ska larma
+  const pot = [[pf, '2⁷', 'ratt'], [pf, '2^7', 'ratt'], [pf, '2³ · 2⁴ = 2⁷', 'ratt'], [pf, '2^(3+4) = 2^7', 'ratt'],
+    [pf, '2³ · 2⁴ = 2⁸', 'fel'], [pf, '128', 'fel'], [pf, '2⁸', 'fel'], [{ svar: '2⁶', form: 'potensform' }, '4³', 'fel'],   // samma värde, annan bas
+    [gf, '4,7 · 10⁵', 'ratt'], [gf, '4,7·10^5', 'ratt'], [gf, '4,7 × 10⁵', 'ratt'], [gf, '47 · 10⁴', 'fel'], [gf, '0,47 · 10⁶', 'fel'],
+    [gf, '470 000', 'fel'], [gf, '4,7 · 10⁶', 'fel'], [{ svar: 25 }, '5²', 'fel'], [{ svar: 25 }, '25', 'ratt']];   // utan potensform: som förut
+  for (const [d, s, v] of pot) if (R.rattaDel(d, s) !== v) fel(`POTENSER: ${JSON.stringify(d)} med ${JSON.stringify(s)} blir ${R.rattaDel(d, s)}, ska vara ${v}`);
+  const besked = [[pf, '128', 'Skriv svaret i potensform'], [{ svar: '2⁶', form: 'potensform' }, '4³', null],
+    [gf, '470 000', 'Skriv svaret i grundpotensform'], [gf, '47 · 10⁴', 'Skriv svaret i grundpotensform'], [gf, '4,7 · 10⁶', null]];
+  for (const [d, s, v] of besked) if (R.formBesked(d, s) !== v) fel(`POTENSER – beskedet: ${JSON.stringify(s)} ger ${JSON.stringify(R.formBesked(d, s))}, ska vara ${JSON.stringify(v)}`);
 }
 
 // ALGEBRA I RUTAN (Joachim 2026-12-11): fasta fall, oberoende av provens data

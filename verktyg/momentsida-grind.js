@@ -56,6 +56,8 @@ const UTAN_METOD = [
   { sida: 'ak7/k4/d3-pluggtillprov/index.html', bevis: 'utanTraning: true', skal: 'Plugg till prov har bara momentet med dokumenten' },
   // Terminsprovet (Joachim 2026-12-10, nattorder del 1): fälten med provets böcker, som Plugg till prov.
   { sida: 'ak7/terminsprov/index.html', bevis: 'utanTraning: true', skal: 'Terminsprovet har bara fälten med böckerna' },
+  // Åttans terminsprov (Joachim 2026-12-13): samma form som sjuans
+  { sida: 'ak8/terminsprov/index.html', bevis: 'utanTraning: true', skal: 'Terminsprovet har bara fälten med böckerna' },
 ];
 
 /* TILLFÄLLIGT UNDANTAG B1 (KONVENTIONER METODTRÄNING, Joachim 2026-12-06): på kapitel 1:s momentsidor öppnar ett löv

@@ -222,13 +222,14 @@ footer span{font-family:var(--cinzel);font-size:11px;letter-spacing:.1em}
 
 <script>
 // Läsårets kapitel i åk 8. status: 'open' | 'soon' · typ: 'kapitel' | 'prov' styr färg/badge.
-// Prov-kapitlen (4, 8) har typ:'prov' redan nu (guld-stripe + Prov-badge); status flippar
-// till 'open' när proven byggs. Bara taluppfattning är öppen i dagsläget.
+// Prov-kapitlen har typ:'prov' (guld-stripe + Prov-badge); status flippar till 'open' när proven byggs.
 var KAPITEL = [
   {nr:1, titel:'Taluppfattning', desc:'Repetition av positionssystem och de fyra räknesätten, samt negativa tal.', fil:'k1/index.html', typ:'kapitel', status:'open'},
   {nr:2, titel:'Algebra', desc:'Variabler, uttryck, mönster och att lösa ekvationer.', fil:'k2/index.html', typ:'kapitel', status:'open'},
   {nr:3, titel:'Procent', desc:'Procentbegreppet, beräkningar med procent och samband mellan andel, del och det hela.', fil:'k3/index.html', typ:'kapitel', status:'open'},
-  {nr:4, titel:'Terminsprov', desc:'Prov på höstterminens kapitel, med repetition och självskattning.', fil:null, typ:'prov', status:'soon'},
+  /* TERMINSPROV (Joachim 2026-12-13): ett eget kapitel efter Procent, med provets böcker på en momentsida, som åk 7:s.
+     Det har inget kapitelnummer: kapitlen behåller sina nummer och adresser (kortet säger "Prov", som i ak7.html). */
+  {nr:null, titel:'Terminsprov', desc:'Prov på höstterminens kapitel, med repetition och självskattning.', fil:'terminsprov/index.html', typ:'prov', status:'open'},
   {nr:5, titel:'Geometri', desc:'Area, omkrets, volym, vinklar och geometriska former.', fil:null, typ:'kapitel', status:'soon'},
   {nr:6, titel:'Sannolikhet och statistik', desc:'Sannolikhet, tabeller, diagram och lägesmått – att samla in, visa och tolka data.', fil:null, typ:'kapitel', status:'soon'},
   {nr:7, titel:'Samband', desc:'Proportionalitet, funktioner och grafer.', fil:null, typ:'kapitel', status:'soon'},
@@ -245,7 +246,7 @@ KAPITEL.forEach(function(k){
   var inner =
       '<div class="card-stripe" style="background:' + stripe + ';"></div>'
     + '<div class="card-body">'
-      + '<div class="card-num">Kapitel ' + k.nr + '</div>'
+      + '<div class="card-num">' + (k.nr ? 'Kapitel ' + k.nr : 'Prov') + '</div>'
       + '<div class="card-main">'
         + '<div class="card-title">' + k.titel + '</div>'
         + '<div class="card-desc">' + k.desc + '</div>'
