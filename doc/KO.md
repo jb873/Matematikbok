@@ -558,14 +558,24 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
 - [x] **Potenser.** Potensknappen bygger åttans potensruta i den fria rutan (som bråkknappen), ^ godtas, √ räknas,
   formerna potens, grundpotensform och primtalsfaktorer i potensform med besked, "godtas också" (9⁰: 1; x² = 64: −8;
   10⁶; 2¹⁰), luckan i exponenten upphöjd. KONVENTIONER: POTENSER I FRIA RUTAN.
-- [ ] **Bok 7 uppgift 8 d (2026-12-13, byggt som facit).** Uppgiften säger "Beräkna." men facit är märkt `metodled: true`
+- [x] ~~**Bok 7 uppgift 8 d (2026-12-13, byggt som facit).** Uppgiften säger "Beräkna." men facit är märkt `metodled: true`
   (√(5² + 12²) = √(25 + 144) = √169 = 13). Byggt som facit: ett ensamt 13 är fel. Säg till om d ska rättas på slutsvaret,
-  eller om uppgiften ska säga "Skriv mellanleden".
-- [ ] **Bokens titel har "· variant A" (2026-12-13, byggt som innehållsfilen).** Innehållsfilernas rubrik slutar på
-  "· variant A" / "· variant B" (åk 7:s A-filer saknar det); titeln står som rubriken.
-- [ ] **Nya elevtexter (2026-12-13):** bokens rad (`sub`, "Bok 6 Potenser, variant A." …, 16 st, samma mönster som åk 7) och
-  formbeskeden "Skriv svaret som en potens", "Skriv svaret i grundpotensform", "Skriv svaret som primtalsfaktorer i
-  potensform" i `repprov-karna.js`. Elevtext-låset: 20 nya (med ramens 4), väntar på "godkänn elevtexterna".
+  eller om uppgiften ska säga "Skriv mellanleden".~~ **Rättat 2026-12-13 (efterarbetet punkt 1):** uppgiften säger
+  "Beräkna. Skriv mellanleden i d." i A och B (innehållsfilerna och datan omgenererad); facit och märkning oförändrade.
+  repprov-grind läser "Skriv mellanleden i d." som en regel för delen d.
+- [x] ~~**Bokens titel har "· variant A" (2026-12-13, byggt som innehållsfilen).** Innehållsfilernas rubrik slutar på
+  "· variant A" / "· variant B" (åk 7:s A-filer saknar det); titeln står som rubriken.~~ **Rättat 2026-12-13
+  (efterarbetet punkt 2):** rubriken utan variant i alla 16 innehållsfiler och böcker, som i åk 7; varianten står på bokraden.
+- [ ] **Nya elevtexter (2026-12-13):** bokens rad (`sub`, "Bok 6 Potenser, variant A." …, 16 st, samma mönster som åk 7),
+  ramens 4 och kärnans åtta formbesked (efterarbetet punkt 3: `FORMBESKED` i `repprov-karna.js`, nu synliga för låset:
+  "Skriv svaret i enklaste form", "… i blandad form", "… i bråkform", "… i decimalform", "… i grundpotensform",
+  "Skriv svaret som ett tal", "… som en potens", "… som primtalsfaktorer i potensform"). Elevtext-låset: 28 nya, alla i
+  granskningslistan i Hämtade filer (181 texter under 33 rubriker), väntar på "godkänn elevtexterna".
+- [ ] **Förenklingens besked syns inte för låset (2026-12-13, iakttagelse, inget ändrat).** Kärnan visar i ett
+  förenklingsprov (åk 7 Algebra) beskedet från `js/motor/alg-brak.js` (`FORMBESKED`: "Rätt värde – men två termer hör
+  ihop. Slå ihop dem." …, och `OMKRETSBESKED`). Det byggs inte i kärnan och står inte i ett fält som låset ser
+  (`besked:` / värden i en tabell), så det står inte i granskningslistan. Att göra det synligt ändrar en fil utanför ordern
+  (alg-brak.js laddas av många sidor i åk 7 och åk 8, bland annat k2–k4).
 
 ## Kapitel 1 åk 7 i nytt format (Joachim 2026-12-06)
 

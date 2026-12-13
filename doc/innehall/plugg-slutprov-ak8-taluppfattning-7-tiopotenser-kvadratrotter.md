@@ -4,7 +4,7 @@ KÄLLA: taluppfattningschatten 2026-12-13, Plugg till slutprov åk 8 Taluppfattn
 PLACERING: doc/innehall/plugg-slutprov-ak8-taluppfattning-7-tiopotenser-kvadratrotter.md
 -->
 
-# Plugg till slutprov åk 8 · Taluppfattning · 7 Tiopotenser och kvadratrötter · variant A
+# Plugg till slutprov åk 8 · Taluppfattning · 7 Tiopotenser och kvadratrötter
 
 Bok 7 av åtta i Plugg till slutprov åk 8, del 1 Taluppfattning. Den testar tiopotenser, grundpotensform, prefix och kvadratrötter. Boken är bok 6 i första versionen, delad i två efter Joachims beslut 2026-12-13.
 
@@ -127,7 +127,7 @@ d) 45 nm = 4,5 · 10☐ m
 
 ### Kvadratrötter
 
-**8** Beräkna. [åk8 Kvadratrötter; typen saknas i de fem böckerna] ‹rot-berakna:rakna›
+**8** Beräkna. Skriv mellanleden i d. [åk8 Kvadratrötter; typen saknas i de fem böckerna] ‹rot-berakna:rakna›
 
 a) √49   ____
 

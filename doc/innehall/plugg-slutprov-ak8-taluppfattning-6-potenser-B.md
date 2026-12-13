@@ -4,7 +4,7 @@ KÄLLA: taluppfattningschatten 2026-12-13, Plugg till slutprov åk 8 Taluppfattn
 PLACERING: doc/innehall/plugg-slutprov-ak8-taluppfattning-6-potenser-B.md
 -->
 
-# Plugg till slutprov åk 8 · Taluppfattning · 6 Potenser · variant B
+# Plugg till slutprov åk 8 · Taluppfattning · 6 Potenser
 
 Variant B har samma typer, samma ordning, samma stegring, samma svarsformer och samma märkning (`mellanled`, `metodled`) som variant A, med nya tal.
 

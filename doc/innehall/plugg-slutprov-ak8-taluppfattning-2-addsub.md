@@ -4,7 +4,7 @@ KÄLLA: taluppfattningschatten 2026-12-13, Plugg till slutprov åk 8 Taluppfattn
 PLACERING: doc/innehall/plugg-slutprov-ak8-taluppfattning-2-addsub.md
 -->
 
-# Plugg till slutprov åk 8 · Taluppfattning · 2 Addition och subtraktion · variant A
+# Plugg till slutprov åk 8 · Taluppfattning · 2 Addition och subtraktion
 
 Bok 2 av åtta i Plugg till slutprov åk 8, del 1 Taluppfattning. Den testar åttans Räkna i positionssystemet och sjuans metoder för addition och subtraktion. Analysen av böckerna står i `plugg-slutprov-ak8-taluppfattning-analys.md`.
 

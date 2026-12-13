@@ -4,7 +4,7 @@ KÄLLA: taluppfattningschatten 2026-12-13, Plugg till slutprov åk 8 Taluppfattn
 PLACERING: doc/innehall/plugg-slutprov-ak8-taluppfattning-3-multdiv.md
 -->
 
-# Plugg till slutprov åk 8 · Taluppfattning · 3 Multiplikation och division · variant A
+# Plugg till slutprov åk 8 · Taluppfattning · 3 Multiplikation och division
 
 Bok 3 av åtta i Plugg till slutprov åk 8, del 1 Taluppfattning. Den testar åttans Beräkningar (10, 100 och 1000, små tal, stora tal, stora och små tal) och sjuans metoder. Analysen av böckerna står i `plugg-slutprov-ak8-taluppfattning-analys.md`.
 

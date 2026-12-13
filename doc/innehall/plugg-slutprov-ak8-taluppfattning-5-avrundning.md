@@ -4,7 +4,7 @@ KÄLLA: taluppfattningschatten 2026-12-13, Plugg till slutprov åk 8 Taluppfattn
 PLACERING: doc/innehall/plugg-slutprov-ak8-taluppfattning-5-avrundning.md
 -->
 
-# Plugg till slutprov åk 8 · Taluppfattning · 5 Avrundning och överslagsräkning · variant A
+# Plugg till slutprov åk 8 · Taluppfattning · 5 Avrundning och överslagsräkning
 
 Bok 5 av åtta i Plugg till slutprov åk 8, del 1 Taluppfattning. Den testar avrundning och överslagsräkning (S8 1.2 Avrundning, MY Överslagsräkning) och sjuans d8. Analysen av böckerna står i `plugg-slutprov-ak8-taluppfattning-analys.md`.
 

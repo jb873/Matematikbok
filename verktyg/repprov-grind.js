@@ -48,7 +48,8 @@
                                          --sabba overslag  exakt svar utan överslag: överslagens krav tas bort
                                          --sabba metodled  metodledens krav tas bort: ett ensamt svar godtas
                                          --sabba potens    grundpotensformens krav tas bort (POTENSER I RUTAN)
-   KÖR:  node verktyg/repprov-grind.js [--sabba primtal|facit|lov|lucka|ordning|overslag|metodled|potens]
+                                         --sabba besked    decimalformens besked tas bort ur FORMBESKED (FORMBESKEDEN)
+   KÖR:  node verktyg/repprov-grind.js [--sabba primtal|facit|lov|lucka|ordning|overslag|metodled|potens|besked]
    Exit 1 vid brott. Ingen nätväg, ingen fil ändras. */
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -403,8 +404,10 @@ for (const p of prov) {
       if (d.insatt && d.led) { const utan = d.led.split(' = ').slice(1).join(' = ');
         if (utan.includes('=') && R.rattaDel(d, utan) !== 'fel') fel(`${var_}: INSÄTTNING – "${utan}" godtas utan avskriften med talet insatt`);
         if (R.rattaDel(d, d.insatt.uttryck + ' = ' + d.led) !== 'fel') fel(`${var_}: INSÄTTNING – uttrycket med bokstaven först godtas`); }
-      // SKRIV MELLANLEDEN (uppgiftens text): ett ensamt slutsvar godtas inte, vilken regel delen än har
-      if (/Skriv mellanleden/.test(u.rubrik || '') && d.svar != null && R.rattaDel(d, facit) !== 'fel') fel(`${var_}: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret ${facit} godtas`);
+      // SKRIV MELLANLEDEN (uppgiftens text): ett ensamt slutsvar godtas inte, vilken regel delen än har. "Skriv mellanleden
+      // i d." (eller "i c och d") gäller bara de delarna (Joachim 2026-12-13, bok 7 uppgift 8)
+      const iDel = /Skriv mellanleden i ([a-z](?:(?:, | och )[a-z])*)\./.exec(u.rubrik || ''), mlDel = !iDel || iDel[1].split(/, | och /).includes(d.bokstav);
+      if (/Skriv mellanleden/.test(u.rubrik || '') && mlDel && d.svar != null && R.rattaDel(d, facit) !== 'fel') fel(`${var_}: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret ${facit} godtas`);
       // FACIT MOT FRÅGAN: där frågan är ett uttryck räknar grinden ut det själv
       const v = d.likhet === false ? null : vardeB(d.fraga, p.brak);   // en etikett eller mening (likhet: false) är inget uttryck
       if (v != null && d.svar != null) {
@@ -544,6 +547,21 @@ for (const [d, s, v] of likv) if (R.rattaDel(d, s) !== v) fel(`LIKVÄRDIGT: ${JS
     [ff, '540', 'Skriv svaret som primtalsfaktorer i potensform'], [ff, '2 · 2 · 3³ · 5', 'Skriv svaret som primtalsfaktorer i potensform'],
     [tf, '9²', 'Skriv svaret som ett tal']];
   for (const [d, s, v] of besked) if (R.formBesked(d, s) !== v) fel(`POTENSER – beskedet: ${JSON.stringify(s)} ger ${JSON.stringify(R.formBesked(d, s))}, ska vara ${JSON.stringify(v)}`);
+}
+
+// FORMBESKEDEN (Joachim 2026-12-13, efterarbetet punkt 3): varje form i kärnans FORMER har ett besked i FORMBESKED
+// ({ hint: '…' }, som elevtextlåset ser). Ett besked byggs aldrig ihop av formens namn. --sabba besked tar bort ett.
+{
+  const FB = Object.assign({}, R.FORMBESKED || {});
+  if (sabba === 'besked') delete FB['decimalform'];
+  if (!R.FORMER || !R.FORMBESKED) fel('FORMBESKEDEN: kärnan visar inte FORMER och FORMBESKED');
+  else {
+    for (const f of Object.keys(R.FORMER)) if (!FB[f] || typeof FB[f].hint !== 'string' || !FB[f].hint.trim()) fel(`FORMBESKEDEN: formen "${f}" saknar besked i FORMBESKED`);
+    for (const f of Object.keys(FB)) if (!R.FORMER[f]) fel(`FORMBESKEDEN: FORMBESKED har "${f}", som inte är en form i FORMER`);
+  }
+  const fall = [[{ svar: 2.5, brak: true, form: 'decimalform' }, '[5/2]', 'Skriv svaret i decimalform'],
+    [{ svar: 0.75, brak: true, form: 'bråkform' }, '0,75', 'Skriv svaret i bråkform']];
+  for (const [d, s, v] of fall) if (R.formBesked(d, s) !== v) fel(`FORMBESKEDEN: ${JSON.stringify(s)} ger ${JSON.stringify(R.formBesked(d, s))}, ska vara ${JSON.stringify(v)}`);
 }
 
 // ALGEBRA I RUTAN (Joachim 2026-12-11): fasta fall, oberoende av provens data

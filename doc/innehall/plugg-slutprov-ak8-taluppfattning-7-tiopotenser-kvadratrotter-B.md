@@ -4,7 +4,7 @@ KÄLLA: taluppfattningschatten 2026-12-13, Plugg till slutprov åk 8 Taluppfattn
 PLACERING: doc/innehall/plugg-slutprov-ak8-taluppfattning-7-tiopotenser-kvadratrotter-B.md
 -->
 
-# Plugg till slutprov åk 8 · Taluppfattning · 7 Tiopotenser och kvadratrötter · variant B
+# Plugg till slutprov åk 8 · Taluppfattning · 7 Tiopotenser och kvadratrötter
 
 Variant B har samma typer, samma ordning, samma stegring, samma svarsformer och samma märkning (`mellanled`, `metodled`) som variant A, med nya tal.
 
@@ -129,7 +129,7 @@ d) 25 µm = 2,5 · 10☐ m
 
 ### Kvadratrötter
 
-**8** Beräkna. [åk8 Kvadratrötter; typen saknas i de fem böckerna] ‹rot-berakna:rakna›
+**8** Beräkna. Skriv mellanleden i d. [åk8 Kvadratrötter; typen saknas i de fem böckerna] ‹rot-berakna:rakna›
 
 a) √25   ____
 

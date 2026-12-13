@@ -4,7 +4,7 @@ KÄLLA: taluppfattningschatten 2026-12-13, Plugg till slutprov åk 8 Taluppfattn
 PLACERING: doc/innehall/plugg-slutprov-ak8-taluppfattning-6-potenser.md
 -->
 
-# Plugg till slutprov åk 8 · Taluppfattning · 6 Potenser · variant A
+# Plugg till slutprov åk 8 · Taluppfattning · 6 Potenser
 
 Bok 6 av åtta i Plugg till slutprov åk 8, del 1 Taluppfattning. Den testar potenser, prioriteringsregeln, potenslagarna, lös ut och primtalsfaktorer med potenser. Boken är bok 6 i första versionen, delad i två efter Joachims beslut 2026-12-13.
 

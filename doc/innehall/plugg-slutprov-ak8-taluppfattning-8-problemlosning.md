@@ -4,7 +4,7 @@ KÄLLA: taluppfattningschatten 2026-12-13, Plugg till slutprov åk 8 Taluppfattn
 PLACERING: doc/innehall/plugg-slutprov-ak8-taluppfattning-8-problemlosning.md
 -->
 
-# Plugg till slutprov åk 8 · Taluppfattning · 8 Problemlösning · variant A
+# Plugg till slutprov åk 8 · Taluppfattning · 8 Problemlösning
 
 Bok 8 av åtta i Plugg till slutprov åk 8, del 1 Taluppfattning. Den testar lästal över hela taluppfattningen, också potenser och grundpotensform. Analysen av böckerna står i `plugg-slutprov-ak8-taluppfattning-analys.md`.
 

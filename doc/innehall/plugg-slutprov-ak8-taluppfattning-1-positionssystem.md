@@ -4,7 +4,7 @@ KÄLLA: taluppfattningschatten 2026-12-13, Plugg till slutprov åk 8 Taluppfattn
 PLACERING: doc/innehall/plugg-slutprov-ak8-taluppfattning-1-positionssystem.md
 -->
 
-# Plugg till slutprov åk 8 · Taluppfattning · 1 Positionssystem · variant A
+# Plugg till slutprov åk 8 · Taluppfattning · 1 Positionssystem
 
 Bok 1 av åtta i Plugg till slutprov åk 8, del 1 Taluppfattning. Den testar åttans Grunder (Tiosystemet, Räkna i positionssystemet, Storlek och ordning). Analysen av böckerna står i `plugg-slutprov-ak8-taluppfattning-analys.md`.
 

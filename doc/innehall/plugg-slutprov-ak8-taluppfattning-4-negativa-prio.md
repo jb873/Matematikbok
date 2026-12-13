@@ -4,7 +4,7 @@ KÄLLA: taluppfattningschatten 2026-12-13, Plugg till slutprov åk 8 Taluppfattn
 PLACERING: doc/innehall/plugg-slutprov-ak8-taluppfattning-4-negativa-prio.md
 -->
 
-# Plugg till slutprov åk 8 · Taluppfattning · 4 Negativa tal och prioriteringsregeln · variant A
+# Plugg till slutprov åk 8 · Taluppfattning · 4 Negativa tal och prioriteringsregeln
 
 Bok 4 av åtta i Plugg till slutprov åk 8, del 1 Taluppfattning. Den testar åttans Negativa tal (Grunder, Addition och subtraktion, Multiplikation och division) och prioriteringsregeln. Analysen av böckerna står i `plugg-slutprov-ak8-taluppfattning-analys.md`.
 

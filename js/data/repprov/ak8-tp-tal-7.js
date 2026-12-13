@@ -12,7 +12,7 @@
    intervallet, "n decimaler, avrundningsregeln" → decimaler, "godtas också" → ocksa. led: facits kedja.
    potenser: true — rutorna läser potenser (2³, 2^3, 4,7 · 10⁵) och √ (KONVENTIONER, POTENSER I FRIA RUTAN). */
 Repprov.registrera({
-  id: 'ak8-tp-tal-7-a', namn: 'Tiopotenser och kvadratrötter', titel: 'Plugg till slutprov åk 8 · Taluppfattning · 7 Tiopotenser och kvadratrötter · variant A',
+  id: 'ak8-tp-tal-7-a', namn: 'Tiopotenser och kvadratrötter', titel: 'Plugg till slutprov åk 8 · Taluppfattning · 7 Tiopotenser och kvadratrötter',
   kortTitel: 'Tiopotenser och kvadratrötter · Bok A', overrad: 'Terminsprov · Taluppfattning', rail: 'Terminsprov',
   sub: 'Bok 7 Tiopotenser och kvadratrötter, variant A.',
   taxonomi: 'K1_TAXONOMI', store: 'Mastery', miniraknare: false, sparrTimmar: 0, potenser: true,
@@ -64,7 +64,7 @@ Repprov.registrera({
         { fraga: '5 mg = ☐ g', luckor: [0.005] },
         { fraga: '2 MW = 2 · 10☐ W', luckor: [6] },
         { fraga: '45 nm = 4,5 · 10☐ m', luckor: [-8] } ] },
-    { nr: 8, lov: 'rot-berakna:rakna', moment: 'Kvadratrötter', rubrik: 'Beräkna.',
+    { nr: 8, lov: 'rot-berakna:rakna', moment: 'Kvadratrötter', rubrik: 'Beräkna. Skriv mellanleden i d.',
       delar: [
         { fraga: '√49', svar: 7, form: 'tal' },
         { fraga: '√0,36', svar: 0.6, form: 'tal' },
@@ -79,7 +79,7 @@ Repprov.registrera({
 });
 
 Repprov.registrera({
-  id: 'ak8-tp-tal-7-b', namn: 'Tiopotenser och kvadratrötter', titel: 'Plugg till slutprov åk 8 · Taluppfattning · 7 Tiopotenser och kvadratrötter · variant B',
+  id: 'ak8-tp-tal-7-b', namn: 'Tiopotenser och kvadratrötter', titel: 'Plugg till slutprov åk 8 · Taluppfattning · 7 Tiopotenser och kvadratrötter',
   kortTitel: 'Tiopotenser och kvadratrötter · Bok B', overrad: 'Terminsprov · Taluppfattning', rail: 'Terminsprov',
   sub: 'Bok 7 Tiopotenser och kvadratrötter, variant B.',
   taxonomi: 'K1_TAXONOMI', store: 'Mastery', miniraknare: false, sparrTimmar: 0, potenser: true,
@@ -131,7 +131,7 @@ Repprov.registrera({
         { fraga: '7 ml = ☐ l', luckor: [0.007] },
         { fraga: '3 GW = 3 · 10☐ W', luckor: [9] },
         { fraga: '25 µm = 2,5 · 10☐ m', luckor: [-5] } ] },
-    { nr: 8, lov: 'rot-berakna:rakna', moment: 'Kvadratrötter', rubrik: 'Beräkna.',
+    { nr: 8, lov: 'rot-berakna:rakna', moment: 'Kvadratrötter', rubrik: 'Beräkna. Skriv mellanleden i d.',
       delar: [
         { fraga: '√25', svar: 5, form: 'tal' },
         { fraga: '√0,49', svar: 0.7, form: 'tal' },

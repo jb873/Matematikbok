@@ -12,7 +12,7 @@
    intervallet, "n decimaler, avrundningsregeln" → decimaler, "godtas också" → ocksa. led: facits kedja.
    potenser: true — rutorna läser potenser (2³, 2^3, 4,7 · 10⁵) och √ (KONVENTIONER, POTENSER I FRIA RUTAN). */
 Repprov.registrera({
-  id: 'ak8-tp-tal-4-a', namn: 'Negativa tal och prioriteringsregeln', titel: 'Plugg till slutprov åk 8 · Taluppfattning · 4 Negativa tal och prioriteringsregeln · variant A',
+  id: 'ak8-tp-tal-4-a', namn: 'Negativa tal och prioriteringsregeln', titel: 'Plugg till slutprov åk 8 · Taluppfattning · 4 Negativa tal och prioriteringsregeln',
   kortTitel: 'Negativa tal och prioriteringsregeln · Bok A', overrad: 'Terminsprov · Taluppfattning', rail: 'Terminsprov',
   sub: 'Bok 4 Negativa tal och prioriteringsregeln, variant A.',
   taxonomi: 'K1_TAXONOMI', store: 'Mastery', miniraknare: false, sparrTimmar: 0, potenser: true,
@@ -91,7 +91,7 @@ Repprov.registrera({
 });
 
 Repprov.registrera({
-  id: 'ak8-tp-tal-4-b', namn: 'Negativa tal och prioriteringsregeln', titel: 'Plugg till slutprov åk 8 · Taluppfattning · 4 Negativa tal och prioriteringsregeln · variant B',
+  id: 'ak8-tp-tal-4-b', namn: 'Negativa tal och prioriteringsregeln', titel: 'Plugg till slutprov åk 8 · Taluppfattning · 4 Negativa tal och prioriteringsregeln',
   kortTitel: 'Negativa tal och prioriteringsregeln · Bok B', overrad: 'Terminsprov · Taluppfattning', rail: 'Terminsprov',
   sub: 'Bok 4 Negativa tal och prioriteringsregeln, variant B.',
   taxonomi: 'K1_TAXONOMI', store: 'Mastery', miniraknare: false, sparrTimmar: 0, potenser: true,

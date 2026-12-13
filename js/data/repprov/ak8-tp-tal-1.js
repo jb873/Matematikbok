@@ -12,7 +12,7 @@
    intervallet, "n decimaler, avrundningsregeln" → decimaler, "godtas också" → ocksa. led: facits kedja.
    potenser: true — rutorna läser potenser (2³, 2^3, 4,7 · 10⁵) och √ (KONVENTIONER, POTENSER I FRIA RUTAN). */
 Repprov.registrera({
-  id: 'ak8-tp-tal-1-a', namn: 'Positionssystem', titel: 'Plugg till slutprov åk 8 · Taluppfattning · 1 Positionssystem · variant A',
+  id: 'ak8-tp-tal-1-a', namn: 'Positionssystem', titel: 'Plugg till slutprov åk 8 · Taluppfattning · 1 Positionssystem',
   kortTitel: 'Positionssystem · Bok A', overrad: 'Terminsprov · Taluppfattning', rail: 'Terminsprov',
   sub: 'Bok 1 Positionssystem, variant A.',
   taxonomi: 'K1_TAXONOMI', store: 'Mastery', miniraknare: false, sparrTimmar: 0, potenser: true,
@@ -120,7 +120,7 @@ Repprov.registrera({
 });
 
 Repprov.registrera({
-  id: 'ak8-tp-tal-1-b', namn: 'Positionssystem', titel: 'Plugg till slutprov åk 8 · Taluppfattning · 1 Positionssystem · variant B',
+  id: 'ak8-tp-tal-1-b', namn: 'Positionssystem', titel: 'Plugg till slutprov åk 8 · Taluppfattning · 1 Positionssystem',
   kortTitel: 'Positionssystem · Bok B', overrad: 'Terminsprov · Taluppfattning', rail: 'Terminsprov',
   sub: 'Bok 1 Positionssystem, variant B.',
   taxonomi: 'K1_TAXONOMI', store: 'Mastery', miniraknare: false, sparrTimmar: 0, potenser: true,

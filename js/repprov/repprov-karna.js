@@ -592,7 +592,7 @@ function rattaDel(d, svar){
   if(!formOk(d, tal)) return 'fel';
   return 'ratt';
 }
-// Beskedet efter avslut (Joachim 2026-12-10, nattorder del 4): "Skriv svaret i <form>" när delen bara är fel för att
+// Beskedet efter avslut (Joachim 2026-12-10, nattorder del 4): formens besked ur FORMBESKED när delen bara är fel för att
 // slutsvaret står i fel form; annars null
 function formBesked(d, svar){
   // FÖRENKLA: förenklingsrättningens besked när värdet är rätt men formen inte (ordningen, lika termer …)
@@ -607,11 +607,21 @@ function formBesked(d, svar){
   // åk 8 (potenser): ett avrundat svar i fel form (7,36 · 10⁴ för 73 600) har inga decimaler att pröva; värdet avgör
   if(potLas(d) && d.decimaler != null){ var x = lasSvar(utanSvarEnhet(d, svar), d.brak, true); if(x && x.form !== 'heltal' && x.form !== 'decimal') utan.decimaler = null; }
   if(rattaDel(utan, svar) !== 'ratt') return null;
-  return FORMBESKED[d.form] || 'Skriv svaret i ' + d.form;
+  return FORMBESKED[d.form] ? FORMBESKED[d.form].hint : null;
 }
-// Beskeden för formerna som inte heter "… form" (POTENSER I RUTAN, 2026-12-13)
-var FORMBESKED = { 'tal': 'Skriv svaret som ett tal', 'potens': 'Skriv svaret som en potens',
-  'primtalsfaktorer i potensform': 'Skriv svaret som primtalsfaktorer i potensform' };
+/* FORMBESKEDEN (Joachim 2026-12-13, efterarbetet punkt 3): ett besked per form i FORMER, som { hint: '…' } så att
+   elevtextlåset ser texterna (fältet hint) och de står i granskningslistan. Alla besked som kärnan visar står här; inget
+   besked byggs ihop av formens namn. repprov-grind.js larmar om en form i FORMER saknar besked här. */
+var FORMBESKED = {
+  'enklaste form':                 { hint: 'Skriv svaret i enklaste form' },
+  'blandad form':                  { hint: 'Skriv svaret i blandad form' },
+  'bråkform':                      { hint: 'Skriv svaret i bråkform' },
+  'decimalform':                   { hint: 'Skriv svaret i decimalform' },
+  'tal':                           { hint: 'Skriv svaret som ett tal' },
+  'potens':                        { hint: 'Skriv svaret som en potens' },
+  'grundpotensform':               { hint: 'Skriv svaret i grundpotensform' },
+  'primtalsfaktorer i potensform': { hint: 'Skriv svaret som primtalsfaktorer i potensform' }
+};
 
 // Hela provet: { poang, max, delar: {nyckel: status}, uppgifter: {nr: {poang, max, status}}, moment: [{nod, namn, poang, max, andel, farg}] }
 function ratta(def, svar){
@@ -743,7 +753,7 @@ function tidText(ts){
 window.Repprov = {
   registrera: registrera, hamta: hamta, kortTitel: kortTitel, alla: function(){ return Object.keys(PROV).map(hamta); },
   moment: moment, momentAv: momentAv, momentRubrik: momentRubrik, maxPoang: maxPoang, uppgiftPoang: uppgiftPoang, nod: nod, momentNamn: momentNamn,
-  lasTal: lasTal, lasPotens: lasPotens, rattaDel: rattaDel, lovAv: lovAv, uppgiftLov: uppgiftLov, antalRutor: antalRutor, harMellanled: harMellanled, harMetodled: harMetodled, lasSlut: lasSlut, formBesked: formBesked, storeFor: storeFor, brakText: brakText, harOverslag: harOverslag, raderAv: raderAv, ekvationDom: ekvationDom, ratta: ratta, farg: farg, tranaMer: tranaMer,
+  lasTal: lasTal, lasPotens: lasPotens, rattaDel: rattaDel, lovAv: lovAv, uppgiftLov: uppgiftLov, antalRutor: antalRutor, harMellanled: harMellanled, harMetodled: harMetodled, lasSlut: lasSlut, formBesked: formBesked, FORMER: FORMER, FORMBESKED: FORMBESKED, storeFor: storeFor, brakText: brakText, harOverslag: harOverslag, raderAv: raderAv, ekvationDom: ekvationDom, ratta: ratta, farg: farg, tranaMer: tranaMer,
   las: las, spara: spara, status: status, starta: starta, sparaSvar: sparaSvar, avsluta: avsluta, tidText: tidText, tidKort: tidKort, namn: namn,
   nyckel: nyckel
 };

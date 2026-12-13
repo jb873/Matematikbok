@@ -12,7 +12,7 @@
    intervallet, "n decimaler, avrundningsregeln" → decimaler, "godtas också" → ocksa. led: facits kedja.
    potenser: true — rutorna läser potenser (2³, 2^3, 4,7 · 10⁵) och √ (KONVENTIONER, POTENSER I FRIA RUTAN). */
 Repprov.registrera({
-  id: 'ak8-tp-tal-5-a', namn: 'Avrundning och överslagsräkning', titel: 'Plugg till slutprov åk 8 · Taluppfattning · 5 Avrundning och överslagsräkning · variant A',
+  id: 'ak8-tp-tal-5-a', namn: 'Avrundning och överslagsräkning', titel: 'Plugg till slutprov åk 8 · Taluppfattning · 5 Avrundning och överslagsräkning',
   kortTitel: 'Avrundning och överslagsräkning · Bok A', overrad: 'Terminsprov · Taluppfattning', rail: 'Terminsprov',
   sub: 'Bok 5 Avrundning och överslagsräkning, variant A.',
   taxonomi: 'K1_TAXONOMI', store: 'Mastery', miniraknare: false, sparrTimmar: 0, potenser: true,
@@ -79,7 +79,7 @@ Repprov.registrera({
 });
 
 Repprov.registrera({
-  id: 'ak8-tp-tal-5-b', namn: 'Avrundning och överslagsräkning', titel: 'Plugg till slutprov åk 8 · Taluppfattning · 5 Avrundning och överslagsräkning · variant B',
+  id: 'ak8-tp-tal-5-b', namn: 'Avrundning och överslagsräkning', titel: 'Plugg till slutprov åk 8 · Taluppfattning · 5 Avrundning och överslagsräkning',
   kortTitel: 'Avrundning och överslagsräkning · Bok B', overrad: 'Terminsprov · Taluppfattning', rail: 'Terminsprov',
   sub: 'Bok 5 Avrundning och överslagsräkning, variant B.',
   taxonomi: 'K1_TAXONOMI', store: 'Mastery', miniraknare: false, sparrTimmar: 0, potenser: true,

@@ -12,7 +12,7 @@
    intervallet, "n decimaler, avrundningsregeln" → decimaler, "godtas också" → ocksa. led: facits kedja.
    potenser: true — rutorna läser potenser (2³, 2^3, 4,7 · 10⁵) och √ (KONVENTIONER, POTENSER I FRIA RUTAN). */
 Repprov.registrera({
-  id: 'ak8-tp-tal-2-a', namn: 'Addition och subtraktion', titel: 'Plugg till slutprov åk 8 · Taluppfattning · 2 Addition och subtraktion · variant A',
+  id: 'ak8-tp-tal-2-a', namn: 'Addition och subtraktion', titel: 'Plugg till slutprov åk 8 · Taluppfattning · 2 Addition och subtraktion',
   kortTitel: 'Addition och subtraktion · Bok A', overrad: 'Terminsprov · Taluppfattning', rail: 'Terminsprov',
   sub: 'Bok 2 Addition och subtraktion, variant A.',
   taxonomi: 'K1_TAXONOMI', store: 'Mastery', miniraknare: false, sparrTimmar: 0, potenser: true,
@@ -80,7 +80,7 @@ Repprov.registrera({
 });
 
 Repprov.registrera({
-  id: 'ak8-tp-tal-2-b', namn: 'Addition och subtraktion', titel: 'Plugg till slutprov åk 8 · Taluppfattning · 2 Addition och subtraktion · variant B',
+  id: 'ak8-tp-tal-2-b', namn: 'Addition och subtraktion', titel: 'Plugg till slutprov åk 8 · Taluppfattning · 2 Addition och subtraktion',
   kortTitel: 'Addition och subtraktion · Bok B', overrad: 'Terminsprov · Taluppfattning', rail: 'Terminsprov',
   sub: 'Bok 2 Addition och subtraktion, variant B.',
   taxonomi: 'K1_TAXONOMI', store: 'Mastery', miniraknare: false, sparrTimmar: 0, potenser: true,
