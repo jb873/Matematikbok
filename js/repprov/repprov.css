@@ -100,6 +100,19 @@ body.repprov-sida > .hero-banner, body.repprov-sida > main.sida { display: none 
 .repprov-sida .ovn-ruta-uttryck .ovn-brak { margin: 0 3px; }
 .repprov-sida .ovn-ruta-uttryck .ovn-brak-taljare, .repprov-sida .ovn-ruta-uttryck .ovn-brak-namnare { padding: 0 2px; }
 .repprov-sida .ovn-ruta-uttryck .ak8-expr { display: inline-flex; align-items: center; gap: 1px; }
+/* POTENSER I RUTAN (Terminsprov åk 8, 2026-12-13): åttans potensruta i cellen, basen och exponenten upphöjd (ak8-blad-ui.css
+   .pot, som provets sida inte laddar) */
+.repprov-sida .ovn-ruta-uttryck .ak8-pot { display: inline-flex; align-items: flex-start; margin: 0 1px; }
+.repprov-sida .ovn-ruta-uttryck .ak8-pot sup { font-size: .72em; line-height: 1; margin-left: 1px; }
+.repprov-sida .ovn-ruta-uttryck .ak8-pot sup .ak8-in { padding: 0 2px; }
+/* Luckan i exponenten (2 · 10☐ W): en mindre ruta, upphöjd */
+.rp-exp { font-size: .72em; line-height: 1; vertical-align: super; }
+.rp-lucktext .rp-exp .rp-in { width: 2.6em; height: 1.6em; vertical-align: baseline; margin: 0 .1em; }
+/* Storleksordningen i delen: talen, pilen, rutorna */
+.rp-ordning-tal { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .2em .9em; margin-right: .6em; }
+.rp-ordning-tal .rp-foljd-tal { margin: 0; }
+.rp-ordning-pil { color: var(--dampad); margin-left: .2em; }
+.rp-del-ordning .rp-lucktext { display: inline-block; }
 .repprov-sida .ovn-kbrak { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 5px; gap: 2px; }
 .repprov-sida .ovn-kbrak-topp, .repprov-sida .ovn-kbrak-botten { display: inline-flex; align-items: center; }
 .repprov-sida .ovn-kbrak-streck { height: 2px; background: currentColor; width: 100%; min-width: 40px; border-radius: 1px; }

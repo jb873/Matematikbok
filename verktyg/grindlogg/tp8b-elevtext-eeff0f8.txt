@@ -1,0 +1,45 @@
+elevtext-grind: skannar 344 filer (224 js, 120 html) — exkluderat: Arkiv, .claude, verktyg, fonts, node_modules, .git, mallar
+
+ak8/terminsprov/index.html
+  + NY (ej godkänd):  rubrik | Terminsprov
+  + NY (ej godkänd):  titel | Algebra
+  + NY (ej godkänd):  titel | Procent
+  + NY (ej godkänd):  titel | Taluppfattning
+
+js/data/repprov/ak8-tp-tal-1.js
+  + NY (ej godkänd):  sub | Bok 1 Positionssystem, variant A.
+  + NY (ej godkänd):  sub | Bok 1 Positionssystem, variant B.
+
+js/data/repprov/ak8-tp-tal-2.js
+  + NY (ej godkänd):  sub | Bok 2 Addition och subtraktion, variant A.
+  + NY (ej godkänd):  sub | Bok 2 Addition och subtraktion, variant B.
+
+js/data/repprov/ak8-tp-tal-3.js
+  + NY (ej godkänd):  sub | Bok 3 Multiplikation och division, variant A.
+  + NY (ej godkänd):  sub | Bok 3 Multiplikation och division, variant B.
+
+js/data/repprov/ak8-tp-tal-4.js
+  + NY (ej godkänd):  sub | Bok 4 Negativa tal och prioriteringsregeln, variant A.
+  + NY (ej godkänd):  sub | Bok 4 Negativa tal och prioriteringsregeln, variant B.
+
+js/data/repprov/ak8-tp-tal-5.js
+  + NY (ej godkänd):  sub | Bok 5 Avrundning och överslagsräkning, variant A.
+  + NY (ej godkänd):  sub | Bok 5 Avrundning och överslagsräkning, variant B.
+
+js/data/repprov/ak8-tp-tal-6.js
+  + NY (ej godkänd):  sub | Bok 6 Potenser, variant A.
+  + NY (ej godkänd):  sub | Bok 6 Potenser, variant B.
+
+js/data/repprov/ak8-tp-tal-7.js
+  + NY (ej godkänd):  sub | Bok 7 Tiopotenser och kvadratrötter, variant A.
+  + NY (ej godkänd):  sub | Bok 7 Tiopotenser och kvadratrötter, variant B.
+
+js/data/repprov/ak8-tp-tal-8.js
+  + NY (ej godkänd):  sub | Bok 8 Problemlösning, variant A.
+  + NY (ej godkänd):  sub | Bok 8 Problemlösning, variant B.
+
+────────────────────────────────────────
+Kopiorna (A9): 4 texter och 4 färger lika med ekvationssidans.
+Innehållsfilerna: 336 ny(a) mall(ar) står ordagrant i en innehållsfil i doc/innehall och räknas som godkända.
+Elevtext-låset: 20 ny(a) mall(ar) utan godkännande, 0 borttagna.
+En NY mall = elevtext som lagts till/ändrats. Granska den — är den din, kör --uppdatera för att godkänna.

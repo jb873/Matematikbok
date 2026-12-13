@@ -7,6 +7,7 @@
   var M = {
     "ak7/k3/repetition-taluppfattning/innehall/prov.js": "79f3a00f",
     "ak7/terminsprov/innehall/prov.js": "5321b97c",
+    "ak8/terminsprov/innehall/prov.js": "5321b97c",
     "fonts/fonts.css": "d5d13317",
     "js/bok/bok.css": "2cb365a4",
     "js/bok/bok.js": "37630fea",
@@ -45,6 +46,14 @@
     "js/data/repprov/ak7-tp-tal-4.js": "b223ab7d",
     "js/data/repprov/ak7-tp-tal-5.js": "3948ca72",
     "js/data/repprov/ak7-tp-tal-6.js": "6a7da2ca",
+    "js/data/repprov/ak8-tp-tal-1.js": "809d875d",
+    "js/data/repprov/ak8-tp-tal-2.js": "30008313",
+    "js/data/repprov/ak8-tp-tal-3.js": "35f314f2",
+    "js/data/repprov/ak8-tp-tal-4.js": "34415cf9",
+    "js/data/repprov/ak8-tp-tal-5.js": "0f8884f5",
+    "js/data/repprov/ak8-tp-tal-6.js": "f94034d7",
+    "js/data/repprov/ak8-tp-tal-7.js": "174fc9ea",
+    "js/data/repprov/ak8-tp-tal-8.js": "3cfb5542",
     "js/data/spec-villkor-k2.js": "37c37edd",
     "js/data/spec-villkor.js": "58fc89e2",
     "js/elevfeedback.js": "6ddfcedb",
@@ -242,10 +251,10 @@
     "js/provbyggare/provbyggar-motor.css": "1b0699ab",
     "js/provbyggare/provbyggar-motor.js": "c8222971",
     "js/repprov/faktortrad.js": "7754ecf6",
-    "js/repprov/repprov-bok.js": "e7d0b6e2",
-    "js/repprov/repprov-karna.js": "630ed680",
+    "js/repprov/repprov-bok.js": "21f1c47a",
+    "js/repprov/repprov-karna.js": "c1efeafe",
     "js/repprov/repprov-samling.js": "9f3e3ab4",
-    "js/repprov/repprov.css": "a170e15e",
+    "js/repprov/repprov.css": "ad3f95fc",
     "stil.css": "684accc0"
   };
   var s = document.currentScript, rot = s && s.src ? s.src.replace(/js\/versionsmarken\.js(?:[?#].*)?$/, '') : '';

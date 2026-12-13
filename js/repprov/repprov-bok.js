@@ -165,6 +165,10 @@ function serialisera(expr){
     if(ch.classList.contains('ak8-exprtxt')) s += ch.value;
     else if(ch.classList.contains('ovn-brak') && ch.querySelector('.ak8-frt'))
       s += '[' + brakSida(ch.querySelector('.ak8-frt').value) + '/' + brakSida(ch.querySelector('.ak8-frn').value) + ']';
+    else if(ch.classList.contains('ak8-pot')){   // POTENSER I RUTAN: basen och exponenten upphöjd (2³, 10⁻³)
+      var e = ch.querySelector('.ak8-pexp').value;
+      s += ch.querySelector('.ak8-pbase').value + (String(e).trim() ? upphojd(e) : '');
+    }
     else if(ch.classList.contains('ovn-kbrak')){
       var topp = ch.querySelector('.ovn-kbrak-topp .ak8-expr'), botten = ch.querySelector('.ovn-kbrak-botten .ak8-expr');
       s += '[(' + (topp ? serialisera(topp) : '') + ')/(' + (botten ? serialisera(botten) : '') + ')]';
@@ -200,6 +204,74 @@ function tolka(s){
 }
 function tolkaSida(x){ x = x.trim(); var m = /^\((.*)\)$/.exec(x); return tolka(m ? m[1] : x); }
 function enkel(lista){ return lista.length === 1; }   // bara text: täljare eller nämnare i ett vanligt bråk
+/* POTENSER I RUTAN (Joachim 2026-12-13, Terminsprov åk 8: "Upphöjt tal: en knapp som bråkknappen (åttans potensruta)").
+   Potensknappen gör rutan till bladens uttryckscell med åttans potensruta (.ak8-pot: basen och exponenten i <sup>, som
+   AK8_UI:s potHTML), som bråkknappen gör med bråket (AK8_UI.brakIRuta). Talet närmast före markören (eller en parentes,
+   (−2)) blir basen och markören står i exponenten; står inget tal före står markören i basen. Ett räknetecken i
+   exponenten (utom ett minus först, 10⁻³) leder tillbaka till raden efter potensen. Svaret sparas med exponenten
+   upphöjd (2³, 10⁻³; ett uttryck i exponenten som ^(…)) och byggs igen ur texten (sattSvar, potDela). Bara i ett prov
+   med potenser (def.potenser); i andra prov gör knappen som förut. Kärnan läser formatet (Repprov, POTENSER I RUTAN). */
+var UPPHOJ = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻', '−': '⁻' };
+var NEDSATT = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '−' };
+function upphojd(e){ e = String(e).replace(/\s/g, ''); return /^[−-]?\d+$/.test(e) ? e.split('').map(function(c){ return UPPHOJ[c]; }).join('') : '^(' + e + ')'; }
+function potNod(bas, exp){
+  var sup = document.createElement('sup'); sup.appendChild(textRuta(exp, 'ak8-in-sm ak8-pexp'));
+  var p = cellEl('span', 'pot ak8-pot', [textRuta(bas, 'ak8-in-sm ak8-pbase'), sup]);
+  p.setAttribute('data-byggd', '1');
+  return p;
+}
+// En sparad texts potenser som egna delar: "2³ + 6" → ['', { pot: ['2', '3'] }, ' + 6']
+function potDela(lista){
+  if(!def || !def.potenser) return lista;
+  var ut = [];
+  lista.forEach(function(x){
+    if(typeof x !== 'string'){ ut.push(x); return; }
+    var re = /(\([^()]*\)|\d+(?:[,.]\d+)?)(?:([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)|\^\(([^()]*)\))/g, sist = 0, m, bit = '';
+    while((m = re.exec(x))){
+      bit += x.slice(sist, m.index);
+      if(typeof ut[ut.length - 1] === 'string') ut[ut.length - 1] += bit; else ut.push(bit);
+      ut.push({ pot: [m[1], m[2] != null ? m[2].split('').map(function(c){ return NEDSATT[c]; }).join('') : m[3]] });
+      bit = ''; sist = m.index + m[0].length;
+    }
+    bit += x.slice(sist);
+    if(typeof ut[ut.length - 1] === 'string') ut[ut.length - 1] += bit; else ut.push(bit);
+  });
+  return ut;
+}
+// Fokus till en ruta i cellen; knappsatsen följer fokus (bindKeypad lyssnar på focusin), också där webbläsaren inte
+// skickar focusin (ett fönster utan fokus)
+function fokusera(r){
+  var fick = false, l = function(){ fick = true; };
+  r.addEventListener('focusin', l); r.focus({ preventScroll: true }); r.removeEventListener('focusin', l);
+  if(!fick) r.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+}
+function cellVidd(r){ r.style.width = (Math.max(2, String(r.value).length) + 1.2) + 'ch'; }
+// Potensknappen (bindKeypad:s byggare): true när knappen är omhändertagen
+function potensKnapp(akt){
+  if(!akt || akt.tagName !== 'INPUT' || akt.disabled) return false;
+  if(akt.closest('.ak8-pot')) return true;                     // i potensen: ingen potens i potensen
+  var txt = akt;
+  if(!akt.closest('.ak8-expr')){
+    if(!akt.classList.contains('rp-in') || akt.classList.contains('rp-in-ord') || !window.AK8_UI || !AK8_UI.brakIRuta) return false;
+    if(!AK8_UI.brakIRuta(akt) || !akt.__brakCell) return false;
+    // brakIRuta:s cell (text, bråk, text) blir texten ensam: potensen läggs in nedan
+    var cell = akt.__brakCell, br = cell.querySelector('.ovn-brak');
+    if(br.nextElementSibling) br.nextElementSibling.remove();
+    br.remove();
+    txt = cell.firstElementChild;
+  }
+  if(!txt.classList.contains('ak8-exprtxt')) return false;     // i ett bråk: bladens egen potens (insertWidget)
+  var v = txt.value.replace(/\s+$/, ''), m = /(\([^()]*\)|\d+(?:[,.]\d+)?)$/.exec(v);
+  var bas = m ? m[1] : '';
+  txt.value = m ? v.slice(0, v.length - bas.length) : txt.value;
+  var pot = potNod(bas, ''), efter = textRuta('', 'ak8-exprtxt');
+  txt.parentNode.insertBefore(pot, txt.nextSibling);
+  pot.parentNode.insertBefore(efter, pot.nextSibling);
+  [txt, efter, pot.querySelector('.ak8-pbase'), pot.querySelector('.ak8-pexp')].forEach(cellVidd);
+  fokusera(bas ? pot.querySelector('.ak8-pexp') : pot.querySelector('.ak8-pbase'));
+  txt.dispatchEvent(new Event('input', { bubbles: true }));    // cellen synkar och provet sparar
+  return true;
+}
 function cellEl(tag, klass, barn){ var e = document.createElement(tag); e.className = klass; (barn || []).forEach(function(b){ e.appendChild(b); }); return e; }
 function textRuta(v, klass){ var i = cellEl('input', 'ak8-in ' + klass); i.setAttribute('inputmode', 'text'); i.setAttribute('autocomplete', 'off'); i.value = v; return i; }
 // bladens bråkmarkup (AK8_UI fracHTML, och brakDar:s komplexa bråk)
@@ -217,6 +289,7 @@ function foljd(lista, iSida){
   var ut = [];
   lista.forEach(function(x, i){
     if(typeof x === 'string'){ if(x || !iSida || i > 0 || lista.length === 1) ut.push(textRuta(x, 'ak8-exprtxt')); }
+    else if(x.pot) ut.push(potNod(x.pot[0], x.pot[1]));
     else { var n = brakNod(x); if(iSida) n.setAttribute('data-byggd', '1'); ut.push(n); }
   });
   return ut;
@@ -231,14 +304,14 @@ function sattSvar(inp, v){
   v = v == null ? '' : String(v);
   if(inp.__brakCell && rutansSvar(inp) === v) return;
   cellBort(inp);
-  var lista = v.indexOf('[') < 0 ? [v] : tolka(v);
+  var lista = potDela(v.indexOf('[') < 0 ? [v] : tolka(v));
   if(lista.length < 3 || !window.AK8_UI || !AK8_UI.brakIRuta){ inp.value = lista.length < 3 ? lista[0] : v.replace(/[\[\]]/g, ''); return; }
   inp.value = lista[0];
   inp.__bygger = true;                  // cellen synkar rutan när den byggs: det sparar inget
   try { AK8_UI.brakIRuta(inp); } finally { inp.__bygger = false; }
   var cell = inp.__brakCell; if(!cell) return;
   // cellen är text, bråk, text: det första bråket och texten efter det byts mot det sparade
-  var forst = cell.querySelector('.ovn-brak'), efter = forst.nextElementSibling;
+  var forst = cell.querySelector(':scope > .ovn-brak'), efter = forst.nextElementSibling;
   var noder = foljd(lista.slice(1));
   noder.forEach(function(n, i){ if(i && n.classList.contains('ovn-brak')) n.setAttribute('data-byggd', '1'); cell.insertBefore(n, forst); });
   forst.remove(); efter.remove();
@@ -278,7 +351,10 @@ function lucktext(s, ny){
   }
   var DEL = '(☐|\\d+(?:[  ]\\d{3})*(?:,\\d+)?)';
   var re = new RegExp(DEL + '\\s*/\\s*' + DEL, 'g'), ut = [], sist = 0, m;
-  var bit = function(t){ t.split('☐').forEach(function(x, i){ if(i) ut.push(ny()); if(x) ut.push(document.createTextNode(mattext(x))); }); };
+  // POTENSER I RUTAN (2026-12-13): en ☐ direkt efter en siffra är exponenten ("2 MW = 2 · 10☐ W") och står upphöjd
+  var bit = function(t){ var b = t.split('☐'); b.forEach(function(x, i){
+    if(i){ var r = ny(); ut.push(def && def.potenser && /\d$/.test(b[i - 1]) ? h('sup', { class: 'rp-exp' }, r) : r); }
+    if(x) ut.push(document.createTextNode(mattext(x))); }); };
   var led = function(x){ return x === '☐' ? ny() : document.createTextNode(mattext(x)); };
   while((m = re.exec(s))){
     if(m[1] !== '☐' && m[2] !== '☐') continue;   // två tal: mattextUt staplar det
@@ -365,8 +441,12 @@ function delEl(d, rutor){
     var ny = function(){ var i = ruta(d, etikett + ' ' + (inps.length + 1), spara); inps.push(i); return i; };
     var innehall = d.ordning ? d.ordning.map(function(){ return ny(); }) : lucktext(d.fraga, ny);
     rutor.push({ del: d, inps: inps, lista: true });
+    // STORLEKSORDNING I DELEN (Terminsprov åk 8, 2026-12-13): delens tal står före rutorna, med en pil emellan, som i
+    // innehållsfilen ("0,5   0,35   0,4   →   ____   ____   ____"); talen med rutornas mellanrum (.rp-foljd-tal)
+    var talen = d.ordning && d.fraga ? mt(h('span', { class: 'rp-ordning-tal' }, String(d.fraga).trim().split(/\s{2,}/).map(function(x){
+      return h('span', { class: 'rp-foljd-tal', text: mattext(x) }); }), h('span', { class: 'rp-ordning-pil', text: '→' }))) : null;
     return h('div', { class: 'rp-del rp-del-luckor' + (d.ordning ? ' rp-del-ordning' : ''), 'data-nyckel': d.nyckel }, bokstav,
-      mt(h('span', { class: 'rp-lucktext' }, innehall)));
+      talen, mt(h('span', { class: 'rp-lucktext' }, innehall)));
   }
   var inp = ruta(d, etikett, function(){ Repprov.sparaSvar(def.id, d.nyckel, rutansSvar(inp)); });
   // beskedet efter avslut när bara svarsformen är fel ("Skriv svaret i blandad form", nattorder del 4)
@@ -717,9 +797,20 @@ function byggRam(){
     if(def.keypadBokstaver && AK8_UI.keypadBokstaver) AK8_UI.keypadBokstaver(kp, def.keypadBokstaver);
     // Radernas rutor bygger sitt eget bråk (ekvationssidans EkvKedja.byggare); utanför raderna som förut. Ett bråk i
     // radens bråk byggs inte (som i kedjan).
+    // POTENSER I RUTAN (2026-12-13): ett räknetecken i exponenten (utom ett minus först) leder ut ur potensen, till raden
+    // efter den, innan knappsatsen skriver det
+    if(def.potenser) kp.addEventListener('mousedown', function(e){
+      var b = e.target.closest && e.target.closest('.kp-key'), a = document.activeElement;
+      if(!b || !a || !a.classList || !a.classList.contains('ak8-pexp')) return;
+      var k = b.dataset.key;
+      if(/^[0-9]$/.test(k) || k === 'back' || k === 'pot' || k === 'frac' || (k === '−' && a.value === '')) return;
+      var efter = a.closest('.ak8-pot').nextElementSibling;
+      if(efter && efter.classList.contains('ak8-exprtxt')) fokusera(efter);
+    }, true);
     AK8_UI.bindKeypad(app, { byggare: function(k, akt){
-      if(!akt || !akt.closest || !akt.closest('.rp-rader') || !window.EkvKedja) return false;
-      return EkvKedja.byggare(k, akt) || k === 'frac';
+      if(akt && akt.closest && akt.closest('.rp-rader') && window.EkvKedja) return EkvKedja.byggare(k, akt) || k === 'frac';
+      if(k === 'pot' && def.potenser) return potensKnapp(akt);
+      return false;
     } });
     kp.classList.add('keypad-hidden');        // syns först när en ruta har fokus (som i provbyggaren)
     var uppdatera = function(){

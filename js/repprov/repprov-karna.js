@@ -78,6 +78,7 @@ function registrera(def){
     (u.delar || []).forEach(function(d, i){
       d.nyckel = u.nr + '-' + i; d.bokstav = u.delar.length > 1 && !u.utanBokstav ? 'abcdefghijklmnop'.charAt(i) : '';
       if(d.brak == null) d.brak = !!def.brak;    // bråkprovet: delarna läser bråk (BRÅK I RUTAN)
+      if(d.potenser == null && def.potenser) d.potenser = true;   // åttans terminsprov: rutorna läser potenser och √
     });
   });
   PROV[def.id] = def;
@@ -161,27 +162,81 @@ function lasTal(s){
 }
 var lika = function(a, b){ return Math.abs(a - b) < 1e-9 * Math.max(1, Math.abs(a), Math.abs(b)); };
 
-/* POTENSER I RUTAN (Joachim 2026-12-13, order Terminsprov åk 8): upphöjt tal (2³) och grundpotensform (4,7 · 10⁵).
-   INMATNINGEN är knappsatsens potensknapp i en vanlig ruta (AK8_UI byggarKnapp: ² direkt, siffror efter blir upphöjda),
-   samma knappsats som åttans potens- och grundpotenssidor (ak8/k1); ett fysiskt tangentbord ger 2^3. De upphöjda
-   siffrorna läses som i algebran (AlgBrak.utanUpphojt). RÄTTNINGEN följer potenssidornas regler (blad-ak8-d4.js):
-   potensform = rätt bas och rätt exponent (skrivpot: 4³ är inte 2⁶ fast värdet är detsamma), grundpotensform = rätt
-   värde och 1 ≤ koefficienten < 10 (gps: 47 · 10⁴ är inte grundpotensform). Facit skrivs som eleven ser det ('2⁶',
-   '4,7 · 10⁵'). Bara en del med form 'potensform' eller 'grundpotensform' läser potenser; andra delar som förut. */
-var POTFORMER = { 'potensform': true, 'grundpotensform': true };
-function potForm(d){ return !!(d && (POTFORMER[d.form] || d._potens)); }   // _potens: formBesked prövar värdet utan formen
-function utanUpphojt(s){ return window.AlgBrak && AlgBrak.utanUpphojt ? AlgBrak.utanUpphojt(s) : String(s); }
-// "2³", "2^3", "4,7 · 10⁵", "4,7×10^5": { varde, form: 'potens', bas, exp } eller { varde, form: 'grundpotens', k, exp }
+/* POTENSER I RUTAN (Joachim 2026-12-13, ordrarna Terminsprov åk 8, ramen, och Taluppfattning, åtta böcker): upphöjt
+   tal (2³, 10⁻³, (−2)³), grundpotensform (4,7 · 10⁵) och kvadratrot (√49, √(5² + 12²)). INMATNINGEN är rutans
+   potensknapp (repprov-bok.js, åttans potensruta: bas och upphöjd exponent, som bråkknappen) och knappsatsens √;
+   ett fysiskt tangentbord ger 2^3. Rutans text har exponenten upphöjd (2³, 10⁻³) eller med ^ (2^3, 10^(-3)).
+   RÄKNINGEN (raknaLed): + − · / ( ), potenser (exponenten binder hårdast: −3⁴ = −81, (−2)³ = −8) och √ (roten ur
+   det som står närmast efter: ett tal, en parentes eller en potens). Exponenten är inget räknetecken.
+   FORMERNA (d.form, innehållsfilens "form:"): potens = en bas och en exponent, och rätt bas och exponent (skrivpot i
+   blad-ak8-d4.js: 4³ är inte 2⁶); grundpotensform = koefficient · 10^exponent med 1 ≤ koefficienten < 10 (gps);
+   primtalsfaktorer i potensform = primtal som baser, varje bas en gång, exponenten 1 skrivs inte (2² · 3, baserna i
+   valfri ordning); tal = ett tal utan potens och bråkstreck. Rätt värde i fel form är fel, med besked (formBesked).
+   GODTAS OCKSÅ (d.ocksa, innehållsfilens "godtas också"): ett annat svar som också är rätt (9⁰: 1; x² = 64: −8;
+   1 000 000: 10⁶), i sin egen form. Facit skrivs som eleven ser det ('2⁶', '4,7 · 10⁵'). Delar med d.potenser
+   (provets potenser: true) eller en potensform läser potenser; andra delar som förut. */
+var POTFORMER = { 'potens': true, 'grundpotensform': true, 'primtalsfaktorer i potensform': true };
+function potLas(d){ return !!(d && (d.potenser || POTFORMER[d.form] || d._potens)); }   // _potens: formBesked prövar värdet utan formen
+var UPPHOJDA = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
+function utanUpphojt(s){ return String(s).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, function(m){ return '^(' + m.split('').map(function(c){ return UPPHOJDA[c]; }).join('') + ')'; }); }
+// Texten för räkning och läsning: utan mellanrum, - för minus, · för gånger, / för division, . för decimalkomma,
+// exponenten efter ^ (en enkel exponent utan parentes)
+function potText(s){
+  return utanUpphojt(s).replace(/[\s   ]/g, '').replace(/[−–—]/g, '-').replace(/[×*]/g, '·')
+    .replace(/[:÷]/g, '/').replace(/,/g, '.').replace(/\^\((-?\d+)\)/g, '^$1');
+}
+// Ett leds värde med potenser och √ (rekursiv nedstigning); null om något inte går att läsa
+function potRakna(s){
+  var t = potText(s), i = 0;
+  if(!t || !/\d/.test(t) || !/^[\d.+\-·/()^√]+$/.test(t)) return null;
+  function tal(){ var m = /^\d+(?:\.\d+)?|^\.\d+/.exec(t.slice(i)); if(!m) return null; i += m[0].length; return parseFloat(m[0]); }
+  function atom(){
+    var c = t.charAt(i);
+    if(c === '('){ i++; var v = summa(); if(v == null || t.charAt(i) !== ')') return null; i++; return v; }
+    if(c === '√'){ i++; var r = potens(); return r == null || r < 0 ? null : Math.sqrt(r); }
+    return tal();
+  }
+  function potens(){ var b = atom(); if(b == null) return null; if(t.charAt(i) !== '^') return b; i++; var e = tecken(); return e == null ? null : Math.pow(b, e); }
+  function tecken(){ var c = t.charAt(i); if(c === '-'){ i++; var v = tecken(); return v == null ? null : -v; } if(c === '+'){ i++; return tecken(); } return potens(); }
+  function produkt(){ var v = tecken(); while(v != null && (t.charAt(i) === '·' || t.charAt(i) === '/')){ var op = t.charAt(i++), w = tecken(); if(w == null) return null; v = op === '·' ? v * w : v / w; } return v; }
+  function summa(){ var v = produkt(); while(v != null && (t.charAt(i) === '+' || t.charAt(i) === '-')){ var op = t.charAt(i++), w = produkt(); if(w == null) return null; v = op === '+' ? v + w : v - w; } return v; }
+  var v = summa();
+  return v != null && i === t.length && isFinite(v) ? v : null;
+}
+// Slutsvaret som potens: { varde, form: 'potens', bas, exp } (bas inom parentes: (−2)³; −2³ är minus en potens:
+// form 'minuspotens'), { varde, form: 'grundpotens', k, exp } eller en produkt av faktorer { varde, form: 'produkt' };
+// heltalsfaktorer står i faktorer: [[bas, exp, upphöjd]]. Ett ensamt tal: null (lasTal läser det).
 function lasPotens(s){
   if(s == null) return null;
-  var t = utanUpphojt(s).replace(/[\s\u00a0\u202f\u2009]/g, '').replace(/[\u2212\u2013\u2014]/g, '-').replace(/[×*]/g, '·').replace(/,/g, '.'), m;
-  if((m = /^(\d+(?:\.\d+)?)·10\^\(?(-?\d+)\)?$/.exec(t))) return { varde: +m[1] * Math.pow(10, +m[2]), form: 'grundpotens', k: +m[1], exp: +m[2] };
-  if((m = /^(\d+(?:\.\d+)?)\^\(?(-?\d+)\)?$/.exec(t))) return { varde: Math.pow(+m[1], +m[2]), form: 'potens', bas: +m[1], exp: +m[2] };
-  return null;
+  var t = potText(s), delar = t.split('·'), F = /^(\((-?\d+(?:\.\d+)?)\)|(-?\d+(?:\.\d+)?))(?:\^(-?\d+))?$/, fl = [];
+  for(var i = 0; i < delar.length; i++){
+    var m = F.exec(delar[i]); if(!m) return null;
+    var parentes = m[2] != null, b = +(parentes ? m[2] : m[3]), e = m[4] != null ? +m[4] : null;
+    fl.push({ b: b, e: e, parentes: parentes, minus: !parentes && b < 0 });
+  }
+  var varde = fl.reduce(function(v, f){ return v * (f.e == null ? f.b : f.minus ? -Math.pow(-f.b, f.e) : Math.pow(f.b, f.e)); }, 1);
+  var faktorer = fl.every(function(f){ return !f.parentes && !f.minus && f.b === Math.floor(f.b); })
+    ? fl.map(function(f){ return [f.b, f.e == null ? 1 : f.e, f.e != null]; }) : null;
+  if(fl.length === 1){
+    if(fl[0].e == null) return null;
+    return { varde: varde, form: fl[0].minus ? 'minuspotens' : 'potens', bas: fl[0].b, exp: fl[0].e, faktorer: faktorer };
+  }
+  if(fl.length === 2 && fl[0].e == null && !fl[0].parentes && fl[1].b === 10 && !fl[1].parentes && fl[1].e != null)
+    return { varde: varde, form: 'grundpotens', k: fl[0].b, exp: fl[1].e, faktorer: faktorer };
+  if(!fl.some(function(f){ return f.e != null; }) && !faktorer) return null;
+  return { varde: varde, form: 'produkt', faktorer: faktorer };
 }
+function primtal(n){ if(n < 2 || n !== Math.floor(n)) return false; for(var p = 2; p * p <= n; p++) if(n % p === 0) return false; return true; }
 // Ett facit som är en potens ('2⁶', '4,7 · 10⁵') läses; ett tal står kvar
 function facitAv(f){ return typeof f === 'string' && lasPotens(f) || f; }
 function facitVarde(f){ f = facitAv(f); return f && typeof f === 'object' ? f.varde : f; }
+// Ett "godtas också"-svar: samma form och samma värde (en potens: samma bas och exponent)
+function ocksaLika(a, t){
+  if(!a || !t) return false;
+  if(a.form === 'potens') return t.form === 'potens' && lika(t.bas, a.bas) && lika(t.exp, a.exp);
+  if(a.form === 'grundpotens') return t.form === 'grundpotens' && lika(t.varde, a.varde);
+  return (t.form === 'heltal' || t.form === 'decimal') && lika(t.varde, a.varde);
+}
 
 /* BRÅK I RUTAN (format A, Joachim 2026-12-10, nattorder del 4). Den fria rutan tar bråk: bråkknappen lägger ett
    staplat bråk i rutan (AK8_UI.brakIRuta, KONVENTIONER "Divisionsknappen"), och blandad form skrivs som ett heltal
@@ -207,7 +262,10 @@ function lasSlut(s, brak, pot){
   if(s == null) return null;
   var tal = lasTal(s);
   if(tal) return { varde: tal.varde, decimaler: tal.decimaler, form: tal.decimaler ? 'decimal' : 'heltal' };
-  if(pot){ var p = lasPotens(s); if(p) return p; }   // POTENSER I RUTAN
+  if(pot){
+    var p = lasPotens(s); if(p) return p;   // POTENSER I RUTAN (null: ett uttryck, inget svar)
+    if(/√/.test(s)){ var r = potRakna(s); if(r != null) return { varde: r, form: 'rot' }; }   // √49: en rot, inget tal
+  }
   var t = String(s).replace(/[\s   ]+/g, ' ').replace(/[−–—]/g, '-').trim(), m;
   var stapl = /\[/.test(t);
   if(!brak && !stapl) return null;
@@ -236,17 +294,24 @@ var FORMER = {
   'bråkform':      function(x){ return x.form === 'brak'; },
   'decimalform':   function(x){ return x.form === 'decimal' || x.form === 'heltal'; },
   'tal':           function(x){ return x.form === 'decimal' || x.form === 'heltal'; },
-  // POTENSER I RUTAN (2026-12-13): potensform = en potens (basen och exponenten prövas i rattaDel); grundpotensform =
-  // koefficient · 10^exponent med 1 ≤ koefficienten < 10
-  'potensform':      function(x){ return x.form === 'potens'; },
-  'grundpotensform': function(x){ return x.form === 'grundpotens' && x.k >= 1 && x.k < 10; }
+  // POTENSER I RUTAN (2026-12-13): potens = en bas och en exponent (basen och exponenten prövas i rattaDel);
+  // grundpotensform = koefficient · 10^exponent med 1 ≤ koefficienten < 10; primtalsfaktorer i potensform = primtal
+  // som baser, varje bas en gång, en exponent som skrivs är minst 2
+  'potens':          function(x){ return x.form === 'potens'; },
+  'grundpotensform': function(x){ return x.form === 'grundpotens' && x.k >= 1 && x.k < 10; },
+  'primtalsfaktorer i potensform': function(x){
+    var f = x.faktorer; if(!f || !f.length) return false;
+    return f.every(function(p, i){ return primtal(p[0]) && (!p[2] || p[1] >= 2) && p[1] >= 1
+      && f.every(function(q, j){ return j === i || q[0] !== p[0]; }); });
+  }
 };
 function formOk(d, slut){ var f = FORMER[d.form]; return !f || !!(slut && f(slut)); }
 
 // Ett leds värde: tal, · × * : / + − och parenteser. Allt annat (en bokstav, en mening) är inget värde: null.
 // Bråken läses först (brakText).
 function raknaLed(s, brak, pot){
-  var t = (pot ? utanUpphojt(brakText(s, brak)).replace(/\^/g, '**') : brakText(s, brak)).replace(/[\s   ]/g, '').replace(/[−–—]/g, '-').replace(/[·×*]/g, '*').replace(/[:÷]/g, '/').replace(/,/g, '.');
+  if(pot) return potRakna(brakText(s, brak));   // POTENSER I RUTAN: potenser och √
+  var t = brakText(s, brak).replace(/[\s   ]/g, '').replace(/[−–—]/g, '-').replace(/[·×*]/g, '*').replace(/[:÷]/g, '/').replace(/,/g, '.');
   if(!t || !/^[\d.+\-*/()]+$/.test(t) || !/\d/.test(t)) return null;
   try { var v = Function('"use strict";return (' + t + ')')(); return typeof v === 'number' && isFinite(v) ? v : null; }
   catch(e){ return null; }
@@ -311,17 +376,19 @@ function utanMellanrum(s){ return String(s).replace(/[\s   \[\]]/g, '').replace(
 function ledenHarVardet(d, svar){
   var led = String(svar).split(/[=≈]/), facit = facitVarde([].concat(d.svar)[0]);
   if(led[0].replace(/[\s   ]/g, '') === '') led = led.slice(1);
-  return led.every(function(l){ var v = raknaLed(l, d.brak, potForm(d)); return v != null && lika(v, facit); });
+  return led.every(function(l){ var v = raknaLed(l, d.brak, potLas(d)); return v != null && lika(v, facit); });
 }
 function harMetodled(d, svar){
   var led = String(svar).split(/[=≈]/);
   if(led[0].replace(/[\s   ]/g, '') === '') led = led.slice(1);
   if(led.length < 2 || !ledenHarVardet(d, svar)) return false;
-  var fraga = utanMellanrum(d.fraga || ''), slut = utanMellanrum(led[led.length - 1]);
+  // potenser: 2³ och 2^3 är samma led (frågan skriven med ^ är fortfarande frågan)
+  var norm = function(x){ return potLas(d) ? utanMellanrum(potText(x)) : utanMellanrum(x); };
+  var fraga = norm(d.fraga || ''), slut = norm(led[led.length - 1]);
   // I ett bråkprov är också ett bråk före slutsvaret ett led (5/12 + 1/12 = 6/12 = 1/2), fast bråkstrecket inte
   // är ett räknetecken: ledet är varken frågan eller slutsvaret (beslut N27, nattorder del 5)
   return led.slice(0, -1).some(function(l){
-    var u = utanMellanrum(l);
+    var u = norm(l);
     return u !== fraga && (antalTecken(l, d.brak) > 0 || (d.brak && u !== slut));
   });
 }
@@ -338,7 +405,7 @@ function rattaRutor(facit, svar, d){
   var lista = Array.isArray(svar) ? svar : [];
   if(!lista.some(function(v){ return v != null && String(v).trim() !== ''; })) return 'tom';
   for(var i = 0; i < facit.length; i++){
-    var t = lasSlut(lista[i], d.brak);
+    var t = lasSlut(lista[i], d.brak, potLas(d));
     if(!t || !lika(t.varde, facit[i]) || !formOk(d, t)) return 'fel';
   }
   return 'ratt';
@@ -354,7 +421,7 @@ function rattaValfri(facit, svar, d){
   if(lista.length !== facit.length) return 'fel';
   var kvar = facit.slice();
   for(var i = 0; i < lista.length; i++){
-    var t = lasSlut(lista[i], d && d.brak);
+    var t = lasSlut(lista[i], d && d.brak, potLas(d));
     var j = t ? kvar.findIndex(function(f){ return lika(t.varde, f); }) : -1;
     if(j < 0) return 'fel';
     kvar.splice(j, 1);
@@ -496,7 +563,7 @@ function rattaDel(d, svar){
   if(d.uttryck) return rattaUttryck(d.svar, svar);
   if(d.forenkla) return gradeForenkla(d, svar).status === 'ratt' ? 'ratt' : 'fel';
   svar = utanSvarEnhet(d, svar);
-  var tal = lasSvar(svar, d.brak, potForm(d));
+  var tal = lasSvar(svar, d.brak, potLas(d));
   if(!tal) return 'fel';
   if(d.insatt && !insattOk(d, svar)) return 'fel';
   // MELLANLEDEN: också här har varje led uttryckets värde (terminsprovets rök, Joachim 2026-12-10)
@@ -505,9 +572,11 @@ function rattaDel(d, svar){
   if(d.overslag && !harOverslag(d, svar)) return 'fel';
   if(d.intervall) return tal.varde >= d.intervall[0] - 1e-9 && tal.varde <= d.intervall[1] + 1e-9 ? 'ratt' : 'fel';
   if(d.mellan) return tal.varde > d.mellan[0] + 1e-9 && tal.varde < d.mellan[1] - 1e-9 ? 'ratt' : 'fel';
+  // GODTAS OCKSÅ: ett annat svar i sin egen form
+  if(d.ocksa && d.ocksa.some(function(a){ return ocksaLika(lasSlut(a, false, true), tal); })) return 'ratt';
   var facit = [].concat(d.svar).map(facitAv);
-  // POTENSFORM (potenssidornas skrivpot): rätt bas och rätt exponent, inte bara rätt värde
-  if(d.form === 'potensform')
+  // POTENS (potenssidornas skrivpot): rätt bas och rätt exponent, inte bara rätt värde
+  if(d.form === 'potens')
     return facit.some(function(f){ return tal.form === 'potens' && f && f.form === 'potens' && lika(tal.bas, f.bas) && lika(tal.exp, f.exp); }) ? 'ratt' : 'fel';
   var vardeOk = facit.some(function(f){
     if(f && typeof f === 'object') return lika(tal.varde, f.varde);   // ett facit som är en potens: värdet
@@ -533,11 +602,16 @@ function formBesked(d, svar){
     return g.status === 'form' && g.besked ? g.besked : null;
   }
   if(!d || !d.form || !FORMER[d.form] || d.luckor || d.ordning || d.valfriOrdning || d.markera || d.ord || rattaDel(d, svar) !== 'fel') return null;
-  if(d.form === 'potensform'){ var p = lasSvar(utanSvarEnhet(d, svar), d.brak, true); if(p && p.form === 'potens') return null; }
-  var utan = {}; for(var k in d) utan[k] = d[k]; utan._potens = potForm(d); utan.form = null;
+  if(d.form === 'potens'){ var p = lasSvar(utanSvarEnhet(d, svar), d.brak, true); if(p && p.form === 'potens') return null; }
+  var utan = {}; for(var k in d) utan[k] = d[k]; utan._potens = potLas(d); utan.form = null;
+  // åk 8 (potenser): ett avrundat svar i fel form (7,36 · 10⁴ för 73 600) har inga decimaler att pröva; värdet avgör
+  if(potLas(d) && d.decimaler != null){ var x = lasSvar(utanSvarEnhet(d, svar), d.brak, true); if(x && x.form !== 'heltal' && x.form !== 'decimal') utan.decimaler = null; }
   if(rattaDel(utan, svar) !== 'ratt') return null;
-  return d.form === 'tal' ? 'Skriv svaret som ett tal' : 'Skriv svaret i ' + d.form;
+  return FORMBESKED[d.form] || 'Skriv svaret i ' + d.form;
 }
+// Beskeden för formerna som inte heter "… form" (POTENSER I RUTAN, 2026-12-13)
+var FORMBESKED = { 'tal': 'Skriv svaret som ett tal', 'potens': 'Skriv svaret som en potens',
+  'primtalsfaktorer i potensform': 'Skriv svaret som primtalsfaktorer i potensform' };
 
 // Hela provet: { poang, max, delar: {nyckel: status}, uppgifter: {nr: {poang, max, status}}, moment: [{nod, namn, poang, max, andel, farg}] }
 function ratta(def, svar){

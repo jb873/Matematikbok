@@ -1,0 +1,28 @@
+✓ ak8-tp-tal-1-a · facit 56/56 · allt fel 0 · kedjeregler och form 60/60 (30 formfall)
+✓ ak8-tp-tal-1-b · facit 56/56 · allt fel 0 · kedjeregler och form 60/60 (30 formfall)
+✓ ak8-tp-tal-2-a · facit 31/31 · allt fel 0 · kedjeregler och form 136/136 (28 formfall)
+✓ ak8-tp-tal-2-b · facit 31/31 · allt fel 0 · kedjeregler och form 136/136 (28 formfall)
+✓ ak8-tp-tal-3-a · facit 43/43 · allt fel 0 · kedjeregler och form 195/195 (40 formfall)
+✓ ak8-tp-tal-3-b · facit 43/43 · allt fel 0 · kedjeregler och form 195/195 (40 formfall)
+✓ ak8-tp-tal-4-a · facit 40/40 · allt fel 0 · kedjeregler och form 141/141 (33 formfall) · utan annan exakt form: 2a 0
+✓ ak8-tp-tal-4-b · facit 40/40 · allt fel 0 · kedjeregler och form 141/141 (33 formfall) · utan annan exakt form: 2a 0
+✗ ak8-tp-tal-5-a · facit 30/33 · allt fel 0 · kedjeregler och form 46/46 (23 formfall)
+     facit ger 30/33
+     facit: uppgift 9a: delen syns inte ; uppgift 9b: delen syns inte ; uppgift 9c: delen syns inte
+     noll: uppgift 9a: delen syns inte ; uppgift 9b: delen syns inte ; uppgift 9c: delen syns inte
+✓ ak8-tp-tal-5-b · facit 33/33 · allt fel 0 · kedjeregler och form 46/46 (23 formfall)
+✓ ak8-tp-tal-6-a · facit 28/28 · allt fel 0 · kedjeregler och form 74/74 (27 formfall) · utan annan exakt form: 5c 9⁰
+✓ ak8-tp-tal-6-b · facit 28/28 · allt fel 0 · kedjeregler och form 74/74 (27 formfall) · utan annan exakt form: 5c 8⁰
+✗ ak8-tp-tal-7-a · facit 31/34 · allt fel 0 · kedjeregler och form 0/0
+     facit ger 31/34
+     facit: uppgift 6a: delen syns inte ; uppgift 6b: delen syns inte ; uppgift 6c: delen syns inte
+     regel: cdp-kor: Chrome svarade inte på CDP-porten
+✓ ak8-tp-tal-7-b · facit 34/34 · allt fel 0 · kedjeregler och form 94/94 (27 formfall)
+✓ ak8-tp-tal-8-a · facit 27/27 · allt fel 0 · kedjeregler och form 52/52 (26 formfall)
+✓ ak8-tp-tal-8-b · facit 27/27 · allt fel 0 · kedjeregler och form 52/52 (26 formfall)
+✗ RÖK RÖD (6)
+
+--- Omkörning av ak8-tp-tal-5-a och 7-a (delen syns inte / CDP-porten = tidsfel i första körningen):
+✓ ak8-tp-tal-5-a · facit 33/33 · allt fel 0 · kedjeregler och form 46/46 (23 formfall)
+✓ ak8-tp-tal-7-a · facit 34/34 · allt fel 0 · kedjeregler och form 94/94 (27 formfall)
+✓ RÖK GRÖN

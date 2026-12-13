@@ -541,11 +541,31 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
 - [ ] **Mina kunskaper i åttans terminsprov (2026-12-13, inte ändrat).** Taluppfattning visar `ak8/k1/karta`, som inte har
   inbäddat läge (`?embed=1`): kartans egen rubrik och ingress står i vyn, på åk 7 är de dolda. Algebra (åk 8 kapitel 2) har
   ingen kunskapslägessida och står inte i Mina kunskaper. Att ge kartan inbäddat läge ändrar en sida utanför ordern.
-- [ ] **Potenslagarna och mellanledsregeln (2026-12-13, inget beslut).** `mellanled: true` kräver ett led med fler räknetecken
+- [x] ~~**Potenslagarna och mellanledsregeln (2026-12-13, inget beslut).** `mellanled: true` kräver ett led med fler räknetecken
   än frågan; 2^(3+4) har lika många som 2³ · 2⁴, så en potenslag med mellanled godtas inte med den regeln. Bestäms när
-  bok 6 Potenser skrivs. Negativa exponenter: knappsatsen skriver inte ⁻; tangentbordets 4,7 · 10^-3 läses.
+  bok 6 Potenser skrivs. Negativa exponenter: knappsatsen skriver inte ⁻; tangentbordets 4,7 · 10^-3 läses.~~
+  **Rättat 2026-12-13 (order "åtta böcker i A och B"):** innehållsfilerna märker kedjor med potenser `metodled`, och
+  potensrutans exponent tar ett minus först (10⁻³).
 - [ ] **Nya elevtexter (2026-12-13):** fältens och bokens namn på `ak8/terminsprov/index.html` som inte står i en innehållsfil:
   Terminsprov, Taluppfattning, Algebra, Procent, Potenser (ur ordern). Elevtext-låset: 5 nya, väntar på "godkänn elevtexterna".
+
+## Terminsprov åk 8, Taluppfattning, åtta böcker i A och B (order Joachim 2026-12-13)
+
+- [x] **Åtta böcker.** `js/data/repprov/ak8-tp-tal-1.js` … `-8.js`, genererade ordagrant ur de 17 innehållsfilerna
+  (`doc/innehall/plugg-slutprov-ak8-taluppfattning-*`), A och B; `ak8/terminsprov/bok.html` och `innehall/prov.js`;
+  momentsidan med åtta böcker (7 Tiopotenser och kvadratrötter, 8 Problemlösning). Tallinjen i bok 1: två bilder
+  (`ak8/terminsprov/bilder/`). Storleksordningen per deluppgift (talen, pil, rutor). KONVENTIONER: TERMINSPROV ÅK 8.
+- [x] **Potenser.** Potensknappen bygger åttans potensruta i den fria rutan (som bråkknappen), ^ godtas, √ räknas,
+  formerna potens, grundpotensform och primtalsfaktorer i potensform med besked, "godtas också" (9⁰: 1; x² = 64: −8;
+  10⁶; 2¹⁰), luckan i exponenten upphöjd. KONVENTIONER: POTENSER I FRIA RUTAN.
+- [ ] **Bok 7 uppgift 8 d (2026-12-13, byggt som facit).** Uppgiften säger "Beräkna." men facit är märkt `metodled: true`
+  (√(5² + 12²) = √(25 + 144) = √169 = 13). Byggt som facit: ett ensamt 13 är fel. Säg till om d ska rättas på slutsvaret,
+  eller om uppgiften ska säga "Skriv mellanleden".
+- [ ] **Bokens titel har "· variant A" (2026-12-13, byggt som innehållsfilen).** Innehållsfilernas rubrik slutar på
+  "· variant A" / "· variant B" (åk 7:s A-filer saknar det); titeln står som rubriken.
+- [ ] **Nya elevtexter (2026-12-13):** bokens rad (`sub`, "Bok 6 Potenser, variant A." …, 16 st, samma mönster som åk 7) och
+  formbeskeden "Skriv svaret som en potens", "Skriv svaret i grundpotensform", "Skriv svaret som primtalsfaktorer i
+  potensform" i `repprov-karna.js`. Elevtext-låset: 20 nya (med ramens 4), väntar på "godkänn elevtexterna".
 
 ## Kapitel 1 åk 7 i nytt format (Joachim 2026-12-06)
 

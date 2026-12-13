@@ -90,9 +90,24 @@ if (sabba === 'facit') { const d = prov.flatMap(p => p.uppgifter.flatMap(u => u.
 
 // Frågans värde, räknat av grinden själv (oberoende av facit): ett uttryck med tal, · : / + − och parenteser.
 // Allt annat (en mening, ett tal mellan …) räknas inte: null.
+// POTENSER (åk 8, 2026-12-13): grinden läser själv upphöjda exponenter (2³, 10⁻², (6 − 2)³) och √ (√49, √(5² + 12²)):
+// en potens blir Math.pow(bas, exponent), så att −3⁴ = −(3⁴); roten ur ett tal, en parentes eller en potens
+const UPPH = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
+function potJS(t) {
+  t = t.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^(' + m.split('').map(c => UPPH[c]).join('') + ')');
+  const P = '(\\((?:[^()]|\\([^()]*\\))*\\)|\\d+(?:\\.\\d+)?)';
+  for (let i = 0; i < 6 && /\^/.test(t); i++) t = t.replace(new RegExp(P + '\\^\\((-?\\d+)\\)', 'g'), 'Math.pow($1,$2)');
+  for (let i = 0; i < 6 && /√/.test(t); i++) t = t.replace(new RegExp('√(Math\\.pow\\([^()]*\\)|' + P + ')', 'g'), 'Math.sqrt($1)');
+  return t;
+}
 function varde(fraga) {
   if (!fraga) return null;
   let t = String(fraga).replace(/(\d)[\s  ](?=\d{3}\b)/g, '$1').replace(/·/g, '*').replace(/:/g, '/').replace(/[−–]/g, '-').replace(/,/g, '.');
+  if (/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻√^]/.test(t)) {
+    if (!/^[\d.+\-*/() ⁰¹²³⁴⁵⁶⁷⁸⁹⁻√^]+$/.test(t) || !/\d/.test(t)) return null;
+    t = potJS(t.replace(/\s/g, ''));
+    try { const v = Function('"use strict";return (' + t + ')')(); return Number.isFinite(v) ? v : null; } catch (e) { return null; }
+  }
   if (!/^[\d.+\-*/() ]+$/.test(t) || !/\d/.test(t)) return null;
   try { const v = Function('"use strict";return (' + t + ')')(); return Number.isFinite(v) ? v : null; } catch (e) { return null; }
 }
@@ -303,6 +318,11 @@ for (const p of prov) {
           // LUCKOR: sätt talen i texten och räkna varje led (ord för talsorterna blir tal)
           if ((d.fraga.match(/☐/g) || []).length !== d.luckor.length) fel(`${var_}: LUCKOR – ${d.luckor.length} tal för ${(d.fraga.match(/☐/g) || []).length} rutor`);
           let i = 0;
+          // KVADRATROTEN MELLAN TVÅ HELTAL (åk 8, 2026-12-13): a² < N < b² och b = a + 1
+          const rot = /^√(\d+) ligger mellan ☐ och ☐$/.exec(d.fraga);
+          if (rot) { const [a, b] = d.luckor, N = +rot[1];
+            if (!(b === a + 1 && a * a < N && N < b * b)) fel(`${var_}: LUCKOR – √${N} ligger inte mellan ${a} och ${b}`); else faktaKoll++;
+            continue; }
           if (!/=/.test(d.fraga)) {
             // TALFÖLJD (terminsprovet 2026-12-10): talen med luckorna har samma steg
             const tal = d.fraga.replace(/☐/g, () => String(d.luckor[i++]).replace('.', ',')).trim().split(/\s{2,}/).map(x => varde(x));
@@ -316,7 +336,12 @@ for (const p of prov) {
           }
           const t = d.fraga.replace(/☐/g, () => '(' + String(d.luckor[i++]).replace('.', ',') + ')')
             .replace(/(\([^)]*\)|\d+(?:,\d+)?)\s*tiondelar/g, '($1 / 10)').replace(/(\([^)]*\)|\d+(?:,\d+)?)\s*hundradelar/g, '($1 / 100)')
-            .replace(/(\d+)\s*hel(a)?\b/g, '$1');
+            .replace(/(\d+)\s*hel(a)?\b/g, '$1')
+            // åk 8 (2026-12-13): tusendelar; en lucka direkt efter en siffra är exponenten (10(6) = 10⁶); enheterna med
+            // prefix räknas om till grundenheten (km = 1000 m), så att likheten blir ett tal på varje sida
+            .replace(/(\([^)]*\)|\d+(?:,\d+)?)\s*tusendelar/g, '($1 / 1000)')
+            .replace(/(\d)\((-?[\d,]+)\)/g, (m, a, e) => p.potenser ? a + '^(' + e + ')' : m)
+            .replace(/(?<=[\d)])\s+(k|M|G|m|µ|μ|n|c|d)?(g|m|l|W)\b/g, (m, pre, enh) => p.potenser ? (pre ? ' * ' + { k: '1000', M: '1000000', G: '1000000000', m: '0,001', µ: '0,000001', μ: '0,000001', n: '0,000000001', c: '0,01', d: '0,1' }[pre] : '') : m);
           // flera likheter i en del ("3/4 = ☐/☐   och   5/6 = ☐/☐"): var och en för sig
           const likheter = t.split(/\s+och\s+/).map(x => x.split('=').map(y => vardeB(y.trim(), p.brak)));
           if (likheter.some(led => led.length < 2 || led.some(v => v == null))) fel(`${var_}: LUCKOR – grinden kan inte räkna "${t}"`);
@@ -324,7 +349,8 @@ for (const p of prov) {
           else faktaKoll++;
         } else {
           // ORDNING: talraden i storleksordning
-          const rad = String(u.intro || '').trim().split(/\s{2,}/).map(x => p.brak ? vardeB(x, true) : Number(x.replace(/\s/g, '').replace(/[−–]/g, '-').replace(',', '.')));
+          // åk 8 (2026-12-13): talraden står i delen (d.fraga), och ett tal kan vara skrivet med en potens (4 · 10⁻²)
+          const rad = String(d.fraga && p.potenser ? d.fraga : u.intro || '').trim().split(/\s{2,}/).map(x => p.brak ? vardeB(x, true) : p.potenser ? Math.round(varde(x) * 1e12) / 1e12 : Number(x.replace(/\s/g, '').replace(/[−–]/g, '-').replace(',', '.')));
           const sorterad = rad.slice().sort((a, b) => a - b);
           if (sorterad.join() !== d.ordning.join()) fel(`${var_}: ORDNING – facit ${d.ordning.join(' ; ')} är inte talraden ${rad.join(' ; ')} i storleksordning`);
           else faktaKoll++;
@@ -383,7 +409,7 @@ for (const p of prov) {
       const v = d.likhet === false ? null : vardeB(d.fraga, p.brak);   // en etikett eller mening (likhet: false) är inget uttryck
       if (v != null && d.svar != null) {
         const ratt = d.decimaler != null ? Math.round(v * 10 ** d.decimaler) / 10 ** d.decimaler : v;
-        if (![].concat(d.svar).some(x => Math.abs(x - ratt) < 1e-9)) fel(`${var_}: FACIT – ${d.fraga} ${d.decimaler != null ? '≈' : '='} ${komma(ratt, d.decimaler)}, facit säger ${komma([].concat(d.svar)[0], d.decimaler)}`);
+        if (![].concat(d.svar).some(x => Math.abs((typeof x === 'string' ? varde(x) : x) - ratt) < 1e-9)) fel(`${var_}: FACIT – ${d.fraga} ${d.decimaler != null ? '≈' : '='} ${komma(ratt, d.decimaler)}, facit säger ${komma([].concat(d.svar)[0], d.decimaler)}`);
       }
       // ÖVERSLAG: det exakta svaret, ensamt eller efter frågan, godtas inte; facits överslag godtas
       if (v != null && d.intervall) {
@@ -395,6 +421,8 @@ for (const p of prov) {
       if (v != null && d.intervall && !(v >= d.intervall[0] && v <= d.intervall[1])) fel(`${var_}: FACIT – ${d.fraga} = ${komma(v)} ligger utanför överslagets intervall ${d.intervall.join('–')}`);
       if (v != null) faktaKoll++;
       if (R.rattaDel(d, '') !== 'tom') fel(`${var_}: ett tomt svar är inte obesvarat`);
+      // GODTAS OCKSÅ (åk 8, 2026-12-13): innehållsfilens andra svar är rätt
+      for (const a of d.ocksa || []) if (R.rattaDel(d, a) !== 'ratt') fel(`${var_}: GODTAS OCKSÅ – "${a}" rättas inte som rätt`);
       if (d.mellan && (R.rattaDel(d, komma(d.mellan[0])) !== 'fel' || R.rattaDel(d, komma(d.mellan[1])) !== 'fel')) fel(`${var_}: "mellan" godtar en ände`);
       if (d.intervall && R.rattaDel(d, komma(d.intervall[1] + 1)) !== 'fel') fel(`${var_}: intervallet godtar ett tal utanför`);
       if (d.decimaler != null && R.rattaDel(d, komma([].concat(d.svar)[0], d.decimaler + 1)) !== 'fel') fel(`${var_}: ett avrundat svar med en decimal för mycket godtas`);
@@ -488,19 +516,33 @@ for (const [d, s, v] of likv) if (R.rattaDel(d, s) !== v) fel(`LIKVÄRDIGT: ${JS
   for (const [d, s, v] of besked) if (R.formBesked(d, s) !== v) fel(`BRÅK – beskedet: ${JSON.stringify(s)} ger ${JSON.stringify(R.formBesked(d, s))}, ska vara ${JSON.stringify(v)}`);
 }
 
-// POTENSER I RUTAN (Joachim 2026-12-13, order Terminsprov åk 8): upphöjt tal och grundpotensform, med potenssidornas
-// regler (blad-ak8-d4.js): potensform = rätt bas och exponent, grundpotensform = rätt värde och 1 ≤ koefficienten < 10.
-// Knappsatsen skriver exponenten upphöjd (2³); ett tangentbord ger 2^3. Delar utan potensform läser rutan som förut.
+// POTENSER I RUTAN (Joachim 2026-12-13, ordrarna Terminsprov åk 8, ramen och Taluppfattning): potenssidornas regler
+// (blad-ak8-d4.js). potens = rätt bas och exponent; grundpotensform = rätt värde och 1 ≤ koefficienten < 10;
+// primtalsfaktorer i potensform = primtal, varje bas en gång, exponenten 1 skrivs inte; tal = ett tal. Rätt värde i fel
+// form är fel med besked. Rutan skriver exponenten upphöjd (2³, 10⁻³); ett tangentbord ger 2^3. Leden räknar potenser
+// (−3⁴ = −81, (−2)³ = −8) och √. "godtas också" (ocksa). Delar utan potenser (åk 7) läser rutan som förut.
 {
-  const pf = { svar: '2⁷', form: 'potensform' }, gf = { svar: '4,7 · 10⁵', form: 'grundpotensform' };
+  const P = (svar, x) => Object.assign({ svar: svar, form: 'potens', potenser: true }, x || {});
+  const pf = P('2⁷'), gf = { svar: '4,7 · 10⁵', form: 'grundpotensform', potenser: true };
+  const ff = { svar: '2² · 3³ · 5', form: 'primtalsfaktorer i potensform', potenser: true }, tf = { svar: 81, form: 'tal', potenser: true };
   if (sabba === 'potens') gf.form = null;   // --sabba potens: grundpotensformen prövas inte, 47 · 10⁴ och 470 000 ska larma
   const pot = [[pf, '2⁷', 'ratt'], [pf, '2^7', 'ratt'], [pf, '2³ · 2⁴ = 2⁷', 'ratt'], [pf, '2^(3+4) = 2^7', 'ratt'],
-    [pf, '2³ · 2⁴ = 2⁸', 'fel'], [pf, '128', 'fel'], [pf, '2⁸', 'fel'], [{ svar: '2⁶', form: 'potensform' }, '4³', 'fel'],   // samma värde, annan bas
+    [pf, '2³ · 2⁴ = 2⁸', 'fel'], [pf, '128', 'fel'], [pf, '2⁸', 'fel'], [P('2⁶'), '4³', 'fel'],   // samma värde, annan bas
+    [P('(−2)³'), '(−2)³', 'ratt'], [P('(−2)³'), '−2³', 'fel'], [P('10⁻³'), '10⁻³', 'ratt'], [P('10⁻³'), '10^(-3)', 'ratt'], [P('10⁻³'), '0,001', 'fel'],
+    [P('9⁰', { ocksa: ['1'] }), '1', 'ratt'], [P('9⁰', { ocksa: ['1'] }), '9⁰', 'ratt'], [P('9⁰', { ocksa: ['1'] }), '0', 'fel'],
     [gf, '4,7 · 10⁵', 'ratt'], [gf, '4,7·10^5', 'ratt'], [gf, '4,7 × 10⁵', 'ratt'], [gf, '47 · 10⁴', 'fel'], [gf, '0,47 · 10⁶', 'fel'],
-    [gf, '470 000', 'fel'], [gf, '4,7 · 10⁶', 'fel'], [{ svar: 25 }, '5²', 'fel'], [{ svar: 25 }, '25', 'ratt']];   // utan potensform: som förut
+    [gf, '470 000', 'fel'], [gf, '4,7 · 10⁶', 'fel'],
+    [ff, '2² · 3³ · 5', 'ratt'], [ff, '5 · 3³ · 2²', 'ratt'], [ff, '2 · 2 · 3³ · 5', 'fel'], [ff, '4 · 27 · 5', 'fel'], [ff, '540', 'fel'], [ff, '2² · 3³ · 5¹', 'fel'],
+    [tf, '81', 'ratt'], [tf, '9²', 'fel'], [{ svar: 8, form: 'tal', potenser: true, ocksa: ['−8'] }, '−8', 'ratt'],
+    [{ fraga: '√(5² + 12²)', svar: 13, form: 'tal', potenser: true, metodled: true }, '√(5² + 12²) = √(25 + 144) = √169 = 13', 'ratt'],
+    [{ fraga: '√(5² + 12²)', svar: 13, form: 'tal', potenser: true, metodled: true }, '13', 'fel'],
+    [{ fraga: '−3⁴', svar: -81, form: 'tal', potenser: true }, '−81', 'ratt'],
+    [{ svar: 25 }, '5²', 'fel'], [{ svar: 25 }, '25', 'ratt']];   // utan potenser: som förut
   for (const [d, s, v] of pot) if (R.rattaDel(d, s) !== v) fel(`POTENSER: ${JSON.stringify(d)} med ${JSON.stringify(s)} blir ${R.rattaDel(d, s)}, ska vara ${v}`);
-  const besked = [[pf, '128', 'Skriv svaret i potensform'], [{ svar: '2⁶', form: 'potensform' }, '4³', null],
-    [gf, '470 000', 'Skriv svaret i grundpotensform'], [gf, '47 · 10⁴', 'Skriv svaret i grundpotensform'], [gf, '4,7 · 10⁶', null]];
+  const besked = [[pf, '128', 'Skriv svaret som en potens'], [P('2⁶'), '4³', null],
+    [gf, '470 000', 'Skriv svaret i grundpotensform'], [gf, '47 · 10⁴', 'Skriv svaret i grundpotensform'], [gf, '4,7 · 10⁶', null],
+    [ff, '540', 'Skriv svaret som primtalsfaktorer i potensform'], [ff, '2 · 2 · 3³ · 5', 'Skriv svaret som primtalsfaktorer i potensform'],
+    [tf, '9²', 'Skriv svaret som ett tal']];
   for (const [d, s, v] of besked) if (R.formBesked(d, s) !== v) fel(`POTENSER – beskedet: ${JSON.stringify(s)} ger ${JSON.stringify(R.formBesked(d, s))}, ska vara ${JSON.stringify(v)}`);
 }
 

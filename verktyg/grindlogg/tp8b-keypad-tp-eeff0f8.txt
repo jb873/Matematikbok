@@ -1,0 +1,21 @@
+KEYPAD-GRIND — keypaden är alltid helt upplåst
+
+✓ ak7/terminsprov/bok.html · uppgift 1 (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/terminsprov/bok.html · uppgift 2 (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/terminsprov/bok.html · uppgift 3 (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/terminsprov/bok.html · uppgift 4+5 (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/terminsprov/bok.html · uppgift 6 (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/terminsprov/bok.html · uppgift 7 (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/terminsprov/bok.html · uppgift 8 (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/terminsprov/bok.html · uppgift 9+10 (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/terminsprov/bok.html · uppgift 11 (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/terminsprov/bok.html · uppgift 12 (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/terminsprov/bok.html · uppgift 13 (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/terminsprov/bok.html · uppgift 14 (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/terminsprov/bok.html · uppgift 15+16+17 (29 knappar, alla tända · 1 talruttyper)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 39 anmälda mätvärden blev verkliga värden
+
+✓ KEYPAD-GRIND GRÖN · 13 ytor, 377 knappar prövade, 416 tryckningar
