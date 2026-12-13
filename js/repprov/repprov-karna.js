@@ -77,6 +77,9 @@ function registrera(def){
   (def.uppgifter || []).forEach(function(u){
     (u.delar || []).forEach(function(d, i){
       d.nyckel = u.nr + '-' + i; d.bokstav = u.delar.length > 1 && !u.utanBokstav ? 'abcdefghijklmnop'.charAt(i) : '';
+      // DELENS BOKSTAV UR DATAN (åk 8 Algebra bok 9–10, 2026-12-13): "a) problemtext" med flera etikettrutor under;
+      // första rutan bär bokstaven och problemtexten (deltext), de följande ingen bokstav
+      if(d.delBokstav != null) d.bokstav = d.delBokstav;
       if(d.brak == null) d.brak = !!def.brak;    // bråkprovet: delarna läser bråk (BRÅK I RUTAN)
       if(d.potenser == null && def.potenser) d.potenser = true;   // åttans terminsprov: rutorna läser potenser och √
     });
@@ -475,9 +478,57 @@ function rattaUttryck(godk, svar){
   if(ok && W.utraknat(u, godk)) ok = false;
   return ok ? 'ratt' : 'fel';
 }
+/* FÖRENKLA I ÅK 8 (order Joachim 2026-12-13, "Terminsprov åk 8, del Algebra", beslut 1–3):
+     kedja: true      facit är en kedja (uttrycket = mellanledet = svaret) och eleven får skriva den. Varje led har uttryckets
+                      värde, det sista ledet rättas som förut (gradePoly). Utan kedja: bara svaret, som i åk 7.
+     parentesled: u   ledet utan parentes krävs: något led före svaret rättas av åttans mellanledsrättare från k2 d3
+                      (MellanledRattare.grade, "kravt": samma termer, tecknen inuti bytta, ingen hopslagning, ordningen
+                      fri) mot uttrycket u. Ett mellansteg med parentesen kvar krävs inte (beslut 3) men får stå.
+     ocksa            ett annat svar som facit godtar ("godtas också −x + 14").
+   POTENSER (beslut 2): ett svar med potenser skrivs med högsta graden först (x² + 5x), sedan bokstavsordning och
+   siffertermen sist. 5x + x² är rätt värde i fel form: beskedet "Skriv svaret i enklaste form" (FORMBESKED). */
 function gradeForenkla(d, svar){
   var A = window.AlgBrak;
-  return A ? A.gradePoly(algText(svar), String(d.svar)) : { status: 'fel' };
+  if(!A) return { status: 'fel' };
+  var t = algText(svar), facit = String(d.svar);
+  if(potLas(d)) t = medUpphojt(t);
+  var led = t.split('=').map(function(x){ return x.trim(); });
+  if(led.length > 1 && led[0] === '') led.shift();
+  if(led.length > 1 && !(d.kedja || d.parentesled)) return { status: 'fel' };
+  var slut = led[led.length - 1];
+  var g = A.gradePoly(slut, facit);
+  if(g.status !== 'ratt' && d.ocksa && d.ocksa.some(function(o){ return normUttr(o) === normUttr(slut); })) g = { status: 'ratt' };
+  if(g.status === 'fel') return g;
+  for(var i = 0; i < led.length - 1; i++){
+    try { if(!A.pointEqual(A.parse(led[i]), A.parse(facit))) return { status: 'fel' }; } catch(e){ return { status: 'fel' }; }
+  }
+  if(d.parentesled){
+    var M = window.MellanledRattare;
+    if(!M || !led.slice(0, -1).some(function(l){ return M.grade(l, d.parentesled, 'kravt').status === 'ratt'; })) return { status: 'fel' };
+  }
+  if(g.status === 'ratt' && !gradOrdningOk(slut)) return { status: 'form', form: 'grad', besked: FORMBESKED['enklaste form'].hint };
+  return g;
+}
+function normUttr(s){ return String(s).replace(/[\s   ]/g, '').replace(/[−–—]/g, '-'); }
+// ^2 och ^(2) från tangentbordet som upphöjt (potenser: true; potensknappen skriver x²)
+function medUpphojt(t){
+  var UPP = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+  return String(t).replace(/\^\(?(\d+)\)?/g, function(x, n){ return n.split('').map(function(c){ return UPP[c]; }).join(''); });
+}
+// Högsta graden först (beslut 2): termernas grad avtar. Undantaget som i bokstavsordningen: är termen med högst grad
+// negativ får en positiv term stå först.
+function gradOrdningOk(str){
+  var A = window.AlgBrak, NED = { '⁰': 0, '¹': 1, '²': 2, '³': 3, '⁴': 4, '⁵': 5, '⁶': 6, '⁷': 7, '⁸': 8, '⁹': 9 };
+  if(!/[²³⁴⁵⁶⁷⁸⁹^]/.test(str) || !A || !A.termerAv) return true;
+  var termer = A.termerAv(medUpphojt(str)), grad = termer.map(function(t){
+    var g = 0, re = /([a-zåäö])([⁰¹²³⁴⁵⁶⁷⁸⁹]*)/g, m;
+    while((m = re.exec(t))) g += m[2] ? +m[2].split('').map(function(c){ return NED[c]; }).join('') : 1;
+    return g;
+  });
+  var avtar = function(l){ for(var i = 1; i < l.length; i++) if(l[i] > l[i - 1]) return false; return true; };
+  if(avtar(grad)) return true;
+  var max = Math.max.apply(null, grad), forstaMax = grad.indexOf(max);
+  return termer[forstaMax].charAt(0) === '-' && termer[0].charAt(0) !== '-' && avtar(grad.slice(1));
 }
 function utanSvarEnhet(d, s){
   if(!d.svarEnhet) return s;
@@ -524,9 +575,30 @@ function ekvationDom(d, svar){
   if(!rest.length && !d.ekvation && EP.arLost(uppg.vl, uppg.hl, { variabel: v })){ status[plats[0]] = 'fel'; ut.besked = 'forFa'; ut.fel = true; }
   if(!rest.length) return ut;
   var dom = ER.domKedja({ vl: uppg.vl, hl: uppg.hl, variabel: v }, rest, { lage: 'utskriven', regler: { sistaRaden: true } });
+  /* RADKRAVET UR FACIT (åk 8 Algebra, 2026-12-13): facits "minst n rader" (minRader) är kravet, i stället för ekvationssidans
+     räkning (som ger en parentes två rader i läget utskriven). Raderna räknas som där: ekvationen och varje ifylld rad,
+     utom en rad där bara leden bytt plats (vändning). */
+  if(d.radkravFacit && d.minRader){
+    var ingaFel = dom.status.indexOf('fel') < 0, nadde = dom.klar || dom.forFa, antal = 1, fore = { vl: uppg.vl, hl: uppg.hl };
+    rest.forEach(function(r){ if(r.vl === '' && r.hl === '') return; if(!EP.vandning(fore, r)) antal++; fore = r; });
+    var nogFa = antal >= d.minRader;
+    dom.forFa = ingaFel && nadde && !nogFa;
+    dom.klar = ingaFel && nadde && nogFa;
+    dom.besked = dom.forFa ? 'forFa' : (dom.besked === 'forFa' ? null : dom.besked);
+  }
   dom.status.forEach(function(s, j){ if(s === 'ok' || s === 'fel') status[plats[forst + j]] = s; });
   if(dom.forFa && dom.sistIfylld >= 0) status[plats[forst + dom.sistIfylld]] = 'fel';
   ut.besked = dom.besked; ut.klar = dom.klar; ut.fel = status.indexOf('fel') >= 0;
+  /* PARENTESRADEN (åk 8 Algebra bok 7–8, beslut 1, 2026-12-13): står det minus framför en parentes ska raden utan
+     parentes stå med: någon rad där båda leden rättas av åttans mellanledsrättare (MellanledRattare.grade, "kravt") mot
+     ekvationens led. Saknas den är delen inte klar, och raden efter ekvationen är röd. */
+  if(ut.klar && d.parentesrad && d.ekvation){
+    var MR = window.MellanledRattare;
+    var finns = !!MR && rader.some(function(r){
+      return MR.grade(r.vl, d.ekvation.vl, 'kravt').status === 'ratt' && MR.grade(r.hl, d.ekvation.hl, 'kravt').status === 'ratt';
+    });
+    if(!finns){ ut.klar = false; ut.fel = true; var pi = plats[forst] != null ? plats[forst] : plats[0]; status[pi] = 'fel'; }
+  }
   return ut;
 }
 function rattaUtrakning(d, rader){
@@ -560,7 +632,13 @@ function rattaDel(d, svar){
   if(d.luckor) return rattaRutor(d.luckor, svar, d);
   if(d.ordning) return rattaRutor(d.ordning, svar, d);
   if(svar == null || Array.isArray(svar) || String(svar).trim() === '') return Array.isArray(svar) ? 'fel' : 'tom';
-  if(d.uttryck) return rattaUttryck(d.svar, svar);
+  if(d.uttryck){
+    var us = potLas(d) ? medUpphojt(svar) : svar, ur = rattaUttryck(d.svar, us);
+    // TECKNA OCH FÖRENKLA (beslut 5, 2026-12-13): ett redan förenklat uttryck godtas inte. Mellanledsregeln: uttrycket
+    // har fler räknetecken än det förenklade (inteForenklat)
+    if(ur === 'ratt' && d.inteForenklat && antalTecken(algText(us)) <= antalTecken(d.inteForenklat)) return 'fel';
+    return ur;
+  }
   if(d.forenkla) return gradeForenkla(d, svar).status === 'ratt' ? 'ratt' : 'fel';
   svar = utanSvarEnhet(d, svar);
   var tal = lasSvar(svar, d.brak, potLas(d));

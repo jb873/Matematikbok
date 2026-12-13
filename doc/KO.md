@@ -577,6 +577,59 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   (`besked:` / värden i en tabell), så det står inte i granskningslistan. Att göra det synligt ändrar en fil utanför ordern
   (alg-brak.js laddas av många sidor i åk 7 och åk 8, bland annat k2–k4).
 
+## Terminsprov åk 8, Algebra, tio böcker i A och B (order Joachim 2026-12-13)
+
+- [x] **Tio böcker.** `js/data/repprov/ak8-tp-alg-1.js` … `-10.js`, genererade ordagrant ur de 21 innehållsfilerna
+  (`doc/innehall/plugg-slutprov-ak8-algebra-*`, Hämtade filers kontrollerade filer utan "-kontrollerad"), A och B:
+  1 Uttryck, 2 Förenkla uttryck, 3 Parenteser, 4 Parenteser, svårare, 5 Mönster, 6 Ekvationer, 7 Ekvationer med parentes,
+  8 Ekvationer, blandade, 9 Problemlösning 1, 10 Problemlösning 2. Rubriken utan variant. Momentsidan med tio böcker.
+  KONVENTIONER: TERMINSPROV ÅK 8 och ALGEBRA I FRIA RUTAN, ÅK 8.
+- [x] **Analysens beslut 1–5.** Mellanledet utan parentes (`parentesled`, i ekvationer `parentesrad`) rättas med åttans
+  mellanledsrättare från ak8/k2/d3 (`js/motor/mellanled-rattare.js`, inläst på provsidan, ingen kopia). Svar med potenser
+  med högsta graden först, annars beskedet "Skriv svaret i enklaste form" (KONVENTIONER §3, raden efter bokstavsordningen).
+  Mellansteget med parentesen kvar krävs inte. Kvadrattalen står kvar. Teckna-uppgifterna: ett redan förenklat uttryck är fel.
+- [x] **Röktest.** `natt/alg8/alg8-rok.js` på alla 20 böckerna: facit ger allt rätt, allt fel ger 0, ensamt slutsvar på
+  mellanled, metodled, parentesled och radform ger fel, facit utan parentesraden ger fel, ett redan förenklat uttryck ger
+  fel, fel form ger fel (gradordningen med beskedet, bokstavsordningen med förenklingens besked). Grönt.
+- [x] **Knappsatsen i bok 4.** Bok 4 har a och b ((5a + 2b) − (3a − 4b)); knappsatsen och förenklingsrättaren tar bara
+  provets bokstäver, så bok 4 har `keypadBokstaver: 'xynab'`. De andra nio har x, y och n, som åk 7.
+- [x] **En lång fråga på en radformsdel** (bok 1 uppgift 8 c, bok 5 uppgift 9 och 10) stod på raden bredvid rutnätet och bröts
+  inte; den gick ut över sidan (skärmbilden bok 5 uppgift 9). Den står nu som deltext ovanför raderna, som Problemlösningens
+  "a) Jag tänker på ett tal …".
+- [x] **"Fortsätter på nästa sida" krockade med "▾ mer längre ner på sidan"** längst ned på en sida som måste rullas
+  (skärmbilden bok 8 uppgift 1; också bok 1 uppgift 1–2 och bok 7 uppgift 1). Båda står absolut längst ned (bok.css).
+  `repprov.css`: medan sidan har mer längre ner står bara den raden, rullad till botten står "Fortsätter på nästa sida".
+  bok.js och bok.css är orörda. Prövat på alla 46 andra böcker i åk 7 och åk 8 Taluppfattning: ingen har krocken, så
+  regeln ändrar inget som syns där.
+- [ ] **Radkravet ur facit (2026-12-13, byggt som facit).** Ekvationssidans rättare (`EkvParser`, läget utskriven) räknar en
+  parentes som en operation och kräver då två rader mer än facit skriver; i bok 5 9 d (90 − 6n = −30) kräver den två färre.
+  Åttans ekvationer kräver därför facits antal rader (`radkravFacit`). 45 delar skiljer sig: bok 7 (alla med parentes),
+  bok 8 uppgift 2 och 3, bok 9 1 c, bok 10 1 och 2 b–c, bok 5 9 d; repprov-grinden skriver dem som info. Säg till om
+  ekvationssidans räkning ska gälla i stället.
+- [ ] **"Skriv mellanleden" i rubriken, "mellanled valfritt" i facit (2026-12-13, byggt som facit).** Bok 3 uppgift 4 a
+  (3(x + 2) + (5x − 4)) och bok 4 uppgift 2 a och 2 c ((4x + 3y) + (2x − y), 3(2x − y) + 4y), i A och B: ett ensamt svar
+  godtas. Säg till om mellanledet ska krävas där.
+- [ ] **Bok 5: figurerna står som text (2026-12-13).** Uppgift 4 (stickfigurer 3n + 1, 5n + 3, 6n − 4; B: 4n + 1, 7n + 2,
+  7n − 4) och uppgift 7 (plattor i en rad) har ingen familj i `svg-monster.js` med de antalen; de står som innehållsfilens
+  text "(Figur: …)". Att rita dem kräver nya familjer (en ny komponent).
+- [ ] **Bok 5: rubrikerna "Del A – repetition av sjuan", "Del B – åttans svårigheter", "Del C – talet och figurens nummer"**
+  står i innehållsfilen men inte i boken (generatorn läser dem och hoppar över dem). Säg till om de ska stå.
+- [ ] **Bok 10: kategorierna 7, 8 och 11** saknar underlag och är inte byggda (ordern: läggs till senare).
+- [ ] **Gradordningen bara i Terminsprovet (2026-12-13, förslag).** Regeln "högsta graden först" står i provets kärna
+  (`gradOrdningOk` i `repprov-karna.js`). Bladens förenklingsrättning (`alg-brak.js`, åk 8 k2 och åk 7 k3) är orörd och godtar
+  5x + x². Förslag: samma kontroll i `AlgBrak.gradePoly`, med beskedet; det ändrar sidor utanför ordern.
+- [ ] **Mina kunskaper: Algebra** står inte (åk 8 kapitel 2 har ingen kunskapslägessida), se punkten under ramen ovan.
+- [ ] **Boken bryter om sidorna när knappsatsen öppnas (2026-12-14, iakttagelse, inget ändrat i boken).** I röktestet föll
+  bråk bok 3 uppgift 8 och Taluppfattning åk 8 bok 5 B uppgift 9 med "delen syns inte". Spårat: när en ruta fylls i öppnas
+  knappsatsen, och ungefär två sekunder senare ritas boken om; uppgiften som stod i uppslaget står då på ett annat. Samma
+  sak i en ren utcheckning av 8f3cd84 (före nattens order). Röktestets prob (`verktyg/repprov-sidprob.js`) bläddrar nu dit
+  igen när delen saknas. För eleven kan det betyda att uppslaget byter innehåll medan hen skriver; det ligger i bokskalet
+  (`js/bok/bok.js`, som inte får ändras) eller i hur provsidan ger knappsatsen plats. Säg till om det ska utredas.
+- [x] ~~**Nya elevtexter (2026-12-13):** bokraderna (`sub`, "Bok 3 Parenteser, variant A." …, 20 st) och bokens namn
+  på momentsidan och i datan som inte står i en innehållsfil (Parenteser; Parenteser, svårare; Problemlösning 2), 26 i låset.~~
+  **Godkänt 2026-12-13 (Joachim i nattens order: "jag godkänner allt"):** `elevtext-grind.js --uppdatera`, granskningslistan
+  omskriven.
+
 ## Kapitel 1 åk 7 i nytt format (Joachim 2026-12-06)
 
 - [x] **Steg 1, förslaget `doc/k1-migrering-forslag.md`: besluten B1–B6 tagna (Joachim 2026-12-06)**, inskrivna i

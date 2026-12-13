@@ -9,8 +9,8 @@
      momentsida (js/motor/arbetsyta/momentsida.js), vänsterspalten har provets tre fält (Taluppfattning, Algebra,
      Procent) och högerspalten fältets böcker. En bok är ett repetitionsprov i bokskalet (bok.html bredvid sidan,
      ?prov=<id>, i variant A och B), med samma fria ruta, regler, "Öppen direkt" och "Avsluta och rätta" sist. Ingen
-     spärr. Taluppfattning har åtta böcker (order Joachim 2026-12-13, "åtta böcker i A och B"); Algebra och Procent
-     "Kommer senare". Se KONVENTIONER, TERMINSPROV ÅK 8. -->
+     spärr. Taluppfattning har åtta böcker (order Joachim 2026-12-13, "åtta böcker i A och B"), Algebra tio (order
+     Joachim 2026-12-13, "del Algebra, tio böcker i A och B"); Procent "Kommer senare". Se KONVENTIONER, TERMINSPROV ÅK 8. -->
 <link rel="stylesheet" href="../../fonts/fonts.css?v=d5d13317">
 <link rel="stylesheet" href="../../js/motor/blad/ak7-delkapitel-kanon.css?v=3ed76829">
 <link rel="stylesheet" href="../../js/motor/navram/navram.css?v=6ee6b4b0">
@@ -83,7 +83,7 @@ if(window.Arbetsyta) window.Arbetsyta.retur();
 
 /* ── FÄLTEN OCH BÖCKERNA (Joachim 2026-12-13). Varje bok är två prov, <prov>-a och <prov>-b, i provets data
    (js/data/repprov/<prov>.js, laddad av bok.html). En bok vars data inte finns än står med "Kommer senare", utan
-   länk. Algebra och Procent har inga böcker än: fältets rad säger "Kommer senare". ── */
+   länk. Procent har inga böcker än: fältets rad säger "Kommer senare". ── */
 var FALT = [
   { id: 'taluppfattning', titel: 'Taluppfattning', bocker: [
     { nr: 1, titel: 'Positionssystem',                       prov: 'ak8-tp-tal-1' },
@@ -94,12 +94,24 @@ var FALT = [
     { nr: 6, titel: 'Potenser',                              prov: 'ak8-tp-tal-6' },
     { nr: 7, titel: 'Tiopotenser och kvadratrötter',         prov: 'ak8-tp-tal-7' },
     { nr: 8, titel: 'Problemlösning',                        prov: 'ak8-tp-tal-8' } ] },
-  { id: 'algebra', titel: 'Algebra', bocker: [] },
+  { id: 'algebra', titel: 'Algebra', bocker: [
+    { nr: 1,  titel: 'Uttryck',                  prov: 'ak8-tp-alg-1' },
+    { nr: 2,  titel: 'Förenkla uttryck',         prov: 'ak8-tp-alg-2' },
+    { nr: 3,  titel: 'Parenteser',               prov: 'ak8-tp-alg-3' },
+    { nr: 4,  titel: 'Parenteser, svårare',      prov: 'ak8-tp-alg-4' },
+    { nr: 5,  titel: 'Mönster',                  prov: 'ak8-tp-alg-5' },
+    { nr: 6,  titel: 'Ekvationer',               prov: 'ak8-tp-alg-6' },
+    { nr: 7,  titel: 'Ekvationer med parentes',  prov: 'ak8-tp-alg-7' },
+    { nr: 8,  titel: 'Ekvationer, blandade',     prov: 'ak8-tp-alg-8' },
+    { nr: 9,  titel: 'Problemlösning 1',         prov: 'ak8-tp-alg-9' },
+    { nr: 10, titel: 'Problemlösning 2',         prov: 'ak8-tp-alg-10' } ] },
   { id: 'procent', titel: 'Procent', bocker: [] }
 ];
 // Vilka böcker som har innehåll: provets data, listad här (samma id som i js/data/repprov/)
 var BYGGDA = { 'ak8-tp-tal-1': true, 'ak8-tp-tal-2': true, 'ak8-tp-tal-3': true, 'ak8-tp-tal-4': true,
-               'ak8-tp-tal-5': true, 'ak8-tp-tal-6': true, 'ak8-tp-tal-7': true, 'ak8-tp-tal-8': true };
+               'ak8-tp-tal-5': true, 'ak8-tp-tal-6': true, 'ak8-tp-tal-7': true, 'ak8-tp-tal-8': true,
+               'ak8-tp-alg-1': true, 'ak8-tp-alg-2': true, 'ak8-tp-alg-3': true, 'ak8-tp-alg-4': true, 'ak8-tp-alg-5': true,
+               'ak8-tp-alg-6': true, 'ak8-tp-alg-7': true, 'ak8-tp-alg-8': true, 'ak8-tp-alg-9': true, 'ak8-tp-alg-10': true };
 
 var scen = document.getElementById('scen-moment');
 

@@ -59,7 +59,10 @@ function probe(lage){
     // ALGEBRAN (2026-12-11): uttrycket och det förenklade svaret som de står; raderna som facits rader (utan den tryckta
     // ekvationen, som står i rutnätet)
     if(d.rader) return d.ekvation ? d.led.slice(1) : d.led;
-    if(d.uttryck || d.forenkla) return String(d.svar);
+    // ÅK 8 ALGEBRA (2026-12-13): en förenkling med kedja i facit (kedja, parentesled) fylls med facits kedja; ett
+    // uttryck med flera godtagna svar fylls med det första
+    if(d.forenkla && d.led && (d.kedja || d.parentesled)) return d.led;
+    if(d.uttryck || d.forenkla) return String([].concat(d.svar)[0]);
     // BOK 1 v2 (2026-12-11): markera = de rätta talen, valfri ordning = facits tal; ordsvaret står i visa
     if(d.markera) return d.ratt.map(String);
     if(d.valfriOrdning) return d.valfriOrdning.map(function(x){ return komma(x); });
@@ -76,7 +79,8 @@ function probe(lage){
   function felSvar(d){
     if(d.rader){ var fr = facit(d).map(function(r){ return r.slice(); }), sr = fr[fr.length - 1];
       if(sr[1]) sr[1] = komma([].concat(d.svar)[0] + 7); else sr[0] = komma([].concat(d.svar)[0] + 7); return fr; }
-    if(d.uttryck || d.forenkla) return String(d.svar).replace(/[0-9]+/, function(x){ return String(Number(x) + 7); });
+    if(d.uttryck || d.forenkla){ var us = String([].concat(d.svar)[0]);   // utan siffra (x²): + 7 sist
+      return /[0-9]/.test(us) ? us.replace(/[0-9]+/, function(x){ return String(Number(x) + 7); }) : us + ' + 7'; }
     if(d.markera) return d.markera.map(String).filter(function(x){ return d.ratt.map(String).indexOf(x) < 0; }).slice(0, 1);
     if(d.valfriOrdning){ var vl = facit(d); vl[0] = komma(d.valfriOrdning[0] + 7); return vl; }
     if(d.ord) return String(d.visa).replace(/^[0-9]+/, function(x){ return String(Number(x) + 1); });
@@ -153,6 +157,9 @@ function probe(lage){
       var delEl = document.querySelector('.scen > .uppslag .rp-del[data-nyckel="' + d.nyckel + '"]');
       var rad = raderPer[u.nr];
       if(!rad){ rad = raderPer[u.nr] = { nr: u.nr, delar: u.delar.length, synliga: 0, dolda: 0 }; ut.uppgifter.push(rad); }
+      // OMBRYTNINGEN (2026-12-14): knappsatsen som öppnas när en ruta fylls i gör sidan lägre, och boken bryter om sidorna
+      // en stund senare (samma i 8f3cd84, före nattens order); delen kan då stå på ett annat uppslag. Bläddra dit igen.
+      if(!delEl && await visaPost(p)) delEl = document.querySelector('.scen > .uppslag .rp-del[data-nyckel="' + d.nyckel + '"]');
       if(!delEl){ ut.fel.push('uppgift ' + u.nr + d.bokstav + ': delen syns inte'); continue; }
       var rutor = [].slice.call(delEl.querySelectorAll('input.rp-in, .ft, .rp-rader, .rp-markera'));
       rutor.forEach(function(r){ var s = synlig(r) && !(r.disabled); if(s) rad.synliga++; else rad.dolda++; });

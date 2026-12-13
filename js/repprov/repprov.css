@@ -282,6 +282,9 @@ button.ft-nod:disabled { cursor: default; }
 /* Uppgiftens text (ett lästal, figurens text) och figuren (SvgAlgebraFigur, bladens stil ur ak7-k1blad-kanon.css, som terminsprovets sida laddar) */
 .rp-text { margin: 0 0 .6em; max-width: 34em; }
 .rp-figur { margin: .1em 0 .6em; }
+/* Deltexten (åk 8 Algebra bok 9–10, 2026-12-13): "a) problemtext" på en egen rad före rutan, bokstaven som delarnas */
+.rp-deltext { display: flex; align-items: baseline; margin: .5em 0 .3em; max-width: 34em; }
+.rp-delgrupp > .rp-figur { margin-left: 1.6em; }
 
 /* Taluppfattning bok 1 v2 (Joachim 2026-12-11). TALFÖLJDEN: varje tal har rutans marginal (.rp-lucktext .rp-in), så
    att mellanrummet mellan talen är detsamma som mellan rutorna. */
@@ -299,3 +302,7 @@ button.ft-nod:disabled { cursor: default; }
 /* Talföljden i frågan (Algebra bok 2): talen med rutornas mellanrum, texten efter följden efter ett större mellanrum */
 .rp-fraga-foljd .rp-foljd-tal:first-child { margin-left: 0; }
 .rp-foljd-rest { display: inline-block; margin-left: 1.2em; }
+/* "Fortsätter på nästa sida" och "▾ mer längre ner på sidan" står båda längst ned på sidan (bok.css, absolut placerade)
+   och krockar när sidan måste rullas (åk 8 Algebra, 2026-12-13). Medan det finns mer längre ner står bara den raden;
+   rullad till botten (bok.js tar bort har-mer) står "Fortsätter på nästa sida". */
+.sida.har-mer .b-fortsatter { visibility: hidden; }

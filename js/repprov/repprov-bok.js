@@ -395,8 +395,18 @@ function foljdFraga(s){
   return h('span', { class: 'rp-fraga rp-fraga-foljd' }, ut);
 }
 
+/* DELTEXTEN OCH DELENS FIGUR (åk 8 Algebra, 2026-12-13): en del med deltext ("a) Jag tänker på ett tal …", bok 9–10) får
+   problemtexten med bokstaven på en egen rad före rutan, och rutan står utan bokstav. En del med figur (bok 4 uppgift
+   3 d: rektangeln) får figuren före sig. Utan dem som förut. */
 function delEl(d, rutor){
-  var bokstav = d.bokstav && h('span', { class: 'rp-bokstav', text: d.bokstav + ')' });
+  var inre = delElInre(d, rutor);
+  if(!d.deltext && !d.figur) return inre;
+  return h('div', { class: 'rp-delgrupp' },
+    d.deltext && mt(h('p', { class: 'rp-deltext' }, d.bokstav && h('span', { class: 'rp-bokstav', text: d.bokstav + ')' }), h('span', { text: mattext(d.deltext) }))),
+    d.figur && figur(d.figur), inre);
+}
+function delElInre(d, rutor){
+  var bokstav = !d.deltext && d.bokstav && h('span', { class: 'rp-bokstav', text: d.bokstav + ')' });
   if(d.typ === 'faktortrad'){
     var t = Faktortrad.skapa({ tal: d.tal, lasta: true, onAndring: function(v){ Repprov.sparaSvar(def.id, d.nyckel, v); } });
     rutor.push({ del: d, trad: t });
@@ -550,7 +560,7 @@ function figur(f){
   }
   var F = window.SvgAlgebraFigur;
   if(!F || !F[f.typ]) return null;
-  return h('div', { class: 'rp-figur', html: F[f.typ]({ sidor: f.sidor }) });
+  return h('div', { class: 'rp-figur', html: F[f.typ](f.typ === 'rektangel' ? { bredd: f.bredd, hojd: f.hojd } : { sidor: f.sidor }) });
 }
 // Uppgiftens text: en mening (ett lästal, figurens text) står som ett stycke; annars är det en talrad
 function introEl(t){
