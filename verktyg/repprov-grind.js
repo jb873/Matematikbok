@@ -25,7 +25,12 @@
                  radformsuppgift fel, en ekvationsrad med annan lösning fel, balansmetodens radkrav som facit säger
      ÖVERSLAG    en deluppgift med intervall (överslag) godtar inte det exakta svaret utan ett led med avrundade tal:
                  "576" och "18 · 32 = 576" är fel, facits överslag (led) är rätt (Joachim 2026-12-05)
-     DELENS LÖV  ett löv per del finns, är ett löv och står i samma moment som uppgiftens
+     DELENS LÖV  ett löv per del finns, är ett löv och står i samma moment som uppgiftens; i en uppgift med avsnitt
+                 (åk 8 Procent bok 4, 2026-12-14: delarnas löv i olika moment) i exakt ett moment, där delen räknas
+     PROCENT     procent i rutan (Joachim 2026-12-14, åk 8 Procent): "p %" i kedjan, formen procent med beskedet,
+                 ≈ med avrundningsregeln, … som avkortad visning, metodled mot frågans uttryck (fasta fall); i provens
+                 data: facit med procenttecken är rätt, utan tecknet (eller som decimaltal) fel med beskedet, en decimal
+                 för mycket fel, och en fel avrundning före svaret (≈ mellan) fel fast slutsvaret är rätt
      LIKVÄRDIGT  42,50 = 42,5, 1 000 = 1000 och 42.5 godtas; ett avrundat svar med fel antal decimaler godtas inte
      BRÅK        bråk i rutan (nattorder del 4): staplade bråk [3/4] och blandad form 2[1/3], i ett bråkprov också 3/4 och
                  2 1/3; bråkstrecket är inget räknetecken; "av" är gånger; ett led med fel värde är fel; rätt värde i fel
@@ -49,6 +54,8 @@
                                          --sabba metodled  metodledens krav tas bort: ett ensamt svar godtas
                                          --sabba potens    grundpotensformens krav tas bort (POTENSER I RUTAN)
                                          --sabba besked    decimalformens besked tas bort ur FORMBESKED (FORMBESKEDEN)
+                                         --sabba avrundning ≈ blir fritt i procentdelarna (allt före sista ≈ faller
+                                                           bort): en fel avrundning före svaret godtas
    KÖR:  node verktyg/repprov-grind.js [--sabba primtal|facit|lov|lucka|ordning|overslag|metodled|potens|besked]
    Exit 1 vid brott. Ingen nätväg, ingen fil ändras. */
 'use strict';
@@ -62,7 +69,7 @@ global.window = global;
 global.localStorage = { getItem: k => (k in minne ? minne[k] : null), setItem: (k, v) => { minne[k] = String(v); }, removeItem: k => { delete minne[k]; } };
 global.document = { addEventListener() {}, querySelector() { return null; }, getElementById() { return null }, querySelectorAll() { return []; } };
 const las = f => require(path.join(ROT, f));
-['js/data/k1-taxonomi.js', 'js/data/k2-taxonomi.js', 'js/data/k3-taxonomi.js', 'js/provbyggare/provbyggar-motor.js', 'js/repprov/repprov-karna.js', 'js/repprov/faktortrad.js',
+['js/data/k1-taxonomi.js', 'js/data/k2-taxonomi.js', 'js/data/k3-taxonomi.js', 'js/data/k4-taxonomi.js', 'js/provbyggare/provbyggar-motor.js', 'js/repprov/repprov-karna.js', 'js/repprov/faktortrad.js',
   // ALGEBRA I RUTAN (2026-12-11): plattformens egna rättare, som provsidan laddar dem
   'js/motor/alg-brak.js', 'js/motor/ekvationer-balans/ekv-parser.js', 'js/motor/ekvationer-balans/ekv-rattare.js',
   // ÅK 8 ALGEBRA (2026-12-13): åttans mellanledsrättare från k2 d3 (parentesled, parentesraden)
@@ -86,6 +93,8 @@ if (sabba === 'metodled') prov.forEach(p => p.uppgifter.forEach(u => u.delar.for
 if (sabba === 'overslag') prov.forEach(p => p.uppgifter.forEach(u => u.delar.forEach(d => { delete d.overslag; })));
 if (sabba === 'ordning') { const d = prov.flatMap(p => p.uppgifter.flatMap(u => u.delar)).find(d => d.ordning); if (d) d.ordning = d.ordning.slice().reverse(); }
 if (sabba === 'lov') { prov[0].uppgifter[0].lov = 'finns:inte'; }
+// --sabba avrundning: rättningen som om ≈ vore fritt i procentdelarna (allt före sista ≈ faller bort)
+if (sabba === 'avrundning') { const org = R.rattaDel; R.rattaDel = (d, s) => org(d, d && d.procent && typeof s === 'string' && /≈/.test(s) ? s.replace(/^.*≈\s*/, '') : s); }
 if (sabba === 'stickor') { const u = prov.flatMap(p => p.uppgifter).find(u => u.figur && u.figur.typ === 'stickor'); if (u) u.figur.start += 1; }
 
 // --sabba facit: den första del vars fråga grinden kan räkna (tallinjens A, B, C står bara i bilden)
@@ -132,6 +141,34 @@ function rattTrad(tal) {
   return nod(tal, true);
 }
 
+/* PROCENT I RUTAN (Joachim 2026-12-14, åk 8 Procent): varje procentdel i provens data, med kärnans rättning */
+let procentDelar = 0, avrundningsKoll = 0;
+function procentDel(p, u, d, var_) {
+  procentDelar++;
+  const r = s => R.rattaDel(d, s), sv = [].concat(d.svar)[0];
+  const led = d.led ? String(d.led).split(/\s[=≈]\s/) : [];
+  const fore = led.length > 1 ? String(d.led).slice(0, String(d.led).lastIndexOf(led[led.length - 1])) : '';
+  if (d.form === 'procent') {
+    if (!/%$/.test(String(d.visa || ''))) fel(`${var_}: PROCENT – facit ${d.visa} har inget procenttecken`);
+    const pt = sv * 100, pk = komma(Math.round(pt * 1e9) / 1e9);
+    // utan procenttecknet (ensamt: efter en kedja är "= 56" en falsk likhet) och som decimaltal: fel, med beskedet
+    // (ett formbyte, 0,8 = 80 %: "0,8 = 0,8" är inget metodled och prövas inte)
+    const dec = komma(Math.round(sv * 1e12) / 1e12), sistaFore = fore.replace(/\s*[=≈]\s*$/, '').split(/\s[=≈]\s/).pop().trim();
+    for (const x of [d.metodled ? null : pk, sistaFore === dec ? null : fore + dec].filter(x => x != null)) {
+      if (r(x) !== 'fel') fel(`${var_}: PROCENT – "${x}" (utan procenttecknet) godtas`);
+      if (R.formBesked(d, x) !== 'Skriv svaret i procentform') fel(`${var_}: PROCENT – "${x}" ger beskedet ${JSON.stringify(R.formBesked(d, x))}`);
+    }
+    if (d.decimaler != null && r(fore + komma(pt, d.decimaler + 1) + ' %') !== 'fel') fel(`${var_}: PROCENT – en decimal för mycket (${komma(pt, d.decimaler + 1)} %) godtas`);
+  } else if (d.svar != null && !d.rader && r(fore + komma(Math.round(sv * 1e9) / 1e9) + ' %') !== 'fel') fel(`${var_}: PROCENT – svaret med procenttecken godtas i formen ${d.form}`);
+  // ≈ MED AVRUNDNINGSREGELN: en fel avrundning före svaret ("23/41 ≈ 0,562 ≈ 56 %") är fel, fast slutsvaret är rätt
+  if (d.decimaler != null && led.length > 1) {
+    const x0 = varde(String(led[0]).replace(/(\d+(?:,\d+)?)\s*%/g, '($1/100)'));
+    if (x0 == null) { fel(`${var_}: PROCENT – grinden kan inte räkna ${led[0]}`); return; }
+    const k = d.decimaler + (d.form === 'procent' ? 2 : 0) + 2, felT = (Math.round(x0 * 10 ** k) + 1) / 10 ** k;
+    const s = led[0] + ' ≈ ' + komma(felT, k) + ' ≈ ' + d.visa;
+    if (r(s) !== 'fel') fel(`${var_}: PROCENT – en fel avrundning före svaret godtas: "${s}"`); else avrundningsKoll++;
+  }
+}
 let antalDelar = 0, faktaKoll = 0, ordningsKoll = 0;
 /* ALGEBRA I RUTAN (Joachim 2026-12-11, order Terminsprov Algebra): uttryck, förenkla och rader prövas med kärnans
    rättning, som kopplar bladens och ekvationssidans rättare. Ordern: facit ger allt rätt, ett fel svar ger 0, ett ensamt
@@ -146,7 +183,8 @@ function omvand(s) {
   const tecken = t.map((x, i) => i === 0 ? (x.startsWith('−') ? ['−', x.slice(1)] : ['+', x]) : [x[0], x.slice(2)]);
   return tecken.reverse().map(([tk, x], i) => i === 0 ? (tk === '−' ? '−' : '') + x : ' ' + tk + ' ' + x).join('');
 }
-const brakRad = r => r.map(c => String(c).replace(/(\S+)\/(\S+)/g, (m, t, n) => {
+// tusentalen först (åk 8 Procent bok 9, 2026-12-14: 4 500/0,05 är ett tal i täljaren)
+const brakRad = r => r.map(c => String(c).replace(/(\d)[\s  ](?=\d{3}\b)/g, '$1').replace(/(\S+)\/(\S+)/g, (m, t, n) => {
   // en öppen parentes före täljaren (2(x/4 + 9), åk 8 bok 9) står kvar utanför bråket
   const o = (t.match(/\(/g) || []).length - (t.match(/\)/g) || []).length, i = o > 0 ? t.lastIndexOf('(') + 1 : 0;
   return t.slice(0, i) + '[' + t.slice(i) + '|' + n + ']'; }));   // facits 3x/3 som radens staplade bråk
@@ -350,7 +388,9 @@ for (const p of prov) {
         const dn = R.nod(p, d.lov);
         if (!dn) fel(`${var_}: DELENS LÖV – noden ${d.lov} finns inte`);
         else if (dn.niva !== 'lovnod') fel(`${var_}: DELENS LÖV – ${d.lov} är inte ett löv`);
-        if (p.moment) { const mu = u.moment ? p.moment.find(m => m.namn === u.moment) : p.moment.find(m => m.lov.includes(u.lov)), md = mu && mu.lov.includes(d.lov) ? mu : p.moment.find(m => m.lov.includes(d.lov));
+        if (p.moment && u.avsnitt) { const i = p.moment.filter(m => (m.lov || []).includes(d.lov)).length;
+          if (i !== 1) fel(`${var_}: DELENS LÖV – ${d.lov} står i ${i} moment (en uppgift med avsnitt: exakt ett)`); }
+        else if (p.moment) { const mu = u.moment ? p.moment.find(m => m.namn === u.moment) : p.moment.find(m => m.lov.includes(u.lov)), md = mu && mu.lov.includes(d.lov) ? mu : p.moment.find(m => m.lov.includes(d.lov));
           if (!md || mu !== md) fel(`${var_}: DELENS LÖV – ${d.lov} står inte i uppgiftens moment`); }
       }
       if (d.uttryck || d.forenkla || d.rader) { algebraDel(p, u, d, var_); continue; }
@@ -454,11 +494,13 @@ for (const p of prov) {
       // SKRIV MELLANLEDEN (uppgiftens text): ett ensamt slutsvar godtas inte, vilken regel delen än har. "Skriv mellanleden
       // i d." (eller "i c och d") gäller bara de delarna (Joachim 2026-12-13, bok 7 uppgift 8)
       const iDel = /Skriv mellanleden i ([a-z](?:(?:, | och )[a-z])*)\./.exec(u.rubrik || ''), mlDel = !iDel || iDel[1].split(/, | och /).includes(d.bokstav);
-      if (/Skriv mellanleden/.test(u.rubrik || '') && mlDel && d.svar != null && R.rattaDel(d, facit) !== 'fel') fel(`${var_}: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret ${facit} godtas`);
+      if (/Skriv mellanleden/.test(u.rubrik || '') && d.mellanledValfritt) valfrittMotRubrik.push(`${var_} ${d.fraga}`);
+      else if (/Skriv mellanleden/.test(u.rubrik || '') && mlDel && d.svar != null && R.rattaDel(d, facit) !== 'fel') fel(`${var_}: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret ${facit} godtas`);
       // FACIT MOT FRÅGAN: där frågan är ett uttryck räknar grinden ut det själv
       const v = d.likhet === false ? null : vardeB(d.fraga, p.brak);   // en etikett eller mening (likhet: false) är inget uttryck
       if (v != null && d.svar != null) {
-        const ratt = d.decimaler != null ? Math.round(v * 10 ** d.decimaler) / 10 ** d.decimaler : v;
+        const dk = d.decimaler != null && d.form === 'procent' ? d.decimaler + 2 : d.decimaler;   // procent: procenttalets decimaler
+        const ratt = dk != null ? Math.round(v * 10 ** dk) / 10 ** dk : v;
         if (![].concat(d.svar).some(x => Math.abs((typeof x === 'string' ? varde(x) : x) - ratt) < 1e-9)) fel(`${var_}: FACIT – ${d.fraga} ${d.decimaler != null ? '≈' : '='} ${komma(ratt, d.decimaler)}, facit säger ${komma([].concat(d.svar)[0], d.decimaler)}`);
       }
       // ÖVERSLAG: det exakta svaret, ensamt eller efter frågan, godtas inte; facits överslag godtas
@@ -475,7 +517,8 @@ for (const p of prov) {
       for (const a of d.ocksa || []) if (R.rattaDel(d, a) !== 'ratt') fel(`${var_}: GODTAS OCKSÅ – "${a}" rättas inte som rätt`);
       if (d.mellan && (R.rattaDel(d, komma(d.mellan[0])) !== 'fel' || R.rattaDel(d, komma(d.mellan[1])) !== 'fel')) fel(`${var_}: "mellan" godtar en ände`);
       if (d.intervall && R.rattaDel(d, komma(d.intervall[1] + 1)) !== 'fel') fel(`${var_}: intervallet godtar ett tal utanför`);
-      if (d.decimaler != null && R.rattaDel(d, komma([].concat(d.svar)[0], d.decimaler + 1)) !== 'fel') fel(`${var_}: ett avrundat svar med en decimal för mycket godtas`);
+      if (d.decimaler != null && d.form !== 'procent' && R.rattaDel(d, komma([].concat(d.svar)[0], d.decimaler + 1)) !== 'fel') fel(`${var_}: ett avrundat svar med en decimal för mycket godtas`);
+      if (d.procent) procentDel(p, u, d, var_);
       if (d.svar != null && !d.decimaler && !d.mellanled && R.rattaDel(d, komma([].concat(d.svar)[0] + 1)) !== 'fel') fel(`${var_}: ett fel svar godtas`);
     }
   }
@@ -594,6 +637,32 @@ for (const [d, s, v] of likv) if (R.rattaDel(d, s) !== v) fel(`LIKVÄRDIGT: ${JS
     [ff, '540', 'Skriv svaret som primtalsfaktorer i potensform'], [ff, '2 · 2 · 3³ · 5', 'Skriv svaret som primtalsfaktorer i potensform'],
     [tf, '9²', 'Skriv svaret som ett tal']];
   for (const [d, s, v] of besked) if (R.formBesked(d, s) !== v) fel(`POTENSER – beskedet: ${JSON.stringify(s)} ger ${JSON.stringify(R.formBesked(d, s))}, ska vara ${JSON.stringify(v)}`);
+}
+
+// PROCENT I RUTAN (Joachim 2026-12-14, order Terminsprov åk 8 Procent, analysens beslut 1 och 2): fasta fall
+{
+  const P = x => Object.assign({ procent: true }, x);
+  const a = P({ svar: 0.56, form: 'procent', decimaler: 0 }), b = P({ svar: 0.293, form: 'procent', decimaler: 1 });
+  const h = P({ svar: 843, form: 'tal', decimaler: 0 }), m = P({ svar: 0.56, form: 'procent', metodled: true, fraga: '42 av 75', fragaUttryck: '42/75' });
+  const f = P({ svar: 0.8, form: 'procent', metodled: true, fraga: 'Nya priset:' }), dl = P({ svar: 16, form: 'tal', metodled: true, fraga: '8 % av 200 kr', fragaUttryck: '8 % av 200', svarEnhet: 'kr' });
+  const e = P({ svar: 31 / 50, form: 'enklaste form', brak: true, metodled: true, fraga: '62 % i bråkform i enklaste form', fragaUttryck: '62 %' });
+  const pot = P({ svar: 6083, form: 'tal', decimaler: 0, potenser: true });
+  const fall = [[a, '23/41 ≈ 0,56 = 56 %', 'ratt'], [a, '56 %', 'ratt'], [a, '56%', 'ratt'], [a, '23/41 ≈ 56 %', 'ratt'], [a, '23/41 ≈ 0,57 = 57 %', 'fel'],
+    [a, '0,56', 'fel'], [a, '56', 'fel'], [a, '56,0 %', 'fel'], [a, '23/41 ≈ 0,562 ≈ 56 %', 'fel'],
+    [b, '17/58 ≈ 0,293 = 29,3 %', 'ratt'], [b, '17/58 ≈ 0,29 = 29,3 %', 'fel'], [b, '17/58 ≈ 0,29 ≈ 29,3 %', 'fel'],
+    [h, '194/0,23 = 843,478… ≈ 843', 'ratt'], [h, '194/0,23 = 843,478... ≈ 843', 'ratt'], [h, '194/0,23 = 843,47… ≈ 843', 'ratt'],
+    [h, '194/0,23 = 842,478… ≈ 843', 'fel'], [h, '843…', 'fel'], [h, '194/0,23 ≈ 843,5 ≈ 844', 'fel'],
+    [m, '42/75 = 14/25 = 56/100 = 56 %', 'ratt'], [m, '42/75 = 56 %', 'fel'], [m, '56 %', 'fel'], [m, '42/75 = 14/25 = 56/100 = 57 %', 'fel'],
+    [f, '0,8 = 80 %', 'ratt'], [f, '80 %', 'fel'], [f, '80 % = 80 %', 'fel'],
+    [dl, '200/100 · 8 = 2 · 8 = 16', 'ratt'], [dl, '200/100 · 8 = 2 · 8 = 16 kr', 'ratt'], [dl, '8 % av 200 = 16', 'fel'], [dl, '8 % · 200 = 16', 'fel'], [dl, '16', 'fel'],
+    [e, '62 % = 62/100 = 31/50', 'ratt'], [e, '62 % = 0,62 = [31/50]', 'ratt'], [e, '62 % = 31/50', 'fel'], [e, '62 % = 62/100 = 62/100', 'fel'],
+    [pot, '5 000 · 1,04⁵ = 6 083,264… ≈ 6 083', 'ratt'], [pot, '5 000 · 1,04^5 ≈ 6 083', 'ratt'], [pot, '5 000 · 1,04⁵ ≈ 6 084', 'fel'],
+    [{ svar: 0.56 }, '56 %', 'fel'], [{ intervall: [900, 1100] }, '50 · 20 ≈ 1000', 'ratt']];   // utan procent: som förut
+  for (const [d, s, v] of fall) if (R.rattaDel(d, s) !== v) fel(`PROCENT: ${JSON.stringify(d)} med ${JSON.stringify(s)} blir ${R.rattaDel(d, s)}, ska vara ${v}`);
+  const besked = [[a, '0,56', 'Skriv svaret i procentform'], [a, '56', 'Skriv svaret i procentform'], [P({ svar: 0.28, form: 'procent' }), '28/100', 'Skriv svaret i procentform'],
+    [a, '0,57', null], [m, '42/75 = 14/25 = 56/100 = 0,56', 'Skriv svaret i procentform'], [m, '0,56', null],
+    [P({ svar: 1.2, form: 'decimalform', metodled: true, fraga: 'x' }), '100 % + 20 % = 120 %', 'Skriv svaret i decimalform'], [P({ svar: 0.22, form: 'decimalform' }), '22 %', 'Skriv svaret i decimalform']];
+  for (const [d, s, v] of besked) if (R.formBesked(d, s) !== v) fel(`PROCENT – beskedet: ${JSON.stringify(s)} ger ${JSON.stringify(R.formBesked(d, s))}, ska vara ${JSON.stringify(v)}`);
 }
 
 // FORMBESKEDEN (Joachim 2026-12-13, efterarbetet punkt 3): varje form i kärnans FORMER har ett besked i FORMBESKED
@@ -832,6 +901,7 @@ varningar.forEach(v => console.log('  varning: ' + v));
 brott.forEach(b => console.log('  ✗ ' + b));
 radkravSkillnad.forEach(x => console.log('  info radkravet ur facit: ' + x));
 valfrittMotRubrik.forEach(x => console.log('  info "Skriv mellanleden" men facit "mellanled valfritt": ' + x));
-const rad = `${prov.filter(p => !/^grind-/.test(p.id)).length} prov, ${antalDelar} deluppgifter (${faktaKoll} räknade mot frågan), ${kort} kort, ${samlingsrader} rader på samlingssidan, ${stickfigurer} stickfigurer`;
+if (!procentDelar || !avrundningsKoll) fel(`PROCENT – inga procentdelar (${procentDelar}) eller inga avrundningar efter ≈ (${avrundningsKoll}) prövades i provens data`);
+const rad = `${prov.filter(p => !/^grind-/.test(p.id)).length} prov, ${antalDelar} deluppgifter (${faktaKoll} räknade mot frågan, ${procentDelar} procentdelar, ${avrundningsKoll} avrundningar efter ≈), ${kort} kort, ${samlingsrader} rader på samlingssidan, ${stickfigurer} stickfigurer`;
 if (brott.length) { console.log(`✗ REPPROV-GRIND RÖD (${brott.length}) · ${rad}`); process.exit(1); }
 console.log(`✓ REPPROV-GRIND GRÖN · ${rad}`);

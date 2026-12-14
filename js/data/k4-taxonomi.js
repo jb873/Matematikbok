@@ -10,6 +10,12 @@
         proc-delen:rakna         Delen                                        (moment 3, Blad 1–6)
         proc-hela:rakna          Det hela                                     (moment 4, Blad 1–6)
         proc-valja:metod         Välja metod                                  (delkapitel 2 Problemlösning: typvalet, Joachim 2026-11-28)
+      och fyra lövnoder för åk 8 (Joachim 2026-12-14, Terminsprov åk 8 Procent, analysens beslut 5), efter planens
+      moment 5–8 (doc/innehall/plugg-slutprov-ak8-procent-analys.md), åk 8 och kärna:
+        proc-procentenheter:rakna    Procentenheter och jämförelser           (moment 5, Terminsprovets bok 6)
+        proc-forandringsfaktor:rakna Förändringsfaktor                        (moment 6, bok 8)
+        proc-ranta:rakna             Ränta                                    (moment 7, bok 7)
+        proc-ekvationer:rakna        Procent och ekvationer                   (moment 8, bok 9)
       Löven utan innehåll än bär visning.kommer (plats utan innehåll — kartan visar dem som "kommer", inte som luckor,
       och självskattningen visar dem inte). Andelen fick sitt innehåll 2026-11-26 (moment 2), Delen och Det hela 2026-11-27 (moment 3 och 4).
 
@@ -66,6 +72,32 @@ window.K4_TAXONOMI = {
       "id": "proc-valja:metod", "namn": "Välja metod", "parent": "proc", "niva": "lovnod",
       "arskursRelevans": { "ak7": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "METOD", "generator": null,
       "begrepp": "Avgöra om uppgiften söker andelen, delen eller det hela.",
+      "visning": null
+    },
+
+    /* ── Åk 8 (Joachim 2026-12-14, Terminsprov åk 8 Procent, beslut 5): planens moment 5–8 ── */
+    {
+      "id": "proc-procentenheter:rakna", "namn": "Procentenheter och jämförelser", "parent": "proc", "niva": "lovnod",
+      "arskursRelevans": { "ak8": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
+      "begrepp": "Skillnaden mellan två procentsatser i procentenheter och i procent, och hur många procent mer eller mindre ett värde är än ett annat.",
+      "visning": null
+    },
+    {
+      "id": "proc-forandringsfaktor:rakna", "namn": "Förändringsfaktor", "parent": "proc", "niva": "lovnod",
+      "arskursRelevans": { "ak8": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
+      "begrepp": "Förändringsfaktorn ur en ökning eller minskning i procent och tillbaka, upprepade förändringar och nytt eller gammalt värde med förändringsfaktorn.",
+      "visning": null
+    },
+    {
+      "id": "proc-ranta:rakna", "namn": "Ränta", "parent": "proc", "niva": "lovnod",
+      "arskursRelevans": { "ak8": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
+      "begrepp": "Ränta för ett år och för kortare tid, kapital med ränta, räntesatsen eller kapitalet baklänges, och ränta på ränta.",
+      "visning": null
+    },
+    {
+      "id": "proc-ekvationer:rakna", "namn": "Procent och ekvationer", "parent": "proc", "niva": "lovnod",
+      "arskursRelevans": { "ak8": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
+      "begrepp": "Teckna och lösa en ekvation med procent: det hela, det gamla värdet före en förändring, och procent med ett fast belopp.",
       "visning": null
     }
   ]

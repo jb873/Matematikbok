@@ -53,6 +53,10 @@
      { …, form: '<form>' }             SVARSFORMEN (Joachim 2026-12-10, nattorder del 4): enklaste form, blandad form,
                                        bråkform, decimalform eller tal. Rätt värde i fel form är fel (formBesked).
    BRÅK I RUTAN (nattorder del 4): brak: true på provet gör det till ett bråkprov (se BRÅK I RUTAN nedan).
+   PROCENT I RUTAN (Joachim 2026-12-14, åk 8 Procent): procent: true på provet; se PROCENT I RUTAN nedan. keypadOps:
+   tangenter som provet lägger till på knappsatsen (['%', '≈']), repprov-bok.js.
+   Uppgiften kan ha forsokPerRuta: true (lästal i två led, Joachim 2026-12-14): varje del loggar ett eget försök, på
+   sitt löv; och avsnitt: '<rubrik>' när delarnas löv står i olika moment (bokens avsnitt; poängen räknas per dels löv).
    Uppgiften kan ha moment: '<namn>' (Joachim 2026-12-10, nattorder del 3): uppgiften står i det momentet. Behövs
    när samma löv står i flera av provets moment (terminsprovets böcker: momenttabellen i innehållsfilen).
    poang per del, standard 1.
@@ -82,6 +86,7 @@ function registrera(def){
       if(d.delBokstav != null) d.bokstav = d.delBokstav;
       if(d.brak == null) d.brak = !!def.brak;    // bråkprovet: delarna läser bråk (BRÅK I RUTAN)
       if(d.potenser == null && def.potenser) d.potenser = true;   // åttans terminsprov: rutorna läser potenser och √
+      if(d.procent == null && def.procent) d.procent = true;      // åttans Procent: "p %" i rutan (PROCENT I RUTAN)
     });
   });
   PROV[def.id] = def;
@@ -131,6 +136,13 @@ function momentAv(def, u){
   }
   return u.lov;
 }
+// En dels moment: uppgiftens, utom i en uppgift med avsnitt (delarnas löv i olika moment, åk 8 Procent bok 4,
+// 2026-12-14): där räknas delen i momentet med dess löv
+function delMoment(def, u, d){
+  if(def.moment && u.avsnitt && d && d.lov)
+    for(var i = 0; i < def.moment.length; i++) if((def.moment[i].lov || []).indexOf(d.lov) >= 0) return def.moment[i].namn;
+  return momentAv(def, u);
+}
 function momentRubrik(def, nyckel){
   if(def.moment) for(var i = 0; i < def.moment.length; i++) if(def.moment[i].namn === nyckel) return def.moment[i].namn;
   return momentNamn(def, nyckel);
@@ -140,14 +152,16 @@ function moment(def){
   var ut = [], per = {};
   if(def.moment) def.moment.forEach(function(m){ per[m.namn] = { nod: m.namn, namn: m.namn, lov: (m.lov || []).slice(), uppgifter: [], max: 0 }; });
   def.uppgifter.forEach(function(u){
-    var k = momentAv(def, u);
-    if(!per[k]) per[k] = { nod: k, namn: momentRubrik(def, k), lov: [u.lov], uppgifter: [], max: 0 };
-    per[k].uppgifter.push(u.nr);
-    per[k].max += uppgiftPoang(u);
+    (u.delar && u.delar.length ? u.delar : [null]).forEach(function(d){
+      var k = delMoment(def, u, d);
+      if(!per[k]) per[k] = { nod: k, namn: momentRubrik(def, k), lov: [u.lov], uppgifter: [], max: 0 };
+      if(per[k].uppgifter.indexOf(u.nr) < 0) per[k].uppgifter.push(u.nr);
+      per[k].max += d ? delPoang(d) : 0;
+    });
   });
   // listans ordning, sedan det som står utanför den; ett moment utan uppgift visas inte
   var ordning = (def.moment || []).map(function(m){ return m.namn; });
-  def.uppgifter.forEach(function(u){ var k = momentAv(def, u); if(ordning.indexOf(k) < 0) ordning.push(k); });
+  def.uppgifter.forEach(function(u){ (u.delar || []).forEach(function(d){ var k = delMoment(def, u, d); if(ordning.indexOf(k) < 0) ordning.push(k); }); });
   ordning.forEach(function(k){ if(per[k] && per[k].uppgifter.length) ut.push(per[k]); });
   return ut;
 }
@@ -259,10 +273,67 @@ function brakText(s, brak){
   }
   return t;
 }
-// Slutsvaret och dess form: { varde, decimaler?, form: 'heltal'|'decimal'|'brak'|'blandad', t, n } eller null.
-// Utan brak: bara tal (som lasTal).
-function lasSlut(s, brak, pot){
+/* PROCENT I RUTAN (Joachim 2026-12-14, order Terminsprov åk 8, del Procent; analysens beslut 1 och 2). Delar med
+   d.procent (provets procent: true):
+   - "p %" är p/100 i kedjans led, så att 51/75 = 68/100 = 68 % prövas på värde; "p % av" är gånger (8 % av 200).
+   - Slutsvaret "p %" har formen procent: { varde: p/100, decimaler: p:s decimaler, form: 'procent' }. Formen procent
+     (d.form, innehållsfilens "form: procent") kräver procenttecknet: rätt värde i en annan form (0,28, 28/100, eller 28
+     utan tecknet) är fel, med beskedet "Skriv svaret i procentform" (FORMBESKED). decimaler räknas på p (56 %: 0).
+   - ≈ I KEDJAN MED AVRUNDNINGSREGELN (KONVENTIONER, AVRUNDADE SVAR och procentraden "≈ ▢ = ▢ %"): ledet efter ≈
+     är värdet före det, rätt avrundat till ledets egna decimaler (ett procentled: p:s decimaler + 2), och kedjan går
+     vidare med det avrundade värdet. 23/41 ≈ 0,56 = 56 % är rätt; 23/41 ≈ 0,57 och 17/58 ≈ 0,29 = 29,3 % är fel. Ett
+     led efter ≈ som inte är ett tal (ett uttryck) prövas inte. Utan procent är ≈ fritt som förut (överslaget).
+   - "…" (eller "...") sist i ett led är miniräknarens visning, avkortad (194/0,23 = 843,478… ≈ 843): ledet står för
+     värdet avkortat (eller avrundat) till ledets decimaler, och kedjan går vidare med det exakta värdet. Slutsvaret
+     har aldrig "…".
+   - METODLEDEN: frågans uttryck (d.fragaUttryck, "42 av 75" som 42/75) är inget metodled, och ett formbyte utan
+     räknetecken (0,8 = 80 %) är ett led när det är något annat än slutsvaret. */
+var AVKORT = /(?:…|\.\.\.)[\s   ]*$/;
+function avkortat(s){ return AVKORT.test(String(s)); }
+function procentText(s){
+  return String(s).replace(AVKORT, '').replace(/(\d)[\s   ]+(?=\d)/g, '$1')
+    .replace(/%[\s   ]*av(?![a-zåäö])/gi, '%·')
+    .replace(/(\d+(?:[.,]\d+)?)[\s   ]*%/g, '($1/100)');
+}
+// Ett leds decimaler när ledet är ett tal eller ett procenttal (p:s decimaler + 2); annars null
+function ledDecimaler(l){
+  var m = /^-?\d+(?:\.(\d+))?(%?)$/.exec(String(l).replace(AVKORT, '').replace(/[\s   ]/g, '').replace(/[−–—]/g, '-').replace(',', '.'));
+  return m ? (m[1] ? m[1].length : 0) + (m[2] ? 2 : 0) : null;
+}
+function avrunda(x, r){ var f = Math.pow(10, r), y = x * f; return Math.round(y + Math.abs(y) * 1e-12) / f; }
+function avkorta(x, r){ var f = Math.pow(10, r), y = x * f; return Math.trunc(y + Math.abs(y) * 1e-12) / f; }
+// Ett avkortat led (…) med r decimaler visar x: x avkortat eller avrundat till r decimaler
+function visarAvkortat(vis, r, x){ return r != null && (lika(vis, avkorta(x, r)) || lika(vis, avrunda(x, r))); }
+// Kedjan i en procentdel: = mellan lika värden (ett avkortat led: visningen), ≈ med avrundningsregeln
+function procentKedja(led, varden){
+  var nu = avkortat(led[0]) ? null : varden[0];   // värdet kedjan bär (null: okänt, kedjan började med en visning)
+  for(var k = 1; k < led.length; k += 2){
+    var j = (k + 1) / 2, h = led[k + 1], v = varden[j], r = ledDecimaler(h);
+    if(led[k] === '='){
+      if(avkortat(h)){ if(r == null || (nu != null && !visarAvkortat(v, r, nu))) return false; continue; }
+      if(nu != null){ if(!lika(nu, v)) return false; }
+      else if(!visarAvkortat(varden[j - 1], ledDecimaler(led[k - 1]), v)) return false;
+      nu = v;
+    } else {
+      if(nu != null && r != null && !(avkortat(h) ? visarAvkortat(v, r, nu) : lika(v, avrunda(nu, r)))) return false;
+      nu = avkortat(h) ? (nu == null ? null : nu) : v;
+    }
+  }
+  return true;
+}
+// Slutsvaret i procentform ("56 %", "29,3 %"): { varde: p/100, decimaler, form: 'procent', p } eller null
+function lasProcent(s){
+  var m = /^(-?\d+(?:[.,]\d+)?)%$/.exec(String(s).replace(/[\s   ]/g, '').replace(/[−–—]/g, '-'));
+  if(!m) return null;
+  var t = m[1].replace(',', '.');
+  return { varde: parseFloat(t) / 100, decimaler: t.indexOf('.') < 0 ? 0 : t.length - t.indexOf('.') - 1, form: 'procent', p: parseFloat(t) };
+}
+
+// Slutsvaret och dess form: { varde, decimaler?, form: 'heltal'|'decimal'|'brak'|'blandad'|'procent', t, n } eller null.
+// Utan brak: bara tal (som lasTal). proc: också procentform (PROCENT I RUTAN).
+function lasSlut(s, brak, pot, proc){
   if(s == null) return null;
+  if(proc){ var pr = lasProcent(s); if(pr) return pr; }
   var tal = lasTal(s);
   if(tal) return { varde: tal.varde, decimaler: tal.decimaler, form: tal.decimaler ? 'decimal' : 'heltal' };
   if(pot){
@@ -297,6 +368,7 @@ var FORMER = {
   'bråkform':      function(x){ return x.form === 'brak'; },
   'decimalform':   function(x){ return x.form === 'decimal' || x.form === 'heltal'; },
   'tal':           function(x){ return x.form === 'decimal' || x.form === 'heltal'; },
+  'procent':       function(x){ return x.form === 'procent'; },   // PROCENT I RUTAN (2026-12-14): talet med procenttecken
   // POTENSER I RUTAN (2026-12-13): potens = en bas och en exponent (basen och exponenten prövas i rattaDel);
   // grundpotensform = koefficient · 10^exponent med 1 ≤ koefficienten < 10; primtalsfaktorer i potensform = primtal
   // som baser, varje bas en gång, en exponent som skrivs är minst 2
@@ -312,9 +384,10 @@ function formOk(d, slut){ var f = FORMER[d.form]; return !f || !!(slut && f(slut
 
 // Ett leds värde: tal, · × * : / + − och parenteser. Allt annat (en bokstav, en mening) är inget värde: null.
 // Bråken läses först (brakText).
-function raknaLed(s, brak, pot){
+function raknaLed(s, brak, pot, proc){
+  if(proc) s = procentText(s);   // PROCENT I RUTAN: "p %" är p/100, "…" är en avkortad visning
   if(pot) return potRakna(brakText(s, brak));   // POTENSER I RUTAN: potenser och √
-  var t = brakText(s, brak).replace(/[\s   ]/g, '').replace(/[−–—]/g, '-').replace(/[·×*]/g, '*').replace(/[:÷]/g, '/').replace(/,/g, '.');
+  var t = brakText(s, brak).replace(/[\s   ]/g, '').replace(/[−–—]/g, '-').replace(/[·×*]/g, '*').replace(/[:÷]/g, '/').replace(/,/g, '.');
   if(!t || !/^[\d.+\-*/()]+$/.test(t) || !/\d/.test(t)) return null;
   try { var v = Function('"use strict";return (' + t + ')')(); return typeof v === 'number' && isFinite(v) ? v : null; }
   catch(e){ return null; }
@@ -324,15 +397,16 @@ function raknaLed(s, brak, pot){
    Varje led före det ska gå att räkna, och ett = ska stå mellan lika värden (≈ får stå mellan olika). En kedja
    som inte håller ("50 · 20 = 900") är fel, också om slutsvaret ligger rätt. Utan = eller ≈: bara talet. */
 // brak: slutsvaret får vara ett bråk eller i blandad form (lasSlut); ett staplat bråk läses alltid
-function lasSvar(s, brak, pot){
+function lasSvar(s, brak, pot, proc){
   var str = String(s);
-  if(!/[=≈]/.test(str)) return lasSlut(str, brak, pot);
+  if(!/[=≈]/.test(str)) return lasSlut(str, brak, pot, proc);
   var led = str.split(/([=≈])/);
-  if(led[0].replace(/[\s   ]/g, '') === '') led = led.slice(2);   // "= 1000": ett inledande tecken utan led
-  var sista = lasSlut(led[led.length - 1], brak, pot);
+  if(led[0].replace(/[\s   ]/g, '') === '') led = led.slice(2);   // "= 1000": ett inledande tecken utan led
+  var sista = lasSlut(led[led.length - 1], brak, pot, proc);
   if(!sista) return null;
   var varden = [];
-  for(var i = 0; i < led.length; i += 2){ var v = raknaLed(led[i], brak, pot); if(v == null) return null; varden.push(v); }
+  for(var i = 0; i < led.length; i += 2){ var v = raknaLed(led[i], brak, pot, proc); if(v == null) return null; varden.push(v); }
+  if(proc) return procentKedja(led, varden) ? sista : null;   // PROCENT I RUTAN: ≈ med avrundningsregeln, avkortade led
   for(var k = 1; k < led.length; k += 2) if(led[k] === '=' && !lika(varden[(k - 1) / 2], varden[(k + 1) / 2])) return null;
   return sista;
 }
@@ -342,20 +416,20 @@ function lasSvar(s, brak, pot){
 function antalTecken(s, brak){
   var t = String(s).replace(/[\[\]]/g, '');
   if(brak) t = t.replace(/\//g, ' ').replace(/(^|[^a-zåäö])av(?![a-zåäö])/gi, '$1·');
-  t = t.replace(/[\s   ]/g, '').replace(/[−–—]/g, '-').replace(/^-/, '');
+  t = t.replace(/[\s   ]/g, '').replace(/[−–—]/g, '-').replace(/^-/, '');
   return (t.match(/[+\-·×*:÷/]/g) || []).length;
 }
 // MELLANLEDEN: något led före slutsvaret har fler räknetecken än frågan
 function harMellanled(d, svar){
   var led = String(svar).split(/[=≈]/);
-  if(led[0].replace(/[\s   ]/g, '') === '') led = led.slice(1);
+  if(led[0].replace(/[\s   ]/g, '') === '') led = led.slice(1);
   var fore = led.slice(0, -1), n = antalTecken(d.insatt ? algText(d.insatt.uttryck) : (d.fraga || ''), d.brak);
   return fore.some(function(l){ return antalTecken(l, d.brak) > n; });
 }
 /* ÖVERSLAGET (Joachim 2026-12-05): ett led före slutsvaret med avrundade tal. Ett tal är avrundat om det slutar på
    0 eller 5, eller har färre värdesiffror än uppgiftens tal på samma plats (har ledet inte lika många tal som
    uppgiften: färre än uppgiftens tal med minst värdesiffror). Ledet ska ha ett räknetecken. */
-function talen(s){ return String(s).replace(/(\d)[\s   ]+(?=\d)/g, '$1').match(/\d+(?:[.,]\d+)?/g) || []; }
+function talen(s){ return String(s).replace(/(\d)[\s   ]+(?=\d)/g, '$1').match(/\d+(?:[.,]\d+)?/g) || []; }
 function vardesiffror(t){
   var d = t.replace(/[.,]/g, '').replace(/^0+/, '');
   if(!/[.,]/.test(t)) d = d.replace(/0+$/, '');
@@ -378,26 +452,32 @@ function utanMellanrum(s){ return String(s).replace(/[\s   \[\]]/g, '').replace(
 // Varje led har uttryckets värde (facit): också med ≈ mellan leden, där kedjan annars får byta värde
 function ledenHarVardet(d, svar){
   var led = String(svar).split(/[=≈]/), facit = facitVarde([].concat(d.svar)[0]);
-  if(led[0].replace(/[\s   ]/g, '') === '') led = led.slice(1);
-  return led.every(function(l){ var v = raknaLed(l, d.brak, potLas(d)); return v != null && lika(v, facit); });
+  if(led[0].replace(/[\s   ]/g, '') === '') led = led.slice(1);
+  return led.every(function(l){
+    var v = raknaLed(l, d.brak, potLas(d), d.procent);
+    if(v != null && d.procent && avkortat(l)) return visarAvkortat(v, ledDecimaler(l), facit);   // miniräknarens visning
+    return v != null && lika(v, facit);
+  });
 }
 function harMetodled(d, svar){
   var led = String(svar).split(/[=≈]/);
-  if(led[0].replace(/[\s   ]/g, '') === '') led = led.slice(1);
+  if(led[0].replace(/[\s   ]/g, '') === '') led = led.slice(1);
   if(led.length < 2 || !ledenHarVardet(d, svar)) return false;
   // potenser: 2³ och 2^3 är samma led (frågan skriven med ^ är fortfarande frågan)
-  var norm = function(x){ return potLas(d) ? utanMellanrum(potText(x)) : utanMellanrum(x); };
-  var fraga = norm(d.fraga || ''), slut = norm(led[led.length - 1]);
+  var norm = function(x){ var t = potLas(d) ? utanMellanrum(potText(x)) : utanMellanrum(x); return d.procent ? t.replace(/%av(?![a-zåäö])/gi, '%·') : t; };
+  // PROCENT I RUTAN: frågans uttryck (fragaUttryck, "42 av 75" som 42/75) i stället för frågans text
+  var fraga = norm(d.fragaUttryck || d.fraga || ''), slut = norm(led[led.length - 1]);
   // I ett bråkprov är också ett bråk före slutsvaret ett led (5/12 + 1/12 = 6/12 = 1/2), fast bråkstrecket inte
   // är ett räknetecken: ledet är varken frågan eller slutsvaret (beslut N27, nattorder del 5)
   return led.slice(0, -1).some(function(l){
     var u = norm(l);
-    return u !== fraga && (antalTecken(l, d.brak) > 0 || (d.brak && u !== slut));
+    // PROCENT I RUTAN: ett formbyte (0,8 = 80 %) är också ett led, när det inte är slutsvaret
+    return u !== fraga && (antalTecken(l, d.brak) > 0 || ((d.brak || d.procent) && u !== slut));
   });
 }
 function harOverslag(d, svar){
   var led = String(svar).split(/[=≈]/);
-  if(led[0].replace(/[\s   ]/g, '') === '') led = led.slice(1);
+  if(led[0].replace(/[\s   ]/g, '') === '') led = led.slice(1);
   return led.slice(0, -1).some(function(l){ return avrundatLed(d, l); });
 }
 
@@ -408,7 +488,7 @@ function rattaRutor(facit, svar, d){
   var lista = Array.isArray(svar) ? svar : [];
   if(!lista.some(function(v){ return v != null && String(v).trim() !== ''; })) return 'tom';
   for(var i = 0; i < facit.length; i++){
-    var t = lasSlut(lista[i], d.brak, potLas(d));
+    var t = lasSlut(lista[i], d.brak, potLas(d), d.procent);
     if(!t || !lika(t.varde, facit[i]) || !formOk(d, t)) return 'fel';
   }
   return 'ratt';
@@ -424,7 +504,7 @@ function rattaValfri(facit, svar, d){
   if(lista.length !== facit.length) return 'fel';
   var kvar = facit.slice();
   for(var i = 0; i < lista.length; i++){
-    var t = lasSlut(lista[i], d && d.brak, potLas(d));
+    var t = lasSlut(lista[i], d && d.brak, potLas(d), d && d.procent);
     var j = t ? kvar.findIndex(function(f){ return lika(t.varde, f); }) : -1;
     if(j < 0) return 'fel';
     kvar.splice(j, 1);
@@ -509,7 +589,7 @@ function gradeForenkla(d, svar){
   if(g.status === 'ratt' && !gradOrdningOk(slut)) return { status: 'form', form: 'grad', besked: FORMBESKED['enklaste form'].hint };
   return g;
 }
-function normUttr(s){ return String(s).replace(/[\s   ]/g, '').replace(/[−–—]/g, '-'); }
+function normUttr(s){ return String(s).replace(/[\s   ]/g, '').replace(/[−–—]/g, '-'); }
 // ^2 och ^(2) från tangentbordet som upphöjt (potenser: true; potensknappen skriver x²)
 function medUpphojt(t){
   var UPP = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
@@ -537,7 +617,7 @@ function utanSvarEnhet(d, s){
 }
 function insattOk(d, svar){
   var led = String(svar).split(/[=≈]/);
-  if(led[0].replace(/[\s   ]/g, '') === '') led = led.slice(1);
+  if(led[0].replace(/[\s   ]/g, '') === '') led = led.slice(1);
   var BI = window.BLAD_INSATT;
   return led.length > 1 && !!BI && BI.godkand(algText(led[0]), d.insatt.uttryck, d.insatt.varden);
 }
@@ -641,7 +721,7 @@ function rattaDel(d, svar){
   }
   if(d.forenkla) return gradeForenkla(d, svar).status === 'ratt' ? 'ratt' : 'fel';
   svar = utanSvarEnhet(d, svar);
-  var tal = lasSvar(svar, d.brak, potLas(d));
+  var tal = lasSvar(svar, d.brak, potLas(d), d.procent);
   if(!tal) return 'fel';
   if(d.insatt && !insattOk(d, svar)) return 'fel';
   // MELLANLEDEN: också här har varje led uttryckets värde (terminsprovets rök, Joachim 2026-12-10)
@@ -682,6 +762,14 @@ function formBesked(d, svar){
   if(!d || !d.form || !FORMER[d.form] || d.luckor || d.ordning || d.valfriOrdning || d.markera || d.ord || rattaDel(d, svar) !== 'fel') return null;
   if(d.form === 'potens'){ var p = lasSvar(utanSvarEnhet(d, svar), d.brak, true); if(p && p.form === 'potens') return null; }
   var utan = {}; for(var k in d) utan[k] = d[k]; utan._potens = potLas(d); utan.form = null;
+  // PROCENT I RUTAN (2026-12-14): 28/100 läses som ett bråk; 0,56 har inga procentdecimaler att pröva; 56 utan
+  // procenttecknet är rätt tal i fel form när svaret med tecknet är rätt
+  if(d.form === 'procent'){
+    var ps = String(utanSvarEnhet(d, svar)), px = lasSvar(ps, true, potLas(d), true);
+    if(px && px.form !== 'procent' && rattaDel(d, ps.replace(/[\s   ]+$/, '') + ' %') === 'ratt') return FORMBESKED.procent.hint;
+    utan.brak = true;
+    if(d.decimaler != null && px && px.form !== 'procent') utan.decimaler = null;
+  }
   // åk 8 (potenser): ett avrundat svar i fel form (7,36 · 10⁴ för 73 600) har inga decimaler att pröva; värdet avgör
   if(potLas(d) && d.decimaler != null){ var x = lasSvar(utanSvarEnhet(d, svar), d.brak, true); if(x && x.form !== 'heltal' && x.form !== 'decimal') utan.decimaler = null; }
   if(rattaDel(utan, svar) !== 'ratt') return null;
@@ -696,6 +784,7 @@ var FORMBESKED = {
   'bråkform':                      { hint: 'Skriv svaret i bråkform' },
   'decimalform':                   { hint: 'Skriv svaret i decimalform' },
   'tal':                           { hint: 'Skriv svaret som ett tal' },
+  'procent':                       { hint: 'Skriv svaret i procentform' },
   'potens':                        { hint: 'Skriv svaret som en potens' },
   'grundpotensform':               { hint: 'Skriv svaret i grundpotensform' },
   'primtalsfaktorer i potensform': { hint: 'Skriv svaret som primtalsfaktorer i potensform' }
@@ -725,8 +814,8 @@ function ratta(def, svar){
     Object.keys(up.lov).forEach(function(l){ up.lov[l] = status(up.lov[l]); });
     res.uppgifter[u.nr] = up;
     res.poang += up.poang; res.max += up.max;
-    var mk = momentAv(def, u);
-    perMoment[mk].poang += up.poang; perMoment[mk].max += up.max;
+    // per del: delens moment (uppgiftens, utom i en uppgift med avsnitt)
+    u.delar.forEach(function(d){ var mk = perMoment[delMoment(def, u, d)]; mk.max += delPoang(d); if(res.delar[d.nyckel] === 'ratt') mk.poang += delPoang(d); });
   });
   res.moment.forEach(function(m){ m.andel = m.max ? m.poang / m.max : 0; m.farg = farg(m.andel); });
   return res;
@@ -795,8 +884,11 @@ function avsluta(id, nu){
   try {
     def.uppgifter.forEach(function(u){
       var up = res.uppgifter[u.nr];
-      uppgiftLov(u).forEach(function(l){
-        var st = up.lov[l], n = nod(def, l), store = storeFor(def, l);
+      // LÄSTAL I TVÅ LED (Joachim 2026-12-14, beslut 7): forsokPerRuta, ett försök per ruta på rutans löv
+      var poster = u.forsokPerRuta ? u.delar.map(function(d){ return [lovAv(u, d), res.delar[d.nyckel]]; })
+        : uppgiftLov(u).map(function(l){ return [l, up.lov[l]]; });
+      poster.forEach(function(pst){
+        var l = pst[0], st = pst[1], n = nod(def, l), store = storeFor(def, l);
         if(st === 'tom' || !n || n.niva !== 'lovnod' || !store || !store.loggaForsok) return;
         store.loggaForsok(l, st);
         loggade.push([l, st]);
@@ -830,7 +922,7 @@ function tidText(ts){
 
 window.Repprov = {
   registrera: registrera, hamta: hamta, kortTitel: kortTitel, alla: function(){ return Object.keys(PROV).map(hamta); },
-  moment: moment, momentAv: momentAv, momentRubrik: momentRubrik, maxPoang: maxPoang, uppgiftPoang: uppgiftPoang, nod: nod, momentNamn: momentNamn,
+  moment: moment, momentAv: momentAv, delMoment: delMoment, lasProcent: lasProcent, momentRubrik: momentRubrik, maxPoang: maxPoang, uppgiftPoang: uppgiftPoang, nod: nod, momentNamn: momentNamn,
   lasTal: lasTal, lasPotens: lasPotens, rattaDel: rattaDel, lovAv: lovAv, uppgiftLov: uppgiftLov, antalRutor: antalRutor, harMellanled: harMellanled, harMetodled: harMetodled, lasSlut: lasSlut, formBesked: formBesked, FORMER: FORMER, FORMBESKED: FORMBESKED, storeFor: storeFor, brakText: brakText, harOverslag: harOverslag, raderAv: raderAv, ekvationDom: ekvationDom, ratta: ratta, farg: farg, tranaMer: tranaMer,
   las: las, spara: spara, status: status, starta: starta, sparaSvar: sparaSvar, avsluta: avsluta, tidText: tidText, tidKort: tidKort, namn: namn,
   nyckel: nyckel

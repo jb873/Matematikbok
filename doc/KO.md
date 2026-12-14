@@ -644,6 +644,49 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   **Godkänt 2026-12-13 (Joachim i nattens order: "jag godkänner allt"):** `elevtext-grind.js --uppdatera`, granskningslistan
   omskriven.
 
+## Terminsprov åk 8, Procent, nio böcker i A och B (order Joachim 2026-12-14)
+
+- [x] **Nio böcker.** `js/data/repprov/ak8-tp-proc-1.js` … `-9.js`, genererade ordagrant ur de 19 innehållsfilerna
+  (`doc/innehall/plugg-slutprov-ak8-procent-*`, Hämtade filers kontrollerade filer utan "-kontrollerad"), A och B:
+  1 Grunder, 2 Huvudräkningsmetoderna, 3 Lästal, 4 Miniräknare, 5 Problemlösning, 6 Procentenheter, 7 Ränta,
+  8 Förändringsfaktor, 9 Procent och ekvationer. Rubriken utan variant. Miniräknaren, knappsatsens tangenter, x (bok 9) och
+  potensknappen (bok 7) per bok enligt filerna. Generatorn räknar om varje facitkedja exakt (= exakt, ≈ mot
+  avrundningsregeln, … som avkortning), markeringarna, ekvationsraderna och facit mot frågan. KONVENTIONER: TERMINSPROV
+  ÅK 8 och PROCENT I FRIA RUTAN, ÅK 8.
+- [x] **Analysens beslut 1–7.** Formen `procent` och "p %" i kedjan, med beskedet "Skriv svaret i procentform" i
+  `FORMBESKED`; ≈ i kedjan med avrundningsregeln och "…" som avkortad visning; tangenterna % och ≈ per bok med
+  `keypadOps` (bokstavsblocket, den gemensamma knappsatsen och π orörda); de fyra nya löven i K4 (åk 8); lästal i två led
+  loggar ett försök per ruta (`forsokPerRuta`).
+- [x] **Delarnas löv i olika moment (bok 4 uppgift 4 och 5).** Uppgifterna har löven andelen, delen och det hela, ett per
+  bokstav, och momenten är Andelen, Delen och Det hela. Uppgiften står i boken under sitt avsnitt ("Lästal i ett steg",
+  "Lästal i två steg", `avsnitt`), och varje del räknas i staplarna i momentet för sitt löv (`Repprov.delMoment`; gäller
+  bara uppgifter med `avsnitt`). Grinden: delens löv står i exakt ett moment.
+- [ ] **"Skriv mellanleden" men facit utan metodledsregel (info).** Bok 1 uppgift 6 a (22 % i decimalform, B: 56 %) och bok 3
+  uppgift 4 första rutan (100 % − 35 % = 65 %, a–c, A och B): facit har bara formen, så ett ensamt rätt svar godtas. Byggt
+  som facit (`mellanledValfritt`, som Algebras "mellanled valfritt"). Säg till om metodledsregeln ska gälla där.
+- [ ] **"Skriv uträkningen" och ≈-led tillåtet (info).** På delarna med "n decimaler, avrundningsregeln; ≈-led tillåtet"
+  (bok 4, 5, 7) har facit ingen metodledsregel: ett ensamt rätt avrundat svar godtas, och en kedja prövas med ≈-regeln.
+  Byggt som facit. Säg till om uträkningen ska krävas där.
+- [ ] **≈ utan avrundning (iakttagelse i innehållet).** Bok 4 B uppgift 3 c: 342/0,19 = 1 800,000… ≈ 1 800 (kvoten är exakt
+  1 800). Bok 5 A uppgift 2 c: 3 130/1 250 ≈ 2,504 = 250,4 % (kvoten är exakt 2,504). Analysen säger att varje avrundat
+  svar ändras av avrundningen; de två gör det inte. Kedjorna rättas rätt (≈ mellan lika värden godtas). Säg till om talen
+  ska bytas.
+- [ ] **"56" utan procenttecken (byggt så, info).** Ett ensamt 56 där svaret är 56 % räknas som rätt tal i fel form och får
+  beskedet "Skriv svaret i procentform"; efter en kedja ("42/75 = 14/25 = 56/100 = 56") är kedjan falsk (56/100 ≠ 56) och
+  får inget besked. Säg till om det ska vara annorlunda.
+- [ ] **Procentenheter skrivna med procenttecken.** Där svaret är i procentenheter (bok 6) är "5 % − 3 % = 2" fel (kedjan
+  0,02 = 2 håller inte), och "2 %" är fel (värdet 0,02). Facit skriver 5 − 3 = 2. Säg till om "5 % − 3 % = 2 procentenheter"
+  ska godtas.
+- [ ] **Mina kunskaper, åk 7:s kunskapsläge.** De fyra nya löven har `arskursRelevans { ak8: 'mal' }`. Åk 8:s kunskapsläge
+  (`ak8/k3/kunskapslage`) visar dem i kartan och i självskattningen; åk 7:s (`ak7/k4/kunskapslage`) visar dem grå i
+  kartan (framtid, åk 8, `orsakFramtid`) och inte i självskattningen, som åttans löv i K1–K3 på åk 7:s sidor. Mätt i
+  båda sidorna med kartan utfälld, inga JS-fel. Mätaren "0 av 0 färdigheter befästa" är oförändrad (den räknar bara löv
+  med en övningskälla, och inget procentlöv har generator).
+- [ ] **Nya elevtexter (2026-12-14):** bokens namn (Grunder, Huvudräkningsmetoderna, Procentenheter) och bokraderna (`sub`,
+  "Bok 1 Grunder, variant A." …, 18 st), 24 i låset, inte godkända. Granskningslistan `elevtexter-att-godkanna.md` i Hämtade
+  filer; säg "godkänn elevtexterna". Övriga nya texter står ordagrant i innehållsfilerna (också beskedet "Skriv svaret i
+  procentform", i analysen) och räknas som godkända.
+
 ## Kapitel 1 åk 7 i nytt format (Joachim 2026-12-06)
 
 - [x] **Steg 1, förslaget `doc/k1-migrering-forslag.md`: besluten B1–B6 tagna (Joachim 2026-12-06)**, inskrivna i

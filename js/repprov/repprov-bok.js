@@ -103,9 +103,11 @@ function bokdata(){
   var forra = null, k = 0;
   postAv = {}; poster = [];
   def.uppgifter.forEach(function(u){
-    var mk = Repprov.momentAv(def, u);
+    // AVSNITTET (åk 8 Procent bok 4, 2026-12-14): en uppgift vars delar har löv i olika moment står under sitt eget
+    // avsnitt (innehållsfilens rubrik); poängen räknas ändå per dels moment (Repprov.delMoment)
+    var mk = u.avsnitt || Repprov.momentAv(def, u);
     if(!forra || forra.lov !== mk){
-      forra = { id: 'moment-' + (++k), titel: Repprov.momentRubrik(def, mk), lov: mk, block: [] };
+      forra = { id: 'moment-' + (++k), titel: u.avsnitt || Repprov.momentRubrik(def, mk), lov: mk, block: [] };
       avsnitt.push(forra);
     }
     // Flera faktorträd står ett per block, så att bokskalet kan vända sida mellan dem (ett träd är högt)
@@ -128,8 +130,8 @@ function bokdata(){
 function innehall(){
   var mom = [], forra = null;
   def.uppgifter.forEach(function(u){
-    var mk2 = Repprov.momentAv(def, u);
-    if(!forra || forra.lov !== mk2){ forra = { lov: mk2, namn: Repprov.momentRubrik(def, mk2), antal: 0, forsta: u.nr }; mom.push(forra); }
+    var mk2 = u.avsnitt || Repprov.momentAv(def, u);
+    if(!forra || forra.lov !== mk2){ forra = { lov: mk2, namn: u.avsnitt || Repprov.momentRubrik(def, mk2), antal: 0, forsta: u.nr }; mom.push(forra); }
     forra.antal++;
   });
   return h('div', { class: 'rp-innehall' },
@@ -329,10 +331,22 @@ function ruta(d, etikett, spara){
     if(inp.__bygger) return;
     if(inp.__brakCell){ spara(); return; }
     if(window.AK8_UI && !d.ord) AK8_UI.autoSpace(inp);
+    if(d.procent) procentLuft(inp);
     vaxa(inp);
     spara();
   });
   return inp;
+}
+
+// PROCENT I RUTAN (Joachim 2026-12-14): ≈ får mellanrum som =, och procenttecknet står med ett mellanrum efter talet
+// (56 %). Bladens autoSpace ändras inte; markören står kvar efter samma tecken.
+function procentLuft(inp){
+  var v = inp.value, pos = inp.selectionStart == null ? v.length : inp.selectionStart;
+  var out = v.replace(/\s*≈\s*/g, function(m, i){ return i === 0 ? '≈ ' : ' ≈ '; }).replace(/(\d)\s*%/g, '$1 %');
+  if(out === v) return;
+  var fore = v.slice(0, pos).replace(/\s+/g, '').length, np = 0, sett = 0;
+  while(np < out.length && sett < fore){ if(!/\s/.test(out[np])) sett++; np++; }
+  inp.value = out; try { inp.setSelectionRange(np, np); } catch(e){}
 }
 
 /* LUCKORNA (innehållsfilens ☐): texten med en ruta för varje ☐. Ett bråkstreck med en ruta på ena sidan står
@@ -805,6 +819,12 @@ function byggRam(){
     app.appendChild(kp);
     // ALGEBRAN (2026-12-11): provets bokstäver på knappsatsen (keypadBokstaver: 'xyn'), som bladens; rättaren läser dem
     if(def.keypadBokstaver && AK8_UI.keypadBokstaver) AK8_UI.keypadBokstaver(kp, def.keypadBokstaver);
+    // PROVETS TANGENTER (keypadOps, Joachim 2026-12-14, åk 8 Procent, beslut 1 och 2): % och ≈ läggs till per bok i
+    // bokstavsblocket, efter bokstäverna (blocket får sin fjärde rad, sifferblockets höjd). Den gemensamma knappsatsen
+    // och π ändras inte; bindKeypad binder tangenterna som de andra (tangenten skriver sitt tecken i rutan).
+    (def.keypadOps || []).forEach(function(op){
+      (kp.querySelector('.keypad-vars') || kp).appendChild(h('button', { type: 'button', class: 'kp-key op rp-kp-op', 'data-key': op, text: op }));
+    });
     // Radernas rutor bygger sitt eget bråk (ekvationssidans EkvKedja.byggare); utanför raderna som förut. Ett bråk i
     // radens bråk byggs inte (som i kedjan).
     // POTENSER I RUTAN (2026-12-13): ett räknetecken i exponenten (utom ett minus först) leder ut ur potensen, till raden

@@ -1,0 +1,115 @@
+  ✗ ak8-tp-proc-1-a 2d: PROCENT – en fel avrundning före svaret godtas: "2/3 ≈ 0,6668 ≈ 67 %"
+  ✗ ak8-tp-proc-1-b 2d: PROCENT – en fel avrundning före svaret godtas: "1/3 ≈ 0,3334 ≈ 33 %"
+  ✗ ak8-tp-proc-4-a 1a: PROCENT – en fel avrundning före svaret godtas: "23/41 ≈ 0,5611 ≈ 56 %"
+  ✗ ak8-tp-proc-4-a 1b: PROCENT – en fel avrundning före svaret godtas: "17/58 ≈ 0,29311 ≈ 29,3 %"
+  ✗ ak8-tp-proc-4-a 1c: PROCENT – en fel avrundning före svaret godtas: "385/2 400 ≈ 0,1605 ≈ 16 %"
+  ✗ ak8-tp-proc-4-a 1d: PROCENT – en fel avrundning före svaret godtas: "1 347/8 920 ≈ 0,15102 ≈ 15,1 %"
+  ✗ ak8-tp-proc-4-a 2a: PROCENT – en fel avrundning före svaret godtas: "0,19 · 437 ≈ 83,04 ≈ 83"
+  ✗ ak8-tp-proc-4-a 2b: PROCENT – en fel avrundning före svaret godtas: "0,045 · 1 268 ≈ 57,07 ≈ 57"
+  ✗ ak8-tp-proc-4-a 2c: PROCENT – en fel avrundning före svaret godtas: "0,23 · 87,5 ≈ 20,126 ≈ 20,1"
+  ✗ ak8-tp-proc-4-a 2d: PROCENT – en fel avrundning före svaret godtas: "0,008 · 34 650 ≈ 277,21 ≈ 277"
+  ✗ ak8-tp-proc-4-a 3a: PROCENT – en fel avrundning före svaret godtas: "194/0,23 ≈ 843,49 ≈ 843"
+  ✗ ak8-tp-proc-4-a 3b: PROCENT – en fel avrundning före svaret godtas: "47/0,065 ≈ 723,09 ≈ 723"
+  ✗ ak8-tp-proc-4-a 3c: PROCENT – en fel avrundning före svaret godtas: "91/0,38 ≈ 239,475 ≈ 239,5"
+  ✗ ak8-tp-proc-4-a 3d: PROCENT – en fel avrundning före svaret godtas: "13/0,003 ≈ 4333,34 ≈ 4 333"
+  ✗ ak8-tp-proc-4-a 4a: PROCENT – en fel avrundning före svaret godtas: "214/537 ≈ 0,3986 ≈ 40 %"
+  ✗ ak8-tp-proc-4-a 4b: PROCENT – en fel avrundning före svaret godtas: "0,13 · 8 470 ≈ 1101,11 ≈ 1 101"
+  ✗ ak8-tp-proc-4-a 4c: PROCENT – en fel avrundning före svaret godtas: "268/0,17 ≈ 1576,48 ≈ 1 576"
+  ✗ ak8-tp-proc-4-a 5: PROCENT – en fel avrundning före svaret godtas: "63 − 23,31 ≈ 39,691 ≈ 39,7"
+  ✗ ak8-tp-proc-4-a 5c: PROCENT – en fel avrundning före svaret godtas: "2 945/0,77 ≈ 3824,69 ≈ 3 825"
+  ✗ ak8-tp-proc-4-a 5: PROCENT – en fel avrundning före svaret godtas: "14/31 ≈ 0,45162 ≈ 45,2 %"
+  ✗ ak8-tp-proc-4-b 1a: PROCENT – en fel avrundning före svaret godtas: "19/37 ≈ 0,5136 ≈ 51 %"
+  ✗ ak8-tp-proc-4-b 1b: PROCENT – en fel avrundning före svaret godtas: "23/61 ≈ 0,37706 ≈ 37,7 %"
+  ✗ ak8-tp-proc-4-b 1c: PROCENT – en fel avrundning före svaret godtas: "465/2 800 ≈ 0,1662 ≈ 17 %"
+  ✗ ak8-tp-proc-4-b 1d: PROCENT – en fel avrundning före svaret godtas: "2 381/9 470 ≈ 0,25144 ≈ 25,1 %"
+  ✗ ak8-tp-proc-4-b 2a: PROCENT – en fel avrundning före svaret godtas: "0,21 · 463 ≈ 97,24 ≈ 97"
+  ✗ ak8-tp-proc-4-b 2b: PROCENT – en fel avrundning före svaret godtas: "0,035 · 1 384 ≈ 48,45 ≈ 48"
+  ✗ ak8-tp-proc-4-b 2c: PROCENT – en fel avrundning före svaret godtas: "0,27 · 64,5 ≈ 17,416 ≈ 17,4"
+  ✗ ak8-tp-proc-4-b 2d: PROCENT – en fel avrundning före svaret godtas: "0,006 · 47 350 ≈ 284,11 ≈ 284"
+  ✗ ak8-tp-proc-4-b 3a: PROCENT – en fel avrundning före svaret godtas: "211/0,27 ≈ 781,49 ≈ 781"
+  ✗ ak8-tp-proc-4-b 3b: PROCENT – en fel avrundning före svaret godtas: "58/0,045 ≈ 1288,90 ≈ 1 289"
+  ✗ ak8-tp-proc-4-b 3c: PROCENT – en fel avrundning före svaret godtas: "97/0,43 ≈ 225,582 ≈ 225,6"
+  ✗ ak8-tp-proc-4-b 3d: PROCENT – en fel avrundning före svaret godtas: "17/0,007 ≈ 2428,58 ≈ 2 429"
+  ✗ ak8-tp-proc-4-b 4a: PROCENT – en fel avrundning före svaret godtas: "251/619 ≈ 0,4056 ≈ 41 %"
+  ✗ ak8-tp-proc-4-b 4b: PROCENT – en fel avrundning före svaret godtas: "0,11 · 9 270 ≈ 1019,71 ≈ 1 020"
+  ✗ ak8-tp-proc-4-b 4c: PROCENT – en fel avrundning före svaret godtas: "342/0,19 ≈ 1800,01 ≈ 1 800"
+  ✗ ak8-tp-proc-4-b 5: PROCENT – en fel avrundning före svaret godtas: "87 − 37,41 ≈ 49,591 ≈ 49,6"
+  ✗ ak8-tp-proc-4-b 5c: PROCENT – en fel avrundning före svaret godtas: "4 385/0,79 ≈ 5550,64 ≈ 5 551"
+  ✗ ak8-tp-proc-4-b 5: PROCENT – en fel avrundning före svaret godtas: "7/29 ≈ 0,24139 ≈ 24,1 %"
+  ✗ ak8-tp-proc-5-a 1: PROCENT – en fel avrundning före svaret godtas: "23/14 ≈ 1,64287 ≈ 164,3 %"
+  ✗ ak8-tp-proc-5-a 2: PROCENT – en fel avrundning före svaret godtas: "3 130/1 250 ≈ 2,50401 ≈ 250,4 %"
+  ✗ ak8-tp-proc-5-a 5: PROCENT – en fel avrundning före svaret godtas: "65/347 ≈ 0,18733 ≈ 18,7 %"
+  ✗ ak8-tp-proc-5-a 5: PROCENT – en fel avrundning före svaret godtas: "346/1 895 ≈ 0,1827 ≈ 18 %"
+  ✗ ak8-tp-proc-5-b 1: PROCENT – en fel avrundning före svaret godtas: "24/17 ≈ 1,41177 ≈ 141,2 %"
+  ✗ ak8-tp-proc-5-b 2: PROCENT – en fel avrundning före svaret godtas: "3 760/1 450 ≈ 2,59311 ≈ 259,3 %"
+  ✗ ak8-tp-proc-5-b 5: PROCENT – en fel avrundning före svaret godtas: "53/286 ≈ 0,18532 ≈ 18,5 %"
+  ✗ ak8-tp-proc-5-b 5: PROCENT – en fel avrundning före svaret godtas: "380/2 145 ≈ 0,1773 ≈ 18 %"
+  ✗ ak8-tp-proc-7-a 4c: PROCENT – en fel avrundning före svaret godtas: "115/4 800 ≈ 0,02397 ≈ 2,4 %"
+  ✗ ak8-tp-proc-7-a 5b: PROCENT – en fel avrundning före svaret godtas: "5 000 · 1,04⁵ ≈ 6083,27 ≈ 6 083"
+  ✗ ak8-tp-proc-7-b 4c: PROCENT – en fel avrundning före svaret godtas: "129/5 600 ≈ 0,02305 ≈ 2,3 %"
+  ✗ ak8-tp-proc-7-b 5b: PROCENT – en fel avrundning före svaret godtas: "8 000 · 1,03⁴ ≈ 9004,08 ≈ 9 004"
+  ✗ PROCENT: {"procent":true,"svar":0.56,"form":"procent","decimaler":0} med "23/41 ≈ 0,562 ≈ 56 %" blir ratt, ska vara fel
+  ✗ PROCENT: {"procent":true,"svar":0.293,"form":"procent","decimaler":1} med "17/58 ≈ 0,29 ≈ 29,3 %" blir ratt, ska vara fel
+  ✗ PROCENT: {"procent":true,"svar":843,"form":"tal","decimaler":0} med "194/0,23 = 842,478… ≈ 843" blir ratt, ska vara fel
+  info radkravet ur facit: ak8-tp-alg-10-a 1a 3(x + 5) = 48: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-10-a 1b 6(x − 4) + 10 = 70: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-10-a 1c 3(2x + 7) = x + 41: facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-10-a 2b 150x + 90(12 − x) = 1380: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-10-a 2c 85x + 55(20 − x) = 1340: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-10-b 1a 4(x + 6) = 60: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-10-b 1b 5(x − 3) + 12 = 87: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-10-b 1c 2(3x + 4) = x + 48: facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-10-b 2b 160x + 100(15 − x) = 1920: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-10-b 2c 95x + 65(25 − x) = 1775: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-5-a 9d 90 − 6n = −30: facit 7, ekvationssidan 5
+  info radkravet ur facit: ak8-tp-alg-5-b 9d 100 − 7n = −40: facit 7, ekvationssidan 5
+  info radkravet ur facit: ak8-tp-alg-7-a 1a 3(x + 2) = 21: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-7-a 1b 4(x − 3) = 28: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-7-a 1c 5(2x + 1) = 45: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-7-a 1d 2(3x − 4) = 3x + 7: facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-7-a 2b 20 − (x + 4) = 9: facit 5, ekvationssidan 3
+  info radkravet ur facit: ak8-tp-alg-7-a 3a 2(x + 3) = x + 10: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-7-a 3b 3(x + 1) = 2(x + 4): facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-7-a 3c 5(x − 2) = 3(x + 2): facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-7-a 3d 4(2x − 1) = 2(3x + 5): facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-7-b 1a 4(x + 3) = 32: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-7-b 1b 5(x − 2) = 35: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-7-b 1c 3(2x + 5) = 51: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-7-b 1d 3(2x − 5) = 4x + 9: facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-7-b 2b 25 − (x + 6) = 11: facit 5, ekvationssidan 3
+  info radkravet ur facit: ak8-tp-alg-7-b 3a 3(x + 2) = x + 14: facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-7-b 3b 4(x + 2) = 3(x + 5): facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-7-b 3c 6(x − 3) = 4(x + 1): facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-7-b 3d 3(3x − 2) = 2(3x + 6): facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-8-a 2a 2(x + 4) − (x + 3) = 12: facit 3, ekvationssidan 5
+  info radkravet ur facit: ak8-tp-alg-8-a 2b 3(x + 5) − (2x − 1) = 24: facit 3, ekvationssidan 5
+  info radkravet ur facit: ak8-tp-alg-8-a 2c 4(2x − 1) − (3x + 6) = 15: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-8-a 2d 30 − 2(x + 3) = 4(x − 3): facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-8-a 3b 3(x + 2) − x = 2(x − 1) + x: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-8-a 3c 5x − (x − 4) = 3(x + 3): facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-8-a 3d 2(3x − 1) − (x + 4) = 3(x + 2) + 4: facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-8-b 2a 3(x + 2) − (2x + 1) = 14: facit 3, ekvationssidan 5
+  info radkravet ur facit: ak8-tp-alg-8-b 2b 4(x + 3) − (3x − 2) = 21: facit 3, ekvationssidan 5
+  info radkravet ur facit: ak8-tp-alg-8-b 2c 5(2x − 1) − (4x + 7) = 24: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-8-b 2d 40 − 3(x + 2) = 5(x − 2): facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-8-b 3b 4(x + 1) − x = 2(x + 3) + 2x: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-8-b 3c 6x − (x − 6) = 4(x + 3): facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-8-b 3d 3(2x − 1) − (x + 5) = 2(x + 4) + 2: facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-9-a 1c 2(x/4 + 9) = 30: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-proc-9-a 3c x + 1,2x = 1 100: facit 4, ekvationssidan 3
+  info radkravet ur facit: ak8-tp-proc-9-b 3c x + 1,3x = 1 380: facit 4, ekvationssidan 3
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-alg-3-a 4a 6(x + 2) + (3x − 4)
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-alg-3-b 4a 3(x + 2) + (5x − 4)
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-alg-4-a 2a (4x + 3y) + (2x − y)
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-alg-4-a 2c 3(2x − y) + 4y
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-alg-4-b 2a (5x + 2y) + (3x − y)
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-alg-4-b 2c 4(2x − y) + 7y
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-proc-1-a 6a 22 % i decimalform
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-proc-1-b 6a 56 % i decimalform
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-proc-3-a 4a Procent som inte gör det:
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-proc-3-a 4b Procent som är kvar:
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-proc-3-a 4c Procent som är kvar:
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-proc-3-b 4a Procent som inte gör det:
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-proc-3-b 4b Procent som är kvar:
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-proc-3-b 4c Procent som är kvar:
+✗ REPPROV-GRIND RÖD (54) · 85 prov, 2090 deluppgifter (783 räknade mot frågan, 414 procentdelar, 0 avrundningar efter ≈), 1 kort, 1 rader på samlingssidan, 2 stickfigurer
