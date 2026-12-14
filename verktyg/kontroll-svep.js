@@ -193,7 +193,7 @@ function kontrolleraProv(sida){
   const pf = path.join(os.tmpdir(), 'kontrollsvep-rp-' + process.pid + '.js'), pre = path.join(os.tmpdir(), 'kontrollsvep-rppre-' + process.pid + '.js');
   fs.writeFileSync(pf, RP.probe('kontroll')); fs.writeFileSync(pre, RP.PRE);
   const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), fileUrl(path.join(ROOT, sida)), pf, '--pre', pre,
-                               '--vanta-pa', 'laddad', '--timeout', '120000'], { encoding: 'utf8', timeout: 180000 });
+                               '--vanta-pa', 'laddad', '--timeout', '120000'].concat(RP.VYPORT), { encoding: 'utf8', timeout: 180000 });
   let u = null; try { u = JSON.parse((r.stdout || '').trim().split('\n').pop()); } catch(e){}
   try { fs.unlinkSync(pf); fs.unlinkSync(pre); } catch(e){}
   if(!u || u.rutor == null){ fel++; console.log('✗ ' + sida + ': inget svar' + (u && u.fel && u.fel.length ? ' — ' + u.fel.join(' ; ') : '')); return; }

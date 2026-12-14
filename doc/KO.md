@@ -609,9 +609,13 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
 - [ ] **"Skriv mellanleden" i rubriken, "mellanled valfritt" i facit (2026-12-13, byggt som facit).** Bok 3 uppgift 4 a
   (3(x + 2) + (5x − 4)) och bok 4 uppgift 2 a och 2 c ((4x + 3y) + (2x − y), 3(2x − y) + 4y), i A och B: ett ensamt svar
   godtas. Säg till om mellanledet ska krävas där.
-- [ ] **Bok 5: figurerna står som text (2026-12-13).** Uppgift 4 (stickfigurer 3n + 1, 5n + 3, 6n − 4; B: 4n + 1, 7n + 2,
+- [x] ~~**Bok 5: figurerna står som text (2026-12-13).** Uppgift 4 (stickfigurer 3n + 1, 5n + 3, 6n − 4; B: 4n + 1, 7n + 2,
   7n − 4) och uppgift 7 (plattor i en rad) har ingen familj i `svg-monster.js` med de antalen; de står som innehållsfilens
-  text "(Figur: …)". Att rita dem kräver nya familjer (en ny komponent).
+  text "(Figur: …)". Att rita dem kräver nya familjer (en ny komponent).~~
+  **Rättat 2026-12-14 (order Joachim 2026-12-14, punkt 2):** platshållarformen "(Figur: …)" är borta i A och B. Uppgift 4
+  a–c: "Figur 1 har 4 stickor, figur 2 har 7 stickor och figur 3 har 10 stickor." (B med sina antal). Uppgift 7: "Blå plattor
+  ligger i en rad, omgivna av vita plattor. Figur 1 har 1 blå och 8 vita plattor, figur 2 har 2 blå och 10 vita och figur 3
+  har 3 blå och 12 vita." (B: gula och gröna). Ändrat i innehållsfilerna, datan omgenererad, facit oförändrat.
 - [ ] **Bok 5: rubrikerna "Del A – repetition av sjuan", "Del B – åttans svårigheter", "Del C – talet och figurens nummer"**
   står i innehållsfilen men inte i boken (generatorn läser dem och hoppar över dem). Säg till om de ska stå.
 - [ ] **Bok 10: kategorierna 7, 8 och 11** saknar underlag och är inte byggda (ordern: läggs till senare).
@@ -619,12 +623,22 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   (`gradOrdningOk` i `repprov-karna.js`). Bladens förenklingsrättning (`alg-brak.js`, åk 8 k2 och åk 7 k3) är orörd och godtar
   5x + x². Förslag: samma kontroll i `AlgBrak.gradePoly`, med beskedet; det ändrar sidor utanför ordern.
 - [ ] **Mina kunskaper: Algebra** står inte (åk 8 kapitel 2 har ingen kunskapslägessida), se punkten under ramen ovan.
-- [ ] **Boken bryter om sidorna när knappsatsen öppnas (2026-12-14, iakttagelse, inget ändrat i boken).** I röktestet föll
+- [x] ~~**Boken bryter om sidorna när knappsatsen öppnas (2026-12-14, iakttagelse, inget ändrat i boken).** I röktestet föll
   bråk bok 3 uppgift 8 och Taluppfattning åk 8 bok 5 B uppgift 9 med "delen syns inte". Spårat: när en ruta fylls i öppnas
   knappsatsen, och ungefär två sekunder senare ritas boken om; uppgiften som stod i uppslaget står då på ett annat. Samma
   sak i en ren utcheckning av 8f3cd84 (före nattens order). Röktestets prob (`verktyg/repprov-sidprob.js`) bläddrar nu dit
   igen när delen saknas. För eleven kan det betyda att uppslaget byter innehåll medan hen skriver; det ligger i bokskalet
-  (`js/bok/bok.js`, som inte får ändras) eller i hur provsidan ger knappsatsen plats. Säg till om det ska utredas.
+  (`js/bok/bok.js`, som inte får ändras) eller i hur provsidan ger knappsatsen plats. Säg till om det ska utredas.~~
+  **Utrett och rättat 2026-12-14 (order Joachim 2026-12-14, punkt 1):** orsaken var testmiljön, inte knappsatsen. Edge
+  (headless) krymper sitt fönster 34 px ungefär 4 s efter start, på alla sidor (också ak7/index.html utan bok); bokskalet
+  bryter om sidorna vid resize, och knappsatsen hade bara öppnats strax före. Knappsatsen står fast (position: fixed) och
+  ändrar inte sidans höjd. Mätt i appen i 1366×768 och 1536×864, en bok per fält (åk 7 Taluppfattning, Bråk, Algebra;
+  åk 8 Taluppfattning, Algebra bok 3 och 8): 142 rutor per storlek, knappsatsen öppnad och stängd vid varje, ingen
+  ombrytning, uppslaget detsamma, rutan synlig och inte täckt. Ingen ändring i boken. Röktestets prob
+  (`verktyg/repprov-sidprob.js`): tillbakabläddringen är borttagen; rutan får riktigt fokus (knappsatsen öppnas och stängs
+  som för eleven); ny kontroll "boken bröts om medan rutorna fylldes" (uppslaget ritat om eller fönstret ändrat storlek
+  under en uppgift); sidorna körs med fast vyport 1366×768 (`RP.VYPORT`, i namnare-grind, flerruts-grind och
+  kontroll-svep). Sabotage (scenen 150 px lägre när knappsatsen öppnas) ger felet; utan sabotage grönt.
 - [x] ~~**Nya elevtexter (2026-12-13):** bokraderna (`sub`, "Bok 3 Parenteser, variant A." …, 20 st) och bokens namn
   på momentsidan och i datan som inte står i en innehållsfil (Parenteser; Parenteser, svårare; Problemlösning 2), 26 i låset.~~
   **Godkänt 2026-12-13 (Joachim i nattens order: "jag godkänner allt"):** `elevtext-grind.js --uppdatera`, granskningslistan

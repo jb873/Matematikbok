@@ -82,11 +82,11 @@ d) 44   39   34   29   …   ____
 
 **4** Skriv ett uttryck för antalet stickor i figur n. [sjuans bok 2 nr 4; GG 2166c, 2167c, 2174c; HH 47a, 49a; II 11c; JJ 83c; KK 86d] ‹alg-monster-uttryck:kommunikation›
 
-a) (Figur: en figurserie av stickor. Figur 1 har 4 stickor, figur 2 har 7 stickor och figur 3 har 10 stickor.)   ____
+a) Figur 1 har 4 stickor, figur 2 har 7 stickor och figur 3 har 10 stickor.   ____
 
-b) (Figur: en figurserie av stickor. Figur 1 har 8 stickor, figur 2 har 13 stickor och figur 3 har 18 stickor.)   ____
+b) Figur 1 har 8 stickor, figur 2 har 13 stickor och figur 3 har 18 stickor.   ____
 
-c) (Figur: en figurserie av stickor. Figur 1 har 2 stickor, figur 2 har 8 stickor och figur 3 har 14 stickor.)   ____
+c) Figur 1 har 2 stickor, figur 2 har 8 stickor och figur 3 har 14 stickor.   ____
 
 ### Räkna med uttryck
 
@@ -118,7 +118,7 @@ d) 0,8   1,1   1,4   1,7   …   ____
 
 **7** [GG 2167; II 11–12, 14, 19, 22; LL 1006, 1007, P1; åk8 rad K22: K 86; W 86] ‹alg-monster-uttryck:kommunikation›
 
-(Figur: blå plattor i en rad, omgivna av vita plattor. Figur 1 har 1 blå och 8 vita plattor, figur 2 har 2 blå och 10 vita, figur 3 har 3 blå och 12 vita.)
+Blå plattor ligger i en rad, omgivna av vita plattor. Figur 1 har 1 blå och 8 vita plattor, figur 2 har 2 blå och 10 vita och figur 3 har 3 blå och 12 vita.
 
 a) Hur många vita plattor har figur 4?   ____
 

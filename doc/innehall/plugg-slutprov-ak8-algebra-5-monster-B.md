@@ -84,11 +84,11 @@ d) 52   46   40   34   …   ____
 
 **4** Skriv ett uttryck för antalet stickor i figur n. [sjuans bok 2 nr 4; GG 2166c, 2167c, 2174c; HH 47a, 49a; II 11c; JJ 83c; KK 86d] ‹alg-monster-uttryck:kommunikation›
 
-a) (Figur: en figurserie av stickor. Figur 1 har 5 stickor, figur 2 har 9 stickor och figur 3 har 13 stickor.)   ____
+a) Figur 1 har 5 stickor, figur 2 har 9 stickor och figur 3 har 13 stickor.   ____
 
-b) (Figur: en figurserie av stickor. Figur 1 har 9 stickor, figur 2 har 16 stickor och figur 3 har 23 stickor.)   ____
+b) Figur 1 har 9 stickor, figur 2 har 16 stickor och figur 3 har 23 stickor.   ____
 
-c) (Figur: en figurserie av stickor. Figur 1 har 3 stickor, figur 2 har 10 stickor och figur 3 har 17 stickor.)   ____
+c) Figur 1 har 3 stickor, figur 2 har 10 stickor och figur 3 har 17 stickor.   ____
 
 ### Räkna med uttryck
 
@@ -120,7 +120,7 @@ d) 0,9   1,3   1,7   2,1   …   ____
 
 **7** [GG 2167; II 11–12, 14, 19, 22; LL 1006, 1007, P1; åk8 rad K22: K 86; W 86] ‹alg-monster-uttryck:kommunikation›
 
-(Figur: gula plattor i en rad, omgivna av gröna plattor. Figur 1 har 1 gul och 10 gröna plattor, figur 2 har 2 gula och 12 gröna, figur 3 har 3 gula och 14 gröna.)
+Gula plattor ligger i en rad, omgivna av gröna plattor. Figur 1 har 1 gul och 10 gröna plattor, figur 2 har 2 gula och 12 gröna och figur 3 har 3 gula och 14 gröna.
 
 a) Hur många gröna plattor har figur 5?   ____
 

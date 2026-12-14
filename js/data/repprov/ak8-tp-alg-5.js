@@ -41,9 +41,9 @@ Repprov.registrera({
         { fraga: '44   39   34   29   …', svar: ['49 − 5n', '−5n + 49'], uttryck: true, likhet: false } ] },
     { nr: 4, lov: 'alg-monster-uttryck:kommunikation', moment: 'Välja och skapa uttryck', rubrik: 'Skriv ett uttryck för antalet stickor i figur n.',
       delar: [
-        { fraga: '(Figur: en figurserie av stickor. Figur 1 har 4 stickor, figur 2 har 7 stickor och figur 3 har 10 stickor.)', svar: '3n + 1', uttryck: true, likhet: false },
-        { fraga: '(Figur: en figurserie av stickor. Figur 1 har 8 stickor, figur 2 har 13 stickor och figur 3 har 18 stickor.)', svar: '5n + 3', uttryck: true, likhet: false },
-        { fraga: '(Figur: en figurserie av stickor. Figur 1 har 2 stickor, figur 2 har 8 stickor och figur 3 har 14 stickor.)', svar: '6n − 4', uttryck: true, likhet: false } ] },
+        { fraga: 'Figur 1 har 4 stickor, figur 2 har 7 stickor och figur 3 har 10 stickor.', svar: '3n + 1', uttryck: true, likhet: false },
+        { fraga: 'Figur 1 har 8 stickor, figur 2 har 13 stickor och figur 3 har 18 stickor.', svar: '5n + 3', uttryck: true, likhet: false },
+        { fraga: 'Figur 1 har 2 stickor, figur 2 har 8 stickor och figur 3 har 14 stickor.', svar: '6n − 4', uttryck: true, likhet: false } ] },
     { nr: 5, lov: 'alg-monster-rakna:rakna', moment: 'Räkna med uttryck, talet och numret', rubrik: 'Beräkna. Skriv mellanleden.',
       delar: [
         { fraga: 'Talföljden beskrivs av 3n + 14. Vilket är tal nummer 10?', svar: 44, visa: '44', insatt: { uttryck: '3n + 14', varden: { n: 10 } }, mellanled: true, led: '3 · 10 + 14 = 30 + 14 = 44', likhet: false },
@@ -56,7 +56,7 @@ Repprov.registrera({
         { fraga: '1,5   3,5   5,5   7,5   …', svar: '2n − 0,5', uttryck: true, likhet: false },
         { fraga: '−3   −7   −11   −15   …', svar: ['1 − 4n', '−4n + 1'], uttryck: true, likhet: false },
         { fraga: '0,8   1,1   1,4   1,7   …', svar: '0,3n + 0,5', uttryck: true, likhet: false } ] },
-    { nr: 7, lov: 'alg-monster-uttryck:kommunikation', moment: 'Välja och skapa uttryck', rubrik: '', intro: '(Figur: blå plattor i en rad, omgivna av vita plattor. Figur 1 har 1 blå och 8 vita plattor, figur 2 har 2 blå och 10 vita, figur 3 har 3 blå och 12 vita.)',
+    { nr: 7, lov: 'alg-monster-uttryck:kommunikation', moment: 'Välja och skapa uttryck', rubrik: '', intro: 'Blå plattor ligger i en rad, omgivna av vita plattor. Figur 1 har 1 blå och 8 vita plattor, figur 2 har 2 blå och 10 vita och figur 3 har 3 blå och 12 vita.',
       delar: [
         { fraga: 'Hur många vita plattor har figur 4?', svar: 14, visa: '14', likhet: false },
         { fraga: 'Skriv ett uttryck för antalet vita plattor i figur n.', svar: '2n + 6', uttryck: true, likhet: false },
@@ -112,9 +112,9 @@ Repprov.registrera({
         { fraga: '52   46   40   34   …', svar: ['58 − 6n', '−6n + 58'], uttryck: true, likhet: false } ] },
     { nr: 4, lov: 'alg-monster-uttryck:kommunikation', moment: 'Välja och skapa uttryck', rubrik: 'Skriv ett uttryck för antalet stickor i figur n.',
       delar: [
-        { fraga: '(Figur: en figurserie av stickor. Figur 1 har 5 stickor, figur 2 har 9 stickor och figur 3 har 13 stickor.)', svar: '4n + 1', uttryck: true, likhet: false },
-        { fraga: '(Figur: en figurserie av stickor. Figur 1 har 9 stickor, figur 2 har 16 stickor och figur 3 har 23 stickor.)', svar: '7n + 2', uttryck: true, likhet: false },
-        { fraga: '(Figur: en figurserie av stickor. Figur 1 har 3 stickor, figur 2 har 10 stickor och figur 3 har 17 stickor.)', svar: '7n − 4', uttryck: true, likhet: false } ] },
+        { fraga: 'Figur 1 har 5 stickor, figur 2 har 9 stickor och figur 3 har 13 stickor.', svar: '4n + 1', uttryck: true, likhet: false },
+        { fraga: 'Figur 1 har 9 stickor, figur 2 har 16 stickor och figur 3 har 23 stickor.', svar: '7n + 2', uttryck: true, likhet: false },
+        { fraga: 'Figur 1 har 3 stickor, figur 2 har 10 stickor och figur 3 har 17 stickor.', svar: '7n − 4', uttryck: true, likhet: false } ] },
     { nr: 5, lov: 'alg-monster-rakna:rakna', moment: 'Räkna med uttryck, talet och numret', rubrik: 'Beräkna. Skriv mellanleden.',
       delar: [
         { fraga: 'Talföljden beskrivs av 4n + 17. Vilket är tal nummer 10?', svar: 57, visa: '57', insatt: { uttryck: '4n + 17', varden: { n: 10 } }, mellanled: true, led: '4 · 10 + 17 = 40 + 17 = 57', likhet: false },
@@ -127,7 +127,7 @@ Repprov.registrera({
         { fraga: '2,5   5,5   8,5   11,5   …', svar: '3n − 0,5', uttryck: true, likhet: false },
         { fraga: '−1   −6   −11   −16   …', svar: ['4 − 5n', '−5n + 4'], uttryck: true, likhet: false },
         { fraga: '0,9   1,3   1,7   2,1   …', svar: '0,4n + 0,5', uttryck: true, likhet: false } ] },
-    { nr: 7, lov: 'alg-monster-uttryck:kommunikation', moment: 'Välja och skapa uttryck', rubrik: '', intro: '(Figur: gula plattor i en rad, omgivna av gröna plattor. Figur 1 har 1 gul och 10 gröna plattor, figur 2 har 2 gula och 12 gröna, figur 3 har 3 gula och 14 gröna.)',
+    { nr: 7, lov: 'alg-monster-uttryck:kommunikation', moment: 'Välja och skapa uttryck', rubrik: '', intro: 'Gula plattor ligger i en rad, omgivna av gröna plattor. Figur 1 har 1 gul och 10 gröna plattor, figur 2 har 2 gula och 12 gröna och figur 3 har 3 gula och 14 gröna.',
       delar: [
         { fraga: 'Hur många gröna plattor har figur 5?', svar: 18, visa: '18', likhet: false },
         { fraga: 'Skriv ett uttryck för antalet gröna plattor i figur n.', svar: '2n + 8', uttryck: true, likhet: false },

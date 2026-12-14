@@ -1,0 +1,12 @@
+NÄMNARE-GRIND — nämnaren = synliga svarsenheter · inga dolda · rätt ifyllt = full pott
+
+✓ ak8/k3/d2-repetition/uppgift.html · Repetition från åk 7: 100/100 · synliga 100
+? ak8/k3/d2-repetition/uppgift.html · Repetition från åk 7: ONÅBAR (ingen flik/nav visar bladet)
+✓ ak7/k3/repetition-taluppfattning · prov: 58/58 · synliga 64 · 20 uppgifter (rättas vid avslut)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt (1 undantagna med prövat skäl)
+      undantagen: ak8/k3/d2-repetition/index.html — inga uppgifter på momentsidan
+  ✓ V11: alla 4 anmälda mätvärden blev verkliga värden
+
+✓ NÄMNARE-GRIND GRÖN · 3 blad mätta

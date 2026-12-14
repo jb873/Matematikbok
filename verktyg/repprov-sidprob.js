@@ -44,6 +44,11 @@ function ar(rot, sida){
   try { return /repprov-bok\.js/.test(fs.readFileSync(path.join(rot, sida), 'utf8')); } catch(e){ return false; }
 }
 
+/* VYPORTEN (2026-12-14): sidorna körs med en fast vyport. Utan den krymper Edge (headless) sitt fönster 34 px ungefär
+   4 s efter start, på alla sidor; bokskalet bryter då om sidorna (resize), och en del kan hamna på ett annat uppslag
+   mitt i proben. Det var testmiljön, inte knappsatsen (mätt 2026-12-14). Anropen lägger VYPORT till cdp-kor. */
+const VYPORT = ['--viewport', '1366x768'];
+
 const PRE = `(function(){ window.__onerr = []; window.addEventListener('error', function(e){ window.__onerr.push(e.message + ' @' + (e.filename || '').split('/').pop() + ':' + e.lineno); }); try { localStorage.clear(); } catch(e){} })();`;
 
 function probe(lage){
@@ -102,7 +107,14 @@ function probe(lage){
     for(var i = 0; i < vs.length; i++){ var x = lista[i] || ['', ''];
       [[vs[i], x[0]], [hs[i], x[1]]].forEach(function(p){ var t = p[0].querySelector('.seg-text'); fokus(t); skriv(t, p[1]); }); }
   }
-  function fokus(el){ el.dispatchEvent(new FocusEvent('focus')); el.dispatchEvent(new FocusEvent('focusin', { bubbles: true })); }
+  // Rutan får fokus som när eleven klickar (2026-12-14): knappsatsen öppnas och stängs, som för eleven, så att en
+  // ombrytning av boken när knappsatsen öppnas syns här (delen står då inte kvar på uppslaget). Som repprov-bok.js
+  // fokusera: ett fönster utan fokus (headless) skickar inget focusin, då skickas det.
+  function fokus(el){
+    var fick = false, l = function(){ fick = true; };
+    el.addEventListener('focusin', l); if(el.focus) el.focus({ preventScroll: true }); el.removeEventListener('focusin', l);
+    if(!fick){ el.dispatchEvent(new FocusEvent('focus')); el.dispatchEvent(new FocusEvent('focusin', { bubbles: true })); }
+  }
   // Faktorträdet byggs med elevens knappar: dela av den minsta primfaktorn i taget.
   async function byggTrad(ft, tal){
     var knapp = function(k){ return ft.querySelector('.ft-meny ' + k); };
@@ -149,17 +161,19 @@ function probe(lage){
     await vanta(450);
     return e;
   }
+  // OMBRYTNINGEN (2026-12-14): uppslaget får inte ritas om, och fönstret får inte ändra storlek, medan en uppgifts rutor
+  // fylls i (knappsatsen öppnas och stängs, fokus ovan): annars bryter bokskalet om sidorna och uppgiften eleven skriver i
+  // kan hamna på ett annat uppslag. Proben bläddrar inte tillbaka. (Vyporten är fast, VYPORT: Edges egen krympning.)
+  var storlekar = 0; window.addEventListener('resize', function(){ storlekar++; });
   for(var pi = 0; pi < poster.length; pi++){
     var p = poster[pi];
     if(!(await visaPost(p))){ ut.fel.push('uppgift ' + p.nr + ' (' + p.id + ') syns aldrig i uppslaget'); continue; }
+    var uppslag0 = document.querySelector('.scen > .uppslag'), storlekar0 = storlekar;
     for(var q = 0; q < p.nycklar.length; q++){
       var x = delAv[p.nycklar[q]], u = x.u, d = x.d, k = x.k;
       var delEl = document.querySelector('.scen > .uppslag .rp-del[data-nyckel="' + d.nyckel + '"]');
       var rad = raderPer[u.nr];
       if(!rad){ rad = raderPer[u.nr] = { nr: u.nr, delar: u.delar.length, synliga: 0, dolda: 0 }; ut.uppgifter.push(rad); }
-      // OMBRYTNINGEN (2026-12-14): knappsatsen som öppnas när en ruta fylls i gör sidan lägre, och boken bryter om sidorna
-      // en stund senare (samma i 8f3cd84, före nattens order); delen kan då stå på ett annat uppslag. Bläddra dit igen.
-      if(!delEl && await visaPost(p)) delEl = document.querySelector('.scen > .uppslag .rp-del[data-nyckel="' + d.nyckel + '"]');
       if(!delEl){ ut.fel.push('uppgift ' + u.nr + d.bokstav + ': delen syns inte'); continue; }
       var rutor = [].slice.call(delEl.querySelectorAll('input.rp-in, .ft, .rp-rader, .rp-markera'));
       rutor.forEach(function(r){ var s = synlig(r) && !(r.disabled); if(s) rad.synliga++; else rad.dolda++; });
@@ -182,6 +196,9 @@ function probe(lage){
       }
       if(fel) felfyllda++;
     }
+    await vanta(150);
+    if(storlekar !== storlekar0 || document.querySelector('.scen > .uppslag') !== uppslag0)
+      ut.fel.push('uppgift ' + p.nr + ' (' + p.id + '): boken bröts om medan rutorna fylldes' + (storlekar !== storlekar0 ? ' (fönstret ändrade storlek)' : ''));
   }
   ut.uppgifter.forEach(function(r){ enheter += r.synliga; dolda += r.dolda; });
   ut.enheter = enheter; ut.dolda = dolda; ut.felfyllda = felfyllda;
@@ -273,4 +290,4 @@ function omslut(probeUttryck){
     + '})()';
 }
 
-module.exports = { ar, PRE, probe, omslut };
+module.exports = { ar, PRE, VYPORT, probe, omslut };

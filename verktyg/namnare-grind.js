@@ -521,7 +521,7 @@ SIDOR_RP.forEach(sida => {
   if(BARA && sida.indexOf(BARA) < 0) return;
   MP.forsok(sida);
   const pf = TMP + '-rp.js', pre = TMP + '-rppre.js'; fs.writeFileSync(pf, RP.probe('namnare')); fs.writeFileSync(pre, RP.PRE);
-  const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), fileUrl(path.join(ROOT, sida)), pf, '--pre', pre, '--vanta-pa', 'laddad', '--timeout', '120000'], { encoding: 'utf8', timeout: 180000 });
+  const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), fileUrl(path.join(ROOT, sida)), pf, '--pre', pre, '--vanta-pa', 'laddad', '--timeout', '120000'].concat(RP.VYPORT), { encoding: 'utf8', timeout: 180000 });
   let u; try { u = JSON.parse((r.stdout || '').trim().split('\n').pop()); } catch(e){ u = { err: ((r.stderr || '') + (r.stdout || '')).trim().split('\n').pop() }; }
   try { fs.unlinkSync(pf); fs.unlinkSync(pre); } catch(e){}
   if(!u.uppgifter){ fel++; console.log('✗ ' + sida + ': inget svar — ' + u.err); return; }
