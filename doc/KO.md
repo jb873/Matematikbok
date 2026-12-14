@@ -644,6 +644,23 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   **Godkänt 2026-12-13 (Joachim i nattens order: "jag godkänner allt"):** `elevtext-grind.js --uppdatera`, granskningslistan
   omskriven.
 
+## Terminsprov åk 8, Procent, efterarbete (order Joachim 2026-12-14)
+
+- [x] **1. "Skriv uträkningen" i bok 4, 5 och 7.** `metodled: true` (metodledsregeln, = mellan lika värden och ≈ med
+  avrundningsregeln) på de 48 delarna med ≈-led tillåtet, 24 i A och 24 i B (bok 4: 18, bok 5: 4, bok 7: 2 per variant), i
+  innehållsfilerna och i deras rad om rättningen; datan omgenererad. Kärnan: med avrundningsregeln prövas leden som kedja i
+  stället för mot slutsvarets värde (`ledenHarVardet`). Ett ensamt slutsvar är fel.
+- [x] **2. Procentformen efter en kedja.** "42/75 = 14/25 = 56/100 = 56" och "23/41 ≈ 0,56 = 56" är fel med beskedet
+  "Skriv svaret i procentform" (`formBesked` läser slutledet).
+- [x] **3. Procentenheter i bok 6.** "5 % − 3 % = 2" godtas, "5 − 3 = 2" som förut, "2 %" och "5 % − 3 % = 2 %" är fel.
+  Generatorn sätter `procentenheter` på delar med facits enhet procentenheter (10 per variant); kärnan läser procenttecknen
+  på talen som talen (`procentenhetText`).
+- [x] **4. Står kvar:** "Skriv mellanleden" i bok 1 uppgift 6 a och bok 3 uppgift 4, och ≈ där värdet är exakt.
+- [ ] **Frågans uttryck med ≈ (info, byggt efter regeln).** Med metodledsregeln i bok 4 uppgift 1 är "23/41 ≈ 56 %" fel,
+  eftersom 23/41 är frågans uttryck ("23 av 41") och inget led; "23/41 ≈ 0,56 = 56 %" är rätt. Samma för "19 % av 437 ≈ 83"
+  i uppgift 2. Där frågan inte har ett uttryck (385 g av 2,4 kg, 23 % är 194 kr) är "385/2 400 ≈ 16 %" och
+  "194/0,23 ≈ 843" rätt. Säg till om frågans uttryck med ≈ ska räknas som uträkning.
+
 ## Terminsprov åk 8, Procent, nio böcker i A och B (order Joachim 2026-12-14)
 
 - [x] **Nio böcker.** `js/data/repprov/ak8-tp-proc-1.js` … `-9.js`, genererade ordagrant ur de 19 innehållsfilerna
@@ -661,22 +678,22 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   bokstav, och momenten är Andelen, Delen och Det hela. Uppgiften står i boken under sitt avsnitt ("Lästal i ett steg",
   "Lästal i två steg", `avsnitt`), och varje del räknas i staplarna i momentet för sitt löv (`Repprov.delMoment`; gäller
   bara uppgifter med `avsnitt`). Grinden: delens löv står i exakt ett moment.
-- [ ] **"Skriv mellanleden" men facit utan metodledsregel (info).** Bok 1 uppgift 6 a (22 % i decimalform, B: 56 %) och bok 3
+- [x] ~~**"Skriv mellanleden" men facit utan metodledsregel (info).** Bok 1 uppgift 6 a (22 % i decimalform, B: 56 %) och bok 3
   uppgift 4 första rutan (100 % − 35 % = 65 %, a–c, A och B): facit har bara formen, så ett ensamt rätt svar godtas. Byggt
-  som facit (`mellanledValfritt`, som Algebras "mellanled valfritt"). Säg till om metodledsregeln ska gälla där.
-- [ ] **"Skriv uträkningen" och ≈-led tillåtet (info).** På delarna med "n decimaler, avrundningsregeln; ≈-led tillåtet"
+  som facit (`mellanledValfritt`, som Algebras "mellanled valfritt"). Säg till om metodledsregeln ska gälla där.~~ **Beslutat 2026-12-14: står kvar** (Joachim, efterarbetet punkt 4).
+- [x] ~~**"Skriv uträkningen" och ≈-led tillåtet (info).** På delarna med "n decimaler, avrundningsregeln; ≈-led tillåtet"
   (bok 4, 5, 7) har facit ingen metodledsregel: ett ensamt rätt avrundat svar godtas, och en kedja prövas med ≈-regeln.
-  Byggt som facit. Säg till om uträkningen ska krävas där.
-- [ ] **≈ utan avrundning (iakttagelse i innehållet).** Bok 4 B uppgift 3 c: 342/0,19 = 1 800,000… ≈ 1 800 (kvoten är exakt
+  Byggt som facit. Säg till om uträkningen ska krävas där.~~ **Rättat 2026-12-14** (efterarbetet punkt 1): `metodled: true` på de 48 ≈-delarna (24 per variant) i innehållsfilerna, datan omgenererad; ett ensamt slutsvar är fel, och leden prövas som kedja (= lika, ≈ avrundat).
+- [x] ~~**≈ utan avrundning (iakttagelse i innehållet).** Bok 4 B uppgift 3 c: 342/0,19 = 1 800,000… ≈ 1 800 (kvoten är exakt
   1 800). Bok 5 A uppgift 2 c: 3 130/1 250 ≈ 2,504 = 250,4 % (kvoten är exakt 2,504). Analysen säger att varje avrundat
   svar ändras av avrundningen; de två gör det inte. Kedjorna rättas rätt (≈ mellan lika värden godtas). Säg till om talen
-  ska bytas.
-- [ ] **"56" utan procenttecken (byggt så, info).** Ett ensamt 56 där svaret är 56 % räknas som rätt tal i fel form och får
+  ska bytas.~~ **Beslutat 2026-12-14: står kvar** (Joachim, efterarbetet punkt 4).
+- [x] ~~**"56" utan procenttecken (byggt så, info).** Ett ensamt 56 där svaret är 56 % räknas som rätt tal i fel form och får
   beskedet "Skriv svaret i procentform"; efter en kedja ("42/75 = 14/25 = 56/100 = 56") är kedjan falsk (56/100 ≠ 56) och
-  får inget besked. Säg till om det ska vara annorlunda.
-- [ ] **Procentenheter skrivna med procenttecken.** Där svaret är i procentenheter (bok 6) är "5 % − 3 % = 2" fel (kedjan
+  får inget besked. Säg till om det ska vara annorlunda.~~ **Rättat 2026-12-14** (efterarbetet punkt 2): en kedja som är rätt men slutar utan procenttecknet får beskedet "Skriv svaret i procentform", som ett ensamt 56.
+- [x] ~~**Procentenheter skrivna med procenttecken.** Där svaret är i procentenheter (bok 6) är "5 % − 3 % = 2" fel (kedjan
   0,02 = 2 håller inte), och "2 %" är fel (värdet 0,02). Facit skriver 5 − 3 = 2. Säg till om "5 % − 3 % = 2 procentenheter"
-  ska godtas.
+  ska godtas.~~ **Rättat 2026-12-14** (efterarbetet punkt 3): "5 % − 3 % = 2" godtas (`procentenheter` på delen, ur facits enhet), "5 − 3 = 2" som förut; svaret med procenttecken är fel.
 - [ ] **Mina kunskaper, åk 7:s kunskapsläge.** De fyra nya löven har `arskursRelevans { ak8: 'mal' }`. Åk 8:s kunskapsläge
   (`ak8/k3/kunskapslage`) visar dem i kartan och i självskattningen; åk 7:s (`ak7/k4/kunskapslage`) visar dem grå i
   kartan (framtid, åk 8, `orsakFramtid`) och inte i självskattningen, som åttans löv i K1–K3 på åk 7:s sidor. Mätt i

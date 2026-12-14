@@ -287,8 +287,20 @@ function brakText(s, brak){
      värdet avkortat (eller avrundat) till ledets decimaler, och kedjan går vidare med det exakta värdet. Slutsvaret
      har aldrig "…".
    - METODLEDEN: frågans uttryck (d.fragaUttryck, "42 av 75" som 42/75) är inget metodled, och ett formbyte utan
-     räknetecken (0,8 = 80 %) är ett led när det är något annat än slutsvaret. */
+     räknetecken (0,8 = 80 %) är ett led när det är något annat än slutsvaret. Med avrundningsregeln (d.decimaler,
+     "Skriv uträkningen" med ≈-led tillåtet, efterarbetet 2026-12-14 punkt 1) har leden inte slutsvarets värde: där
+     gäller kedjan, = mellan lika värden och ≈ med avrundningsregeln (procentKedja), och ett ensamt slutsvar är fel.
+   - PROCENTFORMEN EFTER EN KEDJA (efterarbetet punkt 2): en kedja som är rätt men slutar utan procenttecknet
+     (42/75 = 56/100 = 56) är fel med beskedet "Skriv svaret i procentform", som ett ensamt 56.
+   - PROCENTENHETER (efterarbetet punkt 3): d.procentenheter (facits enhet procentenheter). Skillnaden mellan två
+     procenttal får skrivas med % på talen, 5 % − 3 % = 2 läses som 5 − 3 = 2; slutsvaret står utan % (2 % är fel). */
 var AVKORT = /(?:…|\.\.\.)[\s   ]*$/;
+// PROCENTENHETER: kedjan utan procenttecknen på talen; null när slutsvaret har procenttecknet
+function procentenhetText(s){
+  var str = String(s), led = str.split(/[=≈]/);
+  if(/%/.test(led[led.length - 1])) return null;
+  return str.replace(/(\d)[\s\u00a0\u202f\u2009]*%/g, '$1');
+}
 function avkortat(s){ return AVKORT.test(String(s)); }
 function procentText(s){
   return String(s).replace(AVKORT, '').replace(/(\d)[\s   ]+(?=\d)/g, '$1')
@@ -451,6 +463,9 @@ function avrundatLed(d, led){
 function utanMellanrum(s){ return String(s).replace(/[\s   \[\]]/g, '').replace(/[−–—]/g, '-').replace(/[×*]/g, '·').replace(/[:÷]/g, '/'); }
 // Varje led har uttryckets värde (facit): också med ≈ mellan leden, där kedjan annars får byta värde
 function ledenHarVardet(d, svar){
+  // PROCENT I RUTAN med avrundningsregeln: kedjan (= lika, ≈ avrundat) i stället för slutsvarets värde i varje led;
+  // slutsvarets värde prövar rattaDel
+  if(d.procent && (d.decimaler != null || d._avrundning)) return !!lasSvar(svar, d.brak, potLas(d), true);
   var led = String(svar).split(/[=≈]/), facit = facitVarde([].concat(d.svar)[0]);
   if(led[0].replace(/[\s   ]/g, '') === '') led = led.slice(1);
   return led.every(function(l){
@@ -721,6 +736,7 @@ function rattaDel(d, svar){
   }
   if(d.forenkla) return gradeForenkla(d, svar).status === 'ratt' ? 'ratt' : 'fel';
   svar = utanSvarEnhet(d, svar);
+  if(d.procentenheter){ svar = procentenhetText(svar); if(svar == null) return 'fel'; }   // PROCENT I RUTAN: 5 % − 3 % = 2
   var tal = lasSvar(svar, d.brak, potLas(d), d.procent);
   if(!tal) return 'fel';
   if(d.insatt && !insattOk(d, svar)) return 'fel';
@@ -765,10 +781,12 @@ function formBesked(d, svar){
   // PROCENT I RUTAN (2026-12-14): 28/100 läses som ett bråk; 0,56 har inga procentdecimaler att pröva; 56 utan
   // procenttecknet är rätt tal i fel form när svaret med tecknet är rätt
   if(d.form === 'procent'){
-    var ps = String(utanSvarEnhet(d, svar)), px = lasSvar(ps, true, potLas(d), true);
+    // efter en kedja (efterarbetet punkt 2): slutledet avgör formen, så att 42/75 = 56/100 = 56 får beskedet
+    var ps = String(utanSvarEnhet(d, svar)), pl = ps.split(/[=≈]/), px = lasSlut(pl[pl.length - 1], true, potLas(d), true);
     if(px && px.form !== 'procent' && rattaDel(d, ps.replace(/[\s   ]+$/, '') + ' %') === 'ratt') return FORMBESKED.procent.hint;
     utan.brak = true;
-    if(d.decimaler != null && px && px.form !== 'procent') utan.decimaler = null;
+    // formen prövas utan decimalerna, men kedjan är fortfarande en kedja med avrundningsregeln (ledenHarVardet)
+    if(d.decimaler != null && px && px.form !== 'procent'){ utan.decimaler = null; utan._avrundning = true; }
   }
   // åk 8 (potenser): ett avrundat svar i fel form (7,36 · 10⁴ för 73 600) har inga decimaler att pröva; värdet avgör
   if(potLas(d) && d.decimaler != null){ var x = lasSvar(utanSvarEnhet(d, svar), d.brak, true); if(x && x.form !== 'heltal' && x.form !== 'decimal') utan.decimaler = null; }

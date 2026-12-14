@@ -9,8 +9,9 @@
    procent (svaret med procenttecken; rätt värde i fel form är fel, med besked), ≈ i kedjan med avrundningsregeln och
    "…" som miniräknarens avkortade visning. Rättningen följer facits märkning: form, enhet (svarEnhet), metodled: true →
    metodledsregeln (fragaUttryck: frågans uttryck, inget metodled), "n decimaler, avrundningsregeln" → decimaler (i
-   formen procent: procenttalets decimaler), markera, radform ekvation → rader (EkvRattare, som Algebra). led: facits
-   kedja. Lästal i två led (etikettrutor) loggar ett försök per ruta (forsokPerRuta). miniraknare, keypadOps,
+   formen procent: procenttalets decimaler), markera, radform ekvation → rader (EkvRattare, som Algebra), enhet
+   procentenheter → procentenheter (5 % − 3 % = 2 godtas, svaret utan %). led: facits kedja.
+   Lästal i två led (etikettrutor) loggar ett försök per ruta (forsokPerRuta). miniraknare, keypadOps,
    keypadBokstaver och potenser står som bokens innehållsfil säger. */
 Repprov.registrera({
   id: 'ak8-tp-proc-7-a', namn: 'Ränta', titel: 'Plugg till slutprov åk 8 · Procent · 7 Ränta',
@@ -48,11 +49,11 @@ Repprov.registrera({
       delar: [
         { fraga: 'Du har 8 000 kr på ett konto och får 180 kr i ränta efter ett år. Vilken är räntesatsen?', svar: 0.0225, visa: '2,25 %', form: 'procent', metodled: true, led: '180/8 000 = 0,0225 = 2,25 %', likhet: false },
         { fraga: 'Räntesatsen är 3 %. Efter ett år har du fått 270 kr i ränta. Hur mycket satte du in?', svar: 9000, visa: '9 000', form: 'tal', metodled: true, led: '270/0,03 = 9 000', enhet: 'kr', svarEnhet: 'kr', likhet: false },
-        { fraga: 'Du har 4 800 kr på ett konto och får 115 kr i ränta efter ett år. Vilken är räntesatsen? Svara i procent med en decimal.', svar: 0.024, visa: '2,4 %', form: 'procent', decimaler: 1, led: '115/4 800 ≈ 0,024 = 2,4 %', likhet: false } ] },
+        { fraga: 'Du har 4 800 kr på ett konto och får 115 kr i ränta efter ett år. Vilken är räntesatsen? Svara i procent med en decimal.', svar: 0.024, visa: '2,4 %', form: 'procent', decimaler: 1, metodled: true, led: '115/4 800 ≈ 0,024 = 2,4 %', likhet: false } ] },
     { nr: 5, lov: 'proc-ranta:rakna', moment: 'Ränta', rubrik: 'Lös uppgiften. Använd förändringsfaktorn. Skriv uträkningen.',
       delar: [
         { fraga: 'Du sätter in 10 000 kr. Räntesatsen är 3 %. Hur mycket finns på kontot efter 2 år?', svar: 10609, visa: '10 609', form: 'tal', metodled: true, led: '10 000 · 1,03 · 1,03 = 10 609', enhet: 'kr', svarEnhet: 'kr', likhet: false },
-        { fraga: 'Du sätter in 5 000 kr. Räntesatsen är 4 %. Hur mycket finns på kontot efter 5 år? Svara i hela kronor.', svar: 6083, visa: '6 083', form: 'tal', decimaler: 0, led: '5 000 · 1,04⁵ = 6 083,264… ≈ 6 083', enhet: 'kr', svarEnhet: 'kr', likhet: false } ] }
+        { fraga: 'Du sätter in 5 000 kr. Räntesatsen är 4 %. Hur mycket finns på kontot efter 5 år? Svara i hela kronor.', svar: 6083, visa: '6 083', form: 'tal', decimaler: 0, metodled: true, led: '5 000 · 1,04⁵ = 6 083,264… ≈ 6 083', enhet: 'kr', svarEnhet: 'kr', likhet: false } ] }
   ]
 });
 
@@ -92,10 +93,10 @@ Repprov.registrera({
       delar: [
         { fraga: 'Du har 6 000 kr på ett konto och får 165 kr i ränta efter ett år. Vilken är räntesatsen?', svar: 0.0275, visa: '2,75 %', form: 'procent', metodled: true, led: '165/6 000 = 0,0275 = 2,75 %', likhet: false },
         { fraga: 'Räntesatsen är 4 %. Efter ett år har du fått 340 kr i ränta. Hur mycket satte du in?', svar: 8500, visa: '8 500', form: 'tal', metodled: true, led: '340/0,04 = 8 500', enhet: 'kr', svarEnhet: 'kr', likhet: false },
-        { fraga: 'Du har 5 600 kr på ett konto och får 129 kr i ränta efter ett år. Vilken är räntesatsen? Svara i procent med en decimal.', svar: 0.023, visa: '2,3 %', form: 'procent', decimaler: 1, led: '129/5 600 ≈ 0,023 = 2,3 %', likhet: false } ] },
+        { fraga: 'Du har 5 600 kr på ett konto och får 129 kr i ränta efter ett år. Vilken är räntesatsen? Svara i procent med en decimal.', svar: 0.023, visa: '2,3 %', form: 'procent', decimaler: 1, metodled: true, led: '129/5 600 ≈ 0,023 = 2,3 %', likhet: false } ] },
     { nr: 5, lov: 'proc-ranta:rakna', moment: 'Ränta', rubrik: 'Lös uppgiften. Använd förändringsfaktorn. Skriv uträkningen.',
       delar: [
         { fraga: 'Du sätter in 20 000 kr. Räntesatsen är 2 %. Hur mycket finns på kontot efter 2 år?', svar: 20808, visa: '20 808', form: 'tal', metodled: true, led: '20 000 · 1,02 · 1,02 = 20 808', enhet: 'kr', svarEnhet: 'kr', likhet: false },
-        { fraga: 'Du sätter in 8 000 kr. Räntesatsen är 3 %. Hur mycket finns på kontot efter 4 år? Svara i hela kronor.', svar: 9004, visa: '9 004', form: 'tal', decimaler: 0, led: '8 000 · 1,03⁴ = 9 004,070… ≈ 9 004', enhet: 'kr', svarEnhet: 'kr', likhet: false } ] }
+        { fraga: 'Du sätter in 8 000 kr. Räntesatsen är 3 %. Hur mycket finns på kontot efter 4 år? Svara i hela kronor.', svar: 9004, visa: '9 004', form: 'tal', decimaler: 0, metodled: true, led: '8 000 · 1,03⁴ = 9 004,070… ≈ 9 004', enhet: 'kr', svarEnhet: 'kr', likhet: false } ] }
   ]
 });

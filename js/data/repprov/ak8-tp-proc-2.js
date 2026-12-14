@@ -9,8 +9,9 @@
    procent (svaret med procenttecken; rätt värde i fel form är fel, med besked), ≈ i kedjan med avrundningsregeln och
    "…" som miniräknarens avkortade visning. Rättningen följer facits märkning: form, enhet (svarEnhet), metodled: true →
    metodledsregeln (fragaUttryck: frågans uttryck, inget metodled), "n decimaler, avrundningsregeln" → decimaler (i
-   formen procent: procenttalets decimaler), markera, radform ekvation → rader (EkvRattare, som Algebra). led: facits
-   kedja. Lästal i två led (etikettrutor) loggar ett försök per ruta (forsokPerRuta). miniraknare, keypadOps,
+   formen procent: procenttalets decimaler), markera, radform ekvation → rader (EkvRattare, som Algebra), enhet
+   procentenheter → procentenheter (5 % − 3 % = 2 godtas, svaret utan %). led: facits kedja.
+   Lästal i två led (etikettrutor) loggar ett försök per ruta (forsokPerRuta). miniraknare, keypadOps,
    keypadBokstaver och potenser står som bokens innehållsfil säger. */
 Repprov.registrera({
   id: 'ak8-tp-proc-2-a', namn: 'Huvudräkningsmetoderna', titel: 'Plugg till slutprov åk 8 · Procent · 2 Huvudräkningsmetoderna',

@@ -30,7 +30,10 @@
      PROCENT     procent i rutan (Joachim 2026-12-14, åk 8 Procent): "p %" i kedjan, formen procent med beskedet,
                  ≈ med avrundningsregeln, … som avkortad visning, metodled mot frågans uttryck (fasta fall); i provens
                  data: facit med procenttecken är rätt, utan tecknet (eller som decimaltal) fel med beskedet, en decimal
-                 för mycket fel, och en fel avrundning före svaret (≈ mellan) fel fast slutsvaret är rätt
+                 för mycket fel, och en fel avrundning före svaret (≈ mellan) fel fast slutsvaret är rätt; efterarbetet
+                 2026-12-14: facits kedja utan procenttecknet sist är fel med beskedet, ett ensamt slutsvar på en del
+                 med metodled och avrundningsregel är fel, och procentenheter (5 % − 3 % = 2) godtas med % på talen men
+                 inte i svaret
      LIKVÄRDIGT  42,50 = 42,5, 1 000 = 1000 och 42.5 godtas; ett avrundat svar med fel antal decimaler godtas inte
      BRÅK        bråk i rutan (nattorder del 4): staplade bråk [3/4] och blandad form 2[1/3], i ett bråkprov också 3/4 och
                  2 1/3; bråkstrecket är inget räknetecken; "av" är gånger; ett led med fel värde är fel; rätt värde i fel
@@ -142,7 +145,7 @@ function rattTrad(tal) {
 }
 
 /* PROCENT I RUTAN (Joachim 2026-12-14, åk 8 Procent): varje procentdel i provens data, med kärnans rättning */
-let procentDelar = 0, avrundningsKoll = 0;
+let procentDelar = 0, avrundningsKoll = 0, kedjaUtanTecken = 0, ensamAvrundad = 0, procentenhetKoll = 0;
 function procentDel(p, u, d, var_) {
   procentDelar++;
   const r = s => R.rattaDel(d, s), sv = [].concat(d.svar)[0];
@@ -151,15 +154,30 @@ function procentDel(p, u, d, var_) {
   if (d.form === 'procent') {
     if (!/%$/.test(String(d.visa || ''))) fel(`${var_}: PROCENT – facit ${d.visa} har inget procenttecken`);
     const pt = sv * 100, pk = komma(Math.round(pt * 1e9) / 1e9);
-    // utan procenttecknet (ensamt: efter en kedja är "= 56" en falsk likhet) och som decimaltal: fel, med beskedet
-    // (ett formbyte, 0,8 = 80 %: "0,8 = 0,8" är inget metodled och prövas inte)
+    // utan procenttecknet, ensamt och efter facits kedja (efterarbetet 2026-12-14 punkt 2: 42/75 = 56/100 = 56), och som
+    // decimaltal: fel, med beskedet (ett formbyte, 0,8 = 80 %: "0,8 = 0,8" är inget metodled och prövas inte)
     const dec = komma(Math.round(sv * 1e12) / 1e12), sistaFore = fore.replace(/\s*[=≈]\s*$/, '').split(/\s[=≈]\s/).pop().trim();
-    for (const x of [d.metodled ? null : pk, sistaFore === dec ? null : fore + dec].filter(x => x != null)) {
+    if (fore) kedjaUtanTecken++;
+    for (const x of [d.metodled ? null : pk, fore ? fore + pk : null, sistaFore === dec ? null : fore + dec].filter(x => x != null)) {
       if (r(x) !== 'fel') fel(`${var_}: PROCENT – "${x}" (utan procenttecknet) godtas`);
       if (R.formBesked(d, x) !== 'Skriv svaret i procentform') fel(`${var_}: PROCENT – "${x}" ger beskedet ${JSON.stringify(R.formBesked(d, x))}`);
     }
     if (d.decimaler != null && r(fore + komma(pt, d.decimaler + 1) + ' %') !== 'fel') fel(`${var_}: PROCENT – en decimal för mycket (${komma(pt, d.decimaler + 1)} %) godtas`);
   } else if (d.svar != null && !d.rader && r(fore + komma(Math.round(sv * 1e9) / 1e9) + ' %') !== 'fel') fel(`${var_}: PROCENT – svaret med procenttecken godtas i formen ${d.form}`);
+  // METODLED MED AVRUNDNINGSREGELN (efterarbetet punkt 1): ett ensamt slutsvar är fel, facits kedja rätt
+  if (d.metodled && d.decimaler != null) {
+    if (r(d.visa) !== 'fel') fel(`${var_}: PROCENT – ett ensamt slutsvar (${d.visa}) godtas fast delen har metodled`); else ensamAvrundad++;
+  }
+  // PROCENTENHETER (efterarbetet punkt 3): facits kedja med % på talen är rätt, med % i svaret fel
+  if (d.procentenheter) {
+    if (!fore) fel(`${var_}: PROCENT – procentenheter utan kedja i facit`);
+    else {
+      const medTecken = fore.replace(/(\d+(?:,\d+)?)(?![\d,])/g, '$1 %') + d.visa;
+      if (r(medTecken) !== 'ratt') fel(`${var_}: PROCENT – procentenheterna "${medTecken}" godtas inte`);
+      else if (r(medTecken + ' %') !== 'fel' || r(d.visa + ' %') !== 'fel') fel(`${var_}: PROCENT – procentenheterna med procenttecken i svaret ("${medTecken} %") godtas`);
+      else procentenhetKoll++;
+    }
+  }
   // ≈ MED AVRUNDNINGSREGELN: en fel avrundning före svaret ("23/41 ≈ 0,562 ≈ 56 %") är fel, fast slutsvaret är rätt
   if (d.decimaler != null && led.length > 1) {
     const x0 = varde(String(led[0]).replace(/(\d+(?:,\d+)?)\s*%/g, '($1/100)'));
@@ -647,6 +665,10 @@ for (const [d, s, v] of likv) if (R.rattaDel(d, s) !== v) fel(`LIKVÄRDIGT: ${JS
   const f = P({ svar: 0.8, form: 'procent', metodled: true, fraga: 'Nya priset:' }), dl = P({ svar: 16, form: 'tal', metodled: true, fraga: '8 % av 200 kr', fragaUttryck: '8 % av 200', svarEnhet: 'kr' });
   const e = P({ svar: 31 / 50, form: 'enklaste form', brak: true, metodled: true, fraga: '62 % i bråkform i enklaste form', fragaUttryck: '62 %' });
   const pot = P({ svar: 6083, form: 'tal', decimaler: 0, potenser: true });
+  // efterarbetet 2026-12-14: metodled med avrundningsregeln (punkt 1) och procentenheter (punkt 3)
+  const am = P({ svar: 0.56, form: 'procent', decimaler: 0, metodled: true, fraga: '23 av 41?', fragaUttryck: '23/41' });
+  const km = P({ svar: 83, form: 'tal', decimaler: 0, metodled: true, fraga: '19 % av 437 kr?', fragaUttryck: '19 % av 437', svarEnhet: 'kr' });
+  const pe = P({ svar: 2, form: 'tal', metodled: true, procentenheter: true, fraga: 'Räntan ökade från 3 % till 5 %.', svarEnhet: 'procentenheter' });
   const fall = [[a, '23/41 ≈ 0,56 = 56 %', 'ratt'], [a, '56 %', 'ratt'], [a, '56%', 'ratt'], [a, '23/41 ≈ 56 %', 'ratt'], [a, '23/41 ≈ 0,57 = 57 %', 'fel'],
     [a, '0,56', 'fel'], [a, '56', 'fel'], [a, '56,0 %', 'fel'], [a, '23/41 ≈ 0,562 ≈ 56 %', 'fel'],
     [b, '17/58 ≈ 0,293 = 29,3 %', 'ratt'], [b, '17/58 ≈ 0,29 = 29,3 %', 'fel'], [b, '17/58 ≈ 0,29 ≈ 29,3 %', 'fel'],
@@ -657,10 +679,16 @@ for (const [d, s, v] of likv) if (R.rattaDel(d, s) !== v) fel(`LIKVÄRDIGT: ${JS
     [dl, '200/100 · 8 = 2 · 8 = 16', 'ratt'], [dl, '200/100 · 8 = 2 · 8 = 16 kr', 'ratt'], [dl, '8 % av 200 = 16', 'fel'], [dl, '8 % · 200 = 16', 'fel'], [dl, '16', 'fel'],
     [e, '62 % = 62/100 = 31/50', 'ratt'], [e, '62 % = 0,62 = [31/50]', 'ratt'], [e, '62 % = 31/50', 'fel'], [e, '62 % = 62/100 = 62/100', 'fel'],
     [pot, '5 000 · 1,04⁵ = 6 083,264… ≈ 6 083', 'ratt'], [pot, '5 000 · 1,04^5 ≈ 6 083', 'ratt'], [pot, '5 000 · 1,04⁵ ≈ 6 084', 'fel'],
+    [am, '23/41 ≈ 0,56 = 56 %', 'ratt'], [am, '56 %', 'fel'], [am, '23/41 ≈ 0,57 = 57 %', 'fel'],
+    [km, '0,19 · 437 = 83,03 ≈ 83', 'ratt'], [km, '0,19 · 437 ≈ 83 kr', 'ratt'], [km, '83', 'fel'], [km, '0,19 · 437 = 83', 'fel'],
+    [pe, '5 % − 3 % = 2', 'ratt'], [pe, '5 − 3 = 2', 'ratt'], [pe, '5 % − 3 % = 2 procentenheter', 'ratt'], [pe, '5 % − 3 % = 2 %', 'fel'],
+    [pe, '2', 'fel'], [pe, '2 %', 'fel'], [pe, '5 % − 3 % = 3', 'fel'],
     [{ svar: 0.56 }, '56 %', 'fel'], [{ intervall: [900, 1100] }, '50 · 20 ≈ 1000', 'ratt']];   // utan procent: som förut
   for (const [d, s, v] of fall) if (R.rattaDel(d, s) !== v) fel(`PROCENT: ${JSON.stringify(d)} med ${JSON.stringify(s)} blir ${R.rattaDel(d, s)}, ska vara ${v}`);
   const besked = [[a, '0,56', 'Skriv svaret i procentform'], [a, '56', 'Skriv svaret i procentform'], [P({ svar: 0.28, form: 'procent' }), '28/100', 'Skriv svaret i procentform'],
     [a, '0,57', null], [m, '42/75 = 14/25 = 56/100 = 0,56', 'Skriv svaret i procentform'], [m, '0,56', null],
+    [m, '42/75 = 14/25 = 56/100 = 56', 'Skriv svaret i procentform'], [am, '23/41 ≈ 0,56 = 56', 'Skriv svaret i procentform'],
+    [am, '23/41 ≈ 0,57 = 57', null], [pe, '2 %', null],
     [P({ svar: 1.2, form: 'decimalform', metodled: true, fraga: 'x' }), '100 % + 20 % = 120 %', 'Skriv svaret i decimalform'], [P({ svar: 0.22, form: 'decimalform' }), '22 %', 'Skriv svaret i decimalform']];
   for (const [d, s, v] of besked) if (R.formBesked(d, s) !== v) fel(`PROCENT – beskedet: ${JSON.stringify(s)} ger ${JSON.stringify(R.formBesked(d, s))}, ska vara ${JSON.stringify(v)}`);
 }
@@ -902,6 +930,7 @@ brott.forEach(b => console.log('  ✗ ' + b));
 radkravSkillnad.forEach(x => console.log('  info radkravet ur facit: ' + x));
 valfrittMotRubrik.forEach(x => console.log('  info "Skriv mellanleden" men facit "mellanled valfritt": ' + x));
 if (!procentDelar || !avrundningsKoll) fel(`PROCENT – inga procentdelar (${procentDelar}) eller inga avrundningar efter ≈ (${avrundningsKoll}) prövades i provens data`);
-const rad = `${prov.filter(p => !/^grind-/.test(p.id)).length} prov, ${antalDelar} deluppgifter (${faktaKoll} räknade mot frågan, ${procentDelar} procentdelar, ${avrundningsKoll} avrundningar efter ≈), ${kort} kort, ${samlingsrader} rader på samlingssidan, ${stickfigurer} stickfigurer`;
+if (!kedjaUtanTecken || !ensamAvrundad || !procentenhetKoll) fel(`PROCENT – inga kedjor utan procenttecken (${kedjaUtanTecken}), ensamma avrundade svar med metodled (${ensamAvrundad}) eller procentenheter (${procentenhetKoll}) prövades i provens data`);
+const rad = `${prov.filter(p => !/^grind-/.test(p.id)).length} prov, ${antalDelar} deluppgifter (${faktaKoll} räknade mot frågan, ${procentDelar} procentdelar, ${avrundningsKoll} avrundningar efter ≈, ${kedjaUtanTecken} kedjor utan procenttecken, ${ensamAvrundad} ensamma avrundade svar, ${procentenhetKoll} procentenheter), ${kort} kort, ${samlingsrader} rader på samlingssidan, ${stickfigurer} stickfigurer`;
 if (brott.length) { console.log(`✗ REPPROV-GRIND RÖD (${brott.length}) · ${rad}`); process.exit(1); }
 console.log(`✓ REPPROV-GRIND GRÖN · ${rad}`);

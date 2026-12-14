@@ -1,0 +1,3 @@
+✓ ak8-tp-proc-4-a · facit 20/20 · allt fel 0 · regler 126/126 (ensamma svar 20, fel form 15, fel avrundning 18, annan lösning 0, markera 0, tangenter 3, kedja utan % 6, procentenheter 0)
+✓ ak8-tp-proc-4-b · facit 20/20 · allt fel 0 · regler 124/124 (ensamma svar 20, fel form 14, fel avrundning 18, annan lösning 0, markera 0, tangenter 3, kedja utan % 6, procentenheter 0)
+✓ RÖK GRÖN

@@ -11,7 +11,7 @@ Bok 5 av nio i Plugg till slutprov åk 8, del 3 Procent. Den testar förändring
 - **Miniräknare:** på (provets flagga `miniraknare: true`).
 - **Knappsatsen:** keypadOps `%` och `≈`, tillagda för boken (beslut 2026-12-14).
 - **Formen:** repetitionsprovets bok och fria ruta (KONVENTIONER, REPETITIONSPROV), som del 1 Taluppfattning och del 2 Algebra. En ruta per deluppgift (i lästal med två led en ruta per led, med etikett), inga givna svarsrader och ingen kontrollknapp. Rättas vid avslut.
-- **Rättningen och svarsformen** står per deluppgift i facit: `form` (tal, procent, decimalform, enklaste form, ord), `enhet`, `metodled: true` där uppgiften säger "Skriv mellanleden." och avrundningsregeln där uppgiften säger hur svaret ska avrundas. Formen `procent` (ett tal med procenttecken; kärnan läser "p %" som p/100 i kedjan) och ≈ i kedjan med avrundningsregeln är beslutade (Joachim 2026-12-14, analysens avsnitt 4).
+- **Rättningen och svarsformen** står per deluppgift i facit: `form` (tal, procent, decimalform, enklaste form, ord), `enhet`, `metodled: true` där uppgiften säger "Skriv mellanleden." eller "Skriv uträkningen." (också där ≈-led är tillåtet, Joachim 2026-12-14) och avrundningsregeln där uppgiften säger hur svaret ska avrundas. Formen `procent` (ett tal med procenttecken; kärnan läser "p %" som p/100 i kedjan) och ≈ i kedjan med avrundningsregeln är beslutade (Joachim 2026-12-14, analysens avsnitt 4).
 - **Stegringen:** varje avsnitt börjar med en grundläggande deluppgift, sedan en eller två på provets nivå och sist högst en svårare. Raden per avsnitt står i Täckning.
 - **Talen** är nya: inga uttryck finns i sjuans procentplugg (k4-d3), i sjuans och åttans blad, banker eller test, eller två gånger i de nio böckerna. Undantagen står i analysen. Nämnaren är högst 96 (regeln från v2b, beslut 2026-12-14).
 
@@ -144,7 +144,7 @@ c) Skillnaden: 196 − 140 = 56  (form: tal; metodled: true; metodledsregeln, mi
    Procent: 56/140 = 40/100 = 40 %  (form: procent; metodled: true; metodledsregeln, minst ett led före svaret och varje led har uttryckets värde)
 
 d) Skillnaden: 37 − 14 = 23  (form: tal; enhet: cm; metodled: true; metodledsregeln, minst ett led före svaret och varje led har uttryckets värde)  
-   Procent: 23/14 ≈ 1,643 = 164,3 %  (form: procent; 1 decimal, avrundningsregeln; ≈-led tillåtet)
+   Procent: 23/14 ≈ 1,643 = 164,3 %  (form: procent; metodled: true; metodledsregeln, minst ett led före svaret, = mellan lika värden och ≈ med avrundningsregeln; 1 decimal, avrundningsregeln; ≈-led tillåtet)
 
 **2** a) Ökningen: 612 − 240 = 372  (form: tal; metodled: true; metodledsregeln, minst ett led före svaret och varje led har uttryckets värde)  
    Procent: 372/240 = 155 %  (form: procent; metodled: true; metodledsregeln, minst ett led före svaret och varje led har uttryckets värde)
@@ -153,7 +153,7 @@ b) Ökningen: 135 − 45 = 90  (form: tal; enhet: kr; metodled: true; metodledsr
    Procent: 90/45 = 200 %  (form: procent; metodled: true; metodledsregeln, minst ett led före svaret och varje led har uttryckets värde)
 
 c) Ökningen: 4 380 − 1 250 = 3 130  (form: tal; metodled: true; metodledsregeln, minst ett led före svaret och varje led har uttryckets värde)  
-   Procent: 3 130/1 250 ≈ 2,504 = 250,4 %  (form: procent; 1 decimal, avrundningsregeln; ≈-led tillåtet)
+   Procent: 3 130/1 250 ≈ 2,504 = 250,4 %  (form: procent; metodled: true; metodledsregeln, minst ett led före svaret, = mellan lika värden och ≈ med avrundningsregeln; 1 decimal, avrundningsregeln; ≈-led tillåtet)
 
 **3** a) Efter höjningen: 800 + 0,1 · 800 = 800 + 80 = 880  (form: tal; enhet: kr; metodled: true; metodledsregeln, minst ett led före svaret och varje led har uttryckets värde)  
    Efter sänkningen: 880 − 0,1 · 880 = 880 − 88 = 792  (form: tal; enhet: kr; metodled: true; metodledsregeln, minst ett led före svaret och varje led har uttryckets värde)
@@ -171,7 +171,7 @@ b) Pris i A: 280 + 0,25 · 280 = 280 + 70 = 350  (form: tal; enhet: kr; metodled
 c) 25/125 = 0,2 = 20 %  (form: procent; metodled: true; metodledsregeln, minst ett led före svaret och varje led har uttryckets värde)
 
 **5** a) Förändringen: 412 − 347 = 65  (form: tal; enhet: kr; metodled: true; metodledsregeln, minst ett led före svaret och varje led har uttryckets värde)  
-   Procent: 65/347 ≈ 0,187 = 18,7 %  (form: procent; 1 decimal, avrundningsregeln; ≈-led tillåtet)
+   Procent: 65/347 ≈ 0,187 = 18,7 %  (form: procent; metodled: true; metodledsregeln, minst ett led före svaret, = mellan lika värden och ≈ med avrundningsregeln; 1 decimal, avrundningsregeln; ≈-led tillåtet)
 
 b) Förändringen: 1 895 − 1 549 = 346  (form: tal; enhet: kr; metodled: true; metodledsregeln, minst ett led före svaret och varje led har uttryckets värde)  
-   Procent: 346/1 895 ≈ 0,18 = 18 %  (form: procent; 0 decimaler, avrundningsregeln; ≈-led tillåtet)
+   Procent: 346/1 895 ≈ 0,18 = 18 %  (form: procent; metodled: true; metodledsregeln, minst ett led före svaret, = mellan lika värden och ≈ med avrundningsregeln; 0 decimaler, avrundningsregeln; ≈-led tillåtet)
