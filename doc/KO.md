@@ -682,10 +682,10 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   kartan (framtid, åk 8, `orsakFramtid`) och inte i självskattningen, som åttans löv i K1–K3 på åk 7:s sidor. Mätt i
   båda sidorna med kartan utfälld, inga JS-fel. Mätaren "0 av 0 färdigheter befästa" är oförändrad (den räknar bara löv
   med en övningskälla, och inget procentlöv har generator).
-- [ ] **Nya elevtexter (2026-12-14):** bokens namn (Grunder, Huvudräkningsmetoderna, Procentenheter) och bokraderna (`sub`,
-  "Bok 1 Grunder, variant A." …, 18 st), 24 i låset, inte godkända. Granskningslistan `elevtexter-att-godkanna.md` i Hämtade
-  filer; säg "godkänn elevtexterna". Övriga nya texter står ordagrant i innehållsfilerna (också beskedet "Skriv svaret i
-  procentform", i analysen) och räknas som godkända.
+- [x] ~~**Nya elevtexter (2026-12-14):** bokens namn (Grunder, Huvudräkningsmetoderna, Procentenheter) och bokraderna (`sub`,
+  "Bok 1 Grunder, variant A." …, 18 st), 24 i låset, inte godkända.~~ **Rättat 2026-12-14:** alla 24 godkända i låset
+  (Joachim: "godkänn alla 24"), granskningslistan i Hämtade filer omskriven, urval sedan 2026-12-06, alla godkända. Övriga nya
+  texter står ordagrant i innehållsfilerna och räknas som godkända.
 
 ## Kapitel 1 åk 7 i nytt format (Joachim 2026-12-06)
 
