@@ -1,0 +1,31 @@
+OK  ak7-tp-alg-5-a facit: 7/7
+OK  ak7-tp-alg-5-a allt fel: 0/7
+OK  ak7-tp-alg-5-a flerruts: 7/7, 0 felfyllda, uppgifter rätt trots fel: inga
+OK  ak7-tp-alg-5-a kontroll: 6/7 tomma, 0 markerade, 0 ny text, 1 loggat
+OK  ak7-tp-alg-5-a annat x: 7/7, 7 problem, 5 med annat x, 7 "✓ Löst!", 25 fel i sidans kärna fällda
+OK  ak7-tp-alg-5-b facit: 7/7
+OK  ak7-tp-alg-5-b allt fel: 0/7
+OK  ak7-tp-alg-5-b flerruts: 7/7, 0 felfyllda, uppgifter rätt trots fel: inga
+OK  ak7-tp-alg-5-b kontroll: 6/7 tomma, 0 markerade, 0 ny text, 1 loggat
+OK  ak7-tp-alg-5-b annat x: 7/7, 7 problem, 5 med annat x, 7 "✓ Löst!", 25 fel i sidans kärna fällda
+OK  ak8-tp-alg-9-a facit: 12/12
+OK  ak8-tp-alg-9-a allt fel: 0/12
+OK  ak8-tp-alg-9-a flerruts: 7/12, 5 felfyllda, uppgifter rätt trots fel: inga
+OK  ak8-tp-alg-9-a kontroll: 11/12 tomma, 0 markerade, 0 ny text, 1 loggat
+OK  ak8-tp-alg-9-a annat x: 12/12, 12 problem, 7 med annat x, 12 "✓ Löst!", 43 fel i sidans kärna fällda
+OK  ak8-tp-alg-9-b facit: 12/12
+OK  ak8-tp-alg-9-b allt fel: 0/12
+OK  ak8-tp-alg-9-b flerruts: 7/12, 5 felfyllda, uppgifter rätt trots fel: inga
+OK  ak8-tp-alg-9-b kontroll: 11/12 tomma, 0 markerade, 0 ny text, 1 loggat
+OK  ak8-tp-alg-9-b annat x: 12/12, 12 problem, 7 med annat x, 12 "✓ Löst!", 43 fel i sidans kärna fällda
+OK  ak8-tp-alg-10-a facit: 9/9
+OK  ak8-tp-alg-10-a allt fel: 0/9
+OK  ak8-tp-alg-10-a flerruts: 6/9, 3 felfyllda, uppgifter rätt trots fel: inga
+OK  ak8-tp-alg-10-a kontroll: 8/9 tomma, 0 markerade, 0 ny text, 1 loggat
+OK  ak8-tp-alg-10-a annat x: 9/9, 9 problem, 2 med annat x, 9 "✓ Löst!", 33 fel i sidans kärna fällda
+OK  ak8-tp-alg-10-b facit: 9/9
+OK  ak8-tp-alg-10-b allt fel: 0/9
+OK  ak8-tp-alg-10-b flerruts: 6/9, 3 felfyllda, uppgifter rätt trots fel: inga
+OK  ak8-tp-alg-10-b kontroll: 8/9 tomma, 0 markerade, 0 ny text, 1 loggat
+OK  ak8-tp-alg-10-b annat x: 9/9, 9 problem, 2 med annat x, 9 "✓ Löst!", 33 fel i sidans kärna fällda
+RÖK GRÖN (6 böcker)

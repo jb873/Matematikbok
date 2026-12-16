@@ -1,0 +1,94 @@
+elevtext-grind: skannar 363 filer (243 js, 120 html) — exkluderat: Arkiv, .claude, verktyg, fonts, node_modules, .git, mallar
+
+js/data/repprov/ak7-tp-alg-5.js
+  + NY (ej godkänd):  namn | Alva
+  + NY (ej godkänd):  namn | Elsa
+  + NY (ej godkänd):  namn | Hugo
+  + NY (ej godkänd):  namn | Kortsidan
+  + NY (ej godkänd):  namn | Långsidan
+  + NY (ej godkänd):  namn | Nils
+  + NY (ej godkänd):  namn | Otto
+  + NY (ej godkänd):  namn | Saga
+  + NY (ej godkänd):  namn | Tilde
+  + NY (ej godkänd):  namn | Vincent
+  + NY (ej godkänd):  namn | talet
+  - borttagen:        fraga | Alva:
+  - borttagen:        fraga | Elsa:
+  - borttagen:        fraga | Hugo:
+  - borttagen:        fraga | Kortsidan:
+  - borttagen:        fraga | Långsidan:
+  - borttagen:        fraga | Minsta talet:
+  - borttagen:        fraga | Mittersta talet:
+  - borttagen:        fraga | Nils:
+  - borttagen:        fraga | Otto:
+  - borttagen:        fraga | Saga:
+  - borttagen:        fraga | Största talet:
+  - borttagen:        fraga | Tilde:
+  - borttagen:        fraga | Vincent:
+  - borttagen:        fraga | Vinkel A:
+  - borttagen:        fraga | Vinkel B:
+  - borttagen:        fraga | Vinkel C:
+
+js/data/repprov/ak8-tp-alg-10.js
+  + NY (ej godkänd):  namn | Barn
+  + NY (ej godkänd):  namn | Barnbiljetter
+  + NY (ej godkänd):  namn | Talet
+  + NY (ej godkänd):  namn | Vuxna
+  - borttagen:        fraga | Barn:
+  - borttagen:        fraga | Barnbiljetter:
+  - borttagen:        fraga | Första priset:
+  - borttagen:        fraga | Gamla priset:
+  - borttagen:        fraga | Talet:
+  - borttagen:        fraga | Vuxna:
+
+js/data/repprov/ak8-tp-alg-9.js
+  + NY (ej godkänd):  namn | Ali
+  + NY (ej godkänd):  namn | Edvin
+  + NY (ej godkänd):  namn | Ida
+  + NY (ej godkänd):  namn | Kim
+  + NY (ej godkänd):  namn | Kortsidan
+  + NY (ej godkänd):  namn | Lo
+  + NY (ej godkänd):  namn | Lova
+  + NY (ej godkänd):  namn | Långsidan
+  + NY (ej godkänd):  namn | Max
+  + NY (ej godkänd):  namn | Mira
+  + NY (ej godkänd):  namn | Nils
+  + NY (ej godkänd):  namn | Noa
+  + NY (ej godkänd):  namn | Olle
+  + NY (ej godkänd):  namn | Saga
+  + NY (ej godkänd):  namn | Sam
+  + NY (ej godkänd):  namn | Sidan
+  + NY (ej godkänd):  namn | Talet
+  + NY (ej godkänd):  namn | Tove
+  + NY (ej godkänd):  namn | Vinkeln
+  - borttagen:        fraga | Ali:
+  - borttagen:        fraga | Edvin:
+  - borttagen:        fraga | Ida:
+  - borttagen:        fraga | Kim:
+  - borttagen:        fraga | Kortsidan:
+  - borttagen:        fraga | Lo:
+  - borttagen:        fraga | Lova:
+  - borttagen:        fraga | Långsidan:
+  - borttagen:        fraga | Max:
+  - borttagen:        fraga | Minsta talet:
+  - borttagen:        fraga | Mira:
+  - borttagen:        fraga | Mittersta talet:
+  - borttagen:        fraga | Nils:
+  - borttagen:        fraga | Noa:
+  - borttagen:        fraga | Olle:
+  - borttagen:        fraga | Saga:
+  - borttagen:        fraga | Sam:
+  - borttagen:        fraga | Sidan:
+  - borttagen:        fraga | Största talet:
+  - borttagen:        fraga | Talet:
+  - borttagen:        fraga | Tove:
+  - borttagen:        fraga | Vinkel A:
+  - borttagen:        fraga | Vinkel B:
+  - borttagen:        fraga | Vinkel C:
+  - borttagen:        fraga | Vinkeln:
+
+────────────────────────────────────────
+Kopiorna (A9): 4 texter och 4 färger lika med ekvationssidans.
+Innehållsfilerna: 14 ny(a) mall(ar) står ordagrant i en innehållsfil i doc/innehall och räknas som godkända.
+Elevtext-låset: 34 ny(a) mall(ar) utan godkännande, 47 borttagna.
+En NY mall = elevtext som lagts till/ändrats. Granska den — är den din, kör --uppdatera för att godkänna.

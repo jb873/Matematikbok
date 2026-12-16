@@ -644,6 +644,39 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   **Godkänt 2026-12-13 (Joachim i nattens order: "jag godkänner allt"):** `elevtext-grind.js --uppdatera`, granskningslistan
   omskriven.
 
+## Problemlösningen i Terminsprovet använder problemlösningsmotorn (order Joachim 2026-12-15)
+
+- [x] **1. Följa instruktion (åk 7 bok 5 uppgift 1–2, åk 8 bok 9 uppgift 1, bok 10 uppgift 1 med parentes):** formen i
+  `prob-blad.js` (`ProbBlad.renderUppgift`): Ekvation, Balansmetoden med en rad och "+ Ny rad", Svar. Inga förtryckta rader.
+- [x] **2. Tal som följer varandra, flera personer, omkrets, vinklar:** femstegsformen (`ProbBlad2.renderUppgift`): Delarna
+  och Sätt in värdet bredvid varandra med en rad och "+ Ny rad", Ekvation, Balansmetoden (en rad, "+ Ny rad"), Svar.
+  Figuren där bladet har figur: rektangeln (åk 7 uppgift 6, åk 8 bok 9 4 b), kvadraten (bok 9 4 a) och triangeln ABC
+  (åk 7 uppgift 7, bok 9 5 b).
+- [x] **3. Djurpark och Procent och förändringsfaktor (åk 8 bok 10 uppgift 2 och 3):** modellen kan uttrycka dem
+  (EkvParser läser 1,2x och 90(12 − x)); samma femstegsform. Inget saknas.
+- [x] **4. Rättningen:** ProbRattare med dess regler, via bladens egen rättning (`ProbBlad.ratta`, `ProbBlad2.ratta`), vid
+  "Avsluta och rätta"; ingen Kontrollera-knapp. Efter avslut visar bladet sin markering ("✓ Löst!" eller första felet med
+  beskedet). Typen Flera personer och saker (också Djurpark) har metod-rättaren och svaret på en rad, de andra ett svar per
+  del, som på bladen. Bladens Kontrollera på k3 d5 går genom samma `ratta` (koden bara uppdelad, ingen ny regel); prövat
+  på blad A i alla fem typer: facit 6 av 6, ett fel svar 5 av 6 med beskedet. Kontroll-svepets läge (`repprov-sidprob.js`,
+  "en obesvarad ruta är inte fel"): på den besvarade uppgiften räknas bladets bockar (`.eq-status`, `.prob-svar-status`)
+  och raderna eleven lagt till inte som ny text; de obesvarade prövas som förut. I de andra böckerna mäter det som förut.
+- [x] **5. Texterna och svaren ordagrant;** delarna, relationerna och villkoren ur facit. Alla 56 problem (28 per variant)
+  gick att skriva i modellen, modellens värden = facit. Ingen uppgift är listad som omöjlig.
+- [ ] **Poängen per problem (info).** Ett löst problem är en poäng (poäng per uppgift, KONVENTIONER Problemlösning). Böckerna
+  har därför färre poäng än förut: åk 7 bok 5 7 (förut 14), åk 8 bok 9 12 (förut 22) och bok 10 9 (förut 11) per variant. Säg till om det ska
+  vara annorlunda.
+- [ ] **En balansrad från början (info).** Bladen börjar med två balansrader; i Terminsprovet en, som ordern säger (bladens
+  nya val `startRader`, bladen i övrigt orörda). Säg till om bladen också ska börja med en.
+- [ ] **Utan figur (info):** kvadraten har figur, men "två lika vinklar, den tredje 40°" (bok 9 5 a) har ingen triangel,
+  eftersom hörnen inte har namn (som den likbenta triangeln på vinkelbladet). Djurpark, procent och tal som följer varandra
+  har ingen figur på bladen.
+- [ ] **Nya elevtexter (2026-12-16):** delarnas namn i modellen (`namn`: Elsa, Hugo, Kortsidan, talet …), 34 mallar i låset,
+  inte godkända. De är facits etiketter utan kolon och syns inte för eleven; rättaren läser dem för att knyta svarsradens tal
+  till rätt del. "talet" (Följa instruktion i åk 7, där facit inte har någon etikett) är bladets eget namn för delen.
+- [x] **"70°" godtas (Joachim 2026-12-16, beslut i ordern).** `ProbRattare.harEnhet`: ett tecken som enhet får stå direkt
+  efter talet; gäller alla blad, också k3 d5. Förut krävdes ett mellanslag ("70 °") eller ordet grader.
+
 ## Terminsprov åk 8, Procent, efterarbete (order Joachim 2026-12-14)
 
 - [x] **1. "Skriv uträkningen" i bok 4, 5 och 7.** `metodled: true` (metodledsregeln, = mellan lika värden och ≈ med

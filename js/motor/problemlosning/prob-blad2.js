@@ -164,12 +164,15 @@ function steghuvud(el, text){
   el.appendChild(d); return d;
 }
 
+// TERMINSPROVET (order Joachim 2026-12-15): opt.utanFraga — boken skriver uppgiftens text själv; opt.startRader —
+// antalet balansrader från början (Terminsprovet: en). Utan fälten: som förut.
 function renderUppgift(kort, u, idx, opt){
   var vars = u.variabel || 'x';
   var block = document.createElement('div'); block.className = 'prob-uppg'; block.setAttribute('data-nod', u.nod);
   // Numret och frågan: samma funktion som ekvationsformen (ProbBlad.fragaMedNummer) — "1." på frågans rad när
   // bladet bär numrering 'tal' (uppgiftssidan), annars "a)" ovanför som förut.
-  if(window.ProbBlad && window.ProbBlad.fragaMedNummer) block.appendChild(window.ProbBlad.fragaMedNummer(u, idx, opt));
+  if(opt && opt.utanFraga){ /* boken har texten */ }
+  else if(window.ProbBlad && window.ProbBlad.fragaMedNummer) block.appendChild(window.ProbBlad.fragaMedNummer(u, idx, opt));
   else {
     var et = document.createElement('div'); et.className = 'uppg-etikett'; et.textContent = String.fromCharCode(97 + idx) + ')';
     block.appendChild(et);
@@ -271,7 +274,7 @@ function renderUppgift(kort, u, idx, opt){
   steghuvudGrid(grid, TEXT.balans.etikett);
   var kedja = [];
   function nyKedjeRad(){ var r = K.rad(grid, { vars: vars, etikett: TEXT.balans.etikett }); kedja.push(r); return r; }
-  nyKedjeRad(); nyKedjeRad();
+  for(var sr = (opt && opt.startRader != null ? opt.startRader : 2); sr > 0; sr--) nyKedjeRad();
   var knappRad = K.helRad(grid, 'prob-knapprad');
   var nyRadB = document.createElement('button'); nyRadB.type = 'button'; nyRadB.className = 'mini-btn'; nyRadB.textContent = TEXT.nyRad.titel;
   nyRadB.onclick = function(){ var r = nyKedjeRad(); grid.appendChild(knappRad); r.fokus(); };
@@ -360,19 +363,53 @@ function besvaradMetod(s){
       .some(function(t){ return String(t).trim() !== ''; });
   });
 }
-function kontrolleraMetod(s){
-  rensaUppgift(s);
-  if(!besvaradMetod(s)) return null;
-  var lista = metodRader(s);
-  var res = R.rattaMetod(s.u, {
-    rader: lista.map(K.radPar),
+// RÄTTNINGEN UTAN SIDAN (Terminsprovet, 2026-12-15): elevens svar som data rättas av ProbRattare, samma väg som
+// bladets Kontrollera. inm = { rader: [{vl, hl}] (ifyllda rader, ekvationen först), delrader: [{ namn, uttryck,
+// berakning (null när rutan inte syns), varde, svar }], svar: svarsraden (metod-rättaren), foljd }.
+// Ut: null (obesvarad) eller { metod, res: rättarens resultat, ord: ordnaDelar (femstegsrättningen) }.
+function ratta(u, inm){
+  var rader = inm.rader || [], delrader = inm.delrader || [];
+  var fylld = function(t){ return t != null && String(t).trim() !== ''; };
+  if(R.arMetodRattning(u)){
+    if(!(rader.length || fylld(inm.svar) || delrader.some(function(d){ return [d.uttryck, d.varde, d.berakning].some(fylld); }))) return null;
+    return { metod: true, res: R.rattaMetod(u, {
+      rader: rader,
+      delrader: delrader.map(function(d){ return { namn: d.namn, uttryck: d.uttryck, berakning: d.berakning, varde: d.varde }; }),
+      svar: inm.svar == null ? '' : inm.svar,
+      foljd: inm.foljd
+    }) };
+  }
+  if(!(delrader.some(function(d){ return fylld(d.uttryck); }) || rader.length)) return null;
+  var ord = ordnaDelar(u, delrader.map(function(d){ return d.uttryck; }));
+  if(ord.fel) return { ord: ord, res: { status: 'fel', steg: 'uttryck', besked: ord.fel.besked || '' } };
+  // elevens svar i rättarens form: nycklarna kommer ur ordningen som höll
+  var insattning = {}, svar = {};
+  ord.ordning.forEach(function(nyckel, i){
+    insattning[nyckel] = delrader[i].varde;
+    svar[nyckel] = delrader[i].svar;
+  });
+  var harInsattning = ord.ordning.some(function(n){ return String(insattning[n]).trim() !== ''; });
+  return { ord: ord, res: R.ratta(u, { uttryck: ord.uttryck, rader: rader,
+                                       insattning: harInsattning ? insattning : null, svar: svar, foljd: inm.foljd }) };
+}
+// Sidans rutor som data (rader: de ifyllda raderna, i den ordning bladet markerar dem)
+function inmatningAv(s, rader){
+  return {
+    rader: rader,
     delrader: s.delRader.map(function(d){
       return { namn: d.namn.value.trim(), uttryck: K.las(d.uttryckYta), berakning: berakningSyns(d) ? K.las(d.berakningYta) : null,
-               varde: K.las(d.vardeYta) };
+               varde: K.las(d.vardeYta), svar: d.svarYta ? K.las(d.svarYta) : '' };
     }),
     svar: s.svarYta ? K.las(s.svarYta) : '',
     foljd: s.foljdYta ? K.las(s.foljdYta) : undefined
-  });
+  };
+}
+function kontrolleraMetod(s, opt){
+  var logga = (opt && opt.utanLogg) ? function(){} : loggaForsok;
+  rensaUppgift(s);
+  if(!besvaradMetod(s)) return null;
+  var lista = metodRader(s);
+  var res = ratta(s.u, inmatningAv(s, lista.map(K.radPar))).res;
   lista.forEach(function(r, i){ var o = res.rader && res.rader[i]; if(o === true || o === false) K.markera(r, o); });
   function satt(el, o){ if(el && (o === true || o === false)) el.classList.add(o ? 'ratt' : 'fel'); }
   s.delRader.forEach(function(d, i){
@@ -388,46 +425,21 @@ function kontrolleraMetod(s){
   return 'fel';
 }
 
-function kontrollera(state, hintEl, sammanfEl){
-  var klara = 0, besvarade = 0;
-  state.forEach(function(s){
-    if(arEkvationsState(s)){
-      var r1 = window.ProbBlad.kontrolleraUppgift(s);
-      if(r1) besvarade++;
-      if(r1 === 'ratt') klara++;
-      return;
-    }
-    if(arMetodState(s)){
-      var r2 = kontrolleraMetod(s);
-      if(r2) besvarade++;
-      if(r2 === 'ratt') klara++;
-      return;
-    }
+// EN uppgift i femstegsformen (inte metod-rättaren): rensa, rätta, markera. Ut: 'ratt' | 'fel' | null (obesvarad).
+function kontrolleraFemsteg(s, opt){
+    var logga = (opt && opt.utanLogg) ? function(){} : loggaForsok;
     rensaUppgift(s);
-    if(!besvarad(s)) return;
-    besvarade++;
+    if(!besvarad(s)) return null;
 
-    var uttryckTexter = radUttryckAv(s);
-    var ord = ordnaDelar(s.u, uttryckTexter);
+    var rader = [K.radPar(s.ekvRad)].concat(s.kedja.map(K.radPar))
+                  .filter(function(p){ return p.vl !== '' || p.hl !== ''; });
+    var rr = ratta(s.u, inmatningAv(s, rader)), ord = rr.ord, res = rr.res;
     if(ord.fel){
       s.delRader.forEach(function(d){ d.uttryckYta.classList.add('fel'); });
       s.beskedEl.textContent = ord.fel.besked || '';
       logga(s.u.nod, 'fel');
-      return;
+      return 'fel';
     }
-
-    // elevens svar i rättarens form: nycklarna kommer ur ordningen som höll
-    var rader = [K.radPar(s.ekvRad)].concat(s.kedja.map(K.radPar))
-                  .filter(function(p){ return p.vl !== '' || p.hl !== ''; });
-    var insattning = {}, svar = {};
-    ord.ordning.forEach(function(nyckel, i){
-      insattning[nyckel] = K.las(s.delRader[i].vardeYta);
-      svar[nyckel] = K.las(s.delRader[i].svarYta);
-    });
-    var harInsattning = ord.ordning.some(function(n){ return insattning[n].trim() !== ''; });
-    var res = R.ratta(s.u, { uttryck: ord.uttryck, rader: rader,
-                             insattning: harInsattning ? insattning : null, svar: svar,
-                             foljd: s.foljdYta ? K.las(s.foljdYta) : undefined });
     var radFor = {};
     ord.ordning.forEach(function(nyckel, i){ radFor[nyckel] = s.delRader[i]; });
 
@@ -438,8 +450,8 @@ function kontrollera(state, hintEl, sammanfEl){
       K.markera(s.ekvRad, true);
       s.kedja.forEach(function(r){ if(!K.tomRad(r)) K.markera(r, true); });
       s.klarEl.classList.add('show');
-      klara++; logga(s.u.nod, 'ratt');
-      return;
+      logga(s.u.nod, 'ratt');
+      return 'ratt';
     }
 
     // markera DÄR felet är — första felet i metodordningen
@@ -478,6 +490,22 @@ function kontrollera(state, hintEl, sammanfEl){
     }
     s.beskedEl.textContent = res.besked || '';
     logga(s.u.nod, 'fel');
+    return 'fel';
+}
+// EN uppgift, vilken form den än har (ekvationsformen, metod-rättaren, femstegsformen). opt.utanLogg: inget försök
+// loggas (Terminsprovet loggar själv vid Avsluta och rätta).
+function kontrolleraUppgift(s, opt){
+  if(arEkvationsState(s)) return window.ProbBlad.kontrolleraUppgift(s, opt);
+  if(arMetodState(s)) return kontrolleraMetod(s, opt);
+  return kontrolleraFemsteg(s, opt);
+}
+
+function kontrollera(state, hintEl, sammanfEl){
+  var klara = 0, besvarade = 0;
+  state.forEach(function(s){
+    var r = kontrolleraUppgift(s);
+    if(r) besvarade++;
+    if(r === 'ratt') klara++;
   });
 
   // POÄNG PER UPPGIFT (order 2026-11-24; KONVENTIONER, Problemlösning: "Gäller typen överallt: blad, test, blandade
@@ -493,15 +521,16 @@ function kontrollera(state, hintEl, sammanfEl){
 }
 
 // En uppgift utan nod (testets författade 3.2-uppgifter, åttans stoff) loggas inte — ingen nod att bära den.
-function logga(nod, utfall){
+function loggaForsok(nod, utfall){
   if(nod && window.MasteryK3 && window.MasteryK3.loggaForsok) window.MasteryK3.loggaForsok(nod, utfall);
 }
 
 // ── MONTERING ─────────────────────────────────────────────────────────────────────────────────
 (function(){
-  var mount = document.getElementById('sheet-delar');
+  var mount = typeof document !== 'undefined' && document.getElementById('sheet-delar');
   if(mount && K && R && M) render(mount, BLAD);
 })();
 
-if(typeof window !== 'undefined') window.ProbBlad2 = { BLAD: BLAD, render: render, ordnaDelar: ordnaDelar, arUttryck: arUttryck };
+if(typeof window !== 'undefined') window.ProbBlad2 = { BLAD: BLAD, render: render, ordnaDelar: ordnaDelar, arUttryck: arUttryck,
+  renderUppgift: renderUppgift, kontrolleraUppgift: kontrolleraUppgift, ratta: ratta };
 })();

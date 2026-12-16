@@ -22,6 +22,9 @@
    LÄGE 'kontroll' — kontroll-svepets fråga (en obesvarad ruta är inte fel): BARA uppgift 1 besvaras, rätt,
                      och provet avslutas. Varje uppgift bläddras sedan fram igen: ingen tom ruta får en markering
                      eller ett facit (uppgiftens text är densamma som före avslut), och bara uppgift 1 loggas.
+                     Den besvarade delen jämförs med sin text efter ifyllningen (problemlösningens "+ Ny rad" ger
+                     rader med fasta texter, 2026-12-16), och bladets bockar på den (.ovn-mark, .prob-svar-status, .eq-status)
+                     räknas inte som ny text: den är besvarad och får sin markering.
 
    omslut(PROBE) — för verktyg som mäter rutor och keypad med sin EGEN prob (keypad-grind, yt-kontrakt):
                      Starta testet, bläddra fram varje uppslag med en uppgift, och kör verktygets prob där.
@@ -32,6 +35,10 @@
 
    ALGEBRAN (2026-12-11): en deluppgift med rader är en ruta (.rp-rader): proben fyller facits rader, en per rad i
    rutnätet, och lägger till rader med "+ Ny rad". Uttryck och förenklade svar fylls som de står i facit.
+
+   PROBLEMLÖSNINGEN (2026-12-15): en prob-del är problemlösningsmotorns blad (.rp-prob), en ruta. Proben fyller facits
+   lösning genom bladets egna rutor och knappar: Delarna (namn, uttryck, "+ Ny rad"), Sätt in värdet (beräkning, värde),
+   Ekvation och Balansmetoden (facits rader, "+ Ny rad"), Svar (en rad, eller en per del). Fel: svaret + 7.
 
    BLOCKEN (2026-12-05): proben går bokens block med uppgifter (RepprovBok.poster(): ett faktorträd per block)
    och hittar varje del på sin data-nyckel. En del med luckor eller ordning har flera rutor (Repprov.antalRutor);
@@ -60,7 +67,22 @@ function probe(lage){
   function synlig(el){ if(!el || !el.getBoundingClientRect) return false; var r = el.getBoundingClientRect(), cs = getComputedStyle(el);
     return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none'; }
   function komma(x, dec){ return (dec != null ? Number(x).toFixed(dec) : String(x)).replace('.', ','); }
+  // PROBLEMLÖSNINGEN: facits lösning i bladets form — x-delen är x, de andra delarna relationen med x, beräkningen
+  // facits uträkning, svaret talet med enheten
+  function probFacit(d, plus){
+    var p = d.prob, xk = p.losning.x, en = p.enhet === 'grader' ? '°' : p.enhet ? ' ' + p.enhet : '', sist = p.delar.length - 1;
+    var tal = function(i){ return komma(p.facit[i] + (i === sist ? plus || 0 : 0)); };
+    var v = { rader: p.losning.led.map(function(r){ return r.slice(); }) };
+    if(p.form === 'ekvation'){ v.svar = tal(0) + en; return v; }
+    v.delar = p.delar.map(function(x, i){
+      var k = x.nyckel, rel = p.relationer.filter(function(r){ return r.indexOf(k + ' = ') === 0; })[0];
+      return [x.namn, k === xk ? 'x' : rel.slice(k.length + 3).split(xk).join('x'), k === xk ? null : p.losning.berakning[k], komma(p.facit[i]), tal(i) + en];
+    });
+    v.svar = p.delar.map(function(x, i){ return x.namn + ' ' + tal(i) + en; }).join(', ');
+    return v;
+  }
   function facit(d){
+    if(d.prob) return probFacit(d);
     // ALGEBRAN (2026-12-11): uttrycket och det förenklade svaret som de står; raderna som facits rader (utan den tryckta
     // ekvationen, som står i rutnätet)
     if(d.rader) return d.ekvation ? d.led.slice(1) : d.led;
@@ -82,6 +104,7 @@ function probe(lage){
     return null;
   }
   function felSvar(d){
+    if(d.prob) return probFacit(d, 7);
     if(d.rader){ var fr = facit(d).map(function(r){ return r.slice(); }), sr = fr[fr.length - 1];
       if(sr[1]) sr[1] = komma([].concat(d.svar)[0] + 7); else sr[0] = komma([].concat(d.svar)[0] + 7); return fr; }
     if(d.uttryck || d.forenkla){ var us = String([].concat(d.svar)[0]);   // utan siffra (x²): + 7 sist
@@ -106,6 +129,28 @@ function probe(lage){
     var vs = vl(), hs = grid.querySelectorAll('.eq-hl .sida');
     for(var i = 0; i < vs.length; i++){ var x = lista[i] || ['', ''];
       [[vs[i], x[0]], [hs[i], x[1]]].forEach(function(p){ var t = p[0].querySelector('.seg-text'); fokus(t); skriv(t, p[1]); }); }
+  }
+  // PROBLEMLÖSNINGEN: bladets rutor fylls i elevens ordning, rader läggs till med bladets "+ Ny rad"
+  async function fyllProb(el, v){
+    var fyll = function(sida, text){ var i = sida && sida.querySelector('.seg-text'); if(i){ fokus(i); skriv(i, text == null ? '' : text); } };
+    if(v.delar){
+      var nyDel = el.querySelector('.prob-nydel');
+      while(el.querySelectorAll('.prob-delrad').length < v.delar.length && nyDel){ nyDel.click(); await vanta(10); }
+      var dr = el.querySelectorAll('.prob-delrad'), ir = el.querySelectorAll('.prob-insattrad');
+      for(var i = 0; i < v.delar.length; i++){
+        var x = v.delar[i], n = dr[i].querySelector('.prob-namn'); fokus(n); skriv(n, x[0]);
+        fyll(dr[i].querySelector('.prob-uttryck'), x[1]);
+        var b = ir[i].querySelector('.prob-berakning'); if(b && !b.hidden && x[2] != null) fyll(b, x[2]);
+        fyll(ir[i].querySelector('.prob-varde'), x[3]);
+      }
+    }
+    var nyRad = el.querySelector('.prob-knapprad button'), vl = function(){ return el.querySelectorAll('.prob-grid .eq-vl .sida'); };
+    while(vl().length < v.rader.length && nyRad){ nyRad.click(); await vanta(10); }
+    var vs = vl(), hs = el.querySelectorAll('.prob-grid .eq-hl .sida');
+    for(var r = 0; r < v.rader.length; r++){ fyll(vs[r], v.rader[r][0]); fyll(hs[r], v.rader[r][1]); }
+    var en = el.querySelector('.prob-svarrad-en .prob-svar');
+    if(en || !v.delar) fyll(en || el.querySelector('.prob-svar'), v.svar);
+    else [].forEach.call(el.querySelectorAll('.prob-svarlista .prob-svar'), function(sv, j){ fyll(sv, (v.delar[j] || [])[4]); });
   }
   // Rutan får fokus som när eleven klickar (2026-12-14): knappsatsen öppnas och stängs, som för eleven, så att en
   // ombrytning av boken när knappsatsen öppnas syns här (delen står då inte kvar på uppslaget). Som repprov-bok.js
@@ -175,11 +220,11 @@ function probe(lage){
       var rad = raderPer[u.nr];
       if(!rad){ rad = raderPer[u.nr] = { nr: u.nr, delar: u.delar.length, synliga: 0, dolda: 0 }; ut.uppgifter.push(rad); }
       if(!delEl){ ut.fel.push('uppgift ' + u.nr + d.bokstav + ': delen syns inte'); continue; }
-      var rutor = [].slice.call(delEl.querySelectorAll('input.rp-in, .ft, .rp-rader, .rp-markera'));
+      var rutor = [].slice.call(delEl.querySelectorAll('input.rp-in, .ft, .rp-rader, .rp-markera, .rp-prob'));
       rutor.forEach(function(r){ var s = synlig(r) && !(r.disabled); if(s) rad.synliga++; else rad.dolda++; });
       var vantat = d.typ === 'faktortrad' ? 1 : Repprov.antalRutor(d);
       if(rutor.length !== vantat){ ut.fel.push('uppgift ' + u.nr + d.bokstav + ': ' + rutor.length + ' rutor, väntat ' + vantat); continue; }
-      fore[u.nr] = (fore[u.nr] || '') + delEl.textContent;
+      var foreDel = fore[u.nr] || ''; fore[u.nr] = foreDel + delEl.textContent;
       if(LAGE === 'kontroll' && (x.i > 0 || k > 0)) continue;   // bara en del besvaras
       var fel = LAGE === 'noll' || (LAGE === 'flerruts' && u.delar.length > 1 && k === 0);
       if(d.typ === 'faktortrad'){
@@ -190,10 +235,14 @@ function probe(lage){
         var v = fel ? felSvar(d) : facit(d);
         if(v == null){ ut.fel.push('uppgift ' + u.nr + d.bokstav + ': inget facit'); continue; }
         if(d.rader) await fyllRader(rutor[0], v);
+        else if(d.prob) await fyllProb(rutor[0], v);
         else if(d.markera) [].forEach.call(rutor[0].querySelectorAll('.valruta-btn'), function(b){ if(v.indexOf(b.getAttribute('data-val')) >= 0) b.click(); });
         else { var lista = Array.isArray(v) ? v : [v];
           rutor.forEach(function(r, j){ fokus(r); skriv(r, lista[j]); }); }
       }
+      // Den besvarade delen jämförs med texten EFTER ifyllningen: problemlösningens "+ Ny rad" ger rader med egna fasta
+      // texter (likhetstecken, etiketter), som kommer av elevens rader och inte av avslutet (2026-12-16).
+      if(LAGE === 'kontroll') fore[u.nr] = foreDel + delEl.textContent;
       if(fel) felfyllda++;
     }
     await vanta(150);
@@ -235,10 +284,15 @@ function probe(lage){
       var pj = poster[j], uj = { nr: pj.nr };
       if(!(await visaPost(pj))){ ut.fel.push('uppgift ' + pj.nr + ' syns inte efter avslut'); continue; }
       var delar = pj.nycklar.map(function(n){ return document.querySelector('.scen > .uppslag .rp-del[data-nyckel="' + n + '"]'); }).filter(Boolean);
-      efter[pj.nr] = (efter[pj.nr] || '') + delar.map(function(e){ return e.textContent; }).join('');
-      [].concat.apply([], delar.map(function(e){ return [].slice.call(e.querySelectorAll('input.rp-in, .ft, .rp-rader, .rp-markera')); })).forEach(function(r){
+      // Den besvarade uppgiften (uppgift 1) får sin markering; bladets bockar (.ovn-mark, .prob-svar-status) räknas
+      // därför inte som ny text där. De obesvarade jämförs med all text (2026-12-16).
+      efter[pj.nr] = (efter[pj.nr] || '') + delar.map(function(e){
+        if(pj.nr !== def.uppgifter[0].nr) return e.textContent;
+        var c = e.cloneNode(true); [].forEach.call(c.querySelectorAll('.ovn-mark, .prob-svar-status, .eq-status'), function(m){ m.remove(); });
+        return c.textContent; }).join('');
+      [].concat.apply([], delar.map(function(e){ return [].slice.call(e.querySelectorAll('input.rp-in, .ft, .rp-rader, .rp-markera, .rp-prob')); })).forEach(function(r){
         ut.rutor++;
-        var tom = r.tagName === 'INPUT' ? !r.value : r.classList.contains('rp-markera') ? !r.querySelector('.is-vald') : r.classList.contains('rp-rader') ? ![].some.call(r.querySelectorAll('input'), function(i){ return i.value; }) : !r.querySelector('.ft-in');
+        var tom = r.tagName === 'INPUT' ? !r.value : r.classList.contains('rp-markera') ? !r.querySelector('.is-vald') : (r.classList.contains('rp-rader') || r.classList.contains('rp-prob')) ? ![].some.call(r.querySelectorAll('input'), function(i){ return i.value; }) : !r.querySelector('.ft-in');
         if(!tom) return;
         ut.tomma++;
         var m = [r].concat([].slice.call(r.querySelectorAll('*'))).some(function(x){ return MARK.test(String(x.className && x.className.baseVal != null ? x.className.baseVal : x.className)); })
@@ -247,7 +301,8 @@ function probe(lage){
       });
     }
     Object.keys(fore).forEach(function(nr){
-      if(efter[nr] != null && efter[nr] !== fore[nr]){ ut.facitPaTom++; ut.exempel.push('uppgift ' + nr + ': ny text efter avslut'); }
+      if(efter[nr] != null && efter[nr] !== fore[nr]){ ut.facitPaTom++; var a = fore[nr], b = efter[nr], s = 0; while(s < a.length && a[s] === b[s]) s++;
+        ut.exempel.push('uppgift ' + nr + ': ny text efter avslut (före "' + a.slice(Math.max(0, s - 20), s + 40) + '", efter "' + b.slice(Math.max(0, s - 20), s + 40) + '")'); }
     });
   }
   ut.onerr = window.__onerr;

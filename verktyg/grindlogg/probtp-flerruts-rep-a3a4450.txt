@@ -1,0 +1,12 @@
+FLERRUTS-GRIND — sista rutan rätt, övriga fel: raden får inte bli ✓; tallinje/talföljd/hopp visar status per ruta
+
+✓ ak8/k3/d2-repetition/uppgift.html · Repetition från åk 7: 26/26 flerrutsrader provade
+✓ ak8/k3/d2-repetition/uppgift.html · Repetition från åk 7: 26/26 flerrutsrader provade
+✓ ak7/k3/repetition-taluppfattning · prov: 15/15 uppgifter med flera deluppgifter provade (en fel, resten rätt → 43/58)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt (1 undantagna med prövat skäl)
+      undantagen: ak8/k3/d2-repetition/index.html — inga rutor på momentsidan
+  ✓ V11: alla 6 anmälda mätvärden blev verkliga värden
+
+✓ FLERRUTS-GRIND GRÖN · 67 rader provade

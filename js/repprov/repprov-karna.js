@@ -557,7 +557,16 @@ function rattaMarkera(d, svar){
      { …, rader: 'utrakning' } varje led (radernas vänster- och högerled i ordning) har samma värde, svar, och det
                                sista är talet. Något led före svaret har ett räknetecken: ett ensamt svar är fel. Det
                                första ledet får vara uttrycket (radUttryck, likvärdiga godtas: bok 2 uppgift 7).
-     { …, svarEnhet: 'år' }    facit har en enhet som rutan inte visar ("7 år"): svaret godtas med och utan den. */
+     { …, svarEnhet: 'år' }    facit har en enhet som rutan inte visar ("7 år"): svaret godtas med och utan den.
+     { …, prob: { … } }        PROBLEMLÖSNINGEN (order Joachim 2026-12-15, "Problemlösningen i Terminsprovet ska använda
+                               problemlösningsmotorn"): ett problem är en del, prob är problemlösningsmotorns modell
+                               (ProbModell: delar, relationer, villkor, enhet, typ, form). Boken ritar formen med
+                               motorns blad (form 'ekvation': ProbBlad; 'femsteg': ProbBlad2) och sparar svaret som data:
+                               { rader: [[vl, hl]], svar } och för femstegsformen dessutom delar: [[namn, uttryck,
+                               beräkning (null när rutan inte syns), värde, svar]] (och foljd); bråk som [t|n]. Rättas
+                               av bladens egen rättning (ProbBlad.ratta, ProbBlad2.ratta: ProbRattare med dess regler —
+                               eleven väljer själv vilken del som är x, namnen rättas inte, första felet i metodordningen).
+                               Ett löst problem är en poäng (poäng per uppgift, KONVENTIONER Problemlösning). */
 function algText(s){
   var t = String(s == null ? '' : s);
   for(var i = 0; i < 8 && /\[[^\[\]]*\]/.test(t); i++) t = t.replace(/\[([^\[\]]*)\]/g, '($1)');   // staplat bråk: [x/3]
@@ -717,8 +726,31 @@ function rattaRader(d, svar){
   return d.rader === 'ekvation' ? (ekvationDom(d, svar).klar ? 'ratt' : 'fel') : rattaUtrakning(d, rader);
 }
 
+// PROBLEMLÖSNINGEN: det sparade svaret i bladens form, rättat av bladens rättning. 'tom' när inget är ifyllt.
+function probInmatning(svar){
+  svar = svar && typeof svar === 'object' && !Array.isArray(svar) ? svar : {};
+  var t = function(x){ return x == null ? '' : radText(x); };
+  return {
+    rader: raderAv(svar.rader),
+    delrader: (Array.isArray(svar.delar) ? svar.delar : []).map(function(r){
+      r = Array.isArray(r) ? r : [];
+      return { namn: String(r[0] == null ? '' : r[0]).trim(), uttryck: t(r[1]), berakning: r[2] == null ? null : t(r[2]), varde: t(r[3]), svar: t(r[4]) };
+    }),
+    svar: t(svar.svar),
+    foljd: svar.foljd == null ? undefined : t(svar.foljd)
+  };
+}
+function rattaProb(d, svar){
+  var B = d.prob.form === 'ekvation' ? window.ProbBlad : window.ProbBlad2;
+  if(!B || !B.ratta) return svar ? 'fel' : 'tom';
+  var r = B.ratta(d.prob, probInmatning(svar));
+  if(!r) return 'tom';
+  return (r.res || r).status === 'ratt' ? 'ratt' : 'fel';
+}
+
 // En dels status: 'ratt', 'fel' eller 'tom' (inte besvarad).
 function rattaDel(d, svar){
+  if(d.prob) return rattaProb(d, svar);
   if(d.typ === 'faktortrad') return window.Faktortrad ? window.Faktortrad.ratta(d.tal, svar) : 'tom';
   if(d.rader) return rattaRader(d, svar);
   if(d.ord) return rattaOrd(d, svar);
@@ -775,7 +807,7 @@ function formBesked(d, svar){
     var g = gradeForenkla(d, svar);
     return g.status === 'form' && g.besked ? g.besked : null;
   }
-  if(!d || !d.form || !FORMER[d.form] || d.luckor || d.ordning || d.valfriOrdning || d.markera || d.ord || rattaDel(d, svar) !== 'fel') return null;
+  if(!d || d.prob || !d.form || !FORMER[d.form] || d.luckor || d.ordning || d.valfriOrdning || d.markera || d.ord || rattaDel(d, svar) !== 'fel') return null;
   if(d.form === 'potens'){ var p = lasSvar(utanSvarEnhet(d, svar), d.brak, true); if(p && p.form === 'potens') return null; }
   var utan = {}; for(var k in d) utan[k] = d[k]; utan._potens = potLas(d); utan.form = null;
   // PROCENT I RUTAN (2026-12-14): 28/100 läses som ett bråk; 0,56 har inga procentdecimaler att pröva; 56 utan
@@ -941,7 +973,7 @@ function tidText(ts){
 window.Repprov = {
   registrera: registrera, hamta: hamta, kortTitel: kortTitel, alla: function(){ return Object.keys(PROV).map(hamta); },
   moment: moment, momentAv: momentAv, delMoment: delMoment, lasProcent: lasProcent, momentRubrik: momentRubrik, maxPoang: maxPoang, uppgiftPoang: uppgiftPoang, nod: nod, momentNamn: momentNamn,
-  lasTal: lasTal, lasPotens: lasPotens, rattaDel: rattaDel, lovAv: lovAv, uppgiftLov: uppgiftLov, antalRutor: antalRutor, harMellanled: harMellanled, harMetodled: harMetodled, lasSlut: lasSlut, formBesked: formBesked, FORMER: FORMER, FORMBESKED: FORMBESKED, storeFor: storeFor, brakText: brakText, harOverslag: harOverslag, raderAv: raderAv, ekvationDom: ekvationDom, ratta: ratta, farg: farg, tranaMer: tranaMer,
+  lasTal: lasTal, lasPotens: lasPotens, rattaDel: rattaDel, lovAv: lovAv, uppgiftLov: uppgiftLov, antalRutor: antalRutor, harMellanled: harMellanled, harMetodled: harMetodled, lasSlut: lasSlut, formBesked: formBesked, FORMER: FORMER, FORMBESKED: FORMBESKED, storeFor: storeFor, brakText: brakText, harOverslag: harOverslag, raderAv: raderAv, ekvationDom: ekvationDom, probInmatning: probInmatning, ratta: ratta, farg: farg, tranaMer: tranaMer,
   las: las, spara: spara, status: status, starta: starta, sparaSvar: sparaSvar, avsluta: avsluta, tidText: tidText, tidKort: tidKort, namn: namn,
   nyckel: nyckel
 };

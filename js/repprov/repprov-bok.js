@@ -112,7 +112,8 @@ function bokdata(){
     }
     // Flera faktorträd står ett per block, så att bokskalet kan vända sida mellan dem (ett träd är högt)
     // Raderna (algebran, 2026-12-11) står också en del per block: varje radruta är hög och kan växa
-    var trad = u.delar.filter(function(d){ return d.typ === 'faktortrad'; }).length > 1 || (u.delar.length > 1 && u.delar.some(function(d){ return d.rader; }));
+    // Problemlösningens blad (2026-12-15) likaså: ett problem per block
+    var trad = u.delar.filter(function(d){ return d.typ === 'faktortrad'; }).length > 1 || (u.delar.length > 1 && u.delar.some(function(d){ return d.rader || d.prob; }));
     var alla = u.delar.map(function(d, i){ return i; });
     (trad ? alla.map(function(i){ return [i]; }) : [alla]).forEach(function(g, j){
       var id = 'rp-u' + u.nr + (j ? '-' + j : '');
@@ -428,6 +429,7 @@ function delElInre(d, rutor){
       d.fraga && mt(h('span', { class: 'rp-fraga', text: mattext(d.fraga) })), t.el);
   }
   if(d.rader) return raderDel(d, rutor, bokstav);
+  if(d.prob) return probDel(d, rutor, bokstav);
   var etikett = (d.bokstav ? d.bokstav + ') ' : d.fraga && d.fraga.length < 12 ? d.fraga + ' ' : '') + 'svar';
   // MARKERA (Joachim 2026-12-11): bladens "välj ur ruta" (k1 d4 v2): valrutans knappar, ett tryck markerar talet och
   // ett tryck till tar bort markeringen (valrutan med flera rätta, .valruta-btn.is-vald). Svaret: de markerade talen.
@@ -494,9 +496,11 @@ function delElInre(d, rutor){
 function radSida(sida){ return window.EkvKedja ? EkvKedja.las(sida, { ra: true }) : ''; }
 function fyllSida(sida, text, vars){
   var K = window.EkvKedja, delar = String(text || '').split(/\[([^\[\]|]*)\|([^\[\]|]*)\]/), sista = null;
+  // rutans namn för skärmläsaren står kvar (problemlösningens rutor: "värdet", "svar med enhet" …)
+  var forra = sida.querySelector('.seg-text'), etikett = (forra && forra.getAttribute('aria-label')) || TEXT.rad.etikett;
   sida.replaceChildren();
   for(var i = 0; i < delar.length; i += 3){
-    var t = K.textSeg({ vars: vars, etikett: TEXT.rad.etikett }); t.value = delar[i].trim(); K.autoStorlek(t); sida.appendChild(t); sista = t;
+    var t = K.textSeg({ vars: vars, etikett: etikett }); t.value = delar[i].trim(); K.autoStorlek(t); sida.appendChild(t); sista = t;
     if(i + 2 < delar.length){
       var b = K.brakSeg({ vars: vars }); b._tIn.value = delar[i + 1]; b._nIn.value = delar[i + 2];
       K.autoStorlek(b._tIn); K.autoStorlek(b._nIn); sida.appendChild(b);
@@ -556,6 +560,77 @@ function raderDel(d, rutor, bokstav){
     // enheten ("Elsa: … år") står till höger om raderna, vid den sista
     h('div', { class: 'rp-rader' }, h('div', { class: 'rp-rader-rad' }, grid, d.enhet && h('span', { class: 'rp-enhet', text: d.enhet })),
       besked, h('div', { class: 'rp-rader-fot' }, knapp)));
+}
+
+/* PROBLEMLÖSNINGEN (order Joachim 2026-12-15, "Problemlösningen i Terminsprovet ska använda problemlösningsmotorn"):
+   problemet ritas med motorns eget blad, ingen kopia och ingen ny komponent. Följa instruktion (form 'ekvation'):
+   ProbBlad.renderUppgift — Ekvation, Balansmetoden, Svar. Övriga (form 'femsteg'): ProbBlad2.renderUppgift —
+   Delarna och Sätt in värdet bredvid varandra (EN rad att börja i, "+ Ny rad"), Ekvation, Balansmetoden, Svar, och
+   figuren där bladet har figur. Bladet ritar bara formen (utanFraga: uppgiftens text står i boken), med en balansrad
+   från början (startRader: 1) och arbetsytans beräkningsruta (arbetsyta). Ingen Kontrollera-knapp: svaret sparas som
+   data (Repprov, prob) och rättas vid Avsluta och rätta av kärnan med bladens rättning. Efter avslut markerar bladens
+   egen kontroll (kontrolleraUppgift, utan loggning: provet loggar själv) det första felet, som på bladet. */
+function probDel(d, rutor, bokstav){
+  var u = d.prob, B = u.form === 'ekvation' ? window.ProbBlad : window.ProbBlad2;
+  var kort = h('div', { class: 'prob-kort arbetsyta rp-prob' }), s = null, lasa = false;   // arbetsyta: uppgiftssidans mått
+  if(!B || !window.EkvKedja) return h('div', { class: 'rp-del rp-del-prob', 'data-nyckel': d.nyckel }, bokstav);
+  var vars = u.variabel || 'x';
+  var opt = { utanFraga: true, startRader: 1, arbetsyta: true };
+  var radDa = function(r){ return [radSida(r.vlSida), radSida(r.hlSida)]; };
+  var varde = function(){
+    var v = { rader: [s.ekvRad].concat(s.kedja).map(radDa) };
+    if(s.form === 'ekvation') v.svar = radSida(s.svarIn);
+    else {
+      v.delar = s.delRader.map(function(dr){
+        return [dr.namn.value, radSida(dr.uttryckYta), dr.berakningYta && !dr.berakningYta.hidden ? radSida(dr.berakningYta) : null,
+          radSida(dr.vardeYta), dr.svarYta ? radSida(dr.svarYta) : ''];
+      });
+      v.svar = s.svarYta ? radSida(s.svarYta) : '';
+      if(s.foljdYta) v.foljd = radSida(s.foljdYta);
+    }
+    var fylld = function(x){ return Array.isArray(x) ? x.some(fylld) : x != null && String(x).trim() !== ''; };
+    return [v.rader, v.delar, v.svar, v.foljd].some(fylld) ? v : '';
+  };
+  var laas = function(pa){
+    lasa = pa;
+    [].forEach.call(kort.querySelectorAll('input'), function(i){ i.disabled = pa; });
+    [].forEach.call(kort.querySelectorAll('.prob-nydel, .prob-knapprad'), function(k){ k.hidden = pa; });
+  };
+  var knapp = function(sel){ var k = kort.querySelector(sel); if(k) k.click(); };
+  // bladet ritas om från början och fylls med det sparade svaret (raderna läggs till med bladets egna knappar)
+  var rita = function(v){
+    kort.replaceChildren();
+    s = B.renderUppgift(kort, u, 0, opt);
+    v = v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+    var rader = Array.isArray(v.rader) ? v.rader : [];
+    while(s.kedja.length < rader.length - 1) knapp('.prob-knapprad button');
+    [s.ekvRad].concat(s.kedja).forEach(function(r, i){ var x = rader[i] || ['', '']; fyllSida(r.vlSida, x[0], vars); fyllSida(r.hlSida, x[1], vars); });
+    if(s.form === 'ekvation') fyllSida(s.svarIn, v.svar, '');
+    else {
+      var delar = Array.isArray(v.delar) ? v.delar : [];
+      while(s.delRader.length < delar.length) knapp('.prob-nydel');
+      s.delRader.forEach(function(dr, i){
+        var x = delar[i] || [];
+        dr.namn.value = x[0] || ''; dr.namn.dispatchEvent(new Event('input'));
+        fyllSida(dr.uttryckYta, x[1], vars); dr.uttryckYta.dispatchEvent(new Event('input'));
+        if(dr.berakningYta) fyllSida(dr.berakningYta, x[2], '');
+        fyllSida(dr.vardeYta, x[3], '');
+        if(dr.svarYta) fyllSida(dr.svarYta, x[4], '');
+      });
+      if(s.svarYta) fyllSida(s.svarYta, v.svar, '');
+      if(s.foljdYta) fyllSida(s.foljdYta, v.foljd, '');
+    }
+    var a = document.activeElement; if(a && kort.contains(a) && a.blur) a.blur();
+    laas(lasa);
+  };
+  rita(null);
+  kort.addEventListener('input', function(){ if(s) Repprov.sparaSvar(def.id, d.nyckel, varde()); });
+  rutor.push({ del: d, prob: {
+    satt: function(v){ rita(v); },
+    lasa: laas,
+    // efter avslut: bladets egen markering och besked, ingen loggning
+    visa: function(pa){ if(pa) B.kontrolleraUppgift(s, { utanLogg: true }); } } });
+  return h('div', { class: 'rp-del rp-del-prob', 'data-nyckel': d.nyckel }, bokstav, kort);
 }
 
 /* FIGUREN (algebran, 2026-12-11): innehållsfilens "(Figur: en triangel med sidorna …)" ritas med plattformens
@@ -695,6 +770,7 @@ function ritaRutor(){
         r.rader.lasa(false); r.rader.satt(v); r.rader.lasa(!oppen);
         r.rader.visa(!oppen && st.senaste && r.del.rader === 'ekvation' ? Repprov.ekvationDom(r.del, v) : null);
       }
+      else if(r.prob){ r.prob.lasa(false); r.prob.satt(v); r.prob.lasa(!oppen); r.prob.visa(!oppen && !!st.senaste); }
       else if(r.markera){ r.markera.satt(v); r.markera.lasa(!oppen); }
       else { r.trad.satt(v || null); r.trad.lasa(!oppen); }
     });
@@ -838,13 +914,15 @@ function byggRam(){
       if(efter && efter.classList.contains('ak8-exprtxt')) fokusera(efter);
     }, true);
     AK8_UI.bindKeypad(app, { byggare: function(k, akt){
-      if(akt && akt.closest && akt.closest('.rp-rader') && window.EkvKedja) return EkvKedja.byggare(k, akt) || k === 'frac';
+      // Problemlösningens blad (2026-12-15): samma rutor (EkvKedja), samma byggare
+      if(akt && akt.closest && (akt.closest('.rp-rader') || akt.closest('.rp-prob')) && window.EkvKedja) return EkvKedja.byggare(k, akt) || k === 'frac';
       if(k === 'pot' && def.potenser) return potensKnapp(akt);
       return false;
     } });
     kp.classList.add('keypad-hidden');        // syns först när en ruta har fokus (som i provbyggaren)
     var uppdatera = function(){
-      var af = document.activeElement, skrivbar = !!(af && af.tagName === 'INPUT' && app.contains(af) && !af.disabled);
+      // namnrutan i problemlösningens Delarna (data-nokeypad) skrivs med tangentbordet, som på bladet
+      var af = document.activeElement, skrivbar = !!(af && af.tagName === 'INPUT' && app.contains(af) && !af.disabled && !af.hasAttribute('data-nokeypad'));
       kp.classList.toggle('keypad-hidden', !skrivbar);
       var upp = document.querySelector('.scen > .uppslag');
       if(skrivbar && upp){

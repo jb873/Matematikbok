@@ -198,7 +198,10 @@ function harEnhet(text, enhet){
   var former = ENHETSORD[enhet] || [String(enhet).toLowerCase()];
   return former.some(function(e){
     var ee = String(e).toLowerCase();
-    return new RegExp('(^|[^a-zåäö0-9])' + ee.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-zåäö0-9]|$)').test(s + ' ');
+    // Ett tecken som enhet (°) får stå direkt efter talet: "70°" (Joachim 2026-12-16, order "Problemlösningen i
+    // Terminsprovet"). Ett enhetsord (kr, cm) står som förut fritt från tal och bokstäver.
+    var fore = /^[a-zåäö]/.test(ee) ? '(^|[^a-zåäö0-9])' : '(^|[^a-zåäö])';
+    return new RegExp(fore + ee.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-zåäö0-9]|$)').test(s + ' ');
   });
 }
 function provaSvarsfalt(text, varde, enhet, opts){

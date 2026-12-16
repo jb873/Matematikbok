@@ -279,6 +279,28 @@ button.ft-nod:disabled { cursor: default; }
   border-radius: 6px; background: transparent; color: var(--dampad); }
 .rp-ny-rad:hover { background: rgba(154, 114, 40, .08); }
 .rp-ny-rad[hidden] { display: none; }
+/* PROBLEMLÖSNINGEN (order Joachim 2026-12-15): problemlösningsmotorns blad (.prob-kort, prob-blad.css) i boken. Bladets
+   rutor heter .sida, som bokskalets sidor (bok.css: sidans bredd, höjd och bakgrund); här nollställs bara det, så att
+   rutorna ser ut och mäts som på bladet. */
+.rp-prob .sida { position: static; flex-direction: row; width: auto; height: auto; font-size: inherit; line-height: 1.2;
+  font-weight: inherit; }
+.rp-del-prob { display: block; }
+/* Bladet är bredare än bokens sida (prob-blad.css: kolumnerna minst 260 + 200 px, rutorna växer med texten). I boken
+   delar kolumnerna sidans bredd och en lång rad rullar i sin ruta i stället för att gå ut över sidans kant. */
+.rp-prob { max-width: 100%; padding: 0; }
+.rp-prob .prob-uppg { padding: 4px 0 6px; }
+.rp-prob .prob-rutnat { grid-template-columns: minmax(0, max-content) auto minmax(0, max-content); }
+.rp-prob .prob-tvakol { grid-template-columns: minmax(0, max-content) minmax(0, 1fr); column-gap: 14px; }
+.rp-prob .eq-grid { max-width: 100%; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto; }
+.rp-prob .eq-vl, .rp-prob .eq-hl, .rp-prob .prob-tvakol > div, .rp-prob .prob-rutnat > * { min-width: 0; max-width: 100%; }
+.rp-prob .sida { min-width: 0; max-width: 100%; overflow: hidden; }
+.rp-prob .seg-text { min-width: 1.5ch; max-width: 100%; field-sizing: content; }
+/* rutans text växer med innehållet (field-sizing, som radernas rutor ovan); en ensam textruta fyller rutan, så att ett
+   klick var som helst i den hamnar i texten */
+.rp-prob .sida > .seg-text:only-child { flex: 1 1 auto; }
+.rp-prob .prob-namn { field-sizing: content; min-width: 5ch; max-width: 100%; }
+.rp-prob input:disabled { color: var(--black); -webkit-text-fill-color: var(--black); opacity: 1; }
+
 /* Uppgiftens text (ett lästal, figurens text) och figuren (SvgAlgebraFigur, bladens stil ur ak7-k1blad-kanon.css, som terminsprovets sida laddar) */
 .rp-text { margin: 0 0 .6em; max-width: 34em; }
 .rp-figur { margin: .1em 0 .6em; }

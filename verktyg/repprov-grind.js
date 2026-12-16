@@ -45,6 +45,10 @@
      LOGGNINGEN  avslut loggar ett försök per besvarad uppgift på lövet, utan lövfält (färgar inte trädet)
      KORTET      kapitelsidan som listar provet pekar på en sida som finns, med provets innehållsfil
      VERSIONSMÄRKNINGEN  provsidans script- och css-länkar bär ?v=<filens md5-märke> (verktyg/versionsmarkera.js)
+     PROBLEMLÖSNINGEN (order Joachim 2026-12-15): en prob-del är problemlösningsmotorns modell. ProbModell.granska utan
+                 fel, modellens värden = facit, formen ekvation bara för Följa instruktion; facits lösning i den sparade
+                 formen rättas som rätt, fel svar, fel ekvation, fel sista rad och svar utan enhet som fel, en lösning
+                 med en annan del som x som rätt, och ett tomt svar som obesvarat (kärnans rattaDel, bladens rättning)
      PROVSTUBBEN innehall/prov.js bredvid provsidan laddas av bok.js utan märke (bok.js ändras inte). Därför är filen
                  bara stubben Bok.niva('prov', RepprovBok.bokdata()) (och en kommentar): innehållet står i märkta filer
 
@@ -59,7 +63,8 @@
                                          --sabba besked    decimalformens besked tas bort ur FORMBESKED (FORMBESKEDEN)
                                          --sabba avrundning ≈ blir fritt i procentdelarna (allt före sista ≈ faller
                                                            bort): en fel avrundning före svaret godtas
-   KÖR:  node verktyg/repprov-grind.js [--sabba primtal|facit|lov|lucka|ordning|overslag|metodled|potens|besked]
+                                         --sabba prob      problemens villkor ändras (högerledet + 1): facit blir fel
+   KÖR:  node verktyg/repprov-grind.js [--sabba primtal|facit|lov|lucka|ordning|overslag|metodled|potens|besked|avrundning|prob]
    Exit 1 vid brott. Ingen nätväg, ingen fil ändras. */
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -77,6 +82,9 @@ const las = f => require(path.join(ROT, f));
   'js/motor/alg-brak.js', 'js/motor/ekvationer-balans/ekv-parser.js', 'js/motor/ekvationer-balans/ekv-rattare.js',
   // ÅK 8 ALGEBRA (2026-12-13): åttans mellanledsrättare från k2 d3 (parentesled, parentesraden)
   'js/motor/mellanled-rattare.js',
+  // PROBLEMLÖSNINGEN (2026-12-15): problemlösningsmotorn, som provsidan laddar den (bladen monterar inget utan sida)
+  'js/motor/problemlosning/prob-modell.js', 'js/motor/problemlosning/prob-rattare.js', 'js/motor/problemlosning/prob-blad.js',
+  'js/motor/problemlosning/prob-blad2.js',
   // STICKFIGUREN (A1, 2026-12-11): mönsterfamiljerna, som provsidan ritar dem
   'js/motor/figur/svg-monster.js'].forEach(las);
 // bladens kärna är globala funktioner (ett klassiskt script): körs i det globala rummet, som på sidan
@@ -93,6 +101,7 @@ const prov = R.alla();
 if (sabba === 'primtal') { const d = prov.flatMap(p => p.uppgifter.flatMap(u => u.delar)).find(d => d.typ === 'faktortrad'); if (d) d.tal = 17; }
 if (sabba === 'lucka') { const d = prov.flatMap(p => p.uppgifter.flatMap(u => u.delar)).find(d => d.luckor); if (d) d.luckor = d.luckor.map(x => x * 10); }
 if (sabba === 'metodled') prov.forEach(p => p.uppgifter.forEach(u => u.delar.forEach(d => { delete d.metodled; })));
+if (sabba === 'prob') prov.forEach(p => p.uppgifter.forEach(u => u.delar.forEach(d => { if (d.prob) d.prob.villkor = d.prob.villkor.map(v => v + ' + 1'); })));
 if (sabba === 'overslag') prov.forEach(p => p.uppgifter.forEach(u => u.delar.forEach(d => { delete d.overslag; })));
 if (sabba === 'ordning') { const d = prov.flatMap(p => p.uppgifter.flatMap(u => u.delar)).find(d => d.ordning); if (d) d.ordning = d.ordning.slice().reverse(); }
 if (sabba === 'lov') { prov[0].uppgifter[0].lov = 'finns:inte'; }
@@ -273,6 +282,119 @@ function potensOrdning(s) {
 }
 // Byt tecknet framför den andra termen i ett led (ett teckenfel i ledet utan parentes)
 const plus1Tecken = l => { let n = 0; return l.replace(/ ([+−]) /g, (m, op) => (++n === 2 || (n === 1 && !/ [+−] .* [+−] /.test(l))) ? (op === '+' ? ' − ' : ' + ') : m); };
+// PROBLEMLÖSNINGEN: elevsvar i den sparade formen — facits lösning, felaktiga lösningar, en annan del som x
+function probLosn(d) {
+  const EP = window.EkvParser, M = window.ProbModell, p = d.prob;
+  const jamn = v => Math.abs(v * 1e4 - Math.round(v * 1e4)) < 1e-6;
+  const komma = v => { const r = Math.round(v * 1e6) / 1e6; return String(r).replace('.', ','); };
+  const enhet = p.enhet === 'grader' ? '°' : p.enhet ? ' ' + p.enhet : '';
+  const xk = p.losning.x, nycklar = p.delar.map(x => x.nyckel);
+  // varje del som linjär funktion av x-delen: del = a·X + b
+  const lin = {};
+  nycklar.forEach(k => {
+    if (k === xk) { lin[k] = { a: 1, b: 0 }; return; }
+    const rel = p.relationer.find(r => r.startsWith(k + ' = '));
+    const h = rel.slice(k.length + 3), v0 = M.utvardera(h, { [xk]: 0 }), v1 = M.utvardera(h, { [xk]: 1 });
+    lin[k] = { a: v1 - v0, b: v0 };
+  });
+  const X = p.facit[nycklar.indexOf(xk)];
+  // uttrycken med del k2 som x: X = (x − b2)/a2, del k = a·X + b
+  const uttryckMed = k2 => {
+    const ut = {};
+    nycklar.forEach(k => {
+      if (k === k2) { ut[k] = 'x'; return; }
+      // a/a2 · x + (b − a·b2/a2)
+      const A = lin[k].a / lin[k2].a, B = lin[k].b - lin[k].a * lin[k2].b / lin[k2].a;
+      let s = Math.abs(A - 1) < 1e-9 ? 'x' : Number.isInteger(Math.round(1 / A * 1e9) / 1e9) && A < 1 && A > 0 ? 'x/' + komma(1 / A) : komma(A) + 'x';
+      if (Math.abs(B) > 1e-9) s = B < 0 ? s + ' − ' + komma(-B) : s + ' + ' + komma(B);
+      ut[k] = s;
+    });
+    return ut;
+  };
+  // en kedja: ekvationen, sedan Ax + B = C, Ax + B − B = C − B, Ax = D, Ax/A = D/A, x = lösningen
+  const kedja = (vl, hl) => {
+    const L = EP.parseSida(vl, { variabel: 'x' }), H = EP.parseSida(hl, { variabel: 'x' });
+    let A = L.a - H.a, B = L.b, C = H.b;   // Ax + B = C
+    const rader = [[vl, hl]]; let ax = (Math.abs(A - 1) < 1e-9 ? '' : komma(A)) + 'x';
+    const lagg = (a, b) => { const f = rader[rader.length - 1]; if ((f[0] + '=' + f[1]).replace(/\s/g, '') !== (a + '=' + b).replace(/\s/g, '')) rader.push([a, b]); };
+    // bråk i ekvationen (x/3 + x = 84): båda leden multipliceras först med nämnaren, som eleven gör
+    if (!jamn(A)) {
+      const m = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12].find(m2 => jamn(A * m2) && jamn(B * m2) && jamn(C * m2));
+      A *= m; B *= m; C *= m;
+      ax = komma(A) + 'x';
+      lagg(komma(A) + 'x' + (Math.abs(B) > 1e-9 ? (B < 0 ? ' − ' + komma(-B) : ' + ' + komma(B)) : ''), komma(C));
+    }
+    if (Math.abs(B) > 1e-9) {
+      lagg(ax + (B < 0 ? ' − ' + komma(-B) : ' + ' + komma(B)), komma(C));
+      lagg(ax + (B < 0 ? ' − ' + komma(-B) + ' + ' + komma(-B) : ' + ' + komma(B) + ' − ' + komma(B)), komma(C) + (B < 0 ? ' + ' + komma(-B) : ' − ' + komma(B)));
+    }
+    lagg(ax, komma(C - B));
+    if (Math.abs(A - 1) > 1e-9) lagg(ax + '/' + komma(A), komma(C - B) + '/' + komma(A));
+    lagg('x', komma((C - B) / A));
+    return rader;
+  };
+  // villkoret med elevens uttryck: ekvationens vänster- och högerled i x
+  const ekvation = ut => {
+    const v = p.villkor[0].split('=');
+    const satt = s => nycklar.reduce((t, k) => t.replace(new RegExp(k + '(?![0-9])', 'g'), '(' + ut[k] + ')'), s).trim();
+    return [satt(v[0]), satt(v[1])];
+  };
+  const insatt = (uttr, x) => uttr.replace(/(\d)x/g, '$1 · ' + komma(x)).replace(/x/g, komma(x));
+  const ARUTTRYCK = t => { const s = String(t || '').replace(/\s+/g, ''); return !!s && !(/^[a-zåäö]$/i.test(s) || /^[−-]?\d+([.,]\d+)?$/.test(s)); };
+  const svarFor = (ut, rader, x, andra) => {
+    if (p.form === 'ekvation') return { rader, svar: komma(p.facit[0]) + enhet };
+    const v = nycklar.map((k, i) => p.facit[i] + (andra && andra[k] || 0));
+    return {
+      delar: nycklar.map((k, i) => [p.delar[i].namn, ut[k], ARUTTRYCK(ut[k]) ? insatt(ut[k], x) : null, komma(v[i]), komma(v[i]) + enhet]),
+      rader,
+      svar: p.delar.map((x2, i) => x2.namn + ' ' + komma(v[i]) + enhet).join(', ')
+    };
+  };
+  const facitUt = uttryckMed(xk);
+  const facit = svarFor(facitUt, p.losning.led.map(r => r.slice()), X);
+  // FEL: fel svar (en dels värde +1), fel ekvation (högerledet +1), en rad som inte följer
+  const fel = [];
+  fel.push(['fel svar', p.form === 'ekvation' ? { rader: facit.rader, svar: komma(p.facit[0] + 1) + enhet } : svarFor(facitUt, facit.rader, X, { [nycklar[nycklar.length - 1]]: 1 })]);
+  const felEkv = p.losning.led.map(r => r.slice()); felEkv[0][1] = felEkv[0][1] + ' + 1';
+  fel.push(['fel ekvation', Object.assign({}, facit, { rader: felEkv })]);
+  const felRad = p.losning.led.map(r => r.slice()); felRad[felRad.length - 1][1] = komma(X + 1);
+  fel.push(['fel sista rad', Object.assign({}, facit, { rader: felRad })]);
+  if (p.form !== 'ekvation' && p.enhet) fel.push(['svar utan enhet', Object.assign({}, facit, p.typ === 'delar'
+    ? { svar: p.delar.map((x2, i) => x2.namn + ' ' + komma(p.facit[i])).join(', ') }
+    : { delar: facit.delar.map(r => r.slice(0, 4).concat([r[3]])) })]);
+  // ANNAT X: en annan del som x, med sin egen ekvation och kedja
+  let annat = null;
+  // en del där alla koefficienter går jämnt ut i decimaler (x/3 ger 0,333…, som eleven inte skriver)
+  for (const k2 of nycklar) {
+    if (k2 === xk) continue;
+    const del = v => jamn(v) || (v > 0 && v < 1 && jamn(1 / v));   // 0,375x eller x/3
+    if (!nycklar.every(k => del(lin[k].a / lin[k2].a) && jamn(lin[k].b - lin[k].a * lin[k2].b / lin[k2].a))) continue;
+    const ut = uttryckMed(k2), e = ekvation(ut), x2 = p.facit[nycklar.indexOf(k2)];
+    annat = { x: p.delar[nycklar.indexOf(k2)].namn, svar: svarFor(ut, kedja(e[0], e[1]), x2) };
+    break;
+  }
+  return { facit, fel, annat };
+}
+let probKoll = 0, probAnnatX = 0;
+function probDel(p, u, d, var_) {
+  const M = window.ProbModell, pr = d.prob;
+  probKoll++;
+  const g = M.granska(pr);
+  if (g && g.length) { fel(`${var_}: PROBLEM – modellen: ${g.join('; ')}`); return; }
+  const v = M.varden(pr, M.grenarAv(pr)[0]);
+  if (v.fel || pr.delar.some((x, i) => Math.abs(v.varden[x.nyckel] - pr.facit[i]) > 1e-9)) fel(`${var_}: PROBLEM – modellens värden ${JSON.stringify(v.varden || v.fel)} är inte facit ${pr.facit}`);
+  if ((pr.form === 'ekvation') !== (pr.typ === 'instruktion')) fel(`${var_}: PROBLEM – formen ${pr.form} för typen ${pr.typ}`);
+  if (pr.form === 'ekvation' && pr.delar.length !== 1) fel(`${var_}: PROBLEM – ekvationsformen med ${pr.delar.length} delar`);
+  const L = probLosn(d), r = s => R.rattaDel(d, s);
+  if (r(L.facit) !== 'ratt') fel(`${var_}: PROBLEM – facits lösning rättas inte som rätt: ${JSON.stringify(L.facit)}`);
+  for (const [vad, s] of L.fel) if (r(s) !== 'fel') fel(`${var_}: PROBLEM – ${vad} godtas: ${JSON.stringify(s)}`);
+  if (pr.delar.length > 1) {
+    if (!L.annat) fel(`${var_}: PROBLEM – ingen annan del att välja som x`);
+    else { probAnnatX++; if (r(L.annat.svar) !== 'ratt') fel(`${var_}: PROBLEM – ${L.annat.x} som x rättas inte som rätt: ${JSON.stringify(L.annat.svar)}`); }
+  }
+  if (r('') !== 'tom' || r({ rader: [['', '']], svar: '' }) !== 'tom') fel(`${var_}: PROBLEM – ett tomt svar är inte obesvarat`);
+}
+
 function algebraDel(p, u, d, var_) {
   const r = (s) => R.rattaDel(d, s);
   if (r('') !== 'tom' || r(undefined) !== 'tom') fel(`${var_}: ALGEBRA – ett tomt svar är inte obesvarat`);
@@ -411,6 +533,7 @@ for (const p of prov) {
         else if (p.moment) { const mu = u.moment ? p.moment.find(m => m.namn === u.moment) : p.moment.find(m => m.lov.includes(u.lov)), md = mu && mu.lov.includes(d.lov) ? mu : p.moment.find(m => m.lov.includes(d.lov));
           if (!md || mu !== md) fel(`${var_}: DELENS LÖV – ${d.lov} står inte i uppgiftens moment`); }
       }
+      if (d.prob) { probDel(p, u, d, var_); continue; }
       if (d.uttryck || d.forenkla || d.rader) { algebraDel(p, u, d, var_); continue; }
       if (d.ord || d.valfriOrdning || d.markera) { v2Del(p, u, d, var_); continue; }
       if (d.luckor || d.ordning) {
@@ -821,7 +944,7 @@ for (const p of prov) {
   localStorage.removeItem(R.nyckel(p.id));
   R.starta(p.id, 1000);
   const forsta = p.uppgifter[0], d0 = forsta.delar[0];
-  R.sparaSvar(p.id, d0.nyckel, d0.typ === 'faktortrad' ? rattTrad(d0.tal) : (d0.luckor || d0.ordning) ? ['999999'] : '999999');
+  R.sparaSvar(p.id, d0.nyckel, d0.typ === 'faktortrad' ? rattTrad(d0.tal) : (d0.luckor || d0.ordning) ? ['999999'] : d0.prob ? { rader: [['x', '999999']], svar: '999999' } : '999999');
   const f = R.avsluta(p.id, 2000);
   if (poster.length !== (R.nod(p, forsta.lov) && R.nod(p, forsta.lov).niva === 'lovnod' ? 1 : 0)) fel(`${p.id}: LOGGNINGEN – ${poster.length} försök loggade för en besvarad uppgift`);
   if (poster.some(x => x.lov)) fel(`${p.id}: LOGGNINGEN – försöket fick ett lövfält (färgar metodträningens träd)`);
@@ -930,7 +1053,8 @@ brott.forEach(b => console.log('  ✗ ' + b));
 radkravSkillnad.forEach(x => console.log('  info radkravet ur facit: ' + x));
 valfrittMotRubrik.forEach(x => console.log('  info "Skriv mellanleden" men facit "mellanled valfritt": ' + x));
 if (!procentDelar || !avrundningsKoll) fel(`PROCENT – inga procentdelar (${procentDelar}) eller inga avrundningar efter ≈ (${avrundningsKoll}) prövades i provens data`);
+if (!probKoll || !probAnnatX) fel(`PROBLEMLÖSNINGEN – inga problem (${probKoll}) eller inga lösningar med en annan del som x (${probAnnatX}) prövades i provens data`);
 if (!kedjaUtanTecken || !ensamAvrundad || !procentenhetKoll) fel(`PROCENT – inga kedjor utan procenttecken (${kedjaUtanTecken}), ensamma avrundade svar med metodled (${ensamAvrundad}) eller procentenheter (${procentenhetKoll}) prövades i provens data`);
-const rad = `${prov.filter(p => !/^grind-/.test(p.id)).length} prov, ${antalDelar} deluppgifter (${faktaKoll} räknade mot frågan, ${procentDelar} procentdelar, ${avrundningsKoll} avrundningar efter ≈, ${kedjaUtanTecken} kedjor utan procenttecken, ${ensamAvrundad} ensamma avrundade svar, ${procentenhetKoll} procentenheter), ${kort} kort, ${samlingsrader} rader på samlingssidan, ${stickfigurer} stickfigurer`;
+const rad = `${prov.filter(p => !/^grind-/.test(p.id)).length} prov, ${antalDelar} deluppgifter (${faktaKoll} räknade mot frågan, ${procentDelar} procentdelar, ${avrundningsKoll} avrundningar efter ≈, ${kedjaUtanTecken} kedjor utan procenttecken, ${ensamAvrundad} ensamma avrundade svar, ${procentenhetKoll} procentenheter, ${probKoll} problem, ${probAnnatX} med en annan del som x), ${kort} kort, ${samlingsrader} rader på samlingssidan, ${stickfigurer} stickfigurer`;
 if (brott.length) { console.log(`✗ REPPROV-GRIND RÖD (${brott.length}) · ${rad}`); process.exit(1); }
 console.log(`✓ REPPROV-GRIND GRÖN · ${rad}`);

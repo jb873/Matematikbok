@@ -1,0 +1,191 @@
+  ✗ ak7-tp-alg-5-a 1: PROBLEM – modellens värden {"A":8.166666667} är inte facit 8
+  ✗ ak7-tp-alg-5-a 1: PROBLEM – facits lösning rättas inte som rätt: {"rader":[["6x + 11","59"],["6x + 11 − 11","59 − 11"],["6x","48"],["6x/6","48/6"],["x","8"]],"svar":"8"}
+  ✗ ak7-tp-alg-5-a 2: PROBLEM – modellens värden {"A":60} är inte facit 55
+  ✗ ak7-tp-alg-5-a 2: PROBLEM – facits lösning rättas inte som rätt: {"rader":[["x/5 − 4","7"],["x/5 − 4 + 4","7 + 4"],["x/5","11"],["x/5 · 5","11 · 5"],["x","55"]],"svar":"55"}
+  ✗ ak7-tp-alg-5-a 3: PROBLEM – modellens värden {"A":28.333333333,"B":29.333333333,"C":30.333333333} är inte facit 28,29,30
+  ✗ ak7-tp-alg-5-a 3: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Minsta talet","x",null,"28","28"],["Mittersta talet","x + 1","28 + 1","29","29"],["Största talet","x + 2","28 + 2","30","30"]],"rader":[["x + x + 1 + x + 2","87"],["3x + 3","87"],["3x + 3 − 3","87 − 3"],["3x","84"],["3x/3","84/3"],["x","28"]],"svar":"Minsta talet 28, Mittersta talet 29, Största talet 30"}
+  ✗ ak7-tp-alg-5-a 3: PROBLEM – Mittersta talet som x rättas inte som rätt: {"delar":[["Minsta talet","x − 1","29 − 1","28","28"],["Mittersta talet","x",null,"29","29"],["Största talet","x + 1","29 + 1","30","30"]],"rader":[["(x − 1) + (x − 1) + 1 + (x − 1) + 2","87 + 1"],["3x","88"],["3x/3","88/3"],["x","29,333333"]],"svar":"Minsta talet 28, Mittersta talet 29, Största talet 30"}
+  ✗ ak7-tp-alg-5-a 4: PROBLEM – modellens värden {"A":19.5,"B":27.5} är inte facit 19,27
+  ✗ ak7-tp-alg-5-a 4: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Elsa","x",null,"19","19 år"],["Hugo","x + 8","19 + 8","27","27 år"]],"rader":[["x + x + 8","46"],["2x + 8","46"],["2x + 8 − 8","46 − 8"],["2x","38"],["2x/2","38/2"],["x","19"]],"svar":"Elsa 19 år, Hugo 27 år"}
+  ✗ ak7-tp-alg-5-a 4: PROBLEM – Hugo som x rättas inte som rätt: {"delar":[["Elsa","x − 8","27 − 8","19","19 år"],["Hugo","x",null,"27","27 år"]],"rader":[["(x − 8) + (x − 8) + 8","46 + 1"],["2x − 8","47"],["2x − 8 + 8","47 + 8"],["2x","55"],["2x/2","55/2"],["x","27,5"]],"svar":"Elsa 19 år, Hugo 27 år"}
+  ✗ ak7-tp-alg-5-a 5: PROBLEM – modellens värden {"A":13.2,"B":52.8} är inte facit 13,52
+  ✗ ak7-tp-alg-5-a 5: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Saga","x",null,"13","13 kr"],["Vincent","4x","4 · 13","52","52 kr"]],"rader":[["x + 4x","65"],["5x","65"],["5x/5","65/5"],["x","13"]],"svar":"Saga 13 kr, Vincent 52 kr"}
+  ✗ ak7-tp-alg-5-a 5: PROBLEM – Vincent som x rättas inte som rätt: {"delar":[["Saga","x/4","52/4","13","13 kr"],["Vincent","x",null,"52","52 kr"]],"rader":[["(x/4) + 4·(x/4)","65 + 1"],["1,25x","66"],["1,25x/1,25","66/1,25"],["x","52,8"]],"svar":"Saga 13 kr, Vincent 52 kr"}
+  ✗ ak7-tp-alg-5-a 6: PROBLEM – modellens värden {"A":11.25,"B":18.25} är inte facit 11,18
+  ✗ ak7-tp-alg-5-a 6: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Kortsidan","x",null,"11","11 cm"],["Långsidan","x + 7","11 + 7","18","18 cm"]],"rader":[["x + x + 7 + x + x + 7","58"],["4x + 14","58"],["4x + 14 − 14","58 − 14"],["4x","44"],["4x/4","44/4"],["x","11"]],"svar":"Kortsidan 11 cm, Långsidan 18 cm"}
+  ✗ ak7-tp-alg-5-a 6: PROBLEM – Långsidan som x rättas inte som rätt: {"delar":[["Kortsidan","x − 7","18 − 7","11","11 cm"],["Långsidan","x",null,"18","18 cm"]],"rader":[["(x − 7) + (x − 7) + 7 + (x − 7) + (x − 7) + 7","58 + 1"],["4x − 14","59"],["4x − 14 + 14","59 + 14"],["4x","73"],["4x/4","73/4"],["x","18,25"]],"svar":"Kortsidan 11 cm, Långsidan 18 cm"}
+  ✗ ak7-tp-alg-5-a 7: PROBLEM – modellens värden {"A":30.166666667,"B":60.333333333,"C":90.5} är inte facit 30,60,90
+  ✗ ak7-tp-alg-5-a 7: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Vinkel A","x",null,"30","30°"],["Vinkel B","2x","2 · 30","60","60°"],["Vinkel C","3x","3 · 30","90","90°"]],"rader":[["x + 2x + 3x","180"],["6x","180"],["6x/6","180/6"],["x","30"]],"svar":"Vinkel A 30°, Vinkel B 60°, Vinkel C 90°"}
+  ✗ ak7-tp-alg-5-a 7: PROBLEM – Vinkel B som x rättas inte som rätt: {"delar":[["Vinkel A","x/2","60/2","30","30°"],["Vinkel B","x",null,"60","60°"],["Vinkel C","1,5x","1,5 · 60","90","90°"]],"rader":[["(x/2) + 2·(x/2) + 3·(x/2)","180 + 1"],["3x","181"],["3x/3","181/3"],["x","60,333333"]],"svar":"Vinkel A 30°, Vinkel B 60°, Vinkel C 90°"}
+  ✗ ak7-tp-alg-5-b 1: PROBLEM – modellens värden {"A":10.142857143} är inte facit 10
+  ✗ ak7-tp-alg-5-b 1: PROBLEM – facits lösning rättas inte som rätt: {"rader":[["7x + 15","85"],["7x + 15 − 15","85 − 15"],["7x","70"],["7x/7","70/7"],["x","10"]],"svar":"10"}
+  ✗ ak7-tp-alg-5-b 2: PROBLEM – modellens värden {"A":72} är inte facit 66
+  ✗ ak7-tp-alg-5-b 2: PROBLEM – facits lösning rättas inte som rätt: {"rader":[["x/6 − 3","8"],["x/6 − 3 + 3","8 + 3"],["x/6","11"],["x/6 · 6","11 · 6"],["x","66"]],"svar":"66"}
+  ✗ ak7-tp-alg-5-b 3: PROBLEM – modellens värden {"A":37.333333333,"B":38.333333333,"C":39.333333333} är inte facit 37,38,39
+  ✗ ak7-tp-alg-5-b 3: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Minsta talet","x",null,"37","37"],["Mittersta talet","x + 1","37 + 1","38","38"],["Största talet","x + 2","37 + 2","39","39"]],"rader":[["x + x + 1 + x + 2","114"],["3x + 3","114"],["3x + 3 − 3","114 − 3"],["3x","111"],["3x/3","111/3"],["x","37"]],"svar":"Minsta talet 37, Mittersta talet 38, Största talet 39"}
+  ✗ ak7-tp-alg-5-b 3: PROBLEM – Mittersta talet som x rättas inte som rätt: {"delar":[["Minsta talet","x − 1","38 − 1","37","37"],["Mittersta talet","x",null,"38","38"],["Största talet","x + 1","38 + 1","39","39"]],"rader":[["(x − 1) + (x − 1) + 1 + (x − 1) + 2","114 + 1"],["3x","115"],["3x/3","115/3"],["x","38,333333"]],"svar":"Minsta talet 37, Mittersta talet 38, Största talet 39"}
+  ✗ ak7-tp-alg-5-b 4: PROBLEM – modellens värden {"A":21.5,"B":31.5} är inte facit 21,31
+  ✗ ak7-tp-alg-5-b 4: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Tilde","x",null,"21","21 år"],["Otto","x + 10","21 + 10","31","31 år"]],"rader":[["x + x + 10","52"],["2x + 10","52"],["2x + 10 − 10","52 − 10"],["2x","42"],["2x/2","42/2"],["x","21"]],"svar":"Tilde 21 år, Otto 31 år"}
+  ✗ ak7-tp-alg-5-b 4: PROBLEM – Otto som x rättas inte som rätt: {"delar":[["Tilde","x − 10","31 − 10","21","21 år"],["Otto","x",null,"31","31 år"]],"rader":[["(x − 10) + (x − 10) + 10","52 + 1"],["2x − 10","53"],["2x − 10 + 10","53 + 10"],["2x","63"],["2x/2","63/2"],["x","31,5"]],"svar":"Tilde 21 år, Otto 31 år"}
+  ✗ ak7-tp-alg-5-b 5: PROBLEM – modellens värden {"A":21.25,"B":63.75} är inte facit 21,63
+  ✗ ak7-tp-alg-5-b 5: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Nils","x",null,"21","21 kr"],["Alva","3x","3 · 21","63","63 kr"]],"rader":[["x + 3x","84"],["4x","84"],["4x/4","84/4"],["x","21"]],"svar":"Nils 21 kr, Alva 63 kr"}
+  ✗ ak7-tp-alg-5-b 5: PROBLEM – Alva som x rättas inte som rätt: {"delar":[["Nils","x/3","63/3","21","21 kr"],["Alva","x",null,"63","63 kr"]],"rader":[["(x/3) + 3·(x/3)","84 + 1"],["4x","255"],["4x/4","255/4"],["x","63,75"]],"svar":"Nils 21 kr, Alva 63 kr"}
+  ✗ ak7-tp-alg-5-b 6: PROBLEM – modellens värden {"A":13.25,"B":24.25} är inte facit 13,24
+  ✗ ak7-tp-alg-5-b 6: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Kortsidan","x",null,"13","13 cm"],["Långsidan","x + 11","13 + 11","24","24 cm"]],"rader":[["x + x + 11 + x + x + 11","74"],["4x + 22","74"],["4x + 22 − 22","74 − 22"],["4x","52"],["4x/4","52/4"],["x","13"]],"svar":"Kortsidan 13 cm, Långsidan 24 cm"}
+  ✗ ak7-tp-alg-5-b 6: PROBLEM – Långsidan som x rättas inte som rätt: {"delar":[["Kortsidan","x − 11","24 − 11","13","13 cm"],["Långsidan","x",null,"24","24 cm"]],"rader":[["(x − 11) + (x − 11) + 11 + (x − 11) + (x − 11) + 11","74 + 1"],["4x − 22","75"],["4x − 22 + 22","75 + 22"],["4x","97"],["4x/4","97/4"],["x","24,25"]],"svar":"Kortsidan 13 cm, Långsidan 24 cm"}
+  ✗ ak7-tp-alg-5-b 7: PROBLEM – modellens värden {"A":15.083333333,"B":45.25,"C":120.666666667} är inte facit 15,45,120
+  ✗ ak7-tp-alg-5-b 7: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Vinkel A","x",null,"15","15°"],["Vinkel B","3x","3 · 15","45","45°"],["Vinkel C","8x","8 · 15","120","120°"]],"rader":[["x + 3x + 8x","180"],["12x","180"],["12x/12","180/12"],["x","15"]],"svar":"Vinkel A 15°, Vinkel B 45°, Vinkel C 120°"}
+  ✗ ak7-tp-alg-5-b 7: PROBLEM – Vinkel C som x rättas inte som rätt: {"delar":[["Vinkel A","x/8","120/8","15","15°"],["Vinkel B","0,375x","0,375 · 120","45","45°"],["Vinkel C","x",null,"120","120°"]],"rader":[["(x/8) + 3·(x/8) + 8·(x/8)","180 + 1"],["1,5x","181"],["1,5x/1,5","181/1,5"],["x","120,666667"]],"svar":"Vinkel A 15°, Vinkel B 45°, Vinkel C 120°"}
+  ✗ ak8-tp-alg-10-a 1a: PROBLEM – modellens värden {"A":11.333333333} är inte facit 11
+  ✗ ak8-tp-alg-10-a 1a: PROBLEM – facits lösning rättas inte som rätt: {"rader":[["3(x + 5)","48"],["3x + 15","48"],["3x + 15 − 15","48 − 15"],["3x","33"],["3x/3","33/3"],["x","11"]],"svar":"11"}
+  ✗ ak8-tp-alg-10-a 1b: PROBLEM – modellens värden {"A":14.166666667} är inte facit 14
+  ✗ ak8-tp-alg-10-a 1b: PROBLEM – facits lösning rättas inte som rätt: {"rader":[["6(x − 4) + 10","70"],["6x − 24 + 10","70"],["6x − 14","70"],["6x − 14 + 14","70 + 14"],["6x","84"],["6x/6","84/6"],["x","14"]],"svar":"14"}
+  ✗ ak8-tp-alg-10-a 1c: PROBLEM – modellens värden {"A":4.2} är inte facit 4
+  ✗ ak8-tp-alg-10-a 1c: PROBLEM – facits lösning rättas inte som rätt: {"rader":[["3(2x + 7)","x + 41"],["6x + 21","x + 41"],["6x + 21 − x","x + 41 − x"],["5x + 21","41"],["5x + 21 − 21","41 − 21"],["5x","20"],["5x/5","20/5"],["x","4"]],"svar":"4"}
+  ✗ ak8-tp-alg-10-a 2a: PROBLEM – modellens värden {"A":4.014285714} är inte facit 4
+  ✗ ak8-tp-alg-10-a 2a: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Barnbiljetter","x",null,"4","4 st"]],"rader":[["3 · 120 + 70x","640"],["360 + 70x","640"],["360 + 70x − 360","640 − 360"],["70x","280"],["70x/70","280/70"],["x","4"]],"svar":"Barnbiljetter 4 st"}
+  ✗ ak8-tp-alg-10-a 2b: PROBLEM – modellens värden {"A":5.016666667,"B":6.983333333} är inte facit 5,7
+  ✗ ak8-tp-alg-10-a 2b: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Vuxna","x",null,"5","5 st"],["Barn","-1x + 12","-1 · 5 + 12","7","7 st"]],"rader":[["150x + 90(12 − x)","1380"],["150x + 1080 − 90x","1380"],["60x + 1080","1380"],["60x + 1080 − 1080","1380 − 1080"],["60x","300"],["60x/60","300/60"],["x","5"]],"svar":"Vuxna 5 st, Barn 7 st"}
+  ✗ ak8-tp-alg-10-a 2b: PROBLEM – Barn som x rättas inte som rätt: {"delar":[["Vuxna","-1x + 12","-1 · 7 + 12","5","5 st"],["Barn","x",null,"7","7 st"]],"rader":[["150·(-1x + 12) + 90(12 − (-1x + 12))","1380 + 1"],["-60x + 1800","1381"],["-60x + 1800 − 1800","1381 − 1800"],["-60x","-419"],["-60x/-60","-419/-60"],["x","6,983333"]],"svar":"Vuxna 5 st, Barn 7 st"}
+  ✗ ak8-tp-alg-10-a 2c: PROBLEM – modellens värden {"A":8.033333333,"B":11.966666667} är inte facit 8,12
+  ✗ ak8-tp-alg-10-a 2c: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Vuxna","x",null,"8","8 st"],["Barn","-1x + 20","-1 · 8 + 20","12","12 st"]],"rader":[["85x + 55(20 − x)","1340"],["85x + 1100 − 55x","1340"],["30x + 1100","1340"],["30x + 1100 − 1100","1340 − 1100"],["30x","240"],["30x/30","240/30"],["x","8"]],"svar":"Vuxna 8 st, Barn 12 st"}
+  ✗ ak8-tp-alg-10-a 2c: PROBLEM – Barn som x rättas inte som rätt: {"delar":[["Vuxna","-1x + 20","-1 · 12 + 20","8","8 st"],["Barn","x",null,"12","12 st"]],"rader":[["85·(-1x + 20) + 55(20 − (-1x + 20))","1340 + 1"],["-30x + 1700","1341"],["-30x + 1700 − 1700","1341 − 1700"],["-30x","-359"],["-30x/-30","-359/-30"],["x","11,966667"]],"svar":"Vuxna 8 st, Barn 12 st"}
+  ✗ ak8-tp-alg-10-a 3a: PROBLEM – modellens värden {"A":400.833333333} är inte facit 400
+  ✗ ak8-tp-alg-10-a 3a: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Gamla priset","x",null,"400","400 kr"]],"rader":[["1,2x","480"],["1,2x/1,2","480/1,2"],["x","400"]],"svar":"Gamla priset 400 kr"}
+  ✗ ak8-tp-alg-10-a 3b: PROBLEM – modellens värden {"A":801.428571429} är inte facit 800
+  ✗ ak8-tp-alg-10-a 3b: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Gamla priset","x",null,"800","800 kr"]],"rader":[["0,7x","560"],["0,7x/0,7","560/0,7"],["x","800"]],"svar":"Gamla priset 800 kr"}
+  ✗ ak8-tp-alg-10-a 3c: PROBLEM – modellens värden {"A":250.757575758} är inte facit 250
+  ✗ ak8-tp-alg-10-a 3c: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Första priset","x",null,"250","250 kr"]],"rader":[["1,1 · 1,2x","330"],["1,32x","330"],["1,32x/1,32","330/1,32"],["x","250"]],"svar":"Första priset 250 kr"}
+  ✗ ak8-tp-alg-10-b 1a: PROBLEM – modellens värden {"A":9.25} är inte facit 9
+  ✗ ak8-tp-alg-10-b 1a: PROBLEM – facits lösning rättas inte som rätt: {"rader":[["4(x + 6)","60"],["4x + 24","60"],["4x + 24 − 24","60 − 24"],["4x","36"],["4x/4","36/4"],["x","9"]],"svar":"9"}
+  ✗ ak8-tp-alg-10-b 1b: PROBLEM – modellens värden {"A":18.2} är inte facit 18
+  ✗ ak8-tp-alg-10-b 1b: PROBLEM – facits lösning rättas inte som rätt: {"rader":[["5(x − 3) + 12","87"],["5x − 15 + 12","87"],["5x − 3","87"],["5x − 3 + 3","87 + 3"],["5x","90"],["5x/5","90/5"],["x","18"]],"svar":"18"}
+  ✗ ak8-tp-alg-10-b 1c: PROBLEM – modellens värden {"A":8.2} är inte facit 8
+  ✗ ak8-tp-alg-10-b 1c: PROBLEM – facits lösning rättas inte som rätt: {"rader":[["2(3x + 4)","x + 48"],["6x + 8","x + 48"],["6x + 8 − x","x + 48 − x"],["5x + 8","48"],["5x + 8 − 8","48 − 8"],["5x","40"],["5x/5","40/5"],["x","8"]],"svar":"8"}
+  ✗ ak8-tp-alg-10-b 2a: PROBLEM – modellens värden {"A":4.0125} är inte facit 4
+  ✗ ak8-tp-alg-10-b 2a: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Barnbiljetter","x",null,"4","4 st"]],"rader":[["2 · 140 + 80x","600"],["280 + 80x","600"],["280 + 80x − 280","600 − 280"],["80x","320"],["80x/80","320/80"],["x","4"]],"svar":"Barnbiljetter 4 st"}
+  ✗ ak8-tp-alg-10-b 2b: PROBLEM – modellens värden {"A":7.016666667,"B":7.983333333} är inte facit 7,8
+  ✗ ak8-tp-alg-10-b 2b: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Vuxna","x",null,"7","7 st"],["Barn","-1x + 15","-1 · 7 + 15","8","8 st"]],"rader":[["160x + 100(15 − x)","1920"],["160x + 1500 − 100x","1920"],["60x + 1500","1920"],["60x + 1500 − 1500","1920 − 1500"],["60x","420"],["60x/60","420/60"],["x","7"]],"svar":"Vuxna 7 st, Barn 8 st"}
+  ✗ ak8-tp-alg-10-b 2b: PROBLEM – Barn som x rättas inte som rätt: {"delar":[["Vuxna","-1x + 15","-1 · 8 + 15","7","7 st"],["Barn","x",null,"8","8 st"]],"rader":[["160·(-1x + 15) + 100(15 − (-1x + 15))","1920 + 1"],["-60x + 2400","1921"],["-60x + 2400 − 2400","1921 − 2400"],["-60x","-479"],["-60x/-60","-479/-60"],["x","7,983333"]],"svar":"Vuxna 7 st, Barn 8 st"}
+  ✗ ak8-tp-alg-10-b 2c: PROBLEM – modellens värden {"A":5.033333333,"B":19.966666667} är inte facit 5,20
+  ✗ ak8-tp-alg-10-b 2c: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Vuxna","x",null,"5","5 st"],["Barn","-1x + 25","-1 · 5 + 25","20","20 st"]],"rader":[["95x + 65(25 − x)","1775"],["95x + 1625 − 65x","1775"],["30x + 1625","1775"],["30x + 1625 − 1625","1775 − 1625"],["30x","150"],["30x/30","150/30"],["x","5"]],"svar":"Vuxna 5 st, Barn 20 st"}
+  ✗ ak8-tp-alg-10-b 2c: PROBLEM – Barn som x rättas inte som rätt: {"delar":[["Vuxna","-1x + 25","-1 · 20 + 25","5","5 st"],["Barn","x",null,"20","20 st"]],"rader":[["95·(-1x + 25) + 65(25 − (-1x + 25))","1775 + 1"],["-30x + 2375","1776"],["-30x + 2375 − 2375","1776 − 2375"],["-30x","-599"],["-30x/-30","-599/-30"],["x","19,966667"]],"svar":"Vuxna 5 st, Barn 20 st"}
+  ✗ ak8-tp-alg-10-b 3a: PROBLEM – modellens värden {"A":2800.8} är inte facit 2800
+  ✗ ak8-tp-alg-10-b 3a: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Gamla priset","x",null,"2800","2800 kr"]],"rader":[["1,25x","3500"],["1,25x/1,25","3500/1,25"],["x","2800"]],"svar":"Gamla priset 2800 kr"}
+  ✗ ak8-tp-alg-10-b 3b: PROBLEM – modellens värden {"A":1151.666666667} är inte facit 1150
+  ✗ ak8-tp-alg-10-b 3b: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Gamla priset","x",null,"1150","1150 kr"]],"rader":[["0,6x","690"],["0,6x/0,6","690/0,6"],["x","1150"]],"svar":"Gamla priset 1150 kr"}
+  ✗ ak8-tp-alg-10-b 3c: PROBLEM – modellens värden {"A":400.666666667} är inte facit 400
+  ✗ ak8-tp-alg-10-b 3c: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Första priset","x",null,"400","400 kr"]],"rader":[["1,2 · 1,25x","600"],["1,5x","600"],["1,5x/1,5","600/1,5"],["x","400"]],"svar":"Första priset 400 kr"}
+  ✗ ak8-tp-alg-9-a 1a: PROBLEM – modellens värden {"A":38} är inte facit 37
+  ✗ ak8-tp-alg-9-a 1a: PROBLEM – facits lösning rättas inte som rätt: {"rader":[["x + 27","64"],["x + 27 − 27","64 − 27"],["x","37"]],"svar":"37"}
+  ✗ ak8-tp-alg-9-a 1b: PROBLEM – modellens värden {"A":9.142857143} är inte facit 9
+  ✗ ak8-tp-alg-9-a 1b: PROBLEM – facits lösning rättas inte som rätt: {"rader":[["7x − 12","51"],["7x − 12 + 12","51 + 12"],["7x","63"],["7x/7","63/7"],["x","9"]],"svar":"9"}
+  ✗ ak8-tp-alg-9-a 1c: PROBLEM – modellens värden {"A":26} är inte facit 24
+  ✗ ak8-tp-alg-9-a 1c: PROBLEM – facits lösning rättas inte som rätt: {"rader":[["2(x/4 + 9)","30"],["x/2 + 18","30"],["x/2 + 18 − 18","30 − 18"],["x/2","12"],["x/2 · 2","12 · 2"],["x","24"]],"svar":"24"}
+  ✗ ak8-tp-alg-9-a 2a: PROBLEM – modellens värden {"A":28.5,"B":29.5} är inte facit 28,29
+  ✗ ak8-tp-alg-9-a 2a: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Minsta talet","x",null,"28","28"],["Största talet","x + 1","28 + 1","29","29"]],"rader":[["x + x + 1","57"],["2x + 1","57"],["2x + 1 − 1","57 − 1"],["2x","56"],["2x/2","56/2"],["x","28"]],"svar":"Minsta talet 28, Största talet 29"}
+  ✗ ak8-tp-alg-9-a 2a: PROBLEM – Största talet som x rättas inte som rätt: {"delar":[["Minsta talet","x − 1","29 − 1","28","28"],["Största talet","x",null,"29","29"]],"rader":[["(x − 1) + (x − 1) + 1","57 + 1"],["2x − 1","58"],["2x − 1 + 1","58 + 1"],["2x","59"],["2x/2","59/2"],["x","29,5"]],"svar":"Minsta talet 28, Största talet 29"}
+  ✗ ak8-tp-alg-9-a 2b: PROBLEM – modellens värden {"A":30.333333333,"B":32.333333333,"C":34.333333333} är inte facit 30,32,34
+  ✗ ak8-tp-alg-9-a 2b: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Minsta talet","x",null,"30","30"],["Mittersta talet","x + 2","30 + 2","32","32"],["Största talet","x + 4","30 + 4","34","34"]],"rader":[["x + x + 2 + x + 4","96"],["3x + 6","96"],["3x + 6 − 6","96 − 6"],["3x","90"],["3x/3","90/3"],["x","30"]],"svar":"Minsta talet 30, Mittersta talet 32, Största talet 34"}
+  ✗ ak8-tp-alg-9-a 2b: PROBLEM – Mittersta talet som x rättas inte som rätt: {"delar":[["Minsta talet","x − 2","32 − 2","30","30"],["Mittersta talet","x",null,"32","32"],["Största talet","x + 2","32 + 2","34","34"]],"rader":[["(x − 2) + (x − 2) + 2 + (x − 2) + 4","96 + 1"],["3x","97"],["3x/3","97/3"],["x","32,333333"]],"svar":"Minsta talet 30, Mittersta talet 32, Största talet 34"}
+  ✗ ak8-tp-alg-9-a 3a: PROBLEM – modellens värden {"A":17.5,"B":22.5} är inte facit 17,22
+  ✗ ak8-tp-alg-9-a 3a: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Max","x",null,"17","17 år"],["Ida","x + 5","17 + 5","22","22 år"]],"rader":[["x + x + 5","39"],["2x + 5","39"],["2x + 5 − 5","39 − 5"],["2x","34"],["2x/2","34/2"],["x","17"]],"svar":"Max 17 år, Ida 22 år"}
+  ✗ ak8-tp-alg-9-a 3a: PROBLEM – Ida som x rättas inte som rätt: {"delar":[["Max","x − 5","22 − 5","17","17 år"],["Ida","x",null,"22","22 år"]],"rader":[["(x − 5) + (x − 5) + 5","39 + 1"],["2x − 5","40"],["2x − 5 + 5","40 + 5"],["2x","45"],["2x/2","45/2"],["x","22,5"]],"svar":"Max 17 år, Ida 22 år"}
+  ✗ ak8-tp-alg-9-a 3b: PROBLEM – modellens värden {"A":23.25,"B":69.75} är inte facit 23,69
+  ✗ ak8-tp-alg-9-a 3b: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Tove","x",null,"23","23 kr"],["Olle","3x","3 · 23","69","69 kr"]],"rader":[["x + 3x","92"],["4x","92"],["4x/4","92/4"],["x","23"]],"svar":"Tove 23 kr, Olle 69 kr"}
+  ✗ ak8-tp-alg-9-a 3b: PROBLEM – Olle som x rättas inte som rätt: {"delar":[["Tove","x/3","69/3","23","23 kr"],["Olle","x",null,"69","69 kr"]],"rader":[["(x/3) + 3·(x/3)","92 + 1"],["4x","279"],["4x/4","279/4"],["x","69,75"]],"svar":"Tove 23 kr, Olle 69 kr"}
+  ✗ ak8-tp-alg-9-a 3c: PROBLEM – modellens värden {"A":20.25,"B":24.25,"C":40.5} är inte facit 20,24,40
+  ✗ ak8-tp-alg-9-a 3c: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Lo","x",null,"20","20 kr"],["Sam","x + 4","20 + 4","24","24 kr"],["Kim","2x","2 · 20","40","40 kr"]],"rader":[["x + x + 4 + 2x","84"],["4x + 4","84"],["4x + 4 − 4","84 − 4"],["4x","80"],["4x/4","80/4"],["x","20"]],"svar":"Lo 20 kr, Sam 24 kr, Kim 40 kr"}
+  ✗ ak8-tp-alg-9-a 3c: PROBLEM – Sam som x rättas inte som rätt: {"delar":[["Lo","x − 4","24 − 4","20","20 kr"],["Sam","x",null,"24","24 kr"],["Kim","2x − 8","2 · 24 − 8","40","40 kr"]],"rader":[["(x − 4) + (x − 4) + 4 + 2·(x − 4)","84 + 1"],["4x − 12","85"],["4x − 12 + 12","85 + 12"],["4x","97"],["4x/4","97/4"],["x","24,25"]],"svar":"Lo 20 kr, Sam 24 kr, Kim 40 kr"}
+  ✗ ak8-tp-alg-9-a 4a: PROBLEM – modellens värden {"A":13.25} är inte facit 13
+  ✗ ak8-tp-alg-9-a 4a: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Sidan","x",null,"13","13 cm"]],"rader":[["4x","52"],["4x/4","52/4"],["x","13"]],"svar":"Sidan 13 cm"}
+  ✗ ak8-tp-alg-9-a 4b: PROBLEM – modellens värden {"A":13.25,"B":19.25} är inte facit 13,19
+  ✗ ak8-tp-alg-9-a 4b: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Kortsidan","x",null,"13","13 cm"],["Långsidan","x + 6","13 + 6","19","19 cm"]],"rader":[["x + x + 6 + x + x + 6","64"],["4x + 12","64"],["4x + 12 − 12","64 − 12"],["4x","52"],["4x/4","52/4"],["x","13"]],"svar":"Kortsidan 13 cm, Långsidan 19 cm"}
+  ✗ ak8-tp-alg-9-a 4b: PROBLEM – Långsidan som x rättas inte som rätt: {"delar":[["Kortsidan","x − 6","19 − 6","13","13 cm"],["Långsidan","x",null,"19","19 cm"]],"rader":[["(x − 6) + (x − 6) + 6 + (x − 6) + (x − 6) + 6","64 + 1"],["4x − 12","65"],["4x − 12 + 12","65 + 12"],["4x","77"],["4x/4","77/4"],["x","19,25"]],"svar":"Kortsidan 13 cm, Långsidan 19 cm"}
+  ✗ ak8-tp-alg-9-a 5a: PROBLEM – modellens värden {"A":70.5} är inte facit 70
+  ✗ ak8-tp-alg-9-a 5a: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Vinkeln","x",null,"70","70°"]],"rader":[["x + x + 40","180"],["2x + 40","180"],["2x + 40 − 40","180 − 40"],["2x","140"],["2x/2","140/2"],["x","70"]],"svar":"Vinkeln 70°"}
+  ✗ ak8-tp-alg-9-a 5b: PROBLEM – modellens värden {"A":32.2,"B":96.6,"C":52.2} är inte facit 32,96,52
+  ✗ ak8-tp-alg-9-a 5b: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Vinkel A","x",null,"32","32°"],["Vinkel B","3x","3 · 32","96","96°"],["Vinkel C","x + 20","32 + 20","52","52°"]],"rader":[["x + 3x + x + 20","180"],["5x + 20","180"],["5x + 20 − 20","180 − 20"],["5x","160"],["5x/5","160/5"],["x","32"]],"svar":"Vinkel A 32°, Vinkel B 96°, Vinkel C 52°"}
+  ✗ ak8-tp-alg-9-a 5b: PROBLEM – Vinkel B som x rättas inte som rätt: {"delar":[["Vinkel A","x/3","96/3","32","32°"],["Vinkel B","x",null,"96","96°"],["Vinkel C","x/3 + 20","96/3 + 20","52","52°"]],"rader":[["(x/3) + 3·(x/3) + (x/3) + 20","180 + 1"],["5x + 60","543"],["5x + 60 − 60","543 − 60"],["5x","483"],["5x/5","483/5"],["x","96,6"]],"svar":"Vinkel A 32°, Vinkel B 96°, Vinkel C 52°"}
+  ✗ ak8-tp-alg-9-b 1a: PROBLEM – modellens värden {"A":38} är inte facit 37
+  ✗ ak8-tp-alg-9-b 1a: PROBLEM – facits lösning rättas inte som rätt: {"rader":[["x + 38","75"],["x + 38 − 38","75 − 38"],["x","37"]],"svar":"37"}
+  ✗ ak8-tp-alg-9-b 1b: PROBLEM – modellens värden {"A":9.125} är inte facit 9
+  ✗ ak8-tp-alg-9-b 1b: PROBLEM – facits lösning rättas inte som rätt: {"rader":[["8x − 15","57"],["8x − 15 + 15","57 + 15"],["8x","72"],["8x/8","72/8"],["x","9"]],"svar":"9"}
+  ✗ ak8-tp-alg-9-b 1c: PROBLEM – modellens värden {"A":57.5} är inte facit 55
+  ✗ ak8-tp-alg-9-b 1c: PROBLEM – facits lösning rättas inte som rätt: {"rader":[["2(x/5 + 7)","36"],["2x/5 + 14","36"],["2x/5 + 14 − 14","36 − 14"],["2x/5","22"],["2x/5 · 5","22 · 5"],["2x","110"],["2x/2","110/2"],["x","55"]],"svar":"55"}
+  ✗ ak8-tp-alg-9-b 2a: PROBLEM – modellens värden {"A":35.5,"B":36.5} är inte facit 35,36
+  ✗ ak8-tp-alg-9-b 2a: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Minsta talet","x",null,"35","35"],["Största talet","x + 1","35 + 1","36","36"]],"rader":[["x + x + 1","71"],["2x + 1","71"],["2x + 1 − 1","71 − 1"],["2x","70"],["2x/2","70/2"],["x","35"]],"svar":"Minsta talet 35, Största talet 36"}
+  ✗ ak8-tp-alg-9-b 2a: PROBLEM – Största talet som x rättas inte som rätt: {"delar":[["Minsta talet","x − 1","36 − 1","35","35"],["Största talet","x",null,"36","36"]],"rader":[["(x − 1) + (x − 1) + 1","71 + 1"],["2x − 1","72"],["2x − 1 + 1","72 + 1"],["2x","73"],["2x/2","73/2"],["x","36,5"]],"svar":"Minsta talet 35, Största talet 36"}
+  ✗ ak8-tp-alg-9-b 2b: PROBLEM – modellens värden {"A":25.333333333,"B":27.333333333,"C":29.333333333} är inte facit 25,27,29
+  ✗ ak8-tp-alg-9-b 2b: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Minsta talet","x",null,"25","25"],["Mittersta talet","x + 2","25 + 2","27","27"],["Största talet","x + 4","25 + 4","29","29"]],"rader":[["x + x + 2 + x + 4","81"],["3x + 6","81"],["3x + 6 − 6","81 − 6"],["3x","75"],["3x/3","75/3"],["x","25"]],"svar":"Minsta talet 25, Mittersta talet 27, Största talet 29"}
+  ✗ ak8-tp-alg-9-b 2b: PROBLEM – Mittersta talet som x rättas inte som rätt: {"delar":[["Minsta talet","x − 2","27 − 2","25","25"],["Mittersta talet","x",null,"27","27"],["Största talet","x + 2","27 + 2","29","29"]],"rader":[["(x − 2) + (x − 2) + 2 + (x − 2) + 4","81 + 1"],["3x","82"],["3x/3","82/3"],["x","27,333333"]],"svar":"Minsta talet 25, Mittersta talet 27, Största talet 29"}
+  ✗ ak8-tp-alg-9-b 3a: PROBLEM – modellens värden {"A":18.5,"B":25.5} är inte facit 18,25
+  ✗ ak8-tp-alg-9-b 3a: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Saga","x",null,"18","18 år"],["Nils","x + 7","18 + 7","25","25 år"]],"rader":[["x + x + 7","43"],["2x + 7","43"],["2x + 7 − 7","43 − 7"],["2x","36"],["2x/2","36/2"],["x","18"]],"svar":"Saga 18 år, Nils 25 år"}
+  ✗ ak8-tp-alg-9-b 3a: PROBLEM – Nils som x rättas inte som rätt: {"delar":[["Saga","x − 7","25 − 7","18","18 år"],["Nils","x",null,"25","25 år"]],"rader":[["(x − 7) + (x − 7) + 7","43 + 1"],["2x − 7","44"],["2x − 7 + 7","44 + 7"],["2x","51"],["2x/2","51/2"],["x","25,5"]],"svar":"Saga 18 år, Nils 25 år"}
+  ✗ ak8-tp-alg-9-b 3b: PROBLEM – modellens värden {"A":23.2,"B":92.8} är inte facit 23,92
+  ✗ ak8-tp-alg-9-b 3b: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Lova","x",null,"23","23 kr"],["Edvin","4x","4 · 23","92","92 kr"]],"rader":[["x + 4x","115"],["5x","115"],["5x/5","115/5"],["x","23"]],"svar":"Lova 23 kr, Edvin 92 kr"}
+  ✗ ak8-tp-alg-9-b 3b: PROBLEM – Edvin som x rättas inte som rätt: {"delar":[["Lova","x/4","92/4","23","23 kr"],["Edvin","x",null,"92","92 kr"]],"rader":[["(x/4) + 4·(x/4)","115 + 1"],["1,25x","116"],["1,25x/1,25","116/1,25"],["x","92,8"]],"svar":"Lova 23 kr, Edvin 92 kr"}
+  ✗ ak8-tp-alg-9-b 3c: PROBLEM – modellens värden {"A":22.2,"B":28.2,"C":66.6} är inte facit 22,28,66
+  ✗ ak8-tp-alg-9-b 3c: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Mira","x",null,"22","22 kr"],["Ali","x + 6","22 + 6","28","28 kr"],["Noa","3x","3 · 22","66","66 kr"]],"rader":[["x + x + 6 + 3x","116"],["5x + 6","116"],["5x + 6 − 6","116 − 6"],["5x","110"],["5x/5","110/5"],["x","22"]],"svar":"Mira 22 kr, Ali 28 kr, Noa 66 kr"}
+  ✗ ak8-tp-alg-9-b 3c: PROBLEM – Ali som x rättas inte som rätt: {"delar":[["Mira","x − 6","28 − 6","22","22 kr"],["Ali","x",null,"28","28 kr"],["Noa","3x − 18","3 · 28 − 18","66","66 kr"]],"rader":[["(x − 6) + (x − 6) + 6 + 3·(x − 6)","116 + 1"],["5x − 24","117"],["5x − 24 + 24","117 + 24"],["5x","141"],["5x/5","141/5"],["x","28,2"]],"svar":"Mira 22 kr, Ali 28 kr, Noa 66 kr"}
+  ✗ ak8-tp-alg-9-b 4a: PROBLEM – modellens värden {"A":17.25} är inte facit 17
+  ✗ ak8-tp-alg-9-b 4a: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Sidan","x",null,"17","17 cm"]],"rader":[["4x","68"],["4x/4","68/4"],["x","17"]],"svar":"Sidan 17 cm"}
+  ✗ ak8-tp-alg-9-b 4b: PROBLEM – modellens värden {"A":13.25,"B":22.25} är inte facit 13,22
+  ✗ ak8-tp-alg-9-b 4b: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Kortsidan","x",null,"13","13 cm"],["Långsidan","x + 9","13 + 9","22","22 cm"]],"rader":[["x + x + 9 + x + x + 9","70"],["4x + 18","70"],["4x + 18 − 18","70 − 18"],["4x","52"],["4x/4","52/4"],["x","13"]],"svar":"Kortsidan 13 cm, Långsidan 22 cm"}
+  ✗ ak8-tp-alg-9-b 4b: PROBLEM – Långsidan som x rättas inte som rätt: {"delar":[["Kortsidan","x − 9","22 − 9","13","13 cm"],["Långsidan","x",null,"22","22 cm"]],"rader":[["(x − 9) + (x − 9) + 9 + (x − 9) + (x − 9) + 9","70 + 1"],["4x − 18","71"],["4x − 18 + 18","71 + 18"],["4x","89"],["4x/4","89/4"],["x","22,25"]],"svar":"Kortsidan 13 cm, Långsidan 22 cm"}
+  ✗ ak8-tp-alg-9-b 5a: PROBLEM – modellens värden {"A":55.5} är inte facit 55
+  ✗ ak8-tp-alg-9-b 5a: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Vinkeln","x",null,"55","55°"]],"rader":[["x + x + 70","180"],["2x + 70","180"],["2x + 70 − 70","180 − 70"],["2x","110"],["2x/2","110/2"],["x","55"]],"svar":"Vinkeln 55°"}
+  ✗ ak8-tp-alg-9-b 5b: PROBLEM – modellens värden {"A":25.166666667,"B":100.666666667,"C":55.166666667} är inte facit 25,100,55
+  ✗ ak8-tp-alg-9-b 5b: PROBLEM – facits lösning rättas inte som rätt: {"delar":[["Vinkel A","x",null,"25","25°"],["Vinkel B","4x","4 · 25","100","100°"],["Vinkel C","x + 30","25 + 30","55","55°"]],"rader":[["x + 4x + x + 30","180"],["6x + 30","180"],["6x + 30 − 30","180 − 30"],["6x","150"],["6x/6","150/6"],["x","25"]],"svar":"Vinkel A 25°, Vinkel B 100°, Vinkel C 55°"}
+  ✗ ak8-tp-alg-9-b 5b: PROBLEM – Vinkel B som x rättas inte som rätt: {"delar":[["Vinkel A","x/4","100/4","25","25°"],["Vinkel B","x",null,"100","100°"],["Vinkel C","x/4 + 30","100/4 + 30","55","55°"]],"rader":[["(x/4) + 4·(x/4) + (x/4) + 30","180 + 1"],["1,5x + 30","181"],["1,5x + 30 − 30","181 − 30"],["1,5x","151"],["1,5x/1,5","151/1,5"],["x","100,666667"]],"svar":"Vinkel A 25°, Vinkel B 100°, Vinkel C 55°"}
+  info radkravet ur facit: ak8-tp-alg-5-a 9d 90 − 6n = −30: facit 7, ekvationssidan 5
+  info radkravet ur facit: ak8-tp-alg-5-b 9d 100 − 7n = −40: facit 7, ekvationssidan 5
+  info radkravet ur facit: ak8-tp-alg-7-a 1a 3(x + 2) = 21: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-7-a 1b 4(x − 3) = 28: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-7-a 1c 5(2x + 1) = 45: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-7-a 1d 2(3x − 4) = 3x + 7: facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-7-a 2b 20 − (x + 4) = 9: facit 5, ekvationssidan 3
+  info radkravet ur facit: ak8-tp-alg-7-a 3a 2(x + 3) = x + 10: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-7-a 3b 3(x + 1) = 2(x + 4): facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-7-a 3c 5(x − 2) = 3(x + 2): facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-7-a 3d 4(2x − 1) = 2(3x + 5): facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-7-b 1a 4(x + 3) = 32: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-7-b 1b 5(x − 2) = 35: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-7-b 1c 3(2x + 5) = 51: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-7-b 1d 3(2x − 5) = 4x + 9: facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-7-b 2b 25 − (x + 6) = 11: facit 5, ekvationssidan 3
+  info radkravet ur facit: ak8-tp-alg-7-b 3a 3(x + 2) = x + 14: facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-7-b 3b 4(x + 2) = 3(x + 5): facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-7-b 3c 6(x − 3) = 4(x + 1): facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-7-b 3d 3(3x − 2) = 2(3x + 6): facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-8-a 2a 2(x + 4) − (x + 3) = 12: facit 3, ekvationssidan 5
+  info radkravet ur facit: ak8-tp-alg-8-a 2b 3(x + 5) − (2x − 1) = 24: facit 3, ekvationssidan 5
+  info radkravet ur facit: ak8-tp-alg-8-a 2c 4(2x − 1) − (3x + 6) = 15: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-8-a 2d 30 − 2(x + 3) = 4(x − 3): facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-8-a 3b 3(x + 2) − x = 2(x − 1) + x: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-8-a 3c 5x − (x − 4) = 3(x + 3): facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-8-a 3d 2(3x − 1) − (x + 4) = 3(x + 2) + 4: facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-8-b 2a 3(x + 2) − (2x + 1) = 14: facit 3, ekvationssidan 5
+  info radkravet ur facit: ak8-tp-alg-8-b 2b 4(x + 3) − (3x − 2) = 21: facit 3, ekvationssidan 5
+  info radkravet ur facit: ak8-tp-alg-8-b 2c 5(2x − 1) − (4x + 7) = 24: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-8-b 2d 40 − 3(x + 2) = 5(x − 2): facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-8-b 3b 4(x + 1) − x = 2(x + 3) + 2x: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-8-b 3c 6x − (x − 6) = 4(x + 3): facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-8-b 3d 3(2x − 1) − (x + 5) = 2(x + 4) + 2: facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-proc-9-a 3c x + 1,2x = 1 100: facit 4, ekvationssidan 3
+  info radkravet ur facit: ak8-tp-proc-9-b 3c x + 1,3x = 1 380: facit 4, ekvationssidan 3
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-alg-3-a 4a 6(x + 2) + (3x − 4)
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-alg-3-b 4a 3(x + 2) + (5x − 4)
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-alg-4-a 2a (4x + 3y) + (2x − y)
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-alg-4-a 2c 3(2x − y) + 4y
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-alg-4-b 2a (5x + 2y) + (3x − y)
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-alg-4-b 2c 4(2x − y) + 7y
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-proc-1-a 6a 22 % i decimalform
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-proc-1-b 6a 56 % i decimalform
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-proc-3-a 4a Procent som inte gör det:
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-proc-3-a 4b Procent som är kvar:
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-proc-3-a 4c Procent som är kvar:
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-proc-3-b 4a Procent som inte gör det:
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-proc-3-b 4b Procent som är kvar:
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-proc-3-b 4c Procent som är kvar:
+✗ REPPROV-GRIND RÖD (140) · 85 prov, 2052 deluppgifter (783 räknade mot frågan, 414 procentdelar, 50 avrundningar efter ≈, 174 kedjor utan procenttecken, 48 ensamma avrundade svar, 20 procentenheter, 56 problem, 28 med en annan del som x), 1 kort, 1 rader på samlingssidan, 2 stickfigurer

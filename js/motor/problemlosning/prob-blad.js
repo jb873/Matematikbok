@@ -97,11 +97,14 @@ function render(mount, blad){
 // femstegsformen (ProbBlad2) kan bära en uppgift i den här formen — testet blandar typerna (order 2026-11-19).
 // opt.numrering 'tal' (uppgiftssidan, order 2026-11-22): talen numreras "1.", "2." på SAMMA rad som texten,
 // som i boken — bokstav bara för deluppgifter (K-A). Utan fältet: som förut (ramens drill, gamla sidan).
+// TERMINSPROVET (order Joachim 2026-12-15, "Problemlösningen i Terminsprovet ska använda problemlösningsmotorn"):
+// opt.utanFraga — boken skriver uppgiftens text själv, bladet ritar bara formen; opt.startRader — antalet
+// balansrader från början (Terminsprovet: en). Utan fälten: som förut.
 function renderUppgift(kort, u, idx, opt){
     var block = document.createElement('div'); block.className = 'prob-uppg';
     block.setAttribute('data-nod', u.nod);
 
-    block.appendChild(fragaMedNummer(u, idx, opt));
+    if(!(opt && opt.utanFraga)) block.appendChild(fragaMedNummer(u, idx, opt));
 
     var grid = document.createElement('div'); grid.className = 'eq-grid prob-grid'; block.appendChild(grid);
     var vars = u.variabel || 'x';
@@ -114,7 +117,8 @@ function renderUppgift(kort, u, idx, opt){
     K.helRad(grid, 'prob-steg-rub').textContent = TEXT.balans.etikett;
     var kedja = [];
     function laggRad(){ var r = K.rad(grid, { vars: vars, etikett: TEXT.balans.etikett }); kedja.push(r); return r; }
-    for(var i = 0; i < START_KEDJERADER; i++) laggRad();
+    var startRader = opt && opt.startRader != null ? opt.startRader : START_KEDJERADER;
+    for(var i = 0; i < startRader; i++) laggRad();
     var knappRad = K.helRad(grid, 'prob-knapprad');
     var nyB = document.createElement('button'); nyB.type = 'button'; nyB.className = 'mini-btn';
     nyB.textContent = TEXT.nyRad.titel;
@@ -161,12 +165,20 @@ function fragaMedNummer(u, idx, opt){
 }
 
 // ── RÄTTNING: ingen förrän Kontrollera. Första felet i metodordningen pekas ut. ────────────────
+// RÄTTNINGEN UTAN SIDAN (Terminsprovet, 2026-12-15): elevens svar som data — { rader: [{vl, hl}] (ifyllda rader,
+// ekvationen först), svar: text } — rättas av ProbRattare. Ut: rättarens resultat, eller null (obesvarad). Bladets
+// Kontrollera går samma väg; Terminsprovets kärna rättar det sparade svaret med den.
+function ratta(u, inm){
+  var rader = inm.rader || [], svarText = inm.svar == null ? '' : String(inm.svar);
+  if(svarText.trim() === '' && !rader.length) return null;
+  var nyckel = u.delar[0].nyckel;
+  var uttryck = {}; uttryck[nyckel] = (u.variabel || 'x');   // det okända talet ÄR x
+  var svar = {}; svar[nyckel] = svarText;
+  return R.ratta(u, { uttryck: uttryck, rader: rader, svar: svar });
+}
 function svarPaUppgift(s){
-  var rader = [K.radPar(s.ekvRad)].concat(s.kedja.map(K.radPar))
-                .filter(function(p){ return p.vl !== '' || p.hl !== ''; });
-  var uttryck = {}; uttryck[s.delNyckel] = (s.u.variabel || 'x');   // det okända talet ÄR x
-  var svar = {}; svar[s.delNyckel] = K.las(s.svarIn);
-  return { uttryck: uttryck, rader: rader, svar: svar };
+  return { rader: [K.radPar(s.ekvRad)].concat(s.kedja.map(K.radPar)).filter(function(p){ return p.vl !== '' || p.hl !== ''; }),
+           svar: K.las(s.svarIn) };
 }
 function besvarad(s){
   if(K.las(s.svarIn).trim() !== '') return true;
@@ -190,14 +202,18 @@ function summaAv(s){
   return las_summa(v);
 }
 // EN uppgift: rensa förra rättningen och rätta. Ut: 'ratt' | 'fel' | null (obesvarad — ingen rättning).
-function kontrolleraUppgift(s){
-    // rensa förra rättningen
+// opt.utanLogg: inget försök loggas (Terminsprovet loggar själv vid Avsluta och rätta).
+function rensa(s){
     K.rensa(s.ekvRad); s.kedja.forEach(K.rensa);
     s.svarStatus.textContent = ''; s.svarIn.classList.remove('ratt', 'fel');
     s.beskedEl.textContent = ''; s.klarEl.classList.remove('show');
+}
+function kontrolleraUppgift(s, opt){
+    var logga = (opt && opt.utanLogg) ? function(){} : loggaForsok;
+    rensa(s);   // rensa förra rättningen
     if(!besvarad(s)) return null;
 
-    var res = R.ratta(s.u, svarPaUppgift(s));
+    var res = ratta(s.u, svarPaUppgift(s));
     if(res.status === 'ratt'){
       K.markera(s.ekvRad, true);
       s.kedja.forEach(function(r){ if(!K.tomRad(r)) K.markera(r, true); });
@@ -243,17 +259,17 @@ function kontrollera(state, hintEl, sammanfEl){
 }
 
 // En uppgift utan nod (testets författade 3.2-uppgifter, åttans stoff) loggas inte — ingen nod att bära den.
-function logga(nod, utfall){
+function loggaForsok(nod, utfall){
   if(nod && window.MasteryK3 && window.MasteryK3.loggaForsok) window.MasteryK3.loggaForsok(nod, utfall);
 }
 
 // ── MONTERING ─────────────────────────────────────────────────────────────────────────────────
 (function(){
-  var mount = document.getElementById('sheet-instruktion');
+  var mount = typeof document !== 'undefined' && document.getElementById('sheet-instruktion');
   if(mount && K && EP && R) render(mount, BLAD);
 })();
 
 // Per uppgift: ProbBlad2 bär en uppgift i ekvationsformen i sitt blad genom de här (testet, order 2026-11-19).
 if(typeof window !== 'undefined') window.ProbBlad = { BLAD: BLAD, render: render, renderUppgift: renderUppgift, fragaMedNummer: fragaMedNummer,
-  kontrolleraUppgift: kontrolleraUppgift, besvarad: besvarad, summaAv: summaAv };
+  kontrolleraUppgift: kontrolleraUppgift, besvarad: besvarad, summaAv: summaAv, ratta: ratta, rensa: rensa };
 })();
