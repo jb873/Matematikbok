@@ -274,7 +274,8 @@ function renderUppgift(kort, u, idx, opt){
   steghuvudGrid(grid, TEXT.balans.etikett);
   var kedja = [];
   function nyKedjeRad(){ var r = K.rad(grid, { vars: vars, etikett: TEXT.balans.etikett }); kedja.push(r); return r; }
-  for(var sr = (opt && opt.startRader != null ? opt.startRader : 2); sr > 0; sr--) nyKedjeRad();
+  // En balansrad från början, fler via "+ Ny rad" (Joachim 2026-12-16, som Terminsprovet; förut två).
+  for(var sr = (opt && opt.startRader != null ? opt.startRader : 1); sr > 0; sr--) nyKedjeRad();
   var knappRad = K.helRad(grid, 'prob-knapprad');
   var nyRadB = document.createElement('button'); nyRadB.type = 'button'; nyRadB.className = 'mini-btn'; nyRadB.textContent = TEXT.nyRad.titel;
   nyRadB.onclick = function(){ var r = nyKedjeRad(); grid.appendChild(knappRad); r.fokus(); };

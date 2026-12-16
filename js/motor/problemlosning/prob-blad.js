@@ -67,7 +67,7 @@ var BLAD = {
   ]
 };
 
-var START_KEDJERADER = 2;   // ekvationen + två rader = minimikravet i de här uppgifterna; fler via knappen
+var START_KEDJERADER = 1;   // en balansrad från början, fler via "+ Ny rad" (Joachim 2026-12-16, som Terminsprovet; förut två)
 
 function render(mount, blad){
   mount.innerHTML = '';

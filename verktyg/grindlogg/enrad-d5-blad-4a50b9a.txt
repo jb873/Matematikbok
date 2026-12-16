@@ -1,0 +1,11 @@
+d5 instruktion: {"blad":"instruktion-A","n":6,"fel":[],"onerr":[],"sammanf":"Du har löst 6 av 6 uppgifter.","klara":6,"besked":[],"loggat":2}
+d5 foljd: {"blad":"foljd-A","n":6,"fel":[],"onerr":[],"sammanf":"Du har löst 6 av 6 uppgifter.","klara":6,"besked":[],"loggat":2}
+d5 delar: {"blad":"delar-A","n":6,"fel":[],"onerr":[],"sammanf":"Du har löst 6 av 6 uppgifter.","klara":6,"besked":[],"loggat":2}
+d5 omkrets: {"blad":"omkrets-A","n":6,"fel":[],"onerr":[],"sammanf":"Du har löst 6 av 6 uppgifter.","klara":6,"besked":[],"loggat":2}
+d5 vinklar: {"blad":"vinklar-A","n":6,"fel":[],"onerr":[],"sammanf":"Du har löst 6 av 6 uppgifter.","klara":6,"besked":[],"loggat":2}
+d5-fel instruktion: {"blad":"instruktion-A","n":6,"fel":[],"onerr":[],"sammanf":"Du har löst 5 av 6 uppgifter.","klara":5,"besked":["Fel värde."],"loggat":2}
+d5-fel foljd: {"blad":"foljd-A","n":6,"fel":[],"onerr":[],"sammanf":"Du har löst 5 av 6 uppgifter.","klara":5,"besked":["Fel värde."],"loggat":2}
+d5-fel delar: {"blad":"delar-A","n":6,"fel":[],"onerr":[],"sammanf":"Du har löst 5 av 6 uppgifter.","klara":5,"besked":["Fel värde."],"loggat":2}
+d5-fel omkrets: {"blad":"omkrets-A","n":6,"fel":[],"onerr":[],"sammanf":"Du har löst 5 av 6 uppgifter.","klara":5,"besked":["Fel värde."],"loggat":2}
+d5-fel vinklar: {"blad":"vinklar-A","n":6,"fel":[],"onerr":[],"sammanf":"Du har löst 5 av 6 uppgifter.","klara":5,"besked":["Fel värde."],"loggat":2}
+uppgiftssidan k3 d5, blad A i fem typer: facit 6 av 6, ett fel svar 5 av 6 med besked; brott: 0

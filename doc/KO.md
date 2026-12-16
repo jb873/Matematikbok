@@ -666,14 +666,17 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
 - [ ] **Poängen per problem (info).** Ett löst problem är en poäng (poäng per uppgift, KONVENTIONER Problemlösning). Böckerna
   har därför färre poäng än förut: åk 7 bok 5 7 (förut 14), åk 8 bok 9 12 (förut 22) och bok 10 9 (förut 11) per variant. Säg till om det ska
   vara annorlunda.
-- [ ] **En balansrad från början (info).** Bladen börjar med två balansrader; i Terminsprovet en, som ordern säger (bladens
-  nya val `startRader`, bladen i övrigt orörda). Säg till om bladen också ska börja med en.
+- [x] ~~**En balansrad från början (info).** Bladen börjar med två balansrader; i Terminsprovet en, som ordern säger (bladens
+  nya val `startRader`, bladen i övrigt orörda). Säg till om bladen också ska börja med en.~~ **Rättat 2026-12-16 (Joachim:
+  "Bladen i ak7/k3 d5 ska också börja med EN balansrad"):** standardvärdet är en rad i `prob-blad.js` och `prob-blad2.js`.
 - [ ] **Utan figur (info):** kvadraten har figur, men "två lika vinklar, den tredje 40°" (bok 9 5 a) har ingen triangel,
   eftersom hörnen inte har namn (som den likbenta triangeln på vinkelbladet). Djurpark, procent och tal som följer varandra
   har ingen figur på bladen.
-- [ ] **Nya elevtexter (2026-12-16):** delarnas namn i modellen (`namn`: Elsa, Hugo, Kortsidan, talet …), 34 mallar i låset,
+- [x] ~~**Nya elevtexter (2026-12-16):** delarnas namn i modellen (`namn`: Elsa, Hugo, Kortsidan, talet …), 34 mallar i låset,
   inte godkända. De är facits etiketter utan kolon och syns inte för eleven; rättaren läser dem för att knyta svarsradens tal
-  till rätt del. "talet" (Följa instruktion i åk 7, där facit inte har någon etikett) är bladets eget namn för delen.
+  till rätt del. "talet" (Följa instruktion i åk 7, där facit inte har någon etikett) är bladets eget namn för delen.~~
+  **Godkänt 2026-12-16 (Joachim: "godkänn elevtexterna (delarnas namn i modellen)"):** `elevtext-grind.js --uppdatera`, de 34
+  mallarna i låset; granskningslistan omskriven.
 - [x] **"70°" godtas (Joachim 2026-12-16, beslut i ordern).** `ProbRattare.harEnhet`: ett tecken som enhet får stå direkt
   efter talet; gäller alla blad, också k3 d5. Förut krävdes ett mellanslag ("70 °") eller ordet grader.
 
