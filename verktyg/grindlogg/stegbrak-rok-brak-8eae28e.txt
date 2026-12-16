@@ -1,0 +1,9 @@
+✓ ak7-tp-brak-1-a · facit 34/34 · allt fel 0 · kedjeregler och form 46/46 (23 formfall) · utan annan exakt form: 8a 11/12, 8b 5/7
+✓ ak7-tp-brak-1-b · facit 34/34 · allt fel 0 · kedjeregler och form 46/46 (23 formfall) · utan annan exakt form: 8a 9/11, 8c 4/7
+✓ ak7-tp-brak-2-a · facit 23/23 · allt fel 0 · kedjeregler och form 151/151 (23 formfall)
+✓ ak7-tp-brak-2-b · facit 23/23 · allt fel 0 · kedjeregler och form 151/151 (23 formfall)
+✓ ak7-tp-brak-3-a · facit 30/30 · allt fel 0 · kedjeregler och form 195/195 (30 formfall)
+✓ ak7-tp-brak-3-b · facit 30/30 · allt fel 0 · kedjeregler och form 195/195 (30 formfall)
+✓ ak7-tp-brak-4-a · facit 10/10 · allt fel 0 · kedjeregler och form 20/20 (10 formfall)
+✓ ak7-tp-brak-4-b · facit 10/10 · allt fel 0 · kedjeregler och form 20/20 (10 formfall)
+✓ RÖK GRÖN

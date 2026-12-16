@@ -644,6 +644,24 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   **Godkänt 2026-12-13 (Joachim i nattens order: "jag godkänner allt"):** `elevtext-grind.js --uppdatera`, granskningslistan
   omskriven.
 
+## Åk 7:s Terminsprov Bråk ombyggt med stegringen (order Joachim 2026-12-16)
+
+- [x] **Innehållsfilerna:** de åtta kontrollräknade filerna (`plugg-slutprov-brak-<nr>-<namn>-stegring-kontrollerad.md`,
+  A och B, ramverkschatten) kopierade till `doc/innehall/` utan "-stegring-kontrollerad", i stället för bokens förra filer.
+  Metodtexterna och avsnittsnamnen godkända i ordern (ordagrant i filerna).
+- [x] **Datan:** `js/data/repprov/ak7-tp-brak-1.js` … `-4.js` genererade ordagrant ur filerna med samma regler som förut.
+  Deluppgifter per variant: bok 1 34 (förut 26), bok 2 23 (16), bok 3 30 (21), bok 4 10 (8). Nytt löv i momentet
+  Tillsammans och skillnad (bok 4): `brak-sub:rakna`. Bok 4 står i filens ordning (svar 1 på frågan).
+- [x] **Generatorn:** storleksordning med deluppgifter och pil (bok 1 uppgift 9 a och b) som i Taluppfattning (`fraga`,
+  `ordning` och `visa` på delen; repprov-bok ritar talen, pilen och rutorna). Division med blandad form (bok 3 uppgift 9)
+  behövde ingen ändring: kvoten staplas som k2 d7:s bråk (`kvotFraga`), det blandade talet staplat i täljaren eller
+  nämnaren (svar 2 på frågan), och kärnan läser (1 1/2) som 1 + 1/2. Regeln "direkt förlängning godtas" (metodled, nattorder
+  del 5) följer uppgiften förläng båda bråken, nu bok 2 uppgift 5 (förut 4).
+- [x] **Grindar** (`verktyg/grindlogg/stegbrak-*-8eae28e.txt`): repprov, versionsmärkningen, elevtext (91 nya mallar, alla
+  ordagrant i innehållsfilerna, 0 utan godkännande), röken på de åtta böckerna (facit full pott, allt fel 0, kedjereglerna
+  och formen), flerruts och kontroll per bok, nämnare, flerruts och kontroll på repetitionssidorna, yt-kontrakt och keypad
+  på `ak7/terminsprov/`: gröna. Skärmbilder 1366×768 i Hämtade filer: bok 1 uppgift 9, bok 3 uppgift 9 och 10 (d).
+
 ## Åk 7:s Terminsprov Taluppfattning ombyggt med stegringen (order Joachim 2026-12-16)
 
 - [x] **Innehållsfilerna:** de tolv kontrollräknade filerna (`plugg-slutprov-taluppfattning-<nr>-<namn>-stegring-kontrollerad.md`,

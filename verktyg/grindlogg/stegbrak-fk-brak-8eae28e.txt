@@ -1,0 +1,9 @@
+✓ ak7-tp-brak-1-a · flerruts 10/10 (→ 24/34) · kontroll 48 rutor, 47 tomma, 1 loggad
+✓ ak7-tp-brak-1-b · flerruts 10/10 (→ 24/34) · kontroll 48 rutor, 47 tomma, 1 loggad
+✓ ak7-tp-brak-2-a · flerruts 7/7 (→ 16/23) · kontroll 23 rutor, 22 tomma, 1 loggad
+✓ ak7-tp-brak-2-b · flerruts 7/7 (→ 16/23) · kontroll 23 rutor, 22 tomma, 1 loggad
+✓ ak7-tp-brak-3-a · flerruts 10/10 (→ 20/30) · kontroll 30 rutor, 29 tomma, 1 loggad
+✓ ak7-tp-brak-3-b · flerruts 10/10 (→ 20/30) · kontroll 30 rutor, 29 tomma, 1 loggad
+✓ ak7-tp-brak-4-a · flerruts 0/0 (→ 10/10) · kontroll 10 rutor, 9 tomma, 1 loggad
+✓ ak7-tp-brak-4-b · flerruts 0/0 (→ 10/10) · kontroll 10 rutor, 9 tomma, 1 loggad
+✓ FLERRUTS OCH KONTROLL GRÖN
