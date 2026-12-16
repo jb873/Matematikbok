@@ -644,6 +644,22 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   **Godkänt 2026-12-13 (Joachim i nattens order: "jag godkänner allt"):** `elevtext-grind.js --uppdatera`, granskningslistan
   omskriven.
 
+## Åk 7:s Terminsprov Taluppfattning ombyggt med stegringen (order Joachim 2026-12-16)
+
+- [x] **Innehållsfilerna:** de tolv kontrollräknade filerna (`plugg-slutprov-taluppfattning-<nr>-<namn>-stegring-kontrollerad.md`,
+  A och B, ramverkschatten) kopierade till `doc/innehall/` utan "-stegring-kontrollerad", i stället för bokens förra filer.
+- [x] **Datan:** `js/data/repprov/ak7-tp-tal-1.js` … `-6.js` genererade ordagrant ur filerna med samma regler som förut.
+  Deluppgifter per variant: bok 1 59 (förut 45), bok 2 34 (26), bok 3 47 (33), bok 4 34 (27), bok 5 27 (21), bok 6 16
+  (14, nya uppgift 2 och 14). Nytt löv och ny momentrad i bok 6: `add-problem:problem` i Addition och subtraktion.
+  Bok 2 uppgift 3: "Beräkna med tiokompisar och hundrakompisar. Skriv mellanleden." (godkänd i ordern).
+- [x] **Storleksordningen med deluppgifter** (bok 1 uppgift 8, bok 4 uppgift 1, a och b): talen, pilen och rutorna per
+  deluppgift, som i åk 8 (`fraga` och `ordning` på delen; ingen ny komponent). Repprov-grinden läste talraden i delen bara
+  i prov med potenser; nu i delen där den står, annars i uppgiftens intro som förut (`--sabba ordning` ger rött).
+- [x] **Grindar** (`verktyg/grindlogg/stegtal-*-9424163.txt`): repprov, versionsmärkningen, elevtext (56 nya mallar, alla
+  ordagrant i innehållsfilerna, 0 utan godkännande), röken på de tolv böckerna (facit full pott, allt fel 0, kedjereglerna),
+  flerruts och kontroll per bok, nämnare, flerruts och kontroll på repetitionssidorna, yt-kontrakt och keypad på
+  `ak7/terminsprov/`: gröna.
+
 ## Problemlösningen i Terminsprovet använder problemlösningsmotorn (order Joachim 2026-12-15)
 
 - [x] **1. Följa instruktion (åk 7 bok 5 uppgift 1–2, åk 8 bok 9 uppgift 1, bok 10 uppgift 1 med parentes):** formen i

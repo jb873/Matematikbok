@@ -578,8 +578,9 @@ for (const p of prov) {
           else faktaKoll++;
         } else {
           // ORDNING: talraden i storleksordning
-          // åk 8 (2026-12-13): talraden står i delen (d.fraga), och ett tal kan vara skrivet med en potens (4 · 10⁻²)
-          const rad = String(d.fraga && p.potenser ? d.fraga : u.intro || '').trim().split(/\s{2,}/).map(x => p.brak ? vardeB(x, true) : p.potenser ? Math.round(varde(x) * 1e12) / 1e12 : Number(x.replace(/\s/g, '').replace(/[−–]/g, '-').replace(',', '.')));
+          // åk 8 (2026-12-13): talraden står i delen (d.fraga), och ett tal kan vara skrivet med en potens (4 · 10⁻²);
+          // åk 7 (stegringen, 2026-12-16): storleksordningen har delar a/b, talraden i delen
+          const rad = String(d.fraga || u.intro || '').trim().split(/\s{2,}/).map(x => p.brak ? vardeB(x, true) : p.potenser ? Math.round(varde(x) * 1e12) / 1e12 : Number(x.replace(/\s/g, '').replace(/[−–]/g, '-').replace(',', '.')));
           const sorterad = rad.slice().sort((a, b) => a - b);
           if (sorterad.join() !== d.ordning.join()) fel(`${var_}: ORDNING – facit ${d.ordning.join(' ; ')} är inte talraden ${rad.join(' ; ')} i storleksordning`);
           else faktaKoll++;

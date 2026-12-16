@@ -1,0 +1,13 @@
+✓ ak7-tp-tal-1-a · facit 59/59 · allt fel 0 · kedjeregler och form 0/0
+✓ ak7-tp-tal-1-b · facit 59/59 · allt fel 0 · kedjeregler och form 0/0
+✓ ak7-tp-tal-2-a · facit 34/34 · allt fel 0 · kedjeregler och form 100/100
+✓ ak7-tp-tal-2-b · facit 34/34 · allt fel 0 · kedjeregler och form 100/100
+✓ ak7-tp-tal-3-a · facit 47/47 · allt fel 0 · kedjeregler och form 135/135
+✓ ak7-tp-tal-3-b · facit 47/47 · allt fel 0 · kedjeregler och form 135/135
+✓ ak7-tp-tal-4-a · facit 34/34 · allt fel 0 · kedjeregler och form 65/65
+✓ ak7-tp-tal-4-b · facit 34/34 · allt fel 0 · kedjeregler och form 65/65
+✓ ak7-tp-tal-5-a · facit 27/27 · allt fel 0 · kedjeregler och form 0/0
+✓ ak7-tp-tal-5-b · facit 27/27 · allt fel 0 · kedjeregler och form 0/0
+✓ ak7-tp-tal-6-a · facit 16/16 · allt fel 0 · kedjeregler och form 0/0
+✓ ak7-tp-tal-6-b · facit 16/16 · allt fel 0 · kedjeregler och form 0/0
+✓ RÖK GRÖN
