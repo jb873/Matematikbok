@@ -644,6 +644,31 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   **Godkänt 2026-12-13 (Joachim i nattens order: "jag godkänner allt"):** `elevtext-grind.js --uppdatera`, granskningslistan
   omskriven.
 
+## Åk 7:s Terminsprov Algebra ombyggt med stegringen (order Joachim 2026-12-17)
+
+- [x] **Innehållsfilerna:** de tio kontrollräknade filerna (`plugg-slutprov-algebra-<nr>-<namn>-stegring-kontrollerad.md`,
+  A och B, ramverkschatten) kopierade till `doc/innehall/` utan "-stegring-kontrollerad", i stället för bokens förra filer.
+  Metodtexterna står ordagrant i filerna och är därmed godkända. En ändring enligt ordern: Mönster B uppgift 4 a
+  "(Figur: …)" som vanlig mening (ingen familj ritar 8, 11, 14 stickor), noterad i filens huvud.
+- [x] **Datan:** `js/data/repprov/ak7-tp-alg-1.js` … `-5.js` genererade ordagrant ur filerna med samma regler som förut;
+  problemlösningen med problemlösningsmotorn i oförändrad form. Deluppgifter per variant: Uttryck 24 (förut 18), Mönster
+  20 (14), Förenkla 23 (17), Ekvationer 12 (10), Problemlösning 10 problem (7).
+- [x] **Mönster uppgift 4:** figuren på deluppgiften (delens `figur`, som åk 8 bok 4 uppgift 3 d), befintliga familjer i
+  `svg-monster.js`: A 4a trianglar steg 2–4 (5, 7, 9; 2n + 3), A 4b sexhörningar steg 3–5 (5n + 11), B 4b triangelremsa
+  steg 3–5 (4n + 7). B 4a: "Figur 1 har 8 stickor, figur 2 har 11 stickor och figur 3 har 14 stickor." (3n + 5), som åk 8
+  (785d5d5). Repprov-grindens STICKFIGUREN prövar också figurer på delar; `--sabba stickor` ger 3 brott.
+- [x] **Generatorn:** insättning med uttryck utan siffra före "när" (Uttryck 6a "x + y när x = 8 och y = 3"); etikett med en
+  ensam variabel ("x:   ____", "x: svar 7", Problemlösning uppgift 7, kvadraten) är delens namn, som "Vinkel A:".
+- [x] **Kontrolläget** (`verktyg/repprov-sidprob.js`): radernas besked efter avslut (`.rp-rad-besked`, "✓ Löst!") på den
+  besvarade uppgiften räknas som dess markering, inte som ny text, som bladens bockar. Kontrollen per bok kördes första
+  gången på Ekvationer och larmade där; de obesvarade uppgifterna jämförs som förut.
+- [x] **Grindar** (`verktyg/grindlogg/stegalg-*-1904283.txt`): repprov (sabotage metodled, prob och stickor röda),
+  versionsmärkningen, elevtext (165 nya mallar, alla ordagrant i innehållsfilerna, 0 utan godkännande), spec-prob-bank,
+  prob-fuzz, röken på de tio böckerna (facit full pott, allt fel 0, kedjereglerna; problemlösningen också flerruts, kontroll
+  och annat x), flerruts och kontroll per bok, nämnare, flerruts och kontroll på repetitionssidorna, yt-kontrakt och keypad
+  på `ak7/terminsprov/`: gröna. Skärmbilder 1366×768 i Hämtade filer: Mönster uppgift 4 (A och B), Ekvationer uppgift 3
+  (a, och b–d på nästa uppslag), Problemlösning uppgift 1.
+
 ## Åk 7:s Terminsprov Bråk ombyggt med stegringen (order Joachim 2026-12-16)
 
 - [x] **Innehållsfilerna:** de åtta kontrollräknade filerna (`plugg-slutprov-brak-<nr>-<namn>-stegring-kontrollerad.md`,

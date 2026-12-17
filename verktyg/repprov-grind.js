@@ -107,7 +107,7 @@ if (sabba === 'ordning') { const d = prov.flatMap(p => p.uppgifter.flatMap(u => 
 if (sabba === 'lov') { prov[0].uppgifter[0].lov = 'finns:inte'; }
 // --sabba avrundning: rättningen som om ≈ vore fritt i procentdelarna (allt före sista ≈ faller bort)
 if (sabba === 'avrundning') { const org = R.rattaDel; R.rattaDel = (d, s) => org(d, d && d.procent && typeof s === 'string' && /≈/.test(s) ? s.replace(/^.*≈\s*/, '') : s); }
-if (sabba === 'stickor') { const u = prov.flatMap(p => p.uppgifter).find(u => u.figur && u.figur.typ === 'stickor'); if (u) u.figur.start += 1; }
+if (sabba === 'stickor') prov.forEach(p => p.uppgifter.forEach(u => [u].concat(u.delar).forEach(x => { if (x.figur && x.figur.typ === 'stickor') x.figur.start += 1; })));
 
 // --sabba facit: den första del vars fråga grinden kan räkna (tallinjens A, B, C står bara i bilden)
 if (sabba === 'facit') { const d = prov.flatMap(p => p.uppgifter.flatMap(u => u.delar)).find(d => d.svar != null && varde(d.fraga) != null); if (d) d.svar = d.svar + 1; }
@@ -1021,9 +1021,9 @@ if (R.tidKort(new Date(2026, 11, 6, 14, 32).getTime()) !== 'sön 6 dec 14.32') f
 // STICKFIGUREN (A1, Joachim 2026-12-11): figur: { typ: 'stickor', familj, start, antal } ritas med SvgMonster.figur, figur k =
 // familjens steg start + k − 1. De ritade antalen (räknade ur stickorna) ska vara datans antal (innehållsfilens figurtext),
 // facit ska ge dem för n = 1, 2, 3, och facit får inte vara familjens eget uttryck (det som står i k3:s blad).
+// Stegringen (2026-12-17): figuren kan stå på en deluppgift (Mönster uppgift 4 a och b); den prövas mot den delens facit.
 let stickfigurer = 0;
-for (const p of prov) for (const u of p.uppgifter) {
-  const f = u.figur;
+for (const p of prov) for (const u0 of p.uppgifter) for (const [f, u] of [[u0.figur, u0]].concat(u0.delar.map((d, i) => [d.figur, { nr: u0.nr + 'abcdefgh'[i], delar: [d] }]))) {
   if (!f || f.typ !== 'stickor') continue;
   stickfigurer++;
   const fam = window.SvgMonster && window.SvgMonster.FAMILJER[f.familj];

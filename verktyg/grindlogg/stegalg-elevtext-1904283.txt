@@ -1,0 +1,79 @@
+elevtext-grind: skannar 363 filer (243 js, 120 html) — exkluderat: Arkiv, .claude, verktyg, fonts, node_modules, .git, mallar
+
+js/data/repprov/ak7-tp-alg-1.js
+  - borttagen:        fraga | En biljett kostar y kr. Hur mycket kostar 8 biljetter?
+  - borttagen:        fraga | En påse väger y gram. Hur mycket väger 6 påsar?
+  - borttagen:        rubrik | Beräkna. Skriv mellanleden.
+  - borttagen:        rubrik | Skriv ett uttryck.
+  - borttagen:        rubrik | Svara med ett tal.
+
+js/data/repprov/ak7-tp-alg-2.js
+  - borttagen:        intro | Talföljden beskrivs av 4n + 6. Vilket nummer har talet 98 i talföljden? Ställ upp en ekvation och lös den med balansmetoden.
+  - borttagen:        intro | Talföljden beskrivs av 5n + 3. Vilket nummer har talet 103 i talföljden? Ställ upp en ekvation och lös den med balansmetoden.
+  - borttagen:        rubrik | Beräkna. Skriv mellanleden.
+  - borttagen:        rubrik | Lös uppgiften. Skriv uträkningen rad för rad.
+  - borttagen:        rubrik | Skriv de tre nästa talen.
+  - borttagen:        rubrik | Skriv ett uttryck för antalet stickor i figur n.
+  - borttagen:        rubrik | Skriv ett uttryck för tal nummer n.
+  - borttagen:        rubrik | Vilket av uttrycken beskriver talföljden? Skriv uttrycket.
+
+js/data/repprov/ak7-tp-alg-3.js
+  - borttagen:        fraga | 15y − y
+  - borttagen:        fraga | 17y − y
+  - borttagen:        fraga | 3y − 8y
+  - borttagen:        fraga | 4y · 6
+  - borttagen:        fraga | 9y · 3
+  - borttagen:        fraga | y + y + y + y + y + y + y + y + y
+  - borttagen:        rubrik | Förenkla.
+
+js/data/repprov/ak7-tp-alg-4.js
+  - borttagen:        rubrik | Lös ekvationen. Skriv mellanleden.
+
+js/data/repprov/ak7-tp-alg-5.js
+  - borttagen:        rubrik | Lös uppgiften. Skriv uträkningen rad för rad.
+
+js/data/repprov/ak7-tp-brak-1.js
+  - borttagen:        namn | Förlänga och förkorta
+  - borttagen:        namn | Jämföra bråk
+  - borttagen:        rubrik | Skriv i enklaste form.
+  - borttagen:        rubrik | Vilket tal saknas?
+
+js/data/repprov/ak7-tp-brak-2.js
+  - borttagen:        namn | Heltal och bråk
+  - borttagen:        namn | Lika nämnare
+  - borttagen:        namn | Olika nämnare
+  - borttagen:        rubrik | Beräkna. Skriv mellanleden.
+
+js/data/repprov/ak7-tp-brak-3.js
+  - borttagen:        namn | Division
+  - borttagen:        namn | Multiplikation
+  - borttagen:        rubrik | Beräkna. Skriv mellanleden.
+
+js/data/repprov/ak7-tp-tal-1.js
+  - borttagen:        rubrik | Vilket tal är jag? Jag är ett tvåsiffrigt jämnt tal. Jag är delbart med 7. Jag är större än 60 och mindre än 80.
+  - borttagen:        rubrik | Vilket tal är jag? Jag är ett tvåsiffrigt udda tal. Jag är delbart med 9. Jag är större än 50 och mindre än 70.
+
+js/data/repprov/ak7-tp-tal-2.js
+  - borttagen:        rubrik | Beräkna. Skriv mellanleden.
+
+js/data/repprov/ak7-tp-tal-5.js
+  - borttagen:        fraga | Minsta
+  - borttagen:        fraga | Största
+  - borttagen:        fraga | en decimal
+  - borttagen:        fraga | heltal
+  - borttagen:        fraga | hundratal
+  - borttagen:        fraga | tiotal
+  - borttagen:        fraga | tusental
+  - borttagen:        fraga | två decimaler
+  - borttagen:        rubrik | Avrunda 4,6372 till
+  - borttagen:        rubrik | Avrunda 58 349 till
+  - borttagen:        rubrik | Avrunda 73 586 till
+  - borttagen:        rubrik | Avrunda 8,2849 till
+  - borttagen:        rubrik | Du ska avrunda till hundratal. Skriv det minsta och det största heltalet som avrundas till 600.
+  - borttagen:        rubrik | Du ska avrunda till hundratal. Skriv det minsta och det största heltalet som avrundas till 900.
+
+────────────────────────────────────────
+Kopiorna (A9): 4 texter och 4 färger lika med ekvationssidans.
+Innehållsfilerna: 165 ny(a) mall(ar) står ordagrant i en innehållsfil i doc/innehall och räknas som godkända.
+Elevtext-låset: 0 ny(a) mall(ar) utan godkännande, 50 borttagna.
+En NY mall = elevtext som lagts till/ändrats. Granska den — är den din, kör --uppdatera för att godkänna.

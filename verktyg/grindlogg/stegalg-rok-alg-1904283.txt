@@ -1,0 +1,9 @@
+✓ ak7-tp-alg-1-a · facit 24/24 · allt fel 0 · regler 35/35 (ensamma svar 13, annan lösning 0, fel ordning 0)
+✓ ak7-tp-alg-1-b · facit 24/24 · allt fel 0 · regler 35/35 (ensamma svar 13, annan lösning 0, fel ordning 0)
+✓ ak7-tp-alg-2-a · facit 20/20 · allt fel 0 · regler 25/25 (ensamma svar 6, annan lösning 4, fel ordning 0)
+✓ ak7-tp-alg-2-b · facit 20/20 · allt fel 0 · regler 25/25 (ensamma svar 6, annan lösning 4, fel ordning 0)
+✓ ak7-tp-alg-3-a · facit 23/23 · allt fel 0 · regler 20/20 (ensamma svar 2, annan lösning 0, fel ordning 7)
+✓ ak7-tp-alg-3-b · facit 23/23 · allt fel 0 · regler 20/20 (ensamma svar 2, annan lösning 0, fel ordning 7)
+✓ ak7-tp-alg-4-a · facit 12/12 · allt fel 0 · regler 48/48 (ensamma svar 12, annan lösning 24, fel ordning 0)
+✓ ak7-tp-alg-4-b · facit 12/12 · allt fel 0 · regler 48/48 (ensamma svar 12, annan lösning 24, fel ordning 0)
+✓ RÖK GRÖN

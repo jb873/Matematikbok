@@ -1,6 +1,6 @@
 <!--
-KÄLLA: taluppfattningschatten 2026-12-11, plugg-slutprov-algebra-4-ekvationer-v2.md. Facit kontrollräknat av ramverkschatten 2026-12-11: insättningar och mellanled, talföljder och uttryck, förenklingar (bokstavsordning, undantaget för negativ första term), varje ekvationsrad (samma lösning, sista raden x = lösningen), uträkningsraderna och lästalens svar mot texten. Fel: inga.
-ÄNDRINGAR (ramverkschatten): inga.
+KÄLLA: Code 2026-12-17, stegringen i åk 7:s Terminsprov Uttryck/Mönster/Förenkla/Ekvationer/Problemlösning (plugg-slutprov-algebra-4-ekvationer-v3.md). Facit kontrollräknat av ramverkschatten 2026-12-17 med sympy: 219 förenklingar, insättningar och kedjor mot uppgiften, 278 ekvations- och uträkningsrader, ekvationsbokens 112 rader (första raden = uppgiften, sista x = …), talföljderna och de nya problemlösningssvaren. Fel: inga.
+ÄNDRINGAR: inga. Ersätter bokens tidigare innehållsfil.
 PLACERING: doc/innehall/plugg-slutprov-algebra-4-ekvationer.md
 -->
 
@@ -10,16 +10,19 @@ Bok 4 av fem i Plugg till slutprov, del 3 Algebra. Analysen står i `plugg-slutp
 
 - **Formen:** repetitionsprovets bok och fria ruta, en ruta per deluppgift. Inga mellanledsrutor, inga svarsrader och inga stödmeningar. Vad rutan behöver kunna för algebra står i avsnitt 4.
 - **Svarsformen** står i facit där den behövs (`form`): uttryck, förenklat uttryck, tal eller ekvationsrader.
-- **Rubrikerna:** "Beräkna. Skriv mellanleden." och "Lös ekvationen. Skriv mellanleden." där facit är märkt; annars en kort rubrik som säger vad som testas.
-- **Talen** är nya: inga uttryck, talföljder eller ekvationer finns i k3:s blad, banker eller test, eller två gånger i de fem böckerna (avsnittet Kontroll).
+- **Stegringen:** varje avsnitt börjar med en grundläggande uppgift (ett steg, enkla tal), sedan uppgifter på provets nivå och sist högst en svårare. Raden per uppgift står i Täckning.
+- **Uppgiftstexterna** säger vad eleven ska göra och med vilken metod: "Lös ekvationen med balansmetoden. Gör samma sak i båda leden. Skriv raderna.", "… Ta först bort talet som läggs till eller dras bort, och dela sedan. Skriv raderna.", "… Samla x i ett led först. Skriv raderna.".
+- **Talen** i de nya uppgifterna är nya: inga uttryck, talföljder eller ekvationer finns i k3:s blad, banker eller test, i någon annan Terminsprovbok (åk 7 och åk 8) eller i bokens förra version (avsnittet Kontroll).
 
 ## Täckning
 
-| Metod (löv och typ) | Uppgift | Kommentar |
-|---|---|---|
-| alg-ekv-ensidig:rakna – steg 1 En operation (+, −, ·, /) | 1 |  |
-| alg-ekv-ensidig:rakna – steg 2 Två operationer | 2 |  |
-| alg-ekv-badaled:rakna – steg 3 Variabel i båda leden | 3 |  |
+Stegringen per uppgift (KONVENTIONER, STEGRINGEN I TERMINSPROVET): först grund (ett steg, enkla tal), sedan provnivå, sist högst en svårare. (ny) = tillagd i v3.
+
+| Avsnitt, uppgift | Löv | Grund | Provnivå | Svårare |
+|---|---|---|---|---|
+| Ett steg, uppgift 1 | `alg-ekv-ensidig:rakna` | 1a x + 7 = 19 | 1b x − 6 = 15; 1c 3x = 24; 1d x/4 = 6 | – |
+| Två steg, uppgift 2 | `alg-ekv-ensidig:rakna` | 2a 3x + 1 = 10 (ny) | 2b 3x + 5 = 26; 2c 4x − 7 = 21 | 2d x/3 + 2 = 9 |
+| Variabel i båda leden, uppgift 3 | `alg-ekv-badaled:rakna` | 3a 3x = x + 8 (ny) | 3b 4x + 9 = 3x + 15; 3c 5x + 3 = 2x + 18 | 3d 6x − 4 = 2x + 16 |
 
 ## Momenten (staplarna)
 
@@ -35,7 +38,7 @@ Bok 4 av fem i Plugg till slutprov, del 3 Algebra. Analysen står i `plugg-slutp
 
 ### Ett steg
 
-**1** Lös ekvationen. Skriv mellanleden. [ekvationssidan steg 1 En operation] ‹alg-ekv-ensidig:rakna›
+**1** Lös ekvationen med balansmetoden. Gör samma sak i båda leden. Skriv raderna. [ekvationssidan steg 1 En operation] ‹alg-ekv-ensidig:rakna›
 
 a) x + 7 = 19   ____
 
@@ -47,23 +50,27 @@ d) x/4 = 6   ____
 
 ### Två steg
 
-**2** Lös ekvationen. Skriv mellanleden. [ekvationssidan steg 2 Två operationer] ‹alg-ekv-ensidig:rakna›
+**2** Lös ekvationen med balansmetoden. Ta först bort talet som läggs till eller dras bort, och dela sedan. Skriv raderna. [ekvationssidan steg 2 Två operationer] ‹alg-ekv-ensidig:rakna›
 
-a) 3x + 5 = 26   ____
+a) 3x + 1 = 10   ____
 
-b) 4x − 7 = 21   ____
+b) 3x + 5 = 26   ____
 
-c) x/3 + 2 = 9   ____
+c) 4x − 7 = 21   ____
+
+d) x/3 + 2 = 9   ____
 
 ### Variabel i båda leden
 
-**3** Lös ekvationen. Skriv mellanleden. [ekvationssidan steg 3 Variabel i båda leden] ‹alg-ekv-badaled:rakna›
+**3** Lös ekvationen med balansmetoden. Samla x i ett led först. Skriv raderna. [ekvationssidan steg 3 Variabel i båda leden] ‹alg-ekv-badaled:rakna›
 
-a) 5x + 3 = 2x + 18   ____
+a) 3x = x + 8   ____
 
-b) 6x − 4 = 2x + 16   ____
+b) 4x + 9 = 3x + 15   ____
 
-c) 4x + 9 = 3x + 15   ____
+c) 5x + 3 = 2x + 18   ____
+
+d) 6x − 4 = 2x + 16   ____
 
 ---
 
@@ -101,7 +108,19 @@ d) (mellanled: true; balansmetoden i läget utskriven, minst 3 rader med ekvatio
 
    x = 24
 
-**2** a) (mellanled: true; balansmetoden i läget utskriven, minst 5 rader med ekvationen; kontroll: 3 · 7 + 5 = 26, 26 = 26)
+**2** a) (mellanled: true; balansmetoden i läget utskriven, minst 5 rader med ekvationen; kontroll: 3 · 3 + 1 = 10, 10 = 10)
+
+   3x + 1 = 10
+
+   3x + 1 − 1 = 10 − 1
+
+   3x = 9
+
+   3x/3 = 9/3
+
+   x = 3
+
+b) (mellanled: true; balansmetoden i läget utskriven, minst 5 rader med ekvationen; kontroll: 3 · 7 + 5 = 26, 26 = 26)
 
    3x + 5 = 26
 
@@ -113,7 +132,7 @@ d) (mellanled: true; balansmetoden i läget utskriven, minst 3 rader med ekvatio
 
    x = 7
 
-b) (mellanled: true; balansmetoden i läget utskriven, minst 5 rader med ekvationen; kontroll: 4 · 7 − 7 = 21, 21 = 21)
+c) (mellanled: true; balansmetoden i läget utskriven, minst 5 rader med ekvationen; kontroll: 4 · 7 − 7 = 21, 21 = 21)
 
    4x − 7 = 21
 
@@ -125,7 +144,7 @@ b) (mellanled: true; balansmetoden i läget utskriven, minst 5 rader med ekvatio
 
    x = 7
 
-c) (mellanled: true; balansmetoden i läget utskriven, minst 5 rader med ekvationen; kontroll: 21/3 + 2 = 9, 9 = 9)
+d) (mellanled: true; balansmetoden i läget utskriven, minst 5 rader med ekvationen; kontroll: 21/3 + 2 = 9, 9 = 9)
 
    x/3 + 2 = 9
 
@@ -137,7 +156,31 @@ c) (mellanled: true; balansmetoden i läget utskriven, minst 5 rader med ekvatio
 
    x = 21
 
-**3** a) (mellanled: true; balansmetoden i läget utskriven, minst 7 rader med ekvationen; kontroll: 5 · 5 + 3 = 28, 2 · 5 + 18 = 28)
+**3** a) (mellanled: true; balansmetoden i läget utskriven, minst 5 rader med ekvationen; kontroll: 3 · 4 = 12, 4 + 8 = 12)
+
+   3x = x + 8
+
+   3x − x = x + 8 − x
+
+   2x = 8
+
+   2x/2 = 8/2
+
+   x = 4
+
+b) (mellanled: true; balansmetoden i läget utskriven, minst 5 rader med ekvationen; kontroll: 4 · 6 + 9 = 33, 3 · 6 + 15 = 33)
+
+   4x + 9 = 3x + 15
+
+   4x + 9 − 3x = 3x + 15 − 3x
+
+   x + 9 = 15
+
+   x + 9 − 9 = 15 − 9
+
+   x = 6
+
+c) (mellanled: true; balansmetoden i läget utskriven, minst 7 rader med ekvationen; kontroll: 5 · 5 + 3 = 28, 2 · 5 + 18 = 28)
 
    5x + 3 = 2x + 18
 
@@ -153,7 +196,7 @@ c) (mellanled: true; balansmetoden i läget utskriven, minst 5 rader med ekvatio
 
    x = 5
 
-b) (mellanled: true; balansmetoden i läget utskriven, minst 7 rader med ekvationen; kontroll: 6 · 5 − 4 = 26, 2 · 5 + 16 = 26)
+d) (mellanled: true; balansmetoden i läget utskriven, minst 7 rader med ekvationen; kontroll: 6 · 5 − 4 = 26, 2 · 5 + 16 = 26)
 
    6x − 4 = 2x + 16
 
@@ -169,28 +212,15 @@ b) (mellanled: true; balansmetoden i läget utskriven, minst 7 rader med ekvatio
 
    x = 5
 
-c) (mellanled: true; balansmetoden i läget utskriven, minst 5 rader med ekvationen; kontroll: 4 · 6 + 9 = 33, 3 · 6 + 15 = 33)
-
-   4x + 9 = 3x + 15
-
-   4x + 9 − 3x = 3x + 15 − 3x
-
-   x + 9 = 15
-
-   x + 9 − 9 = 15 − 9
-
-   x = 6
-
 ---
 
 ## Kontroll med skript
 
-- Facit: varje led i kedjorna har uttryckets värde (räknat exakt), och första ledet är avskriften med talet insatt. Förenklade svar är prövade mot uppgiften (samma uttryck) och mot ordningsregeln. Mönstrens uttryck ger talföljden för n = 1, 2, 3 och 4, och talföljderna har konstant differens eller konstant ökning av differensen. Lästalen ger heltal.
-- Ekvationerna: varje rad har samma lösning som ekvationen, sista raden är x = lösningen, antalet rader är minst 1 + 2n (n räknat som `EkvParser.operationer`), och lösningen är insatt i ekvationen (båda leden har samma värde).
-- Märkning: `mellanled` där ett led före svaret har fler räknetecken än frågan, annars `metodled`. 10 deluppgifter med mellanled och 0 med metodled.
+- Facit: varje insättningskedja har uttryckets värde i varje led och första ledet är uttrycket med talet insatt; förenklade svar har samma värde som uppgiften (prövat med två värden på x och y); mönstrens uttryck ger talföljden för n = 1–4 och figurens antal för figur 1–3; talföljderna har konstant differens (eller konstant ökning av differensen i uppgiften om ökningen som växer); varje ekvationsrad har samma lösning som ekvationen och sista raden är variabeln ensam; problemlösningens svar är prövade mot texten (summa, omkrets, vinkelsumman 180°). Gamla och nya deluppgifter, A och B.
 - Fel: inga.
-- Uttrycken: inget finns i k3 d1–d5:s innehållsfiler, blad, banker eller test (doc/innehall/k3-*.md, blad-k3-*.js, ekvationssidans STEG, prob-bank-ak7.js, k3-fardiga-test.js, åttans k3-blad; 10826 uttryck och talföljder), och inget finns två gånger i de fem böckerna. Problemlösningens texter har inte samma tal som någon uppgift i banken.
-- A mot B: samma typer, samma ordning, samma antal deluppgifter och rader och samma märkning (kontrollerat). Inga gemensamma uttryck och inga gemensamma tal i samma uppgift utöver 0–12.
+- Dubbletter: varje ny deluppgifts uttryck, ekvation eller text söktes ordagrant (utan mellanslag) och varje talföljd som en följd med högst tolv tecken mellan talen, i 217 filer: k3:s innehållsfiler (`doc/innehall/k3-*.md`), bladen (`js/motor/blad/blad-k3-*.js`), ekvationssidan, banken (`prob-bank-ak7.js`, öva mer), de färdiga testen, alla Terminsprovböcker (innehållsfiler och data, åk 7 och åk 8) utom bokens egna filer.
+- Träffar som står kvar, granskade för hand; ingen är samma uppgift (talen står i en annan sorts uppgift, en figurfamiljs lista eller en annan text): inga.
+- A mot B: samma typer, samma ordning, samma antal deluppgifter och samma märkning. Inga gemensamma nya uttryck eller talföljder.
 
 ## 4 Avvikelser och förslag (byggs inte innan du godkänt)
 
@@ -204,3 +234,15 @@ c) (mellanled: true; balansmetoden i läget utskriven, minst 5 rader med ekvatio
 2. **Märkningen** är `mellanled: true` på alla ekvationer: raderna där operationen skrivs ut på båda sidor har fler räknetecken än ekvationen. Kravet är balansmetodens rader i läget `utskriven` (k3 d4).
 3. **Facits väg i uppgift 3:** den mindre x-termen dras bort först, sedan talet, sist division. Andra rätta vägar godtas av rättaren (omkastning tillåten, inte krävd).
 4. **Division** skrivs med bråkknappen ("3x/3 = 15/3" ritas staplat), som på ekvationssidan.
+
+## Ändrat i v3
+
+**Stegringen (KONVENTIONER, STEGRINGEN I TERMINSPROVET):**
+
+- Ett steg: 1a–1d har redan alla fyra räknesätten med ett steg (x + 7, x − 6, 3x, x/4 i A).
+- Ny grunduppgift först i uppgift 2 (2a, två steg med små tal och svaret 3) och 3 (3a, variabel i båda leden utan sifferterm i vänsterledet).
+- Svårare sist: x/3 + 2 = 9 (2d, division och addition) och 6x − 4 = 2x + 16 (3d, minus i vänsterledet) står sist; 4x + 9 = 3x + 15 (en x-term kvar) står före 5x + 3 = 2x + 18.
+
+**Metoden i uppgiftstexten:** förut "Lös ekvationen. Skriv mellanleden." på alla. Nu "Lös ekvationen med balansmetoden. Gör samma sak i båda leden. Skriv raderna.", "… Ta först bort talet som läggs till eller dras bort, och dela sedan. Skriv raderna.", "… Samla x i ett led först. Skriv raderna.".
+
+**Nya nummer:** samma uppgiftsnummer, nya bokstäver. De gamla ekvationerna och deras rader står ordagrant.

@@ -1,0 +1,11 @@
+OK  ak7-tp-alg-5-a facit: 10/10
+OK  ak7-tp-alg-5-a allt fel: 0/10
+OK  ak7-tp-alg-5-a flerruts: 10/10, 0 felfyllda, uppgifter rätt trots fel: inga
+OK  ak7-tp-alg-5-a kontroll: 9/10 tomma, 0 markerade, 0 ny text, 1 loggat
+OK  ak7-tp-alg-5-a annat x: 10/10, 10 problem, 6 med annat x, 10 "✓ Löst!", 35 fel i sidans kärna fällda
+OK  ak7-tp-alg-5-b facit: 10/10
+OK  ak7-tp-alg-5-b allt fel: 0/10
+OK  ak7-tp-alg-5-b flerruts: 10/10, 0 felfyllda, uppgifter rätt trots fel: inga
+OK  ak7-tp-alg-5-b kontroll: 9/10 tomma, 0 markerade, 0 ny text, 1 loggat
+OK  ak7-tp-alg-5-b annat x: 10/10, 10 problem, 6 med annat x, 10 "✓ Löst!", 35 fel i sidans kärna fällda
+RÖK GRÖN (2 böcker)

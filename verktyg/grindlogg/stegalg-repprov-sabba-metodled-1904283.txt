@@ -1,0 +1,587 @@
+  ✗ ak7-tp-alg-1-a 4a: FACIT – facit "15" rättas inte som rätt
+  ✗ ak7-tp-alg-1-a 4d: FACIT – facit "15" rättas inte som rätt
+  ✗ ak7-tp-alg-1-a 5a: FACIT – facit "5" rättas inte som rätt
+  ✗ ak7-tp-alg-1-a 6a: FACIT – facit "11" rättas inte som rätt
+  ✗ ak7-tp-alg-1-a 7b: FACIT – facit "150" rättas inte som rätt
+  ✗ ak7-tp-alg-1-b 4a: FACIT – facit "19" rättas inte som rätt
+  ✗ ak7-tp-alg-1-b 4d: FACIT – facit "30" rättas inte som rätt
+  ✗ ak7-tp-alg-1-b 5a: FACIT – facit "7" rättas inte som rätt
+  ✗ ak7-tp-alg-1-b 6a: FACIT – facit "16" rättas inte som rätt
+  ✗ ak7-tp-alg-1-b 7b: FACIT – facit "90" rättas inte som rätt
+  ✗ ak7-tp-alg-2-a 5a: FACIT – facit "60" rättas inte som rätt
+  ✗ ak7-tp-alg-2-b 5a: FACIT – facit "120" rättas inte som rätt
+  ✗ ak7-tp-alg-3-a 5b: FACIT – facit "48" rättas inte som rätt
+  ✗ ak7-tp-alg-3-b 5b: FACIT – facit "45" rättas inte som rätt
+  ✗ ak7-tp-brak-2-a 2a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 5/12 godtas
+  ✗ ak7-tp-brak-2-a 2b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 3 5/7 godtas
+  ✗ ak7-tp-brak-2-a 2c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1 2/9 godtas
+  ✗ ak7-tp-brak-2-a 2d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 3 5/8 godtas
+  ✗ ak7-tp-brak-2-a 3a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 7/9 godtas
+  ✗ ak7-tp-brak-2-a 3b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1/2 godtas
+  ✗ ak7-tp-brak-2-a 3c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 3/5 godtas
+  ✗ ak7-tp-brak-2-a 3d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1 1/2 godtas
+  ✗ ak7-tp-brak-2-a 4a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 7/9 godtas
+  ✗ ak7-tp-brak-2-a 4b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 9/10 godtas
+  ✗ ak7-tp-brak-2-a 4c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 3/4 godtas
+  ✗ ak7-tp-brak-2-a 5a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 7/10 godtas
+  ✗ ak7-tp-brak-2-a 5b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 13/21 godtas
+  ✗ ak7-tp-brak-2-a 5c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 11/24 godtas
+  ✗ ak7-tp-brak-2-a 5d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1 7/20 godtas
+  ✗ ak7-tp-brak-2-b 2a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 3/10 godtas
+  ✗ ak7-tp-brak-2-b 2b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 2 1/7 godtas
+  ✗ ak7-tp-brak-2-b 2c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1 7/11 godtas
+  ✗ ak7-tp-brak-2-b 2d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 2 1/6 godtas
+  ✗ ak7-tp-brak-2-b 3a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 8/11 godtas
+  ✗ ak7-tp-brak-2-b 3b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 2/3 godtas
+  ✗ ak7-tp-brak-2-b 3c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 3/7 godtas
+  ✗ ak7-tp-brak-2-b 3d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1 2/3 godtas
+  ✗ ak7-tp-brak-2-b 4a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 7/8 godtas
+  ✗ ak7-tp-brak-2-b 4b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 13/20 godtas
+  ✗ ak7-tp-brak-2-b 4c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 3/4 godtas
+  ✗ ak7-tp-brak-2-b 5a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 8/15 godtas
+  ✗ ak7-tp-brak-2-b 5b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 43/72 godtas
+  ✗ ak7-tp-brak-2-b 5c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 8/15 godtas
+  ✗ ak7-tp-brak-2-b 5d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1 5/18 godtas
+  ✗ ak7-tp-brak-3-a 1a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 8/9 godtas
+  ✗ ak7-tp-brak-3-a 1b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 3 1/3 godtas
+  ✗ ak7-tp-brak-3-a 1c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1 1/2 godtas
+  ✗ ak7-tp-brak-3-a 2a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 5 godtas
+  ✗ ak7-tp-brak-3-a 2b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 21 godtas
+  ✗ ak7-tp-brak-3-a 2c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 18 godtas
+  ✗ ak7-tp-brak-3-a 2d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 35 godtas
+  ✗ ak7-tp-brak-3-a 3a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 4/35 godtas
+  ✗ ak7-tp-brak-3-a 3b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 3/14 godtas
+  ✗ ak7-tp-brak-3-a 4a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 8 godtas
+  ✗ ak7-tp-brak-3-a 4b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 7 1/2 godtas
+  ✗ ak7-tp-brak-3-a 4c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 4 2/3 godtas
+  ✗ ak7-tp-brak-3-a 7a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 3/8 godtas
+  ✗ ak7-tp-brak-3-a 7b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 3/4 godtas
+  ✗ ak7-tp-brak-3-a 7c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1 7/8 godtas
+  ✗ ak7-tp-brak-3-a 8a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 3 1/2 godtas
+  ✗ ak7-tp-brak-3-a 8b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 4 1/6 godtas
+  ✗ ak7-tp-brak-3-a 9a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1/2 godtas
+  ✗ ak7-tp-brak-3-a 9b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 6 godtas
+  ✗ ak7-tp-brak-3-a 9c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 2 2/3 godtas
+  ✗ ak7-tp-brak-3-b 1a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 10/11 godtas
+  ✗ ak7-tp-brak-3-b 1b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 2 1/4 godtas
+  ✗ ak7-tp-brak-3-b 1c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 2 4/5 godtas
+  ✗ ak7-tp-brak-3-b 2a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 7 godtas
+  ✗ ak7-tp-brak-3-b 2b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 12 godtas
+  ✗ ak7-tp-brak-3-b 2c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 36 godtas
+  ✗ ak7-tp-brak-3-b 2d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 12 godtas
+  ✗ ak7-tp-brak-3-b 3a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 3/40 godtas
+  ✗ ak7-tp-brak-3-b 3b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 3/20 godtas
+  ✗ ak7-tp-brak-3-b 4a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 6 godtas
+  ✗ ak7-tp-brak-3-b 4b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 8 3/4 godtas
+  ✗ ak7-tp-brak-3-b 4c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 13 1/2 godtas
+  ✗ ak7-tp-brak-3-b 7a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 8/15 godtas
+  ✗ ak7-tp-brak-3-b 7b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 2/3 godtas
+  ✗ ak7-tp-brak-3-b 7c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1 3/4 godtas
+  ✗ ak7-tp-brak-3-b 8a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 7 1/5 godtas
+  ✗ ak7-tp-brak-3-b 8b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 2 4/5 godtas
+  ✗ ak7-tp-brak-3-b 9a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 2/3 godtas
+  ✗ ak7-tp-brak-3-b 9b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 3 godtas
+  ✗ ak7-tp-brak-3-b 9c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 2 7/10 godtas
+  ✗ ak7-tp-tal-2-a 2a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 125 godtas
+  ✗ ak7-tp-tal-2-a 2b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 443 godtas
+  ✗ ak7-tp-tal-2-a 2c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 2383 godtas
+  ✗ ak7-tp-tal-2-a 2d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 6,63 godtas
+  ✗ ak7-tp-tal-2-a 3a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 27 godtas
+  ✗ ak7-tp-tal-2-a 3b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 148 godtas
+  ✗ ak7-tp-tal-2-a 3c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 15,9 godtas
+  ✗ ak7-tp-tal-2-a 4a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 33 godtas
+  ✗ ak7-tp-tal-2-a 4b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 36 godtas
+  ✗ ak7-tp-tal-2-a 4c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 314 godtas
+  ✗ ak7-tp-tal-2-a 4d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 3,4 godtas
+  ✗ ak7-tp-tal-2-a 5a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 4 godtas
+  ✗ ak7-tp-tal-2-a 5b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 16 godtas
+  ✗ ak7-tp-tal-2-a 5c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 36 godtas
+  ✗ ak7-tp-tal-2-a 5d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 0,25 godtas
+  ✗ ak7-tp-tal-2-b 2a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 133 godtas
+  ✗ ak7-tp-tal-2-b 2b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 654 godtas
+  ✗ ak7-tp-tal-2-b 2c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 3483 godtas
+  ✗ ak7-tp-tal-2-b 2d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 8,43 godtas
+  ✗ ak7-tp-tal-2-b 3a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 25 godtas
+  ✗ ak7-tp-tal-2-b 3b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 129 godtas
+  ✗ ak7-tp-tal-2-b 3c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 18,4 godtas
+  ✗ ak7-tp-tal-2-b 4a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 35 godtas
+  ✗ ak7-tp-tal-2-b 4b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 34 godtas
+  ✗ ak7-tp-tal-2-b 4c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 426 godtas
+  ✗ ak7-tp-tal-2-b 4d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 4,6 godtas
+  ✗ ak7-tp-tal-2-b 5a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 5 godtas
+  ✗ ak7-tp-tal-2-b 5b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 13 godtas
+  ✗ ak7-tp-tal-2-b 5c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 34 godtas
+  ✗ ak7-tp-tal-2-b 5d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 0,45 godtas
+  ✗ ak7-tp-tal-3-a 2a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 48 godtas
+  ✗ ak7-tp-tal-3-a 2b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 54 godtas
+  ✗ ak7-tp-tal-3-a 2c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 430 godtas
+  ✗ ak7-tp-tal-3-a 2d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 21 godtas
+  ✗ ak7-tp-tal-3-a 2e: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 230 godtas
+  ✗ ak7-tp-tal-3-a 2f: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 900 godtas
+  ✗ ak7-tp-tal-3-a 7a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 40 godtas
+  ✗ ak7-tp-tal-3-a 7b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 400 godtas
+  ✗ ak7-tp-tal-3-a 7c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 40 godtas
+  ✗ ak7-tp-tal-3-a 9a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 20 godtas
+  ✗ ak7-tp-tal-3-a 9b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 3 godtas
+  ✗ ak7-tp-tal-3-a 9d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 40 godtas
+  ✗ ak7-tp-tal-3-a 11a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 2000 godtas
+  ✗ ak7-tp-tal-3-a 11b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 20000 godtas
+  ✗ ak7-tp-tal-3-a 11c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 0,006 godtas
+  ✗ ak7-tp-tal-3-b 2a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 56 godtas
+  ✗ ak7-tp-tal-3-b 2b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 72 godtas
+  ✗ ak7-tp-tal-3-b 2c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 370 godtas
+  ✗ ak7-tp-tal-3-b 2d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 36 godtas
+  ✗ ak7-tp-tal-3-b 2e: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1300 godtas
+  ✗ ak7-tp-tal-3-b 2f: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 490 godtas
+  ✗ ak7-tp-tal-3-b 7a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 30 godtas
+  ✗ ak7-tp-tal-3-b 7b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 400 godtas
+  ✗ ak7-tp-tal-3-b 7c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 42 godtas
+  ✗ ak7-tp-tal-3-b 9a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 30 godtas
+  ✗ ak7-tp-tal-3-b 9b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 7 godtas
+  ✗ ak7-tp-tal-3-b 9d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 80 godtas
+  ✗ ak7-tp-tal-3-b 11a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 2000 godtas
+  ✗ ak7-tp-tal-3-b 11b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 30000 godtas
+  ✗ ak7-tp-tal-3-b 11c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 0,008 godtas
+  ✗ ak7-tp-tal-4-a 5a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 20 godtas
+  ✗ ak7-tp-tal-4-a 5b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 60 godtas
+  ✗ ak7-tp-tal-4-a 5c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 8 godtas
+  ✗ ak7-tp-tal-4-a 5d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 48 godtas
+  ✗ ak7-tp-tal-4-a 6a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 29 godtas
+  ✗ ak7-tp-tal-4-a 6b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 24 godtas
+  ✗ ak7-tp-tal-4-a 6c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 10 godtas
+  ✗ ak7-tp-tal-4-a 6d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 26 godtas
+  ✗ ak7-tp-tal-4-a 7a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 7 godtas
+  ✗ ak7-tp-tal-4-a 7b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 18 godtas
+  ✗ ak7-tp-tal-4-a 7c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 10 godtas
+  ✗ ak7-tp-tal-4-a 7d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 20 godtas
+  ✗ ak7-tp-tal-4-a 7e: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 11,5 godtas
+  ✗ ak7-tp-tal-4-b 5a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 30 godtas
+  ✗ ak7-tp-tal-4-b 5b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 100 godtas
+  ✗ ak7-tp-tal-4-b 5c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 9 godtas
+  ✗ ak7-tp-tal-4-b 5d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 72 godtas
+  ✗ ak7-tp-tal-4-b 6a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 31 godtas
+  ✗ ak7-tp-tal-4-b 6b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 39 godtas
+  ✗ ak7-tp-tal-4-b 6c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 6 godtas
+  ✗ ak7-tp-tal-4-b 6d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 28 godtas
+  ✗ ak7-tp-tal-4-b 7a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 10 godtas
+  ✗ ak7-tp-tal-4-b 7b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 33 godtas
+  ✗ ak7-tp-tal-4-b 7c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 10 godtas
+  ✗ ak7-tp-tal-4-b 7d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 37 godtas
+  ✗ ak7-tp-tal-4-b 7e: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 14,5 godtas
+  ✗ ak8-tp-alg-1-a 5a: FACIT – facit "42" rättas inte som rätt
+  ✗ ak8-tp-alg-1-a 6a: FACIT – facit "7,5" rättas inte som rätt
+  ✗ ak8-tp-alg-1-a 6c: FACIT – facit "20" rättas inte som rätt
+  ✗ ak8-tp-alg-1-a 6d: FACIT – facit "−6" rättas inte som rätt
+  ✗ ak8-tp-alg-1-a 7a: FACIT – facit "20" rättas inte som rätt
+  ✗ ak8-tp-alg-1-b 5a: FACIT – facit "72" rättas inte som rätt
+  ✗ ak8-tp-alg-1-b 6a: FACIT – facit "17,5" rättas inte som rätt
+  ✗ ak8-tp-alg-1-b 6c: FACIT – facit "35" rättas inte som rätt
+  ✗ ak8-tp-alg-1-b 6d: FACIT – facit "−1" rättas inte som rätt
+  ✗ ak8-tp-alg-1-b 7a: FACIT – facit "22" rättas inte som rätt
+  ✗ ak8-tp-alg-4-a 4a: FACIT – facit "40" rättas inte som rätt
+  ✗ ak8-tp-alg-4-a 4b: FACIT – facit "4" rättas inte som rätt
+  ✗ ak8-tp-alg-4-b 4a: FACIT – facit "58" rättas inte som rätt
+  ✗ ak8-tp-alg-4-b 4b: FACIT – facit "6" rättas inte som rätt
+  ✗ ak8-tp-alg-5-a 8d: FACIT – facit "146" rättas inte som rätt
+  ✗ ak8-tp-alg-5-b 8d: FACIT – facit "222" rättas inte som rätt
+  ✗ ak8-tp-proc-1-a 3a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 8 % godtas
+  ✗ ak8-tp-proc-1-a 3b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 56 % godtas
+  ✗ ak8-tp-proc-1-a 3c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 16 % godtas
+  ✗ ak8-tp-proc-1-a 3d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 46 % godtas
+  ✗ ak8-tp-proc-1-a 4a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 43 % godtas
+  ✗ ak8-tp-proc-1-a 4b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 61 % godtas
+  ✗ ak8-tp-proc-1-a 4c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 21 % godtas
+  ✗ ak8-tp-proc-1-a 5a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 50 % godtas
+  ✗ ak8-tp-proc-1-a 5b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 80 % godtas
+  ✗ ak8-tp-proc-1-a 5c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 25 % godtas
+  ✗ ak8-tp-proc-1-a 6b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 31/50 godtas
+  ✗ ak8-tp-proc-1-a 6c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 23/25 godtas
+  ✗ ak8-tp-proc-1-a 6d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1/8 godtas
+  ✗ ak8-tp-proc-1-a 7a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 62 % godtas
+  ✗ ak8-tp-proc-1-a 7b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 33 % godtas
+  ✗ ak8-tp-proc-1-a 7c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 45 % godtas
+  ✗ ak8-tp-proc-1-b 3a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 88 % godtas
+  ✗ ak8-tp-proc-1-b 3b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 6 % godtas
+  ✗ ak8-tp-proc-1-b 3c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 28 % godtas
+  ✗ ak8-tp-proc-1-b 3d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 42 % godtas
+  ✗ ak8-tp-proc-1-b 4a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 41 % godtas
+  ✗ ak8-tp-proc-1-b 4b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 51 % godtas
+  ✗ ak8-tp-proc-1-b 4c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 53 % godtas
+  ✗ ak8-tp-proc-1-b 5a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 50 % godtas
+  ✗ ak8-tp-proc-1-b 5b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 20 % godtas
+  ✗ ak8-tp-proc-1-b 5c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 80 % godtas
+  ✗ ak8-tp-proc-1-b 6b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 7/50 godtas
+  ✗ ak8-tp-proc-1-b 6c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 12/25 godtas
+  ✗ ak8-tp-proc-1-b 6d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 3/8 godtas
+  ✗ ak8-tp-proc-1-b 7a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 57 % godtas
+  ✗ ak8-tp-proc-1-b 7b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 41 % godtas
+  ✗ ak8-tp-proc-1-b 7c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 45 % godtas
+  ✗ ak8-tp-proc-2-a 1a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 56 % godtas
+  ✗ ak8-tp-proc-2-a 1b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 52 % godtas
+  ✗ ak8-tp-proc-2-a 1c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 64 % godtas
+  ✗ ak8-tp-proc-2-a 1d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 66 % godtas
+  ✗ ak8-tp-proc-2-a 2a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 62 % godtas
+  ✗ ak8-tp-proc-2-a 2b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 61 % godtas
+  ✗ ak8-tp-proc-2-a 2c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 42 % godtas
+  ✗ ak8-tp-proc-2-a 3a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 50 % godtas
+  ✗ ak8-tp-proc-2-a 3b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 25 % godtas
+  ✗ ak8-tp-proc-2-a 3c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 40 % godtas
+  ✗ ak8-tp-proc-2-a 4a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 16 godtas
+  ✗ ak8-tp-proc-2-a 4b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 28 godtas
+  ✗ ak8-tp-proc-2-a 4c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 24 godtas
+  ✗ ak8-tp-proc-2-a 4d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 31,5 godtas
+  ✗ ak8-tp-proc-2-a 5a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 63 godtas
+  ✗ ak8-tp-proc-2-a 5b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 114 godtas
+  ✗ ak8-tp-proc-2-a 5c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 72 godtas
+  ✗ ak8-tp-proc-2-a 6a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 200 godtas
+  ✗ ak8-tp-proc-2-a 6b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 38 godtas
+  ✗ ak8-tp-proc-2-a 6c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 40 godtas
+  ✗ ak8-tp-proc-2-a 6d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 480 godtas
+  ✗ ak8-tp-proc-2-a 7a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 600 godtas
+  ✗ ak8-tp-proc-2-a 7b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 500 godtas
+  ✗ ak8-tp-proc-2-a 7c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 900 godtas
+  ✗ ak8-tp-proc-2-a 8a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 40 godtas
+  ✗ ak8-tp-proc-2-a 8b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 220 godtas
+  ✗ ak8-tp-proc-2-a 8c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 140 godtas
+  ✗ ak8-tp-proc-2-a 9a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 20 godtas
+  ✗ ak8-tp-proc-2-a 9b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 524 godtas
+  ✗ ak8-tp-proc-2-a 9c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 192 godtas
+  ✗ ak8-tp-proc-2-a 9d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 185 godtas
+  ✗ ak8-tp-proc-2-b 1a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 84 % godtas
+  ✗ ak8-tp-proc-2-b 1b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 16 % godtas
+  ✗ ak8-tp-proc-2-b 1c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 88 % godtas
+  ✗ ak8-tp-proc-2-b 1d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 58 % godtas
+  ✗ ak8-tp-proc-2-b 2a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 63 % godtas
+  ✗ ak8-tp-proc-2-b 2b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 41 % godtas
+  ✗ ak8-tp-proc-2-b 2c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 51 % godtas
+  ✗ ak8-tp-proc-2-b 3a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 50 % godtas
+  ✗ ak8-tp-proc-2-b 3b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 60 % godtas
+  ✗ ak8-tp-proc-2-b 3c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 50 % godtas
+  ✗ ak8-tp-proc-2-b 4a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 16 godtas
+  ✗ ak8-tp-proc-2-b 4b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 18 godtas
+  ✗ ak8-tp-proc-2-b 4c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 26 godtas
+  ✗ ak8-tp-proc-2-b 4d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 38,5 godtas
+  ✗ ak8-tp-proc-2-b 5a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 12 godtas
+  ✗ ak8-tp-proc-2-b 5b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 200 godtas
+  ✗ ak8-tp-proc-2-b 5c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 160 godtas
+  ✗ ak8-tp-proc-2-b 6a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 38 godtas
+  ✗ ak8-tp-proc-2-b 6b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 41 godtas
+  ✗ ak8-tp-proc-2-b 6c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 15 godtas
+  ✗ ak8-tp-proc-2-b 6d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 360 godtas
+  ✗ ak8-tp-proc-2-b 7a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1 000 godtas
+  ✗ ak8-tp-proc-2-b 7b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 600 godtas
+  ✗ ak8-tp-proc-2-b 7c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 200 godtas
+  ✗ ak8-tp-proc-2-b 8a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 190 godtas
+  ✗ ak8-tp-proc-2-b 8b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 250 godtas
+  ✗ ak8-tp-proc-2-b 8c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 150 godtas
+  ✗ ak8-tp-proc-2-b 9a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 98 godtas
+  ✗ ak8-tp-proc-2-b 9b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 224 godtas
+  ✗ ak8-tp-proc-2-b 9c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 136 godtas
+  ✗ ak8-tp-proc-2-b 9d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 155 godtas
+  ✗ ak8-tp-proc-3-a 1a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 44 % godtas
+  ✗ ak8-tp-proc-3-a 1b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 76 godtas
+  ✗ ak8-tp-proc-3-a 1: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 25 % godtas
+  ✗ ak8-tp-proc-3-a 1c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 12 godtas
+  ✗ ak8-tp-proc-3-a 1: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 8 % godtas
+  ✗ ak8-tp-proc-3-a 2a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 35 godtas
+  ✗ ak8-tp-proc-3-a 2: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 28 % godtas
+  ✗ ak8-tp-proc-3-a 2b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 65 godtas
+  ✗ ak8-tp-proc-3-a 2: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 26 % godtas
+  ✗ ak8-tp-proc-3-a 2c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 66 godtas
+  ✗ ak8-tp-proc-3-a 2: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 22 % godtas
+  ✗ ak8-tp-proc-3-a 2d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 21 godtas
+  ✗ ak8-tp-proc-3-a 2: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 25 % godtas
+  ✗ ak8-tp-proc-3-a 3a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 60 godtas
+  ✗ ak8-tp-proc-3-a 3: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 460 godtas
+  ✗ ak8-tp-proc-3-a 3b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 720 godtas
+  ✗ ak8-tp-proc-3-a 3: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1 680 godtas
+  ✗ ak8-tp-proc-3-a 3c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 72 godtas
+  ✗ ak8-tp-proc-3-a 3: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1 872 godtas
+  ✗ ak8-tp-proc-3-a 3d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 80 godtas
+  ✗ ak8-tp-proc-3-a 3: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 240 godtas
+  ✗ ak8-tp-proc-3-a 4: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 260 godtas
+  ✗ ak8-tp-proc-3-a 4: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 36 godtas
+  ✗ ak8-tp-proc-3-a 4: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 570 godtas
+  ✗ ak8-tp-proc-3-a 5a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 155 godtas
+  ✗ ak8-tp-proc-3-a 5: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 124 godtas
+  ✗ ak8-tp-proc-3-a 5b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 480 godtas
+  ✗ ak8-tp-proc-3-a 5: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 120 godtas
+  ✗ ak8-tp-proc-3-a 5c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 130 godtas
+  ✗ ak8-tp-proc-3-a 5: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 52 godtas
+  ✗ ak8-tp-proc-3-b 1a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 52 % godtas
+  ✗ ak8-tp-proc-3-b 1b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 200 godtas
+  ✗ ak8-tp-proc-3-b 1: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 31 % godtas
+  ✗ ak8-tp-proc-3-b 1c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 21 godtas
+  ✗ ak8-tp-proc-3-b 1: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 14 % godtas
+  ✗ ak8-tp-proc-3-b 2a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 15 godtas
+  ✗ ak8-tp-proc-3-b 2: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 12 % godtas
+  ✗ ak8-tp-proc-3-b 2b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 72 godtas
+  ✗ ak8-tp-proc-3-b 2: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 16 % godtas
+  ✗ ak8-tp-proc-3-b 2c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 38 godtas
+  ✗ ak8-tp-proc-3-b 2: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 19 % godtas
+  ✗ ak8-tp-proc-3-b 2d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 23 godtas
+  ✗ ak8-tp-proc-3-b 2: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 20 % godtas
+  ✗ ak8-tp-proc-3-b 3a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 48 godtas
+  ✗ ak8-tp-proc-3-b 3: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 348 godtas
+  ✗ ak8-tp-proc-3-b 3b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1 890 godtas
+  ✗ ak8-tp-proc-3-b 3: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 4 410 godtas
+  ✗ ak8-tp-proc-3-b 3c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 72 godtas
+  ✗ ak8-tp-proc-3-b 3: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 2 472 godtas
+  ✗ ak8-tp-proc-3-b 3d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 130 godtas
+  ✗ ak8-tp-proc-3-b 3: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 390 godtas
+  ✗ ak8-tp-proc-3-b 4: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 330 godtas
+  ✗ ak8-tp-proc-3-b 4: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 52 godtas
+  ✗ ak8-tp-proc-3-b 4: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 663 godtas
+  ✗ ak8-tp-proc-3-b 5a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 325 godtas
+  ✗ ak8-tp-proc-3-b 5: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 260 godtas
+  ✗ ak8-tp-proc-3-b 5b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 560 godtas
+  ✗ ak8-tp-proc-3-b 5: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 140 godtas
+  ✗ ak8-tp-proc-3-b 5c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 140 godtas
+  ✗ ak8-tp-proc-3-b 5: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 84 godtas
+  ✗ ak8-tp-proc-6-a 1a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 2 godtas
+  ✗ ak8-tp-proc-6-a 1b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 6 godtas
+  ✗ ak8-tp-proc-6-a 1c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 6 godtas
+  ✗ ak8-tp-proc-6-a 1d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1,75 godtas
+  ✗ ak8-tp-proc-6-a 2a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 2 godtas
+  ✗ ak8-tp-proc-6-a 2: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 20 % godtas
+  ✗ ak8-tp-proc-6-a 2b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 10 godtas
+  ✗ ak8-tp-proc-6-a 2: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 25 % godtas
+  ✗ ak8-tp-proc-6-a 2c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 10 godtas
+  ✗ ak8-tp-proc-6-a 2: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 40 % godtas
+  ✗ ak8-tp-proc-6-a 2d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 0,5 godtas
+  ✗ ak8-tp-proc-6-a 2: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 20 % godtas
+  ✗ ak8-tp-proc-6-a 3a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 41 % godtas
+  ✗ ak8-tp-proc-6-a 3: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 22 % godtas
+  ✗ ak8-tp-proc-6-a 3: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 19 godtas
+  ✗ ak8-tp-proc-6-a 3b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 51 % godtas
+  ✗ ak8-tp-proc-6-a 3: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 31 % godtas
+  ✗ ak8-tp-proc-6-a 3: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 20 godtas
+  ✗ ak8-tp-proc-6-a 3g: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 68 % godtas
+  ✗ ak8-tp-proc-6-a 4a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 36 godtas
+  ✗ ak8-tp-proc-6-a 4: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 24 % godtas
+  ✗ ak8-tp-proc-6-a 4b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 40 godtas
+  ✗ ak8-tp-proc-6-a 4: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 32 % godtas
+  ✗ ak8-tp-proc-6-a 4c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 84 godtas
+  ✗ ak8-tp-proc-6-a 4: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 56 % godtas
+  ✗ ak8-tp-proc-6-b 1a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 3 godtas
+  ✗ ak8-tp-proc-6-b 1b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 7 godtas
+  ✗ ak8-tp-proc-6-b 1c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 6 godtas
+  ✗ ak8-tp-proc-6-b 1d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1,75 godtas
+  ✗ ak8-tp-proc-6-b 2a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 4 godtas
+  ✗ ak8-tp-proc-6-b 2: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 20 % godtas
+  ✗ ak8-tp-proc-6-b 2b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 15 godtas
+  ✗ ak8-tp-proc-6-b 2: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 30 % godtas
+  ✗ ak8-tp-proc-6-b 2c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 10 godtas
+  ✗ ak8-tp-proc-6-b 2: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 50 % godtas
+  ✗ ak8-tp-proc-6-b 2d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 0,3 godtas
+  ✗ ak8-tp-proc-6-b 2: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 20 % godtas
+  ✗ ak8-tp-proc-6-b 3a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 61 % godtas
+  ✗ ak8-tp-proc-6-b 3: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 21 % godtas
+  ✗ ak8-tp-proc-6-b 3: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 40 godtas
+  ✗ ak8-tp-proc-6-b 3b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 41 % godtas
+  ✗ ak8-tp-proc-6-b 3: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 32 % godtas
+  ✗ ak8-tp-proc-6-b 3: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 9 godtas
+  ✗ ak8-tp-proc-6-b 3g: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 35 % godtas
+  ✗ ak8-tp-proc-6-b 4a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 54 godtas
+  ✗ ak8-tp-proc-6-b 4: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 36 % godtas
+  ✗ ak8-tp-proc-6-b 4b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 60 godtas
+  ✗ ak8-tp-proc-6-b 4: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 48 % godtas
+  ✗ ak8-tp-proc-6-b 4c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 102 godtas
+  ✗ ak8-tp-proc-6-b 4: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 85 % godtas
+  ✗ ak8-tp-proc-8-a 1a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1,2 godtas
+  ✗ ak8-tp-proc-8-a 1b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 0,85 godtas
+  ✗ ak8-tp-proc-8-a 1c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1,045 godtas
+  ✗ ak8-tp-proc-8-a 1d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 0,92 godtas
+  ✗ ak8-tp-proc-8-a 2a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 80 % godtas
+  ✗ ak8-tp-proc-8-a 2: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 20 % godtas
+  ✗ ak8-tp-proc-8-a 2b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 135 % godtas
+  ✗ ak8-tp-proc-8-a 2: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 35 % godtas
+  ✗ ak8-tp-proc-8-a 2c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 96 % godtas
+  ✗ ak8-tp-proc-8-a 2: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 4 % godtas
+  ✗ ak8-tp-proc-8-a 3a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1,43 godtas
+  ✗ ak8-tp-proc-8-a 3: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 43 % godtas
+  ✗ ak8-tp-proc-8-a 3b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 0,81 godtas
+  ✗ ak8-tp-proc-8-a 3: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 19 % godtas
+  ✗ ak8-tp-proc-8-a 3c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1 godtas
+  ✗ ak8-tp-proc-8-a 3: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 0 % godtas
+  ✗ ak8-tp-proc-8-a 5a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1,175 godtas
+  ✗ ak8-tp-proc-8-a 5: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 17,5 % godtas
+  ✗ ak8-tp-proc-8-a 5b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 0,85 godtas
+  ✗ ak8-tp-proc-8-a 5: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 15 % godtas
+  ✗ ak8-tp-proc-8-a 5c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 2,6 godtas
+  ✗ ak8-tp-proc-8-a 5: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 160 % godtas
+  ✗ ak8-tp-proc-8-b 1a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1,3 godtas
+  ✗ ak8-tp-proc-8-b 1b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 0,75 godtas
+  ✗ ak8-tp-proc-8-b 1c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1,025 godtas
+  ✗ ak8-tp-proc-8-b 1d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 0,94 godtas
+  ✗ ak8-tp-proc-8-b 2a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 70 % godtas
+  ✗ ak8-tp-proc-8-b 2: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 30 % godtas
+  ✗ ak8-tp-proc-8-b 2b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 145 % godtas
+  ✗ ak8-tp-proc-8-b 2: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 45 % godtas
+  ✗ ak8-tp-proc-8-b 2c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 93 % godtas
+  ✗ ak8-tp-proc-8-b 2: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 7 % godtas
+  ✗ ak8-tp-proc-8-b 3a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1,32 godtas
+  ✗ ak8-tp-proc-8-b 3: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 32 % godtas
+  ✗ ak8-tp-proc-8-b 3b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 0,64 godtas
+  ✗ ak8-tp-proc-8-b 3: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 36 % godtas
+  ✗ ak8-tp-proc-8-b 3c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 0,9 godtas
+  ✗ ak8-tp-proc-8-b 3: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 10 % godtas
+  ✗ ak8-tp-proc-8-b 5a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1,15 godtas
+  ✗ ak8-tp-proc-8-b 5: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 15 % godtas
+  ✗ ak8-tp-proc-8-b 5b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 0,8 godtas
+  ✗ ak8-tp-proc-8-b 5: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 20 % godtas
+  ✗ ak8-tp-proc-8-b 5c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 2,8 godtas
+  ✗ ak8-tp-proc-8-b 5: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 180 % godtas
+  ✗ ak8-tp-tal-2-a 2a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 135 godtas
+  ✗ ak8-tp-tal-2-a 2b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 3455 godtas
+  ✗ ak8-tp-tal-2-a 2c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 9,45 godtas
+  ✗ ak8-tp-tal-2-a 3a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 138 godtas
+  ✗ ak8-tp-tal-2-a 3b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 18,8 godtas
+  ✗ ak8-tp-tal-2-a 3c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 8 godtas
+  ✗ ak8-tp-tal-2-a 4a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 43 godtas
+  ✗ ak8-tp-tal-2-a 4b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 337 godtas
+  ✗ ak8-tp-tal-2-a 4c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 4,23 godtas
+  ✗ ak8-tp-tal-2-a 5a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 6 godtas
+  ✗ ak8-tp-tal-2-a 5b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 27 godtas
+  ✗ ak8-tp-tal-2-a 5c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 0,15 godtas
+  ✗ ak8-tp-tal-2-b 2a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 145 godtas
+  ✗ ak8-tp-tal-2-b 2b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 4265 godtas
+  ✗ ak8-tp-tal-2-b 2c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 12,34 godtas
+  ✗ ak8-tp-tal-2-b 3a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 146 godtas
+  ✗ ak8-tp-tal-2-b 3b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 19,7 godtas
+  ✗ ak8-tp-tal-2-b 3c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 9 godtas
+  ✗ ak8-tp-tal-2-b 4a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 53 godtas
+  ✗ ak8-tp-tal-2-b 4b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 429 godtas
+  ✗ ak8-tp-tal-2-b 4c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 3,42 godtas
+  ✗ ak8-tp-tal-2-b 5a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 7 godtas
+  ✗ ak8-tp-tal-2-b 5b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 19 godtas
+  ✗ ak8-tp-tal-2-b 5c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 0,27 godtas
+  ✗ ak8-tp-tal-3-a 2a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 290 godtas
+  ✗ ak8-tp-tal-3-a 2b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1700 godtas
+  ✗ ak8-tp-tal-3-a 2c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 160 godtas
+  ✗ ak8-tp-tal-3-a 7a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 300 godtas
+  ✗ ak8-tp-tal-3-a 7b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 700 godtas
+  ✗ ak8-tp-tal-3-a 7c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 300 godtas
+  ✗ ak8-tp-tal-3-a 9a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 40 godtas
+  ✗ ak8-tp-tal-3-a 9b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 80 godtas
+  ✗ ak8-tp-tal-3-a 9d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 9 godtas
+  ✗ ak8-tp-tal-3-a 11a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 40 godtas
+  ✗ ak8-tp-tal-3-a 11b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 50000 godtas
+  ✗ ak8-tp-tal-3-a 11c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 0,0008 godtas
+  ✗ ak8-tp-tal-3-b 2a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 270 godtas
+  ✗ ak8-tp-tal-3-b 2b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1900 godtas
+  ✗ ak8-tp-tal-3-b 2c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 72 godtas
+  ✗ ak8-tp-tal-3-b 7a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 300 godtas
+  ✗ ak8-tp-tal-3-b 7b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 600 godtas
+  ✗ ak8-tp-tal-3-b 7c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 400 godtas
+  ✗ ak8-tp-tal-3-b 9a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 40 godtas
+  ✗ ak8-tp-tal-3-b 9b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 80 godtas
+  ✗ ak8-tp-tal-3-b 9d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 9 godtas
+  ✗ ak8-tp-tal-3-b 11a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 30 godtas
+  ✗ ak8-tp-tal-3-b 11b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 70000 godtas
+  ✗ ak8-tp-tal-3-b 11c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 0,0005 godtas
+  ✗ ak8-tp-tal-4-a 7a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 48 godtas
+  ✗ ak8-tp-tal-4-a 7b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 8 godtas
+  ✗ ak8-tp-tal-4-a 7c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 60 godtas
+  ✗ ak8-tp-tal-4-a 8a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 22 godtas
+  ✗ ak8-tp-tal-4-a 8b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 41 godtas
+  ✗ ak8-tp-tal-4-a 8c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 27 godtas
+  ✗ ak8-tp-tal-4-a 8d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 17 godtas
+  ✗ ak8-tp-tal-4-a 9a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 22 godtas
+  ✗ ak8-tp-tal-4-a 9b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 15 godtas
+  ✗ ak8-tp-tal-4-a 9c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 26 godtas
+  ✗ ak8-tp-tal-4-a 9d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 14,5 godtas
+  ✗ ak8-tp-tal-4-a 10a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret -8 godtas
+  ✗ ak8-tp-tal-4-a 10b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret -14 godtas
+  ✗ ak8-tp-tal-4-a 10c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret -10 godtas
+  ✗ ak8-tp-tal-4-a 10d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 29 godtas
+  ✗ ak8-tp-tal-4-b 7a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 70 godtas
+  ✗ ak8-tp-tal-4-b 7b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 8 godtas
+  ✗ ak8-tp-tal-4-b 7c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 55 godtas
+  ✗ ak8-tp-tal-4-b 8a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 29 godtas
+  ✗ ak8-tp-tal-4-b 8b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 47 godtas
+  ✗ ak8-tp-tal-4-b 8c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 31 godtas
+  ✗ ak8-tp-tal-4-b 8d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 21 godtas
+  ✗ ak8-tp-tal-4-b 9a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 18 godtas
+  ✗ ak8-tp-tal-4-b 9b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 10 godtas
+  ✗ ak8-tp-tal-4-b 9c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 27 godtas
+  ✗ ak8-tp-tal-4-b 9d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 18,5 godtas
+  ✗ ak8-tp-tal-4-b 10a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret -6 godtas
+  ✗ ak8-tp-tal-4-b 10b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret -14 godtas
+  ✗ ak8-tp-tal-4-b 10c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret -19 godtas
+  ✗ ak8-tp-tal-4-b 10d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 31 godtas
+  ✗ ak8-tp-tal-6-a 3a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 14 godtas
+  ✗ ak8-tp-tal-6-a 3b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 108 godtas
+  ✗ ak8-tp-tal-6-a 3c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 9 godtas
+  ✗ ak8-tp-tal-6-a 3d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 16 godtas
+  ✗ ak8-tp-tal-6-b 3a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 16 godtas
+  ✗ ak8-tp-tal-6-b 3b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 40 godtas
+  ✗ ak8-tp-tal-6-b 3c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 9 godtas
+  ✗ ak8-tp-tal-6-b 3d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 7 godtas
+  ✗ ak8-tp-tal-7-a 5a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 6 · 10⁹ godtas
+  ✗ ak8-tp-tal-7-a 5b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 2,4 · 10¹¹ godtas
+  ✗ ak8-tp-tal-7-a 5c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 4,2 · 10⁶ godtas
+  ✗ ak8-tp-tal-7-a 5d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 1,5 · 10⁻⁶ godtas
+  ✗ ak8-tp-tal-7-a 6a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 5200 godtas
+  ✗ ak8-tp-tal-7-a 6b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 370000 godtas
+  ✗ ak8-tp-tal-7-a 6c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 0,067 godtas
+  ✗ ak8-tp-tal-7-a 8d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 13 godtas
+  ✗ ak8-tp-tal-7-b 5a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 8 · 10⁹ godtas
+  ✗ ak8-tp-tal-7-b 5b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 3 · 10¹¹ godtas
+  ✗ ak8-tp-tal-7-b 5c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 3,2 · 10⁶ godtas
+  ✗ ak8-tp-tal-7-b 5d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 2 · 10⁻⁶ godtas
+  ✗ ak8-tp-tal-7-b 6a: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 3400 godtas
+  ✗ ak8-tp-tal-7-b 6b: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 680000 godtas
+  ✗ ak8-tp-tal-7-b 6c: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 0,053 godtas
+  ✗ ak8-tp-tal-7-b 8d: MELLANLED – uppgiften säger "Skriv mellanleden" men bara slutsvaret 10 godtas
+  info radkravet ur facit: ak8-tp-alg-5-a 9d 90 − 6n = −30: facit 7, ekvationssidan 5
+  info radkravet ur facit: ak8-tp-alg-5-b 9d 100 − 7n = −40: facit 7, ekvationssidan 5
+  info radkravet ur facit: ak8-tp-alg-7-a 1a 3(x + 2) = 21: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-7-a 1b 4(x − 3) = 28: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-7-a 1c 5(2x + 1) = 45: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-7-a 1d 2(3x − 4) = 3x + 7: facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-7-a 2b 20 − (x + 4) = 9: facit 5, ekvationssidan 3
+  info radkravet ur facit: ak8-tp-alg-7-a 3a 2(x + 3) = x + 10: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-7-a 3b 3(x + 1) = 2(x + 4): facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-7-a 3c 5(x − 2) = 3(x + 2): facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-7-a 3d 4(2x − 1) = 2(3x + 5): facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-7-b 1a 4(x + 3) = 32: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-7-b 1b 5(x − 2) = 35: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-7-b 1c 3(2x + 5) = 51: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-7-b 1d 3(2x − 5) = 4x + 9: facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-7-b 2b 25 − (x + 6) = 11: facit 5, ekvationssidan 3
+  info radkravet ur facit: ak8-tp-alg-7-b 3a 3(x + 2) = x + 14: facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-7-b 3b 4(x + 2) = 3(x + 5): facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-7-b 3c 6(x − 3) = 4(x + 1): facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-7-b 3d 3(3x − 2) = 2(3x + 6): facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-8-a 2a 2(x + 4) − (x + 3) = 12: facit 3, ekvationssidan 5
+  info radkravet ur facit: ak8-tp-alg-8-a 2b 3(x + 5) − (2x − 1) = 24: facit 3, ekvationssidan 5
+  info radkravet ur facit: ak8-tp-alg-8-a 2c 4(2x − 1) − (3x + 6) = 15: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-8-a 2d 30 − 2(x + 3) = 4(x − 3): facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-8-a 3b 3(x + 2) − x = 2(x − 1) + x: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-8-a 3c 5x − (x − 4) = 3(x + 3): facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-8-a 3d 2(3x − 1) − (x + 4) = 3(x + 2) + 4: facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-8-b 2a 3(x + 2) − (2x + 1) = 14: facit 3, ekvationssidan 5
+  info radkravet ur facit: ak8-tp-alg-8-b 2b 4(x + 3) − (3x − 2) = 21: facit 3, ekvationssidan 5
+  info radkravet ur facit: ak8-tp-alg-8-b 2c 5(2x − 1) − (4x + 7) = 24: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-8-b 2d 40 − 3(x + 2) = 5(x − 2): facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-alg-8-b 3b 4(x + 1) − x = 2(x + 3) + 2x: facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-8-b 3c 6x − (x − 6) = 4(x + 3): facit 5, ekvationssidan 7
+  info radkravet ur facit: ak8-tp-alg-8-b 3d 3(2x − 1) − (x + 5) = 2(x + 4) + 2: facit 7, ekvationssidan 9
+  info radkravet ur facit: ak8-tp-proc-9-a 3c x + 1,2x = 1 100: facit 4, ekvationssidan 3
+  info radkravet ur facit: ak8-tp-proc-9-b 3c x + 1,3x = 1 380: facit 4, ekvationssidan 3
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-alg-3-a 4a 6(x + 2) + (3x − 4)
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-alg-3-b 4a 3(x + 2) + (5x − 4)
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-alg-4-a 2a (4x + 3y) + (2x − y)
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-alg-4-a 2c 3(2x − y) + 4y
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-alg-4-b 2a (5x + 2y) + (3x − y)
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-alg-4-b 2c 4(2x − y) + 7y
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-proc-1-a 6a 22 % i decimalform
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-proc-1-b 6a 56 % i decimalform
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-proc-3-a 4a Procent som inte gör det:
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-proc-3-a 4b Procent som är kvar:
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-proc-3-a 4c Procent som är kvar:
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-proc-3-b 4a Procent som inte gör det:
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-proc-3-b 4b Procent som är kvar:
+  info "Skriv mellanleden" men facit "mellanled valfritt": ak8-tp-proc-3-b 4c Procent som är kvar:
+✗ REPPROV-GRIND RÖD (537) · 85 prov, 2252 deluppgifter (903 räknade mot frågan, 414 procentdelar, 50 avrundningar efter ≈, 174 kedjor utan procenttecken, 0 ensamma avrundade svar, 20 procentenheter, 62 problem, 30 med en annan del som x), 1 kort, 1 rader på samlingssidan, 3 stickfigurer

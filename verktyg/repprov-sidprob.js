@@ -24,7 +24,7 @@
                      eller ett facit (uppgiftens text är densamma som före avslut), och bara uppgift 1 loggas.
                      Den besvarade delen jämförs med sin text efter ifyllningen (problemlösningens "+ Ny rad" ger
                      rader med fasta texter, 2026-12-16), och bladets bockar på den (.ovn-mark, .prob-svar-status, .eq-status)
-                     räknas inte som ny text: den är besvarad och får sin markering.
+                     räknas inte som ny text: den är besvarad och får sin markering. Detsamma gäller radernas besked (.rp-rad-besked).
 
    omslut(PROBE) — för verktyg som mäter rutor och keypad med sin EGEN prob (keypad-grind, yt-kontrakt):
                      Starta testet, bläddra fram varje uppslag med en uppgift, och kör verktygets prob där.
@@ -285,10 +285,11 @@ function probe(lage){
       if(!(await visaPost(pj))){ ut.fel.push('uppgift ' + pj.nr + ' syns inte efter avslut'); continue; }
       var delar = pj.nycklar.map(function(n){ return document.querySelector('.scen > .uppslag .rp-del[data-nyckel="' + n + '"]'); }).filter(Boolean);
       // Den besvarade uppgiften (uppgift 1) får sin markering; bladets bockar (.ovn-mark, .prob-svar-status) räknas
-      // därför inte som ny text där. De obesvarade jämförs med all text (2026-12-16).
+      // därför inte som ny text där. De obesvarade jämförs med all text (2026-12-16). Radernas besked efter avslut
+      // (.rp-rad-besked, "✓ Löst!", A9) är den besvarade delens markering på samma sätt (Ekvationer, 2026-12-17).
       efter[pj.nr] = (efter[pj.nr] || '') + delar.map(function(e){
         if(pj.nr !== def.uppgifter[0].nr) return e.textContent;
-        var c = e.cloneNode(true); [].forEach.call(c.querySelectorAll('.ovn-mark, .prob-svar-status, .eq-status'), function(m){ m.remove(); });
+        var c = e.cloneNode(true); [].forEach.call(c.querySelectorAll('.ovn-mark, .prob-svar-status, .eq-status, .rp-rad-besked'), function(m){ m.remove(); });
         return c.textContent; }).join('');
       [].concat.apply([], delar.map(function(e){ return [].slice.call(e.querySelectorAll('input.rp-in, .ft, .rp-rader, .rp-markera, .rp-prob')); })).forEach(function(r){
         ut.rutor++;
