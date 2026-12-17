@@ -25,13 +25,13 @@ Repprov.registrera({
     { namn: 'Stora och små tal', lov: ['mult-rakna:storasma', 'div-rakna:storasma'] }
   ],
   uppgifter: [
-    { nr: 1, lov: 'mult-metoder:talsorterna', moment: 'Talsorterna var för sig och dubbla och halvera', rubrik: 'Beräkna. Skriv mellanleden.',
+    { nr: 1, lov: 'mult-metoder:talsorterna', moment: 'Talsorterna var för sig och dubbla och halvera', rubrik: 'Beräkna med talsorterna var för sig. Skriv mellanleden.',
       delar: [
         { fraga: '3 · 23', svar: 69, form: 'tal', mellanled: true, led: '3 · 20 + 3 · 3 = 60 + 9 = 69' },
         { fraga: '8 · 67', svar: 536, form: 'tal', mellanled: true, led: '8 · 60 + 8 · 7 = 480 + 56 = 536' },
         { fraga: '6 · 4,8', svar: 28.8, form: 'tal', mellanled: true, led: '6 · 4 + 6 · 0,8 = 24 + 4,8 = 28,8' },
         { fraga: '7 · 3,46', svar: 24.22, form: 'tal', mellanled: true, led: '7 · 3 + 7 · 0,4 + 7 · 0,06 = 21 + 2,8 + 0,42 = 24,22' } ] },
-    { nr: 2, lov: 'mult-metoder:dubbla', moment: 'Talsorterna var för sig och dubbla och halvera', rubrik: 'Beräkna. Skriv mellanleden.',
+    { nr: 2, lov: 'mult-metoder:dubbla', moment: 'Talsorterna var för sig och dubbla och halvera', rubrik: 'Beräkna med metoden dubbla och halvera. Skriv mellanleden.',
       delar: [
         { fraga: '5 · 58', svar: 290, form: 'tal', metodled: true, led: '10 · 29 = 290' },
         { fraga: '25 · 68', svar: 1700, form: 'tal', metodled: true, led: '50 · 34 = 100 · 17 = 1700' },
@@ -111,13 +111,13 @@ Repprov.registrera({
     { namn: 'Stora och små tal', lov: ['mult-rakna:storasma', 'div-rakna:storasma'] }
   ],
   uppgifter: [
-    { nr: 1, lov: 'mult-metoder:talsorterna', moment: 'Talsorterna var för sig och dubbla och halvera', rubrik: 'Beräkna. Skriv mellanleden.',
+    { nr: 1, lov: 'mult-metoder:talsorterna', moment: 'Talsorterna var för sig och dubbla och halvera', rubrik: 'Beräkna med talsorterna var för sig. Skriv mellanleden.',
       delar: [
         { fraga: '2 · 34', svar: 68, form: 'tal', mellanled: true, led: '2 · 30 + 2 · 4 = 60 + 8 = 68' },
         { fraga: '7 · 58', svar: 406, form: 'tal', mellanled: true, led: '7 · 50 + 7 · 8 = 350 + 56 = 406' },
         { fraga: '8 · 3,7', svar: 29.6, form: 'tal', mellanled: true, led: '8 · 3 + 8 · 0,7 = 24 + 5,6 = 29,6' },
         { fraga: '6 · 5,27', svar: 31.62, form: 'tal', mellanled: true, led: '6 · 5 + 6 · 0,2 + 6 · 0,07 = 30 + 1,2 + 0,42 = 31,62' } ] },
-    { nr: 2, lov: 'mult-metoder:dubbla', moment: 'Talsorterna var för sig och dubbla och halvera', rubrik: 'Beräkna. Skriv mellanleden.',
+    { nr: 2, lov: 'mult-metoder:dubbla', moment: 'Talsorterna var för sig och dubbla och halvera', rubrik: 'Beräkna med metoden dubbla och halvera. Skriv mellanleden.',
       delar: [
         { fraga: '5 · 54', svar: 270, form: 'tal', metodled: true, led: '10 · 27 = 270' },
         { fraga: '25 · 76', svar: 1900, form: 'tal', metodled: true, led: '50 · 38 = 100 · 19 = 1900' },

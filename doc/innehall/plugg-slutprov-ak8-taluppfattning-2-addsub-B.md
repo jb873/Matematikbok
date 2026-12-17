@@ -1,6 +1,7 @@
 <!--
 KÄLLA: taluppfattningschatten 2026-12-13, Plugg till slutprov åk 8 Taluppfattning (plugg-slutprov-ak8-taluppfattning-2-addsub-B). Facit kontrollräknat av ramverkschatten 2026-12-13: 288 kedjor och svar med skript (potenser, tiopotenser, grundpotensform, kvadratrötter exakt), bok 6–7 (gamla bok 6) och problemlösningen för hand. Fel: inga.
 ÄNDRINGAR (ramverkschatten): "av sju" ändrat till "av åtta".
+ÄNDRINGAR (Code 2026-12-17, order Joachim "Metoden i frågan"): i metodavsnitten står metoden i uppgiftstexten, som i åk 7 (uppgift 1, uppgift 2, uppgift 3, uppgift 4, uppgift 5). Facit och märkning oförändrade.
 PLACERING: doc/innehall/plugg-slutprov-ak8-taluppfattning-2-addsub-B.md
 -->
 
@@ -11,7 +12,7 @@ Variant B har samma typer, samma ordning, samma stegring, samma svarsformer och 
 Bok 2 av åtta i Plugg till slutprov åk 8, del 1 Taluppfattning. Den testar åttans Räkna i positionssystemet och sjuans metoder för addition och subtraktion. Analysen av böckerna står i `plugg-slutprov-ak8-taluppfattning-analys.md`.
 
 - **Formen:** repetitionsprovets bok och fria ruta (KONVENTIONER, REPETITIONSPROV), som sjuans plugg. En ruta per deluppgift, inga givna mellanled, inga svarsrader och ingen kontrollknapp. Rättas vid avslut.
-- **Rättningen:** slutsvaret med provbyggarens rättning (likvärdiga svar godtas). Mellanledsregeln (`mellanled: true`) och metodledsregeln (`metodled: true`) där facit är märkt och uppgiften säger "Beräkna. Skriv mellanleden.", överslagsregeln vid "Gör en överslagsräkning" och avrundningsregeln där uppgiften säger hur svaret ska avrundas.
+- **Rättningen:** slutsvaret med provbyggarens rättning (likvärdiga svar godtas). Mellanledsregeln (`mellanled: true`) och metodledsregeln (`metodled: true`) där facit är märkt och uppgiften säger "Skriv mellanleden", överslagsregeln vid "Gör en överslagsräkning" och avrundningsregeln där uppgiften säger hur svaret ska avrundas.
 - **Svarsformen** står per deluppgift i facit (`form`): tal, ord, potens, grundpotensform eller primtalsfaktorer i potensform. Rätt värde i fel form är fel.
 - **Stegringen:** varje avsnitt börjar med en grundläggande deluppgift (ett steg, enkla tal), sedan en eller två på provets nivå och sist högst en svårare. Raden per avsnitt står i Täckning.
 - **Potenser** skrivs med upphöjt tal (2³), grundpotensform som 4,7 · 10⁵.
@@ -52,7 +53,7 @@ Böckernas typer för den här delen står i analysfilen.
 
 ### Talsorterna var för sig
 
-**1** Beräkna. Skriv mellanleden. [LL D2:1-3, OO B33, PP 1709, MM R2:1–25] ‹add-metoder:talsorterna›
+**1** Beräkna med talsorterna var för sig. Skriv mellanleden. [LL D2:1-3, OO B33, PP 1709, MM R2:1–25] ‹add-metoder:talsorterna›
 
 a) 53 + 34   ____
 
@@ -64,7 +65,7 @@ d) 34,58 + 7,85   ____
 
 ### Flytta över
 
-**2** Beräkna. Skriv mellanleden. [MM R2:1–25, LL 2078–2082] ‹add-metoder:flytta-over›
+**2** Beräkna med metoden flytta över. Skriv mellanleden. [MM R2:1–25, LL 2078–2082] ‹add-metoder:flytta-over›
 
 a) 98 + 47   ____
 
@@ -74,7 +75,7 @@ c) 7,98 + 4,36   ____
 
 ### Räkna smart
 
-**3** Beräkna. Skriv mellanleden. [LL 2233–2245, MM R2:24, KK TM7] ‹add-begrepp:rakna›
+**3** Beräkna med tiokompisar och hundrakompisar. Skriv mellanleden. [LL 2233–2245, MM R2:24, KK TM7] ‹add-begrepp:rakna›
 
 a) 35 + 46 + 65   ____
 
@@ -84,7 +85,7 @@ c) 2,35 + 4,8 + 0,65 + 1,2   ____
 
 ### Öka och minska lika
 
-**4** Beräkna. Skriv mellanleden. [LL 2078–2082, MM R2:1–25] ‹sub-metoder:okaminska›
+**4** Beräkna med metoden öka och minska lika. Skriv mellanleden. [LL 2078–2082, MM R2:1–25] ‹sub-metoder:okaminska›
 
 a) 91 − 38   ____
 
@@ -94,7 +95,7 @@ c) 9,4 − 5,98   ____
 
 ### Addition bakifrån
 
-**5** Beräkna. Skriv mellanleden. [LL 2078–2082, II B19, OO B41] ‹sub-metoder:bakifran›
+**5** Beräkna med metoden addition bakifrån. Skriv mellanleden. [LL 2078–2082, II B19, OO B41] ‹sub-metoder:bakifran›
 
 a) 504 − 497   ____
 

@@ -644,6 +644,17 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   **Godkänt 2026-12-13 (Joachim i nattens order: "jag godkänner allt"):** `elevtext-grind.js --uppdatera`, granskningslistan
   omskriven.
 
+## Metoden i frågan, åk 8:s Terminsprov Taluppfattning bok 2 och 3 (order Joachim 2026-12-17)
+
+- [x] **Uppgiftstexterna.** I `doc/innehall/plugg-slutprov-ak8-taluppfattning-2-addsub` och `-3-multdiv` (A och B)
+  namnger metodavsnitten metoden i uppgiftstexten, som i åk 7: bok 2 uppgift 1–5 (talsorterna var för sig, flytta över,
+  tiokompisar och hundrakompisar, öka och minska lika, addition bakifrån), bok 3 uppgift 1–2 (talsorterna var för sig,
+  dubbla och halvera). Facit och märkning oförändrade; filens rad om rättningen säger "där uppgiften säger 'Skriv
+  mellanleden'". Datan (`js/data/repprov/ak8-tp-tal-2.js`, `-3.js`) omgenererad: bara uppgifternas rubrik ändrad.
+- [x] **Grindar.** elevtext, repprov och röken på åk 8:s åtta Taluppfattningsböcker gröna
+  (`verktyg/grindlogg/metod8-*-fa6c7fa.txt`; repprov röd (2) bara på versionsmärkningen före `--skriv`, grön efter:
+  `metod8-repprov2`). Elevtext: de sju texterna står ordagrant i innehållsfilerna, 0 utan godkännande.
+
 ## Åk 7:s Terminsprov Algebra ombyggt med stegringen (order Joachim 2026-12-17)
 
 - [x] **Innehållsfilerna:** de tio kontrollräknade filerna (`plugg-slutprov-algebra-<nr>-<namn>-stegring-kontrollerad.md`,

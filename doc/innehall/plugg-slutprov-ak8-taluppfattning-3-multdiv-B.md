@@ -1,6 +1,7 @@
 <!--
 KÄLLA: taluppfattningschatten 2026-12-13, Plugg till slutprov åk 8 Taluppfattning (plugg-slutprov-ak8-taluppfattning-3-multdiv-B). Facit kontrollräknat av ramverkschatten 2026-12-13: 288 kedjor och svar med skript (potenser, tiopotenser, grundpotensform, kvadratrötter exakt), bok 6–7 (gamla bok 6) och problemlösningen för hand. Fel: inga.
 ÄNDRINGAR (ramverkschatten): "av sju" ändrat till "av åtta".
+ÄNDRINGAR (Code 2026-12-17, order Joachim "Metoden i frågan"): i metodavsnitten står metoden i uppgiftstexten, som i åk 7 (uppgift 1, uppgift 2). Facit och märkning oförändrade.
 PLACERING: doc/innehall/plugg-slutprov-ak8-taluppfattning-3-multdiv-B.md
 -->
 
@@ -11,7 +12,7 @@ Variant B har samma typer, samma ordning, samma stegring, samma svarsformer och 
 Bok 3 av åtta i Plugg till slutprov åk 8, del 1 Taluppfattning. Den testar åttans Beräkningar (10, 100 och 1000, små tal, stora tal, stora och små tal) och sjuans metoder. Analysen av böckerna står i `plugg-slutprov-ak8-taluppfattning-analys.md`.
 
 - **Formen:** repetitionsprovets bok och fria ruta (KONVENTIONER, REPETITIONSPROV), som sjuans plugg. En ruta per deluppgift, inga givna mellanled, inga svarsrader och ingen kontrollknapp. Rättas vid avslut.
-- **Rättningen:** slutsvaret med provbyggarens rättning (likvärdiga svar godtas). Mellanledsregeln (`mellanled: true`) och metodledsregeln (`metodled: true`) där facit är märkt och uppgiften säger "Beräkna. Skriv mellanleden.", överslagsregeln vid "Gör en överslagsräkning" och avrundningsregeln där uppgiften säger hur svaret ska avrundas.
+- **Rättningen:** slutsvaret med provbyggarens rättning (likvärdiga svar godtas). Mellanledsregeln (`mellanled: true`) och metodledsregeln (`metodled: true`) där facit är märkt och uppgiften säger "Skriv mellanleden", överslagsregeln vid "Gör en överslagsräkning" och avrundningsregeln där uppgiften säger hur svaret ska avrundas.
 - **Svarsformen** står per deluppgift i facit (`form`): tal, ord, potens, grundpotensform eller primtalsfaktorer i potensform. Rätt värde i fel form är fel.
 - **Stegringen:** varje avsnitt börjar med en grundläggande deluppgift (ett steg, enkla tal), sedan en eller två på provets nivå och sist högst en svårare. Raden per avsnitt står i Täckning.
 - **Potenser** skrivs med upphöjt tal (2³), grundpotensform som 4,7 · 10⁵.
@@ -55,7 +56,7 @@ Böckernas typer för den här delen står i analysfilen.
 
 ### Talsorterna var för sig
 
-**1** Beräkna. Skriv mellanleden. [MM R2:1–25, LL D2:1-3, NN 152–162, MY 1] ‹mult-metoder:talsorterna›
+**1** Beräkna med talsorterna var för sig. Skriv mellanleden. [MM R2:1–25, LL D2:1-3, NN 152–162, MY 1] ‹mult-metoder:talsorterna›
 
 a) 2 · 34   ____
 
@@ -67,7 +68,7 @@ d) 6 · 5,27   ____
 
 ### Dubbla och halvera
 
-**2** Beräkna. Skriv mellanleden. [MM M3:19, MM M3:22, MM R2:23, HH T1.5A] ‹mult-metoder:dubbla›
+**2** Beräkna med metoden dubbla och halvera. Skriv mellanleden. [MM M3:19, MM M3:22, MM R2:23, HH T1.5A] ‹mult-metoder:dubbla›
 
 a) 5 · 54   ____
 
