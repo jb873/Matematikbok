@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../../../fonts/fonts.css?v=d5d13317">
 <link rel="stylesheet" href="../../../js/motor/blad/ak7-delkapitel-kanon.css?v=3ed76829">
 <link rel="stylesheet" href="../../../js/motor/navram/navram.css?v=6ee6b4b0">
-<link rel="stylesheet" href="../../../js/motor/arbetsyta/momentsida.css?v=366c3675">
+<link rel="stylesheet" href="../../../js/motor/arbetsyta/momentsida.css?v=b27be728">
 <style>
 :root{
   --ink:#12110f; --ink-soft:#3d3630; --ink-faint:#7a6e65;
@@ -76,7 +76,7 @@
 <script src="../../../js/motor/blad/nivarad.js?v=c84c8bdb"></script>
 <script src="../../../js/motor/navram/navram.js?v=35d66bdb"></script>
 <script src="../../../js/motor/arbetsyta/arbetsyta.js?v=86fe90de"></script>
-<script src="../../../js/motor/arbetsyta/momentsida.js?v=5c6ab64f"></script>
+<script src="../../../js/motor/arbetsyta/momentsida.js?v=f44d5f05"></script>
 <script>
 /* MOMENTSIDAN: skalet (momentsida.js) bär märket, de fällbara sektionerna och ramen; här står delkapitlets innehåll —
    momenten och bladen. Tillbaka: Arbetsyta.retur (?retur=, annars kapitelsidan). */
@@ -84,7 +84,7 @@
 'use strict';
 var M = window.Momentsida, el = M.el;
 var TAX = (window.K1_TAXONOMI && window.K1_TAXONOMI.noder) || [];
-var ELEVENS_AR = 7;
+var ELEVENS_AR = M.elevensAr(7);   // elevens årskurs från ingången (?ar=), annars sidans egen (Joachim 2026-12-19)
 /* METODTRÄNING: delkapitlets 37 löv ur K1_TAXONOMI. Dela upp i faktorer har sin författade bank; de andra 36 öppnar
    ramens drill (undantaget B1, blad-k1-d2-metod.js). TEST (B2): inga författade test → skalet visar "Kommer senare". */
 var METOD = window.BLAD_K1_D2_METOD ? window.BLAD_K1_D2_METOD.trad() : null;

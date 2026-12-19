@@ -890,8 +890,9 @@ function draE1(m){ return function(rnd){
 }; }
 
 /* ── E2: två värden; a) hur många procent mer är det större än det mindre, b) hur många procent mindre är det mindre
-   än det större. Mallens text bestämmer storheten och namnen, mallens förhållande (5:4, 2:1, 5:2, 4:1) andelarna
-   (25 % och 20 %, 100 % och 50 %, 150 % och 60 %, och uppgift 8: 300 % och 75 %). ── */
+   än det större. Mallens text bestämmer storheten och namnen, mallens förhållande (5:4, 2:1, 5:2) andelarna
+   (25 % och 20 %, 100 % och 50 %, 150 % och 60 %). Uppgift 8 följer talregeln (Joachim 2026-12-19: "Byt talen, ändra
+   inte regeln"): Ali 50 kr och Adam 40 kr, 5:4, i stället för 800 kr och 200 kr (4:1, 300 % och 75 %). ── */
 var TE2 = {
   vara:  { text: function(s, l){ return { rubrik: 'Vara A kostar ' + tusen(s) + ' kr och vara B kostar ' + tusen(l) + ' kr.' }.rubrik; },
            a: { fraga: 'Hur många procent dyrare är vara A än vara B?' }.fraga, b: { fraga: 'Hur många procent billigare är vara B än vara A?' }.fraga },
@@ -912,7 +913,7 @@ function radE2(x){
                                 T.fr(T.ORD.skillnaden, x.s, x.l, { fraga: t.b }), andelE(c, x.s, { forts: true }) ]);
 }
 // Förhållandet s:l i enklaste form och talet k (s = p·k, l = q·k) inom förhållandets band.
-var E2_K = { '5:4': [3, 25, 1], '2:1': [2, 40, 5], '5:2': [2, 25, 10], '4:1': [2, 16, 50] };
+var E2_K = { '5:4': [3, 25, 1], '2:1': [2, 40, 5], '5:2': [2, 25, 10] };
 function forhE2(s, l){ var g = sgd(s, l); return (s / g) + ':' + (l / g); }
 function draE2(m){ return function(rnd){
   var f = forhE2(m.s, m.l), pq = f.split(':').map(Number), K = E2_K[f]; if(!K) return null;
@@ -978,7 +979,7 @@ var BANK_E = {
               { t: 8, a: 348, b: 200 }, { t: 9, a: 592, b: 800 } ] },
   E2: { namn: NAMN_E.E2, nod: PROCENTENHETER, rad: radE2, dra: draE2,
     mallar: [ { t: 'vara', s: 60, l: 48 }, { t: 'rep', s: 25, l: 20 }, { t: 'theo', s: 35, l: 28 }, { t: 'leo', s: 50, l: 25 },
-              { t: 'paket', s: 90, l: 72 }, { t: 'vara', s: 400, l: 160 }, { t: 'rep', s: 40, l: 32 }, { t: 'ali', s: 800, l: 200 } ] },
+              { t: 'paket', s: 90, l: 72 }, { t: 'vara', s: 400, l: 160 }, { t: 'rep', s: 40, l: 32 }, { t: 'ali', s: 50, l: 40 } ] },
   E3: { namn: NAMN_E.E3, nod: PROCENTENHETER, rad: radE3, dra: draE3,
     mallar: [ { u: 25, n: 33 }, { u: 50, n: 37 }, { u: 25, n: 31 }, { u: 30, n: 24 }, { u: 30, n: 39 }, { u: 25, n: 18 },
               { u: 55, n: 77 }, { u: 16, n: 12 }, { u: 40, n: 46 }, { u: 70, n: 63 } ] },

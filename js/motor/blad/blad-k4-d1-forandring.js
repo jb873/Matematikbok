@@ -8,7 +8,8 @@
    [spiral]) bara i kommentarerna, inga hjälptexter, ingen miniräknare.
    SVARSRADERNA (beslut Joachim 2026-12-18), inga nya radtyper:
      Procentuell förändring   "Förändringen = ▢ − ▢ = ▢" — stegradens kombinationsrad med kombo.vanster (som k1 d6,
-                              nu med minus: blad-karna-b.js), rättad på värde; sedan Andelens rad som fortsättningsrad
+                              nu med minus: blad-karna-b.js); termerna är uppgiftens två tal, det större först
+                              (kombo.exakt, Joachim 2026-12-19), svaret på värde; sedan Andelens rad som fortsättningsrad
                               (rad.forts, ingen egen bokstav). "x % mer/fler/dyrare": samma med "Skillnaden =".
      Andelens rad             sjuans fasta rad, oförändrad (Joachim 2026-12-18): "Andelen = ▢ = ▢ = ▢ = ▢ %" — ruta 1
                               delen/det hela EXAKT (förändringen delad med det ursprungliga värdet; delad med det nya
@@ -37,8 +38,9 @@ var ORD = { forandringen: { vansterText: 'Förändringen' }.vansterText, skillna
 var E = { kr: 'kr', foljare: 'följare', deltagare: 'deltagare' };
 // x: { fraga (deluppgiftens text på bokstavens rad), forts (fortsättningsrad, ingen bokstav) }.
 function med(r, x){ if(x){ if(x.fraga) r.fraga = x.fraga; if(x.forts) r.forts = true; } return r; }
-/* "Förändringen = a − b = c" / "Skillnaden = a − b = c": kombinationsraden med vänstertext (kombo.vanster). */
-function fr(ord, a, b, x){ return med({ typ: 'stegrad', helheter: [], kombo: { tecken: '−', vanster: ord, a: a, b: b } }, x); }
+/* "Förändringen = a − b = c" / "Skillnaden = a − b = c": kombinationsraden med vänstertext (kombo.vanster). Termerna är
+   uppgiftens två tal, det större först (kombo.exakt, Joachim 2026-12-19). */
+function fr(ord, a, b, x){ return med({ typ: 'stegrad', helheter: [], kombo: { tecken: '−', vanster: ord, a: a, b: b, exakt: true } }, x); }
 /* ANDELENS RAD (sjuans, oförändrad): del/hela exakt, mellan (bråk med samma värde; null → bråkrutan valfri, facit
    hundradelarna), decimalform valfri, procent. */
 function andel(del, hela, mellan, x){

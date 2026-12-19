@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="../../../fonts/fonts.css?v=d5d13317">
 <link rel="stylesheet" href="../../../js/motor/blad/ak7-delkapitel-kanon.css?v=3ed76829">
 <link rel="stylesheet" href="../../../js/motor/navram/navram.css?v=6ee6b4b0">
-<link rel="stylesheet" href="../../../js/motor/arbetsyta/momentsida.css?v=366c3675">
+<link rel="stylesheet" href="../../../js/motor/arbetsyta/momentsida.css?v=b27be728">
 <style>
 :root{
   --ink:#12110f; --ink-soft:#3d3630; --ink-faint:#7a6e65;
@@ -78,7 +78,7 @@
 <script src="../../../js/motor/blad/nivarad.js?v=c84c8bdb"></script>
 <script src="../../../js/motor/navram/navram.js?v=35d66bdb"></script>
 <script src="../../../js/motor/arbetsyta/arbetsyta.js?v=86fe90de"></script>
-<script src="../../../js/motor/arbetsyta/momentsida.js?v=5c6ab64f"></script>
+<script src="../../../js/motor/arbetsyta/momentsida.js?v=f44d5f05"></script>
 <script>
 /* MOMENTSIDAN: skalet (momentsida.js) bär märket, de fällbara sektionerna och ramen; här står delkapitlets innehåll —
    momenten och bladen. Tillbaka: Arbetsyta.retur (?retur=, annars kapitelsidan). */
@@ -90,7 +90,7 @@ var GAMLA = { 'decimal-a': '2A', 'decimal-b': '2B' }, q0 = new URLSearchParams(l
 if(gb){ location.replace('uppgift.html?moment=sma&blad=' + gb + (q0.get('retur') ? '&retur=' + encodeURIComponent(q0.get('retur')) : '')); return; }
 var M = window.Momentsida, el = M.el;
 var TAX = (window.K1_TAXONOMI && window.K1_TAXONOMI.noder) || [];
-var ELEVENS_AR = 7;
+var ELEVENS_AR = M.elevensAr(7);   // elevens årskurs från ingången (?ar=), annars sidans egen (Joachim 2026-12-19)
 /* METODTRÄNING: tre löv med egna banker ur källan (blad-k1-d6-metod.js). TEST: "<momentet>, Test 1" för alla tre
    momenten (blad-k1-d6-moment.js), öppnade på uppgiftssidan (?test=<id>). Aldrig provbyggaren. */
 var METOD = window.BLAD_K1_D6_METOD ? window.BLAD_K1_D6_METOD.trad() : null;

@@ -38,9 +38,10 @@ var ORD = { forandringen: { vansterText: 'Förändringen' }.vansterText, skillna
 var E = { kr: 'kr', elever: 'elever', procent: '%', procentenheter: { enhet: 'procentenheter' }.enhet };
 // x: { fraga (frågan på bokstavens rad, eller raden ovanför), forts (ingen egen bokstav), etikett ("Skola A:"), enhet }.
 function med(r, x){ if(x){ if(x.fraga) r.fraga = x.fraga; if(x.forts) r.forts = true; if(x.etikett) r.etikett = x.etikett; } return r; }
-/* "Förändringen = a − b = c" / "Skillnaden = a − b = c", med x.enhet "procentenheter" efter svaret. */
+/* "Förändringen = a − b = c" / "Skillnaden = a − b = c", med x.enhet "procentenheter" efter svaret. Termerna är
+   uppgiftens två tal, det större först (kombo.exakt, Joachim 2026-12-19). */
 function fr(ord, a, b, x){
-  var k = { tecken: '−', vanster: ord, a: a, b: b }; if(x && x.enhet) k.enhet = x.enhet;
+  var k = { tecken: '−', vanster: ord, a: a, b: b, exakt: true }; if(x && x.enhet) k.enhet = x.enhet;
   return med({ typ: 'stegrad', helheter: [], kombo: k }, x);
 }
 /* BAKLÄNGES: "a − b = c %" eller "a + b = c %" (kombinationsraden utan vänstertext, enheten %). */
@@ -318,8 +319,8 @@ BLAD['6A'] = function(){ return medNod({ titel: TITEL, dokument: dok('6A', 'tak'
   // 4 [L Arbeta tillsammans C; C 131]
   g({ rubrik: 'På skola A spelar 70 % av 230 elever ett instrument. På skola B spelar 60 % av 460 elever ett instrument. Hamid säger att fler elever spelar på skola A, eftersom andelen är större.' }.rubrik, [
       val([{ alt: 'A Hamid har rätt.' }.alt, { alt: 'B Hamid jämför andelar av olika helheter. Man måste räkna antalet.' }.alt, { alt: 'C Hamid skulle ha räknat skillnaden i procentenheter.' }.alt], 'B Hamid jämför andelar av olika helheter. Man måste räkna antalet.', { fraga: { fraga: 'Vad är fel?' }.fraga }),
-      st(230, 70, 10, E.elever, { fraga: { fraga: 'Räkna antalet på båda skolorna.' }.fraga }),
-      st(460, 60, 10, E.elever, { forts: true }) ]),
+      st(230, 70, 10, E.elever, { fraga: { fraga: 'Räkna antalet på båda skolorna.' }.fraga, etikett: { etikett: 'Skola A:' }.etikett }),
+      st(460, 60, 10, E.elever, { etikett: { etikett: 'Skola B:' }.etikett, forts: true }) ]),
   // 5 [K 4127]
   g({ rubrik: 'Andelen av en sjö som var täckt av alger minskade från 80 % till 8 %. Noah säger att algerna minskade med 72 %.' }.rubrik, [
       val([{ alt: 'A Det är 72 procentenheter. I procent räknas minskningen på 80 %.' }.alt, { alt: 'B Inget är fel.' }.alt, { alt: 'C Minskningen ska räknas på 8 %.' }.alt], 'A Det är 72 procentenheter. I procent räknas minskningen på 80 %.', { fraga: { fraga: 'Vad är fel?' }.fraga }),
@@ -584,8 +585,8 @@ BLAD['6B'] = function(){ return medNod({ titel: TITEL, dokument: dok('6B', 'tak'
   // 4 [L Arbeta tillsammans C; C 131]
   g({ rubrik: 'På skola A spelar 40 % av 390 elever ett instrument. På skola B spelar 35 % av 600 elever ett instrument. Jonas säger att fler elever spelar på skola A, eftersom andelen är större.' }.rubrik, [
       val([{ alt: 'A Jonas jämför andelar av olika helheter. Man måste räkna antalet.' }.alt, { alt: 'B Jonas har rätt.' }.alt, { alt: 'C Jonas skulle ha räknat skillnaden i procentenheter.' }.alt], 'A Jonas jämför andelar av olika helheter. Man måste räkna antalet.', { fraga: { fraga: 'Vad är fel?' }.fraga }),
-      st(390, 40, 10, E.elever, { fraga: { fraga: 'Räkna antalet på båda skolorna.' }.fraga }),
-      st(600, 35, 5, E.elever, { forts: true }) ]),
+      st(390, 40, 10, E.elever, { fraga: { fraga: 'Räkna antalet på båda skolorna.' }.fraga, etikett: { etikett: 'Skola A:' }.etikett }),
+      st(600, 35, 5, E.elever, { etikett: { etikett: 'Skola B:' }.etikett, forts: true }) ]),
   // 5 [K 4127]
   g({ rubrik: 'Andelen av en sjö som var täckt av alger minskade från 90 % till 27 %. Malte säger att algerna minskade med 63 %.' }.rubrik, [
       val([{ alt: 'A Minskningen ska räknas på 27 %.' }.alt, { alt: 'B Det är 63 procentenheter. I procent räknas minskningen på 90 %.' }.alt, { alt: 'C Inget är fel.' }.alt], 'B Det är 63 procentenheter. I procent räknas minskningen på 90 %.', { fraga: { fraga: 'Vad är fel?' }.fraga }),

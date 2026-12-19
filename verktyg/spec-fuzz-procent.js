@@ -867,7 +867,7 @@ function provaE(lov, gr){
   if(lov === 'E2'){
     if(MALLTEXT_E.E2.indexOf(utanTal(t)) < 0) return [['FACIT', 'frågan "' + t + '"']];
     const [s, l] = tal, g = sgd(s, l), f = (s / g) + ':' + (l / g), c = s - l;
-    if(!['5:4', '2:1', '5:2', '4:1'].includes(f)) F('TALREGEL', 'förhållandet ' + f);
+    if(!['5:4', '2:1', '5:2'].includes(f)) F('TALREGEL', 'förhållandet ' + f);
     if(R.length !== 4) return fel.concat([['FACIT', R.length + ' rader']]);
     frOkE(R[0], 'Skillnaden', s, l, false, F); andelOkE(R[1], c, l, F); frOkE(R[2], 'Skillnaden', s, l, false, F); andelOkE(R[3], c, s, F);
     if(!R[0].fraga || !R[2].fraga || R[0].fraga === R[2].fraga) F('FACIT', 'frågorna a) och b)');

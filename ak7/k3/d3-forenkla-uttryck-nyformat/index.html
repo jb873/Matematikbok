@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../../../fonts/fonts.css?v=d5d13317">
 <link rel="stylesheet" href="../../../js/motor/blad/ak7-delkapitel-kanon.css?v=3ed76829">
 <link rel="stylesheet" href="../../../js/motor/navram/navram.css?v=6ee6b4b0">
-<link rel="stylesheet" href="../../../js/motor/arbetsyta/momentsida.css?v=366c3675">
+<link rel="stylesheet" href="../../../js/motor/arbetsyta/momentsida.css?v=b27be728">
 <style>
 :root{
   --ink:#12110f; --ink-soft:#3d3630; --ink-faint:#7a6e65;
@@ -80,7 +80,7 @@
 <script src="../../../js/motor/blad/nivarad.js?v=c84c8bdb"></script>
 <script src="../../../js/motor/navram/navram.js?v=35d66bdb"></script>
 <script src="../../../js/motor/arbetsyta/arbetsyta.js?v=86fe90de"></script>
-<script src="../../../js/motor/arbetsyta/momentsida.js?v=5c6ab64f"></script>
+<script src="../../../js/motor/arbetsyta/momentsida.js?v=f44d5f05"></script>
 <script>
 /* MOMENTSIDAN: skalet (js/motor/arbetsyta/momentsida.js) bär märket, de fällbara sektionerna, Metodträningens träd,
    Test och ramen; här står delkapitlets innehåll — momenten, bladen och trädets löv. */
@@ -88,7 +88,7 @@
 'use strict';
 var M = window.Momentsida, el = M.el;
 var TAX = (window.K3_TAXONOMI && window.K3_TAXONOMI.noder) || [];
-var ELEVENS_AR = 7;
+var ELEVENS_AR = M.elevensAr(7);   // elevens årskurs från ingången (?ar=), annars sidans egen (Joachim 2026-12-19)
 var SAMMA = window.BLAD_K3_D3_SAMMA, NEGATIVA = window.BLAD_K3_D3_NEGATIVA, SIFFER = window.BLAD_K3_D3_SIFFER,
     TILLAMPNING = window.BLAD_K3_D3_TILLAMPNING, PARENTESER = window.BLAD_K3_D3_PARENTESER;
 if(window.Arbetsyta) window.Arbetsyta.retur();

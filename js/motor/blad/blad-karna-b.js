@@ -536,11 +536,15 @@ function stegradHtml(rad){
        ("Förändringen = ▢ − ▢ = ▢ procentenheter", baklänges "▢ − ▢ = ▢ %"), som tvåstegets "▢ + ▢ = ▢ elever". Termerna
        godtar 5 och 5 % (stegTal); med enheten 'procentenheter' är svaret med procenttecken fel ("2 %", data-pe, stegOk).
        Tom vänstertext (kombo.vanster '') ger raden utan "… =" först (baklänges). rad.etikett står före vänstertexten
-       ("Gröna listan:"), som Andelens rad (formkedjans rad.etikett). Utan fälten som förut. */
+       ("Gröna listan:"), som Andelens rad (formkedjans rad.etikett). Utan fälten som förut.
+       UPPGIFTENS TAL (kombo.exakt, Joachim 2026-12-19, procent moment 4 och 5): förändringsraden och skillnadsraden
+       ("Förändringen = ▢ − ▢ = ▢", "Skillnaden = ▢ − ▢ = ▢") kräver uppgiftens två tal, det större först — varje term
+       jämförs med facits term på samma plats (data-exakt, stegOk): 46 − 32 = 14 rätt, 60 − 46 = 14 fel. Svaret som
+       förut. Utan fältet rättas termerna på värde (KONVENTIONER: mellanled rättas på värde). */
     if(!rad.helheter.length && K.vanster != null){
       var Kminus = K.tecken === '−' || K.tecken === '-', Kpe = K.enhet === 'procentenheter';
       return '<div class="ovn-tvasteg ovn-stegrad" data-kombo="' + (Kminus ? '-' : '+') + '" data-mellanrad="1" data-ka="' + K.a + '" data-kb="' + K.b + '" data-svar="' + Ks
-        + '"' + (Kpe ? ' data-pe="1"' : '') + ' style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">'
+        + '"' + (Kpe ? ' data-pe="1"' : '') + (K.exakt ? ' data-exakt="1"' : '') + ' style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">'
         + (rad.etikett ? '<span class="ovn-text">' + matteUt(rad.etikett) + '</span>' : '')
         + (K.vanster !== '' ? txt(matteUt(K.vanster)) + lik : '') + stegRuta('ka', K.a) + txt(Kminus ? '−' : '+') + stegRuta('kb', K.b) + lik
         + enh(stegRuta('kc', Ks), K.enhet || '') + '</div>';
@@ -666,6 +670,7 @@ function stegOk(inp){
     // TVÅSTEG: kombinationsraden på värde (som Resten-raden).
     var ka = +sr.dataset.ka, kb = +sr.dataset.kb, plus = sr.dataset.kombo === '+';
     if(r === 'ka' || r === 'kb'){
+      if(sr.dataset.exakt) return stegNara(v[r], r === 'ka' ? ka : kb);   // förändrings- och skillnadsraden: uppgiftens tal
       if(isNaN(v.ka) || isNaN(v.kb)) return plus ? stegNara(v[r], ka) || stegNara(v[r], kb) : stegNara(v[r], r === 'ka' ? ka : kb);
       if(sr.dataset.mellanrad && (stegNara(v.ka, 0) || stegNara(v.kb, 0))) return false;   // mellanledsraden: genvägen
       return stegNara(plus ? v.ka + v.kb : v.ka - v.kb, A);
@@ -2375,6 +2380,12 @@ function bladHTML(blad){
       } else if(rad.typ === 'stegrad' || rad.typ === 'brakrad'){
         // STEGRADEN och BRÅKRADEN (2026-11-27, procent moment 3): frågan på bokstavens rad, sedan raderna (stegradHtml).
         if(rad.fraga) html = fragaPaRaden(html, bokstav, matteUt(rad.fraga));
+        /* ETIKETTEN PÅ STEGRADEN (Joachim 2026-12-19, procent moment 5 Blad 6 uppgift 4 b: "Skola A:", "Skola B:", som i
+           facit): rad.etikett på egen rad ovanför stegraden, efter frågan, som en rad "Klass A:" (rad.fraga utan bokstav)
+           och tvåstegets etiketter. Gäller den vanliga stegraden (inte helheter eller mr, som har egna etiketter).
+           Utan fältet som förut. */
+        if(rad.etikett && rad.typ === 'stegrad' && !rad.helheter && !rad.mr)
+          html += '<span class="ovn-text" style="flex-basis:100%;">' + matteUt(rad.etikett) + '</span>';
         html += rad.typval ? typvalHtml(rad.typval) + typvalDold(stegradHtml(rad)) : stegradHtml(rad);   // typvalet
       } else if(rad.typ === 'flerled' && (rad.led || []).some(function(l){ return l.form || l.text != null; })){
         /* FORMKEDJAN (TILLÄGG, Joachim 2026-11-26, procent åk7 moment 1): flerled med en FORM PER LED —

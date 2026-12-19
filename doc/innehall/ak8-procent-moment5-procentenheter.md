@@ -1,6 +1,6 @@
 <!--
 KÄLLA: procentchatten 2026-12-18 (ak8-procent-moment5-procentenheter-v2.md). Facit kontrollräknat av ramverkschatten 2026-12-18: 388 led med exakta bråk (skillnad, andel, procentenheter, stegrad), att andelen räknas på det man jämför med, de baklänges räknade andelarna, sant/falskt, välj ord och Test 1 för hand. Fel: inga.
-ÄNDRINGAR: inga.
+ÄNDRINGAR (Code 2026-12-19, order Joachim "Svar på frågorna efter moment 4 och 5"): E2 uppgift 8 följer talregeln, talen bytta, regeln oförändrad: "Ali har 50 kr och Adam har 40 kr." (förut 800 kr och 200 kr, 300 % och 75 %), facit därefter. Blad 6 uppgift 4 b (A och B): etiketterna "Skola A:" och "Skola B:" på stegraderna, som i facit.
 PLACERING: doc/innehall/ak8-procent-moment5-procentenheter.md
 -->
 
@@ -483,10 +483,12 @@ A Hamid har rätt.   B Hamid jämför andelar av olika helheter. Man måste räk
 
 b) Räkna antalet på båda skolorna.
 
+Skola A:
 100 % = ____
 ____ % = ____ / ____ = ____
 ____ % = ____ · ____ = ____
 
+Skola B:
 100 % = ____
 ____ % = ____ / ____ = ____
 ____ % = ____ · ____ = ____
@@ -936,10 +938,12 @@ A Jonas jämför andelar av olika helheter. Man måste räkna antalet.   B Jonas
 
 b) Räkna antalet på båda skolorna.
 
+Skola A:
 100 % = ____
 ____ % = ____ / ____ = ____
 ____ % = ____ · ____ = ____
 
+Skola B:
 100 % = ____
 ____ % = ____ / ____ = ____
 ____ % = ____ · ____ = ____
@@ -1215,7 +1219,7 @@ Facit är kontrollräknat med skript 2026-12-18.
 7. Ett rep är 40 cm långt och ett snöre är 32 cm långt. [D G 48, 56a–b; H avs. 8; I 2169]
    a) Hur många procent längre är repet än snöret?
    b) Hur många procent kortare är snöret än repet?
-8. Ali har 800 kr och Adam har 200 kr. [D G 48, 56a–b; H avs. 8; I 2169]
+8. Ali har 50 kr och Adam har 40 kr. [D G 48, 56a–b; H avs. 8; I 2169]
    a) Hur många procent mer pengar har Ali än Adam?
    b) Hur många procent mindre pengar har Adam än Ali?
 
@@ -1227,7 +1231,7 @@ Facit är kontrollräknat med skript 2026-12-18.
 5. a) Skillnaden = 90 − 72 = 18 g | Andelen = 18/72 = 1/4 = 0,25 = 25 %  b) Skillnaden = 90 − 72 = 18 g | Andelen = 18/90 = 1/5 = 0,2 = 20 %
 6. a) Skillnaden = 400 − 160 = 240 kr | Andelen = 240/160 = 3/2 = 1,5 = 150 %  b) Skillnaden = 400 − 160 = 240 kr | Andelen = 240/400 = 60/100 = 60 %
 7. a) Skillnaden = 40 − 32 = 8 cm | Andelen = 8/32 = 1/4 = 0,25 = 25 %  b) Skillnaden = 40 − 32 = 8 cm | Andelen = 8/40 = 1/5 = 0,2 = 20 %
-8. a) Skillnaden = 800 − 200 = 600 kr | Andelen = 600/200 = 3 = 300 %  b) Skillnaden = 800 − 200 = 600 kr | Andelen = 600/800 = 75/100 = 75 %
+8. a) Skillnaden = 50 − 40 = 10 kr | Andelen = 10/40 = 1/4 = 0,25 = 25 %  b) Skillnaden = 50 − 40 = 10 kr | Andelen = 10/50 = 20/100 = 20 %
 
 ---
 

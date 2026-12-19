@@ -8,9 +8,13 @@
    testen, och vad varje sektion innehåller.
 
    API:
-     Momentsida.horisont(m, taxonomi, elevensAr)     märket för ett moment: m.ff → FF; m.blad → härleds ur bladens
+     Momentsida.horisont(m, taxonomi, elevensAr)     märket för ett moment: m.ff → FF; m.nod → lövets relevans i
+                                                     elevens årskurs (mal → årskursen, fordjupning → F; ett moment i
+                                                     två årskurser), annars som utan; m.blad → härleds ur bladens
                                                      noder (lägsta årskurs; kärna om någon nod är kärna); annars
                                                      m.ar + m.roll.
+     Momentsida.elevensAr(standard)                  elevens årskurs från ingången: ?ar=7|8|9 (t.ex. ?ar=8 från åk 8),
+                                                     annars standard (sidans egen årskurs).
      Momentsida.sektion(scen, rubrik, vidForstaOppning)   en fällbar sektion sist i scenen → { body, satt(öppen) }.
      Momentsida.sektionKommer(scen, rubrik)          en sektion som inte finns än: rubriken + "Kommer senare", inte klickbar.
      Momentsida.el(tagg, klass, text)                ett element.
@@ -34,9 +38,23 @@ function arUrNod(n){
   for(var b = 7; b <= 9; b++) if(r['ak' + b]) return b;
   return null;
 }
+/* ELEVENS ÅRSKURS FRÅN INGÅNGEN (Joachim 2026-12-19, horisont-märket alternativ B, punkt 1): en sida som delas av två
+   årskurser (sjuans Förändring och Procentenheter, länkade från åk 8 med ?ar=8) märker momenten efter elevens år,
+   inte efter ett fast satt år. Utan ?ar= gäller sidans egen årskurs. */
+function elevensAr(standard){
+  var a = parseInt(new URLSearchParams(location.search).get('ar'), 10);
+  return a >= 7 && a <= 9 ? a : standard;
+}
 function horisont(m, tax, elevensAr){
   if(m.ff) return '<span class="hz hz-ff">FF</span>';
   var ar = m.ar, roll = m.roll;
+  /* ETT MOMENT I TVÅ ÅRSKURSER (KONVENTIONER, HORISONT-BADGES): m.nod → lövets arskursRelevans i elevens år. 'mal' →
+     kärna (elevens år), 'fordjupning' → F. Är lövet inte relevant det året: m.ar + m.roll som förut. */
+  if(m.nod){
+    var ln = nod(tax, m.nod), rel = ln && ln.arskursRelevans ? ln.arskursRelevans['ak' + elevensAr] : null;
+    if(rel === 'mal') return badge(elevensAr, 'karna', elevensAr);
+    if(rel === 'fordjupning') return badge(elevensAr, 'fordjupning', elevensAr);
+  }
   if(m.blad){   // härleds: lägsta årskurs bland bladens noder; kärna om någon nod är kärna
     var noder = m.blad.map(function(b){ return nod(tax, b.nod); }).filter(Boolean);
     ar = Math.min.apply(null, noder.map(arUrNod).filter(function(x){ return x; }));
@@ -190,6 +208,6 @@ function montera(o){
   return { scen: scen, ram: ram };
 }
 
-window.Momentsida = { horisont: horisont, badge: badge, sektion: sektion, sektionKommer: sektionKommer, el: el, montera: montera,
+window.Momentsida = { horisont: horisont, badge: badge, elevensAr: elevensAr, sektion: sektion, sektionKommer: sektionKommer, el: el, montera: montera,
                       metodtraning: metodtraning, returAdress: returAdress };
 })();

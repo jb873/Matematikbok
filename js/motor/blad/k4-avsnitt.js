@@ -17,6 +17,9 @@
    AVSNITT 6 PROCENTENHETER (order Joachim 2026-12-18, "Procent moment 5 Procentenheter och jämförelser"): som avsnitt 5 —
    F i åk 7, kärna i åk 8 (åttans moment 5 länkar hit). Bladen ur blad-k4-d1-procentenheter.js, testet procentenheter1,
    metodträningens gren Procentenheter (E1–E6).
+   ELEVENS ÅRSKURS FRÅN INGÅNGEN (Joachim 2026-12-19, horisont-märket alternativ B): sidan läser ?ar= (Momentsida.elevensAr,
+   utan parametern 7). Avsnitten 5 och 6 bär sitt löv (nod); märket följer lövets arskursRelevans i elevens år: F i åk 7,
+   "8" (kärna) när åk 8 öppnar sidan med ?ar=8 (ak8/k3/index.html). Avsnitt utan nod märks som förut (ar 7 + roll).
    Ingen nätväg. */
 (function(){
 'use strict';
@@ -35,9 +38,10 @@ var AVSNITT = {
                data: 'BLAD_K4_D1_HELA', gren: 'nf-k4d1-hela', test: 'hela1',
                fMoment: { moment: 'hela_mr', data: 'BLAD_K4_D1_HELA_MR' } },
   forandring: { titel: { titel: 'Förändring' }.titel, mappnamn: 'forandring', moment: 'forandring', momentTitel: { titel: 'Förändring' }.titel,
-               data: 'BLAD_K4_D1_FORANDRING', gren: 'nf-k4d1-forandring', test: 'forandring1', roll: 'fordjupning' },
+               data: 'BLAD_K4_D1_FORANDRING', gren: 'nf-k4d1-forandring', test: 'forandring1', roll: 'fordjupning', nod: 'proc-forandring:rakna' },
   procentenheter: { titel: { titel: 'Procentenheter' }.titel, mappnamn: 'procentenheter', moment: 'procentenheter', momentTitel: { titel: 'Procentenheter' }.titel,
-               data: 'BLAD_K4_D1_PROCENTENHETER', gren: 'nf-k4d1-procentenheter', test: 'procentenheter1', roll: 'fordjupning' }
+               data: 'BLAD_K4_D1_PROCENTENHETER', gren: 'nf-k4d1-procentenheter', test: 'procentenheter1', roll: 'fordjupning',
+               nod: 'proc-procentenheter:rakna' }
 };
 var STOD_TEXT = { nr: { etikett: 'Stöd:' }, namn: { etikett: 'Byta form' } };
 
@@ -68,7 +72,8 @@ function montera(id){
     METOD.utfalld = [hela.rot.id, A.gren];
   }
   var TESTER = (window.BLAD_K4_D1_TEST ? window.BLAD_K4_D1_TEST.TESTER : []).filter(function(t){ return t.id === A.test; });
-  var m = { titel: A.momentTitel, ar: 7, roll: A.roll || 'karna', id: A.moment, bladen: DATA ? DATA.MOMENT.blad : [],
+  var AR = M.elevensAr(7);   // elevens årskurs från ingången (?ar=8 från åk 8), annars 7
+  var m = { titel: A.momentTitel, ar: 7, roll: A.roll || 'karna', nod: A.nod, id: A.moment, bladen: DATA ? DATA.MOMENT.blad : [],
             niva: DATA ? { prefix: DATA.MOMENT.nivaPrefix, id: DATA.MOMENT.nivaId } : null };
   // F-MOMENTET: efter avsnittets moment, märkt F (roll ur bladfilen), när bladfilen finns.
   var FD = A.fMoment ? window[A.fMoment.data] : null;
@@ -105,7 +110,7 @@ function montera(id){
   }
   M.montera({ vard: document.getElementById('navram'), rubrik: A.titel,
     moment: [m].concat(mf ? [mf] : []).map(function(x){
-      return { titel: M.horisont(x, TAX, 7) + x.titel, id: x.id, kommer: false, valj: function(){ visaMoment(x); } }; }),
+      return { titel: M.horisont(x, TAX, AR) + x.titel, id: x.id, kommer: false, valj: function(){ visaMoment(x); } }; }),
     tester: TESTER, testAdress: UPPGIFT + '?test=',
     mina: [ { titel: 'Kunskapsläge', sub: '', vy: 'mv-kunskapslage' },
             { titel: 'Självskattning', sub: '', vy: 'mv-sjalvskattning' } ] });

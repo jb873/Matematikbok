@@ -646,6 +646,64 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   **Godkänt 2026-12-13 (Joachim i nattens order: "jag godkänner allt"):** `elevtext-grind.js --uppdatera`, granskningslistan
   omskriven.
 
+## Horisont-märket, alternativ B (order Joachim 2026-12-19)
+
+- [x] **Märket större och fyllt.** Bara `.hz`-reglerna i `js/motor/arbetsyta/momentsida.css`, samma klasser: 24×24 px (FF
+  så brett som behövs, 25 px), tecknet 13 px, vikt 500, centrerat, radie 3 px, 10 px till namnet. 7/8/9 fyllt blått, vit
+  text (8,7:1). F fyllt guld #8a6420, vit text (5,4:1); `--gold` (#9a7228) gav 4,4:1 och stilfilerna har ingen mörkare
+  guldton, så Joachim valde #8a6420 (2026-12-19). FF vit botten, ram och text i `--ink-faint`. R ljus grön botten, ram och
+  text i `--green`. `.nf-chip` ("Kommer senare") oförändrad, nu i en egen regel. Kommentaren om färgvalet borttagen;
+  beslutet i KONVENTIONER (HORISONT-BADGES).
+- [x] **Elevens årskurs från ingången** (punkt 1). `Momentsida.elevensAr(standard)` läser `?ar=7|8|9`, utan parametern
+  sidans egen årskurs. Alla 17 momentsidor som satte `ELEVENS_AR` fast läser den nu (ak7/k1 d1–d8, ak7/k3 d1, d2, d3, d5
+  nyformat, ak7/k4 d2 och d3, ak8/k3 d1–d3), liksom `k4-avsnitt.js`. Ett moment kan bära sitt löv (`m.nod`):
+  `Momentsida.horisont` ger då lövets `arskursRelevans` i elevens år (mal → årskursen, fordjupning → F), annars som förut.
+  Förändring och Procentenheter bär sina löv. Åttans moment 4 och 5 i `ak8/k3/index.html` länkar med `?ar=8`. Mätt i
+  webbläsaren: F utan parameter och med `?ar=7`, "8" med `?ar=8`, R med `?ar=9`. `k3-forfattad-kalla.js` har kvar
+  `ELEVENS_AR = 7`: den spärrar drillar från senare årskurser i sjuans kapitel 3-ram och ritar inget märke.
+- [x] **Lövens roll** (punkt 2): gjord i "Svar på frågorna efter moment 4 och 5" nedan (`proc-forandring:rakna` kärna, F i
+  åk 7).
+- [x] **Terminsprovens startsidor** (punkt 3): fälten märks med `Momentsida.horisont` som kärna i provets årskurs, "7" i
+  `ak7/terminsprov`, "8" i `ak8/terminsprov` (elevens år från `?ar=`).
+- [x] **Momentsidorna med skalet** (punkt 4): alla 25 sidor i ak7 och ak8 som använder `momentsida.js` visar märket på
+  varje moment, mätt i webbläsaren 2026-12-19 (`.nr-rad` med `.hz`, 1366×768). Skärmbilder i Hämtade filer:
+  `horisont-b-skarm-forenkla-ak7.png`, `-procentenheter-fran-ak7.png`, `-procentenheter-fran-ak8.png`, `-terminsprov-ak8.png`.
+- [ ] **Momentsidor utan märke: de använder inte `momentsida.js`** (punkt 4, mätt 2026-12-19). Länkade från
+  kapitelsidorna: `ak7/k1/d10-pluggtillprov`; `ak7/k2/d1-andel-antal`, `d2-byta-form`, `d3-forlanga-forkorta`,
+  `d4-jamfora-brak`, `d5-addsub-brak`, `d6-multiplikation-brak`, `d7-division-brak`; `ak7/k3/d4-ekvationer`,
+  `ak7/k3/d7-pluggtillprov`; `ak8/k2/d1-algebraiska-uttryck`, `d3-parentes`, `d5-ekvationer-steg1`. Utan länk från
+  kapitelsidorna (ersatta eller omdirigerade): `ak7/k3/d1-algebraiska-uttryck`, `d2-monster`, `d3-forenkla-uttryck`,
+  `d5-problemlosning` (de nya formaten har märket), `ak7/k3/repetition-taluppfattning`, `ak7/k4/d1-procent` (omdirigerar).
+  `ak7/k3/repetition` är ett repetitionsprov utan moment. Att flytta sidorna till skalet är en egen order.
+- [x] **Grindar:** körda en gång för den här ordern och "Svar på frågorna efter moment 4 och 5" (en commit), se den
+  punkten.
+
+## Svar på frågorna efter moment 4 och 5 (order Joachim 2026-12-19)
+
+- [x] **Förändringsraden och skillnadsraden kräver uppgiftens två tal** ("Förändringen = ▢ − ▢ = ▢", "Skillnaden = ▢ − ▢
+  = ▢"), det större först, i moment 4 och 5: blad, Test 1 och metodträningen (F1, F3, F4, E1, E2, E3, E5). `fr()` i
+  `blad-k4-d1-forandring.js` och `blad-k4-d1-procentenheter.js` sätter `kombo.exakt`; kärnan (`blad-karna-b.js`) ritar
+  `data-exakt`, och `stegOk` jämför varje term med facits term på samma plats. Svaret rättas på värde, och andra
+  mellanled rättas på värde som förut (baklänges "▢ − ▢ = ▢ %" och tvåstegets kombinationsrad har ingen flagga).
+  KONVENTIONER: undantaget i "Mellanled rättas på värde" och FÖRÄNDRINGSRADEN.
+- [x] **E2 uppgift 8, lövets roll och Blad 6 uppgift 4 b** (punkterna i moment 4 och 5 nedan): talen bytta till 50 kr och
+  40 kr, `proc-forandring:rakna` kärna med F i åk 7, etiketterna "Skola A:" och "Skola B:" på stegraderna. Baklänges och
+  knappsatsen oförändrade (svar 2 och 4).
+- [x] **Grindar** (`verktyg/grindlogg/hzb-*-fd8f9f0.txt`, en i taget, en körning för den här ordern och horisont-märket;
+  röken `exakt-rok-*-fd8f9f0.txt`): röken på moment 4 och 5 (blad 1–6
+  A och B, Test 1 och drillen F1–F6 och E1–E6): facit rätt, fel fel, andelen på fel helhet fel, "2 %" i procentenheter fel,
+  och på varje förändrings- och skillnadsrad (a + c) − (b + c) fel i termerna (svaret rätt), b − a fel, och med Joachims tal
+  "60 − 46 = 14" fel och "46 − 32 = 14" rätt; baklänges-raderna utan flagga rättas som förut. Gröna: versionsmärkningen,
+  spec-fuzz-procent (E2 med Ali 50 kr och Adam 40 kr; sabotage regel, facit, bank röda), spec-fuzz-nya-tal (8700), facit,
+  elevtext (0 nya), momentsida (25 sidor), uppgift (483 sidor, 5761 uppgifter, 0 brott), loggning och kapitelsida. Röda bara
+  med samma brott som för moment 5, rad för rad jämförda: keypad 4, nämnare 4, flerruts 124, kontroll 20, sidlist 13,
+  yt-kontrakt 49, brytning 8, notation 8, minus 6, smalruta 2 (se moment 4:s och 5:s punkter nedan).
+- [ ] **Kartans F-märke läser bara rollen.** `karta-motor.js` sätter F framför namnet när `roll` är `fordjupning`, för alla
+  årskurser; `arskursRelevans` styr bara vad som är grått. Med rollen kärna visar kartan i åk 7 Förändring och
+  Procentenheter utan F, som k3:s löv med `ak7: fordjupning, ak8: mal` och rollen kärna. Momentsidan, bladen och
+  metodträningens gren är märkta F i åk 7 som förut. Ska kartan visa F efter årskursen (`arskursRelevans`)? Det
+  ändrar kartan för alla sådana löv, också i k3. Mätt 2026-12-19 i koden.
+
 ## Procent moment 5 Procentenheter och jämförelser (order Joachim 2026-12-18)
 
 - [x] **Sidan, byggd en gång.** Sjuans kapitel 4 avsnitt 6 Procentenheter, `ak7/k4/procentenheter/index.html` (momentet
@@ -666,23 +724,21 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   (sabotage regel, facit, bank röda), spec-fuzz-nya-tal (8700), facit, loggning (alla blad, testet och E1–E6 loggar till
   `k4·proc-procentenheter:rakna`) och kapitelsida gröna; momentsida grön på `ak7/k4/procentenheter` (två röda av maskinens
   last, gröna vid omkörning: `penh-momentsida-om-*`). Röda bara med kända eller gamla brott utanför ordern (punkten nedan).
-- [ ] **E2 nr 8 utanför talregeln (fråga till Joachim).** Talregeln säger att paren ger 25 % och 20 %, 100 % och 50 % eller
-  150 % och 60 %. Uppgift 8 (Ali 800 kr, Adam 200 kr) ger 300 % och 75 %. Banken står som i filen. Nya tal från den
-  mallen har samma förhållande (4:1, alltså 300 % och 75 %). Ska mallen följa talregeln, eller ska regeln nämna 4:1?
-- [ ] **Baklänges visar tecknet (fråga till Joachim).** Filens svarsrad är "▢ − ▢ = ▢ % eller ▢ + ▢ = ▢ %". Kärnans rad har
-  ett fast tecken, så bladet visar facits tecken: "▢ − ▢ = ▢ %" efter "ökade" och "▢ + ▢ = ▢ %" efter "minskade" (Blad 5
-  nr 5, Test 1 nr 6, E5 6–8). Eleven väljer alltså inte räknesättet. Räcker det, eller ska eleven välja tecknet?
-- [ ] **Lövets roll (fråga till Joachim).** `proc-procentenheter:rakna` har `ak7: fordjupning, ak8: mal` och rollen kvar
-  `karna`. Momentet och grenen är märkta F i åk 7. Moment 4:s löv `proc-forandring:rakna` har rollen `fordjupning`, och
-  rollen gäller alla årskurser. På kartan (`karta-motor.js`) är Förändring därför bortvald i åk 8 med målet godkänt,
-  fast den är kärna där. Procentenheter är inte bortvald, men den saknar F-märket på kartan i åk 7. Ska båda löven ha
-  samma roll, och vilken?
-- [ ] **Procenttecknet finns inte på knappsatsen.** "2 %" kan bara skrivas med tangentbordet. Regeln att "2 %" är fel
-  där svaret är procentenheter gäller alltså bara det. Mätt 2026-12-19 i röken.
-- [ ] **Blad 6 nr 4 b utan etiketter.** Uppgiften har två stegrader utan "Skola A:" och "Skola B:", men facit har
-  etiketterna. Bladen följer uppgiften. Ska etiketterna stå över stegraderna, som i nr 3 och 6?
-- [ ] **Rättningen på värde gäller också procentenheterna.** Samma rättning som moment 4:s fråga nedan: 60 − 46 = 14 godkänns
-  i "från 32 % till 46 %". Svaret avgör samma fråga här.
+- [x] ~~**E2 nr 8 utanför talregeln (fråga till Joachim).**~~ **Rättat 2026-12-19 (Joachim, "Svar på frågorna efter moment 4 och 5"):** mallen följer talregeln, talen bytta,
+  regeln oförändrad: "Ali har 50 kr och Adam har 40 kr." (5:4, 25 % och 20 %, den sjätte sådana uppgiften), i
+  `blad-k4-d1-metod.js` och i innehållsfilen (ÄNDRINGAR i huvudet). Förhållandet 4:1 borttaget ur `E2_K` och ur
+  spec-fuzz-procent.
+- [x] ~~**Baklänges visar tecknet (fråga till Joachim).**~~ **Rättat 2026-12-19 (Joachim, "Svar på frågorna efter moment 4 och 5"):** facits tecken står kvar som nu. Ingen ändring.
+- [x] ~~**Lövets roll (fråga till Joachim).**~~ **Rättat 2026-12-19 (Joachim, "Svar på frågorna efter moment 4 och 5"):** efter planen (procent-ak8-plan-v2) är båda löven
+  kärna i åk 8 och F i åk 7: `proc-forandring:rakna` har nu rollen `karna` (som `proc-procentenheter:rakna`), med
+  `ak7: fordjupning, ak8: mal`. Förändring är inte längre bortvald på kartan i åk 8 med målet godkänt (se punkten om
+  kartans F-märke i avsnittet ovan).
+- [x] ~~**Procenttecknet finns inte på knappsatsen.**~~ **Rättat 2026-12-19 (Joachim, "Svar på frågorna efter moment 4 och 5"):** ingen %-tangent på bladen. Ingen ändring.
+- [x] ~~**Blad 6 nr 4 b utan etiketter.**~~ **Rättat 2026-12-19 (Joachim, "Svar på frågorna efter moment 4 och 5"):** "Skola A:" och "Skola B:" står på stegraderna, som i
+  facit (A och B): `rad.etikett` på den vanliga stegraden, på egen rad ovanför den och under frågan (`blad-karna-b.js`).
+  Innehållsfilen har etiketterna (ÄNDRINGAR). Skärmbilder i Hämtade filer: `procent-procentenheter-skarm-blad6A-uppg4b.png`
+  och `-blad6B-uppg4b.png`.
+- [x] ~~**Rättningen på värde gäller också procentenheterna.**~~ **Rättat 2026-12-19 (Joachim, "Svar på frågorna efter moment 4 och 5"):** procentenhetsraden är förändringsraden och kräver uppgiftens två tal, det större först (avsnittet ovan): 60 − 46 = 14 är fel, 46 − 32 = 14 rätt (röken).
 - [ ] **Grindarnas röda utanför ordern, mätta 2026-12-19 på 8c530d8 + ändringarna** (ingenting ändrat; samma listor som
   moment 4:s punkt nedan, ordagrant jämförda):
   - uppgift-grind 1: V14-nolla ("inget svar") på `ak8/terminsprov/bok.html`, grön vid omkörning med `--sida`
@@ -707,12 +763,14 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   `--uppdatera blad-k4-d1-forandring`), versionsmärkningen, spec-fuzz-procent med F-blocket (sabotage regel, facit, bank
   röda), spec-fuzz-nya-tal, facit, momentsida, loggning och kapitelsida gröna. Röda bara med kända eller gamla brott
   utanför ordern (se punkterna nedan och "Grindarna" överst).
-- [ ] **Förändringsraden rättas på värde (fråga till Joachim).** Termerna rättas som Delens kombinationsrad och k1 d6:
-  ▢ − ▢ ska vara värt förändringen. Därför godkänns 295 − 167 = 128 i "Från 160 kr till 288 kr" (termerna är inte priserna,
-  men skillnaden stämmer). Ska termerna i stället vara det nya och det ursprungliga värdet? Mätt 2026-12-18 i röken.
-- [ ] **Åttans elev på sjuans F-sida.** Från åk 8 når eleven sidan med F-märket på momentet och sjuans brödsmulor
-  (Årskurs 7 › Kapitel 4); Tillbaka leder till åk 8. Bladen och testet öppnas utan `?retur=`, så deras Tillbaka leder till
-  sjuans momentsida. Kortet i `ak7-k4.html` har inget F-märke (renderaren har inget för kort, `f: true` betyder bara
+- [x] ~~**Förändringsraden rättas på värde (fråga till Joachim).**~~ **Rättat 2026-12-19 (Joachim, "Svar på frågorna efter moment 4 och 5"):** förändringsraden och skillnadsraden kräver
+  uppgiftens två tal, det större först, i moment 4 och 5 (`kombo.exakt` i `fr()`, `data-exakt` i `stegOk`). 295 − 167 =
+  128 är nu fel i "Från 160 kr till 288 kr", och 288 − 160 = 128 är rätt. Andra mellanled rättas på värde som förut
+  (KONVENTIONER, "Mellanled rättas på värde").
+- [ ] **Åttans elev på sjuans F-sida.** Från åk 8 når eleven sidan med sjuans brödsmulor (Årskurs 7 › Kapitel 4);
+  momentet märks nu "8" (`?ar=8`, horisont-märket 2026-12-19). Tillbaka leder till åk 8. Bladen och testet får varken
+  `?ar=` eller `?retur=`, så när eleven går tillbaka från dem visar momentsidan F och leder till sjuans kapitel.
+  Kortet i `ak7-k4.html` har inget F-märke (renderaren har inget för kort, `f: true` betyder bara
   "visas med fil"). Mätt 2026-12-18.
 - [ ] **Grindarnas röda utanför ordern, mätta 2026-12-18/19 på c1cec62 + ändringarna** (ingenting ändrat):
   - uppgift-grind 4 och keypad 1: "inget svar" (webbläsaren svarade inte i tid) på `ak7/k1/d8-avrundning` (Överslag,
