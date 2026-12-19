@@ -774,6 +774,260 @@ BANK_F.F5.mallar.forEach(function(m){ m.nyckel = m.H + ' ' + (m.u1 ? '+' : '−'
 var ORDNING_F = ['F1', 'F2', 'F3', 'F4', 'F5', 'F6'];
 Object.keys(BANK_F).forEach(function(id){ BANK[id] = BANK_F[id]; });
 
+/* ═══ GRENEN "PROCENTENHETER" (avsnitt 6, order Joachim 2026-12-18): löven E1–E6 ═══════════════════════════════════
+   Källa: doc/innehall/ak8-procent-moment5-procentenheter.md, avsnittet "Procent – metodträning, grenen Procentenheter"
+   (facit kontrollräknat av ramverkschatten 2026-12-18), ordagrant; hakparenteserna står inte här. Samma form som
+   Förändring (F1–F6). Svarsraderna är bladens (blad-k4-d1-procentenheter.js, TYPER): E1 och E2 "Skillnaden = ▢ − ▢ = ▢"
+   och Andelens rad; E3 "Förändringen = ▢ − ▢ = ▢ procentenheter" och Andelens rad; E5 Andelens rad två gånger med
+   etikett ("A:", "B:") och "Skillnaden = ▢ − ▢ = ▢ procentenheter", baklänges "▢ − ▢ = ▢ %" eller "▢ + ▢ = ▢ %";
+   E4 och E6 välj ord, flerval med ett rätt svar och sant/falskt. E1, E2, E3 och E5 får NYA TAL EFTER BANKEN
+   (NyaTal.medTalregel): mallen först, med lika stor chans; mallen bestämmer slaget (texten och riktningen, det hela
+   klass, de två talens förhållande, uppgiftens typ) och lövets talregel nedan drar talen. Inga nya tal ger ett par,
+   en andel, en del eller en baklänges räknad andel som finns i bladen 1–6 A och B eller i testet (FORBJUDNA_E, ur samma
+   generator som bladen). E4 och E6 har bara författade uppgifter. Mastery: alla sex löv loggar till lövet
+   Procentenheter och jämförelser (proc-procentenheter:rakna) i kapitel 4:s store. F i åk 7, kärna i åk 8. */
+var NAMN_E = {
+  E1: { namn: 'Jämför med procent' }.namn,
+  E2: { namn: 'Åt båda hållen' }.namn,
+  E3: { namn: 'Procentenheter och procent' }.namn,
+  E4: { namn: 'Procent eller procentenheter' }.namn,
+  E5: { namn: 'Andelen först, och baklänges' }.namn,
+  E6: { namn: 'Jämföra andelar och hitta felet' }.namn
+};
+var GREN_E = { namn: 'Procentenheter' }.namn, PROCENTENHETER = 'proc-procentenheter:rakna';
+function ET(){ return window.BLAD_K4_D1_PROCENTENHETER.TYPER; }
+// Paren, andelarna, delarna och de baklänges räknade andelarna i bladen och testet ("par min max", "andel del hela",
+// "del H p", "bak före tecken förändring").
+var FORBJUDNA_E = (function(){ var s = {}; [
+  'andel 0.3 1.5', 'andel 0.8 4', 'andel 100 400', 'andel 100 500', 'andel 104 160', 'andel 105 300',
+  'andel 108 600', 'andel 108 900', 'andel 11 44', 'andel 11 55', 'andel 117 300', 'andel 12 20',
+  'andel 120 1200', 'andel 120 200', 'andel 120 500', 'andel 13 25', 'andel 13 65', 'andel 132 300',
+  'andel 14 20', 'andel 14 35', 'andel 14 50', 'andel 14 56', 'andel 14 70', 'andel 15 25',
+  'andel 15 75', 'andel 156 400', 'andel 16 64', 'andel 16 80', 'andel 162 600', 'andel 165 1100',
+  'andel 17 50', 'andel 17 68', 'andel 17 85', 'andel 175 700', 'andel 186 200', 'andel 19 76',
+  'andel 19 95', 'andel 2 50', 'andel 200 200', 'andel 200 400', 'andel 21 25', 'andel 21 30',
+  'andel 21 70', 'andel 215 500', 'andel 216 600', 'andel 22 50', 'andel 23 50', 'andel 23 92',
+  'andel 232 400', 'andel 234 300', 'andel 234 900', 'andel 24 120', 'andel 24 160', 'andel 24 25',
+  'andel 240 250', 'andel 252 300', 'andel 272 800', 'andel 273 700', 'andel 276 300', 'andel 28 40',
+  'andel 282 600', 'andel 294 600', 'andel 3 10', 'andel 3 20', 'andel 3 25', 'andel 3 5',
+  'andel 3 50', 'andel 300 200', 'andel 300 500', 'andel 315 900', 'andel 318 600', 'andel 32 200',
+  'andel 320 400', 'andel 330 1100', 'andel 336 800', 'andel 34 50', 'andel 348 600', 'andel 352 800',
+  'andel 36 300', 'andel 36 40', 'andel 371 700', 'andel 372 200', 'andel 376 800', 'andel 387 900',
+  'andel 392 700', 'andel 4 40', 'andel 4 80', 'andel 40 160', 'andel 40 200', 'andel 400 400',
+  'andel 400 800', 'andel 440 800', 'andel 441 700', 'andel 452 400', 'andel 464 800', 'andel 470 500',
+  'andel 48 400', 'andel 495 1100', 'andel 50 200', 'andel 50 250', 'andel 52 400', 'andel 531 900',
+  'andel 6 20', 'andel 6 24', 'andel 6 30', 'andel 6 50', 'andel 63 150', 'andel 63 90',
+  'andel 68 400', 'andel 7 50', 'andel 7 70', 'andel 70 500', 'andel 72 120', 'andel 72 200',
+  'andel 72 80', 'andel 728 800', 'andel 78 120', 'andel 8 20', 'andel 8 32', 'andel 80 200',
+  'andel 85 250', 'andel 882 900', 'andel 9 36', 'andel 9 45', 'andel 9 90', 'andel 92 200',
+  'andel 96 150', 'andel 96 160', 'bak 15 − 9', 'bak 20 + 11', 'bak 20 + 3', 'bak 21 + 4',
+  'bak 25 + 2', 'bak 25 − 7', 'bak 30 − 6', 'del 100 35', 'del 120 35', 'del 16 25',
+  'del 180 30', 'del 20 20', 'del 20 60', 'del 230 70', 'del 240 35', 'del 25 80',
+  'del 250 20', 'del 30 70', 'del 30 80', 'del 32 50', 'del 36 25', 'del 390 40',
+  'del 40 10', 'del 40 70', 'del 40 80', 'del 460 60', 'del 52 25', 'del 600 35',
+  'del 75 60', 'del 90 40', 'del 96 25', 'par 1.5 1.8', 'par 10 13', 'par 108 200',
+  'par 12 15', 'par 12 27', 'par 120 198', 'par 14 20', 'par 14 25', 'par 150 213',
+  'par 160 200', 'par 160 264', 'par 168 300', 'par 18 20', 'par 18 24', 'par 183 300',
+  'par 195 300', 'par 20 23', 'par 20 26', 'par 20 28', 'par 20 32', 'par 20 34',
+  'par 200 250', 'par 200 272', 'par 200 280', 'par 200 386', 'par 200 400', 'par 200 500',
+  'par 200 572', 'par 21 30', 'par 22 25', 'par 25 30', 'par 25 38', 'par 25 40',
+  'par 25 46', 'par 25 49', 'par 250 490', 'par 252 600', 'par 27 36', 'par 27 50',
+  'par 27 90', 'par 28 50', 'par 282 600', 'par 3.2 4', 'par 30 33', 'par 30 51',
+  'par 300 534', 'par 300 552', 'par 300 576', 'par 32 40', 'par 332 400', 'par 35 39',
+  'par 35 49', 'par 36 40', 'par 36 45', 'par 36 55', 'par 369 900', 'par 380 500',
+  'par 400 500', 'par 400 720', 'par 400 800', 'par 400 852', 'par 424 800', 'par 43 58',
+  'par 43 60', 'par 430 500', 'par 44 55', 'par 448 800', 'par 45 58', 'par 47 50',
+  'par 47 53', 'par 48 120', 'par 5 8', 'par 50 52', 'par 50 56', 'par 50 57',
+  'par 50 64', 'par 50 67', 'par 50 84', 'par 500 970', 'par 52 65', 'par 56 70',
+  'par 600 708', 'par 600 894', 'par 64 160', 'par 64 80', 'par 68 85', 'par 69 92',
+  'par 70 77', 'par 70 91', 'par 700 1141', 'par 700 973', 'par 75 78', 'par 75 90',
+  'par 76 80', 'par 792 900', 'par 8 80', 'par 800 1528', 'par 81 90', 'par 900 1134',
+  'par 96 120' ].forEach(function(k){ s[k] = 1; }); return s; })();
+function forbjudenE(k){ return !!FORBJUDNA_E[k]; }
+/* Det helas klass (E1:s talregel): förlänga (20, 25, 50), förkorta (jämna hundratal 200–1 200 utom 1 000), förkorta och
+   förlänga (40, 60, 75, 80, 120, 125, 150, 160, 250); övriga (högst 96, enklaste formens nämnare 2, 4, 5 eller 10):
+   förenkla. Bråket i andra rutan som facit: hundradelarna vid förlänga och förkorta, annars enklaste formen; ett helt
+   tal (25/25 = 1) ger ingen bråkruta (valfri). */
+var E_FORL = [20, 25, 50], E_KOMB = [40, 60, 75, 80, 120, 125, 150, 160, 250];
+var E_FORK = [200, 300, 400, 500, 600, 700, 800, 900, 1100, 1200];
+function klassE(h){ return E_FORL.indexOf(h) >= 0 ? 'forl' : E_KOMB.indexOf(h) >= 0 ? 'komb' : E_FORK.indexOf(h) >= 0 ? 'fork' : 'forenkla'; }
+function mellanE(c, h){
+  if(c % h === 0) return null;
+  var k = klassE(h); if(k === 'forl' || k === 'fork') return rund(100 * c / h) + '/100';
+  var s = sgd(c, h); return (c / s) + '/' + (h / s);
+}
+function andelE(c, h, x){ return ET().andel(c, h, mellanE(c, h), x); }
+
+/* ── E1: "A är a och B är b. Hur många procent mer (mindre) är A än B?" Mallens text (ordagrant ur klartexten, bara
+   talen byts) bestämmer storheten, riktningen och ordningen (uppgift 7–10 nämner det man jämför med först). ── */
+var TE1 = [
+  function(a, b){ return { rubrik: 'Vara A kostar ' + tusen(a) + ' kr och vara B kostar ' + tusen(b) + ' kr. Hur många procent dyrare är vara A än vara B?' }.rubrik; },
+  function(a, b){ return { rubrik: 'Lova har ' + tusen(a) + ' kr och Maja har ' + tusen(b) + ' kr. Hur många procent mindre pengar har Lova än Maja?' }.rubrik; },
+  function(a, b){ return { rubrik: 'Planka A är ' + tusen(a) + ' cm lång och planka B är ' + tusen(b) + ' cm lång. Hur många procent längre är planka A än planka B?' }.rubrik; },
+  function(a, b){ return { rubrik: 'Mira fick ' + tusen(a) + ' poäng och Hugo fick ' + tusen(b) + ' poäng. Hur många procent färre poäng fick Mira än Hugo?' }.rubrik; },
+  function(a, b){ return { rubrik: 'Paket A väger ' + tusen(a) + ' g och paket B väger ' + tusen(b) + ' g. Hur många procent tyngre är paket A än paket B?' }.rubrik; },
+  function(a, b){ return { rubrik: 'Vara A kostar ' + tusen(a) + ' kr och vara B kostar ' + tusen(b) + ' kr. Hur många procent billigare är vara A än vara B?' }.rubrik; },
+  function(a, b){ return { rubrik: 'Kim har ' + tusen(b) + ' kr. Mira har ' + tusen(a) + ' kr. Hur många procent mer pengar har Mira än Kim?' }.rubrik; },
+  function(a, b){ return { rubrik: 'Planka B är ' + tusen(b) + ' cm lång. Planka A är ' + tusen(a) + ' cm lång. Hur många procent kortare är planka A än planka B?' }.rubrik; },
+  function(a, b){ return { rubrik: 'Ella fick ' + tusen(b) + ' poäng. Alva fick ' + tusen(a) + ' poäng. Hur många procent fler poäng fick Alva än Ella?' }.rubrik; },
+  function(a, b){ return { rubrik: 'Paket B väger ' + tusen(b) + ' g. Paket A väger ' + tusen(a) + ' g. Hur många procent lättare är paket A än paket B?' }.rubrik; }
+];
+var E1_ALDRIG = [25, 50, 75];
+function radE1(x){
+  var T = ET(), c = Math.abs(x.a - x.b);
+  return uA(TE1[x.t](x.a, x.b), [ T.fr(T.ORD.skillnaden, Math.max(x.a, x.b), Math.min(x.a, x.b)), andelE(c, x.b, { forts: true }) ]);
+}
+/* E1: c = |a − b| delas med b; b ur mallens klass (förlänga, förkorta, förkorta och förlänga — klassen förenkla har
+   ingen mall i banken och dras inte); andelen 4–99 %, vid "mindre" högst 60 %, aldrig 25, 50 eller 75 %, och c/b i
+   hundradelar (procenttalet ett heltal). */
+function draE1(m){ return function(rnd){
+  var mer = m.a > m.b, kl = klassE(m.b), b = ur(rnd, kl === 'forl' ? E_FORL : kl === 'komb' ? E_KOMB : E_FORK);
+  var p = hel(rnd, 4, mer ? 99 : 60), c = b * p / 100;
+  if(c !== Math.round(c) || E1_ALDRIG.indexOf(p) >= 0) return null;
+  var a = mer ? b + c : b - c;
+  if(forbjudenE('par ' + Math.min(a, b) + ' ' + Math.max(a, b)) || forbjudenE('andel ' + c + ' ' + b)) return null;
+  return { t: m.t, a: a, b: b, nyckel: a + ' / ' + b };
+}; }
+
+/* ── E2: två värden; a) hur många procent mer är det större än det mindre, b) hur många procent mindre är det mindre
+   än det större. Mallens text bestämmer storheten och namnen, mallens förhållande (5:4, 2:1, 5:2, 4:1) andelarna
+   (25 % och 20 %, 100 % och 50 %, 150 % och 60 %, och uppgift 8: 300 % och 75 %). ── */
+var TE2 = {
+  vara:  { text: function(s, l){ return { rubrik: 'Vara A kostar ' + tusen(s) + ' kr och vara B kostar ' + tusen(l) + ' kr.' }.rubrik; },
+           a: { fraga: 'Hur många procent dyrare är vara A än vara B?' }.fraga, b: { fraga: 'Hur många procent billigare är vara B än vara A?' }.fraga },
+  rep:   { text: function(s, l){ return { rubrik: 'Ett rep är ' + tusen(s) + ' cm långt och ett snöre är ' + tusen(l) + ' cm långt.' }.rubrik; },
+           a: { fraga: 'Hur många procent längre är repet än snöret?' }.fraga, b: { fraga: 'Hur många procent kortare är snöret än repet?' }.fraga },
+  theo:  { text: function(s, l){ return { rubrik: 'Theo har ' + tusen(s) + ' kr och Vera har ' + tusen(l) + ' kr.' }.rubrik; },
+           a: { fraga: 'Hur många procent mer pengar har Theo än Vera?' }.fraga, b: { fraga: 'Hur många procent mindre pengar har Vera än Theo?' }.fraga },
+  leo:   { text: function(s, l){ return { rubrik: 'Leo fick ' + tusen(s) + ' poäng och Selma fick ' + tusen(l) + ' poäng.' }.rubrik; },
+           a: { fraga: 'Hur många procent fler poäng fick Leo än Selma?' }.fraga, b: { fraga: 'Hur många procent färre poäng fick Selma än Leo?' }.fraga },
+  paket: { text: function(s, l){ return { rubrik: 'Paket A väger ' + tusen(s) + ' g och paket B väger ' + tusen(l) + ' g.' }.rubrik; },
+           a: { fraga: 'Hur många procent tyngre är paket A än paket B?' }.fraga, b: { fraga: 'Hur många procent lättare är paket B än paket A?' }.fraga },
+  ali:   { text: function(s, l){ return { rubrik: 'Ali har ' + tusen(s) + ' kr och Adam har ' + tusen(l) + ' kr.' }.rubrik; },
+           a: { fraga: 'Hur många procent mer pengar har Ali än Adam?' }.fraga, b: { fraga: 'Hur många procent mindre pengar har Adam än Ali?' }.fraga }
+};
+function radE2(x){
+  var T = ET(), t = TE2[x.t], c = x.s - x.l;
+  return uA(t.text(x.s, x.l), [ T.fr(T.ORD.skillnaden, x.s, x.l, { fraga: t.a }), andelE(c, x.l, { forts: true }),
+                                T.fr(T.ORD.skillnaden, x.s, x.l, { fraga: t.b }), andelE(c, x.s, { forts: true }) ]);
+}
+// Förhållandet s:l i enklaste form och talet k (s = p·k, l = q·k) inom förhållandets band.
+var E2_K = { '5:4': [3, 25, 1], '2:1': [2, 40, 5], '5:2': [2, 25, 10], '4:1': [2, 16, 50] };
+function forhE2(s, l){ var g = sgd(s, l); return (s / g) + ':' + (l / g); }
+function draE2(m){ return function(rnd){
+  var f = forhE2(m.s, m.l), pq = f.split(':').map(Number), K = E2_K[f]; if(!K) return null;
+  var k = K[2] * hel(rnd, K[0], K[1]), s = pq[0] * k, l = pq[1] * k, c = s - l;
+  if(forbjudenE('par ' + l + ' ' + s) || forbjudenE('andel ' + c + ' ' + l) || forbjudenE('andel ' + c + ' ' + s)) return null;
+  return { t: m.t, s: s, l: l, nyckel: s + ' / ' + l };
+}; }
+
+/* ── E3: "Andelen ändrades från u % till n %. Hur många procentenheter och hur många procent ändrades den?" ── */
+function textE3(u, n){ return { rubrik: 'Andelen ändrades från ' + u + ' % till ' + n + ' %. Hur många procentenheter och hur många procent ändrades den?' }.rubrik; }
+function radE3(x){
+  var T = ET(), c = Math.abs(x.n - x.u);
+  return uA(textE3(x.u, x.n), [ T.fr(T.ORD.forandringen, Math.max(x.u, x.n), Math.min(x.u, x.n), { enhet: T.E.procentenheter }),
+                                andelE(c, x.u, { forts: true }) ]);
+}
+/* E3: u och n heltal 4–96, förändringen 2–25 procentenheter; i procent räknad på u och skriven i hundradelar som i E1
+   (u ur mallens klass; förenkla: u högst 96 och c/u med enklaste formens nämnare 4, 5 eller 10), högst 100 %, aldrig
+   50 %, vid minskning högst 60 %. Mallen bestämmer riktningen och u:s klass. */
+function draE3(m){ return function(rnd){
+  var upp = m.n > m.u, kl = klassE(m.u), u = kl === 'forl' ? ur(rnd, E_FORL) : kl === 'komb' ? ur(rnd, [40, 60, 75, 80]) : hel(rnd, 4, 96);
+  if(kl === 'forenkla' && klassE(u) !== 'forenkla') return null;
+  var c = hel(rnd, 2, 25), n = upp ? u + c : u - c, p = 100 * c / u;
+  if(n < 4 || n > 96 || p !== Math.round(p) || p > (upp ? 100 : 60) || p === 50) return null;
+  if(kl === 'forenkla'){ var d = u / sgd(c, u); if([4, 5, 10].indexOf(d) < 0) return null; }
+  if(forbjudenE('par ' + Math.min(u, n) + ' ' + Math.max(u, n)) || forbjudenE('andel ' + c + ' ' + u)) return null;
+  return { u: u, n: n, nyckel: u + ' → ' + n };
+}; }
+
+/* ── E5: uppgift 1–5 "I grupp A är x1 av N1 med, i grupp B x2 av N2." (andelen först, sedan skillnaden i
+   procentenheter); uppgift 6–8 "Andelen ökade (minskade) med c procentenheter till n %. Hur stor var andelen före?"
+   (kombinationsraden med enheten %). Mallen bestämmer typen och riktningen. ── */
+var ETIKETT_E5 = { a: { etikett: 'A:' }.etikett, b: { etikett: 'B:' }.etikett };
+function radE5(x){
+  var T = ET();
+  if(x.typ === 'bak') return uA(x.upp ? { rubrik: 'Andelen ökade med ' + x.c + ' procentenheter till ' + x.n + ' %. Hur stor var andelen före?' }.rubrik
+                                      : { rubrik: 'Andelen minskade med ' + x.c + ' procentenheter till ' + x.n + ' %. Hur stor var andelen före?' }.rubrik,
+                                [ T.bak(x.upp ? '−' : '+', x.n, x.c) ]);
+  var p1 = 100 * x.x1 / x.N1, p2 = 100 * x.x2 / x.N2;
+  return uA({ rubrik: 'I grupp A är ' + tusen(x.x1) + ' av ' + tusen(x.N1) + ' med, i grupp B ' + tusen(x.x2) + ' av ' + tusen(x.N2) + '. Hur många procentenheter större är andelen i grupp A?' }.rubrik,
+            [ andelE(x.x1, x.N1, { etikett: ETIKETT_E5.a }), andelE(x.x2, x.N2, { etikett: ETIKETT_E5.b, forts: true }),
+              T.fr(T.ORD.skillnaden, p1, p2, { enhet: T.E.procentenheter, forts: true }) ]);
+}
+/* E5 1–5: N jämnt hundratal 200–1 200 utom 1 000 (andelen i hundradelar genom att förkorta), skillnaden 3–20
+   procentenheter, grupp A störst. 6–8: c 2–15 procentenheter, andelen före och efter 4–96 %. */
+function draE5(m){ return function(rnd){
+  if(m.typ === 'bak'){
+    var c = hel(rnd, 2, 15), n = hel(rnd, 4, 96), u = m.upp ? n - c : n + c;
+    if(u < 4 || u > 96 || forbjudenE('bak ' + u + ' ' + (m.upp ? '−' : '+') + ' ' + c)) return null;
+    return { typ: 'bak', upp: m.upp, c: c, n: n, nyckel: 'bak ' + n + (m.upp ? ' −' : ' +') + c };
+  }
+  var N1 = ur(rnd, E_FORK), N2 = ur(rnd, E_FORK), p2 = hel(rnd, 4, 96), p1 = p2 + hel(rnd, 3, 20);
+  if(p1 > 99) return null;
+  var x1 = N1 * p1 / 100, x2 = N2 * p2 / 100;
+  if(forbjudenE('andel ' + x1 + ' ' + N1) || forbjudenE('andel ' + x2 + ' ' + N2) || forbjudenE('par ' + p2 + ' ' + p1)) return null;
+  return { typ: 'tva', x1: x1, N1: N1, x2: x2, N2: N2, nyckel: x1 + '/' + N1 + ' ' + x2 + '/' + N2 };
+}; }
+
+/* ── E4 och E6: Joachims uppgifter (välj ord, flerval och sant/falskt, ett rätt svar var) ── */
+var BANK_E = {
+  E1: { namn: NAMN_E.E1, nod: PROCENTENHETER, rad: radE1, dra: draE1,
+    mallar: [ { t: 0, a: 690, b: 600 }, { t: 1, a: 186, b: 300 }, { t: 2, a: 245, b: 125 }, { t: 3, a: 110, b: 250 },
+              { t: 4, a: 935, b: 500 }, { t: 5, a: 104, b: 200 }, { t: 6, a: 1539, b: 900 }, { t: 7, a: 92, b: 200 },
+              { t: 8, a: 348, b: 200 }, { t: 9, a: 592, b: 800 } ] },
+  E2: { namn: NAMN_E.E2, nod: PROCENTENHETER, rad: radE2, dra: draE2,
+    mallar: [ { t: 'vara', s: 60, l: 48 }, { t: 'rep', s: 25, l: 20 }, { t: 'theo', s: 35, l: 28 }, { t: 'leo', s: 50, l: 25 },
+              { t: 'paket', s: 90, l: 72 }, { t: 'vara', s: 400, l: 160 }, { t: 'rep', s: 40, l: 32 }, { t: 'ali', s: 800, l: 200 } ] },
+  E3: { namn: NAMN_E.E3, nod: PROCENTENHETER, rad: radE3, dra: draE3,
+    mallar: [ { u: 25, n: 33 }, { u: 50, n: 37 }, { u: 25, n: 31 }, { u: 30, n: 24 }, { u: 30, n: 39 }, { u: 25, n: 18 },
+              { u: 55, n: 77 }, { u: 16, n: 12 }, { u: 40, n: 46 }, { u: 70, n: 63 } ] },
+  E4: { namn: NAMN_E.E4, nod: PROCENTENHETER, uppg: function(){ var T = ET(), val = T.val, SF = T.SF, VO = T.VO; return [
+    uA({ rubrik: 'Räntan ökade från 5 % till 6 %. Den ökade med 1 ____.' }.rubrik, [ val(VO, VO[1]) ]),
+    uA({ rubrik: 'En biljett kostade 170 kr och kostar nu 204 kr. Priset ökade med 20 ____.' }.rubrik, [ val(VO, VO[0]) ]),
+    uA({ rubrik: 'Andelen som åker bil till skolan minskade från 40 % till 32 %. Den minskade med 20 ____.' }.rubrik, [ val(VO, VO[0]) ]),
+    uA({ rubrik: 'Andelen ökade från 65 % till 78 %. Sant eller falskt?' }.rubrik, [
+      val(SF, SF[1], { fraga: { fraga: 'Den ökade med 20 procentenheter.' }.fraga }),
+      val(SF, SF[0], { fraga: { fraga: 'Den ökade med 13 procentenheter.' }.fraga }),
+      val(SF, SF[1], { fraga: { fraga: 'Den ökade med 13 %.' }.fraga }),
+      val(SF, SF[0], { fraga: { fraga: 'Den ökade med 20 %.' }.fraga }) ]),
+    uA({ rubrik: 'Sant eller falskt? Andelen minskade från 76 % till 57 %. Den minskade med 19 %.' }.rubrik, [ val(SF, SF[1]) ]),
+    uA({ rubrik: 'Andelen elever som spelar fotboll är 60 %. Vilket ger störst andel?' }.rubrik, [
+      val([{ alt: 'A Den ökar med 10 procentenheter.' }.alt, { alt: 'B Den ökar med 10 %.' }.alt, { alt: 'C Lika.' }.alt], 'A Den ökar med 10 procentenheter.') ]),
+    uA({ rubrik: 'Sant eller falskt? En ränta som höjs från 4 % till 6 % har höjts med 50 %.' }.rubrik, [ val(SF, SF[0]) ]),
+    uA({ rubrik: 'Sant eller falskt? Ett pris som ökar från 500 kr till 550 kr har ökat med 50 procentenheter.' }.rubrik, [ val(SF, SF[1]) ])
+  ]; } },
+  E5: { namn: NAMN_E.E5, nod: PROCENTENHETER, rad: radE5, dra: draE5,
+    mallar: [ { typ: 'tva', x1: 228, N1: 1200, x2: 64, N2: 400 }, { typ: 'tva', x1: 1032, N1: 1200, x2: 748, N2: 1100 },
+              { typ: 'tva', x1: 76, N1: 200, x2: 232, N2: 800 }, { typ: 'tva', x1: 1140, N1: 1200, x2: 240, N2: 300 },
+              { typ: 'tva', x1: 594, N1: 900, x2: 720, N2: 1200 },
+              { typ: 'bak', upp: true, c: 11, n: 66 }, { typ: 'bak', upp: false, c: 6, n: 19 }, { typ: 'bak', upp: true, c: 2, n: 42 } ] },
+  E6: { namn: NAMN_E.E6, nod: PROCENTENHETER, uppg: function(){ var T = ET(), val = T.val, SF = T.SF; return [
+    uA({ rubrik: 'Vilket är flest?' }.rubrik, [ val([{ alt: 'A 25 % av 60' }.alt, { alt: 'B 60 % av 40' }.alt], 'B 60 % av 40') ]),
+    uA({ rubrik: 'Lag A ökade sin andel från 10 % till 19 %. Lag B ökade från 60 % till 78 %. Vem ökade mest i procent?' }.rubrik, [
+      val([{ alt: 'A Lag A' }.alt, { alt: 'B Lag B' }.alt, { alt: 'C Lika' }.alt], 'A Lag A') ]),
+    uA({ rubrik: 'I förening A är 40 % av 20 medlemmar under 15 år. I förening B är 30 % av 220 medlemmar under 15 år. Tove säger att förening A har flest medlemmar under 15 år. Vad är fel?' }.rubrik, [
+      val([{ alt: 'A Inget är fel.' }.alt, { alt: 'B Andelarna är av olika helheter, så man måste räkna antalet.' }.alt, { alt: 'C Hon skulle ha räknat i procentenheter.' }.alt],
+          'B Andelarna är av olika helheter, så man måste räkna antalet.') ]),
+    uA({ rubrik: 'Andelen skog i ett område som var skadad minskade från 65 % till 26 %. Hur många procent minskade den skadade andelen?' }.rubrik, [
+      val([{ alt: 'A 39 %' }.alt, { alt: 'B 60 %' }.alt, { alt: 'C 150 %' }.alt], 'B 60 %') ]),
+    uA({ rubrik: 'Sant eller falskt? Om andelen är större i klass A än i klass B, så är antalet alltid större i klass A.' }.rubrik, [ val(SF, SF[1]) ]),
+    uA({ rubrik: 'I klass A har 27 av 30 elever glasögon. I klass B har 32 av 64 elever glasögon. I vilken klass är andelen störst?' }.rubrik, [
+      val([{ alt: 'A Klass A' }.alt, { alt: 'B Klass B' }.alt, { alt: 'C Lika' }.alt], 'A Klass A') ]),
+    uA({ rubrik: 'Andelen i grupp A ökade från 16 % till 28 %. Andelen i grupp B ökade från 25 % till 37 %. Vilken andel ökade mest i procent?' }.rubrik, [
+      val([{ alt: 'A Grupp A' }.alt, { alt: 'B Grupp B' }.alt, { alt: 'C Lika' }.alt], 'A Grupp A') ]),
+    uA({ rubrik: 'En väska kostar 300 kr och en mössa 120 kr. Sara räknar hur många procent dyrare väskan är: 180/300 = 60 %. Vad har hon gjort fel?' }.rubrik, [
+      val([{ alt: 'A Inget är fel.' }.alt, { alt: 'B Hon har delat med väskans pris. Hon ska dela med mössans pris.' }.alt, { alt: 'C Hon ska räkna i procentenheter.' }.alt],
+          'B Hon har delat med väskans pris. Hon ska dela med mössans pris.') ])
+  ]; } }
+};
+BANK_E.E1.mallar.forEach(function(m){ m.nyckel = m.a + ' / ' + m.b; });
+BANK_E.E2.mallar.forEach(function(m){ m.nyckel = m.s + ' / ' + m.l; });
+BANK_E.E3.mallar.forEach(function(m){ m.nyckel = m.u + ' → ' + m.n; });
+BANK_E.E5.mallar.forEach(function(m){ m.nyckel = m.typ === 'bak' ? 'bak ' + m.n + (m.upp ? ' −' : ' +') + m.c : m.x1 + '/' + m.N1 + ' ' + m.x2 + '/' + m.N2; });
+var ORDNING_E = ['E1', 'E2', 'E3', 'E4', 'E5', 'E6'];
+Object.keys(BANK_E).forEach(function(id){ BANK[id] = BANK_E[id]; });
+
 /* Ett blad i drillen: en uppgift. B-löven ger en rad (lövets rubrik); A-löven ger { rubrik, rader }. */
 function bladAv(b, u){
   var gr = u && u.rader ? Y.g(u.rubrik, u.rader) : Y.g(b.rubrik, [u]); gr.logg = b.nod; gr.loggStore = 'k4';
@@ -819,23 +1073,26 @@ function drillKalla(ref){
 
 /* TRÄDET (momentsidans Metodträning, ritat av KartaMotor i metodtrad.html): grenen "Procent och byta form", B1–B7,
    och efter den grenen "Andelen", A1–A7, grenen "Delen", D1–D7, och grenen "Det hela", H1–H7 (2026-11-27), och
-   grenen "Förändring", F1–F6 (2026-12-18), märkt F (fördjupning i åk 7, som k1 d3:s gren Multiplikation och division). */
+   grenen "Förändring", F1–F6 (2026-12-18), och grenen "Procentenheter", E1–E6 (2026-12-18), märkta F (fördjupning i åk 7,
+   som k1 d3:s gren Multiplikation och division). */
 function lovAv(id){ return { id: 'nf-k4d1-' + id, namn: BANK[id].namn, nod: BANK[id].nod, formaga: 'RAKNA', roll: 'karna', bank: 'k4d1:' + id }; }
 function lovAvF(id){ var l = lovAv(id); l.roll = 'fordjupning'; return l; }
 function trad(){
   return { rot: { id: 'nf-k4d1', namn: ROTNAMN }, arskursRelevans: { ak7: 'mal' }, arskurs: 'ak7',
-    prefKey: 'k4.d1.nyformat.pref.v1', utfalld: ['nf-k4d1', 'nf-k4d1-byta', 'nf-k4d1-andelen', 'nf-k4d1-delen', 'nf-k4d1-hela', 'nf-k4d1-forandring'], rotNamn: ROTNAMN, orsakFramtid: 'åk 8',
+    prefKey: 'k4.d1.nyformat.pref.v1', utfalld: ['nf-k4d1', 'nf-k4d1-byta', 'nf-k4d1-andelen', 'nf-k4d1-delen', 'nf-k4d1-hela', 'nf-k4d1-forandring', 'nf-k4d1-procentenheter'], rotNamn: ROTNAMN, orsakFramtid: 'åk 8',
     kategorier: [ { id: 'nf-k4d1-byta', namn: GREN, roll: 'karna', lov: ORDNING.map(lovAv) },
                   { id: 'nf-k4d1-andelen', namn: GREN_A, roll: 'karna', lov: ORDNING_A.map(lovAv) },
                   { id: 'nf-k4d1-delen', namn: GREN_D, roll: 'karna', lov: ORDNING_D.map(lovAv) },
                   { id: 'nf-k4d1-hela', namn: GREN_H, roll: 'karna', lov: ORDNING_H.map(lovAv) },
-                  { id: 'nf-k4d1-forandring', namn: GREN_F, roll: 'fordjupning', lov: ORDNING_F.map(lovAvF) } ] };
+                  { id: 'nf-k4d1-forandring', namn: GREN_F, roll: 'fordjupning', lov: ORDNING_F.map(lovAvF) },
+                  { id: 'nf-k4d1-procentenheter', namn: GREN_E, roll: 'fordjupning', lov: ORDNING_E.map(lovAvF) } ] };
 }
 
-window.BLAD_K4_D1_METOD = { ORDNING: ORDNING, ORDNING_A: ORDNING_A, ORDNING_D: ORDNING_D, ORDNING_H: ORDNING_H, ORDNING_F: ORDNING_F, trad: trad, drillKalla: drillKalla,
+window.BLAD_K4_D1_METOD = { ORDNING: ORDNING, ORDNING_A: ORDNING_A, ORDNING_D: ORDNING_D, ORDNING_H: ORDNING_H, ORDNING_F: ORDNING_F, ORDNING_E: ORDNING_E, trad: trad, drillKalla: drillKalla,
   bank: function(id){ var b = BANK[id]; return b ? { id: id, namn: b.namn, nod: b.nod, mallar: b.mallar || null, uppg: uppgAv(b) } : null; },
   // För spec-fuzzen: talreglernas tabeller (fuzzen räknar själv; de här används bara för utskriften).
   REGEL: { B2_TAL: B2_TAL, B4_TAL: B4_TAL, B5_NAMN: B5_NAMN, A1_TAL: A1_TAL, A2_K: A2_K, A2_NAMN: A2_NAMN, D2_P: D2_P, D3_Q: D3_Q, H1_ENTAL: H1_ENTAL, H2_P: H2_P, H3_STEG: H3_STEG,
     F1_FORL: F1_FORL, F1_FORK: F1_FORK, F1_KOMB: F1_KOMB, F1_ALDRIG: F1_ALDRIG, F2_P: F2_P, F3_B: F3_B, F3_ALDRIG: F3_ALDRIG,
-    stegF: stegF, forbjuden: forbjuden } };
+    stegF: stegF, forbjuden: forbjuden,
+    E_FORL: E_FORL, E_KOMB: E_KOMB, E_FORK: E_FORK, E1_ALDRIG: E1_ALDRIG, E2_K: E2_K, klassE: klassE, mellanE: mellanE, forbjudenE: forbjudenE } };
 })();

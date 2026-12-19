@@ -1,0 +1,14 @@
+KAPITELSIDE-GRIND — kapitelsidan är renderaren, statusen härleds
+
+✓ ak7-k1.html · 10 kort, 9 leder till innehåll
+✓ ak7-k2.html · 9 kort, 8 leder till innehåll
+✓ ak7-k3.html · 8 kort, 7 leder till innehåll
+✓ ak7-k4.html · 8 kort, 8 leder till innehåll
+✓ ak8/k1/index.html · 11 kort, 11 leder till innehåll
+✓ ak8/k2/index.html · 11 kort, 3 leder till innehåll
+✓ ak8/k3/index.html · 5 kort, 5 leder till innehåll
+✓ ak9/k1/index.html · 9 kort, 2 leder till innehåll
+
+✓ HANDSATT STATUS: inget status-fält i kapiteldatan
+
+✓ KAPITELSIDE-GRIND GRÖN · 8 kapitelsidor

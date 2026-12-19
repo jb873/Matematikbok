@@ -78,12 +78,12 @@ body.nf-stod .ovn-intro{ font-size:21px; line-height:1.8; color:var(--ink); }
 <!-- MOTOR: bladkärnan och dess UI, figurerna och momentets blad -->
 <script src="../../../js/motor/alg-brak.js?v=fb0a9f76"></script>
 <script src="../../../js/motor/blad/ak8-blad-ui.js?v=25be6b72"></script>
-<script src="../../../js/motor/blad/blad-karna-b.js?v=513bea89"></script>
+<script src="../../../js/motor/blad/blad-karna-b.js?v=50630bf8"></script>
 <script src="../../../js/motor/figur/svg-andel.js?v=b977c98a"></script>
 <script src="../../../js/motor/figur/svg-tallinje.js?v=6e262404"></script>
 <script src="../../../js/motor/figur/svg-algebrafigur.js?v=138601d4"></script>
 <script src="../../../js/motor/blad/blad-k4-d1-procent.js?v=445668c8"></script>
-<script src="../../../js/motor/blad/blad-k4-d1-test.js?v=31efff2b"></script>
+<script src="../../../js/motor/blad/blad-k4-d1-test.js?v=f1fd2b0d"></script>
 <script src="../../../js/motor/blad/blad-k4-d1-andelen.js?v=28882e3a"></script>
 <script src="../../../js/motor/blad/blad-k4-d1-delen.js?v=8aaac703"></script>
 <script src="../../../js/motor/blad/blad-k4-d1-hela.js?v=e662376b"></script>
@@ -91,9 +91,10 @@ body.nf-stod .ovn-intro{ font-size:21px; line-height:1.8; color:var(--ink); }
 <script src="../../../js/motor/blad/blad-k4-d1-delen-mr.js?v=ae8f0102"></script>   <!-- samma F-moment i avsnittet Delen -->
 <script src="../../../js/motor/blad/blad-k4-d1-hela-mr.js?v=0fa496d0"></script>   <!-- samma F-moment i avsnittet Det hela -->
 <script src="../../../js/motor/blad/blad-k4-d1-forandring.js?v=ef440c4d"></script>   <!-- avsnitt 5 Förändring (F i åk 7, åttans moment 4) -->
+<script src="../../../js/motor/blad/blad-k4-d1-procentenheter.js?v=43ecb08b"></script>   <!-- avsnitt 6 Procentenheter (F i åk 7, åttans moment 5) -->
 <script src="../../../js/motor/blad/blad-k4-stod.js?v=69e76c4d"></script>
 <script src="../../../js/motor/blad/nivarad.js?v=c84c8bdb"></script>
-<script src="../../../js/motor/blad/k4-avsnitt.js?v=c2426cce"></script>
+<script src="../../../js/motor/blad/k4-avsnitt.js?v=fed47bae"></script>
 <script src="../../../js/data/forelasningar.js?v=921d627b"></script>
 <script src="../../../js/motor/arbetsyta/arbetsyta.js?v=86fe90de"></script>
 
@@ -104,7 +105,7 @@ body.nf-stod .ovn-intro{ font-size:21px; line-height:1.8; color:var(--ink); }
 (function(){
   var AY = window.Arbetsyta;
   var q = AY.retur();
-  var MOMENTEN = { byta: window.BLAD_K4_D1_PROCENT, andelen: window.BLAD_K4_D1_ANDELEN, delen: window.BLAD_K4_D1_DELEN, hela: window.BLAD_K4_D1_HELA, andelen_mr: window.BLAD_K4_D1_ANDELEN_MR, delen_mr: window.BLAD_K4_D1_DELEN_MR, hela_mr: window.BLAD_K4_D1_HELA_MR, forandring: window.BLAD_K4_D1_FORANDRING };
+  var MOMENTEN = { byta: window.BLAD_K4_D1_PROCENT, andelen: window.BLAD_K4_D1_ANDELEN, delen: window.BLAD_K4_D1_DELEN, hela: window.BLAD_K4_D1_HELA, andelen_mr: window.BLAD_K4_D1_ANDELEN_MR, delen_mr: window.BLAD_K4_D1_DELEN_MR, hela_mr: window.BLAD_K4_D1_HELA_MR, forandring: window.BLAD_K4_D1_FORANDRING, procentenheter: window.BLAD_K4_D1_PROCENTENHETER };
   var momentId = MOMENTEN[q.get('moment')] ? q.get('moment') : 'byta', DATA = MOMENTEN[momentId];
   /* AVSNITTEN (Joachims beslut 2026-12-01): sidan är uppgiftssidan för avsnitt 1–4 (Grunder, Andelen, Delen, Det hela;
      js/motor/blad/k4-avsnitt.js). Tillbaka utan ?retur= och brödsmulan leder till momentets, testets eller (för

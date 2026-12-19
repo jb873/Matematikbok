@@ -14,6 +14,9 @@
    AVSNITT 5 FÖRÄNDRING (order Joachim 2026-12-18): F i åk 7 (roll, momentets märke) och kärna i åk 8 — åttans moment 4
    länkar hit (ak8/k3/index.html, ?retur=), ingen kopia. Bladen ur blad-k4-d1-forandring.js, testet forandring1,
    metodträningens gren Förändring (F1–F6). Kapitelsidan ak7-k4.html visar kortet när det har sin fil.
+   AVSNITT 6 PROCENTENHETER (order Joachim 2026-12-18, "Procent moment 5 Procentenheter och jämförelser"): som avsnitt 5 —
+   F i åk 7, kärna i åk 8 (åttans moment 5 länkar hit). Bladen ur blad-k4-d1-procentenheter.js, testet procentenheter1,
+   metodträningens gren Procentenheter (E1–E6).
    Ingen nätväg. */
 (function(){
 'use strict';
@@ -32,11 +35,13 @@ var AVSNITT = {
                data: 'BLAD_K4_D1_HELA', gren: 'nf-k4d1-hela', test: 'hela1',
                fMoment: { moment: 'hela_mr', data: 'BLAD_K4_D1_HELA_MR' } },
   forandring: { titel: { titel: 'Förändring' }.titel, mappnamn: 'forandring', moment: 'forandring', momentTitel: { titel: 'Förändring' }.titel,
-               data: 'BLAD_K4_D1_FORANDRING', gren: 'nf-k4d1-forandring', test: 'forandring1', roll: 'fordjupning' }
+               data: 'BLAD_K4_D1_FORANDRING', gren: 'nf-k4d1-forandring', test: 'forandring1', roll: 'fordjupning' },
+  procentenheter: { titel: { titel: 'Procentenheter' }.titel, mappnamn: 'procentenheter', moment: 'procentenheter', momentTitel: { titel: 'Procentenheter' }.titel,
+               data: 'BLAD_K4_D1_PROCENTENHETER', gren: 'nf-k4d1-procentenheter', test: 'procentenheter1', roll: 'fordjupning' }
 };
 var STOD_TEXT = { nr: { etikett: 'Stöd:' }, namn: { etikett: 'Byta form' } };
 
-// Avsnittet för ett moment, ett test eller ett metodlöv (B1 … H7, F1 … F6) — uppgiftssidans och drillens Tillbaka.
+// Avsnittet för ett moment, ett test eller ett metodlöv (B1 … H7, F1 … F6, E1 … E6) — uppgiftssidans och drillens Tillbaka.
 function avsnittAv(o){
   o = o || {};
   var id = null;
@@ -44,7 +49,7 @@ function avsnittAv(o){
     var a = AVSNITT[k];
     if((o.moment && (a.moment === o.moment || (a.fMoment && a.fMoment.moment === o.moment))) || (o.test && a.test === o.test)) id = k;
   });
-  if(!id && o.lov){ var f = { B: 'grunder', A: 'andelen', D: 'delen', H: 'hela', F: 'forandring' }[String(o.lov).charAt(0)]; if(f) id = f; }
+  if(!id && o.lov){ var f = { B: 'grunder', A: 'andelen', D: 'delen', H: 'hela', F: 'forandring', E: 'procentenheter' }[String(o.lov).charAt(0)]; if(f) id = f; }
   return id ? AVSNITT[id] : null;
 }
 // Adressen till avsnittets momentsida, relativt en sida i ak7/k4/<mapp>/ (prefix = '../') eller roten ('ak7/k4/').

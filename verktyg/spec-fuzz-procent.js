@@ -23,7 +23,10 @@
    GRENEN DET HELA (H1–H7, 2026-11-27): H1–H3 likadant med den spegelvända stegraden, H4–H7 och Det hela, Test 1 mot
    klartextens facit (se blocket längre ned).
    GRENEN FÖRÄNDRING (F1–F6, 2026-12-18): F1–F5 likadant med förändringsraden, Andelens rad och Delens stegrad, F6 och
-   Förändring, Test 1 mot klartextens facit (se blocket längst ned).
+   Förändring, Test 1 mot klartextens facit (se blocket längre ned).
+   GRENEN PROCENTENHETER (E1–E6, 2026-12-18): E1, E2, E3 och E5 likadant med skillnads- och förändringsraden (med
+   procentenheter), Andelens rad (med etikett) och baklänges-raden; E4, E6 och Procentenheter, Test 1 mot klartextens
+   facit (blocket längst ned). --sabba regel|facit|bank fäller också E-blocket.
    NEGATIV VERIFIERING: --sabba regel|facit|tiotal|bank förstör talregeln, facit, tiotalsregeln eller klartextens facit — fuzzen ska fälla med
    benets namn. KÖR: node verktyg/spec-fuzz-procent.js [--n 2000] [--lov B5] [--sabba …]   Exit 1 vid brott. Ingen nätväg. */
 'use strict';
@@ -33,7 +36,7 @@ const args = process.argv.slice(2), opt = n => { const i = args.indexOf(n); retu
 const N = parseInt(opt('--n') || '2000', 10), BARA = opt('--lov'), SABBA = opt('--sabba');
 global.window = global;
 ['motor/figur/svg-andel.js', 'motor/figur/svg-tallinje.js', 'motor/ovamer/nya-tal.js', 'motor/blad/blad-k4-d1-procent.js', 'motor/figur/svg-algebrafigur.js', 'motor/blad/blad-k4-d1-andelen.js', 'motor/blad/blad-k4-d1-delen.js',
- 'motor/blad/blad-k4-d1-hela.js', 'motor/blad/blad-k4-d1-forandring.js', 'motor/blad/blad-k4-d1-metod.js', 'motor/blad/blad-k4-d1-test.js'].forEach(f => require(JS(f)));
+ 'motor/blad/blad-k4-d1-hela.js', 'motor/blad/blad-k4-d1-forandring.js', 'motor/blad/blad-k4-d1-procentenheter.js', 'motor/blad/blad-k4-d1-metod.js', 'motor/blad/blad-k4-d1-test.js'].forEach(f => require(JS(f)));
 const NT = window.NyaTal, MET = window.BLAD_K4_D1_METOD;
 if(SABBA === 'regel') MET.REGEL.B4_TAL[20].push(5);          // 5/20 går att förkorta — TALREGEL ska fälla
 
@@ -743,6 +746,217 @@ if(!BARA && window.BLAD_K4_D1_TEST){
     T.grupper.forEach((gr, i) => { if(!FT[i]) brot('BANKEN', 'forandring1', i + 1, 'klartexten saknar facit'); else jamforF('forandring1', i, gr.rader, FT[i]); });
     if(T.grupper.length !== FT.length) brot('BANKEN', 'forandring1', 0, T.grupper.length + ' uppgifter, klartexten ' + FT.length);
     console.log('  · Förändring, Test 1 — ' + T.grupper.length + ' uppgifter prövade mot klartexten');
+  }
+}
+/* ═══ GRENEN PROCENTENHETER (E1–E6, order Joachim 2026-12-18) ═══════════════════════════════════════════════════
+   Svarsraderna: "Skillnaden = a − b = c" och Andelens rad (E1, E2), "Förändringen = a − b = c procentenheter" och
+   Andelens rad (E3), Andelens rad med etikett ("A:", "B:") två gånger och "Skillnaden = a − b = c procentenheter" (E5
+   1–5), baklänges "a − b = c %" (E5 6–8, kombinationsraden utan vänstertext). BANKEN: bankens rader mot klartextens facit
+   (doc/innehall/ak8-procent-moment5-procentenheter.md, avsnittet E1–E6), uppgift för uppgift, och testet "Procentenheter,
+   Test 1" mot sin klartext (…-test1.md). E1, E2, E3 och E5: N nya uppgifter per löv — TALREGEL (klartextens, räknad
+   här), FACIT (frågan, raderna, leden, bråket i andra rutan efter det helas klass), loggning till lövet Procentenheter
+   och jämförelser i k4, NY (inte bankens, ingen upprepning inom tio, och inget par, ingen andel, ingen del och ingen
+   baklänges räknad andel som står i bladen 1–6 A och B eller i testet — räknat här ur bladen och testet), MALL. */
+function klartextFacitE(t){
+  const ren = t.replace(/(\d) (?=\d{3}(?!\d))/g, '$1');
+  return ren.split(/^(?:\d+\. |\*\*\d+\*\* )/m).slice(1).map(blk => {
+    const item = [], N = '(\\d+(?:,\\d+)?)';
+    const re = new RegExp('100 % = (\\d+)(?: [a-zåäö]+)? \\| (\\d+) % = (\\d+)/(\\d+) = (\\d+)(?: [a-zåäö]+)? \\| (\\d+) % = (\\d+) · (\\d+) = (\\d+)(?: [a-zåäö]+)?(?: \\| (\\d+) ([+−]) (\\d+) = (\\d+))?'
+      + '|(?:([A-ZÅÄÖ][a-zåäöA-ZÅÄÖ ]*): )?(Förändringen|Skillnaden) = ' + N + ' − ' + N + ' = ' + N + '( procentenheter)?'
+      + '|(?:([A-ZÅÄÖ][a-zåäöA-ZÅÄÖ ]*): )?Andelen = ([^%]*?) ?%'
+      + '|^(\\d+) ([+−]) (\\d+) = (\\d+) %', 'g');
+    let x;
+    while((x = re.exec(blk))){
+      if(x[1]) item.push({ typ: 'st', H: +x[1], s: +x[2], p: +x[6], A: +x[9], kombo: x[11] ? { tecken: x[11], a: +x[10], b: +x[12] } : null });
+      else if(x[15]) item.push({ typ: 'fr', etk: x[14] || null, ord: x[15], a: talF(x[16]), b: talF(x[17]), c: talF(x[18]), pe: !!x[19] });
+      else if(x[21] != null) item.push({ typ: 'andel', etk: x[20] || null, led: x[21].split(' = ').map(s => s.trim()) });
+      else item.push({ typ: 'bak', a: +x[22], tecken: x[23], b: +x[24], c: +x[25] });
+    }
+    const val = [], rv = /(?:^|[a-d]\) )(procentenheter|procent)(?![a-zåäö])|(?:^|[\s)])(Sant|Falskt|[A-D])(?=[.\s]|$)/g, ut = blk.replace(/\([^)]*\)/g, '');
+    let v; while((v = rv.exec(ut))) val.push(v[1] || v[2]);
+    return { kedjor: item, val: val };
+  });
+}
+function jamforE(namn, i, rader, doc){
+  const rr = rader.filter(r => r.typ !== 'valruta'), val = rader.filter(r => r.typ === 'valruta');
+  const b = t => brot('BANKEN', namn, i + 1, t);
+  if(rr.length || !val.length){
+    if(rr.length !== doc.kedjor.length) b(rr.length + ' rader, klartexten ' + doc.kedjor.length);
+    rr.forEach((r, j) => {
+      const k = doc.kedjor[j]; if(!k) return;
+      if(k.typ === 'fr' || k.typ === 'bak'){
+        const K = r.kombo || {}, ord = k.typ === 'fr' ? k.ord : '', enh = k.typ === 'bak' ? '%' : k.pe ? 'procentenheter' : undefined;
+        const tk = k.typ === 'bak' ? k.tecken : '−', varde = (K.tecken === '+' ? K.a + K.b : K.a - K.b);
+        if(r.typ !== 'stegrad' || (r.helheter || []).length || K.vanster !== ord || !lika(K.a, k.a) || !lika(K.b, k.b) || !lika(varde, k.c)
+           || (K.tecken === '-' ? '−' : K.tecken) !== tk || K.enhet !== enh || (r.etikett || null) !== (k.etk ? k.etk + ':' : null))
+          b('raden "' + (ord ? ord + ' = ' : '') + k.a + ' ' + tk + ' ' + k.b + ' = ' + k.c + (enh ? ' ' + enh : '') + '" ≠ ' + JSON.stringify(K) + ' ' + (r.etikett || ''));
+      } else if(k.typ === 'andel'){
+        const L = r.led || [], fr = k.led.slice(1, -1), br = fr.filter(s => /^\d+\/\d+$/.test(s)), de = fr.filter(s => !/\//.test(s));
+        if(r.typ !== 'flerled' || r.vansterText !== 'Andelen' || L.length !== 4) { b('Andelens rad saknas (' + r.typ + ')'); return; }
+        const ex = k.led[0].split('/').map(talF), v = ex[0] / ex[1];
+        const par = String(L[0].svar).split('|');
+        if(L[0].form !== 'exakt' || par[0] !== k.led[0] || (par[1] && par[1] !== k.led[0].replace(/,/g, '.'))) b('ruta 1 ' + L[0].svar + ' ≠ ' + k.led[0]);
+        if((r.etikett || null) !== (k.etk ? k.etk + ':' : null)) b('etiketten ' + r.etikett + ' ≠ ' + k.etk);
+        if(L[3].form !== 'procent' || !lika(L[3].svar, talF(k.led[k.led.length - 1]))) b('procent ' + L[3].svar + ' ≠ ' + k.led[k.led.length - 1]);
+        if(br.length){ if(L[1].svar !== br[0] || L[1].valfri) b('bråkrutan ' + L[1].svar + (L[1].valfri ? ' (valfri)' : '') + ' ≠ ' + br[0]); }
+        else { const q = brak(L[1].svar); if(!L[1].valfri || !q || !lika(q[0] / q[1], v)) b('bråkrutan utan bråk i facit: ' + L[1].svar + ' valfri ' + !!L[1].valfri); }
+        if(L[2].form !== 'decimal' || !L[2].valfri || !lika(L[2].svar, v)) b('decimalrutan ' + L[2].svar);
+        if(de.length && !lika(talF(de[0]), v)) b('facits decimalform ' + de[0] + ' ≠ ' + v);
+      } else {
+        const h = (r.helheter || [r])[0], K = r.kombo;
+        if(r.typ !== 'stegrad' || !h || h.hela == null){ b('stegraden saknas'); return; }
+        if(h.hela !== k.H || h.procent !== k.p || h.steg !== k.s || !lika(h.hela * h.procent / 100, k.A)) b('stegraden ' + [h.hela, h.procent, h.steg].join(' ') + ' ≠ ' + [k.H, k.p, k.s].join(' '));
+        if(!!K !== !!k.kombo || (K && (K.a !== k.kombo.a || K.b !== k.kombo.b || K.tecken !== k.kombo.tecken))) b('kombinationsraden ' + JSON.stringify(K) + ' ≠ ' + JSON.stringify(k.kombo));
+      }
+    });
+  }
+  const ratt = [].concat.apply([], val.map(r => r.ratt.map(x => /^(Sant|Falskt|procent|procentenheter)$/.test(x) ? x : String(x)[0])));
+  if(ratt.join() !== doc.val.slice(0, ratt.length).join()) b('valrutans svar ' + ratt.join(',') + ' ≠ klartextens ' + doc.val.join(','));
+}
+// Det som står i bladen och testet: par, andelar (del, hela), delar (H, p) och baklänges räknade andelar.
+function talIE(rader, ut){
+  rader.forEach(r => {
+    const K = r.kombo;
+    if(r.typ === 'stegrad' && !(r.helheter || []).length && K && K.vanster === '') ut.add('bak ' + (K.tecken === '+' ? K.a + K.b : K.a - K.b) + ' ' + (K.tecken === '-' ? '−' : K.tecken) + ' ' + K.b);
+    else if(r.typ === 'stegrad' && !(r.helheter || []).length && K) ut.add('par ' + Math.min(K.a, K.b) + ' ' + Math.max(K.a, K.b));
+    else if(r.typ === 'stegrad') (r.helheter || [r]).forEach(h => ut.add('del ' + h.hela + ' ' + h.procent));
+    else if(r.typ === 'flerled' && r.vansterText === 'Andelen') ut.add('andel ' + String(r.led[0].svar).split('|').pop().replace('/', ' '));
+  });
+}
+const BLADTAL_E = new Set(), PD = window.BLAD_K4_D1_PROCENTENHETER;
+if(PD) PD.idn().forEach(id => PD.blad(id).grupper.forEach(g => talIE(g.rader, BLADTAL_E)));
+if(window.BLAD_K4_D1_TEST && window.BLAD_K4_D1_TEST.test('procentenheter1')) window.BLAD_K4_D1_TEST.test('procentenheter1').grupper.forEach(g => talIE(g.rader, BLADTAL_E));
+const E_FORL = [20, 25, 50], E_FORK = [200, 300, 400, 500, 600, 700, 800, 900, 1100, 1200], E_KOMB = [40, 60, 75, 80, 120, 125, 150, 160, 250];
+// Bråket i andra rutan efter det helas klass (räknat här): helt tal — ingen (valfri); förlänga, förkorta — hundradelarna;
+// förkorta och förlänga, förenkla — enklaste formen.
+function mellanVantat(c, h){
+  if(c % h === 0) return null;
+  if(E_FORL.includes(h) || E_FORK.includes(h)) return (100 * c / h) + '/100';
+  const g = sgd(c, h); return (c / g) + '/' + (h / g);
+}
+function andelOkE(an, c, h, F){
+  const p = 100 * c / h, m = mellanVantat(c, h);
+  if(!an || an.typ !== 'flerled' || an.led[0].svar !== c + '/' + h || !lika(an.led[3].svar, p)) { F('FACIT', 'Andelens rad ' + (an && an.led ? an.led.map(l => l.svar).join(' = ') : '–') + ', väntat ' + c + '/' + h); return; }
+  if(m ? an.led[1].svar !== m || an.led[1].valfri : !an.led[1].valfri) F('FACIT', 'bråket ' + an.led[1].svar + ', klassens väg ' + m);
+}
+function frOkE(r, ord, a, b, pe, F){
+  const K = r && r.kombo;
+  if(!K || r.typ !== 'stegrad' || (r.helheter || []).length || K.vanster !== ord || K.a !== a || K.b !== b || !/^[−-]$/.test(K.tecken) || K.enhet !== (pe ? 'procentenheter' : undefined))
+    F('FACIT', ord + 'raden ' + JSON.stringify(K) + ', väntat ' + a + ' − ' + b + (pe ? ' procentenheter' : ''));
+}
+const MALLTEXT_E = {};   // lövets frågor med talen bortplockade (bankens): en ny fråga ska ha en av dem
+const utanTal = t => t.replace(/\d[\d ]*\d|\d/g, '#');
+const talI = t => (t.match(/\d[\d ]*\d|\d/g) || []).map(talF);
+function provaE(lov, gr){
+  const R = gr.rader, t = gr.rubrik, fel = [], F = (ben, s) => fel.push([ben, s]);
+  const tal = talI(t);
+  if(tal.some(x => t.indexOf(tusenD(x)) < 0)) F('FACIT', 'tusentalen i frågan');
+  if(lov === 'E1'){
+    const mi = MALLTEXT_E.E1.indexOf(utanTal(t));
+    if(mi < 0) return [['FACIT', 'frågan "' + t + '"']];
+    const [a, b] = mi < 6 ? tal : [tal[1], tal[0]], mer = mi % 2 === 0, c = Math.abs(a - b), p = 100 * c / b;
+    if(mer !== (a > b)) F('FACIT', 'mer/mindre stämmer inte med ' + a + ' och ' + b);
+    if(!Number.isInteger(p) || p < 4 || p > (mer ? 99 : 60) || [25, 50, 75].includes(p)) F('TALREGEL', 'andelen ' + p + ' %');
+    if(!E_FORL.concat(E_FORK, E_KOMB).includes(b)) F('TALREGEL', 'b ' + b + ' i ingen dragen klass');
+    if(R.length !== 2) return fel.concat([['FACIT', R.length + ' rader']]);
+    frOkE(R[0], 'Skillnaden', Math.max(a, b), Math.min(a, b), false, F); andelOkE(R[1], c, b, F);
+    if(!R[1].forts) F('FACIT', 'Andelens rad har egen bokstav');
+    if(BLADTAL_E.has('par ' + Math.min(a, b) + ' ' + Math.max(a, b)) || BLADTAL_E.has('andel ' + c + ' ' + b)) F('NY', a + ' och ' + b + ' står i bladen eller testet');
+    return fel.concat([['nyckel', a + ' / ' + b]]);
+  }
+  if(lov === 'E2'){
+    if(MALLTEXT_E.E2.indexOf(utanTal(t)) < 0) return [['FACIT', 'frågan "' + t + '"']];
+    const [s, l] = tal, g = sgd(s, l), f = (s / g) + ':' + (l / g), c = s - l;
+    if(!['5:4', '2:1', '5:2', '4:1'].includes(f)) F('TALREGEL', 'förhållandet ' + f);
+    if(R.length !== 4) return fel.concat([['FACIT', R.length + ' rader']]);
+    frOkE(R[0], 'Skillnaden', s, l, false, F); andelOkE(R[1], c, l, F); frOkE(R[2], 'Skillnaden', s, l, false, F); andelOkE(R[3], c, s, F);
+    if(!R[0].fraga || !R[2].fraga || R[0].fraga === R[2].fraga) F('FACIT', 'frågorna a) och b)');
+    if(BLADTAL_E.has('par ' + l + ' ' + s) || BLADTAL_E.has('andel ' + c + ' ' + l) || BLADTAL_E.has('andel ' + c + ' ' + s)) F('NY', s + ' och ' + l + ' står i bladen eller testet');
+    return fel.concat([['nyckel', s + ' / ' + l]]);
+  }
+  if(lov === 'E3'){
+    const m = /^Andelen ändrades från (\d+) % till (\d+) %\. Hur många procentenheter och hur många procent ändrades den\?$/.exec(t);
+    if(!m) return [['FACIT', 'frågan "' + t + '"']];
+    const u = +m[1], n = +m[2], c = Math.abs(n - u), p = 100 * c / u, upp = n > u;
+    if(u < 4 || u > 96 || n < 4 || n > 96 || c < 2 || c > 25) F('TALREGEL', u + ' → ' + n);
+    if(!Number.isInteger(p) || p > (upp ? 100 : 60) || p === 50) F('TALREGEL', 'förändringen ' + p + ' %');
+    if(!E_FORL.includes(u) && ![40, 60, 75, 80].includes(u) && ![4, 5, 10].includes(u / sgd(c, u))) F('TALREGEL', c + '/' + u + ' i ingen klass');
+    if(R.length !== 2) return fel.concat([['FACIT', R.length + ' rader']]);
+    frOkE(R[0], 'Förändringen', Math.max(u, n), Math.min(u, n), true, F); andelOkE(R[1], c, u, F);
+    if(BLADTAL_E.has('par ' + Math.min(u, n) + ' ' + Math.max(u, n)) || BLADTAL_E.has('andel ' + c + ' ' + u)) F('NY', u + ' → ' + n + ' står i bladen eller testet');
+    return fel.concat([['nyckel', u + ' → ' + n]]);
+  }
+  if(lov === 'E5'){
+    const mb = /^Andelen (ökade|minskade) med (\d+) procentenheter till (\d+) %\. Hur stor var andelen före\?$/.exec(t);
+    if(mb){
+      const upp = mb[1] === 'ökade', c = +mb[2], n = +mb[3], u = upp ? n - c : n + c, K = (R[0] || {}).kombo || {};
+      if(c < 2 || c > 15 || u < 4 || u > 96 || n < 4 || n > 96) F('TALREGEL', u + ' → ' + n + ' (' + c + ')');
+      if(R.length !== 1 || K.vanster !== '' || K.a !== n || K.b !== c || (K.tecken === '+') === upp || K.enhet !== '%') F('FACIT', 'baklänges ' + JSON.stringify(K));
+      if(BLADTAL_E.has('bak ' + u + ' ' + (upp ? '−' : '+') + ' ' + c)) F('NY', 'baklänges ' + n + ' ∓ ' + c + ' står i bladen eller testet');
+      return fel.concat([['nyckel', 'bak ' + n + (upp ? ' −' : ' +') + c]]);
+    }
+    const m = /^I grupp A är (\d[\d ]*) av (\d[\d ]*) med, i grupp B (\d[\d ]*) av (\d[\d ]*)\. Hur många procentenheter större är andelen i grupp A\?$/.exec(t);
+    if(!m) return [['FACIT', 'frågan "' + t + '"']];
+    const [x1, N1, x2, N2] = [m[1], m[2], m[3], m[4]].map(talF), p1 = 100 * x1 / N1, p2 = 100 * x2 / N2;
+    if(!E_FORK.includes(N1) || !E_FORK.includes(N2)) F('TALREGEL', 'N ' + N1 + ', ' + N2);
+    if(!Number.isInteger(p1) || !Number.isInteger(p2) || p1 - p2 < 3 || p1 - p2 > 20) F('TALREGEL', 'andelarna ' + p1 + ' och ' + p2);
+    if(R.length !== 3) return fel.concat([['FACIT', R.length + ' rader']]);
+    andelOkE(R[0], x1, N1, F); andelOkE(R[1], x2, N2, F); frOkE(R[2], 'Skillnaden', p1, p2, true, F);
+    if(R[0].etikett !== 'A:' || R[1].etikett !== 'B:') F('FACIT', 'etiketterna ' + R[0].etikett + ' ' + R[1].etikett);
+    if(BLADTAL_E.has('andel ' + x1 + ' ' + N1) || BLADTAL_E.has('andel ' + x2 + ' ' + N2) || BLADTAL_E.has('par ' + p2 + ' ' + p1)) F('NY', 'andelarna står i bladen eller testet');
+    return fel.concat([['nyckel', x1 + '/' + N1 + ' ' + x2 + '/' + N2]]);
+  }
+  return [['FACIT', 'okänt löv']];
+}
+const KLAR_E = (() => { const t = fs.readFileSync(path.join(ROOT, 'doc/innehall/ak8-procent-moment5-procentenheter.md'), 'utf8').split(/^# Procent – metodträning/m)[1] || '', ut = {};
+  t.split(/^## /m).slice(1).forEach(del => { const f = del.split('**Facit**')[1]; if(f) ut[del.slice(0, 2)] = klartextFacitE(f.split(/^---|^# /m)[0]); }); return ut; })();
+if(SABBA === 'bank' && KLAR_E.E1) KLAR_E.E1[0].kedjor[0].c = 14;        // klartexten säger annat än banken — BANKEN ska fälla
+if(SABBA === 'regel') MET.REGEL.E1_ALDRIG.length = 0;                     // 25, 50 och 75 % släpps in i E1 — TALREGEL ska fälla
+(MET.ORDNING_E || []).forEach(lov => {
+  if(BARA && lov !== BARA) return;
+  const bank = MET.bank(lov);
+  if(bank.uppg.length !== (KLAR_E[lov] || []).length) brot('BANKEN', lov, 0, bank.uppg.length + ' uppgifter, klartexten ' + (KLAR_E[lov] || []).length);
+  bank.uppg.forEach((u, i) => {
+    const doc = KLAR_E[lov] && KLAR_E[lov][i];
+    if(!doc){ brot('BANKEN', lov, i + 1, 'klartexten saknar facit'); return; }
+    jamforE(lov, i, u.rader, doc);
+  });
+  if(!bank.mallar){ console.log('  · ' + lov + ' — bara författade uppgifter (' + bank.uppg.length + '), banken prövad'); return; }
+  MALLTEXT_E[lov] = bank.uppg.map(u => utanTal(u.rubrik));
+  // Bankens egna uppgifter håller talregeln (utom NY: de är bankens).
+  bank.uppg.forEach((u, i) => provaE(lov, JSON.parse(JSON.stringify(u))).filter(r => r[0] === 'TALREGEL' || r[0] === 'FACIT').forEach(r => brot('BANKREGEL', lov, i + 1, r[1] + '  [' + u.rubrik + ']')));
+  const k = NT.medTalregel(MET.drillKalla(lov));
+  const n = k.instanser.length, nycklar = new Set(bank.mallar.map(m => m.nyckel)), senaste = [];
+  let ok = 0;
+  for(let i = n; i < n + N; i++){
+    const x = k.nasta(i);
+    if(!x){ brot('SLUT', lov, i, 'nasta gav inget blad'); continue; }
+    const gr = JSON.parse(JSON.stringify(x.blad.grupper[0]));
+    if(SABBA === 'facit' && i % 9 === 0){ const r0 = gr.rader[0]; if(r0.kombo) r0.kombo.b += 1; else r0.led[0].svar = '1/3'; }
+    let lyckat = true; const b = (ben, t) => { lyckat = false; brot(ben, lov, i, t + '  [' + gr.rubrik + ']'); };
+    const res = provaE(lov, gr), nyck = (res.filter(r => r[0] === 'nyckel')[0] || [])[1];
+    res.filter(r => r[0] !== 'nyckel').forEach(r => b(r[0], r[1]));
+    if(x.blad.grupper[0].logg !== 'proc-procentenheter:rakna' || x.blad.grupper[0].loggStore !== 'k4') b('FACIT', 'loggar inte till lövet Procentenheter och jämförelser i k4');
+    if(nycklar.has(nyck)) b('NY', 'uppgiften är bankens');
+    if(senaste.indexOf(nyck) >= 0) b('NY', 'upprepning inom tio');
+    senaste.push(nyck); if(senaste.length > 10) senaste.shift();
+    if(lyckat) ok++;
+  }
+  const St = k.statistik;
+  St.val.forEach((v2, j) => {
+    if(!v2) brot('MALL', lov, j + 1, 'mallen "' + bank.mallar[j].nyckel + '" valdes aldrig');
+    RAPPORT.push(lov + ' mall ' + String(j + 1).padStart(2) + ' ' + String(bank.mallar[j].nyckel).padEnd(14) + ' vald ' + String(v2).padStart(4) + ', tomma ' + St.tomma[j]);
+  });
+  console.log((ok === N ? '✓ ' : '✗ ') + lov + ' — ' + ok + '/' + N + ' nya uppgifter håller (bank ' + n + ', ' + bank.mallar.length + ' mallar)');
+});
+// TESTET: Procentenheter, Test 1 mot sin klartext.
+if(!BARA && window.BLAD_K4_D1_TEST){
+  const FT = klartextFacitE(fs.readFileSync(path.join(ROOT, 'doc/innehall/ak8-procent-moment5-procentenheter-test1.md'), 'utf8').split(/^# Facit/m)[1] || ''), T = window.BLAD_K4_D1_TEST.test('procentenheter1');
+  if(!T) brot('BANKEN', 'procentenheter1', 0, 'testet byggs inte');
+  else {
+    T.grupper.forEach((gr, i) => { if(!FT[i]) brot('BANKEN', 'procentenheter1', i + 1, 'klartexten saknar facit'); else jamforE('procentenheter1', i, gr.rader, FT[i]); });
+    if(T.grupper.length !== FT.length) brot('BANKEN', 'procentenheter1', 0, T.grupper.length + ' uppgifter, klartexten ' + FT.length);
+    console.log('  · Procentenheter, Test 1 — ' + T.grupper.length + ' uppgifter prövade mot klartexten');
   }
 }
 if(args.includes('--mallar')){ console.log('\n  MALLARNA (valda, tomma val = mallen gav inget nytt och nästa mall togs):'); RAPPORT.forEach(t => console.log('      ' + t)); }

@@ -15,6 +15,7 @@
       och fyra lövnoder för åk 8 (Joachim 2026-12-14, Terminsprov åk 8 Procent, analysens beslut 5), efter planens
       moment 5–8 (doc/innehall/plugg-slutprov-ak8-procent-analys.md), åk 8 och kärna:
         proc-procentenheter:rakna    Procentenheter och jämförelser           (moment 5, Terminsprovets bok 6)
+                                     också sjuans avsnitt 6 Procentenheter, F i åk 7 (ak7: fordjupning; Joachim 2026-12-18)
         proc-forandringsfaktor:rakna Förändringsfaktor                        (moment 6, bok 8)
         proc-ranta:rakna             Ränta                                    (moment 7, bok 7)
         proc-ekvationer:rakna        Procent och ekvationer                   (moment 8, bok 9)
@@ -86,7 +87,7 @@ window.K4_TAXONOMI = {
     /* ── Åk 8 (Joachim 2026-12-14, Terminsprov åk 8 Procent, beslut 5): planens moment 5–8 ── */
     {
       "id": "proc-procentenheter:rakna", "namn": "Procentenheter och jämförelser", "parent": "proc", "niva": "lovnod",
-      "arskursRelevans": { "ak8": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
+      "arskursRelevans": { "ak7": "fordjupning", "ak8": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
       "begrepp": "Skillnaden mellan två procentsatser i procentenheter och i procent, och hur många procent mer eller mindre ett värde är än ett annat.",
       "visning": null
     },

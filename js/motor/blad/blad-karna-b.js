@@ -381,13 +381,15 @@ function formRuta(f){
       + '</span>';
   }
   if(f.form === 'brak' || f.form === 'enklaste' || f.form === 'hundradelar' || f.form === 'exakt'){
-    var p = String(f.svar).split('/');
+    /* FLERA PAR (f.svar 'a/b|c/d', procent Procentenheter 2026-12-18: "0,3/1,5" med decimalkomma eller punkt): rutorna
+       godtar vart och ett av paren, facit visar det första. Ett par som förut. */
+    var p = String(f.svar).split('/'), fvisa = String(f.svar).split('|')[0];
     var attr = f.form === 'brak' ? ' data-brakvarde="' + (parseFloat(p[0]) / parseFloat(p[1])) + '"'
                                  : ' data-brakpar="' + encodeURIComponent(f.svar) + '"';
     return '<span class="ovn-brak brak-svar-frak">'
-      + '<input class="ovn-in brak-cell"' + attr + fri + ' data-brakdel="t" data-visa="' + f.svar + '" inputmode="numeric" autocomplete="off" aria-label="täljare">'
+      + '<input class="ovn-in brak-cell"' + attr + fri + ' data-brakdel="t" data-visa="' + fvisa + '" inputmode="numeric" autocomplete="off" aria-label="täljare">'
       + '<span class="ovn-brak-strecket"></span>'
-      + '<input class="ovn-in brak-cell"' + attr + fri + ' data-brakdel="n" data-visa="' + f.svar + '" inputmode="numeric" autocomplete="off" aria-label="nämnare">'
+      + '<input class="ovn-in brak-cell"' + attr + fri + ' data-brakdel="n" data-visa="' + fvisa + '" inputmode="numeric" autocomplete="off" aria-label="nämnare">'
       + '</span>';
   }
   var dec = f.decimaler != null ? ' data-decimaler="' + f.decimaler + '"' : '';
@@ -529,12 +531,19 @@ function stegradHtml(rad){
        ▢ + ▢ är värt produkten. Genvägen (ett led som redan är svaret, med 0 i den andra rutan) underkänns.
        MED MINUS (Joachim 2026-12-18, procent Förändring: "Förändringen = ▢ − ▢ = ▢", "Skillnaden = ▢ − ▢ = ▢"): tecknet
        följer kombo.tecken, som i tvåstegets kombinationsrad — ▢ − ▢ på värde, rutorna i facits ordning (stegOk), och
-       genvägen underkänns som vid +. Utan tecken eller med '+' som förut. */
+       genvägen underkänns som vid +. Utan tecken eller med '+' som förut.
+       PROCENTENHETER (Joachim 2026-12-18, procent Procentenheter, beslut 1–3): kombo.enhet står efter svarsrutan
+       ("Förändringen = ▢ − ▢ = ▢ procentenheter", baklänges "▢ − ▢ = ▢ %"), som tvåstegets "▢ + ▢ = ▢ elever". Termerna
+       godtar 5 och 5 % (stegTal); med enheten 'procentenheter' är svaret med procenttecken fel ("2 %", data-pe, stegOk).
+       Tom vänstertext (kombo.vanster '') ger raden utan "… =" först (baklänges). rad.etikett står före vänstertexten
+       ("Gröna listan:"), som Andelens rad (formkedjans rad.etikett). Utan fälten som förut. */
     if(!rad.helheter.length && K.vanster != null){
-      var Kminus = K.tecken === '−' || K.tecken === '-';
+      var Kminus = K.tecken === '−' || K.tecken === '-', Kpe = K.enhet === 'procentenheter';
       return '<div class="ovn-tvasteg ovn-stegrad" data-kombo="' + (Kminus ? '-' : '+') + '" data-mellanrad="1" data-ka="' + K.a + '" data-kb="' + K.b + '" data-svar="' + Ks
-        + '" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">'
-        + txt(matteUt(K.vanster)) + lik + stegRuta('ka', K.a) + txt(Kminus ? '−' : '+') + stegRuta('kb', K.b) + lik + stegRuta('kc', Ks) + '</div>';
+        + '"' + (Kpe ? ' data-pe="1"' : '') + ' style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">'
+        + (rad.etikett ? '<span class="ovn-text">' + matteUt(rad.etikett) + '</span>' : '')
+        + (K.vanster !== '' ? txt(matteUt(K.vanster)) + lik : '') + stegRuta('ka', K.a) + txt(Kminus ? '−' : '+') + stegRuta('kb', K.b) + lik
+        + enh(stegRuta('kc', Ks), K.enhet || '') + '</div>';
     }
     ut = '<div class="ovn-tvasteg" style="flex-basis:100%;display:flex;flex-direction:column;gap:16px;">';
     rad.helheter.forEach(function(h){
@@ -661,6 +670,7 @@ function stegOk(inp){
       if(sr.dataset.mellanrad && (stegNara(v.ka, 0) || stegNara(v.kb, 0))) return false;   // mellanledsraden: genvägen
       return stegNara(plus ? v.ka + v.kb : v.ka - v.kb, A);
     }
+    if(sr.dataset.pe && /%\s*$/.test(String(inp.value).trim())) return false;   // procentenheter: "2 %" är fel
     return stegNara(v.kc, A);
   }
   if(sr.dataset.stegtyp === 'brak'){

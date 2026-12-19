@@ -646,6 +646,50 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   **Godkänt 2026-12-13 (Joachim i nattens order: "jag godkänner allt"):** `elevtext-grind.js --uppdatera`, granskningslistan
   omskriven.
 
+## Procent moment 5 Procentenheter och jämförelser (order Joachim 2026-12-18)
+
+- [x] **Sidan, byggd en gång.** Sjuans kapitel 4 avsnitt 6 Procentenheter, `ak7/k4/procentenheter/index.html` (momentet
+  märkt F), blad 1–6 i A och B ur `doc/innehall/ak8-procent-moment5-procentenheter.md`
+  (`js/motor/blad/blad-k4-d1-procentenheter.js`, NivaRad-spärren `k4d1`/`procentenheter`), "Procentenheter, Test 1"
+  (`procentenheter1`, ur `…-procentenheter-test1.md`) och metodträningens gren Procentenheter E1–E6 (`blad-k4-d1-metod.js`;
+  E1, E2, E3 och E5 med nya tal efter banken, E4 och E6 författade; grenen och löven märkta F). Lövet
+  `proc-procentenheter:rakna` (finns) har nu också `ak7: fordjupning`. Kortet 6 i `ak7-k4.html` har sin fil; åttans moment 5
+  i `ak8/k3/index.html` länkar dit med `?retur=` och syns nu (det hade ingen fil, inget "Kommer senare"), ingen kopia.
+- [x] **Svarsraderna, inga nya radtyper (beslut 1–9).** `blad-karna-b.js`: förändringsraden får `kombo.enhet` efter
+  svarsrutan ("▢ − ▢ = ▢ procentenheter"; med procentenheter är "2 %" i svaret fel, "5 %" i termerna godtas), tom
+  vänstertext för baklänges ("▢ − ▢ = ▢ %") och `rad.etikett` före vänstertexten ("Gröna listan:"). Andelens rad med
+  etikett ("Skola A:") fanns. Formrutan `exakt` godtar flera par (`'0,3/1,5|0.3/1.5'`), facit visar det första.
+  Utan de nya fälten ritas och rättas allt som förut.
+- [x] **Grindar** (`verktyg/grindlogg/penh-*-8c530d8.txt`, en i taget): röken på blad 1–6 A och B, Test 1 och drillen
+  E1–E6 (facit rätt, fel fel, andelen på fel helhet fel, "2 %" där svaret är procentenheter fel, termer med "5 %" rätt),
+  elevtext (de nya vänstertexterna godkända med `--uppdatera`), versionsmärkningen, spec-fuzz-procent med E-blocket
+  (sabotage regel, facit, bank röda), spec-fuzz-nya-tal (8700), facit, loggning (alla blad, testet och E1–E6 loggar till
+  `k4·proc-procentenheter:rakna`) och kapitelsida gröna; momentsida grön på `ak7/k4/procentenheter` (två röda av maskinens
+  last, gröna vid omkörning: `penh-momentsida-om-*`). Röda bara med kända eller gamla brott utanför ordern (punkten nedan).
+- [ ] **E2 nr 8 utanför talregeln (fråga till Joachim).** Talregeln säger att paren ger 25 % och 20 %, 100 % och 50 % eller
+  150 % och 60 %. Uppgift 8 (Ali 800 kr, Adam 200 kr) ger 300 % och 75 %. Banken står som i filen. Nya tal från den
+  mallen har samma förhållande (4:1, alltså 300 % och 75 %). Ska mallen följa talregeln, eller ska regeln nämna 4:1?
+- [ ] **Baklänges visar tecknet (fråga till Joachim).** Filens svarsrad är "▢ − ▢ = ▢ % eller ▢ + ▢ = ▢ %". Kärnans rad har
+  ett fast tecken, så bladet visar facits tecken: "▢ − ▢ = ▢ %" efter "ökade" och "▢ + ▢ = ▢ %" efter "minskade" (Blad 5
+  nr 5, Test 1 nr 6, E5 6–8). Eleven väljer alltså inte räknesättet. Räcker det, eller ska eleven välja tecknet?
+- [ ] **Lövets roll (fråga till Joachim).** `proc-procentenheter:rakna` har `ak7: fordjupning, ak8: mal` och rollen kvar
+  `karna`. Momentet och grenen är märkta F i åk 7. Moment 4:s löv `proc-forandring:rakna` har rollen `fordjupning`, och
+  rollen gäller alla årskurser. På kartan (`karta-motor.js`) är Förändring därför bortvald i åk 8 med målet godkänt,
+  fast den är kärna där. Procentenheter är inte bortvald, men den saknar F-märket på kartan i åk 7. Ska båda löven ha
+  samma roll, och vilken?
+- [ ] **Procenttecknet finns inte på knappsatsen.** "2 %" kan bara skrivas med tangentbordet. Regeln att "2 %" är fel
+  där svaret är procentenheter gäller alltså bara det. Mätt 2026-12-19 i röken.
+- [ ] **Blad 6 nr 4 b utan etiketter.** Uppgiften har två stegrader utan "Skola A:" och "Skola B:", men facit har
+  etiketterna. Bladen följer uppgiften. Ska etiketterna stå över stegraderna, som i nr 3 och 6?
+- [ ] **Rättningen på värde gäller också procentenheterna.** Samma rättning som moment 4:s fråga nedan: 60 − 46 = 14 godkänns
+  i "från 32 % till 46 %". Svaret avgör samma fråga här.
+- [ ] **Grindarnas röda utanför ordern, mätta 2026-12-19 på 8c530d8 + ändringarna** (ingenting ändrat; samma listor som
+  moment 4:s punkt nedan, ordagrant jämförda):
+  - uppgift-grind 1: V14-nolla ("inget svar") på `ak8/terminsprov/bok.html`, grön vid omkörning med `--sida`
+    (`penh-uppgift-om-tpbok`). Alla 13 procentenhetssidor gröna. keypad 4: nians kända.
+  - brytning 8, notation 8, smalruta 2, minus 6, nämnare 4, flerruts 124, kontroll 20 och yt-kontrakt 49: samma brott som
+    för moment 4. sidlist samma 13, nu med `ak7/k4/procentenheter/index.html` i varje lista.
+
 ## Procent moment 4 Förändring (order Joachim 2026-12-18)
 
 - [x] **Sidan, byggd en gång.** Sjuans kapitel 4 avsnitt 5 Förändring, `ak7/k4/forandring/index.html` (momentet märkt F),
