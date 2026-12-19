@@ -1,0 +1,46 @@
+SPEC-FUZZ PROCENT — 300 nya uppgifter per löv (B2–B6, A1–A3, D1–D3, H1–H3)  [SABBA: regel]
+
+  · B1 — bara författade uppgifter (10), banken prövad
+✓ B2 — 300/300 nya uppgifter håller (bank 10, 10 mallar, 95 från de fasta mallarna)
+✓ B3 — 300/300 nya uppgifter håller (bank 10, 10 mallar)
+✗ B4 — 291/300 nya uppgifter håller (bank 10, 10 mallar)
+✓ B5 — 300/300 nya uppgifter håller (bank 10, 10 mallar)
+✓ B6 — 300/300 nya uppgifter håller (bank 10, 10 mallar)
+  · B7 — bara författade uppgifter (10), banken prövad
+✗ A1 — 295/300 nya uppgifter håller (bank 10, 10 mallar)
+✓ A2 — 300/300 nya uppgifter håller (bank 10, 10 mallar)
+✓ A3 — 300/300 nya uppgifter håller (bank 10, 10 mallar)
+  · A4 — bara författade uppgifter (8), banken prövad
+  · A5 — bara författade uppgifter (8), banken prövad
+  · A6 — bara författade uppgifter (9), banken prövad
+  · A7 — bara författade uppgifter (8), banken prövad
+✓ D1 — 300/300 nya uppgifter håller (bank 10, 10 mallar)
+✗ D2 — 280/300 nya uppgifter håller (bank 10, 10 mallar)
+✓ D3 — 300/300 nya uppgifter håller (bank 10, 10 mallar)
+  · D4 — bara författade uppgifter (8), banken prövad
+  · D5 — bara författade uppgifter (5), banken prövad
+  · D6 — bara författade uppgifter (8), banken prövad
+  · D7 — bara författade uppgifter (8), banken prövad
+✓ H1 — 300/300 nya uppgifter håller (bank 10, 10 mallar)
+✗ H2 — 261/300 nya uppgifter håller (bank 10, 10 mallar)
+✓ H3 — 300/300 nya uppgifter håller (bank 10, 10 mallar)
+  · H4 — bara författade uppgifter (8), banken prövad
+  · H5 — bara författade uppgifter (8), banken prövad
+  · H6 — bara författade uppgifter (8), banken prövad
+  · H7 — bara författade uppgifter (8), banken prövad
+  · Det hela, Test 1 — 8 uppgifter prövade mot klartexten
+✗ F1 — 281/300 nya uppgifter håller (bank 10, 10 mallar)
+✓ F2 — 300/300 nya uppgifter håller (bank 10, 10 mallar)
+✓ F3 — 300/300 nya uppgifter håller (bank 8, 8 mallar)
+✓ F4 — 300/300 nya uppgifter håller (bank 8, 8 mallar)
+✓ F5 — 300/300 nya uppgifter håller (bank 8, 8 mallar)
+  · F6 — bara författade uppgifter (8), banken prövad
+  · Förändring, Test 1 — 8 uppgifter prövade mot klartexten
+
+  ✗ TALREGEL (92)
+      B4 #63: täljaren 5 inte tillåten för 20  [5/20 = 25/100 = 0,25 = 25 %]
+      B4 #92: täljaren 5 inte tillåten för 20  [5/20 = 25/100 = 0,25 = 25 %]
+      B4 #117: täljaren 5 inte tillåten för 20  [5/20 = 25/100 = 0,25 = 25 %]
+      B4 #141: täljaren 5 inte tillåten för 20  [5/20 = 25/100 = 0,25 = 25 %]
+
+✗ SPEC-FUZZ PROCENT RÖD (92)

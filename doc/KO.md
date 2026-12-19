@@ -27,6 +27,8 @@ Varje punkt säger vad som brister, var det mättes och när.
   (`blad-k1-d6.js` tillkom, som d5:s) (`verktyg/grindlogg/sidlist-bfeaf4d.txt`). 2026-12-10 (k1 d7): samma 13; 25
   sidor per brott (d7:s uppgiftssida tillkom) och 8 motorfiler som ingen sida laddar (`blad-k1-d7.js` tillkom)
   (`verktyg/grindlogg/d7-sidlist-620c72d.txt`).
+  2026-12-18 (procent Förändring): samma 13; kontroll-svepet 11 utanför (nu med `ak7/k4/forandring/index.html`), övriga verktyg
+  27 sidor per brott, 8 motorfiler som ingen räknad sida laddar (`verktyg/grindlogg/forand-sidlist-c1cec62.txt`).
 
 - [x] **Alla svarsrutor växer (order Breda rutor, Joachim 2026-12-10: "inget nytt beslut", K-E och golvregeln).**
   Bladkärnan b: `BLAD_VAXER` är `.ovn-in`, så varje svarsruta växer, också de breda (`ovn-langsvar`: bredden efter
@@ -643,6 +645,46 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   på momentsidan och i datan som inte står i en innehållsfil (Parenteser; Parenteser, svårare; Problemlösning 2), 26 i låset.~~
   **Godkänt 2026-12-13 (Joachim i nattens order: "jag godkänner allt"):** `elevtext-grind.js --uppdatera`, granskningslistan
   omskriven.
+
+## Procent moment 4 Förändring (order Joachim 2026-12-18)
+
+- [x] **Sidan, byggd en gång.** Sjuans kapitel 4 avsnitt 5 Förändring, `ak7/k4/forandring/index.html` (momentet märkt F),
+  blad 1–6 i A och B ur `doc/innehall/ak8-procent-moment4-forandring.md` (`js/motor/blad/blad-k4-d1-forandring.js`,
+  NivaRad-spärren `k4d1`/`forandring`), "Förändring, Test 1" (`forandring1`, ur `…-forandring-test1.md`) och
+  metodträningens gren Förändring F1–F6 (`blad-k4-d1-metod.js`, F1–F5 med nya tal efter banken, F6 författad; grenen och
+  löven märkta F). Nytt löv `proc-forandring:rakna` (F i åk 7, mål i åk 8). Kortet i `ak7-k4.html` har sin fil; åttans
+  moment 4 i `ak8/k3/index.html` länkar dit med `?retur=`, ingen kopia.
+- [x] **Svarsraderna, inga nya radtyper.** "Förändringen = ▢ − ▢ = ▢" och "Skillnaden = ▢ − ▢ = ▢" är mellanledsraden med
+  minus (`blad-karna-b.js`, grenen `K.vanster` följer nu `kombo.tecken`; k1 d6 med + oförändrad), följd av Andelens rad.
+  Andelens rad oförändrad (Joachim 2026-12-18, "Raden oförändrad"): i 13 facitkedjor med tre bråk står det första bråket
+  i bråkrutan; i 11 utan bråk är bråkrutan valfri och talet står i decimalrutan.
+- [x] **Grindar** (`verktyg/grindlogg/forand-*-c1cec62.txt`, en i taget): röken på blad 1–6 A och B, Test 1 och drillen
+  F1–F6 (facit rätt, fel fel, andelen på det nya värdet fel), elevtext (de två vänstertexterna ur beslut 1 godkända med
+  `--uppdatera blad-k4-d1-forandring`), versionsmärkningen, spec-fuzz-procent med F-blocket (sabotage regel, facit, bank
+  röda), spec-fuzz-nya-tal, facit, momentsida, loggning och kapitelsida gröna. Röda bara med kända eller gamla brott
+  utanför ordern (se punkterna nedan och "Grindarna" överst).
+- [ ] **Förändringsraden rättas på värde (fråga till Joachim).** Termerna rättas som Delens kombinationsrad och k1 d6:
+  ▢ − ▢ ska vara värt förändringen. Därför godkänns 295 − 167 = 128 i "Från 160 kr till 288 kr" (termerna är inte priserna,
+  men skillnaden stämmer). Ska termerna i stället vara det nya och det ursprungliga värdet? Mätt 2026-12-18 i röken.
+- [ ] **Åttans elev på sjuans F-sida.** Från åk 8 når eleven sidan med F-märket på momentet och sjuans brödsmulor
+  (Årskurs 7 › Kapitel 4); Tillbaka leder till åk 8. Bladen och testet öppnas utan `?retur=`, så deras Tillbaka leder till
+  sjuans momentsida. Kortet i `ak7-k4.html` har inget F-märke (renderaren har inget för kort, `f: true` betyder bara
+  "visas med fil"). Mätt 2026-12-18.
+- [ ] **Grindarnas röda utanför ordern, mätta 2026-12-18/19 på c1cec62 + ändringarna** (ingenting ändrat):
+  - uppgift-grind 4 och keypad 1: "inget svar" (webbläsaren svarade inte i tid) på `ak7/k1/d8-avrundning` (Överslag,
+    Test 1), `ak7/k3/d2-monster-nyformat` (rakna 2A), `ak7/k3/d3-forenkla-uttryck-nyformat` (parenteser 6A) och
+    `ak7/k1/d2-fyraraknesatt` (prio 4A, keypad), och en V14-nolla på `ak8/k1/grunder.html`. Alla fem gröna vid omkörning
+    med `--sida` (`forand-uppgift-om-*`, `forand-keypad-om-d2`); keypad har i övrigt nians 4 kända.
+  - brytning 8 och notation 8: nians 4 kända och `ak7/terminsprov/index.html`, `ak8/terminsprov/index.html` "inga länkar
+    till uppgiftssidan hittades" (startsidorna länkar till bok.html), båda storlekarna.
+  - smalruta 2: samma två terminsprovssidor ("inga länkar till uppgiftssidan hittades").
+  - minus 6: `ak7/k1/d10-pluggtillprov`, uppgift 7 "Beräkna med överslagsräkning": rutan väntar sig "30/5", "45/9",
+    "420/6" … ("SVAR MED SNEDSTRECK — ett bråksvar ska ha staplad ruta").
+  - nämnare 4 (typvalet på `ak8/k3/d3-miniraknare`, 12 av 74, och V14-nollan på k3 d5: kända), flerruts 124 (kända, förut
+    104: ak8/k1, Byta form, typvalet), kontroll 20 (kända: k2 d3 och nian), yt-kontrakt 49 (32 på k2, 13 V14-nollor på
+    momentsidorna i k1 och k3, nians 4), sidlist samma 13 (nu med `ak7/k4/forandring/index.html` i varje lista).
+  - Nämnar- och flerruts-grinden mäter bara uppgiftssidans förvalda blad, inte `?moment=forandring`; Förändrings blad mäts
+    av uppgift-, keypad-, kontroll-, loggnings-, brytnings- och notationsgrinden.
 
 ## Metoden i frågan, åk 8:s Terminsprov Taluppfattning bok 2 och 3 (order Joachim 2026-12-17)
 

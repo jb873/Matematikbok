@@ -21,7 +21,9 @@
    A4–A7 bara mot klartextens facit (BANKEN).
    GRENEN DELEN (D1–D7, 2026-11-27): D1–D3 likadant med stegraden och bråkraden, D4–D7 mot klartextens facit.
    GRENEN DET HELA (H1–H7, 2026-11-27): H1–H3 likadant med den spegelvända stegraden, H4–H7 och Det hela, Test 1 mot
-   klartextens facit (se blocket längst ned).
+   klartextens facit (se blocket längre ned).
+   GRENEN FÖRÄNDRING (F1–F6, 2026-12-18): F1–F5 likadant med förändringsraden, Andelens rad och Delens stegrad, F6 och
+   Förändring, Test 1 mot klartextens facit (se blocket längst ned).
    NEGATIV VERIFIERING: --sabba regel|facit|tiotal|bank förstör talregeln, facit, tiotalsregeln eller klartextens facit — fuzzen ska fälla med
    benets namn. KÖR: node verktyg/spec-fuzz-procent.js [--n 2000] [--lov B5] [--sabba …]   Exit 1 vid brott. Ingen nätväg. */
 'use strict';
@@ -31,7 +33,7 @@ const args = process.argv.slice(2), opt = n => { const i = args.indexOf(n); retu
 const N = parseInt(opt('--n') || '2000', 10), BARA = opt('--lov'), SABBA = opt('--sabba');
 global.window = global;
 ['motor/figur/svg-andel.js', 'motor/figur/svg-tallinje.js', 'motor/ovamer/nya-tal.js', 'motor/blad/blad-k4-d1-procent.js', 'motor/figur/svg-algebrafigur.js', 'motor/blad/blad-k4-d1-andelen.js', 'motor/blad/blad-k4-d1-delen.js',
- 'motor/blad/blad-k4-d1-hela.js', 'motor/blad/blad-k4-d1-metod.js', 'motor/blad/blad-k4-d1-test.js'].forEach(f => require(JS(f)));
+ 'motor/blad/blad-k4-d1-hela.js', 'motor/blad/blad-k4-d1-forandring.js', 'motor/blad/blad-k4-d1-metod.js', 'motor/blad/blad-k4-d1-test.js'].forEach(f => require(JS(f)));
 const NT = window.NyaTal, MET = window.BLAD_K4_D1_METOD;
 if(SABBA === 'regel') MET.REGEL.B4_TAL[20].push(5);          // 5/20 går att förkorta — TALREGEL ska fälla
 
@@ -549,6 +551,198 @@ if(!BARA && window.BLAD_K4_D1_TEST){
     T.grupper.forEach((gr, i) => { if(!FT[i]) brot('BANKEN', 'hela1', i + 1, 'klartexten saknar facit'); else jamforH('hela1', i, gr.rader, FT[i]); });
     if(T.grupper.length !== FT.length) brot('BANKEN', 'hela1', 0, T.grupper.length + ' uppgifter, klartexten ' + FT.length);
     console.log('  · Det hela, Test 1 — ' + T.grupper.length + ' uppgifter prövade mot klartexten');
+  }
+}
+/* ═══ GRENEN FÖRÄNDRING (F1–F6, order Joachim 2026-12-18) ══════════════════════════════════════════════════════════
+   Svarsraderna: "Förändringen = a − b = c" / "Skillnaden = a − b = c" (kombinationsraden med kombo.vanster), Andelens
+   rad (del/hela exakt, ett bråk med samma värde, decimalform valfri, procent), Delens stegrad med kombinationsraden.
+   BANKEN: bankens rader mot klartextens facit (doc/innehall/ak8-procent-moment4-forandring.md, avsnittet F1–F6),
+   uppgift för uppgift, och testet "Förändring, Test 1" mot sin klartext (…-test1.md). Andelens rad är oförändrad
+   (Joachim 2026-12-18): har facit fler bråk står det första i bråkrutan; har facit inget bråk är bråkrutan valfri.
+   F1–F5: N nya uppgifter per löv — TALREGEL (klartextens, räknad här), FACIT (frågan, raderna, leden), loggning till
+   lövet Förändring i k4, NY (inte bankens, ingen upprepning inom tio, och inget par från–till, ingen andel och ingen
+   del som står i bladen 1–6 A och B eller i testet — räknat här ur bladen och testet), MALL. */
+const talF = s => +String(s).replace(/\s/g, '').replace(',', '.');
+function klartextFacitF(t){
+  const ren = t.replace(/(\d) (?=\d{3}(?!\d))/g, '$1');
+  return ren.split(/^(?:\d+\. |\*\*\d+\*\* )/m).slice(1).map(blk => {
+    const item = [], re = /100 % = (\d+) [^|]*\| (\d+) % = (\d+)\/(\d+) = (\d+) [^|]*\| (\d+) % = (\d+) · (\d+) = (\d+) [^|]*\| (\d+) ([+−]) (\d+) = (\d+)|(Förändringen|Skillnaden) = (\d+) − (\d+) = (\d+)|Andelen = ([^%]*?) ?%/g;
+    let x;
+    while((x = re.exec(blk))){
+      if(x[1]) item.push({ typ: 'tva', H: +x[1], s: +x[2], d: +x[4], v: +x[5], p: +x[6], f: +x[7], A: +x[9], tecken: x[11], ny: +x[13], a: +x[10], b: +x[12] });
+      else if(x[14]) item.push({ typ: 'fr', ord: x[14], a: +x[15], b: +x[16], c: +x[17] });
+      else item.push({ typ: 'andel', led: x[18].split(' = ').map(s => s.trim()) });
+    }
+    const val = (blk.replace(/\([^)]*\)/g, '').match(/(?:^|[\s)])(Sant|Falskt|[A-D])(?=[.\s]|$)/g) || []).map(s => s.replace(/^[\s)]+/, ''));
+    return { kedjor: item, val: val };
+  });
+}
+function jamforF(namn, i, rader, doc){
+  const rr = rader.filter(r => r.typ !== 'valruta'), val = rader.filter(r => r.typ === 'valruta');
+  const b = t => brot('BANKEN', namn, i + 1, t);
+  // Ett flerval utan räkneraden: facit förklarar svaret med kedjor — bara svaret jämförs.
+  if(rr.length || !val.length){
+    if(rr.length !== doc.kedjor.length) b(rr.length + ' rader, klartexten ' + doc.kedjor.length);
+    rr.forEach((r, j) => {
+      const k = doc.kedjor[j]; if(!k) return;
+      if(k.typ === 'fr'){
+        const K = r.kombo || {};
+        if(r.typ !== 'stegrad' || (r.helheter || []).length || K.vanster !== k.ord || K.a !== k.a || K.b !== k.b || K.a - K.b !== k.c || !/−|-/.test(K.tecken))
+          b('raden "' + k.ord + ' = ' + k.a + ' − ' + k.b + ' = ' + k.c + '" ≠ ' + JSON.stringify(K));
+      } else if(k.typ === 'andel'){
+        const L = r.led || [], fr = k.led.slice(1, -1), br = fr.filter(s => /^\d+\/\d+$/.test(s)), de = fr.filter(s => !/\//.test(s));
+        if(r.typ !== 'flerled' || r.vansterText !== 'Andelen' || L.length !== 4) { b('Andelens rad saknas (' + r.typ + ')'); return; }
+        const [ex, del] = k.led[0].split('/').map(Number), v = ex / del;
+        if(L[0].form !== 'exakt' || L[0].svar !== k.led[0]) b('ruta 1 ' + L[0].svar + ' ≠ ' + k.led[0]);
+        if(L[3].form !== 'procent' || !lika(L[3].svar, talF(k.led[k.led.length - 1]))) b('procent ' + L[3].svar + ' ≠ ' + k.led[k.led.length - 1]);
+        if(br.length){ if(L[1].svar !== br[0] || L[1].valfri) b('bråkrutan ' + L[1].svar + (L[1].valfri ? ' (valfri)' : '') + ' ≠ ' + br[0]); }
+        else { const q = brak(L[1].svar); if(!L[1].valfri || !q || !lika(q[0] / q[1], v)) b('bråkrutan utan bråk i facit: ' + L[1].svar + ' valfri ' + !!L[1].valfri); }
+        if(L[2].form !== 'decimal' || !L[2].valfri || !lika(L[2].svar, v)) b('decimalrutan ' + L[2].svar);
+        if(de.length && !lika(talF(de[0]), v)) b('facits decimalform ' + de[0] + ' ≠ ' + v);
+        const q1 = brak(L[1].svar); if(q1 && !lika(q1[0] / q1[1], v)) b('bråket ' + L[1].svar + ' har inte andelens värde');
+      } else {
+        const h = (r.helheter || [])[0], K = r.kombo || {};
+        if(!h){ b('stegraden saknas'); return; }
+        const egen = { H: h.hela, s: h.steg, d: 100 / h.steg, v: h.hela * h.steg / 100, p: h.procent, f: h.procent / h.steg, A: h.hela * h.procent / 100,
+                       a: K.a, b: K.b, tecken: K.tecken === '-' ? '−' : K.tecken, ny: K.tecken === '+' ? K.a + K.b : K.a - K.b };
+        const olika = Object.keys(egen).filter(n => !(egen[n] === k[n] || (typeof k[n] === 'number' && lika(egen[n], k[n]))));
+        if(olika.length) b('stegraden ' + olika.map(n => n + ' ' + egen[n] + ' ≠ ' + k[n]).join(', '));
+      }
+    });
+  }
+  const ratt = [].concat.apply([], val.map(r => r.ratt.map(x => /^(Sant|Falskt)$/.test(x) ? x : String(x)[0])));
+  if(ratt.join() !== doc.val.slice(0, ratt.length).join()) b('valrutans svar ' + ratt.join(',') + ' ≠ klartextens ' + doc.val.join(','));
+}
+// Det som står i bladen och testet: paren (från, till), andelarna (del, hela) och delarna (H, p) — räknat ur raderna.
+function talIF(rader, ut){
+  rader.forEach(r => {
+    if(r.typ === 'stegrad' && !(r.helheter || []).length && r.kombo) ut.add('par ' + Math.min(r.kombo.a, r.kombo.b) + ' ' + Math.max(r.kombo.a, r.kombo.b));
+    else if(r.typ === 'stegrad') (r.helheter || [r]).forEach(h => ut.add('del ' + h.hela + ' ' + h.procent));
+    else if(r.typ === 'flerled' && r.vansterText === 'Andelen') ut.add('andel ' + r.led[0].svar.replace('/', ' '));
+  });
+}
+const BLADTAL = new Set(), FD = window.BLAD_K4_D1_FORANDRING;
+if(FD) FD.idn().forEach(id => FD.blad(id).grupper.forEach(g => talIF(g.rader, BLADTAL)));
+if(window.BLAD_K4_D1_TEST && window.BLAD_K4_D1_TEST.test('forandring1')) window.BLAD_K4_D1_TEST.test('forandring1').grupper.forEach(g => talIF(g.rader, BLADTAL));
+const F_FORL = [20, 25, 50], F_FORK = [200, 300, 400, 500, 600, 700, 800, 900, 1100, 1200], F_KOMB = [40, 60, 75, 80, 120, 125, 150, 160, 250];
+const nmn = (c, u) => u / sgd(c, u);
+function klassF(c, u){
+  if(F_FORL.includes(u)) return 'förlänga'; if(F_FORK.includes(u)) return 'förkorta'; if(F_KOMB.includes(u)) return 'förkorta och förlänga';
+  if(u <= 96 && [2, 4, 5, 10].includes(nmn(c, u))) return 'förenkla';
+  return null;
+}
+function stegOkF(H, p, s){ return STEG_OK.includes(s) && p % s === 0 && Number.isInteger(H * s / 100) && Number.isInteger(H * p / 100); }
+function provaF(lov, gr){
+  const R = gr.rader, t = gr.rubrik, fel = [], F = (ben, s) => fel.push([ben, s]);
+  if(lov === 'F1' || lov === 'F4'){
+    const m = /^Från (\d[\d ]*) kr till (\d[\d ]*) kr\. Hur många procent har priset (höjts|sänkts)\?$/.exec(t);
+    if(!m) return [['FACIT', 'frågan "' + t + '"']];
+    const u = talF(m[1]), n = talF(m[2]), upp = m[3] === 'höjts', c = Math.abs(n - u), p = 100 * c / u;
+    if(upp !== (n > u)) F('FACIT', 'höjts/sänkts stämmer inte med ' + u + ' → ' + n);
+    if(t !== 'Från ' + tusenD(u) + ' kr till ' + tusenD(n) + ' kr. Hur många procent har priset ' + m[3] + '?') F('FACIT', 'tusentalen i frågan');
+    if(!Number.isInteger(p)) F('TALREGEL', 'procenttalet ' + p + ' inte heltal');
+    if(!klassF(c, u)) F('TALREGEL', 'u ' + u + ' i ingen klass (c ' + c + ')');
+    if(lov === 'F1'){
+      if(c < 3) F('TALREGEL', 'förändringen ' + c + ' under 3');
+      if(p < 4 || p > (upp ? 99 : 60)) F('TALREGEL', p + ' % utanför 4–' + (upp ? 99 : 60));
+      if([25, 50, 75].includes(p)) F('TALREGEL', p + ' % är ett standardbråk');
+    } else {
+      if(!upp || p < 101 || p > 299 || p === 200) F('TALREGEL', p + ' % utanför 101–299 eller 200');
+    }
+    const [fr, an] = R;
+    if(R.length !== 2 || !fr.kombo || fr.kombo.vanster !== 'Förändringen' || fr.kombo.a !== Math.max(u, n) || fr.kombo.b !== Math.min(u, n)) F('FACIT', 'förändringsraden');
+    if(!an || !an.forts || an.led[0].svar !== c + '/' + u || !lika(an.led[3].svar, p)) F('FACIT', 'Andelens rad ' + (an ? an.led.map(l => l.svar).join(' = ') : '–'));
+    else { const q = brak(an.led[1].svar), kl = klassF(c, u);
+      const vantat = kl === 'förkorta och förlänga' || kl === 'förenkla' ? (c / sgd(c, u)) + '/' + (u / sgd(c, u)) : p + '/100';
+      if(!q || an.led[1].svar !== vantat) F('FACIT', 'bråket ' + an.led[1].svar + ', klassens väg ' + vantat); }
+    if(BLADTAL.has('par ' + Math.min(u, n) + ' ' + Math.max(u, n))) F('NY', 'paret ' + u + ' → ' + n + ' står i bladen eller testet');
+    return fel.concat([['nyckel', u + ' → ' + n]]);
+  }
+  if(lov === 'F2' || lov === 'F5'){
+    const rader = R.filter(r => r.typ === 'stegrad' && (r.helheter || []).length);
+    if(rader.length !== (lov === 'F2' ? 1 : 2)) return [['FACIT', rader.length + ' stegrader']];
+    let H0 = null, nyckel = [];
+    rader.forEach((r, j) => {
+      const h = r.helheter[0], K = r.kombo, A = h.hela * h.procent / 100;
+      if(!stegOkF(h.hela, h.procent, h.steg)) F('TALREGEL', 'steget ' + h.steg + ' % för ' + h.procent + ' % av ' + h.hela);
+      if(h.enhet !== 'kr' || K.a !== h.hela || K.b !== A || !/^[+−-]$/.test(K.tecken)) F('FACIT', 'kombinationsraden ' + K.a + ' ' + K.tecken + ' ' + K.b);
+      if(j === 1 && h.hela !== H0) F('FACIT', 'andra förändringen räknas inte på det nya priset (' + h.hela + ' ≠ ' + H0 + ')');
+      H0 = K.tecken === '+' ? K.a + K.b : K.a - K.b;
+      if(BLADTAL.has('del ' + h.hela + ' ' + h.procent)) F('NY', 'delen ' + h.procent + ' % av ' + h.hela + ' står i bladen eller testet');
+      nyckel.push((K.tecken === '+' ? '+' : '−') + h.procent);
+    });
+    const H = rader[0].helheter[0].hela;
+    if(lov === 'F2'){
+      const h = rader[0].helheter[0], ord = rader[0].kombo.tecken === '+' ? 'höjs' : 'sänks';
+      if(!new RegExp('^En [a-zåäö]+ kostar ' + tusenD(H) + ' kr\\. Priset ' + ord + ' med ' + h.procent + ' %\\. Vad blir det nya priset\\?$').test(t)) F('FACIT', 'frågan "' + t + '"');
+      if(H < 200 || H > 1200 || H % 10) F('TALREGEL', 'priset ' + H);
+    } else {
+      const o = rader.map(r => r.kombo.tecken === '+' ? 'höjs' : 'sänks'), p = rader.map(r => r.helheter[0].procent);
+      if(t !== 'En vara kostar ' + tusenD(H) + ' kr. Priset ' + o[0] + ' med ' + p[0] + ' %, och sedan ' + o[1] + ' det nya priset med ' + p[1] + ' %. Vad kostar varan efter a) den första och b) den andra förändringen?') F('FACIT', 'frågan "' + t + '"');
+      if(H < 300 || H > 1700 || H % 10) F('TALREGEL', 'priset ' + H);
+    }
+    return fel.concat([['nyckel', H + ' ' + nyckel.join(' ')]]);   // som generatorns: priset och ±procenten
+  }
+  if(lov === 'F3'){
+    const m = /^Hur många procent (mer )?är (\d[\d ]*) (?:av|än) (\d[\d ]*)\?$/.exec(t);
+    if(!m) return [['FACIT', 'frågan "' + t + '"']];
+    const mer = !!m[1], a = talF(m[2]), b = talF(m[3]), P = 100 * a / b;
+    if(!(a > b) || !Number.isInteger(P) || P < 101 || P > 300 || [150, 200, 300].includes(P)) F('TALREGEL', 'a/b = ' + P + ' %');
+    if(!F_FORL.concat(F_FORK).includes(b)) F('TALREGEL', 'b ' + b);
+    const an = R[R.length - 1], del = mer ? a - b : a;
+    if(mer && (!R[0].kombo || R[0].kombo.vanster !== 'Skillnaden' || R[0].kombo.a !== a || R[0].kombo.b !== b)) F('FACIT', 'skillnadsraden');
+    if(R.length !== (mer ? 2 : 1) || an.led[0].svar !== del + '/' + b || an.led[1].svar !== (100 * del / b) + '/100' || !lika(an.led[3].svar, 100 * del / b)) F('FACIT', 'Andelens rad');
+    if(BLADTAL.has('par ' + b + ' ' + a) || BLADTAL.has('andel ' + a + ' ' + b)) F('NY', a + ' och ' + b + ' står i bladen eller testet');
+    return fel.concat([['nyckel', (mer ? 'mer ' : 'av ') + a + ' / ' + b]]);
+  }
+  return [['FACIT', 'okänt löv']];
+}
+const KLAR_F = (() => { const t = fs.readFileSync(path.join(ROOT, 'doc/innehall/ak8-procent-moment4-forandring.md'), 'utf8').split(/^# Procent – metodträning/m)[1] || '', ut = {};
+  t.split(/^## /m).slice(1).forEach(del => { const f = del.split('**Facit**')[1]; if(f) ut[del.slice(0, 2)] = klartextFacitF(f.split(/^---|^# /m)[0]); }); return ut; })();
+if(SABBA === 'bank' && KLAR_F.F1) KLAR_F.F1[0].kedjor[0].c = 14;        // klartexten säger annat än banken — BANKEN ska fälla
+if(SABBA === 'regel') MET.REGEL.F1_ALDRIG.length = 0;                     // 25, 50 och 75 % släpps in i F1 — TALREGEL ska fälla
+(MET.ORDNING_F || []).forEach(lov => {
+  if(BARA && lov !== BARA) return;
+  const bank = MET.bank(lov);
+  if(bank.uppg.length !== (KLAR_F[lov] || []).length) brot('BANKEN', lov, 0, bank.uppg.length + ' uppgifter, klartexten ' + (KLAR_F[lov] || []).length);
+  bank.uppg.forEach((u, i) => {
+    const doc = KLAR_F[lov] && KLAR_F[lov][i];
+    if(!doc){ brot('BANKEN', lov, i + 1, 'klartexten saknar facit'); return; }
+    jamforF(lov, i, u.rader, doc);
+  });
+  if(!bank.mallar){ console.log('  · ' + lov + ' — bara författade uppgifter (' + bank.uppg.length + '), banken prövad'); return; }
+  const k = NT.medTalregel(MET.drillKalla(lov));
+  const n = k.instanser.length, nycklar = new Set(bank.mallar.map(m => m.nyckel)), senaste = [];
+  let ok = 0;
+  for(let i = n; i < n + N; i++){
+    const x = k.nasta(i);
+    if(!x){ brot('SLUT', lov, i, 'nasta gav inget blad'); continue; }
+    const gr = JSON.parse(JSON.stringify(x.blad.grupper[0]));
+    if(SABBA === 'facit' && i % 9 === 0){ const r0 = gr.rader[0]; if(r0.kombo) r0.kombo.b += 1; else r0.led[0].svar = '1/3'; }
+    let lyckat = true; const b = (ben, t) => { lyckat = false; brot(ben, lov, i, t + '  [' + gr.rubrik + ']'); };
+    const res = provaF(lov, gr), nyck = (res.filter(r => r[0] === 'nyckel')[0] || [])[1];
+    res.filter(r => r[0] !== 'nyckel').forEach(r => b(r[0], r[1]));
+    if(x.blad.grupper[0].logg !== 'proc-forandring:rakna' || x.blad.grupper[0].loggStore !== 'k4') b('FACIT', 'loggar inte till lövet Förändring i k4');
+    if(nycklar.has(nyck)) b('NY', 'uppgiften är bankens');
+    if(senaste.indexOf(nyck) >= 0) b('NY', 'upprepning inom tio');
+    senaste.push(nyck); if(senaste.length > 10) senaste.shift();
+    if(lyckat) ok++;
+  }
+  const St = k.statistik;
+  St.val.forEach((v2, j) => {
+    if(!v2) brot('MALL', lov, j + 1, 'mallen "' + bank.mallar[j].nyckel + '" valdes aldrig');
+    RAPPORT.push(lov + ' mall ' + String(j + 1).padStart(2) + ' ' + String(bank.mallar[j].nyckel).padEnd(14) + ' vald ' + String(v2).padStart(4) + ', tomma ' + St.tomma[j]);
+  });
+  console.log((ok === N ? '✓ ' : '✗ ') + lov + ' — ' + ok + '/' + N + ' nya uppgifter håller (bank ' + n + ', ' + bank.mallar.length + ' mallar)');
+});
+// TESTET: Förändring, Test 1 mot sin klartext (uppgift 1 och 5 har a och b, uppgift 6 ett flerval och en kedja).
+if(!BARA && window.BLAD_K4_D1_TEST){
+  const FT = klartextFacitF(fs.readFileSync(path.join(ROOT, 'doc/innehall/ak8-procent-moment4-forandring-test1.md'), 'utf8').split(/^# Facit/m)[1] || ''), T = window.BLAD_K4_D1_TEST.test('forandring1');
+  if(!T) brot('BANKEN', 'forandring1', 0, 'testet byggs inte');
+  else {
+    T.grupper.forEach((gr, i) => { if(!FT[i]) brot('BANKEN', 'forandring1', i + 1, 'klartexten saknar facit'); else jamforF('forandring1', i, gr.rader, FT[i]); });
+    if(T.grupper.length !== FT.length) brot('BANKEN', 'forandring1', 0, T.grupper.length + ' uppgifter, klartexten ' + FT.length);
+    console.log('  · Förändring, Test 1 — ' + T.grupper.length + ' uppgifter prövade mot klartexten');
   }
 }
 if(args.includes('--mallar')){ console.log('\n  MALLARNA (valda, tomma val = mallen gav inget nytt och nästa mall togs):'); RAPPORT.forEach(t => console.log('      ' + t)); }

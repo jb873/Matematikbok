@@ -1,0 +1,8 @@
+UPPGIFT-GRIND — K-A bokstav · K-A egen rad · K-B beräkna-kedjan · K-C två rutor
+
+✓ ak7/k1/d8-avrundning/uppgift.html?test=overslag-test1 (7 uppgifter)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+
+✓ UPPGIFT-GRIND GRÖN · 1 sidor, 7 uppgifter

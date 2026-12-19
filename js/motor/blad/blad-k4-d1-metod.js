@@ -567,6 +567,213 @@ BANK_H.H3.mallar.forEach(function(m){ m.nyckel = m.p + ' % är ' + m.x; });
 var ORDNING_H = ['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'H7'];
 Object.keys(BANK_H).forEach(function(id){ BANK[id] = BANK_H[id]; });
 
+/* ═══ GRENEN "FÖRÄNDRING" (avsnitt 5, order Joachim 2026-12-18): löven F1–F6 ═══════════════════════════════════════
+   Källa: doc/innehall/ak8-procent-moment4-forandring.md, avsnittet "Procent – metodträning, grenen Förändring" (facit
+   kontrollräknat av ramverkschatten 2026-12-18), ordagrant; hakparenteserna står inte här. Samma form som Det hela
+   (H1–H7). Svarsraderna är bladens (blad-k4-d1-forandring.js, TYPER): F1 och F4 "Förändringen = ▢ − ▢ = ▢" och Andelens
+   rad; F2 och F5 Delens stegrad och kombinationsraden (F5 en gång per förändring, a och b); F3 Andelens rad, vid "mer"
+   först "Skillnaden = ▢ − ▢ = ▢"; F6 flerval och sant/falskt. F1–F5 får NYA TAL EFTER BANKEN (NyaTal.medTalregel):
+   mallen först, med lika stor chans; mallen bestämmer slaget (riktningen, det ursprungliga värdets klass, steget eller
+   frågan) och lövets talregel nedan drar talen. Inga nya tal ger ett par (från, till), en andel eller en del (H, p %)
+   som finns i bladen 1–6 A och B eller i testet (FORBJUDNA, ur samma generator som bladen). F6 har bara författade
+   uppgifter. Mastery: alla sex löv loggar till lövet Förändring (proc-forandring:rakna) i kapitel 4:s store. F i åk 7
+   (grenens och lövens roll), kärna i åk 8. */
+var NAMN_F = {
+  F1: { namn: 'Procentuell förändring' }.namn,
+  F2: { namn: 'Nytt värde i två steg' }.namn,
+  F3: { namn: 'Mer än 100 %' }.namn,
+  F4: { namn: 'Förändring över 100 %' }.namn,
+  F5: { namn: 'Upprepade förändringar steg för steg' }.namn,
+  F6: { namn: 'Jämföra och hitta felet' }.namn
+};
+var GREN_F = { namn: 'Förändring' }.namn, FORANDRING = 'proc-forandring:rakna';
+function FT(){ return window.BLAD_K4_D1_FORANDRING.TYPER; }
+// Paren, andelarna och delarna i bladen och testet (nyckel "par min max", "andel del hela", "del H p").
+var FORBJUDNA = (function(){ var s = {}; [
+  'andel 10 40', 'andel 100 250', 'andel 100 80', 'andel 102 300', 'andel 103 50', 'andel 11 20', 'andel 110 55',
+  'andel 112 50', 'andel 114 150', 'andel 114 200', 'andel 116 200', 'andel 1185 500', 'andel 12 120',
+  'andel 120 150', 'andel 126 600', 'andel 126 700', 'andel 128 160', 'andel 13 50', 'andel 135 150', 'andel 138 92',
+  'andel 14 50', 'andel 143 50', 'andel 144 400', 'andel 1440 500', 'andel 15 150', 'andel 15 60', 'andel 150 100',
+  'andel 150 250', 'andel 150 50', 'andel 1520 800', 'andel 1610 700', 'andel 170 85', 'andel 18 20', 'andel 20 200',
+  'andel 20 80', 'andel 200 250', 'andel 210 250', 'andel 24 120', 'andel 26 50', 'andel 264 600', 'andel 266 14',
+  'andel 297 900', 'andel 30 150', 'andel 30 250', 'andel 30 30', 'andel 31 25', 'andel 322 700', 'andel 332 400',
+  'andel 34 200', 'andel 34 25', 'andel 342 18', 'andel 35 35', 'andel 350 700', 'andel 368 800', 'andel 39 25',
+  'andel 44 50', 'andel 48 120', 'andel 48 80', 'andel 49 50', 'andel 5 25', 'andel 50 125', 'andel 51 150',
+  'andel 536 800', 'andel 55 250', 'andel 567 300', 'andel 580 250', 'andel 6 60', 'andel 60 150', 'andel 60 250',
+  'andel 635 500', 'andel 64 160', 'andel 648 400', 'andel 70 50', 'andel 74 20', 'andel 75 250', 'andel 78 25',
+  'andel 8 80', 'andel 80 40', 'andel 810 300', 'andel 82 50', 'andel 822 600', 'andel 84 200', 'andel 84 700',
+  'andel 85 85', 'andel 87 300', 'andel 88 160', 'andel 95 250', 'andel 99 75', 'del 1000 15', 'del 1020 20',
+  'del 1080 20', 'del 1100 10', 'del 1120 10', 'del 120 50', 'del 1200 10', 'del 12000 4', 'del 1210 10',
+  'del 1280 10', 'del 1400 20', 'del 1600 20', 'del 180 5', 'del 1900 20', 'del 2000 10', 'del 2000 20',
+  'del 20000 5', 'del 2200 10', 'del 2280 10', 'del 230 40', 'del 2400 20', 'del 300 16', 'del 300 2', 'del 300 25',
+  'del 320 20', 'del 350 30', 'del 380 15', 'del 390 30', 'del 400 20', 'del 460 40', 'del 480 15', 'del 480 35',
+  'del 520 35', 'del 550 70', 'del 600 10', 'del 600 4', 'del 660 10', 'del 700 10', 'del 700 25', 'del 710 40',
+  'del 760 75', 'del 80 50', 'del 800 16', 'del 850 20', 'del 875 20', 'del 900 10', 'del 900 18', 'del 900 20',
+  'del 990 10', 'par 100 250', 'par 116 200', 'par 120 144', 'par 120 150', 'par 125 175', 'par 14 280',
+  'par 150 165', 'par 150 250', 'par 150 264', 'par 150 270', 'par 150 285', 'par 160 288', 'par 18 360',
+  'par 180 200', 'par 198 300', 'par 20 25', 'par 20 38', 'par 200 234', 'par 213 300', 'par 24 50', 'par 25 59',
+  'par 250 280', 'par 250 305', 'par 250 310', 'par 250 345', 'par 250 400', 'par 250 450', 'par 250 460',
+  'par 250 830', 'par 256 400', 'par 30 60', 'par 300 1110', 'par 300 867', 'par 35 70', 'par 36 50', 'par 37 50',
+  'par 40 120', 'par 40 50', 'par 400 1048', 'par 432 800', 'par 50 153', 'par 50 162', 'par 50 200', 'par 50 99',
+  'par 500 1135', 'par 500 1940', 'par 55 165', 'par 574 700', 'par 60 66', 'par 60 75', 'par 600 1422',
+  'par 600 726', 'par 600 864', 'par 603 900', 'par 700 1022', 'par 700 1050', 'par 72 120', 'par 72 160',
+  'par 72 80', 'par 75 174', 'par 80 100', 'par 80 128', 'par 80 180', 'par 800 1336', 'par 800 2320', 'par 84 200',
+  'par 85 170', 'par 85 255', 'par 86 200', 'par 90 150', 'par 92 230', 'par 96 160', 'par 99 150'
+].forEach(function(k){ s[k] = 1; }); return s; })();
+function forbjuden(k){ return !!FORBJUDNA[k]; }
+// Steget i Delens stegrad (F2:s talregel, facitvägen): 25 och 75 % → 25 %, jämna tiotal → 10 %, 5, 15 … → 5 %, annars 1 %.
+function stegF(p){ return p === 25 || p === 75 ? 25 : p % 10 === 0 ? 10 : p % 5 === 0 ? 5 : 1; }
+/* Uppgiftstexterna (mallarna, ordagrant ur klartexten — bara talen byts). */
+var TF = {
+  hojts:  function(u, n){ return { rubrik: 'Från ' + tusen(u) + ' kr till ' + tusen(n) + ' kr. Hur många procent har priset höjts?' }.rubrik; },
+  sankts: function(u, n){ return { rubrik: 'Från ' + tusen(u) + ' kr till ' + tusen(n) + ' kr. Hur många procent har priset sänkts?' }.rubrik; },
+  hojs:   function(sak, H, p){ return { rubrik: 'En ' + sak + ' kostar ' + tusen(H) + ' kr. Priset höjs med ' + p + ' %. Vad blir det nya priset?' }.rubrik; },
+  sanks:  function(sak, H, p){ return { rubrik: 'En ' + sak + ' kostar ' + tusen(H) + ' kr. Priset sänks med ' + p + ' %. Vad blir det nya priset?' }.rubrik; },
+  av:     function(a, b){ return { rubrik: 'Hur många procent är ' + tusen(a) + ' av ' + tusen(b) + '?' }.rubrik; },
+  mer:    function(a, b){ return { rubrik: 'Hur många procent mer är ' + tusen(a) + ' än ' + tusen(b) + '?' }.rubrik; },
+  hh: function(H, p1, p2){ return { rubrik: 'En vara kostar ' + tusen(H) + ' kr. Priset höjs med ' + p1 + ' %, och sedan höjs det nya priset med ' + p2 + ' %. Vad kostar varan efter a) den första och b) den andra förändringen?' }.rubrik; },
+  hs: function(H, p1, p2){ return { rubrik: 'En vara kostar ' + tusen(H) + ' kr. Priset höjs med ' + p1 + ' %, och sedan sänks det nya priset med ' + p2 + ' %. Vad kostar varan efter a) den första och b) den andra förändringen?' }.rubrik; },
+  sh: function(H, p1, p2){ return { rubrik: 'En vara kostar ' + tusen(H) + ' kr. Priset sänks med ' + p1 + ' %, och sedan höjs det nya priset med ' + p2 + ' %. Vad kostar varan efter a) den första och b) den andra förändringen?' }.rubrik; },
+  ss: function(H, p1, p2){ return { rubrik: 'En vara kostar ' + tusen(H) + ' kr. Priset sänks med ' + p1 + ' %, och sedan sänks det nya priset med ' + p2 + ' %. Vad kostar varan efter a) den första och b) den andra förändringen?' }.rubrik; }
+};
+
+/* ── TALREGLERNA (klartextens, överst i varje löv) ── */
+// F1 och F4: det ursprungliga värdets klass — förlänga (20, 25, 50), förkorta (jämna hundratal 200–1 200 utom 1 000),
+// förkorta och sedan förlänga (40, 60, 75, 80, 120, 125, 150, 160, 250). Klassen "förenkla" (högst 96, enklaste
+// formens nämnare 2, 4, 5 eller 10) har ingen mall i banken och dras inte.
+var F1_FORL = [20, 25, 50], F1_KOMB = [40, 60, 75, 80, 120, 125, 150, 160, 250];
+var F1_FORK = [200, 300, 400, 500, 600, 700, 800, 900, 1100, 1200];
+function klassF1(u){ return F1_FORL.indexOf(u) >= 0 ? 'forl' : F1_KOMB.indexOf(u) >= 0 ? 'komb' : F1_FORK.indexOf(u) >= 0 ? 'fork' : null; }
+// Bråket i andra rutan, som facit: hundradelarna vid förlänga och förkorta, enklaste formen vid förkorta och förlänga.
+function mellanF(c, u){ if(klassF1(u) !== 'komb') return rund(100 * c / u) + '/100'; var s = sgd(c, u); return (c / s) + '/' + (u / s); }
+function radF1(x){
+  var T = FT(), upp = x.n > x.u, c = Math.abs(x.n - x.u);
+  return uA(upp ? TF.hojts(x.u, x.n) : TF.sankts(x.u, x.n),
+            [ T.fr(T.ORD.forandringen, Math.max(x.u, x.n), Math.min(x.u, x.n)), T.andel(c, x.u, mellanF(c, x.u), { forts: true }) ]);
+}
+/* F1: förändringen c = n − u (u − n vid sänkning) är 3 eller mer och 4–99 % av u (vid sänkning högst 60 %), c/u går
+   att skriva i hundradelar (procenttalet ett heltal), och procenttalet är aldrig 25, 50 eller 75. Mallen bestämmer
+   riktningen och u:s klass. */
+var F1_ALDRIG = [25, 50, 75];
+function draF1(m){ return function(rnd){
+  var upp = m.n > m.u, kl = klassF1(m.u), u = ur(rnd, kl === 'forl' ? F1_FORL : kl === 'komb' ? F1_KOMB : F1_FORK);
+  var p = hel(rnd, 4, upp ? 99 : 60), c = u * p / 100;
+  if(c !== Math.round(c) || c < 3 || F1_ALDRIG.indexOf(p) >= 0) return null;
+  var n = upp ? u + c : u - c;
+  if(forbjuden('par ' + Math.min(u, n) + ' ' + Math.max(u, n))) return null;
+  return { u: u, n: n, nyckel: u + ' → ' + n };
+}; }
+// F4: som F1, men förändringen är större än u (101–299 %), aldrig exakt 200 %. Bara höjningar (c > u).
+function draF4(m){ return function(rnd){
+  var kl = klassF1(m.u), u = ur(rnd, kl === 'forl' ? F1_FORL : kl === 'komb' ? F1_KOMB : F1_FORK);
+  var p = hel(rnd, 101, 299), c = u * p / 100;
+  if(c !== Math.round(c) || p === 200) return null;
+  var n = u + c;
+  if(forbjuden('par ' + u + ' ' + n)) return null;
+  return { u: u, n: n, nyckel: u + ' → ' + n };
+}; }
+/* F2: "En vara kostar H kr. Priset höjs (sänks) med p %. Vad blir det nya priset?" Delen följer sjuans talregler för
+   stegraden: facitvägens steg 1, 5, 10 eller 25 % (stegF) ger ett heltal, och delen är ett heltal; det nya värdet
+   H + delen eller H − delen. Mallen bestämmer varan, riktningen och stegets slag; p dras inom slaget, H är 200–1 200 kr
+   i jämna tiotal (bankens band). */
+var F2_P = { 1: [2, 3, 4, 6, 7, 8, 9, 11, 12], 5: [5, 15, 35, 45, 55, 65], 10: [20, 30, 40, 60, 70, 80, 90], 25: [25, 75] };
+function radF2(x){
+  var T = FT(), A = x.H * x.p / 100;
+  return uA(x.upp ? TF.hojs(x.sak, x.H, x.p) : TF.sanks(x.sak, x.H, x.p),
+            [ T.tva(x.H, x.p, stegF(x.p), T.E.kr, x.upp ? '+' : '−', x.H, A) ]);
+}
+function draF2(m){ return function(rnd){
+  var s = stegF(m.p), p = ur(rnd, F2_P[s]), H = 10 * hel(rnd, 20, 120), A = H * p / 100, v = H * s / 100;
+  if(v !== Math.round(v) || A !== Math.round(A)) return null;
+  if(forbjuden('del ' + H + ' ' + p)) return null;
+  return { sak: m.sak, H: H, p: p, upp: m.upp, nyckel: H + ' ' + (m.upp ? '+' : '−') + p };   // varan hör inte till nyckeln
+}; }
+/* F3: "Hur många procent är a av b?" eller "Hur många procent mer är a än b?", a > b; a/b är 101–300 %, aldrig 150,
+   200 eller 300 %, och a/b skrivs i hundradelar: b är 20, 25, 50 eller ett jämnt hundratal 200–1 200 utom 1 000.
+   Mallen bestämmer frågan. */
+var F3_B = F1_FORL.concat(F1_FORK);
+var F3_ALDRIG = [150, 200, 300];
+function radF3(x){
+  var T = FT(), P = rund(100 * x.a / x.b);
+  if(!x.mer) return uA(TF.av(x.a, x.b), [ T.andel(x.a, x.b, P + '/100') ]);
+  return uA(TF.mer(x.a, x.b), [ T.fr(T.ORD.skillnaden, x.a, x.b), T.andel(x.a - x.b, x.b, (P - 100) + '/100', { forts: true }) ]);
+}
+function draF3(m){ return function(rnd){
+  var b = ur(rnd, F3_B), P = hel(rnd, 101, 300);
+  if(F3_ALDRIG.indexOf(P) >= 0) return null;
+  var a = b * P / 100;
+  if(a !== Math.round(a) || forbjuden('par ' + b + ' ' + a) || forbjuden('andel ' + a + ' ' + b)) return null;
+  return { a: a, b: b, mer: m.mer, nyckel: (m.mer ? 'mer ' : 'av ') + a + ' / ' + b };
+}; }
+/* F5: två förändringar efter varandra; den andra räknas på det nya priset. Båda stegen följer F2:s talregler, och
+   priset efter det första steget är ett heltal. Mallen bestämmer procenten och riktningarna; H är 300–1 700 kr i jämna
+   tiotal (bankens band). */
+function radF5(x){
+  var T = FT(), d1 = x.H * x.p1 / 100, H1 = x.u1 ? x.H + d1 : x.H - d1, d2 = H1 * x.p2 / 100;
+  var text = (x.u1 ? (x.u2 ? TF.hh : TF.hs) : (x.u2 ? TF.sh : TF.ss))(x.H, x.p1, x.p2);
+  return uA(text, [ T.tva(x.H, x.p1, stegF(x.p1), T.E.kr, x.u1 ? '+' : '−', x.H, d1),
+                    T.tva(H1, x.p2, stegF(x.p2), T.E.kr, x.u2 ? '+' : '−', H1, d2) ]);
+}
+function draF5(m){ return function(rnd){
+  var H = 10 * hel(rnd, 30, 170), s1 = stegF(m.p1), s2 = stegF(m.p2);
+  var d1 = H * m.p1 / 100, H1 = m.u1 ? H + d1 : H - d1;
+  if(H * s1 / 100 !== Math.round(H * s1 / 100) || d1 !== Math.round(d1)) return null;
+  if(H1 * s2 / 100 !== Math.round(H1 * s2 / 100) || H1 * m.p2 / 100 !== Math.round(H1 * m.p2 / 100)) return null;
+  if(forbjuden('del ' + H + ' ' + m.p1) || forbjuden('del ' + H1 + ' ' + m.p2)) return null;
+  return { H: H, p1: m.p1, u1: m.u1, p2: m.p2, u2: m.u2, nyckel: H + ' ' + (m.u1 ? '+' : '−') + m.p1 + ' ' + (m.u2 ? '+' : '−') + m.p2 };
+}; }
+
+/* ── F6: Joachims uppgifter (flerval och sant/falskt, svaren i olika ordning) ── */
+function altF(lista){ return lista; }
+var BANK_F = {
+  F1: { namn: NAMN_F.F1, nod: FORANDRING, rad: radF1, dra: draF1,
+    mallar: [ { u: 25, n: 38 }, { u: 50, n: 46 }, { u: 500, n: 790 }, { u: 500, n: 260 }, { u: 125, n: 200 },
+              { u: 150, n: 105 }, { u: 250, n: 430 }, { u: 150, n: 81 }, { u: 60, n: 78 }, { u: 250, n: 180 } ] },
+  F2: { namn: NAMN_F.F2, nod: FORANDRING, rad: radF2, dra: draF2,
+    mallar: [ { sak: 'cykel', H: 210, p: 40, upp: true }, { sak: 'lampa', H: 800, p: 40, upp: false },
+              { sak: 'mössa', H: 700, p: 8, upp: true }, { sak: 'kamera', H: 1200, p: 12, upp: false },
+              { sak: 'stol', H: 340, p: 5, upp: true }, { sak: 'lampa', H: 400, p: 25, upp: false },
+              { sak: 'vas', H: 1020, p: 25, upp: true }, { sak: 'ryggsäck', H: 1140, p: 15, upp: false },
+              { sak: 'kamera', H: 200, p: 6, upp: true }, { sak: 'keps', H: 400, p: 65, upp: false } ] },
+  F3: { namn: NAMN_F.F3, nod: FORANDRING, rad: radF3, dra: draF3,
+    mallar: [ { a: 1491, b: 700, mer: false }, { a: 2394, b: 900, mer: false }, { a: 2280, b: 800, mer: false },
+              { a: 1086, b: 600, mer: false }, { a: 1080, b: 900, mer: true }, { a: 2112, b: 800, mer: true },
+              { a: 596, b: 200, mer: true }, { a: 332, b: 200, mer: true } ] },
+  F4: { namn: NAMN_F.F4, nod: FORANDRING, rad: radF1, dra: draF4,
+    mallar: [ { u: 20, n: 58 }, { u: 50, n: 173 }, { u: 200, n: 702 }, { u: 600, n: 1830 }, { u: 120, n: 432 },
+              { u: 40, n: 132 }, { u: 20, n: 48 }, { u: 300, n: 615 } ] },
+  F5: { namn: NAMN_F.F5, nod: FORANDRING, rad: radF5, dra: draF5,
+    mallar: [ { H: 1500, p1: 10, u1: true, p2: 10, u2: false }, { H: 1600, p1: 10, u1: false, p2: 10, u2: true },
+              { H: 1300, p1: 20, u1: true, p2: 10, u2: false }, { H: 320, p1: 25, u1: false, p2: 20, u2: true },
+              { H: 1500, p1: 20, u1: true, p2: 20, u2: false }, { H: 1300, p1: 10, u1: false, p2: 10, u2: false },
+              { H: 1700, p1: 10, u1: true, p2: 20, u2: true }, { H: 440, p1: 20, u1: false, p2: 25, u2: true } ] },
+  F6: { namn: NAMN_F.F6, nod: FORANDRING, uppg: function(){ var T = FT(), val = T.val, SF = T.SF; return [
+    uA({ rubrik: 'Ett pris höjs från 120 kr till 150 kr. Hur många procent har priset höjts?' }.rubrik, [
+      val([{ alt: 'A 20 %' }.alt, { alt: 'B 25 %' }.alt, { alt: 'C 30 %' }.alt, { alt: 'D 125 %' }.alt], 'B 25 %') ]),
+    uA({ rubrik: 'Ett antal ökar från 30 till 90. Hur många procent har antalet ökat?' }.rubrik, [
+      val([{ alt: 'A 60 %' }.alt, { alt: 'B 300 %' }.alt, { alt: 'C 200 %' }.alt, { alt: 'D 67 %' }.alt], 'C 200 %') ]),
+    uA({ rubrik: 'Sant eller falskt? Om ett pris höjs med 10 % och sedan sänks med 10 % blir det lika högt som från början.' }.rubrik, [
+      val(SF, SF[1]) ]),
+    uM({ rubrik: 'Ett pris sänks från 200 kr till 150 kr. Två elever räknar ut sänkningen i procent.' }.rubrik,
+       [ val([{ alt: 'A Ola' }.alt, { alt: 'B Mia' }.alt, { alt: 'C Båda' }.alt], 'A Ola', { fraga: { fraga: 'Vem har räknat rätt?' }.fraga }) ],
+       [ { fraga: 'Ola: 50/200 = 1/4 = 25 %' }.fraga, { fraga: 'Mia: 50/150 = 1/3 ≈ 33 %' }.fraga ]),
+    uA({ rubrik: 'Vilken höjning är störst i procent?' }.rubrik, [
+      val([{ alt: 'A Från 40 kr till 52 kr' }.alt, { alt: 'B Från 200 kr till 240 kr' }.alt, { alt: 'C Från 500 kr till 560 kr' }.alt], 'A Från 40 kr till 52 kr') ]),
+    uA({ rubrik: 'Sant eller falskt? Om ett antal fördubblas har det ökat med 200 %.' }.rubrik, [ val(SF, SF[1]) ]),
+    uA({ rubrik: 'Ett pris höjs med 20 % och sedan med 20 % till. Hur många procent har priset höjts totalt? Pröva med 100 kr.' }.rubrik, [
+      val([{ alt: 'A 40 %' }.alt, { alt: 'B 44 %' }.alt, { alt: 'C 20 %' }.alt], 'B 44 %') ]),
+    uA({ rubrik: 'Ett pris höjs med 50 %. Hur många procent ska det nya priset sänkas för att bli som förut? Pröva med 100 kr.' }.rubrik, [
+      val([{ alt: 'A 50 %' }.alt, { alt: 'B 150 %' }.alt, { alt: 'C 100 %' }.alt, { alt: 'D ungefär 33 %' }.alt], 'D ungefär 33 %') ])
+  ]; } }
+};
+BANK_F.F1.mallar.forEach(function(m){ m.nyckel = m.u + ' → ' + m.n; });
+BANK_F.F4.mallar.forEach(function(m){ m.nyckel = m.u + ' → ' + m.n; });
+BANK_F.F2.mallar.forEach(function(m){ m.nyckel = m.H + ' ' + (m.upp ? '+' : '−') + m.p; });
+BANK_F.F3.mallar.forEach(function(m){ m.nyckel = (m.mer ? 'mer ' : 'av ') + m.a + ' / ' + m.b; });
+BANK_F.F5.mallar.forEach(function(m){ m.nyckel = m.H + ' ' + (m.u1 ? '+' : '−') + m.p1 + ' ' + (m.u2 ? '+' : '−') + m.p2; });
+var ORDNING_F = ['F1', 'F2', 'F3', 'F4', 'F5', 'F6'];
+Object.keys(BANK_F).forEach(function(id){ BANK[id] = BANK_F[id]; });
+
 /* Ett blad i drillen: en uppgift. B-löven ger en rad (lövets rubrik); A-löven ger { rubrik, rader }. */
 function bladAv(b, u){
   var gr = u && u.rader ? Y.g(u.rubrik, u.rader) : Y.g(b.rubrik, [u]); gr.logg = b.nod; gr.loggStore = 'k4';
@@ -611,19 +818,24 @@ function drillKalla(ref){
 }
 
 /* TRÄDET (momentsidans Metodträning, ritat av KartaMotor i metodtrad.html): grenen "Procent och byta form", B1–B7,
-   och efter den grenen "Andelen", A1–A7, grenen "Delen", D1–D7, och grenen "Det hela", H1–H7 (2026-11-27). */
+   och efter den grenen "Andelen", A1–A7, grenen "Delen", D1–D7, och grenen "Det hela", H1–H7 (2026-11-27), och
+   grenen "Förändring", F1–F6 (2026-12-18), märkt F (fördjupning i åk 7, som k1 d3:s gren Multiplikation och division). */
 function lovAv(id){ return { id: 'nf-k4d1-' + id, namn: BANK[id].namn, nod: BANK[id].nod, formaga: 'RAKNA', roll: 'karna', bank: 'k4d1:' + id }; }
+function lovAvF(id){ var l = lovAv(id); l.roll = 'fordjupning'; return l; }
 function trad(){
   return { rot: { id: 'nf-k4d1', namn: ROTNAMN }, arskursRelevans: { ak7: 'mal' }, arskurs: 'ak7',
-    prefKey: 'k4.d1.nyformat.pref.v1', utfalld: ['nf-k4d1', 'nf-k4d1-byta', 'nf-k4d1-andelen', 'nf-k4d1-delen', 'nf-k4d1-hela'], rotNamn: ROTNAMN, orsakFramtid: 'åk 8',
+    prefKey: 'k4.d1.nyformat.pref.v1', utfalld: ['nf-k4d1', 'nf-k4d1-byta', 'nf-k4d1-andelen', 'nf-k4d1-delen', 'nf-k4d1-hela', 'nf-k4d1-forandring'], rotNamn: ROTNAMN, orsakFramtid: 'åk 8',
     kategorier: [ { id: 'nf-k4d1-byta', namn: GREN, roll: 'karna', lov: ORDNING.map(lovAv) },
                   { id: 'nf-k4d1-andelen', namn: GREN_A, roll: 'karna', lov: ORDNING_A.map(lovAv) },
                   { id: 'nf-k4d1-delen', namn: GREN_D, roll: 'karna', lov: ORDNING_D.map(lovAv) },
-                  { id: 'nf-k4d1-hela', namn: GREN_H, roll: 'karna', lov: ORDNING_H.map(lovAv) } ] };
+                  { id: 'nf-k4d1-hela', namn: GREN_H, roll: 'karna', lov: ORDNING_H.map(lovAv) },
+                  { id: 'nf-k4d1-forandring', namn: GREN_F, roll: 'fordjupning', lov: ORDNING_F.map(lovAvF) } ] };
 }
 
-window.BLAD_K4_D1_METOD = { ORDNING: ORDNING, ORDNING_A: ORDNING_A, ORDNING_D: ORDNING_D, ORDNING_H: ORDNING_H, trad: trad, drillKalla: drillKalla,
+window.BLAD_K4_D1_METOD = { ORDNING: ORDNING, ORDNING_A: ORDNING_A, ORDNING_D: ORDNING_D, ORDNING_H: ORDNING_H, ORDNING_F: ORDNING_F, trad: trad, drillKalla: drillKalla,
   bank: function(id){ var b = BANK[id]; return b ? { id: id, namn: b.namn, nod: b.nod, mallar: b.mallar || null, uppg: uppgAv(b) } : null; },
   // För spec-fuzzen: talreglernas tabeller (fuzzen räknar själv; de här används bara för utskriften).
-  REGEL: { B2_TAL: B2_TAL, B4_TAL: B4_TAL, B5_NAMN: B5_NAMN, A1_TAL: A1_TAL, A2_K: A2_K, A2_NAMN: A2_NAMN, D2_P: D2_P, D3_Q: D3_Q, H1_ENTAL: H1_ENTAL, H2_P: H2_P, H3_STEG: H3_STEG } };
+  REGEL: { B2_TAL: B2_TAL, B4_TAL: B4_TAL, B5_NAMN: B5_NAMN, A1_TAL: A1_TAL, A2_K: A2_K, A2_NAMN: A2_NAMN, D2_P: D2_P, D3_Q: D3_Q, H1_ENTAL: H1_ENTAL, H2_P: H2_P, H3_STEG: H3_STEG,
+    F1_FORL: F1_FORL, F1_FORK: F1_FORK, F1_KOMB: F1_KOMB, F1_ALDRIG: F1_ALDRIG, F2_P: F2_P, F3_B: F3_B, F3_ALDRIG: F3_ALDRIG,
+    stegF: stegF, forbjuden: forbjuden } };
 })();

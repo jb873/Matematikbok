@@ -1,0 +1,12 @@
+KEYPAD-GRIND — keypaden är alltid helt upplåst
+
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=4A · ABlad A (23 knappar, alla tända · bladets bokstäver · 3 talruttyper)
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=4A · BBlad B (23 knappar, alla tända · bladets bokstäver · 3 talruttyper)
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=4A · Föreläsning (23 knappar, alla tända · bladets bokstäver · 4 talruttyper)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+
+3 ytor visar bladets egna bokstäver (keypadBokstaver) — rätt, fäller inte
+
+✓ KEYPAD-GRIND GRÖN · 3 ytor, 69 knappar prövade, 230 tryckningar

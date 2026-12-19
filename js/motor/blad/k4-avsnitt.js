@@ -11,6 +11,9 @@
    F-MOMENTET (Joachim 2026-12-05): fMoment { moment (id i uppgiftssidans MOMENTEN), data (bladfilen) } — "Andel, del och
    hela med miniräknare", F i åk 7 och kärna i åk 8 (åttans moment 3 länkar hit). Står efter avsnittets moment, märkt F,
    och visas först när bladfilen finns. Samma uppgiftssida; spärren och bladen ur bladfilens MOMENT.
+   AVSNITT 5 FÖRÄNDRING (order Joachim 2026-12-18): F i åk 7 (roll, momentets märke) och kärna i åk 8 — åttans moment 4
+   länkar hit (ak8/k3/index.html, ?retur=), ingen kopia. Bladen ur blad-k4-d1-forandring.js, testet forandring1,
+   metodträningens gren Förändring (F1–F6). Kapitelsidan ak7-k4.html visar kortet när det har sin fil.
    Ingen nätväg. */
 (function(){
 'use strict';
@@ -27,11 +30,13 @@ var AVSNITT = {
                fMoment: { moment: 'delen_mr', data: 'BLAD_K4_D1_DELEN_MR' } },
   hela:      { titel: { titel: 'Det hela' }.titel, mappnamn: 'det-hela', moment: 'hela', momentTitel: { titel: 'Det hela' }.titel,
                data: 'BLAD_K4_D1_HELA', gren: 'nf-k4d1-hela', test: 'hela1',
-               fMoment: { moment: 'hela_mr', data: 'BLAD_K4_D1_HELA_MR' } }
+               fMoment: { moment: 'hela_mr', data: 'BLAD_K4_D1_HELA_MR' } },
+  forandring: { titel: { titel: 'Förändring' }.titel, mappnamn: 'forandring', moment: 'forandring', momentTitel: { titel: 'Förändring' }.titel,
+               data: 'BLAD_K4_D1_FORANDRING', gren: 'nf-k4d1-forandring', test: 'forandring1', roll: 'fordjupning' }
 };
 var STOD_TEXT = { nr: { etikett: 'Stöd:' }, namn: { etikett: 'Byta form' } };
 
-// Avsnittet för ett moment, ett test eller ett metodlöv (B1 … H7) — uppgiftssidans och drillens Tillbaka.
+// Avsnittet för ett moment, ett test eller ett metodlöv (B1 … H7, F1 … F6) — uppgiftssidans och drillens Tillbaka.
 function avsnittAv(o){
   o = o || {};
   var id = null;
@@ -39,7 +44,7 @@ function avsnittAv(o){
     var a = AVSNITT[k];
     if((o.moment && (a.moment === o.moment || (a.fMoment && a.fMoment.moment === o.moment))) || (o.test && a.test === o.test)) id = k;
   });
-  if(!id && o.lov){ var f = { B: 'grunder', A: 'andelen', D: 'delen', H: 'hela' }[String(o.lov).charAt(0)]; if(f) id = f; }
+  if(!id && o.lov){ var f = { B: 'grunder', A: 'andelen', D: 'delen', H: 'hela', F: 'forandring' }[String(o.lov).charAt(0)]; if(f) id = f; }
   return id ? AVSNITT[id] : null;
 }
 // Adressen till avsnittets momentsida, relativt en sida i ak7/k4/<mapp>/ (prefix = '../') eller roten ('ak7/k4/').
@@ -58,7 +63,7 @@ function montera(id){
     METOD.utfalld = [hela.rot.id, A.gren];
   }
   var TESTER = (window.BLAD_K4_D1_TEST ? window.BLAD_K4_D1_TEST.TESTER : []).filter(function(t){ return t.id === A.test; });
-  var m = { titel: A.momentTitel, ar: 7, roll: 'karna', id: A.moment, bladen: DATA ? DATA.MOMENT.blad : [],
+  var m = { titel: A.momentTitel, ar: 7, roll: A.roll || 'karna', id: A.moment, bladen: DATA ? DATA.MOMENT.blad : [],
             niva: DATA ? { prefix: DATA.MOMENT.nivaPrefix, id: DATA.MOMENT.nivaId } : null };
   // F-MOMENTET: efter avsnittets moment, märkt F (roll ur bladfilen), när bladfilen finns.
   var FD = A.fMoment ? window[A.fMoment.data] : null;

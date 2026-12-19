@@ -1,0 +1,10 @@
+UPPGIFT-GRIND — K-A bokstav · K-A egen rad · K-B beräkna-kedjan · K-C två rutor
+
+   · ak8/k1/grunder.html: bokstav ensam ovanför 4 rutor (fälls inte)
+✓ ak8/k1/grunder.html (30 uppgifter)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 2 anmälda mätvärden blev verkliga värden
+
+✓ UPPGIFT-GRIND GRÖN · 1 sidor, 30 uppgifter

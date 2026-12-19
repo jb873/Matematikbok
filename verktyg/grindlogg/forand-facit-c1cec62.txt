@@ -1,0 +1,6 @@
+FACIT-GRIND — facit räknat ur uppgiften (regel 11)
+
+✓ ak7/k1/d10-pluggtillprov · 245 rader räknade · problem 8, overslag 23, flerval 6, brakText 12, brakSvarB 4, enkel 81, fragaText 42, mellan 6, uppstallning 3, prioKedja 8, foljd 5, intervallEn 2, ordningsfoljd 5, uttryck 6, val 1, faktor 8, forklara 2
+  enhetsbyte: 22 fall prövade i sidan (facitets enhet · annan enhet · fel par)
+
+✓ FACIT-GRIND GRÖN

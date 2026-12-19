@@ -526,11 +526,15 @@ function stegradHtml(rad){
     /* MELLANLEDSRADEN (k1 d6 blad 1.1 "Decimaltal större än 1", Joachim 2026-12-04): utan helheter och med K.vanster
        ("2,1 · 0,4") står kombinationsraden ensam på bokstavens rad: 2,1 · 0,4 = ▢ + ▢ = ▢. Samma rättning på värde
        (KONVENTIONER: mellanled rättas på värde) — delprodukterna i valfri ordning och med valfri uppdelning, så länge
-       ▢ + ▢ är värt produkten. Genvägen (ett led som redan är svaret, med 0 i den andra rutan) underkänns. */
+       ▢ + ▢ är värt produkten. Genvägen (ett led som redan är svaret, med 0 i den andra rutan) underkänns.
+       MED MINUS (Joachim 2026-12-18, procent Förändring: "Förändringen = ▢ − ▢ = ▢", "Skillnaden = ▢ − ▢ = ▢"): tecknet
+       följer kombo.tecken, som i tvåstegets kombinationsrad — ▢ − ▢ på värde, rutorna i facits ordning (stegOk), och
+       genvägen underkänns som vid +. Utan tecken eller med '+' som förut. */
     if(!rad.helheter.length && K.vanster != null){
-      return '<div class="ovn-tvasteg ovn-stegrad" data-kombo="+" data-mellanrad="1" data-ka="' + K.a + '" data-kb="' + K.b + '" data-svar="' + Ks
+      var Kminus = K.tecken === '−' || K.tecken === '-';
+      return '<div class="ovn-tvasteg ovn-stegrad" data-kombo="' + (Kminus ? '-' : '+') + '" data-mellanrad="1" data-ka="' + K.a + '" data-kb="' + K.b + '" data-svar="' + Ks
         + '" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px;">'
-        + txt(matteUt(K.vanster)) + lik + stegRuta('ka', K.a) + txt('+') + stegRuta('kb', K.b) + lik + stegRuta('kc', Ks) + '</div>';
+        + txt(matteUt(K.vanster)) + lik + stegRuta('ka', K.a) + txt(Kminus ? '−' : '+') + stegRuta('kb', K.b) + lik + stegRuta('kc', Ks) + '</div>';
     }
     ut = '<div class="ovn-tvasteg" style="flex-basis:100%;display:flex;flex-direction:column;gap:16px;">';
     rad.helheter.forEach(function(h){
