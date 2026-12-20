@@ -13,7 +13,7 @@
      utfälld (Momentsida.returAdress) — aldrig något i trädets ruta. Ett löv utan bank står utan länk. Trädet visas i
      full höjd utan egen scroll: sidan sätter ramens höjd efter innehållet (Joachim 2026-11-24). Ingen nätväg. -->
 <link rel="stylesheet" href="../../../fonts/fonts.css?v=d5d13317">
-<link rel="stylesheet" href="../../karta/karta.css?v=9c08116e">
+<link rel="stylesheet" href="../../karta/karta.css?v=c8ea14db">
 <style>
   .wrap{padding-top:14px;}
   html,body{overflow:hidden;}   /* ingen egen scroll i rutan: ramen får trädets höjd */
@@ -37,7 +37,7 @@
 <script src="../../mastery.js?v=cbd38426"></script>
 <script src="../../mastery-k3.js?v=de52e592"></script>
 <script src="../../mastery-k4.js?v=d0311038"></script>
-<script src="../../karta/karta-motor.js?v=d43e0e86"></script>
+<script src="../../karta/karta-motor.js?v=0978cf0f"></script>
 <script>
 (function(){
   /* DATAN ur momentsidan: { rot:{id,namn}, kategorier:[{id,namn,lov:[{id,namn,bank,nod,formaga}]}],
@@ -94,7 +94,8 @@
     }
   };
   window.KartaMotor.montera({ taxonomi: { noder: NODER }, mastery: TRAD_MASTERY, arskurs: D.arskurs || 'ak7', minNiva: null,
-    prefKey: D.prefKey, ramPath: 'drill.html', rotNamn: D.rotNamn, orsakFramtid: D.orsakFramtid });
+    prefKey: D.prefKey, ramPath: 'drill.html', rotNamn: D.rotNamn, orsakFramtid: D.orsakFramtid,
+    horisont: false });   // trädets märke som förut (F efter rollen); kartans horisont-märke gäller kartan (2026-12-20)
 
   /* LÖVEN ÖPPNAR DRILLEN SOM EN EGEN SIDA: drill.html?bank=…&retur=<momentsidan>, i hela fönstret (target _top).
      Retur är relativ från drillsidan (Arbetsyta.retur godtar bara relativa adresser); drillsidan ligger bredvid den
@@ -105,8 +106,10 @@
     var a = null; try { a = window.parent && window.parent.Momentsida && window.parent.Momentsida.returAdress(); } catch(e){}
     return a && a.indexOf(ROT) === 0 ? '../../../' + a.slice(ROT.length) : null;
   }
+  // ?ar= (Joachim 2026-12-20): elevens årskurs från momentsidan (Momentsida.ar) följer med till drillen, som retur.
+  function arParam(){ var a = null; try { a = window.parent && window.parent.Momentsida && window.parent.Momentsida.ar && window.parent.Momentsida.ar(); } catch(e){} return a ? '&ar=' + a : ''; }
   function lankar(){
-    var r = returRel();
+    var r = returRel(), ar = arParam();
     Array.prototype.forEach.call(document.querySelectorAll('a.lov-lank[href]'), function(a){
       // forst (k1 d1 Bygg faktorträd, v3 2026-12-07): lövets bank som starttal, som drillen tar före sina egna.
       // B1: ett löv med generatordrill → ramens drill (?ko=&formaga=, maxniva som förut) i hela fönstret, med
@@ -115,7 +118,7 @@
       if(dr){
         var ra = null; try { ra = window.parent && window.parent.Momentsida && window.parent.Momentsida.returAdress(); } catch(e){}
         var hd = ROT + dr.sida + '?ko=' + encodeURIComponent(dr.ko) + '&formaga=' + encodeURIComponent(dr.formaga)
-          + (dr.maxniva ? '&maxniva=' + dr.maxniva : '') + (dr.forst ? '&forst=' + encodeURIComponent(dr.forst) : '') + (ra ? '&retur=' + encodeURIComponent(ra) + '&retur_txt=' + encodeURIComponent(TEXT.tillbaka) : '');
+          + (dr.maxniva ? '&maxniva=' + dr.maxniva : '') + (dr.forst ? '&forst=' + encodeURIComponent(dr.forst) : '') + ar + (ra ? '&retur=' + encodeURIComponent(ra) + '&retur_txt=' + encodeURIComponent(TEXT.tillbaka) : '');
         if(a.href !== hd) a.setAttribute('href', hd);
         if(a.target !== '_top') a.target = '_top';
         return;
@@ -124,7 +127,7 @@
       var bank = u.searchParams.get('bank'); if(!bank) return;
       // ?lov=: lövets id följer med till drillen, som skriver det på varje försök (trädets färg, 2026-11-27).
       var lov = a.getAttribute('data-nodid');
-      var h = 'drill.html?bank=' + encodeURIComponent(bank) + (lov ? '&lov=' + encodeURIComponent(lov) : '') + (r ? '&retur=' + encodeURIComponent(r) : '');
+      var h = 'drill.html?bank=' + encodeURIComponent(bank) + (lov ? '&lov=' + encodeURIComponent(lov) : '') + ar + (r ? '&retur=' + encodeURIComponent(r) : '');
       if(a.getAttribute('href') !== h) a.setAttribute('href', h);
       if(a.target !== '_top') a.target = '_top';
     });

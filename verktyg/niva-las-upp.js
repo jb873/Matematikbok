@@ -132,7 +132,7 @@ const UPPTACK = `(async function(){
   await v(2200);
   var lankar = {}, andra = {};
   function samla(){ Array.prototype.forEach.call(document.querySelectorAll('a[href]'), function(a){
-    var h = a.getAttribute('href').replace(/[&?]retur=[^&]*/, '');
+    var h = a.getAttribute('href').replace(/[&?]retur=[^&]*/, '').replace(/[&?]ar=[0-9]+(?=&|$)/, '');   // ?ar= och ?retur= (2026-12-20) mäts inte som egna sidor
     if(/^(\\.\\.\\/)*([\\w-]+\\/)*uppgift\\.html\\?/.test(h)) lankar[h] = 1;
     else if(/^(\\.\\.\\/)+([\\w-]+\\/)+index\\.html\\?blad=/.test(h)) andra[h] = 1; }); }
   samla();
@@ -147,8 +147,9 @@ function nyformatSidor(){
   const ROOT = path.join(__dirname, '..');
   /* En momentsida i nytt format är en index.html som bygger på skalet (laddar js/motor/arbetsyta/momentsida.js) —
      funktionen, inte namnet. Förr bara <x>-nyformat/index.html; en momentsida utan gammal sida bredvid
-     (ak7/k4/d1-procent, 2026-11-26) mättes då inte (V9). */
-  const arMomentsida = r => { try { return /js\/motor\/arbetsyta\/momentsida\.js/.test(fs.readFileSync(path.join(ROOT, r), 'utf8')); } catch(e){ return false; } };
+     (ak7/k4/d1-procent, 2026-11-26) mättes då inte (V9). Sidan ska också MONTERA skalet (Momentsida.montera,
+     M.montera eller K4Avsnitt.montera): kartans sidor laddar momentsida.js bara för horisont-märket (2026-12-20). */
+  const arMomentsida = r => { try { const t = fs.readFileSync(path.join(ROOT, r), 'utf8'); return /js\/motor\/arbetsyta\/momentsida\.js/.test(t) && /(Momentsida|K4Avsnitt|\bM)\.montera\(/.test(t); } catch(e){ return false; } };
   const hitta = d => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).reduce((u, e) => {
     const r = d + '/' + e.name;
     if(e.isDirectory() && !/^(Arkiv|\.)/.test(e.name)) return u.concat(hitta(r));

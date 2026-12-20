@@ -14,7 +14,8 @@
      minNiva,       // null | 3   (nivåbryggan; masteryState får den)
      ramPath,       // deeplink-bas, t.ex. '../../../ak7-k2-ram.html'
      rotNamn,       // rotnodens namn, t.ex. 'Bråk'
-     orsakFramtid   // grå-orsakstext för framtida årskurs, t.ex. 'åk 8'
+     orsakFramtid,  // grå-orsakstext för framtida årskurs, t.ex. 'åk 8'
+     horisont       // false → löven utan horisont-märket (metodträdet); annars märket när momentsida.js är laddad
    }
    Skalet tillhandahåller DOM: #cols #meter #mal-seg #scope-note #privacy. */
 (function(){
@@ -88,6 +89,7 @@
     // (repetition från tidigare år) bär sin mastery-färg. Färg-beräkningen är oförändrad —
     // detta styr bara om noden visas i färg eller grått.
     var AR_ORDN = { ak7:7, ak8:8, ak9:9 };
+    var HZ = config.horisont !== false && !!(window.Momentsida && window.Momentsida.horisontLov);   // kartans horisont-märke
     function scopeAv(node, pref){
       var ark = node.arskursRelevans || {};
       var nu = AR_ORDN[pref.arskurs] || 0;
@@ -211,6 +213,11 @@
       var stodM = (node.arskursRelevans && node.arskursRelevans[PREF.arskurs] === 'stod') ? 'stöd' : '';
       var markM = stodM || rollM;
       var fM = (fordj && !stodM && !status.gra && !kommer) ? '<span class="roll-f" title="fördjupning">F</span>' : '';
+      /* HORISONT-MÄRKET PÅ LÖVEN (Joachim 2026-12-20, efter 99ff0ce, punkt 1): kartan visar märket med samma regel som
+         momentsidan (Momentsida.horisontLov → Momentsida.badge): lövets årskurs och roll mot elevens årskurs
+         (config.arskurs). Alla löv; ingen egen regel för kartan. Grenarna och metodträdet (config.horisont: false)
+         som förut. */
+      if(isLov && HZ) fM = window.Momentsida.horisontLov(node, AR_ORDN[PREF.arskurs]);
       var markTitle = stodM ? 'stöd – valbart stödspår' : node.roll;
       var orsak = status.gra ? '<span class="gra-orsak">' + (status.orsak === 'framtid' ? (config.orsakFramtid || 'framtid') : 'bortvalt') + '</span>' : '';
       var kommerFlagga = kommer ? '<span class="kommer-flagga" title="Inte byggt än – kommer senare">kommer</span>' : '';

@@ -1,0 +1,18 @@
+/* horisont.css — HORISONT-MÄRKET (KONVENTIONER, HORISONT-BADGES), delat av momentsidorna (via momentsida.css) och
+   kartan (Joachim 2026-12-20: kartan visar märket med samma regel som momentsidan, Momentsida.badge). Utflyttat
+   ordagrant ur momentsida.css; tokens med reservvärde, eftersom kartans sidor inte laddar stil.css. */
+/* HORISONT-BADGE framför namnet: bokstaven bär, färgen förstärker. Ingen teckenförklaring.
+   ALTERNATIV B (Joachim 2026-12-19): större och fyllt. Kvadratiskt 24×24 px (FF får bredden som behövs), tecknet
+   13 px, vikt 500, centrerat, radie 3 px, 10 px till namnet; samma storlek på alla momentsidor.
+     7/8/9 (kärna, .hz-nu)  fyllt blått, vit text (8,7:1)
+     F (fördjupning, .hz-f) fyllt guld, vit text: #8a6420, ett steg mörkare än --gold (#9a7228 ger 4,4:1, under
+                            4,5:1; stilfilerna har ingen mörkare guldton; Joachim valde #8a6420, 5,4:1)
+     FF (senare årskurs)    vit botten, ram och text i --ink-faint (5,0:1), diskret
+     R (repetition)         ljus grön botten, ram och text i --green */
+.hz{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:24px;height:24px;
+  padding:0 4px;font-family:var(--cinzel,'Cinzel','Times New Roman',serif);font-size:13px;font-weight:500;letter-spacing:0;text-transform:uppercase;
+  line-height:1;border:1px solid transparent;border-radius:3px;margin-right:10px;vertical-align:middle;flex:none;}
+.hz-nu{background:var(--blue,#1b4b8a);border-color:var(--blue,#1b4b8a);color:#fff;}
+.hz-f{background:#8a6420;border-color:#8a6420;color:#fff;}
+.hz-ff{background:#fff;border-color:var(--ink-faint,#7a6e65);color:var(--ink-faint,#7a6e65);}
+.hz-r{background:rgba(45,106,79,.1);border-color:var(--green,#2d6a4f);color:var(--green,#2d6a4f);}

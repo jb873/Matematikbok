@@ -646,6 +646,56 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   **Godkänt 2026-12-13 (Joachim i nattens order: "jag godkänner allt"):** `elevtext-grind.js --uppdatera`, granskningslistan
   omskriven.
 
+## Efter 99ff0ce: kartans märke, årskurs och retur i länkarna (order Joachim 2026-12-20)
+
+- [x] **Kartan visar horisont-märket** (punkt 1). `karta-motor.js` ritar märket på varje löv med
+  `Momentsida.horisontLov(löv, elevens år)`, som ger `Momentsida.horisont` med lövet som momentets nod: lövets relevans i
+  elevens år (mal → årskursen, fordjupning → F), annars lövets årskurs (första år med mal) och roll, mot elevens årskurs
+  (kartans `arskurs`). Ingen egen regel för kartan. Märkets regler flyttade ordagrant ur `momentsida.css` till
+  `js/motor/arbetsyta/horisont.css` (momentsida.css läser den med `@import`; tokens med reservvärde, kartans sidor laddar
+  inte stil.css). Kartans åtta sidor (`ak7/k1/karta`, `ak8/k1/karta`, `ak9/k1/karta`, kunskapsläget i ak7 k1–k4 och
+  ak8 k3) laddar `horisont.css` och `momentsida.js`. Mätt i webbläsaren (1366×768, alla grenar utfällda): varje löv har
+  märket, 24×24 px. Åk 7 k1: 77 "7", 27 FF. Åk 8 k1: 37 "8", 98 R, 1 FF. Åk 9 k1: 17 "9", 119 R. Procent åk 7: 6 "7",
+  Förändring och Procentenheter F, 3 FF; åk 8: 5 "8" (Förändring och Procentenheter "8"), 6 R. Skärmbilder i Hämtade
+  filer: `karta-horisont-skarm-ak7-k1-karta.png`, `-ak8-k1-karta.png`, `-ak7-k4-kunskapslage.png`,
+  `-ak8-k3-kunskapslage.png`.
+- [x] **R på kartan med tät botten.** R:s botten är genomskinlig (`rgba(45,106,79,.1)`); på kartans färgade rutor blev det
+  grön text på rött. `karta.css` ger `.node .hz-r` samma ton tät (#eaf0ed, --green på den 5,5:1). Bara utseendet.
+- [x] **Årskurs och retur i länkarna** (punkt 2). `momentsida.js` lägger `?ar=` (elevens årskurs, `Momentsida.elevensAr`)
+  och `?retur=` (momentsidan med samma moment, samma `?ar=` och sidans egen `?retur=`, relativ från länkens sida) på
+  sidans `a.nf-blad` när de ritas (blad, stöddokumentet, böckerna, testen); metodträdets drillänkar och drillens retur
+  (`Momentsida.returAdress`) får `?ar=`. Sidorna bygger länkarna som förut. Röktest: åk 8 kapitel 3 → Procentenheter
+  (`?ar=8`, "8") → Blad 1 (`?ar=8&retur=../procentenheter/index.html?moment=procentenheter&ar=8&retur=…`) → Tillbaka →
+  Procentenheter med "8", och dess Tillbaka → `ak8/k3/index.html`. Alla 25 momentsidor med `momentsida.js`, utan och med
+  `?ar=` (8, i åk 8 9): varje blad-, test- och drillänk bär `?ar=` och en retur till sidan med samma årskurs; ett blad,
+  ett test och en drill per sida öppnade, Tillbaka till momentsidan med samma `?ar=`. Terminsprovens böcker har Stäng
+  i stället för Tillbaka; deras länkar bär returen, och `bok.html` leder dit.
+- [x] **De 13 sidorna med egna skal** (punkt 3) rörs inte; se punkten under "Horisont-märket, alternativ B".
+- [ ] **Metodträdet och kartans grenar behåller F efter rollen.** Metodträdet använder kartans komponent men är inte
+  kartan: det ritar som förut (`horisont: false` i `metodtrad.html`), F på grenar och löv med rollen fördjupning, inget
+  märke på kärnlöven. Kartans grenar (inte löv) behåller också F efter rollen: k2 `brak-div`, `brak-div-bb`,
+  `brak-div-inv`, `brak-fordjup`, `fordjup-variabler`, `fordjup-brytut`; k3 `alg-ekv-parentes`, `alg-fordjup`. Från åk 8
+  visar Förändringens gren i metodträdet alltså F, medan momentet är märkt "8". Ska metodträdet och grenarna följa
+  momentsidans regel? Mätt 2026-12-20.
+- [ ] **Uppgiftssidans adress tappar `?ar=` vid växeln A/B.** Sidorna skriver om adressen (`history.replaceState`) med
+  `?retur=` men utan `?ar=`. Returen bär årskursen, så Tillbaka är rätt; `?ar=` används inte på uppgiftssidan. Mätt
+  2026-12-20.
+- [x] **Två grindar följer ordern.** `momentsida-grind.js`: en testlänk ska bära `?test=`, `?ar=` och `?retur=` och inga
+  andra parametrar (förr bara `?test=`), och en momentsida ska montera skalet (`Momentsida.montera`, `M.montera` eller
+  `K4Avsnitt.montera`), inte bara ladda `momentsida.js` som kartans sidor nu gör. `niva-las-upp.js` (grindarnas lista över
+  momentsidornas uppgiftssidor): samma regel för momentsidan, och `?ar=` räknas inte som en egen sida, som `?retur=`. Första
+  körningen visade varför: skalet skrev länkarna som hela adresser, listan hittade dem inte, och brytning mätte 197 blad
+  i stället för 1383. Länkarna är nu relativa som sidorna skrev dem; listan hittar 395 uppgiftssidor som förut.
+- [x] **Grindar:** en i taget, med minnesregeln (`doc/LEVERANSGUIDE.md` avsnitt 1; loggar
+  `verktyg/grindlogg/arret3-*-99ff0ce.txt`, länkröken `arret2-lankrok-99ff0ce.txt`). Gröna: versionsmärkningen, facit,
+  elevtext (0 nya), momentsida (25 sidor, 0 brott, med den ändrade grinden), uppgift (483 sidor, 5761 uppgifter),
+  kapitelsida. Röda bara med samma brott som för moment 5, rad för rad jämförda: keypad 4, nämnare 4, flerruts 124,
+  kontroll 20, sidlist 13, yt-kontrakt 49, minus 6. Länkröken: alla 25 momentsidor gröna; de fyra "körfel" är
+  terminsprovens bok, som har Stäng i stället för Tillbaka.
+- [ ] **Brytning, notation och smalruta kördes inte för den här ordern.** Brytningen avbröts efter 7540 s när ledigt minne
+  sjönk till 1,39 GB (under 1,5 GB, minnesregeln); notation och smalruta startades inte. Joachim 2026-12-20: committa
+  ändå, och kör de tre nästa gång en order ändå kör de tunga grindarna, en i taget med minnesregeln.
+
 ## Horisont-märket, alternativ B (order Joachim 2026-12-19)
 
 - [x] **Märket större och fyllt.** Bara `.hz`-reglerna i `js/motor/arbetsyta/momentsida.css`, samma klasser: 24×24 px (FF
@@ -668,7 +718,8 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
 - [x] **Momentsidorna med skalet** (punkt 4): alla 25 sidor i ak7 och ak8 som använder `momentsida.js` visar märket på
   varje moment, mätt i webbläsaren 2026-12-19 (`.nr-rad` med `.hz`, 1366×768). Skärmbilder i Hämtade filer:
   `horisont-b-skarm-forenkla-ak7.png`, `-procentenheter-fran-ak7.png`, `-procentenheter-fran-ak8.png`, `-terminsprov-ak8.png`.
-- [ ] **Momentsidor utan märke: de använder inte `momentsida.js`** (punkt 4, mätt 2026-12-19). Länkade från
+- [x] **Momentsidor utan märke: de använder inte `momentsida.js`** (punkt 4, mätt 2026-12-19). **Beslut 2026-12-20 (Joachim,
+  "Efter 99ff0ce", punkt 3):** de 13 sidorna rörs inte nu; de får märket när de migreras. Länkade från
   kapitelsidorna: `ak7/k1/d10-pluggtillprov`; `ak7/k2/d1-andel-antal`, `d2-byta-form`, `d3-forlanga-forkorta`,
   `d4-jamfora-brak`, `d5-addsub-brak`, `d6-multiplikation-brak`, `d7-division-brak`; `ak7/k3/d4-ekvationer`,
   `ak7/k3/d7-pluggtillprov`; `ak8/k2/d1-algebraiska-uttryck`, `d3-parentes`, `d5-ekvationer-steg1`. Utan länk från
@@ -698,11 +749,9 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   elevtext (0 nya), momentsida (25 sidor), uppgift (483 sidor, 5761 uppgifter, 0 brott), loggning och kapitelsida. Röda bara
   med samma brott som för moment 5, rad för rad jämförda: keypad 4, nämnare 4, flerruts 124, kontroll 20, sidlist 13,
   yt-kontrakt 49, brytning 8, notation 8, minus 6, smalruta 2 (se moment 4:s och 5:s punkter nedan).
-- [ ] **Kartans F-märke läser bara rollen.** `karta-motor.js` sätter F framför namnet när `roll` är `fordjupning`, för alla
-  årskurser; `arskursRelevans` styr bara vad som är grått. Med rollen kärna visar kartan i åk 7 Förändring och
-  Procentenheter utan F, som k3:s löv med `ak7: fordjupning, ak8: mal` och rollen kärna. Momentsidan, bladen och
-  metodträningens gren är märkta F i åk 7 som förut. Ska kartan visa F efter årskursen (`arskursRelevans`)? Det
-  ändrar kartan för alla sådana löv, också i k3. Mätt 2026-12-19 i koden.
+- [x] ~~**Kartans F-märke läser bara rollen.**~~ **Rättat 2026-12-20 (Joachim, "Efter 99ff0ce", punkt 1):** kartans löv visar
+  horisont-märket med momentsidans regel (`Momentsida.horisontLov` → `Momentsida.badge`). Förändring och Procentenheter: F
+  i åk 7, "8" i åk 8. Se avsnittet "Efter 99ff0ce" ovan.
 
 ## Procent moment 5 Procentenheter och jämförelser (order Joachim 2026-12-18)
 
@@ -767,11 +816,11 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   uppgiftens två tal, det större först, i moment 4 och 5 (`kombo.exakt` i `fr()`, `data-exakt` i `stegOk`). 295 − 167 =
   128 är nu fel i "Från 160 kr till 288 kr", och 288 − 160 = 128 är rätt. Andra mellanled rättas på värde som förut
   (KONVENTIONER, "Mellanled rättas på värde").
-- [ ] **Åttans elev på sjuans F-sida.** Från åk 8 når eleven sidan med sjuans brödsmulor (Årskurs 7 › Kapitel 4);
-  momentet märks nu "8" (`?ar=8`, horisont-märket 2026-12-19). Tillbaka leder till åk 8. Bladen och testet får varken
-  `?ar=` eller `?retur=`, så när eleven går tillbaka från dem visar momentsidan F och leder till sjuans kapitel.
-  Kortet i `ak7-k4.html` har inget F-märke (renderaren har inget för kort, `f: true` betyder bara
-  "visas med fil"). Mätt 2026-12-18.
+- [x] ~~**Åttans elev på sjuans F-sida: bladen och testet utan `?ar=` och `?retur=`.**~~ **Rättat 2026-12-20 (Joachim, "Efter
+  99ff0ce", punkt 2):** blad, test och metodträning får `?ar=` och `?retur=`; Tillbaka leder till momentsidan med "8".
+- [ ] **Åttans elev på sjuans F-sida, det som är kvar.** Från åk 8 når eleven sidan med sjuans brödsmulor (Årskurs 7 ›
+  Kapitel 4). Kortet i `ak7-k4.html` har inget F-märke (renderaren har inget för kort, `f: true` betyder bara "visas med
+  fil"). Mätt 2026-12-18.
 - [ ] **Grindarnas röda utanför ordern, mätta 2026-12-18/19 på c1cec62 + ändringarna** (ingenting ändrat):
   - uppgift-grind 4 och keypad 1: "inget svar" (webbläsaren svarade inte i tid) på `ak7/k1/d8-avrundning` (Överslag,
     Test 1), `ak7/k3/d2-monster-nyformat` (rakna 2A), `ak7/k3/d3-forenkla-uttryck-nyformat` (parenteser 6A) och

@@ -43,6 +43,11 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:52px
 .node .roll-f{flex:0 0 auto;align-self:flex-start;font-family:'Cinzel','Times New Roman',serif;font-size:10px;font-weight:500;
   letter-spacing:.1em;line-height:1.3;padding:2px 6px;border-radius:2px;background:rgba(154,114,40,.12);color:#9a7228;}
 .node .roll.stod{font-size:9px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;background:#E7E1D4;color:#6B675E;padding:2px 6px;border-radius:99px;opacity:1;}
+/* Horisont-märket (horisont.css, samma som momentsidan): i rutan står det i radens topp, nodens gap ger avståndet. */
+.node .hz{margin-right:0;align-self:flex-start;}
+/* R har en genomskinlig botten (horisont.css); på kartans färgade rutor blev den grön text på rött. Här tät, samma ton som
+   på vit botten (rgba(45,106,79,.1) över #fff = #eaf0ed; --green på den 5,5:1). */
+.node .hz-r{background:#eaf0ed;}
 .node.root{font-family:"Cormorant Garamond",serif;font-size:15.5px;font-weight:600;width:150px;flex-basis:150px;}
 a.node{transition:box-shadow .12s, transform .12s;}
 a.node:hover{box-shadow:0 3px 12px rgba(0,0,0,.14);transform:translateX(1px);}

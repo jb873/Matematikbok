@@ -9,7 +9,8 @@
      KLICK     Ett klick på ett löv laddar något i trädets ruta (Joachim 2026-11-24: drillen öppnas som en egen sida i
                hela fönstret). Klicket görs på riktigt; navigeringen fångas med webbläsarens Navigation API och stoppas,
                så att grinden ser VAR den skulle hamna: i rutan = brott; ingenstans i hela fönstret = brott.
-     TEST      Test leder till något annat än författade test: varje länk i Test-vyn ska vara uppgift.html?test=<id>,
+     TEST      Test leder till något annat än författade test: varje länk i Test-vyn ska vara uppgift.html?test=<id>
+               med elevens årskurs och returen (?ar=, ?retur=; Joachim 2026-12-20) och inga andra parametrar,
                och sidan den öppnar ska visa just det testet (rubriken = länkens titel — ingen tyst reserv).
                Test som "Kommer senare" (inga författade test) är tillåtet.
      GAMMAL    En länk på sidan (vänsterspalten, momenten, trädet, Test-vyn) går till en gammal sida: delkapitlets sida
@@ -35,8 +36,10 @@ const fileUrl = p => 'file:///' + p.replace(/\\/g, '/').replace(/ /g, '%20');
 
 /* Momentsidorna i nytt format: varje <katalog>/index.html under ak7, ak8, ak9 som bygger på skalet (laddar
    js/motor/arbetsyta/momentsida.js) — funktionen, inte namnet. Förr bara kataloger med namnet <x>-nyformat; en
-   momentsida utan gammal sida bredvid (ak7/k4/d1-procent, 2026-11-26) fick då inget mått (V9). */
-function arMomentsida(fil){ try { return /js\/motor\/arbetsyta\/momentsida\.js/.test(fs.readFileSync(fil, 'utf8')); } catch(e){ return false; } }
+   momentsida utan gammal sida bredvid (ak7/k4/d1-procent, 2026-11-26) fick då inget mått (V9). Sidan ska också
+   MONTERA skalet (Momentsida.montera, M.montera eller K4Avsnitt.montera): kartans sidor laddar momentsida.js bara för
+   horisont-märket på löven (Joachim 2026-12-20) och är inga momentsidor. */
+function arMomentsida(fil){ try { const t = fs.readFileSync(fil, 'utf8'); return /js\/motor\/arbetsyta\/momentsida\.js/.test(t) && /(Momentsida|K4Avsnitt|\bM)\.montera\(/.test(t); } catch(e){ return false; } }
 function hitta(dir, ut){
   fs.readdirSync(dir, { withFileTypes: true }).forEach(d => {
     if(!d.isDirectory() || d.name === 'node_modules' || d.name.startsWith('.')) return;
@@ -231,7 +234,7 @@ SIDOR.forEach(sida => {
   if(Array.isArray(u.test)){
     if(!u.test.length) brott.push('TEST: Test-vyn har inga test (inga författade test → "Kommer senare")');
     u.test.forEach(x => {
-      let ok = false; try { const t = new URL(x.href); ok = /\/uppgift\.html$/.test(t.pathname) && !!t.searchParams.get('test') && [...t.searchParams.keys()].length === 1; } catch(e){}
+      let ok = false; try { const t = new URL(x.href); const k = [...t.searchParams.keys()].sort().join(','); ok = /\/uppgift\.html$/.test(t.pathname) && !!t.searchParams.get('test') && k === 'ar,retur,test'; } catch(e){}   // ?ar= och ?retur= (Joachim 2026-12-20)
       if(!ok){ brott.push('TEST: "' + x.text + '" leder inte till ett författat test: ' + x.href); return; }
       const s = kor(x.href, TMP + '-test.js');
       if(!s || !s.sheet) brott.push('TEST: "' + x.text + '" ritar inget test (' + x.href + ')');

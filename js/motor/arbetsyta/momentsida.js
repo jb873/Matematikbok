@@ -14,7 +14,13 @@
                                                      noder (lägsta årskurs; kärna om någon nod är kärna); annars
                                                      m.ar + m.roll.
      Momentsida.elevensAr(standard)                  elevens årskurs från ingången: ?ar=7|8|9 (t.ex. ?ar=8 från åk 8),
-                                                     annars standard (sidans egen årskurs).
+                                                     annars standard (sidans egen årskurs). Skalet minns den: bladens,
+                                                     testens och metodträningens länkar får den som ?ar=.
+     Momentsida.horisontLov(lov, elevensAr)          märket för ett löv på kartan: samma regel som för ett moment
+                                                     (m.nod = lövet; annars lövets årskurs och roll).
+     Momentsida.medRetur(href)                       länken med ?ar= och ?retur= (momentsidan med samma moment, samma
+                                                     årskurs och sidans egen ?retur=, relativ från länkens sida); länken
+                                                     själv relativ från momentsidan, som sidan skrev den.
      Momentsida.sektion(scen, rubrik, vidForstaOppning)   en fällbar sektion sist i scenen → { body, satt(öppen) }.
      Momentsida.sektionKommer(scen, rubrik)          en sektion som inte finns än: rubriken + "Kommer senare", inte klickbar.
      Momentsida.el(tagg, klass, text)                ett element.
@@ -41,9 +47,11 @@ function arUrNod(n){
 /* ELEVENS ÅRSKURS FRÅN INGÅNGEN (Joachim 2026-12-19, horisont-märket alternativ B, punkt 1): en sida som delas av två
    årskurser (sjuans Förändring och Procentenheter, länkade från åk 8 med ?ar=8) märker momenten efter elevens år,
    inte efter ett fast satt år. Utan ?ar= gäller sidans egen årskurs. */
+var AR_SIDA = null;   // elevens årskurs som sidan räknat fram (elevensAr), för länkarnas ?ar=
 function elevensAr(standard){
   var a = parseInt(new URLSearchParams(location.search).get('ar'), 10);
-  return a >= 7 && a <= 9 ? a : standard;
+  AR_SIDA = a >= 7 && a <= 9 ? a : standard;
+  return AR_SIDA;
 }
 function horisont(m, tax, elevensAr){
   if(m.ff) return '<span class="hz hz-ff">FF</span>';
@@ -61,6 +69,12 @@ function horisont(m, tax, elevensAr){
     roll = noder.some(function(n){ return n.roll === 'karna'; }) ? 'karna' : (noder[0] && noder[0].roll);
   }
   return badge(ar, roll, elevensAr);
+}
+/* KARTANS LÖV (Joachim 2026-12-20): samma regel som momentsidans, ingen egen för kartan. Lövet är momentets nod (m.nod:
+   relevansen i elevens år); annars lövets årskurs (första år med 'mal', annars första relevanta år) och roll. */
+function horisontLov(lov, elevensAr){
+  if(!lov) return '';
+  return horisont({ nod: lov.id, ar: arUrNod(lov), roll: lov.roll }, [lov], elevensAr);
 }
 /* HORISONT-BADGEN (KONVENTIONER, nov 2026): doc-år = elevens + kärna → 7/8/9 (Nu); doc-år = elevens +
    fördjupning → F; doc-år > elevens → FF; doc-år < elevens → R. */
@@ -136,9 +150,45 @@ function returAdress(){
   var u = new URL(location.href), p = new URLSearchParams(), r = u.searchParams.get('retur');
   if(AKTUELLT) p.set('moment', AKTUELLT);
   p.set('metod', '1');
+  if(AR_SIDA) p.set('ar', String(AR_SIDA));   // samma årskurs tillbaka (Joachim 2026-12-20)
   if(r) p.set('retur', r);
   u.hash = ''; u.search = '?' + p.toString();
   return u.href;
+}
+
+/* ÅRSKURS OCH RETUR I LÄNKARNA (Joachim 2026-12-20, efter 99ff0ce, punkt 2): blad, test och metodträning som öppnas
+   från en momentsida får ?ar= (elevens årskurs) och ?retur= med i länken. Retur = momentsidan med samma moment, samma
+   årskurs och sidans egen ?retur= (vart momentsidans Tillbaka leder), relativ från länkens sida — uppgiftssidan,
+   bokens och drillens Tillbaka godtar bara relativa adresser (Arbetsyta.retur). En retur länken redan bar (t.ex.
+   terminsprovets index.html?moment=…) ersätts av den här, som säger samma sak och dessutom bär årskursen. */
+function egenAdress(){
+  var u = new URL(location.href), p = new URLSearchParams(), r = u.searchParams.get('retur');
+  if(AKTUELLT) p.set('moment', AKTUELLT);
+  if(AR_SIDA) p.set('ar', String(AR_SIDA));
+  if(r) p.set('retur', r);
+  u.hash = ''; u.search = p.toString() ? '?' + p.toString() : '';
+  return u;
+}
+function relativ(fran, till){   // till relativt fran:s mapp (samma ursprung)
+  var a = fran.pathname.split('/'), b = till.pathname.split('/');
+  a.pop();   // fran:s fil
+  var i = 0; while(i < a.length && i < b.length - 1 && a[i] === b[i]) i++;
+  var upp = []; for(var j = i; j < a.length; j++) upp.push('..');
+  return upp.concat(b.slice(i)).join('/') + till.search;
+}
+function medRetur(href){
+  var u; try { u = new URL(href, location.href); } catch(e){ return href; }
+  if(u.origin !== location.origin) return href;
+  if(AR_SIDA) u.searchParams.set('ar', String(AR_SIDA));
+  u.searchParams.set('retur', relativ(u, egenAdress()));
+  return relativ(new URL(location.href), u);   // relativ som sidans egen länk (grindarna läser länkens form)
+}
+/* Länkarna (a.nf-blad: bladen, stöddokumentet, böckerna och testen) rättas när sidan ritar in dem i scenen — sidorna
+   bygger sina länkar själva, skalet lägger till årskursen och returen. */
+function rattaLankar(rot){
+  var a = rot.matches && rot.matches('a.nf-blad[href]') ? [rot] : [];
+  if(rot.querySelectorAll) a = a.concat([].slice.call(rot.querySelectorAll('a.nf-blad[href]')));
+  a.forEach(function(x){ var h = x.getAttribute('href'), n = medRetur(h); if(n !== h) x.setAttribute('href', n); });
 }
 
 /* TEST (KONVENTIONER "Arbetssidan", TEST — Joachim 2026-11-24; flyttad ur d5:s momentsida). Joachims författade
@@ -172,6 +222,10 @@ function montera(o){
     if(m.valj) c.valj = function(){ AKTUELLT = momentId[i]; METOD_SEK = null; return m.valj.apply(this, arguments); };
     return c;
   });
+  rattaLankar(scen);
+  if(window.MutationObserver) new MutationObserver(function(lista){
+    lista.forEach(function(m){ [].forEach.call(m.addedNodes, function(n){ if(n.nodeType === 1) rattaLankar(n); }); });
+  }).observe(scen, { childList: true, subtree: true });
   var ram = window.NavRam && window.NavRam.montera({
     vard: o.vard,
     arbeta: [ { rubrik: o.rubrik, grupper: [
@@ -208,6 +262,7 @@ function montera(o){
   return { scen: scen, ram: ram };
 }
 
-window.Momentsida = { horisont: horisont, badge: badge, elevensAr: elevensAr, sektion: sektion, sektionKommer: sektionKommer, el: el, montera: montera,
-                      metodtraning: metodtraning, returAdress: returAdress };
+window.Momentsida = { horisont: horisont, horisontLov: horisontLov, badge: badge, elevensAr: elevensAr, sektion: sektion,
+                      sektionKommer: sektionKommer, el: el, montera: montera, metodtraning: metodtraning,
+                      returAdress: returAdress, medRetur: medRetur, ar: function(){ return AR_SIDA; } };
 })();

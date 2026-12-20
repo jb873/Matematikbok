@@ -282,8 +282,17 @@ UTSEENDE, ALTERNATIV B (Joachim 2026-12-19): märket är större och fyllt, samm
 Terminsprovens startsidor. Kvadratiskt 24×24 px (FF får bredden som behövs), tecknet 13 px, vikt 500, centrerat, radie
 3 px, 10 px till namnet.  7/8/9 (kärna): fyllt blått (--blue), vit text.  F: fyllt guld #8a6420, vit text (--gold
 #9a7228 ger 4,4:1, under 4,5:1, och stilfilerna har ingen mörkare guldton; Joachim valde #8a6420, 5,4:1).  FF: vit
-botten, ram och text i --ink-faint, diskret.  R: ljus grön botten, ram och text i --green. Bara .hz-reglerna i
-js/motor/arbetsyta/momentsida.css; samma klasser (.hz-nu, .hz-f, .hz-ff, .hz-r).
+botten, ram och text i --ink-faint, diskret.  R: ljus grön botten, ram och text i --green. Samma klasser (.hz-nu,
+.hz-f, .hz-ff, .hz-r); reglerna står i js/motor/arbetsyta/horisont.css (momentsida.css läser den), delad med kartan.
+KARTAN (Joachim 2026-12-20): kartans löv visar märket med samma regel som momentsidan, ingen egen regel för kartan:
+Momentsida.horisontLov(löv, elevens år) → Momentsida.badge, lövets årskurs och roll mot elevens årskurs (kartans
+arskurs). Lövets relevans i elevens år först (mal → årskursen, fordjupning → F), annars lövets årskurs (första år med
+mal) och roll. Alla löv, också grå och "kommer". Kartans sidor laddar momentsida.js och horisont.css; utan dem ritar
+kartmotorn som förut. Grenarna och metodträdet (config.horisont: false) behåller F efter rollen.
+ÅRSKURS OCH RETUR I LÄNKARNA (Joachim 2026-12-20): blad, test och metodträning som öppnas från en momentsida får ?ar=
+(elevens årskurs) och ?retur= (momentsidan med samma moment, samma ?ar= och sidans egen ?retur=, relativ från
+länkens sida). Skalet (momentsida.js) lägger till dem på sidans a.nf-blad när de ritas och i metodträdets drillänkar;
+sidorna bygger länkarna som förut. Tillbaka leder därför till sidan eleven kom från, med samma årskurs.
 
 UPPGIFTER (blad)
 - Blad = nivå + ev. variant: "Blad 1A", "Blad 1B", "Blad 2" — utan mellanslag;
