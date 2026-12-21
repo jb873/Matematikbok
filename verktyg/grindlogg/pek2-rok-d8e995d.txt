@@ -1,0 +1,31 @@
+Röktest Procentenheter efter svaren på frågorna efter d8e995d (2026-12-21, 1366x768, en headless Edge och en sida i taget, minnesregeln).
+Blad 18/18 (A och B), tester 3/3 och drill E1-E2: gröna i den avbrutna körningen (pek2-rok-d8e995d-avbruten.txt).
+
+== Drill E1-E6 (omkörd 22:4x, minst 5,4 GB ledigt) ==
+✓ drill E1  (14 uppgifter) · facit 126/126 rätt (utan valfria 112) · fel 112 fel · val 0/0, fel val 0/0 · andelen på fel helhet 14/14 fel · UPPGIFTENS TAL: (a+c) − (b+c) 14/14 fel (svaret 14/14 rätt), b − a 14/14 fel, "60 − 46 = 14" fel och "46 − 32 = 14" rätt 14/14 · t.ex. 780 − 690 = 90 (uppgiftens 690 − 600) · spill 0
+✓ drill E2  (12 uppgifter) · facit 216/216 rätt (utan valfria 186) · fel 186 fel · val 0/0, fel val 0/0 · andelen på fel helhet 24/24 fel · UPPGIFTENS TAL: (a+c) − (b+c) 24/24 fel (svaret 24/24 rätt), b − a 24/24 fel, "60 − 46 = 14" fel och "46 − 32 = 14" rätt 12/12 · t.ex. 72 − 60 = 12 (uppgiftens 60 − 48) · spill 0
+✓ drill E3  (14 uppgifter) · facit 126/126 rätt (utan valfria 112) · fel 112 fel · val 0/0, fel val 0/0 · andelen på fel helhet 14/14 fel · "2 %" 14/14 fel, "5 %" i termerna 14/14 rätt, baklänges 0/0 · UPPGIFTENS TAL: (a+c) − (b+c) 14/14 fel (svaret 14/14 rätt), b − a 14/14 fel, "60 − 46 = 14" fel och "46 − 32 = 14" rätt 14/14 · t.ex. 41 − 33 = 8 (uppgiftens 33 − 25) · spill 0
+✓ drill E4  (8 uppgifter) · facit 0/0 rätt (utan valfria 0) · fel 0 fel · val 11/11, fel val 11/11 · andelen på fel helhet 0/0 fel · UPPGIFTENS TAL: (a+c) − (b+c) 0/0 fel (svaret 0/0 rätt), b − a 0/0 fel, "60 − 46 = 14" fel och "46 − 32 = 14" rätt 0/0 · spill 0
+✓ drill E5  (12 uppgifter) · facit 96/96 rätt (utan valfria 86) · fel 86 fel · val 0/0, fel val 0/0 · andelen på fel helhet 0/0 fel · "2 %" 5/5 fel, "5 %" i termerna 5/5 rätt, baklänges 7/7 · UPPGIFTENS TAL: (a+c) − (b+c) 5/5 fel (svaret 5/5 rätt), b − a 5/5 fel, "60 − 46 = 14" fel och "46 − 32 = 14" rätt 5/5 · mellanrader utan flagga 7 · t.ex. 22 − 19 = 3 (uppgiftens 19 − 16) · spill 0
+✓ drill E6  (8 uppgifter) · facit 0/0 rätt (utan valfria 0) · fel 0 fel · val 8/8, fel val 8/8 · andelen på fel helhet 0/0 fel · UPPGIFTENS TAL: (a+c) − (b+c) 0/0 fel (svaret 0/0 rätt), b − a 0/0 fel, "60 − 46 = 14" fel och "46 − 32 = 14" rätt 0/0 · spill 0
+✓ alla gröna
+
+== Gamla adresser (utan spärrnyckel; Blad 3 låst leder till returen) ==
+?moment=procentenheter&blad=1A -> ?moment=pe-jamfor&blad=1A | Jämför med procent | Tillbaka ak7/k4/procentenheter
+?moment=procentenheter&blad=2B -> ?moment=pe-jamfor&blad=1B | Jämför med procent
+?moment=procentenheter&blad=3A -> ?moment=pe-procentenheter&blad=2A | Procentenheter
+?moment=procentenheter&blad=5A -> ?moment=pe-procentenheter&blad=2A | Procentenheter
+?moment=procentenheter&blad=4B&ar=8&retur=ak8/k3 -> (Blad 3 låst) ak8/k3/index.html
+?moment=procentenheter&blad=6B -> (Blad 3 låst) ak7/k4/procentenheter/index.html
+?test=procentenheter1 -> Procentenheter, Test 1 | Tillbaka ak7/k4/procentenheter
+?stod=byta-form&moment=procentenheter -> ?stod=byta-form&moment=pe-procentenheter | Byta form | smulan Procentenheter
+?stod=byta-form&moment=procentenheter&ar=8&retur=ak8/k3 -> ?stod=byta-form&moment=pe-procentenheter&ar=8&retur=… | Tillbaka ak8/k3 | åttans smulor
+Med spärren öppen (pre-alla): 4B&ar=8&retur -> ?moment=pe-procentenheter&blad=3B&…&ar=8 | Tillbaka ak8/k3; 6B -> ?moment=pe-jamforandelar&blad=3B
+JS-fel: inga.
+
+== Spärren (ak7/k4/procentenheter) ==
+tom: alla tre Blad 3 låsta | gammal3: Jämför med procent öppet | gammal4: Procentenheter öppet | gammal6: Jämföra andelar öppet | alla: alla öppna (samma som i d8e995d)
+
+== Evidensens flytt i webbläsaren (ak7/k4/procentenheter, k4.procent.mastery.v1 förinställd) ==
+före: proc-procentenheter:rakna [E1 ts1, blad niva3 ts2, E6 ts3, E3 ts4, E2 ts5], proc-jamfor:rakna [blad ts0], lärd proc-procentenheter
+efter: proc-procentenheter:rakna [blad ts2, E3 ts4]; proc-jamfor:rakna [ts0, E1 ts1, E2 ts5]; proc-jamforandelar:rakna [E6 ts3]; lärd alla tre. JS-fel: inga.

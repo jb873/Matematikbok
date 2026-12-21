@@ -646,6 +646,29 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   **Godkänt 2026-12-13 (Joachim i nattens order: "jag godkänner allt"):** `elevtext-grind.js --uppdatera`, granskningslistan
   omskriven.
 
+## Svar på frågorna efter d8e995d (order Joachim 2026-12-21)
+
+- [x] **Byggt:** (svar 3) metodträningens loggade poster på `proc-procentenheter:rakna` med lövet E1 eller E2 flyttas
+  till `proc-jamfor:rakna` och med E6 till `proc-jamforandelar:rakna` (`js/mastery-k4.js`, `flyttaProcentenheter`, vid
+  varje laddning; tidsordningen och nivån följer med, lärd-flaggan följer med; bladens, testens, E3–E5:s och poster utan
+  löv ligger kvar). (svar 4) Lövet heter "Procentenheter" (`js/data/k4-taxonomi.js`). (svar 5) `blad-k4-d1-procentenheter.js`
+  bantad till radtyperna (`BLAD_K4_D1_PROCENTENHETER.TYPER`, 625 → 67 rader); inga sidor läser bladen (Terminsprovet,
+  `ak8/terminsprov` och `js/data/repprov/*`, har egna data). Uppgiftssidans MOMENTEN och `K4Avsnitt` har inte längre det
+  gamla momentet; en gammal stödadress (`?stod=byta-form&moment=procentenheter`) leder till stödet i momentet
+  Procentenheter. Svar 1, 2 och 6: ingen ändring. KONVENTIONER (EFTER d8e995d).
+- [x] **Röktest** (1366×768, en sida i taget; `verktyg/grindlogg/pek2-rok-d8e995d.txt`): 18 blad, tre tester och E1–E6
+  gröna (som i d8e995d); gamla adresser, stödadressen med och utan `?ar=8&retur=`, testet och spärren (de gamla nycklarna
+  öppnar Blad 3 i sitt moment) rätt; flytten i webbläsaren: E1 och E2 till Jämför med procent, E6 till Jämföra andelar,
+  bladposten och E3 kvar, inga JS-fel. Första körningen avbröts av minnesregeln (1,37 GB ledigt kl. 20:25 under drill E3,
+  minnet togs av en annan sessions körning; `pek2-rok-d8e995d-avbruten.txt`) och kördes om när minnet räckte, samordnat
+  med kemi- och poddsessionen.
+- [x] **Grindar** en i taget med minnesregeln (`verktyg/grindlogg/pek2-*-d8e995d.txt`): gröna versionsmärkningen,
+  elevtext (0 nya; samma 51 borttagna i låset som förut), momentsida (25 sidor, 0 brott) och uppgift (491 sidor, 5787
+  uppgifter; de 12 gamla adresserna `?moment=procentenheter&blad=1A…6B` leder nu vidare och mäts inte, förut 503).
+- [ ] **Det gamla namnet på två ställen till, fråga:** "Procentenheter och jämförelser" står kvar som titel på åttans kort
+  för moment 5 (`ak8/k3/index.html`) och som momentnamn i Terminsprovets bok 6 (`js/data/repprov/ak8-tp-proc-6.js`). Bara
+  lövet har bytt namn. Ska de också heta Procentenheter?
+
 ## Procentenheter i k1-formatet (order Joachim 2026-12-21)
 
 - [x] **Byggt:** `ak7/k4/procentenheter` med tre moment som k1 d6: Jämför med procent (`proc-jamfor:rakna`, nytt löv),
@@ -672,22 +695,25 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
 - [ ] **ekv-rattare-fuzz röd med 1 brott, också före ordern:** "sjuans tre blad renderas som i e6a9554, utom K-F:s
   gruppomslag — skiljer: steg1, steg2, steg3". Samma på en ren utcheckning av d8c2a09
   (`verktyg/grindlogg/pek1-ekv-rattare-fuzz-HEAD-d8c2a09.txt`). Ekvationssidorna rörs inte av ordern.
-- [ ] **Gamla adresser, fråga:** ett gammalt blad leder dit det mesta av dess innehåll står nu: 1 och 2 → Jämför med
-  procent Blad 1, 3 och 5 → Procentenheter Blad 2, 4 → Procentenheter Blad 3, 6 → Jämföra andelar Blad 3. Stämmer det?
-- [ ] **Spärren, fråga:** den gamla nyckeln för Blad 3 öppnar Jämför med procent Blad 3, den för Blad 4 Procentenheter
-  Blad 3 och den för Blad 6 Jämföra andelar Blad 3 (bara tillägg; Blad 1–2 är alltid öppna). Stämmer det?
-- [ ] **Evidensen, fråga:** E1–E2 loggar nu på `proc-jamfor:rakna` och E6 på `proc-jamforandelar:rakna`, liksom bladen och
+- [x] ~~**Gamla adresser, fråga:** ett gammalt blad leder dit det mesta av dess innehåll står nu: 1 och 2 → Jämför med
+  procent Blad 1, 3 och 5 → Procentenheter Blad 2, 4 → Procentenheter Blad 3, 6 → Jämföra andelar Blad 3. Stämmer det?~~ **Svar 2026-12-21 (Joachim): rätt som byggt.**
+- [x] ~~**Spärren, fråga:** den gamla nyckeln för Blad 3 öppnar Jämför med procent Blad 3, den för Blad 4 Procentenheter
+  Blad 3 och den för Blad 6 Jämföra andelar Blad 3 (bara tillägg; Blad 1–2 är alltid öppna). Stämmer det?~~ **Svar 2026-12-21 (Joachim): rätt som byggt.**
+- [x] ~~**Evidensen, fråga:** E1–E2 loggar nu på `proc-jamfor:rakna` och E6 på `proc-jamforandelar:rakna`, liksom bladen och
   testen i sina moment. Det som redan är loggat på `proc-procentenheter:rakna` ligger kvar där (ingen flytt). Ska det
-  flyttas, som kompensationen i k1?
-- [ ] **Lövets namn, fråga:** `proc-procentenheter:rakna` heter fortfarande "Procentenheter och jämförelser" på kartan;
-  momentet heter Procentenheter. Byta namn?
-- [ ] **Brödsmulorna gäller fler sidor, att veta:** `K4Avsnitt.smulor` körs av alla sjuans avsnittssidor
+  flyttas, som kompensationen i k1?~~ **Rättat 2026-12-21 (Joachim, svar 3):** drillens
+  poster med lövet E1 eller E2 flyttas till `proc-jamfor:rakna` och med E6 till `proc-jamforandelar:rakna`; övriga ligger
+  kvar (`js/mastery-k4.js`, `flyttaProcentenheter`).
+- [x] ~~**Lövets namn, fråga:** `proc-procentenheter:rakna` heter fortfarande "Procentenheter och jämförelser" på kartan;
+  momentet heter Procentenheter. Byta namn?~~ **Rättat 2026-12-21 (Joachim, svar 4):** lövet heter Procentenheter.
+- [x] ~~**Brödsmulorna gäller fler sidor, att veta:** `K4Avsnitt.smulor` körs av alla sjuans avsnittssidor
   (`K4Avsnitt.montera`, t.ex. Förändring) och av den gemensamma uppgiftssidan, så också de visar åttans brödsmulor med
-  `?ar=8`. Utan `?ar=8` är de oförändrade.
+  `?ar=8`. Utan `?ar=8` är de oförändrade.~~ **Svar 2026-12-21 (Joachim): ingen ändring.**
 - [ ] **F-märket på båda korten, att veta:** Förändring (kort 5) och Procentenheter (kort 6) i `ak7-k4.html` har F. Inga
   andra kort har märke.
-- [ ] **Den gamla bladfilen:** `blad-k4-d1-procentenheter.js` laddas fortfarande för radtyperna (TYPER); dess sex blad och
-  test används inte längre av någon sida. Får den bantas till radtyperna?
+- [x] ~~**Den gamla bladfilen:** `blad-k4-d1-procentenheter.js` laddas fortfarande för radtyperna (TYPER); dess sex blad och
+  test används inte längre av någon sida. Får den bantas till radtyperna?~~ **Rättat 2026-12-21 (Joachim, svar 5):** filen bär
+  bara radtyperna. Ingen sida läste bladen (Terminsprovet har egna data, `js/data/repprov/ak8-tp-proc-6.js`).
 
 ## Grå löv och grenens märke (order Joachim 2026-12-21)
 

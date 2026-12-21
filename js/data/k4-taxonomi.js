@@ -15,7 +15,8 @@
                                  procent-ak8-plan-v2, Joachim 2026-12-19)
       och fyra lövnoder för åk 8 (Joachim 2026-12-14, Terminsprov åk 8 Procent, analysens beslut 5), efter planens
       moment 5–8 (doc/innehall/plugg-slutprov-ak8-procent-analys.md), åk 8 och kärna:
-        proc-procentenheter:rakna    Procentenheter och jämförelser           (moment 5, Terminsprovets bok 6)
+        proc-procentenheter:rakna    Procentenheter                           (moment 5, Terminsprovets bok 6; hette
+                                     "Procentenheter och jämförelser" till 2026-12-21, Joachim, svar 4 efter d8e995d)
                                      också sjuans avsnitt 6 Procentenheter, F i åk 7 (ak7: fordjupning; Joachim 2026-12-18)
         proc-jamfor:rakna            Jämför med procent                       (sjuans avsnitt 6 moment 1, F i åk 7, kärna i åk 8;
                                      order Joachim 2026-12-21, Procentenheter i k1-formatet)
@@ -90,7 +91,7 @@ window.K4_TAXONOMI = {
 
     /* ── Åk 8 (Joachim 2026-12-14, Terminsprov åk 8 Procent, beslut 5): planens moment 5–8 ── */
     {
-      "id": "proc-procentenheter:rakna", "namn": "Procentenheter och jämförelser", "parent": "proc", "niva": "lovnod",
+      "id": "proc-procentenheter:rakna", "namn": "Procentenheter", "parent": "proc", "niva": "lovnod",
       "arskursRelevans": { "ak7": "fordjupning", "ak8": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
       "begrepp": "Skillnaden mellan två procentsatser i procentenheter och i procent, och hur många procent mer eller mindre ett värde är än ett annat.",
       "visning": null

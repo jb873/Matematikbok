@@ -74,7 +74,7 @@ body.nf-stod .ovn-intro{ font-size:21px; line-height:1.8; color:var(--ink); }
 <!-- MASTERY: kapitel 4:s store (js/mastery-k4.js) — bladen loggar dit (loggStore k4). -->
 <script src="../../../js/mastery-karna.js?v=9bb61aab"></script>
 <script src="../../../js/mastery.js?v=cbd38426"></script>
-<script src="../../../js/mastery-k4.js?v=d0311038"></script>
+<script src="../../../js/mastery-k4.js?v=0771f4a4"></script>
 <!-- MOTOR: bladkärnan och dess UI, figurerna och momentets blad -->
 <script src="../../../js/motor/alg-brak.js?v=fb0a9f76"></script>
 <script src="../../../js/motor/blad/ak8-blad-ui.js?v=25be6b72"></script>
@@ -91,11 +91,11 @@ body.nf-stod .ovn-intro{ font-size:21px; line-height:1.8; color:var(--ink); }
 <script src="../../../js/motor/blad/blad-k4-d1-delen-mr.js?v=ae8f0102"></script>   <!-- samma F-moment i avsnittet Delen -->
 <script src="../../../js/motor/blad/blad-k4-d1-hela-mr.js?v=0fa496d0"></script>   <!-- samma F-moment i avsnittet Det hela -->
 <script src="../../../js/motor/blad/blad-k4-d1-forandring.js?v=59a0ca57"></script>   <!-- avsnitt 5 Förändring (F i åk 7, åttans moment 4) -->
-<script src="../../../js/motor/blad/blad-k4-d1-procentenheter.js?v=d79c153c"></script>   <!-- avsnitt 6 Procentenheter (F i åk 7, åttans moment 5) -->
-<script src="../../../js/motor/blad/blad-k4-procentenheter-moment.js?v=f6e78322"></script>   <!-- avsnitt 6 i k1-formatet: tre moment, Blad 1–3, tre Test 1 (2026-12-21) -->
+<script src="../../../js/motor/blad/blad-k4-d1-procentenheter.js?v=3bc68f8b"></script>   <!-- radtyperna för avsnitt 6 Procentenheter (bladen står i momentfilen) -->
+<script src="../../../js/motor/blad/blad-k4-procentenheter-moment.js?v=57682a01"></script>   <!-- avsnitt 6 i k1-formatet: tre moment, Blad 1–3, tre Test 1 (2026-12-21) -->
 <script src="../../../js/motor/blad/blad-k4-stod.js?v=69e76c4d"></script>
 <script src="../../../js/motor/blad/nivarad.js?v=c84c8bdb"></script>
-<script src="../../../js/motor/blad/k4-avsnitt.js?v=9e0f1e0d"></script>
+<script src="../../../js/motor/blad/k4-avsnitt.js?v=42491a08"></script>
 <script src="../../../js/data/forelasningar.js?v=921d627b"></script>
 <script src="../../../js/motor/arbetsyta/arbetsyta.js?v=73c56b41"></script>
 
@@ -108,13 +108,16 @@ body.nf-stod .ovn-intro{ font-size:21px; line-height:1.8; color:var(--ink); }
   var q = AY.retur();
   /* PROCENTENHETER I K1-FORMATET (Joachim 2026-12-21): en gammal adress till ett blad, ?moment=procentenheter&blad=<n><v>,
      leder till momentet och bladet där innehållet står nu (BLAD_K4_PE.gammalAdress), med varianten, ?ar= och ?retur=.
-     Stöddokumentet och testen (?stod=, ?test=) som förut. */
-  if(q.get('moment') === 'procentenheter' && !q.get('test') && !q.get('stod') && window.BLAD_K4_PE){
-    var ga = window.BLAD_K4_PE.gammalAdress(q.get('blad')), nq = new URLSearchParams(location.search);
-    nq.set('moment', ga.moment); nq.set('blad', ga.blad);
+     Ett gammalt stöddokument (?stod=…&moment=procentenheter) leder till samma stöd med momentet Procentenheter
+     (pe-procentenheter); de gamla bladen finns inte längre (blad-k4-d1-procentenheter.js bär bara radtyperna, 2026-12-21).
+     Testen (?test=) som förut. */
+  if(q.get('moment') === 'procentenheter' && !q.get('test') && window.BLAD_K4_PE){
+    var nq = new URLSearchParams(location.search);
+    if(q.get('stod')) nq.set('moment', window.BLAD_K4_PE.ID.procentenheter);
+    else { var ga = window.BLAD_K4_PE.gammalAdress(q.get('blad')); nq.set('moment', ga.moment); nq.set('blad', ga.blad); }
     location.replace('?' + nq.toString()); return;
   }
-  var MOMENTEN = { byta: window.BLAD_K4_D1_PROCENT, andelen: window.BLAD_K4_D1_ANDELEN, delen: window.BLAD_K4_D1_DELEN, hela: window.BLAD_K4_D1_HELA, andelen_mr: window.BLAD_K4_D1_ANDELEN_MR, delen_mr: window.BLAD_K4_D1_DELEN_MR, hela_mr: window.BLAD_K4_D1_HELA_MR, forandring: window.BLAD_K4_D1_FORANDRING, procentenheter: window.BLAD_K4_D1_PROCENTENHETER,
+  var MOMENTEN = { byta: window.BLAD_K4_D1_PROCENT, andelen: window.BLAD_K4_D1_ANDELEN, delen: window.BLAD_K4_D1_DELEN, hela: window.BLAD_K4_D1_HELA, andelen_mr: window.BLAD_K4_D1_ANDELEN_MR, delen_mr: window.BLAD_K4_D1_DELEN_MR, hela_mr: window.BLAD_K4_D1_HELA_MR, forandring: window.BLAD_K4_D1_FORANDRING,
                    'pe-jamfor': window.BLAD_K4_PE_JAMFOR, 'pe-procentenheter': window.BLAD_K4_PE_PROCENTENHETER, 'pe-jamforandelar': window.BLAD_K4_PE_JAMFORANDELAR };
   var momentId = MOMENTEN[q.get('moment')] ? q.get('moment') : 'byta', DATA = MOMENTEN[momentId];
   /* AVSNITTEN (Joachims beslut 2026-12-01): sidan är uppgiftssidan för avsnitt 1–4 (Grunder, Andelen, Delen, Det hela;

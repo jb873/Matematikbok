@@ -7,8 +7,8 @@
    Blad 1 Metod (A och B), Blad 2 Lästal, Blad 3 Svårare. Stöd: Byta form står först på momentsidan, aldrig låst.
    GENERERAD ur doc/innehall/ak8-procent-moment5-procentenheter-k1.md (procentchatten, kontrollräknad av ramverkschatten
    2026-12-21), ordagrant: uppgifterna, facit och svarsraderna. Ändra innehållsfilen och generera om, ändra inte bladen
-   här för hand. De flyttade uppgifterna är desamma som i dagens blad 1–6 och Test 1 (blad-k4-d1-procentenheter.js, som
-   står kvar för svarsradernas byggare TYPER); hakparenteserna (förlagan) står bara i kommentarerna.
+   här för hand. De flyttade uppgifterna är desamma som i de gamla bladen 1–6 och Test 1 (blad-k4-d1-procentenheter.js
+   bär sedan 2026-12-21 bara svarsradernas byggare, TYPER); hakparenteserna (förlagan) står bara i kommentarerna.
    SVARSRADERNA är bladens i moment 5 (besluten 2026-12-18 och 2026-12-19), inga nya radtyper: "Skillnaden = ▢ − ▢ = ▢" och
    "Förändringen = ▢ − ▢ = ▢ procentenheter" med uppgiftens två tal, det större först (kombo.exakt), Andelens rad (andelen
    räknad på det man jämför med), Delens stegrad, baklänges, välj ord, flerval och sant/falskt. En etikett ovanför en

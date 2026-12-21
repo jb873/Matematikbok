@@ -322,6 +322,12 @@ SPÄRRENS GAMLA NYCKEL översätts när momentfilen laddas, bara tillägg: k4d1_
 med procent Blad 3, niva4 Procentenheter Blad 3 och niva6 Jämföra andelar Blad 3. ÅTTANS ELEV (?ar=8): sjuans
 avsnittssidor och den gemensamma uppgiftssidan visar åttans brödsmulor (Årskurs 8 › Kapitel 3, märket Åk 8;
 K4Avsnitt.smulor). Kapitelsidan ak7-k4.html visar F på korten Förändring och Procentenheter (kapitel-lista.js, hz).
+EFTER d8e995d (Joachim 2026-12-21, svar 1–6): gamla adresser och spärren som byggt. Lövet proc-procentenheter:rakna
+heter Procentenheter. blad-k4-d1-procentenheter.js bär bara radtyperna (TYPER); de gamla bladen och MOMENT är borta
+(ingen sida läste dem; Terminsprovet har egna data), och ett gammalt stöddokument (?stod=…&moment=procentenheter) leder
+till samma stöd med momentet pe-procentenheter. EVIDENSEN: drillens poster på proc-procentenheter:rakna som bär lövet
+E1 eller E2 (fältet lov, nf-k4d1-E1/-E2) flyttas till proc-jamfor:rakna och de med E6 till proc-jamforandelar:rakna,
+med tidsstämplarna; övriga poster ligger kvar (js/mastery-k4.js, flyttaProcentenheter, vid varje laddning, idempotent).
 
 UPPGIFTER (blad)
 - Blad = nivå + ev. variant: "Blad 1A", "Blad 1B", "Blad 2" — utan mellanslag;

@@ -15,8 +15,8 @@
    länkar hit (ak8/k3/index.html, ?retur=), ingen kopia. Bladen ur blad-k4-d1-forandring.js, testet forandring1,
    metodträningens gren Förändring (F1–F6). Kapitelsidan ak7-k4.html visar kortet när det har sin fil.
    AVSNITT 6 PROCENTENHETER (order Joachim 2026-12-18, "Procent moment 5 Procentenheter och jämförelser"): som avsnitt 5 —
-   F i åk 7, kärna i åk 8 (åttans moment 5 länkar hit). Bladen ur blad-k4-d1-procentenheter.js, testet procentenheter1,
-   metodträningens gren Procentenheter (E1–E6).
+   F i åk 7, kärna i åk 8 (åttans moment 5 länkar hit). Sedan 2026-12-21 i k1-formatet: tre moment, sidan ritar dem
+   själv (blad-k4-procentenheter-moment.js); här står bara avsnittets id för Tillbaka och brödsmulan, ingen data.
    ELEVENS ÅRSKURS FRÅN INGÅNGEN (Joachim 2026-12-19, horisont-märket alternativ B): sidan läser ?ar= (Momentsida.elevensAr,
    utan parametern 7). Avsnitten 5 och 6 bär sitt löv (nod); märket följer lövets arskursRelevans i elevens år: F i åk 7,
    "8" (kärna) när åk 8 öppnar sidan med ?ar=8 (ak8/k3/index.html). Avsnitt utan nod märks som förut (ar 7 + roll).
@@ -40,7 +40,7 @@ var AVSNITT = {
   forandring: { titel: { titel: 'Förändring' }.titel, mappnamn: 'forandring', moment: 'forandring', momentTitel: { titel: 'Förändring' }.titel,
                data: 'BLAD_K4_D1_FORANDRING', gren: 'nf-k4d1-forandring', test: 'forandring1', roll: 'fordjupning', nod: 'proc-forandring:rakna' },
   procentenheter: { titel: { titel: 'Procentenheter' }.titel, mappnamn: 'procentenheter', moment: 'procentenheter', momentTitel: { titel: 'Procentenheter' }.titel,
-               data: 'BLAD_K4_D1_PROCENTENHETER', gren: 'nf-k4d1-procentenheter', test: 'procentenheter1', roll: 'fordjupning',
+               gren: 'nf-k4d1-procentenheter', test: 'procentenheter1', roll: 'fordjupning',
                nod: 'proc-procentenheter:rakna',
                // K1-FORMATET (Joachim 2026-12-21): sidan ritar sina tre moment själv (ak7/k4/procentenheter/index.html,
                // blad-k4-procentenheter-moment.js); här står momentens och testens id för uppgiftssidans Tillbaka.
