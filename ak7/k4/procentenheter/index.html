@@ -4,11 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Matematik · Procent · Procentenheter</title>
-<!-- MOMENTSIDAN för kapitel 4 Procent, avsnitt 6 Procentenheter (åk 7; order Joachim 2026-12-18, "Procent moment 5
-     Procentenheter och jämförelser") — F i åk 7 och kärna i åk 8: åttans moment 5 (ak8/k3/index.html) länkar hit med
-     ?retur=, ingen kopia. Samma form som avsnitt 5 Förändring: momentet, bladen 1–6 A och B
-     (js/motor/blad/blad-k4-d1-procentenheter.js), testet "Procentenheter, Test 1", metodträningens gren Procentenheter
-     (E1–E6) och stöddokumentet ur js/motor/blad/k4-avsnitt.js. Skalet: js/motor/arbetsyta/momentsida.js. -->
+<!-- MOMENTSIDAN för kapitel 4 Procent, avsnitt 6 Procentenheter (åk 7) i K1-FORMATET (order Joachim 2026-12-21, "Bygg om
+     Procentenheter i k1-formatet"; skissen procentenheter-k1-skiss.png): F i åk 7 och kärna i åk 8 — åttans moment 5
+     (ak8/k3/index.html) länkar hit med ?ar=8 och ?retur=, ingen kopia. Som k1 d6: tre moment i vänsterspalten, Jämför
+     med procent, Procentenheter och Jämföra andelar, ett löv per moment och märket framför (Momentsida.horisont). I
+     varje moment: Stöd: Byta form först (aldrig låst), Blad 1 Metod (A och B), Blad 2 Lästal, Blad 3 Svårare med
+     spärren per moment (NivaRad), "<Momentet>, Test 1" och metodträningens gren för momentet (E1–E2, E3–E5, E6).
+     Momenten, bladen och testen: js/motor/blad/blad-k4-procentenheter-moment.js; metodträningen: blad-k4-d1-metod.js.
+     Uppgiftssidan: den gemensamma ak7/k4/d1-procent/uppgift.html med momentens id (pe-jamfor, pe-procentenheter,
+     pe-jamforandelar). Skalet: js/motor/arbetsyta/momentsida.js. -->
 <link rel="stylesheet" href="../../../fonts/fonts.css?v=d5d13317">
 <link rel="stylesheet" href="../../../js/motor/blad/ak7-delkapitel-kanon.css?v=3ed76829">
 <link rel="stylesheet" href="../../../js/motor/navram/navram.css?v=6ee6b4b0">
@@ -70,25 +74,101 @@
   <span>Procent</span>
 </footer>
 
-<script src="../../../js/data/k4-taxonomi.js?v=6dc6ce17"></script>
+<script src="../../../js/data/k4-taxonomi.js?v=2744cb37"></script>
 <script src="../../../js/motor/figur/svg-andel.js?v=b977c98a"></script>
 <script src="../../../js/motor/figur/svg-tallinje.js?v=6e262404"></script>
 <script src="../../../js/motor/blad/blad-k4-d1-procent.js?v=445668c8"></script>
-<script src="../../../js/motor/blad/blad-k4-d1-test.js?v=f1fd2b0d"></script>
+<script src="../../../js/motor/blad/blad-k4-d1-test.js?v=a527dd5e"></script>
 <script src="../../../js/motor/blad/blad-k4-d1-andelen.js?v=28882e3a"></script>
 <script src="../../../js/motor/blad/blad-k4-d1-delen.js?v=8aaac703"></script>
 <script src="../../../js/motor/blad/blad-k4-d1-hela.js?v=e662376b"></script>
 <script src="../../../js/motor/blad/blad-k4-d1-procentenheter.js?v=d79c153c"></script>
-<script src="../../../js/motor/blad/blad-k4-d1-metod.js?v=7e759776"></script>
+<script src="../../../js/motor/blad/blad-k4-procentenheter-moment.js?v=f6e78322"></script>
+<script src="../../../js/motor/blad/blad-k4-d1-metod.js?v=958de33e"></script>
 <script src="../../../js/motor/blad/nivarad.js?v=c84c8bdb"></script>
 <script src="../../../js/motor/navram/navram.js?v=35d66bdb"></script>
 <script src="../../../js/motor/arbetsyta/arbetsyta.js?v=73c56b41"></script>
 <script src="../../../js/motor/arbetsyta/momentsida.js?v=15874115"></script>
-<script src="../../../js/motor/blad/k4-avsnitt.js?v=fd0996ae"></script>
+<script src="../../../js/motor/blad/k4-avsnitt.js?v=9e0f1e0d"></script>
 <script>
-/* AVSNITT 6 PROCENTENHETER (Joachim 2026-12-18): momentet (F i åk 7), bladen, testet, metodträningens gren och
-   stöddokumentet ur js/motor/blad/k4-avsnitt.js. Tillbaka: ?retur= (från åk 8), annars kapitel 4. */
-K4Avsnitt.montera('procentenheter');
+/* MOMENTSIDAN I K1-FORMATET (Joachim 2026-12-21): skalet (momentsida.js) bär märket, de fällbara sektionerna och ramen;
+   här står avsnittets innehåll — momenten och bladen, som k1 d6. Tillbaka: Arbetsyta.retur (?retur=, annars kapitel 4).
+   Från åk 8 (?ar=8): åttans brödsmulor (K4Avsnitt.smulor). */
+(function(){
+'use strict';
+var M = window.Momentsida, el = M.el, AV = window.K4Avsnitt, PE = window.BLAD_K4_PE;
+var TAX = (window.K4_TAXONOMI && window.K4_TAXONOMI.noder) || [];
+var ELEVENS_AR = M.elevensAr(7);   // elevens årskurs från ingången (?ar=8 från åk 8), annars 7
+if(window.Arbetsyta) window.Arbetsyta.retur();
+if(AV && AV.smulor) AV.smulor('../../../');
+var UPPGIFT = '../d1-procent/uppgift.html';
+var STOD = { nr: { etikett: 'Stöd:' }.etikett, namn: { etikett: 'Byta form' }.etikett };
+
+/* METODTRÄNING: grenen Procentenheter ur trädet (blad-k4-d1-metod.js), med momentets löv (E1–E2, E3–E5, E6) och
+   momentets namn — samma löv, bank-id och prefKey som förut, så färgen och inställningen följer med. */
+var HELA = window.BLAD_K4_D1_METOD ? window.BLAD_K4_D1_METOD.trad() : null;
+function metodFor(m){
+  if(!HELA) return null;
+  var kat = HELA.kategorier.filter(function(k){ return k.id === 'nf-k4d1-procentenheter'; })[0]; if(!kat) return null;
+  var ids = m.metodLov.map(function(e){ return 'nf-k4d1-' + e; });
+  var gren = {}; Object.keys(kat).forEach(function(k){ gren[k] = kat[k]; });
+  gren.namn = m.titel; gren.lov = kat.lov.filter(function(l){ return ids.indexOf(l.id) >= 0; });
+  var T = {}; Object.keys(HELA).forEach(function(k){ T[k] = HELA[k]; });
+  T.kategorier = [gren]; T.utfalld = [HELA.rot.id, kat.id];
+  return T;
+}
+
+/* ── MOMENTEN: Jämför med procent, Procentenheter och Jämföra andelar, Blad 1–3 i A och B
+   (doc/innehall/ak8-procent-moment5-procentenheter-k1.md). ── */
+var MOMENT = (PE ? PE.momenten() : []).map(function(D){
+  var MO = D.MOMENT;
+  return { id: MO.nivaId, titel: MO.titel, ar: 7, roll: MO.roll, nod: MO.nod, bladen: MO.blad,
+           niva: { prefix: MO.nivaPrefix, id: MO.nivaId }, metodLov: D.metodLov };
+});
+
+var scen = document.getElementById('scen-moment');
+function lank(q){ return UPPGIFT + '?' + q; }
+
+function visaMoment(m){
+  scen.innerHTML = '';
+  // Uppgifter ÖPPEN, Föreläsningar "Kommer senare", Metodträning ihopfälld.
+  var S1 = M.sektion(scen, 'Uppgifter');
+  M.sektionKommer(scen, 'Föreläsningar');
+  var S3 = M.metodtraning(scen, metodFor(m));
+  var l1 = el('div', 'nf-lista');
+  // STÖDDOKUMENTET "Byta form" först, aldrig låst (Joachim 2026-12-21, svar 1).
+  var stod = el('a', 'nf-blad nf-stod-lank');
+  stod.href = lank('stod=byta-form&moment=' + m.id);
+  stod.appendChild(el('span', 'nf-nr', STOD.nr)); stod.appendChild(el('span', null, STOD.namn));
+  l1.appendChild(stod);
+  // UPPGIFTER — ett blad per rad; Blad A/B väljs med växeln på uppgiftssidan. SPÄRREN (NivaRad, §3) per moment — ett
+  // blad som inte är nått står med 🔒, utan länk.
+  m.bladen.forEach(function(b){
+    var oppet = !window.NivaRad || !m.niva || window.NivaRad.nadd(m.niva.prefix, m.niva.id, b.nr);
+    var a = el(oppet ? 'a' : 'span', 'nf-blad' + (oppet ? '' : ' is-locked'));
+    if(oppet) a.href = lank('moment=' + m.id + '&blad=' + b.nr + 'A');
+    else a.setAttribute('aria-disabled', 'true');
+    a.appendChild(el('span', 'nf-nr', 'Blad ' + b.nr)); a.appendChild(el('span', null, b.titel + (oppet ? '' : ' 🔒')));
+    l1.appendChild(a);
+  });
+  S1.body.appendChild(l1);
+  S1.satt(true); if(S3) S3.satt(false);
+}
+
+var moment = MOMENT.map(function(m){
+  return { titel: M.horisont(m, TAX, ELEVENS_AR) + m.titel, id: m.id, kommer: false, valj: function(){ visaMoment(m); } };
+});
+
+// TEST: "<Momentet>, Test 1" för alla tre momenten (blad-k4-procentenheter-moment.js), på uppgiftssidan (?test=<id>).
+var TESTER = PE ? PE.TESTER.map(function(t){ return { id: t.id, titel: t.titel }; }) : [];
+
+M.montera({
+  vard: document.getElementById('navram'), rubrik: 'Procentenheter', moment: moment, tester: TESTER,
+  testAdress: UPPGIFT + '?test=',
+  mina: [ { titel: 'Kunskapsläge', sub: '', vy: 'mv-kunskapslage' },
+          { titel: 'Självskattning', sub: '', vy: 'mv-sjalvskattning' } ]
+});
+})();
 </script>
 <script src="../../../js/elevfeedback.js?v=6ddfcedb" defer></script>
 </body>

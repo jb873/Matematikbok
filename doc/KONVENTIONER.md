@@ -306,6 +306,22 @@ visar R. Ett moment med flera blad följer gruppregeln ovan (Momentsida.horisont
 länkens sida). Skalet (momentsida.js) lägger till dem på sidans a.nf-blad när de ritas och i metodträdets drillänkar;
 sidorna bygger länkarna som förut. Tillbaka leder därför till sidan eleven kom från, med samma årskurs. Uppgiftssidan behåller
 ?ar= i adressen när eleven växlar mellan A och B (Arbetsyta.vaxel, 2026-12-20).
+PROCENTENHETER I K1-FORMATET (Joachim 2026-12-21): sjuans avsnitt Procentenheter (ak7/k4/procentenheter) har tre
+moment som k1 d6: Jämför med procent (proc-jamfor:rakna), Procentenheter (proc-procentenheter:rakna) och Jämföra
+andelar (proc-jamforandelar:rakna), F i åk 7 och kärna i åk 8 (märket med Momentsida.horisont). I varje moment står
+Stöd: Byta form först, aldrig låst, och sedan Blad 1 Metod (A och B), Blad 2 Lästal och Blad 3 Svårare, med
+NivaRad-spärren per moment (nyckeln k4d1_naddNiva<n>_pe-<moment>). Varje moment har ett test ("<Moment>, Test 1")
+och sin gren i metodträningen (E1–E2, E3–E5, E6; varje E-uppgift loggar på sitt moments löv). Innehållet:
+doc/innehall/ak8-procent-moment5-procentenheter-k1.md (den gamla innehållsfilen står kvar). Data: en momentfil,
+js/motor/blad/blad-k4-procentenheter-moment.js (BLAD_K4_PE), med radtyperna ur blad-k4-d1-procentenheter.js (TYPER).
+Uppgiftssidan är den gemensamma (ak7/k4/d1-procent/uppgift.html) med moment-id pe-jamfor, pe-procentenheter och
+pe-jamforandelar. GAMLA ADRESSER: ?moment=procentenheter&blad=<n><v> leder till momentet och bladet där det mesta av
+det gamla bladets innehåll står nu (1–2 → Jämför med procent Blad 1, 3 och 5 → Procentenheter Blad 2, 4 →
+Procentenheter Blad 3, 6 → Jämföra andelar Blad 3), med samma variant och övriga parametrar (?ar=, ?retur=).
+SPÄRRENS GAMLA NYCKEL översätts när momentfilen laddas, bara tillägg: k4d1_naddNiva3_procentenheter öppnar Jämför
+med procent Blad 3, niva4 Procentenheter Blad 3 och niva6 Jämföra andelar Blad 3. ÅTTANS ELEV (?ar=8): sjuans
+avsnittssidor och den gemensamma uppgiftssidan visar åttans brödsmulor (Årskurs 8 › Kapitel 3, märket Åk 8;
+K4Avsnitt.smulor). Kapitelsidan ak7-k4.html visar F på korten Förändring och Procentenheter (kapitel-lista.js, hz).
 
 UPPGIFTER (blad)
 - Blad = nivå + ev. variant: "Blad 1A", "Blad 1B", "Blad 2" — utan mellanslag;

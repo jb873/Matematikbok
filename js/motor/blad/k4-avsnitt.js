@@ -41,7 +41,10 @@ var AVSNITT = {
                data: 'BLAD_K4_D1_FORANDRING', gren: 'nf-k4d1-forandring', test: 'forandring1', roll: 'fordjupning', nod: 'proc-forandring:rakna' },
   procentenheter: { titel: { titel: 'Procentenheter' }.titel, mappnamn: 'procentenheter', moment: 'procentenheter', momentTitel: { titel: 'Procentenheter' }.titel,
                data: 'BLAD_K4_D1_PROCENTENHETER', gren: 'nf-k4d1-procentenheter', test: 'procentenheter1', roll: 'fordjupning',
-               nod: 'proc-procentenheter:rakna' }
+               nod: 'proc-procentenheter:rakna',
+               // K1-FORMATET (Joachim 2026-12-21): sidan ritar sina tre moment själv (ak7/k4/procentenheter/index.html,
+               // blad-k4-procentenheter-moment.js); här står momentens och testens id för uppgiftssidans Tillbaka.
+               momenten: ['pe-jamfor', 'pe-procentenheter', 'pe-jamforandelar'], tester: ['jamfor1', 'procentenheter1', 'jamforandelar1'] }
 };
 var STOD_TEXT = { nr: { etikett: 'Stöd:' }, namn: { etikett: 'Byta form' } };
 
@@ -51,7 +54,8 @@ function avsnittAv(o){
   var id = null;
   Object.keys(AVSNITT).forEach(function(k){
     var a = AVSNITT[k];
-    if((o.moment && (a.moment === o.moment || (a.fMoment && a.fMoment.moment === o.moment))) || (o.test && a.test === o.test)) id = k;
+    if((o.moment && (a.moment === o.moment || (a.fMoment && a.fMoment.moment === o.moment) || (a.momenten && a.momenten.indexOf(o.moment) >= 0)))
+       || (o.test && (a.test === o.test || (a.tester && a.tester.indexOf(o.test) >= 0)))) id = k;
   });
   if(!id && o.lov){ var f = { B: 'grunder', A: 'andelen', D: 'delen', H: 'hela', F: 'forandring', E: 'procentenheter' }[String(o.lov).charAt(0)]; if(f) id = f; }
   return id ? AVSNITT[id] : null;
@@ -59,11 +63,28 @@ function avsnittAv(o){
 // Adressen till avsnittets momentsida, relativt en sida i ak7/k4/<mapp>/ (prefix = '../') eller roten ('ak7/k4/').
 function adress(a, prefix){ return (prefix == null ? '../' : prefix) + a.mappnamn + '/index.html'; }
 
+/* BRÖDSMULORNA FRÅN ÅK 8 (KO "Åttans elev på sjuans F-sida", rättat i ombyggnaden av Procentenheter, Joachim
+   2026-12-21): en sida i ak7/k4 som åttan öppnar (?ar=8, åttans kapitel 3 länkar Förändring och Procentenheter hit) visar
+   åttans väg: Matematikbok › Årskurs 8 › Kapitel 3 › …, och "Åk 8" i märket, som åttans kapitelsida. rot: vägen till
+   roten ('../../../'). Utan ?ar=8 som förut. Ger true när åttans väg ritades. */
+var ATTA = { ar: { titel: 'Årskurs 8' }.titel, arHref: 'ak8/index.html', kap: { titel: 'Kapitel 3' }.titel, kapHref: 'ak8/k3/index.html', brand: { titel: 'Åk 8' }.titel };
+function arAtta(){ try { return new URLSearchParams(location.search).get('ar') === '8'; } catch(e){ return false; } }
+function smulor(rot){
+  if(!arAtta()) return false;
+  rot = rot == null ? '../../../' : rot;
+  var l = document.querySelectorAll('.nav-crumbs a');
+  if(l[1]){ l[1].href = rot + ATTA.arHref; l[1].textContent = ATTA.ar; }
+  if(l[2]){ l[2].href = rot + ATTA.kapHref; l[2].textContent = ATTA.kap; }
+  var b = document.querySelector('.nav-brand span:last-child'); if(b) b.textContent = ATTA.brand;
+  return true;
+}
+
 function montera(id){
   var A = AVSNITT[id], M = window.Momentsida, el = M.el;
   var TAX = (window.K4_TAXONOMI && window.K4_TAXONOMI.noder) || [];
   var DATA = window[A.data];
   if(window.Arbetsyta) window.Arbetsyta.retur();
+  smulor('../../../');
   /* METODTRÄNINGEN: avsnittets gren ur samma träd (blad-k4-d1-metod.js) — samma löv, bank-id och prefKey. */
   var hela = window.BLAD_K4_D1_METOD ? window.BLAD_K4_D1_METOD.trad() : null, METOD = null;
   if(hela){
@@ -116,5 +137,5 @@ function montera(id){
             { titel: 'Självskattning', sub: '', vy: 'mv-sjalvskattning' } ] });
 }
 
-window.K4Avsnitt = { AVSNITT: AVSNITT, avsnittAv: avsnittAv, adress: adress, montera: montera };
+window.K4Avsnitt = { AVSNITT: AVSNITT, avsnittAv: avsnittAv, adress: adress, montera: montera, smulor: smulor, ATTA: ATTA };
 })();

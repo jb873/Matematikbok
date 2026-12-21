@@ -36,7 +36,7 @@ const args = process.argv.slice(2), opt = n => { const i = args.indexOf(n); retu
 const N = parseInt(opt('--n') || '2000', 10), BARA = opt('--lov'), SABBA = opt('--sabba');
 global.window = global;
 ['motor/figur/svg-andel.js', 'motor/figur/svg-tallinje.js', 'motor/ovamer/nya-tal.js', 'motor/blad/blad-k4-d1-procent.js', 'motor/figur/svg-algebrafigur.js', 'motor/blad/blad-k4-d1-andelen.js', 'motor/blad/blad-k4-d1-delen.js',
- 'motor/blad/blad-k4-d1-hela.js', 'motor/blad/blad-k4-d1-forandring.js', 'motor/blad/blad-k4-d1-procentenheter.js', 'motor/blad/blad-k4-d1-metod.js', 'motor/blad/blad-k4-d1-test.js'].forEach(f => require(JS(f)));
+ 'motor/blad/blad-k4-d1-hela.js', 'motor/blad/blad-k4-d1-forandring.js', 'motor/blad/blad-k4-d1-procentenheter.js', 'motor/blad/blad-k4-procentenheter-moment.js', 'motor/blad/blad-k4-d1-metod.js', 'motor/blad/blad-k4-d1-test.js'].forEach(f => require(JS(f)));
 const NT = window.NyaTal, MET = window.BLAD_K4_D1_METOD;
 if(SABBA === 'regel') MET.REGEL.B4_TAL[20].push(5);          // 5/20 går att förkorta — TALREGEL ska fälla
 
@@ -823,9 +823,11 @@ function talIE(rader, ut){
     else if(r.typ === 'flerled' && r.vansterText === 'Andelen') ut.add('andel ' + String(r.led[0].svar).split('|').pop().replace('/', ' '));
   });
 }
-const BLADTAL_E = new Set(), PD = window.BLAD_K4_D1_PROCENTENHETER;
-if(PD) PD.idn().forEach(id => PD.blad(id).grupper.forEach(g => talIE(g.rader, BLADTAL_E)));
-if(window.BLAD_K4_D1_TEST && window.BLAD_K4_D1_TEST.test('procentenheter1')) window.BLAD_K4_D1_TEST.test('procentenheter1').grupper.forEach(g => talIE(g.rader, BLADTAL_E));
+/* PROCENTENHETER I K1-FORMATET (Joachim 2026-12-21): bladen och testen är de tre momentens (blad-k4-procentenheter-moment.js),
+   Blad 1–3 A och B och tre Test 1 — dagens alla uppgifter och de nya. */
+const BLADTAL_E = new Set(), PE = window.BLAD_K4_PE, TESTID_E = ['jamfor1', 'procentenheter1', 'jamforandelar1'];
+if(PE) PE.momenten().forEach(D => D.idn().forEach(id => D.blad(id).grupper.forEach(g => talIE(g.rader, BLADTAL_E))));
+if(window.BLAD_K4_D1_TEST) TESTID_E.forEach(id => { const T = window.BLAD_K4_D1_TEST.test(id); if(T) T.grupper.forEach(g => talIE(g.rader, BLADTAL_E)); });
 const E_FORL = [20, 25, 50], E_FORK = [200, 300, 400, 500, 600, 700, 800, 900, 1100, 1200], E_KOMB = [40, 60, 75, 80, 120, 125, 150, 160, 250];
 // Bråket i andra rutan efter det helas klass (räknat här): helt tal — ingen (valfri); förlänga, förkorta — hundradelarna;
 // förkorta och förlänga, förenkla — enklaste formen.
@@ -936,7 +938,9 @@ if(SABBA === 'regel') MET.REGEL.E1_ALDRIG.length = 0;                     // 25,
     let lyckat = true; const b = (ben, t) => { lyckat = false; brot(ben, lov, i, t + '  [' + gr.rubrik + ']'); };
     const res = provaE(lov, gr), nyck = (res.filter(r => r[0] === 'nyckel')[0] || [])[1];
     res.filter(r => r[0] !== 'nyckel').forEach(r => b(r[0], r[1]));
-    if(x.blad.grupper[0].logg !== 'proc-procentenheter:rakna' || x.blad.grupper[0].loggStore !== 'k4') b('FACIT', 'loggar inte till lövet Procentenheter och jämförelser i k4');
+    // Lövet för momentet (k1-formatet, Joachim 2026-12-21): E1–E2 Jämför med procent, E3–E5 Procentenheter, E6 Jämföra andelar.
+    const LOV_E = { E1: 'proc-jamfor:rakna', E2: 'proc-jamfor:rakna', E6: 'proc-jamforandelar:rakna' }[lov] || 'proc-procentenheter:rakna';
+    if(x.blad.grupper[0].logg !== LOV_E || x.blad.grupper[0].loggStore !== 'k4') b('FACIT', 'loggar inte till lövet ' + LOV_E + ' i k4');
     if(nycklar.has(nyck)) b('NY', 'uppgiften är bankens');
     if(senaste.indexOf(nyck) >= 0) b('NY', 'upprepning inom tio');
     senaste.push(nyck); if(senaste.length > 10) senaste.shift();
@@ -949,15 +953,18 @@ if(SABBA === 'regel') MET.REGEL.E1_ALDRIG.length = 0;                     // 25,
   });
   console.log((ok === N ? '✓ ' : '✗ ') + lov + ' — ' + ok + '/' + N + ' nya uppgifter håller (bank ' + n + ', ' + bank.mallar.length + ' mallar)');
 });
-// TESTET: Procentenheter, Test 1 mot sin klartext.
+// TESTEN: de tre momentens Test 1 mot klartexten (doc/innehall/ak8-procent-moment5-procentenheter-k1.md, "### Facit Test 1"
+// under "## <Momentet>, Test 1").
 if(!BARA && window.BLAD_K4_D1_TEST){
-  const FT = klartextFacitE(fs.readFileSync(path.join(ROOT, 'doc/innehall/ak8-procent-moment5-procentenheter-test1.md'), 'utf8').split(/^# Facit/m)[1] || ''), T = window.BLAD_K4_D1_TEST.test('procentenheter1');
-  if(!T) brot('BANKEN', 'procentenheter1', 0, 'testet byggs inte');
-  else {
-    T.grupper.forEach((gr, i) => { if(!FT[i]) brot('BANKEN', 'procentenheter1', i + 1, 'klartexten saknar facit'); else jamforE('procentenheter1', i, gr.rader, FT[i]); });
-    if(T.grupper.length !== FT.length) brot('BANKEN', 'procentenheter1', 0, T.grupper.length + ' uppgifter, klartexten ' + FT.length);
-    console.log('  · Procentenheter, Test 1 — ' + T.grupper.length + ' uppgifter prövade mot klartexten');
-  }
+  const K1 = fs.readFileSync(path.join(ROOT, 'doc/innehall/ak8-procent-moment5-procentenheter-k1.md'), 'utf8').replace(/\r/g, '');
+  [['jamfor1', 'Jämför med procent'], ['procentenheter1', 'Procentenheter'], ['jamforandelar1', 'Jämföra andelar']].forEach(([id, namn]) => {
+    const sek = (K1.split('\n## ' + namn + ', Test 1\n')[1] || '').split(/^## /m)[0];
+    const FT = klartextFacitE(sek.split(/^### Facit Test 1$/m)[1] || ''), T = window.BLAD_K4_D1_TEST.test(id);
+    if(!T) { brot('BANKEN', id, 0, 'testet byggs inte'); return; }
+    T.grupper.forEach((gr, i) => { if(!FT[i]) brot('BANKEN', id, i + 1, 'klartexten saknar facit'); else jamforE(id, i, gr.rader, FT[i]); });
+    if(T.grupper.length !== FT.length) brot('BANKEN', id, 0, T.grupper.length + ' uppgifter, klartexten ' + FT.length);
+    console.log('  · ' + T.titel + ' — ' + T.grupper.length + ' uppgifter prövade mot klartexten');
+  });
 }
 if(args.includes('--mallar')){ console.log('\n  MALLARNA (valda, tomma val = mallen gav inget nytt och nästa mall togs):'); RAPPORT.forEach(t => console.log('      ' + t)); }
 Object.keys(brott).forEach(ben => { console.log('\n  ✗ ' + ben + ' (' + brott[ben].length + ')'); brott[ben].slice(0, 4).forEach(t => console.log('      ' + t)); });

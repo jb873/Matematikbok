@@ -43,6 +43,14 @@ function noderFor(tax, id){
     .map(function(n){ return n.visning.titel || n.namn; });
 }
 
+/* HORISONT-MÄRKET PÅ KORTET (KO "Åttans elev på sjuans F-sida", rättat 2026-12-21): ett kort med hz ('F', 'FF', 'R'
+   eller årskursen) får momentsidornas märke framför titeln (klasserna i js/motor/arbetsyta/horisont.css, som sidan
+   laddar). Bara kort som bär fältet; utan det som förut. */
+function hzMarke(hz){
+  if(!hz) return '';
+  var k = { F: 'hz-f', FF: 'hz-ff', R: 'hz-r' }[hz] || 'hz-nu';
+  return '<span class="hz ' + k + '">' + String(hz).replace(/[^0-9FR]/g, '') + '</span>';
+}
 function kort(d, tax){
   var arFordjupning = d.typ === 'fordjupning' || /fördjupning/i.test(d.titel || '');
   // Kantfärgen säger vad kortet ÄR (prov, fördjupning, vanligt delkapitel) — inte vilken sida det
@@ -59,7 +67,7 @@ function kort(d, tax){
     + '<div class="card-body">'
       + '<div class="card-num">Del ' + d.nr + '</div>'
       + '<div class="card-main">'
-        + '<div class="card-title">' + (d.titel || '') + '</div>'
+        + '<div class="card-title">' + hzMarke(d.hz) + (d.titel || '') + '</div>'
         + '<div class="card-desc">' + (d.sub || d.desc || '') + '</div>'
         + rad
       + '</div>'

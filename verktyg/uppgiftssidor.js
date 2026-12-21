@@ -33,8 +33,9 @@ function sidor(){
       const fil = path.resolve(path.dirname(path.join(ROOT, sida)), /src="([^"?]+)/.exec(t)[1]);
       try { vm.runInContext(fs.readFileSync(fil, 'utf8'), ctx, { filename: fil }); } catch(e){}
     });
-    (karta ? karta[1].match(/(\w+)\s*:\s*window\.(\w+)/g) || [] : []).forEach(par => {
-      const m = /(\w+)\s*:\s*window\.(\w+)/.exec(par), M = ctx[m[2]] && ctx[m[2]].MOMENT;
+    // Nyckeln får stå inom citattecken och ha bindestreck ('pe-jamfor', Procentenheter i k1-formatet, 2026-12-21).
+    (karta ? karta[1].match(/['"]?[\w-]+['"]?\s*:\s*window\.\w+/g) || [] : []).forEach(par => {
+      const m = /['"]?([\w-]+)['"]?\s*:\s*window\.(\w+)/.exec(par), M = ctx[m[2]] && ctx[m[2]].MOMENT;
       if(!M) return;
       M.blad.filter(b => !b.kommer).forEach(b => (M.varianter || ['']).forEach(v =>
         ut.push(sida + '?moment=' + m[1] + '&blad=' + b.nr + v)));

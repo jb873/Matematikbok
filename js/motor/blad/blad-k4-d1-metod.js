@@ -784,8 +784,8 @@ Object.keys(BANK_F).forEach(function(id){ BANK[id] = BANK_F[id]; });
    (NyaTal.medTalregel): mallen först, med lika stor chans; mallen bestämmer slaget (texten och riktningen, det hela
    klass, de två talens förhållande, uppgiftens typ) och lövets talregel nedan drar talen. Inga nya tal ger ett par,
    en andel, en del eller en baklänges räknad andel som finns i bladen 1–6 A och B eller i testet (FORBJUDNA_E, ur samma
-   generator som bladen). E4 och E6 har bara författade uppgifter. Mastery: alla sex löv loggar till lövet
-   Procentenheter och jämförelser (proc-procentenheter:rakna) i kapitel 4:s store. F i åk 7, kärna i åk 8. */
+   generator som bladen). E4 och E6 har bara författade uppgifter. Mastery: lövet för sitt moment (se nedan, 2026-12-21)
+   i kapitel 4:s store. F i åk 7, kärna i åk 8. */
 var NAMN_E = {
   E1: { namn: 'Jämför med procent' }.namn,
   E2: { namn: 'Åt båda hållen' }.namn,
@@ -795,54 +795,65 @@ var NAMN_E = {
   E6: { namn: 'Jämföra andelar och hitta felet' }.namn
 };
 var GREN_E = { namn: 'Procentenheter' }.namn, PROCENTENHETER = 'proc-procentenheter:rakna';
+/* PROCENTENHETER I K1-FORMATET (order Joachim 2026-12-21): ett löv per moment. E1–E2 hör till Jämför med procent och
+   loggar på proc-jamfor:rakna, E3–E5 på proc-procentenheter:rakna och E6 (Jämföra andelar) på proc-jamforandelar:rakna.
+   Uppgifterna och talreglerna oförändrade. FORBJUDNA_E ur bladen 1–3 A och B och de tre testen i
+   blad-k4-procentenheter-moment.js (samma generator; dagens alla nycklar och de nya uppgifternas). */
+var JAMFOR = 'proc-jamfor:rakna', JAMFORANDELAR = 'proc-jamforandelar:rakna';
 function ET(){ return window.BLAD_K4_D1_PROCENTENHETER.TYPER; }
-// Paren, andelarna, delarna och de baklänges räknade andelarna i bladen och testet ("par min max", "andel del hela",
+// Paren, andelarna, delarna och de baklänges räknade andelarna i bladen och testen ("par min max", "andel del hela",
 // "del H p", "bak före tecken förändring").
 var FORBJUDNA_E = (function(){ var s = {}; [
-  'andel 0.3 1.5', 'andel 0.8 4', 'andel 100 400', 'andel 100 500', 'andel 104 160', 'andel 105 300',
-  'andel 108 600', 'andel 108 900', 'andel 11 44', 'andel 11 55', 'andel 117 300', 'andel 12 20',
-  'andel 120 1200', 'andel 120 200', 'andel 120 500', 'andel 13 25', 'andel 13 65', 'andel 132 300',
-  'andel 14 20', 'andel 14 35', 'andel 14 50', 'andel 14 56', 'andel 14 70', 'andel 15 25',
-  'andel 15 75', 'andel 156 400', 'andel 16 64', 'andel 16 80', 'andel 162 600', 'andel 165 1100',
-  'andel 17 50', 'andel 17 68', 'andel 17 85', 'andel 175 700', 'andel 186 200', 'andel 19 76',
-  'andel 19 95', 'andel 2 50', 'andel 200 200', 'andel 200 400', 'andel 21 25', 'andel 21 30',
-  'andel 21 70', 'andel 215 500', 'andel 216 600', 'andel 22 50', 'andel 23 50', 'andel 23 92',
-  'andel 232 400', 'andel 234 300', 'andel 234 900', 'andel 24 120', 'andel 24 160', 'andel 24 25',
-  'andel 240 250', 'andel 252 300', 'andel 272 800', 'andel 273 700', 'andel 276 300', 'andel 28 40',
-  'andel 282 600', 'andel 294 600', 'andel 3 10', 'andel 3 20', 'andel 3 25', 'andel 3 5',
-  'andel 3 50', 'andel 300 200', 'andel 300 500', 'andel 315 900', 'andel 318 600', 'andel 32 200',
-  'andel 320 400', 'andel 330 1100', 'andel 336 800', 'andel 34 50', 'andel 348 600', 'andel 352 800',
-  'andel 36 300', 'andel 36 40', 'andel 371 700', 'andel 372 200', 'andel 376 800', 'andel 387 900',
-  'andel 392 700', 'andel 4 40', 'andel 4 80', 'andel 40 160', 'andel 40 200', 'andel 400 400',
-  'andel 400 800', 'andel 440 800', 'andel 441 700', 'andel 452 400', 'andel 464 800', 'andel 470 500',
-  'andel 48 400', 'andel 495 1100', 'andel 50 200', 'andel 50 250', 'andel 52 400', 'andel 531 900',
-  'andel 6 20', 'andel 6 24', 'andel 6 30', 'andel 6 50', 'andel 63 150', 'andel 63 90',
-  'andel 68 400', 'andel 7 50', 'andel 7 70', 'andel 70 500', 'andel 72 120', 'andel 72 200',
-  'andel 72 80', 'andel 728 800', 'andel 78 120', 'andel 8 20', 'andel 8 32', 'andel 80 200',
-  'andel 85 250', 'andel 882 900', 'andel 9 36', 'andel 9 45', 'andel 9 90', 'andel 92 200',
+  'andel 0.3 1.5', 'andel 0.8 4', 'andel 10 50', 'andel 100 400', 'andel 100 500', 'andel 104 160',
+  'andel 105 150', 'andel 105 300', 'andel 108 600', 'andel 108 900', 'andel 11 44', 'andel 11 55',
+  'andel 117 300', 'andel 12 20', 'andel 12 50', 'andel 12 60', 'andel 12 8', 'andel 120 1200',
+  'andel 120 200', 'andel 120 500', 'andel 125 250', 'andel 13 25', 'andel 13 65', 'andel 130 500',
+  'andel 132 300', 'andel 14 20', 'andel 14 35', 'andel 14 50', 'andel 14 56', 'andel 14 70',
+  'andel 15 25', 'andel 15 75', 'andel 156 400', 'andel 16 160', 'andel 16 64', 'andel 16 80',
+  'andel 162 600', 'andel 165 1100', 'andel 17 50', 'andel 17 68', 'andel 17 85', 'andel 175 700',
+  'andel 186 200', 'andel 19 76', 'andel 19 95', 'andel 2 50', 'andel 200 200', 'andel 200 400',
+  'andel 21 25', 'andel 21 30', 'andel 21 70', 'andel 215 500', 'andel 216 600', 'andel 22 50',
+  'andel 23 50', 'andel 23 92', 'andel 232 400', 'andel 234 300', 'andel 234 900', 'andel 24 120',
+  'andel 24 160', 'andel 24 25', 'andel 240 250', 'andel 252 300', 'andel 272 800', 'andel 273 700',
+  'andel 276 300', 'andel 28 40', 'andel 282 600', 'andel 294 600', 'andel 3 10', 'andel 3 20',
+  'andel 3 25', 'andel 3 5', 'andel 3 50', 'andel 300 200', 'andel 300 500', 'andel 315 900',
+  'andel 318 600', 'andel 32 200', 'andel 320 400', 'andel 330 1100', 'andel 336 800', 'andel 34 50',
+  'andel 34 68', 'andel 348 600', 'andel 352 800', 'andel 36 300', 'andel 36 40', 'andel 360 600',
+  'andel 371 700', 'andel 372 200', 'andel 376 800', 'andel 387 900', 'andel 392 700', 'andel 4 40',
+  'andel 4 80', 'andel 40 160', 'andel 40 200', 'andel 400 400', 'andel 400 800', 'andel 440 800',
+  'andel 441 700', 'andel 452 400', 'andel 464 800', 'andel 470 500', 'andel 48 400', 'andel 495 1100',
+  'andel 50 200', 'andel 50 250', 'andel 52 400', 'andel 531 900', 'andel 560 800', 'andel 6 20',
+  'andel 6 24', 'andel 6 30', 'andel 6 50', 'andel 600 1200', 'andel 63 150', 'andel 63 90',
+  'andel 68 400', 'andel 7 28', 'andel 7 50', 'andel 7 70', 'andel 70 500', 'andel 72 120',
+  'andel 72 200', 'andel 72 80', 'andel 728 800', 'andel 78 120', 'andel 8 10', 'andel 8 20',
+  'andel 8 32', 'andel 80 200', 'andel 85 250', 'andel 87 150', 'andel 882 900', 'andel 9 12',
+  'andel 9 36', 'andel 9 45', 'andel 9 90', 'andel 90 60', 'andel 92 200', 'andel 96 120',
   'andel 96 150', 'andel 96 160', 'bak 15 − 9', 'bak 20 + 11', 'bak 20 + 3', 'bak 21 + 4',
-  'bak 25 + 2', 'bak 25 − 7', 'bak 30 − 6', 'del 100 35', 'del 120 35', 'del 16 25',
-  'del 180 30', 'del 20 20', 'del 20 60', 'del 230 70', 'del 240 35', 'del 25 80',
-  'del 250 20', 'del 30 70', 'del 30 80', 'del 32 50', 'del 36 25', 'del 390 40',
-  'del 40 10', 'del 40 70', 'del 40 80', 'del 460 60', 'del 52 25', 'del 600 35',
-  'del 75 60', 'del 90 40', 'del 96 25', 'par 1.5 1.8', 'par 10 13', 'par 108 200',
-  'par 12 15', 'par 12 27', 'par 120 198', 'par 14 20', 'par 14 25', 'par 150 213',
-  'par 160 200', 'par 160 264', 'par 168 300', 'par 18 20', 'par 18 24', 'par 183 300',
-  'par 195 300', 'par 20 23', 'par 20 26', 'par 20 28', 'par 20 32', 'par 20 34',
-  'par 200 250', 'par 200 272', 'par 200 280', 'par 200 386', 'par 200 400', 'par 200 500',
-  'par 200 572', 'par 21 30', 'par 22 25', 'par 25 30', 'par 25 38', 'par 25 40',
-  'par 25 46', 'par 25 49', 'par 250 490', 'par 252 600', 'par 27 36', 'par 27 50',
-  'par 27 90', 'par 28 50', 'par 282 600', 'par 3.2 4', 'par 30 33', 'par 30 51',
-  'par 300 534', 'par 300 552', 'par 300 576', 'par 32 40', 'par 332 400', 'par 35 39',
-  'par 35 49', 'par 36 40', 'par 36 45', 'par 36 55', 'par 369 900', 'par 380 500',
-  'par 400 500', 'par 400 720', 'par 400 800', 'par 400 852', 'par 424 800', 'par 43 58',
-  'par 43 60', 'par 430 500', 'par 44 55', 'par 448 800', 'par 45 58', 'par 47 50',
-  'par 47 53', 'par 48 120', 'par 5 8', 'par 50 52', 'par 50 56', 'par 50 57',
-  'par 50 64', 'par 50 67', 'par 50 84', 'par 500 970', 'par 52 65', 'par 56 70',
-  'par 600 708', 'par 600 894', 'par 64 160', 'par 64 80', 'par 68 85', 'par 69 92',
-  'par 70 77', 'par 70 91', 'par 700 1141', 'par 700 973', 'par 75 78', 'par 75 90',
-  'par 76 80', 'par 792 900', 'par 8 80', 'par 800 1528', 'par 81 90', 'par 900 1134',
-  'par 96 120' ].forEach(function(k){ s[k] = 1; }); return s; })();
+  'bak 25 + 2', 'bak 25 − 7', 'bak 30 − 6', 'del 100 35', 'del 120 35', 'del 120 45',
+  'del 120 75', 'del 16 25', 'del 180 30', 'del 20 20', 'del 20 60', 'del 230 70',
+  'del 24 25', 'del 240 35', 'del 25 80', 'del 250 20', 'del 290 20', 'del 30 70',
+  'del 30 80', 'del 32 50', 'del 36 25', 'del 390 40', 'del 40 10', 'del 40 70',
+  'del 40 75', 'del 40 80', 'del 460 60', 'del 52 25', 'del 530 30', 'del 570 40',
+  'del 600 35', 'del 70 60', 'del 75 60', 'del 90 40', 'del 96 25', 'par 1.5 1.8',
+  'par 10 13', 'par 10 18', 'par 108 200', 'par 12 15', 'par 12 21', 'par 12 27',
+  'par 120 198', 'par 14 20', 'par 14 25', 'par 150 213', 'par 160 176', 'par 160 200',
+  'par 160 264', 'par 168 300', 'par 18 20', 'par 18 24', 'par 183 300', 'par 195 300',
+  'par 20 23', 'par 20 26', 'par 20 28', 'par 20 32', 'par 20 34', 'par 200 250',
+  'par 200 272', 'par 200 280', 'par 200 386', 'par 200 400', 'par 200 500', 'par 200 572',
+  'par 21 30', 'par 22 25', 'par 25 30', 'par 25 38', 'par 25 40', 'par 25 46',
+  'par 25 49', 'par 250 490', 'par 252 600', 'par 27 36', 'par 27 50', 'par 27 90',
+  'par 28 35', 'par 28 50', 'par 282 600', 'par 3.2 4', 'par 30 33', 'par 30 51',
+  'par 300 534', 'par 300 552', 'par 300 576', 'par 32 40', 'par 332 400', 'par 34 68',
+  'par 35 39', 'par 35 49', 'par 36 40', 'par 36 45', 'par 36 55', 'par 369 900',
+  'par 380 500', 'par 400 500', 'par 400 720', 'par 400 800', 'par 400 852', 'par 42 159',
+  'par 424 800', 'par 43 58', 'par 43 60', 'par 430 500', 'par 44 55', 'par 448 800',
+  'par 45 58', 'par 47 50', 'par 47 53', 'par 48 120', 'par 5 8', 'par 50 52',
+  'par 50 56', 'par 50 57', 'par 50 60', 'par 50 62', 'par 50 64', 'par 50 67',
+  'par 50 84', 'par 500 970', 'par 52 65', 'par 56 70', 'par 60 150', 'par 60 70',
+  'par 60 72', 'par 600 1200', 'par 600 708', 'par 600 894', 'par 64 160', 'par 64 80',
+  'par 68 85', 'par 69 92', 'par 70 77', 'par 70 91', 'par 700 1141', 'par 700 973',
+  'par 75 78', 'par 75 90', 'par 76 80', 'par 792 900', 'par 8 20', 'par 8 80',
+  'par 800 1528', 'par 81 90', 'par 90 228', 'par 900 1134', 'par 96 120' ].forEach(function(k){ s[k] = 1; }); return s; })();
 function forbjudenE(k){ return !!FORBJUDNA_E[k]; }
 /* Det helas klass (E1:s talregel): förlänga (20, 25, 50), förkorta (jämna hundratal 200–1 200 utom 1 000), förkorta och
    förlänga (40, 60, 75, 80, 120, 125, 150, 160, 250); övriga (högst 96, enklaste formens nämnare 2, 4, 5 eller 10):
@@ -973,11 +984,11 @@ function draE5(m){ return function(rnd){
 
 /* ── E4 och E6: Joachims uppgifter (välj ord, flerval och sant/falskt, ett rätt svar var) ── */
 var BANK_E = {
-  E1: { namn: NAMN_E.E1, nod: PROCENTENHETER, rad: radE1, dra: draE1,
+  E1: { namn: NAMN_E.E1, nod: JAMFOR, rad: radE1, dra: draE1,
     mallar: [ { t: 0, a: 690, b: 600 }, { t: 1, a: 186, b: 300 }, { t: 2, a: 245, b: 125 }, { t: 3, a: 110, b: 250 },
               { t: 4, a: 935, b: 500 }, { t: 5, a: 104, b: 200 }, { t: 6, a: 1539, b: 900 }, { t: 7, a: 92, b: 200 },
               { t: 8, a: 348, b: 200 }, { t: 9, a: 592, b: 800 } ] },
-  E2: { namn: NAMN_E.E2, nod: PROCENTENHETER, rad: radE2, dra: draE2,
+  E2: { namn: NAMN_E.E2, nod: JAMFOR, rad: radE2, dra: draE2,
     mallar: [ { t: 'vara', s: 60, l: 48 }, { t: 'rep', s: 25, l: 20 }, { t: 'theo', s: 35, l: 28 }, { t: 'leo', s: 50, l: 25 },
               { t: 'paket', s: 90, l: 72 }, { t: 'vara', s: 400, l: 160 }, { t: 'rep', s: 40, l: 32 }, { t: 'ali', s: 50, l: 40 } ] },
   E3: { namn: NAMN_E.E3, nod: PROCENTENHETER, rad: radE3, dra: draE3,
@@ -1003,7 +1014,7 @@ var BANK_E = {
               { typ: 'tva', x1: 76, N1: 200, x2: 232, N2: 800 }, { typ: 'tva', x1: 1140, N1: 1200, x2: 240, N2: 300 },
               { typ: 'tva', x1: 594, N1: 900, x2: 720, N2: 1200 },
               { typ: 'bak', upp: true, c: 11, n: 66 }, { typ: 'bak', upp: false, c: 6, n: 19 }, { typ: 'bak', upp: true, c: 2, n: 42 } ] },
-  E6: { namn: NAMN_E.E6, nod: PROCENTENHETER, uppg: function(){ var T = ET(), val = T.val, SF = T.SF; return [
+  E6: { namn: NAMN_E.E6, nod: JAMFORANDELAR, uppg: function(){ var T = ET(), val = T.val, SF = T.SF; return [
     uA({ rubrik: 'Vilket är flest?' }.rubrik, [ val([{ alt: 'A 25 % av 60' }.alt, { alt: 'B 60 % av 40' }.alt], 'B 60 % av 40') ]),
     uA({ rubrik: 'Lag A ökade sin andel från 10 % till 19 %. Lag B ökade från 60 % till 78 %. Vem ökade mest i procent?' }.rubrik, [
       val([{ alt: 'A Lag A' }.alt, { alt: 'B Lag B' }.alt, { alt: 'C Lika' }.alt], 'A Lag A') ]),

@@ -1,0 +1,4 @@
+ekv-rattare-fuzz på ren utcheckning av d8c2a09 (2026-12-21, före ordern):
+DOM     ✗ sjuans tre blad renderas som i e6a9554, utom K-F:s gruppomslag (ett .eq-grupp per blad: 1/1/1) — skiljer: steg1, steg2, steg3
+  ✗ DOM: sjuans blad renderas annorlunda: steg1, steg2, steg3
+RÖD · 1 brott

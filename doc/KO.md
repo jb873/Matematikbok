@@ -646,6 +646,49 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   **Godkänt 2026-12-13 (Joachim i nattens order: "jag godkänner allt"):** `elevtext-grind.js --uppdatera`, granskningslistan
   omskriven.
 
+## Procentenheter i k1-formatet (order Joachim 2026-12-21)
+
+- [x] **Byggt:** `ak7/k4/procentenheter` med tre moment som k1 d6: Jämför med procent (`proc-jamfor:rakna`, nytt löv),
+  Procentenheter (`proc-procentenheter:rakna`) och Jämföra andelar (`proc-jamforandelar:rakna`, nytt löv), F i åk 7 och
+  kärna i åk 8. I varje moment: Stöd: Byta form först (aldrig låst), Blad 1 Metod (A och B), Blad 2 Lästal, Blad 3
+  Svårare, spärren per moment, "<Moment>, Test 1" och metodträningens gren (E1–E2, E3–E5, E6). En momentfil
+  (`js/motor/blad/blad-k4-procentenheter-moment.js`), innehållet ur `doc/innehall/ak8-procent-moment5-procentenheter-k1.md`
+  (den gamla filen står kvar). KONVENTIONER (PROCENTENHETER I K1-FORMATET).
+- [x] **Röktest** (1366×768; `verktyg/grindlogg/pek1-rok-d8c2a09.txt`): 18 blad (A och B), tre tester och E1–E6 gröna:
+  facit ger allt rätt, fel ger fel, andelen på fel helhet ger fel, förändrings- och skillnadsraden kräver uppgiftens två
+  tal (det större först), "2 %" fel och "5 %" i termerna rätt. Gamla adresser `?moment=procentenheter&blad=1A…6B` leder
+  rätt, också med `?ar=8&retur=`. Spärren: varje gammal nyckel öppnar Blad 3 i sitt moment och inget annat. Åk 8:
+  ak8/k3 → Procentenheter ("8") → Blad 1 → Tillbaka → Procentenheter → Tillbaka till ak8/k3. Skärmbilder i Hämtade
+  filer: procentenheter-k1-ak7.png, procentenheter-k1-ak8.png, procentenheter-k1-jamfora-andelar-blad2A.png.
+- [x] **Grindar** en i taget med minnesregeln (`verktyg/grindlogg/pek1-*-d8c2a09.txt`, `pek1b-uppgift-d8c2a09.txt`):
+  gröna versionsmärkningen, elevtext (0 nya; samma 51 borttagna i låset som förut), momentsida (25 sidor, 0 brott),
+  niva-las-upp (9 blad, 3 test, 3 stöd och E1–E6 upptäckta, Blad 3 upplåst; upptäcktsfelen är de två kända
+  terminsprovssidorna), uppgift (503 sidor, 5967 uppgifter) och fuzzarna spec-fuzz-procent, spec-fuzz-nya-tal, spec-fuzz,
+  spec-fuzz-k2, spec-fuzz-nian, spec-fuzz-akr9, spec-fuzz-ak8-alg1, alg1-gen-fuzz, ekv-parser-fuzz, monster-fuzz,
+  prob-fuzz, uppst-band-fuzz, mellanled-fuzz, slump-fuzz, testgen-fuzz och spec-fuzz-k2-blad.
+- [x] **Uppgiftssidornas upptäckt rättad** (`verktyg/uppgiftssidor.js`, som uppgift-, keypad-, kontroll- och
+  loggningsgrinden läser): nyckeln i MOMENTEN får stå inom citattecken och ha bindestreck (`'pe-jamfor'`). Förut hoppades
+  de tre nya momenten över, och uppgift-grinden mätte bara de gamla adresserna (485 sidor); nu 503 sidor.
+- [ ] **ekv-rattare-fuzz röd med 1 brott, också före ordern:** "sjuans tre blad renderas som i e6a9554, utom K-F:s
+  gruppomslag — skiljer: steg1, steg2, steg3". Samma på en ren utcheckning av d8c2a09
+  (`verktyg/grindlogg/pek1-ekv-rattare-fuzz-HEAD-d8c2a09.txt`). Ekvationssidorna rörs inte av ordern.
+- [ ] **Gamla adresser, fråga:** ett gammalt blad leder dit det mesta av dess innehåll står nu: 1 och 2 → Jämför med
+  procent Blad 1, 3 och 5 → Procentenheter Blad 2, 4 → Procentenheter Blad 3, 6 → Jämföra andelar Blad 3. Stämmer det?
+- [ ] **Spärren, fråga:** den gamla nyckeln för Blad 3 öppnar Jämför med procent Blad 3, den för Blad 4 Procentenheter
+  Blad 3 och den för Blad 6 Jämföra andelar Blad 3 (bara tillägg; Blad 1–2 är alltid öppna). Stämmer det?
+- [ ] **Evidensen, fråga:** E1–E2 loggar nu på `proc-jamfor:rakna` och E6 på `proc-jamforandelar:rakna`, liksom bladen och
+  testen i sina moment. Det som redan är loggat på `proc-procentenheter:rakna` ligger kvar där (ingen flytt). Ska det
+  flyttas, som kompensationen i k1?
+- [ ] **Lövets namn, fråga:** `proc-procentenheter:rakna` heter fortfarande "Procentenheter och jämförelser" på kartan;
+  momentet heter Procentenheter. Byta namn?
+- [ ] **Brödsmulorna gäller fler sidor, att veta:** `K4Avsnitt.smulor` körs av alla sjuans avsnittssidor
+  (`K4Avsnitt.montera`, t.ex. Förändring) och av den gemensamma uppgiftssidan, så också de visar åttans brödsmulor med
+  `?ar=8`. Utan `?ar=8` är de oförändrade.
+- [ ] **F-märket på båda korten, att veta:** Förändring (kort 5) och Procentenheter (kort 6) i `ak7-k4.html` har F. Inga
+  andra kort har märke.
+- [ ] **Den gamla bladfilen:** `blad-k4-d1-procentenheter.js` laddas fortfarande för radtyperna (TYPER); dess sex blad och
+  test används inte längre av någon sida. Får den bantas till radtyperna?
+
 ## Grå löv och grenens märke (order Joachim 2026-12-21)
 
 - [x] **Regeln** (`Momentsida.horisontGren`): grå löv, som inte gäller i elevens år (bara senare årskurser, "ej åk N" på
@@ -865,9 +908,10 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   (KONVENTIONER, "Mellanled rättas på värde").
 - [x] ~~**Åttans elev på sjuans F-sida: bladen och testet utan `?ar=` och `?retur=`.**~~ **Rättat 2026-12-20 (Joachim, "Efter
   99ff0ce", punkt 2):** blad, test och metodträning får `?ar=` och `?retur=`; Tillbaka leder till momentsidan med "8".
-- [x] **Åttans elev på sjuans F-sida, det som är kvar.** **Beslut 2026-12-20 (Joachim, punkt 3):** brödsmulorna från åk 8
-  och kortet i `ak7-k4.html` tas med i ombyggnaden av sjuans procent till k1-formatet, inte nu. (Sjuans brödsmulor från
-  åk 8; kortet i `ak7-k4.html` utan F-märke.)
+- [x] ~~**Åttans elev på sjuans F-sida, det som är kvar.**~~ **Rättat 2026-12-21 (Joachim, "Bygg om Procentenheter i
+  k1-formatet"):** från åk 8 (`?ar=8`) visar sjuans avsnittssidor och den gemensamma uppgiftssidan åttans brödsmulor
+  (Årskurs 8 › Kapitel 3, märket Åk 8; `K4Avsnitt.smulor`), och korten Förändring och Procentenheter i `ak7-k4.html`
+  har F-märket.
 - [ ] **Grindarnas röda utanför ordern, mätta 2026-12-18/19 på c1cec62 + ändringarna** (ingenting ändrat):
   - uppgift-grind 4 och keypad 1: "inget svar" (webbläsaren svarade inte i tid) på `ak7/k1/d8-avrundning` (Överslag,
     Test 1), `ak7/k3/d2-monster-nyformat` (rakna 2A), `ak7/k3/d3-forenkla-uttryck-nyformat` (parenteser 6A) och

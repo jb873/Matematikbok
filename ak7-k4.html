@@ -7,10 +7,11 @@
 <link rel="stylesheet" href="fonts/fonts.css?v=d5d13317">
 <link rel="stylesheet" href="js/kapitel/navsida.css?v=549584db">
 <link rel="stylesheet" href="js/fot/kapitel-fot.css?v=def10a4b">
+<link rel="stylesheet" href="js/motor/arbetsyta/horisont.css?v=3ab5083e">   <!-- F-märket på korten 5 och 6 (hz) -->
 </head>
 <body>
 
-<script src="js/kapitel/kapitel-lista.js?v=28fe611e"></script>
+<script src="js/kapitel/kapitel-lista.js?v=c66e6b23"></script>
 <script src="js/kapitel/kapitelsida.js?v=d1718785"></script>
 <script src="js/fot/kapitel-fot.js?v=75341eb4"></script>
 <script>
@@ -18,6 +19,7 @@
 // AVSNITT (Joachims beslut 2026-12-01): delkapitel 1 Procent är uppdelat i avsnitt 1–4, en momentsida per område
 // (js/motor/blad/k4-avsnitt.js; den gamla adressen ak7/k4/d1-procent leder vidare). Avsnitt 5 och 6 är F (kärna i
 // åk 8) och står i strukturen men ritas inte förrän de har en fil (f: true, kapitel-lista.js). Avsnitt 5 Förändring har
+// F-MÄRKET PÅ KORTEN (2026-12-21, KO "Åttans elev på sjuans F-sida"): korten 5 och 6 bär hz: 'F' (kapitel-lista.js, horisont.css).
 // sin fil sedan 2026-12-18 (order Joachim, "Procent moment 4 Förändring"; åttans moment 4 länkar dit). Problemlösning och
 // Plugg till prov är avsnitt 7 och 8, på sina gamla adresser.
 // Statusen härleds ur fil; inget status-fält. Delkapitel 1 Procent och 2 Problemlösning (2026-11-28) i nytt format; Plugg till
@@ -35,8 +37,8 @@ Kapitelsida.montera({
     { nr:2, titel:'Andelen', fil:'ak7/k4/andelen/index.html', typ:'avsnitt' },
     { nr:3, titel:'Delen', fil:'ak7/k4/delen/index.html', typ:'avsnitt' },
     { nr:4, titel:'Det hela', fil:'ak7/k4/det-hela/index.html', typ:'avsnitt' },
-    { nr:5, titel:'Förändring', fil:'ak7/k4/forandring/index.html', typ:'avsnitt', f:true },
-    { nr:6, titel:'Procentenheter', fil:'ak7/k4/procentenheter/index.html', typ:'avsnitt', f:true },
+    { nr:5, titel:'Förändring', fil:'ak7/k4/forandring/index.html', typ:'avsnitt', f:true, hz:'F' },
+    { nr:6, titel:'Procentenheter', fil:'ak7/k4/procentenheter/index.html', typ:'avsnitt', f:true, hz:'F' },
     { nr:7, titel:'Problemlösning', fil:'ak7/k4/d2-problemlosning/index.html', typ:'avsnitt' },
     { nr:8, titel:'Plugg till prov', fil:'ak7/k4/d3-pluggtillprov/index.html', typ:'prov' }
   ],

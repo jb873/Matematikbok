@@ -1,0 +1,18 @@
+sidor 429, upptäcktsfel 2 (ak7/terminsprov/index.html, ak8/terminsprov/index.html)
+  ak7/k4/d1-procent/uppgift.html?moment=pe-jamfor&blad=1A
+  ak7/k4/d1-procent/uppgift.html?moment=pe-jamfor&blad=2A
+  ak7/k4/d1-procent/uppgift.html?moment=pe-jamfor&blad=3A
+  ak7/k4/d1-procent/uppgift.html?moment=pe-jamforandelar&blad=1A
+  ak7/k4/d1-procent/uppgift.html?moment=pe-jamforandelar&blad=2A
+  ak7/k4/d1-procent/uppgift.html?moment=pe-jamforandelar&blad=3A
+  ak7/k4/d1-procent/uppgift.html?moment=pe-procentenheter&blad=1A
+  ak7/k4/d1-procent/uppgift.html?moment=pe-procentenheter&blad=2A
+  ak7/k4/d1-procent/uppgift.html?moment=pe-procentenheter&blad=3A
+  ak7/k4/d1-procent/uppgift.html?stod=byta-form&moment=pe-jamfor
+  ak7/k4/d1-procent/uppgift.html?stod=byta-form&moment=pe-jamforandelar
+  ak7/k4/d1-procent/uppgift.html?stod=byta-form&moment=pe-procentenheter
+  ak7/k4/d1-procent/uppgift.html?test=jamfor1
+  ak7/k4/d1-procent/uppgift.html?test=jamforandelar1
+  ak7/k4/d1-procent/uppgift.html?test=procentenheter1
+banker k4d1: ?bank=k4d1:E1 ?bank=k4d1:E2 ?bank=k4d1:E3 ?bank=k4d1:E4 ?bank=k4d1:E5 ?bank=k4d1:E6
+✓ NIVA-LAS-UPP GRÖN: 9 blad, 3 test och E1–E6 upptäckta, Blad 3 upplåst

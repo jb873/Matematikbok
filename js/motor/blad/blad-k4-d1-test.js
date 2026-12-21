@@ -225,57 +225,22 @@ TEST.forandring1 = function(){
   ] });
 };
 
-/* PROCENTENHETER, TEST 1 (order Joachim 2026-12-18, avsnitt 6 Procentenheter; F i åk 7, kärna i åk 8): GENERERAD ur
-   doc/innehall/ak8-procent-moment5-procentenheter-test1.md, ordagrant (samma generator som bladen i
-   blad-k4-d1-procentenheter.js). Samma svarsrader som bladen: "Skillnaden = ▢ − ▢ = ▢" och Andelens rad,
-   "Förändringen = ▢ − ▢ = ▢ procentenheter", Andelens rad med etikett, baklänges "▢ − ▢ = ▢ %", Delens stegrad, välj ord,
-   flerval och sant/falskt med valrutan. Hakparentesen (vilket blad uppgiften liknar) står i kommentarerna. Mastery:
-   lövet Procentenheter och jämförelser (proc-procentenheter:rakna). */
+/* PROCENTENHETER I K1-FORMATET (order Joachim 2026-12-21): avsnitt 6 har tre moment och ett Test 1 per moment —
+   "Jämför med procent, Test 1" (jamfor1), "Procentenheter, Test 1" (procentenheter1, samma id som förut, nytt innehåll)
+   och "Jämföra andelar, Test 1" (jamforandelar1). Testen står i momentfilen blad-k4-procentenheter-moment.js (GENERERAD
+   ur doc/innehall/ak8-procent-moment5-procentenheter-k1.md); här listas de, så att uppgiftssidans ?test= hittar dem. */
+var TITEL_JAMFOR = { titel: 'Jämför med procent, Test 1' }.titel;
 var TITEL_PROCENTENHETER = { titel: 'Procentenheter, Test 1' }.titel;
-TEST.procentenheter1 = function(){
-  var F = window.BLAD_K4_D1_PROCENTENHETER && window.BLAD_K4_D1_PROCENTENHETER.TYPER; if(!F) return null;
-  var fr = F.fr, bak = F.bak, andel = F.andel, st = F.st, tva = F.tva, val = F.val, SF = F.SF, VO = F.VO, ORD = F.ORD, E = F.E;
-  return Y.medNod(F.NOD, { titel: TITEL_PROCENTENHETER, grupper: [
-    // 1 [Blad 1]
-    g({ rubrik: 'Bok B har 600 sidor. Bok A har 708 sidor. Hur många procent fler sidor har bok A än bok B?' }.rubrik, [
-        fr(ORD.skillnaden, 708, 600),
-        andel(108, 600, '18/100', { forts: true }) ]),
-    // 2 [Blad 2]
-    g({ rubrik: 'Vara A kostar 70 kr och vara B kostar 56 kr.' }.rubrik, [
-        fr(ORD.skillnaden, 70, 56, { fraga: { fraga: 'Hur många procent dyrare är vara A än vara B?' }.fraga }),
-        andel(14, 56, '1/4', { forts: true }),
-        fr(ORD.skillnaden, 70, 56, { fraga: { fraga: 'Hur många procent billigare är vara B än vara A?' }.fraga }),
-        andel(14, 70, '1/5', { forts: true }) ]),
-    // 3 [Blad 3]
-    g({ rubrik: 'Andelen elever som åker skolbuss minskade från 80 % till 76 %.' }.rubrik, [
-        fr(ORD.forandringen, 80, 76, { fraga: { fraga: 'Hur många procentenheter minskade andelen?' }.fraga, enhet: E.procentenheter }),
-        andel(4, 80, '1/20', { fraga: { fraga: 'Hur många procent minskade andelen?' }.fraga }) ]),
-    // 4 [Blad 4]
-    g({ rubrik: 'Välj ordet som fattas: procent eller procentenheter.' }.rubrik, [
-        val(VO, VO[1], { fraga: { fraga: 'Räntan ökade från 4 % till 5 %. Den ökade med 1 ____.' }.fraga }),
-        val(VO, VO[0], { fraga: { fraga: 'Andelen som cyklar ökade från 40 % till 52 %. Den ökade med 30 ____.' }.fraga }) ]),
-    // 5 [Blad 5]
-    g({ rubrik: 'På skola A är 330 av 1 100 elever med i en idrottsförening. På skola B är 175 av 700 elever med. Hur många procentenheter större är andelen på skola A?' }.rubrik, [
-        andel(330, 1100, '30/100', { etikett: { etikett: 'Skola A:' }.etikett }),
-        andel(175, 700, '25/100', { etikett: { etikett: 'Skola B:' }.etikett, forts: true }),
-        fr(ORD.skillnaden, 30, 25, { enhet: E.procentenheter, forts: true }) ]),
-    // 6 [Blad 5]
-    g({ rubrik: 'Andelen elever som läser varje dag ökade med 7 procentenheter till 32 %. Hur stor var andelen före?' }.rubrik, [
-        bak('−', 32, 7) ]),
-    // 7 [Blad 6]
-    g({ rubrik: 'I klass A har 70 % av 40 elever ett husdjur. I klass B har 35 % av 100 elever ett husdjur. I vilken klass har flest elever ett husdjur?' }.rubrik, [
-        st(40, 70, 10, E.elever, { fraga: { fraga: 'Klass A:' }.fraga }),
-        st(100, 35, 5, E.elever, { fraga: { fraga: 'Klass B:' }.fraga, forts: true }),
-        val([{ alt: 'A Klass A' }.alt, { alt: 'B Klass B' }.alt, { alt: 'C Lika många' }.alt], 'B Klass B', { forts: true }) ]),
-    // 8 [Blad 4]
-    g({ rubrik: 'Sant eller falskt? Andelen som sorterar matavfall ökade från 32 % till 40 %. Den ökade med 25 %.' }.rubrik, [
-        val(SF, SF[0]) ])
-  ] });
-};
+var TITEL_JAMFORANDELAR = { titel: 'Jämföra andelar, Test 1' }.titel;
+function peTest(id){ return function(){ var PT = window.BLAD_K4_PE; return PT ? PT.test(id) : null; }; }
+TEST.jamfor1 = peTest('jamfor1');
+TEST.procentenheter1 = peTest('procentenheter1');
+TEST.jamforandelar1 = peTest('jamforandelar1');
 
 var TESTER = [ { id: 'test1', titel: TITEL }, { id: 'andelen1', titel: TITEL_ANDELEN }, { id: 'delen1', titel: TITEL_DELEN },
                { id: 'hela1', titel: TITEL_HELA }, { id: 'forandring1', titel: TITEL_FORANDRING },
-               { id: 'procentenheter1', titel: TITEL_PROCENTENHETER } ];
+               { id: 'jamfor1', titel: TITEL_JAMFOR }, { id: 'procentenheter1', titel: TITEL_PROCENTENHETER },
+               { id: 'jamforandelar1', titel: TITEL_JAMFORANDELAR } ];
 window.BLAD_K4_D1_TEST = {
   TESTER: TESTER,
   test: function(id){ var fn = TEST[String(id || '')]; return fn ? fn() : null; },
