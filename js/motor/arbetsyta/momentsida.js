@@ -24,6 +24,7 @@
      Momentsida.horisontGren(löv, elevensAr)         märket för en gren på kartan och i metodträdet: elevens årskurs
                                                      om något löv är kärna i elevens år; R bara om alla löv är
                                                      repetition; annars F/FF efter löven som inte är repetition.
+                                                     Grå löv (bara senare år) räknas inte; bara grå → FF.
      Momentsida.medRetur(href)                       länken med ?ar= och ?retur= (momentsidan med samma moment, samma
                                                      årskurs och sidans egen ?retur=, relativ från länkens sida); länken
                                                      själv relativ från momentsidan, som sidan skrev den.
@@ -93,9 +94,17 @@ function horisontGrupp(lov, elevensAr){
 }
 /* GRENENS MÄRKE (Joachim 2026-12-21), kartan och metodträdet: ett löv som är kärna i elevens årskurs → elevens årskurs.
    R bara när alla löv är repetition. F och FF som förut: utan kärna i elevens år gäller gruppregeln på löven som inte
-   är repetition (lägsta årskurs; elevens år → F, senare → FF). */
+   är repetition (lägsta årskurs; elevens år → F, senare → FF).
+   GRÅ LÖV (Joachim 2026-12-21): ett löv som inte gäller i elevens år (bara senare årskurser, grått "ej åk N" på kartan)
+   räknas inte. Har grenen bara grå löv: FF. Annars regeln ovan på löven som gäller i elevens år. */
+function graLov(n, elevensAr){
+  var k = Object.keys((n && n.arskursRelevans) || {});
+  return k.length > 0 && k.every(function(a){ return (parseInt(a.slice(2), 10) || 99) > elevensAr; });
+}
 function horisontGren(lov, elevensAr){
-  var e = (lov || []).filter(Boolean).map(function(n){ return iElevensAr(n, elevensAr); }).filter(function(x){ return x.ar; });
+  var alla = (lov || []).filter(Boolean), galler = alla.filter(function(n){ return !graLov(n, elevensAr); });
+  if(alla.length && !galler.length) return '<span class="hz hz-ff">FF</span>';
+  var e = galler.map(function(n){ return iElevensAr(n, elevensAr); }).filter(function(x){ return x.ar; });
   if(!e.length) return '';
   if(e.some(function(x){ return x.ar === elevensAr && x.roll === 'karna'; })) return badge(elevensAr, 'karna', elevensAr);
   var ejR = e.filter(function(x){ return x.ar >= elevensAr; });

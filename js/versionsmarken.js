@@ -99,7 +99,7 @@
     "js/motor/arbetsyta/arbetsyta.js": "73c56b41",
     "js/motor/arbetsyta/horisont.css": "3ab5083e",
     "js/motor/arbetsyta/momentsida.css": "3af5936c",
-    "js/motor/arbetsyta/momentsida.js": "261270a6",
+    "js/motor/arbetsyta/momentsida.js": "15874115",
     "js/motor/arbetsyta/tillbaka.css": "3386d47a",
     "js/motor/blad/ak7-brakblad-kanon.css": "8dee1ec3",
     "js/motor/blad/ak7-delkapitel-kanon.css": "3ed76829",

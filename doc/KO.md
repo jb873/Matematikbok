@@ -646,6 +646,16 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   **Godkänt 2026-12-13 (Joachim i nattens order: "jag godkänner allt"):** `elevtext-grind.js --uppdatera`, granskningslistan
   omskriven.
 
+## Grå löv och grenens märke (order Joachim 2026-12-21)
+
+- [x] **Regeln** (`Momentsida.horisontGren`): grå löv, som inte gäller i elevens år (bara senare årskurser, "ej åk N" på
+  kartan), räknas inte; bara grå löv → FF; annars regeln från 6d20475 på löven som gäller i elevens år. KONVENTIONER
+  (GRENENS MÄRKE).
+- [x] **Mätt före och efter** (samma 490 grenar som i 6d20475): en gren ändrad, Jämföra bråk på åk 8:s karta FF → R.
+  Skärmbild i Hämtade filer: gra-lov-ak8-karta-jamfora.png.
+- [x] **Grindar:** en i taget med minnesregeln (verktyg/grindlogg/gra-*-6d20475.txt): gröna versionsmärkningen, momentsida (25
+  momentsidor, 0 brott) och uppgift (483 sidor, 5761 uppgifter). Bara lätta grindar (ordern).
+
 ## Grenens märke (order Joachim 2026-12-21)
 
 - [x] **Regeln** (`Momentsida.horisontGren`, kartan och metodträdet): något löv kärna i elevens år → elevens år; R bara
@@ -660,10 +670,8 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   Prioriteringsregeln, Förlänga och förkorta, Jämföra bråk), metodträdet med ?ar=9 (Fyra räknesätt,
   Prioriteringsregeln, Division med stora och små tal). R → FF: Jämföra bråk på åk 8:s karta (se frågan nedan).
   Skärmbilder i Hämtade filer: grenens-marke-ak8-karta-prioriteringsregeln.png och -jamfora.png.
-- [ ] **En gren med repetition och ett grått löv från senare år visar FF.** Jämföra bråk på åk 8:s karta: fem löv är
-  repetition (mål i åk 7) och ett är mål i åk 9 (Storleksordna med närmevärde, grått "ej åk 8"). Inget löv är kärna i
-  åk 8 och inte alla är repetition, så regeln ger FF. Ska grå löv (inte i elevens år) räknas med för grenen, eller ska
-  grenen visa R när alla löv som gäller i elevens år är repetition? Mätt 2026-12-21.
+- [x] ~~**En gren med repetition och ett grått löv från senare år visar FF.**~~ **Rättat 2026-12-21 (Grå löv och grenens
+  märke):** grå löv räknas inte; Jämföra bråk på åk 8:s karta visar R.
 - [x] **Grindar:** en i taget med minnesregeln (verktyg/grindlogg/gren-*-b63b983.txt): gröna versionsmärkningen, momentsida (25
   momentsidor, 0 brott) och uppgift (483 sidor, 5761 uppgifter). Bara lätta grindar (ordern).
 
