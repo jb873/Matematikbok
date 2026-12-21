@@ -1,0 +1,55 @@
+ok    ak7/k1/d1-positionssystem/index.html  länkar: blad 2, test 0, drill 19  Tillbaka: {"blad":"ok","drill":"ok"}
+ok    ak7/k1/d1-positionssystem/index.html?ar=8  länkar: blad 2, test 0, drill 19  Tillbaka: {"blad":"ok","drill":"ok"}
+ok    ak7/k1/d2-fyraraknesatt/index.html  länkar: blad 2, test 0, drill 37  Tillbaka: {"blad":"ok","drill":"ok"}
+ok    ak7/k1/d2-fyraraknesatt/index.html?ar=8  länkar: blad 2, test 0, drill 37  Tillbaka: {"blad":"ok","drill":"ok"}
+ok    ak7/k1/d3-negativa-tal/index.html  länkar: blad 2, test 0, drill 6  Tillbaka: {"blad":"ok","drill":"ok"}
+ok    ak7/k1/d3-negativa-tal/index.html?ar=8  länkar: blad 2, test 0, drill 6  Tillbaka: {"blad":"ok","drill":"ok"}
+ok    ak7/k1/d4-brak-decimal/index.html  länkar: blad 3, test 0, drill 4  Tillbaka: {"blad":"ok","drill":"ok"}
+ok    ak7/k1/d4-brak-decimal/index.html?ar=8  länkar: blad 3, test 0, drill 4  Tillbaka: {"blad":"ok","drill":"ok"}
+ok    ak7/k1/d5-tiopotenser/index.html  länkar: blad 2, test 2, drill 2  Tillbaka: {"blad":"ok","test":"ok","drill":"ok"}
+ok    ak7/k1/d5-tiopotenser/index.html?ar=8  länkar: blad 2, test 2, drill 2  Tillbaka: {"blad":"ok","test":"ok","drill":"ok"}
+ok    ak7/k1/d6-multiplikation/index.html  länkar: blad 2, test 3, drill 3  Tillbaka: {"blad":"ok","test":"ok","drill":"ok"}
+ok    ak7/k1/d6-multiplikation/index.html?ar=8  länkar: blad 2, test 3, drill 3  Tillbaka: {"blad":"ok","test":"ok","drill":"ok"}
+ok    ak7/k1/d7-division/index.html  länkar: blad 2, test 3, drill 3  Tillbaka: {"blad":"ok","test":"ok","drill":"ok"}
+ok    ak7/k1/d7-division/index.html?ar=8  länkar: blad 2, test 3, drill 3  Tillbaka: {"blad":"ok","test":"ok","drill":"ok"}
+ok    ak7/k1/d8-avrundning/index.html  länkar: blad 2, test 2, drill 2  Tillbaka: {"blad":"ok","test":"ok","drill":"ok"}
+ok    ak7/k1/d8-avrundning/index.html?ar=8  länkar: blad 2, test 2, drill 2  Tillbaka: {"blad":"ok","test":"ok","drill":"ok"}
+ok    ak7/k3/d1-algebraiska-uttryck-nyformat/index.html  länkar: blad 2, test 6, drill 19  Tillbaka: {"blad":"ok","test":"ok","drill":"ok"}
+ok    ak7/k3/d1-algebraiska-uttryck-nyformat/index.html?ar=8  länkar: blad 2, test 6, drill 19  Tillbaka: {"blad":"ok","test":"ok","drill":"ok"}
+ok    ak7/k3/d2-monster-nyformat/index.html  länkar: blad 2, test 0, drill 0  Tillbaka: {"blad":"ok"}
+ok    ak7/k3/d2-monster-nyformat/index.html?ar=8  länkar: blad 2, test 0, drill 0  Tillbaka: {"blad":"ok"}
+ok    ak7/k3/d3-forenkla-uttryck-nyformat/index.html  länkar: blad 2, test 8, drill 29  Tillbaka: {"blad":"ok","test":"ok","drill":"ok"}
+ok    ak7/k3/d3-forenkla-uttryck-nyformat/index.html?ar=8  länkar: blad 2, test 8, drill 29  Tillbaka: {"blad":"ok","test":"ok","drill":"ok"}
+ok    ak7/k3/d5-problemlosning-nyformat/index.html  länkar: blad 6, test 2, drill 30  Tillbaka: {"blad":"ok","test":"ok","drill":"ok"}
+ok    ak7/k3/d5-problemlosning-nyformat/index.html?ar=8  länkar: blad 6, test 2, drill 30  Tillbaka: {"blad":"ok","test":"ok","drill":"ok"}
+ok    ak7/k4/andelen/index.html  länkar: blad 3, test 1, drill 7  Tillbaka: {"blad":"ok","test":"ok","drill":"ok"}
+ok    ak7/k4/andelen/index.html?ar=8  länkar: blad 3, test 1, drill 7  Tillbaka: {"blad":"ok","test":"ok","drill":"ok"}
+ok    ak7/k4/d2-problemlosning/index.html  länkar: blad 2, test 1, drill 0  Tillbaka: {"blad":"ok","test":"ok"}
+ok    ak7/k4/d2-problemlosning/index.html?ar=8  länkar: blad 2, test 1, drill 0  Tillbaka: {"blad":"ok","test":"ok"}
+ok    ak7/k4/d3-pluggtillprov/index.html  länkar: blad 7, test 0, drill 0  Tillbaka: {"blad":"ok"}
+ok    ak7/k4/d3-pluggtillprov/index.html?ar=8  länkar: blad 7, test 0, drill 0  Tillbaka: {"blad":"ok"}
+ok    ak7/k4/delen/index.html  länkar: blad 3, test 1, drill 7  Tillbaka: {"blad":"ok","test":"ok","drill":"ok"}
+ok    ak7/k4/delen/index.html?ar=8  länkar: blad 3, test 1, drill 7  Tillbaka: {"blad":"ok","test":"ok","drill":"ok"}
+ok    ak7/k4/det-hela/index.html  länkar: blad 3, test 1, drill 7  Tillbaka: {"blad":"ok","test":"ok","drill":"ok"}
+ok    ak7/k4/det-hela/index.html?ar=8  länkar: blad 3, test 1, drill 7  Tillbaka: {"blad":"ok","test":"ok","drill":"ok"}
+ok    ak7/k4/forandring/index.html  länkar: blad 3, test 1, drill 6  Tillbaka: {"blad":"ok","test":"ok","drill":"ok"}
+ok    ak7/k4/forandring/index.html?ar=8  länkar: blad 3, test 1, drill 6  Tillbaka: {"blad":"ok","test":"ok","drill":"ok"}
+ok    ak7/k4/grunder/index.html  länkar: blad 3, test 1, drill 7  Tillbaka: {"blad":"ok","test":"ok","drill":"ok"}
+ok    ak7/k4/grunder/index.html?ar=8  länkar: blad 3, test 1, drill 7  Tillbaka: {"blad":"ok","test":"ok","drill":"ok"}
+ok    ak7/k4/procentenheter/index.html  länkar: blad 3, test 1, drill 6  Tillbaka: {"blad":"ok","test":"ok","drill":"ok"}
+ok    ak7/k4/procentenheter/index.html?ar=8  länkar: blad 3, test 1, drill 6  Tillbaka: {"blad":"ok","test":"ok","drill":"ok"}
+BROTT ak7/terminsprov/index.html  länkar: blad 6, test 0, drill 0  Tillbaka: {"blad":"körfel"}
+      blad körfel
+BROTT ak7/terminsprov/index.html?ar=8  länkar: blad 6, test 0, drill 0  Tillbaka: {"blad":"körfel"}
+      blad körfel
+ok    ak8/k3/d1-grundlaggande/index.html  länkar: blad 3, test 0, drill 7  Tillbaka: {"blad":"ok","drill":"ok"}
+ok    ak8/k3/d1-grundlaggande/index.html?ar=9  länkar: blad 3, test 0, drill 7  Tillbaka: {"blad":"ok","drill":"ok"}
+ok    ak8/k3/d2-repetition/index.html  länkar: blad 2, test 1, drill 28  Tillbaka: {"blad":"ok","test":"ok","drill":"ok"}
+ok    ak8/k3/d2-repetition/index.html?ar=9  länkar: blad 2, test 1, drill 28  Tillbaka: {"blad":"ok","test":"ok","drill":"ok"}
+ok    ak8/k3/d3-miniraknare/index.html  länkar: blad 7, test 0, drill 0  Tillbaka: {"blad":"ok"}
+ok    ak8/k3/d3-miniraknare/index.html?ar=9  länkar: blad 7, test 0, drill 0  Tillbaka: {"blad":"ok"}
+BROTT ak8/terminsprov/index.html  länkar: blad 8, test 0, drill 0  Tillbaka: {"blad":"körfel"}
+      blad körfel
+BROTT ak8/terminsprov/index.html?ar=9  länkar: blad 8, test 0, drill 0  Tillbaka: {"blad":"körfel"}
+      blad körfel
+RÖD: 4 brott

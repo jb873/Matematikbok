@@ -15,7 +15,9 @@
      ramPath,       // deeplink-bas, t.ex. '../../../ak7-k2-ram.html'
      rotNamn,       // rotnodens namn, t.ex. 'Bråk'
      orsakFramtid,  // grå-orsakstext för framtida årskurs, t.ex. 'åk 8'
-     horisont       // false → löven utan horisont-märket (metodträdet); annars märket när momentsida.js är laddad
+     horisont,      // false → utan horisont-märket (F efter rollen som förr); annars märket när momentsida.js är laddad
+     elevensAr,     // elevens årskurs för märket (7|8|9), annars arskurs
+     horisontNod    // function(nod) → noden märket läses av (metodträdet: lövets nod i taxonomin)
    }
    Skalet tillhandahåller DOM: #cols #meter #mal-seg #scope-note #privacy. */
 (function(){
@@ -90,6 +92,11 @@
     // detta styr bara om noden visas i färg eller grått.
     var AR_ORDN = { ak7:7, ak8:8, ak9:9 };
     var HZ = config.horisont !== false && !!(window.Momentsida && window.Momentsida.horisontLov);   // kartans horisont-märke
+    // Elevens år för märket: config.elevensAr (metodträdet: momentsidans ?ar=), annars kartans årskurs. config.horisontNod
+    // ger noden märket läses av (metodträdet: lövets nod i taxonomin), annars noden själv.
+    var HZ_NOD = config.horisontNod || function(n){ return n; };
+    function hzAr(){ return config.elevensAr || AR_ORDN[PREF.arskurs]; }
+    function lovUnder(n){ var u = []; barnAv(n.id).forEach(function(c){ if(c.niva === 'lovnod') u.push(c); else u = u.concat(lovUnder(c)); }); return u; }
     function scopeAv(node, pref){
       var ark = node.arskursRelevans || {};
       var nu = AR_ORDN[pref.arskurs] || 0;
@@ -213,11 +220,12 @@
       var stodM = (node.arskursRelevans && node.arskursRelevans[PREF.arskurs] === 'stod') ? 'stöd' : '';
       var markM = stodM || rollM;
       var fM = (fordj && !stodM && !status.gra && !kommer) ? '<span class="roll-f" title="fördjupning">F</span>' : '';
-      /* HORISONT-MÄRKET PÅ LÖVEN (Joachim 2026-12-20, efter 99ff0ce, punkt 1): kartan visar märket med samma regel som
-         momentsidan (Momentsida.horisontLov → Momentsida.badge): lövets årskurs och roll mot elevens årskurs
-         (config.arskurs). Alla löv; ingen egen regel för kartan. Grenarna och metodträdet (config.horisont: false)
-         som förut. */
-      if(isLov && HZ) fM = window.Momentsida.horisontLov(node, AR_ORDN[PREF.arskurs]);
+      /* HORISONT-MÄRKET (Joachim 2026-12-20): kartan och metodträdet visar märket med momentsidans regel
+         (Momentsida.horisontLov och horisontGrupp → Momentsida.badge): lövets årskurs och roll mot elevens årskurs. Ett
+         löv för sig, en gren efter sina löv. En regel överallt; utan momentsida.js (eller med config.horisont: false) som
+         förut. */
+      if(HZ && !opts.root) fM = isLov ? window.Momentsida.horisontLov(HZ_NOD(node), hzAr())
+                                     : window.Momentsida.horisontGrupp(lovUnder(node).map(HZ_NOD), hzAr());
       var markTitle = stodM ? 'stöd – valbart stödspår' : node.roll;
       var orsak = status.gra ? '<span class="gra-orsak">' + (status.orsak === 'framtid' ? (config.orsakFramtid || 'framtid') : 'bortvalt') + '</span>' : '';
       var kommerFlagga = kommer ? '<span class="kommer-flagga" title="Inte byggt än – kommer senare">kommer</span>' : '';

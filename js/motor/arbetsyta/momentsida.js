@@ -16,8 +16,11 @@
      Momentsida.elevensAr(standard)                  elevens årskurs från ingången: ?ar=7|8|9 (t.ex. ?ar=8 från åk 8),
                                                      annars standard (sidans egen årskurs). Skalet minns den: bladens,
                                                      testens och metodträningens länkar får den som ?ar=.
-     Momentsida.horisontLov(lov, elevensAr)          märket för ett löv på kartan: samma regel som för ett moment
-                                                     (m.nod = lövet; annars lövets årskurs och roll).
+     Momentsida.horisontLov(lov, elevensAr)          märket för ett löv på kartan och i metodträdet: samma regel som
+                                                     för ett moment (lövets relevans i elevens år; annars lövets
+                                                     årskurs och roll).
+     Momentsida.horisontGrupp(löv, elevensAr)        märket för en grupp löv (en gren, ett moment med flera blad):
+                                                     lägsta årskurs i elevens år; kärna om ett av de löven är kärna.
      Momentsida.medRetur(href)                       länken med ?ar= och ?retur= (momentsidan med samma moment, samma
                                                      årskurs och sidans egen ?retur=, relativ från länkens sida); länken
                                                      själv relativ från momentsidan, som sidan skrev den.
@@ -63,18 +66,34 @@ function horisont(m, tax, elevensAr){
     if(rel === 'mal') return badge(elevensAr, 'karna', elevensAr);
     if(rel === 'fordjupning') return badge(elevensAr, 'fordjupning', elevensAr);
   }
-  if(m.blad){   // härleds: lägsta årskurs bland bladens noder; kärna om någon nod är kärna
-    var noder = m.blad.map(function(b){ return nod(tax, b.nod); }).filter(Boolean);
-    ar = Math.min.apply(null, noder.map(arUrNod).filter(function(x){ return x; }));
-    roll = noder.some(function(n){ return n.roll === 'karna'; }) ? 'karna' : (noder[0] && noder[0].roll);
-  }
+  if(m.blad) return horisontGrupp(m.blad.map(function(b){ return nod(tax, b.nod); }).filter(Boolean), elevensAr);
+  return badge(ar, roll, elevensAr);
+}
+/* LÖVETS ÅRSKURS OCH ROLL I ELEVENS ÅR (en regel överallt, Joachim 2026-12-20): relevansen i elevens år först (mal →
+   elevens år och kärna, fordjupning → elevens år och fördjupning), annars lövets årskurs (första år med mal, annars
+   första relevanta år) och roll. */
+function iElevensAr(n, elevensAr){
+  var r = n && n.arskursRelevans ? n.arskursRelevans['ak' + elevensAr] : null;
+  if(r === 'mal') return { ar: elevensAr, roll: 'karna' };
+  if(r === 'fordjupning') return { ar: elevensAr, roll: 'fordjupning' };
+  return { ar: arUrNod(n), roll: n && n.roll };
+}
+/* EN GRUPP LÖV (ett moment med flera blad, en gren på kartan eller i metodträdet): lägsta årskurs bland löven, i
+   elevens år; bland löven med den årskursen kärna om något är kärna, annars det förstas roll. */
+function horisontGrupp(lov, elevensAr){
+  var e = (lov || []).filter(Boolean).map(function(n){ return iElevensAr(n, elevensAr); }).filter(function(x){ return x.ar; });
+  if(!e.length) return '';
+  var ar = Math.min.apply(null, e.map(function(x){ return x.ar; }));
+  var lagsta = e.filter(function(x){ return x.ar === ar; });
+  var roll = lagsta.some(function(x){ return x.roll === 'karna'; }) ? 'karna' : lagsta[0].roll;
   return badge(ar, roll, elevensAr);
 }
 /* KARTANS LÖV (Joachim 2026-12-20): samma regel som momentsidans, ingen egen för kartan. Lövet är momentets nod (m.nod:
    relevansen i elevens år); annars lövets årskurs (första år med 'mal', annars första relevanta år) och roll. */
 function horisontLov(lov, elevensAr){
   if(!lov) return '';
-  return horisont({ nod: lov.id, ar: arUrNod(lov), roll: lov.roll }, [lov], elevensAr);
+  var e = iElevensAr(lov, elevensAr);
+  return badge(e.ar, e.roll, elevensAr);
 }
 /* HORISONT-BADGEN (KONVENTIONER, nov 2026): doc-år = elevens + kärna → 7/8/9 (Nu); doc-år = elevens +
    fördjupning → F; doc-år > elevens → FF; doc-år < elevens → R. */
@@ -262,7 +281,7 @@ function montera(o){
   return { scen: scen, ram: ram };
 }
 
-window.Momentsida = { horisont: horisont, horisontLov: horisontLov, badge: badge, elevensAr: elevensAr, sektion: sektion,
+window.Momentsida = { horisont: horisont, horisontLov: horisontLov, horisontGrupp: horisontGrupp, badge: badge, elevensAr: elevensAr, sektion: sektion,
                       sektionKommer: sektionKommer, el: el, montera: montera, metodtraning: metodtraning,
                       returAdress: returAdress, medRetur: medRetur, ar: function(){ return AR_SIDA; } };
 })();

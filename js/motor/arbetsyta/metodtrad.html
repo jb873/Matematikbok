@@ -14,6 +14,7 @@
      full höjd utan egen scroll: sidan sätter ramens höjd efter innehållet (Joachim 2026-11-24). Ingen nätväg. -->
 <link rel="stylesheet" href="../../../fonts/fonts.css?v=d5d13317">
 <link rel="stylesheet" href="../../karta/karta.css?v=c8ea14db">
+<link rel="stylesheet" href="horisont.css?v=3ab5083e">   <!-- horisont-märket (momentsidans regel, 2026-12-20) -->
 <style>
   .wrap{padding-top:14px;}
   html,body{overflow:hidden;}   /* ingen egen scroll i rutan: ramen får trädets höjd */
@@ -37,7 +38,7 @@
 <script src="../../mastery.js?v=cbd38426"></script>
 <script src="../../mastery-k3.js?v=de52e592"></script>
 <script src="../../mastery-k4.js?v=d0311038"></script>
-<script src="../../karta/karta-motor.js?v=0978cf0f"></script>
+<script src="../../karta/karta-motor.js?v=0adf47b1"></script>
 <script>
 (function(){
   /* DATAN ur momentsidan: { rot:{id,namn}, kategorier:[{id,namn,lov:[{id,namn,bank,nod,formaga}]}],
@@ -93,9 +94,24 @@
       return ((log && log.__store) || window.MasteryK3).masteryState(log, minNiva, blekning, lard);
     }
   };
+  // Märket ritas med momentsidans skal (förälderns Momentsida): en regel, en källa.
+  if(!window.Momentsida) try { window.Momentsida = window.parent.Momentsida; } catch(e){}
+  function arElev(){ var a = null; try { a = window.parent.Momentsida.ar(); } catch(e){} return a || ({ ak7: 7, ak8: 8, ak9: 9 })[D.arskurs || 'ak7']; }
+  var TAXN = {};
+  try { Object.keys(window.parent).filter(function(k){ return /_TAXONOMI$/.test(k); }).forEach(function(k){
+    var t = window.parent[k]; ((t && t.noder) || t || []).forEach(function(n){ if(n && n.id && !TAXN[n.id]) TAXN[n.id] = n; }); }); } catch(e){}
+  // Utan nod i taxonomin: trädets årskurs, där 'mal' följer lövets roll (fördjupning → 'fordjupning'), som trädets F förr.
+  function taxNod(n){
+    if(n && n.nod && TAXN[n.nod]) return TAXN[n.nod];
+    if(!n || n.roll !== 'fordjupning') return n;
+    var r = {}; Object.keys(n.arskursRelevans || {}).forEach(function(k){ r[k] = n.arskursRelevans[k] === 'mal' ? 'fordjupning' : n.arskursRelevans[k]; });
+    return { id: n.id, roll: n.roll, arskursRelevans: r };
+  }
   window.KartaMotor.montera({ taxonomi: { noder: NODER }, mastery: TRAD_MASTERY, arskurs: D.arskurs || 'ak7', minNiva: null,
     prefKey: D.prefKey, ramPath: 'drill.html', rotNamn: D.rotNamn, orsakFramtid: D.orsakFramtid,
-    horisont: false });   // trädets märke som förut (F efter rollen); kartans horisont-märke gäller kartan (2026-12-20)
+    /* HORISONT-MÄRKET (Joachim 2026-12-20): momentsidans regel, med elevens år från momentsidan (?ar=) och lövets nod i
+       momentsidans taxonomi (finns den inte där: trädets egen årskurs och roll). */
+    elevensAr: arElev(), horisontNod: taxNod });
 
   /* LÖVEN ÖPPNAR DRILLEN SOM EN EGEN SIDA: drill.html?bank=…&retur=<momentsidan>, i hela fönstret (target _top).
      Retur är relativ från drillsidan (Arbetsyta.retur godtar bara relativa adresser); drillsidan ligger bredvid den

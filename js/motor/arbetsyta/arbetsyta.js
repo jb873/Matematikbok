@@ -30,6 +30,14 @@ function retur(){
 
 function montering(yta, id){ var m = document.createElement('div'); m.className = 'ovn-wrap nf-mount'; m.id = id; yta.appendChild(m); return m; }
 
+/* ÅRSKURSEN VID VÄXELN (Joachim 2026-12-20): sidan skriver om adressen när eleven byter A/B (vidVisa, replaceState med
+   ?retur=). Kom sidan med ?ar= (elevens årskurs från momentsidan) står den kvar i adressen efter bytet. */
+var AR0 = (function(){ try { return new URLSearchParams(location.search).get('ar'); } catch(e){ return null; } })();
+function behallAr(){
+  if(!AR0) return;
+  try { var u = new URL(location.href); if(u.searchParams.get('ar') !== AR0){ u.searchParams.set('ar', AR0); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } } catch(e){}
+}
+
 // VÄXELN: kanonens bladnavigering (.blad-nav-btn), nedtonad i arbetsyta.css. o.rita(m, variant) ritar bladet
 // i sin montering; o.vidVisa(variant) låter sidan sätta det som hör till den (NF_BLAD, adressen).
 function vaxel(o){
@@ -51,6 +59,7 @@ function vaxel(o){
       knappar[k].classList.toggle('is-active', k === b); knappar[k].setAttribute('aria-selected', k === b ? 'true' : 'false');
     });
     if(o.vidVisa) o.vidVisa(b);
+    behallAr();
   }
   var forst = mounts[o.start] ? o.start : o.varianter[0];
   visa(forst);

@@ -288,11 +288,18 @@ KARTAN (Joachim 2026-12-20): kartans löv visar märket med samma regel som mome
 Momentsida.horisontLov(löv, elevens år) → Momentsida.badge, lövets årskurs och roll mot elevens årskurs (kartans
 arskurs). Lövets relevans i elevens år först (mal → årskursen, fordjupning → F), annars lövets årskurs (första år med
 mal) och roll. Alla löv, också grå och "kommer". Kartans sidor laddar momentsida.js och horisont.css; utan dem ritar
-kartmotorn som förut. Grenarna och metodträdet (config.horisont: false) behåller F efter rollen.
+kartmotorn som förut.
+EN REGEL ÖVERALLT (Joachim 2026-12-20): metodträdet och kartans grenar visar märket med samma regel. Lövets årskurs
+och roll i elevens år (Momentsida.horisontLov): relevansen i elevens år först (mal → årskursen och kärna, fordjupning →
+F), annars första år med mal och lövets roll. En grupp löv, alltså en gren eller ett moment med flera blad
+(Momentsida.horisontGrupp): lägsta årskurs bland löven i elevens år; kärna om ett av de löven är kärna, annars det
+förstas roll. Metodträdet läser elevens år från momentsidan (?ar=) och lövens noder i momentsidans taxonomi; ett löv
+som inte finns där får trädets egen årskurs, och fördjupning blir F. Från åk 8 visar Förändringens gren "8".
 ÅRSKURS OCH RETUR I LÄNKARNA (Joachim 2026-12-20): blad, test och metodträning som öppnas från en momentsida får ?ar=
 (elevens årskurs) och ?retur= (momentsidan med samma moment, samma ?ar= och sidans egen ?retur=, relativ från
 länkens sida). Skalet (momentsida.js) lägger till dem på sidans a.nf-blad när de ritas och i metodträdets drillänkar;
-sidorna bygger länkarna som förut. Tillbaka leder därför till sidan eleven kom från, med samma årskurs.
+sidorna bygger länkarna som förut. Tillbaka leder därför till sidan eleven kom från, med samma årskurs. Uppgiftssidan behåller
+?ar= i adressen när eleven växlar mellan A och B (Arbetsyta.vaxel, 2026-12-20).
 
 UPPGIFTER (blad)
 - Blad = nivå + ev. variant: "Blad 1A", "Blad 1B", "Blad 2" — utan mellanslag;
