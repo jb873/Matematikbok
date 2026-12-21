@@ -221,11 +221,11 @@
       var markM = stodM || rollM;
       var fM = (fordj && !stodM && !status.gra && !kommer) ? '<span class="roll-f" title="fördjupning">F</span>' : '';
       /* HORISONT-MÄRKET (Joachim 2026-12-20): kartan och metodträdet visar märket med momentsidans regel
-         (Momentsida.horisontLov och horisontGrupp → Momentsida.badge): lövets årskurs och roll mot elevens årskurs. Ett
+         (Momentsida.horisontLov och horisontGren → Momentsida.badge): lövets årskurs och roll mot elevens årskurs. Ett
          löv för sig, en gren efter sina löv. En regel överallt; utan momentsida.js (eller med config.horisont: false) som
          förut. */
       if(HZ && !opts.root) fM = isLov ? window.Momentsida.horisontLov(HZ_NOD(node), hzAr())
-                                     : window.Momentsida.horisontGrupp(lovUnder(node).map(HZ_NOD), hzAr());
+                                     : window.Momentsida.horisontGren(lovUnder(node).map(HZ_NOD), hzAr());
       var markTitle = stodM ? 'stöd – valbart stödspår' : node.roll;
       var orsak = status.gra ? '<span class="gra-orsak">' + (status.orsak === 'framtid' ? (config.orsakFramtid || 'framtid') : 'bortvalt') + '</span>' : '';
       var kommerFlagga = kommer ? '<span class="kommer-flagga" title="Inte byggt än – kommer senare">kommer</span>' : '';

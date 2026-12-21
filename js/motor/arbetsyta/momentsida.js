@@ -21,6 +21,9 @@
                                                      årskurs och roll).
      Momentsida.horisontGrupp(löv, elevensAr)        märket för en grupp löv (en gren, ett moment med flera blad):
                                                      lägsta årskurs i elevens år; kärna om ett av de löven är kärna.
+     Momentsida.horisontGren(löv, elevensAr)         märket för en gren på kartan och i metodträdet: elevens årskurs
+                                                     om något löv är kärna i elevens år; R bara om alla löv är
+                                                     repetition; annars F/FF efter löven som inte är repetition.
      Momentsida.medRetur(href)                       länken med ?ar= och ?retur= (momentsidan med samma moment, samma
                                                      årskurs och sidans egen ?retur=, relativ från länkens sida); länken
                                                      själv relativ från momentsidan, som sidan skrev den.
@@ -87,6 +90,19 @@ function horisontGrupp(lov, elevensAr){
   var lagsta = e.filter(function(x){ return x.ar === ar; });
   var roll = lagsta.some(function(x){ return x.roll === 'karna'; }) ? 'karna' : lagsta[0].roll;
   return badge(ar, roll, elevensAr);
+}
+/* GRENENS MÄRKE (Joachim 2026-12-21), kartan och metodträdet: ett löv som är kärna i elevens årskurs → elevens årskurs.
+   R bara när alla löv är repetition. F och FF som förut: utan kärna i elevens år gäller gruppregeln på löven som inte
+   är repetition (lägsta årskurs; elevens år → F, senare → FF). */
+function horisontGren(lov, elevensAr){
+  var e = (lov || []).filter(Boolean).map(function(n){ return iElevensAr(n, elevensAr); }).filter(function(x){ return x.ar; });
+  if(!e.length) return '';
+  if(e.some(function(x){ return x.ar === elevensAr && x.roll === 'karna'; })) return badge(elevensAr, 'karna', elevensAr);
+  var ejR = e.filter(function(x){ return x.ar >= elevensAr; });
+  if(!ejR.length) return badge(Math.min.apply(null, e.map(function(x){ return x.ar; })), 'karna', elevensAr);
+  var ar = Math.min.apply(null, ejR.map(function(x){ return x.ar; }));
+  var lagsta = ejR.filter(function(x){ return x.ar === ar; });
+  return badge(ar, lagsta[0].roll, elevensAr);
 }
 /* KARTANS LÖV (Joachim 2026-12-20): samma regel som momentsidans, ingen egen för kartan. Lövet är momentets nod (m.nod:
    relevansen i elevens år); annars lövets årskurs (första år med 'mal', annars första relevanta år) och roll. */
@@ -281,7 +297,7 @@ function montera(o){
   return { scen: scen, ram: ram };
 }
 
-window.Momentsida = { horisont: horisont, horisontLov: horisontLov, horisontGrupp: horisontGrupp, badge: badge, elevensAr: elevensAr, sektion: sektion,
+window.Momentsida = { horisont: horisont, horisontLov: horisontLov, horisontGrupp: horisontGrupp, horisontGren: horisontGren, badge: badge, elevensAr: elevensAr, sektion: sektion,
                       sektionKommer: sektionKommer, el: el, montera: montera, metodtraning: metodtraning,
                       returAdress: returAdress, medRetur: medRetur, ar: function(){ return AR_SIDA; } };
 })();

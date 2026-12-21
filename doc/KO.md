@@ -646,6 +646,27 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   **Godkänt 2026-12-13 (Joachim i nattens order: "jag godkänner allt"):** `elevtext-grind.js --uppdatera`, granskningslistan
   omskriven.
 
+## Grenens märke (order Joachim 2026-12-21)
+
+- [x] **Regeln** (`Momentsida.horisontGren`, kartan och metodträdet): något löv kärna i elevens år → elevens år; R bara
+  när alla löv är repetition; annars F/FF efter löven som inte är repetition (lägsta årskurs). Ett moment med flera blad
+  följer gruppregeln som förut (`horisontGrupp`), så momentsidorna är oförändrade. KONVENTIONER (HORISONT-BADGES,
+  GRENENS MÄRKE).
+- [x] **Mätt före och efter** (8 kartor och kunskapslägen, metodträdet på 25 momentsidor utan ar, ?ar=8, ?ar=9; 490
+  grenar): 23 grenar ändrade, alla från R. R → 8: åk 8:s karta (Prioriteringsregeln och lagar, Prioriteringsregeln,
+  Negativa tal, Räkna med negativa tal, Byta form, Blandad form, Förlänga och förkorta, Addition och subtraktion med
+  bråk, Multiplikation med bråk), ak8/k3 kunskapsläget (Procent), metodträdet med ?ar=8 (Negativa tal, Förenkla
+  uttryck). R → 9: åk 9:s karta (Multiplikation, Division, Beräkningar, Prioriteringsregeln och lagar,
+  Prioriteringsregeln, Förlänga och förkorta, Jämföra bråk), metodträdet med ?ar=9 (Fyra räknesätt,
+  Prioriteringsregeln, Division med stora och små tal). R → FF: Jämföra bråk på åk 8:s karta (se frågan nedan).
+  Skärmbilder i Hämtade filer: grenens-marke-ak8-karta-prioriteringsregeln.png och -jamfora.png.
+- [ ] **En gren med repetition och ett grått löv från senare år visar FF.** Jämföra bråk på åk 8:s karta: fem löv är
+  repetition (mål i åk 7) och ett är mål i åk 9 (Storleksordna med närmevärde, grått "ej åk 8"). Inget löv är kärna i
+  åk 8 och inte alla är repetition, så regeln ger FF. Ska grå löv (inte i elevens år) räknas med för grenen, eller ska
+  grenen visa R när alla löv som gäller i elevens år är repetition? Mätt 2026-12-21.
+- [x] **Grindar:** en i taget med minnesregeln (verktyg/grindlogg/gren-*-b63b983.txt): gröna versionsmärkningen, momentsida (25
+  momentsidor, 0 brott) och uppgift (483 sidor, 5761 uppgifter). Bara lätta grindar (ordern).
+
 ## Märket i metodträdet och årskursen vid A/B (order Joachim 2026-12-20)
 
 - [x] **En regel överallt** (punkt 1). `momentsida.js`: `Momentsida.horisontLov` (ett löv) och nya `Momentsida.horisontGrupp`
@@ -661,9 +682,8 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
 - [x] **Momentsidorna före och efter** (75 mätningar: 25 sidor utan `?ar=`, med `?ar=8` och `?ar=9`): en ändring,
   `ak7/k3/d5-problemlosning-nyformat` med `?ar=8`: första momentet "8" i stället för R (lövens taxonomi `ak7: mal,
   ak8: mal`, alltså kärna i åk 8). Ingen sida i åk 8 länkar dit.
-- [ ] **En gren med repetition och nytt stoff visar R.** Gruppregeln tar lägsta årskurs (som momentets bladväg): i åk 8
-  visar Procent-grenen R fast fem av elva löv är "8", och på åk 8:s karta står "Taluppfattning" R. Ska en gren i
-  stället visa elevens år när något löv är kärna det året? Mätt 2026-12-20.
+- [x] ~~**En gren med repetition och nytt stoff visar R.**~~ **Rättat 2026-12-21 (Grenens märke):** en gren med något löv
+  som är kärna i elevens år visar elevens år; R bara när alla löv är repetition.
 - [x] **Årskursen vid A/B** (punkt 2). `Arbetsyta.vaxel` lägger tillbaka `?ar=` i adressen efter sidans omskrivning
   (en plats, alla uppgiftssidor). Mätt: `ak7/k4/d1-procent` (procentenheter, `?ar=8`), `ak7/k1/d1` (`?ar=8`) och
   `ak7/k3/d5` (`?ar=7`): A → B → A behåller `?ar=` och `?retur=`, Tillbaka till momentsidan med samma årskurs.

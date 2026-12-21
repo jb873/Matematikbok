@@ -291,10 +291,14 @@ mal) och roll. Alla löv, också grå och "kommer". Kartans sidor laddar moments
 kartmotorn som förut.
 EN REGEL ÖVERALLT (Joachim 2026-12-20): metodträdet och kartans grenar visar märket med samma regel. Lövets årskurs
 och roll i elevens år (Momentsida.horisontLov): relevansen i elevens år först (mal → årskursen och kärna, fordjupning →
-F), annars första år med mal och lövets roll. En grupp löv, alltså en gren eller ett moment med flera blad
-(Momentsida.horisontGrupp): lägsta årskurs bland löven i elevens år; kärna om ett av de löven är kärna, annars det
+F), annars första år med mal och lövets roll. En grupp löv, alltså ett moment med flera blad
+(Momentsida.horisontGrupp; för grenar se GRENENS MÄRKE): lägsta årskurs bland löven i elevens år; kärna om ett av de löven är kärna, annars det
 förstas roll. Metodträdet läser elevens år från momentsidan (?ar=) och lövens noder i momentsidans taxonomi; ett löv
 som inte finns där får trädets egen årskurs, och fördjupning blir F. Från åk 8 visar Förändringens gren "8".
+GRENENS MÄRKE (Joachim 2026-12-21): en gren på kartan och i metodträdet (Momentsida.horisontGren) visar elevens
+årskurs när något av grenens löv är kärna i elevens årskurs. R visas bara när alla löv i grenen är repetition. F och FF
+som förut: utan löv som är kärna i elevens år gäller lägsta årskurs bland löven som inte är repetition (elevens år →
+F, senare → FF). Ett moment med flera blad följer gruppregeln ovan (Momentsida.horisontGrupp).
 ÅRSKURS OCH RETUR I LÄNKARNA (Joachim 2026-12-20): blad, test och metodträning som öppnas från en momentsida får ?ar=
 (elevens årskurs) och ?retur= (momentsidan med samma moment, samma ?ar= och sidans egen ?retur=, relativ från
 länkens sida). Skalet (momentsida.js) lägger till dem på sidans a.nf-blad när de ritas och i metodträdets drillänkar;
