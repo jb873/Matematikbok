@@ -1,0 +1,10 @@
+SPEC-FUZZ ÅK8 ALG1 — åttans algebraiska uttryck, bladens egna uppgifter (första fröet + 300 Nytt blad)
+
+  ✓ Tolka uttryck blad 1, uppgift 2 (biljett): 301 uppgifter · antal 2+2 3+2 3+3 4+2 4+3 4+4 · priser 12 par
+  ✓ Tolka uttryck blad 1, uppgift 1 (smörgås): 301 uppgifter · antal 2+2 3+2 3+3 4+2 4+3 4+4 · priser 12 par
+  ✓ Tolka uttryck blad 1, uppgift 3 (bok): 301 uppgifter · antal 2+2 2+3 2+4 2+5 3+2 3+3 3+4 3+5 · priser 12 par
+  ✓ Tolka uttryck blad 2, uppgift 1 (kaka): 301 uppgifter · antal 2+2 3+2 3+3 4+2 4+3 4+4 5+2 5+3 5+4 5+5 · priser 7 par
+  ✓ Skriva uttryck blad 1, grupp 2 (personens längd): 602 rader, bokstaven a, bara cm längre / cm kortare
+  ✓ Skriva uttryck blad 1, valrutan: 903 rader, varav 312 "gånger/dubbelt så många" — inget "till"
+
+✓ SPEC-FUZZ ÅK8 ALG1 GRÖN

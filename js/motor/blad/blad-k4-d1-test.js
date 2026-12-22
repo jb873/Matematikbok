@@ -180,50 +180,18 @@ TEST.hela1 = function(){
   ] });
 };
 
-/* FÖRÄNDRING, TEST 1 (order Joachim 2026-12-18, avsnitt 5 Förändring; F i åk 7, kärna i åk 8): GENERERAD ur
-   doc/innehall/ak8-procent-moment4-forandring-test1.md, ordagrant (samma generator som bladen i
-   blad-k4-d1-forandring.js). Samma svarsrader som bladen: "Förändringen = ▢ − ▢ = ▢" / "Skillnaden = ▢ − ▢ = ▢" och
-   Andelens rad, Delens stegrad med kombinationsraden, flerval och sant/falskt med valrutan. Hakparentesen (vilket blad
-   uppgiften liknar) står i kommentarerna. Mastery: lövet Förändring (proc-forandring:rakna). */
-var TITEL_FORANDRING = { titel: 'Förändring, Test 1' }.titel;
-TEST.forandring1 = function(){
-  var F = window.BLAD_K4_D1_FORANDRING && window.BLAD_K4_D1_FORANDRING.TYPER; if(!F) return null;
-  var fr = F.fr, andel = F.andel, st = F.st, tva = F.tva, val = F.val, SF = F.SF, ORD = F.ORD, E = F.E;
-  return Y.medNod(F.NOD, { titel: TITEL_FORANDRING, grupper: [
-    // 1 [Blad 1]
-    g({ rubrik: 'Hur många procent har priset förändrats?' }.rubrik, [
-        fr(ORD.forandringen, 38, 20, { fraga: { fraga: 'Från 20 kr till 38 kr.' }.fraga }),
-        andel(18, 20, '90/100', { forts: true }),
-        fr(ORD.forandringen, 900, 603, { fraga: { fraga: 'Från 900 kr till 603 kr.' }.fraga }),
-        andel(297, 900, '33/100', { forts: true }) ]),
-    // 2 [Blad 2]
-    g({ rubrik: 'En ryggsäck kostar 380 kr. Den säljs med 15 % rabatt. Vad blir det nya priset?' }.rubrik, [
-        tva(380, 15, 5, E.kr, '−', 380, 57) ]),
-    // 3 [Blad 3]
-    g({ rubrik: 'I år har ett konto 153 följare. Förra året var antalet 50. Hur många procent fler följare är det i år?' }.rubrik, [
-        fr(ORD.skillnaden, 153, 50),
-        andel(103, 50, '206/100', { forts: true }) ]),
-    // 4 [Blad 4]
-    g({ rubrik: 'Antalet besökare i ett museum ökade från 400 till 1 048. Hur många procent ökade antalet?' }.rubrik, [
-        fr(ORD.forandringen, 1048, 400),
-        andel(648, 400, '162/100', { forts: true }) ]),
-    // 5 [Blad 5]
-    g({ rubrik: 'En termos kostar 1 900 kr. Priset höjs med 20 %. Sedan sänks det nya priset med 10 %.' }.rubrik, [
-        tva(1900, 20, 10, E.kr, '+', 1900, 380, { fraga: { fraga: 'Vad kostar den efter höjningen?' }.fraga }),
-        tva(2280, 10, 10, E.kr, '−', 2280, 228, { fraga: { fraga: 'Vad kostar den efter sänkningen?' }.fraga }) ]),
-    // 6 [Blad 6]
-    g({ rubrik: 'Ett pris höjdes från 40 kr till 50 kr. Sam räknar så här: 50 − 40 = 10, 10/50 = 20 %.' }.rubrik, [
-        val([{ alt: 'A Sam har räknat ut förändringen fel.' }.alt, { alt: 'B Inget är fel.' }.alt, { alt: 'C Sam har delat med det nya priset i stället för med det gamla.' }.alt], 'C Sam har delat med det nya priset i stället för med det gamla.', { fraga: { fraga: 'Vad har Sam gjort fel?' }.fraga }),
-        fr(ORD.forandringen, 50, 40, { fraga: { fraga: 'Räkna rätt.' }.fraga }),
-        andel(10, 40, '1/4', { forts: true }) ]),
-    // 7 [Blad 4, Blad 6]
-    g({ rubrik: 'Sant eller falskt? Om ett antal ökar från 25 till 100 har det ökat med 400 %.' }.rubrik, [
-        val(SF, SF[1]) ]),
-    // 8 [Blad 3]
-    g({ rubrik: 'Hur många procent är 143 av 50?' }.rubrik, [
-        andel(143, 50, '286/100') ])
-  ] });
-};
+/* FÖRÄNDRING I K1-FORMATET (order Joachim 2026-12-22): avsnitt 5 har tre moment och ett Test 1 per moment —
+   "Procentuell förändring, Test 1" (forandring1, samma id som förut, nytt innehåll), "Nytt värde, Test 1" (nyttvarde1)
+   och "Mer än 100 %, Test 1" (overhundra1). Testen står i momentfilen blad-k4-forandring-moment.js (ur
+   doc/innehall/ak8-procent-moment4-forandring-k1.md; dagens Test 1 är fördelat på de tre); här listas de, så att
+   uppgiftssidans ?test= hittar dem. */
+var TITEL_FORANDRING = { titel: 'Procentuell förändring, Test 1' }.titel;
+var TITEL_NYTTVARDE = { titel: 'Nytt värde, Test 1' }.titel;
+var TITEL_OVERHUNDRA = { titel: 'Mer än 100 %, Test 1' }.titel;
+function foTest(id){ return function(){ var FT = window.BLAD_K4_FO; return FT ? FT.test(id) : null; }; }
+TEST.forandring1 = foTest('forandring1');
+TEST.nyttvarde1 = foTest('nyttvarde1');
+TEST.overhundra1 = foTest('overhundra1');
 
 /* PROCENTENHETER I K1-FORMATET (order Joachim 2026-12-21): avsnitt 6 har tre moment och ett Test 1 per moment —
    "Jämför med procent, Test 1" (jamfor1), "Procentenheter, Test 1" (procentenheter1, samma id som förut, nytt innehåll)
@@ -239,6 +207,7 @@ TEST.jamforandelar1 = peTest('jamforandelar1');
 
 var TESTER = [ { id: 'test1', titel: TITEL }, { id: 'andelen1', titel: TITEL_ANDELEN }, { id: 'delen1', titel: TITEL_DELEN },
                { id: 'hela1', titel: TITEL_HELA }, { id: 'forandring1', titel: TITEL_FORANDRING },
+               { id: 'nyttvarde1', titel: TITEL_NYTTVARDE }, { id: 'overhundra1', titel: TITEL_OVERHUNDRA },
                { id: 'jamfor1', titel: TITEL_JAMFOR }, { id: 'procentenheter1', titel: TITEL_PROCENTENHETER },
                { id: 'jamforandelar1', titel: TITEL_JAMFORANDELAR } ];
 window.BLAD_K4_D1_TEST = {

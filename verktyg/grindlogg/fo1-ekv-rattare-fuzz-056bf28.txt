@@ -1,0 +1,6 @@
+PROB    ✓ 32000 kedjor: som förut 16828 · upprepning fälld 15172 · oförklarade skillnader 0
+DOM     ✗ sjuans tre blad renderas som i e6a9554, utom K-F:s gruppomslag (ett .eq-grupp per blad: 1/1/1) — skiljer: steg1, steg2, steg3
+  ✗ DOM: sjuans blad renderas annorlunda: steg1, steg2, steg3
+D4      ✓ 32000 kedjor: som förut 18951 · förklarade skillnader: upprepning 7222, bokstav 4301, vändning 1526 (varav förut lösta som nu fälls av en regel: 3979) · OFÖRKLARADE 0 · mildare än förut 0 · JS-fel 0
+
+RÖD · 1 brott

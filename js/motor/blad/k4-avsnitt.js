@@ -12,8 +12,9 @@
    hela med miniräknare", F i åk 7 och kärna i åk 8 (åttans moment 3 länkar hit). Står efter avsnittets moment, märkt F,
    och visas först när bladfilen finns. Samma uppgiftssida; spärren och bladen ur bladfilens MOMENT.
    AVSNITT 5 FÖRÄNDRING (order Joachim 2026-12-18): F i åk 7 (roll, momentets märke) och kärna i åk 8 — åttans moment 4
-   länkar hit (ak8/k3/index.html, ?retur=), ingen kopia. Bladen ur blad-k4-d1-forandring.js, testet forandring1,
-   metodträningens gren Förändring (F1–F6). Kapitelsidan ak7-k4.html visar kortet när det har sin fil.
+   länkar hit (ak8/k3/index.html, ?ar=8 och ?retur=), ingen kopia. Kapitelsidan ak7-k4.html visar kortet när det har sin
+   fil. Sedan 2026-12-22 i k1-formatet, som avsnitt 6: tre moment, sidan ritar dem själv
+   (blad-k4-forandring-moment.js); här står bara avsnittets id för Tillbaka och brödsmulan, ingen data.
    AVSNITT 6 PROCENTENHETER (order Joachim 2026-12-18, "Procent moment 5 Procentenheter och jämförelser"): som avsnitt 5 —
    F i åk 7, kärna i åk 8 (åttans moment 5 länkar hit). Sedan 2026-12-21 i k1-formatet: tre moment, sidan ritar dem
    själv (blad-k4-procentenheter-moment.js); här står bara avsnittets id för Tillbaka och brödsmulan, ingen data.
@@ -38,7 +39,10 @@ var AVSNITT = {
                data: 'BLAD_K4_D1_HELA', gren: 'nf-k4d1-hela', test: 'hela1',
                fMoment: { moment: 'hela_mr', data: 'BLAD_K4_D1_HELA_MR' } },
   forandring: { titel: { titel: 'Förändring' }.titel, mappnamn: 'forandring', moment: 'forandring', momentTitel: { titel: 'Förändring' }.titel,
-               data: 'BLAD_K4_D1_FORANDRING', gren: 'nf-k4d1-forandring', test: 'forandring1', roll: 'fordjupning', nod: 'proc-forandring:rakna' },
+               gren: 'nf-k4d1-forandring', test: 'forandring1', roll: 'fordjupning', nod: 'proc-forandring:rakna',
+               // K1-FORMATET (Joachim 2026-12-22): sidan ritar sina tre moment själv (ak7/k4/forandring/index.html,
+               // blad-k4-forandring-moment.js); här står momentens och testens id för uppgiftssidans Tillbaka.
+               momenten: ['fo-forandring', 'fo-nyttvarde', 'fo-overhundra'], tester: ['forandring1', 'nyttvarde1', 'overhundra1'] },
   procentenheter: { titel: { titel: 'Procentenheter' }.titel, mappnamn: 'procentenheter', moment: 'procentenheter', momentTitel: { titel: 'Procentenheter' }.titel,
                gren: 'nf-k4d1-procentenheter', test: 'procentenheter1', roll: 'fordjupning',
                nod: 'proc-procentenheter:rakna',
@@ -48,7 +52,7 @@ var AVSNITT = {
 };
 var STOD_TEXT = { nr: { etikett: 'Stöd:' }, namn: { etikett: 'Byta form' } };
 
-// Avsnittet för ett moment, ett test eller ett metodlöv (B1 … H7, F1 … F6, E1 … E6) — uppgiftssidans och drillens Tillbaka.
+// Avsnittet för ett moment, ett test eller ett metodlöv (B1 … H7, F1 … F6c, E1 … E6) — uppgiftssidans och drillens Tillbaka.
 function avsnittAv(o){
   o = o || {};
   var id = null;

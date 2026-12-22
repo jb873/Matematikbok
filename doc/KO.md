@@ -646,6 +646,58 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   **Godkänt 2026-12-13 (Joachim i nattens order: "jag godkänner allt"):** `elevtext-grind.js --uppdatera`, granskningslistan
   omskriven.
 
+## Förändring i k1-formatet (order Joachim 2026-12-22)
+
+- [x] **Byggt:** `ak7/k4/forandring` som Procentenheter: tre moment, Procentuell förändring (`proc-forandring:rakna`),
+  Nytt värde (`proc-nyttvarde:rakna`, nytt löv) och Mer än 100 % (`proc-overhundra:rakna`, nytt löv), F i åk 7 och kärna
+  i åk 8. I varje moment: Stöd: Byta form först (aldrig låst), Blad 1 Metod (A och B), Blad 2 Lästal, Blad 3 Svårare,
+  spärren per moment (`k4d1_naddNiva<n>_fo-<moment>`), "<Moment>, Test 1" (`forandring1`, `nyttvarde1`, `overhundra1`) och
+  metodträningens gren: F1 och F6; F2, F5 och F6b; F3, F4 och F6c. F6 är delad efter innehållsfilen (F6 nr 1, 4, 5; F6b
+  nr 3, 7, 8; F6c nr 2, 6), och varje bank loggar på sitt moments löv. Innehållet:
+  `doc/innehall/ak8-procent-moment4-forandring-k1.md` (kontrollräknad; den gamla filen står kvar). En momentfil,
+  `js/motor/blad/blad-k4-forandring-moment.js` (BLAD_K4_FO); alla 98 gamla bladuppgifter (A och B) används en gång, plus de
+  sju nya (M1 Blad 3 uppg. 2 och 4, M2 Blad 3 uppg. 4, tre test-uppgifter). Den gemensamma uppgiftssidan med moment-id
+  `fo-forandring`, `fo-nyttvarde`, `fo-overhundra`. `blad-k4-d1-forandring.js` bantad till radtyperna (540 → 63 rader;
+  ingen annan sida läste bladen, bara momentfilen, metodträningen och drillens källa läser TYPER). Evidensen: drillens
+  poster på `proc-forandring:rakna` med lövet F2 eller F5 flyttas till `proc-nyttvarde:rakna`, med F3 eller F4 till
+  `proc-overhundra:rakna` (`js/mastery-k4.js`, `flyttaForandring`); F1, F6, bladen och testet ligger kvar. Åttans kort
+  (ak8/k3 moment 4) och kortet i `ak7-k4.html` behövde ingen ändring. `spec-fuzz-procent` prövar nu varje blad (A och B)
+  och de tre testen mot k1-filens facit. KONVENTIONER (FÖRÄNDRING I K1-FORMATET).
+- [x] **Röktest** (1366×768, en sida i taget; `verktyg/grindlogg/fo1-rok-056bf28.txt`, `fo1-kedja-056bf28.txt`): 18 blad (A
+  och B), tre tester och F1–F6c gröna: facit ger allt rätt, fel ger fel, **andelen på det nya värdet ger fel** (där en
+  andelsrad följer en förändringsrad: Procentuell förändring, Mer än 100 % och deras test; Nytt värde har inga sådana rader),
+  förändringsraden kräver uppgiftens två tal, inga JS-fel. Gamla adresser `?moment=forandring&blad=1A…6B` leder rätt, också
+  med `?ar=8&retur=`; stödadressen leder till stödet i Procentuell förändring; `?test=forandring1` öppnar det nya testet.
+  Spärren: gamla nycklar öppnar Blad 3 som byggt (nedan), utan nycklar är alla Blad 3 låsta och en gammal adress till ett
+  låst Blad 3 leder till momentsidan. Åk 8: ak8/k3 → Förändring ("8" på alla tre momenten) → Blad 1 → Tillbaka →
+  momentet → Tillbaka till ak8/k3; testen visar `?ar=8&retur=`. Flytten i webbläsaren: F2 och F5 till Nytt värde, F3 och
+  F4 till Mer än 100 %, F1, F6 och bladposten kvar. Skärmbilder i Hämtade filer: forandring-k1-ak7.png,
+  forandring-k1-ak8.png, forandring-k1-nytt-varde-blad3A.png.
+- [x] **Grindar** en i taget med minnesregeln (`verktyg/grindlogg/fo1-*-056bf28.txt`), samordnat med kemi- och
+  poddsessionen: gröna versionsmärkningen, elevtext (0 nya; samma 51 borttagna i låset som förut), momentsida (25 sidor,
+  0 brott), niva-las-upp (9 blad, 3 test och F1–F6c upptäckta, Blad 3 upplåst), uppgift (499 sidor, 5803 uppgifter; de 21
+  nya mäts, de 12 gamla adresserna leder vidare) och fuzzarna spec-fuzz-procent, spec-fuzz-nya-tal, spec-fuzz,
+  spec-fuzz-k2, spec-fuzz-nian, spec-fuzz-akr9, spec-fuzz-ak8-alg1, alg1-gen-fuzz, ekv-parser-fuzz, monster-fuzz,
+  prob-fuzz, uppst-band-fuzz, mellanled-fuzz, slump-fuzz, testgen-fuzz och spec-fuzz-k2-blad. Röd bara ekv-rattare-fuzz
+  med samma 1 brott som förut (öppen punkt under Procentenheter i k1-formatet). Brytning, notation och smalruta kördes
+  inte (samma grindlista som Procentenheter; punkten under Efter 99ff0ce står öppen).
+- [ ] **Gamla adresser, fråga:** ett gammalt blad leder dit de flesta av dess uppgifter hamnade: 1 → Procentuell förändring
+  Blad 1, 2 → Nytt värde Blad 1, 3 och 4 → Mer än 100 % Blad 1, 5 → Nytt värde Blad 2, 6 → Nytt värde Blad 3. Blad 6
+  delades lika (3 + 3 mellan Nytt värde och Mer än 100 %) och går till det första av de två momenten. Stämmer det?
+- [ ] **Spärren, fråga:** den högsta gamla nyckeln `k4d1_naddNiva<n>_forandring` översätts generöst, bara tillägg: n ≥ 2
+  öppnar Blad 3 i Procentuell förändring, n ≥ 3 även i Nytt värde, n ≥ 4 även i Mer än 100 % (gamla blad 1, 2 och 3 bar
+  respektive moments innehåll). Stämmer det?
+- [ ] **F6:s gamla poster, att veta:** dagens F6 är delad på tre moment, men en loggad F6-post visar inte vilken uppgift den
+  kommer från, så den ligger kvar på `proc-forandring:rakna`. De nya bankerna heter F6b och F6c (löv-id `nf-k4d1-F6b`,
+  `-F6c`) och har samma namn i metodträdet som F6, "Jämföra och hitta felet".
+- [ ] **Lövets namn och begrepp, fråga:** `proc-forandring:rakna` heter "Förändring" på kartan; momentet heter Procentuell
+  förändring (avsnittet, åttans kort och Terminsprovets bok 4 heter Förändring). Byta lövets namn till "Procentuell
+  förändring"? Lövets begrepp beskriver fortfarande hela avsnittet ("… nytt värde efter en ökning eller minskning, mer än
+  100 % och flera förändringar efter varandra"). Förslag: "Förändringen i procent av det ursprungliga värdet: hur många
+  procent ett värde har ökat eller minskat." De nya lövens begrepp skrev jag: Nytt värde "Det nya värdet efter en ökning
+  eller minskning i procent, i två steg, och flera förändringar efter varandra steg för steg." och Mer än 100 % "Andelar
+  och förändringar över 100 %: fördubbling, tre gånger så mycket och hur många procent mer." Godkänns de?
+
 ## Svar på frågorna efter d8e995d (order Joachim 2026-12-21)
 
 - [x] **Byggt:** (svar 3) metodträningens loggade poster på `proc-procentenheter:rakna` med lövet E1 eller E2 flyttas

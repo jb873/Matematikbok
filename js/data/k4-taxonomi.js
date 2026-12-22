@@ -12,7 +12,11 @@
         proc-valja:metod         Välja metod                                  (delkapitel 2 Problemlösning: typvalet, Joachim 2026-11-28)
         proc-forandring:rakna    Förändring                                   (avsnitt 5 Förändring, F i åk 7 och kärna i åk 8:
                                  åttans moment 4; Joachim 2026-12-18; rollen kärna som Procentenheter, efter planen
-                                 procent-ak8-plan-v2, Joachim 2026-12-19)
+                                 procent-ak8-plan-v2, Joachim 2026-12-19); sedan 2026-12-22 sjuans avsnitt 5
+                                 moment 1 Procentuell förändring (k1-formatet)
+        proc-nyttvarde:rakna     Nytt värde                                   (sjuans avsnitt 5 moment 2, F i åk 7, kärna i åk 8;
+                                 order Joachim 2026-12-22, Förändring i k1-formatet)
+        proc-overhundra:rakna    Mer än 100 %                                 (sjuans avsnitt 5 moment 3, samma order)
       och fyra lövnoder för åk 8 (Joachim 2026-12-14, Terminsprov åk 8 Procent, analysens beslut 5), efter planens
       moment 5–8 (doc/innehall/plugg-slutprov-ak8-procent-analys.md), åk 8 och kärna:
         proc-procentenheter:rakna    Procentenheter                           (moment 5, Terminsprovets bok 6; hette
@@ -86,6 +90,20 @@ window.K4_TAXONOMI = {
       "id": "proc-forandring:rakna", "namn": "Förändring", "parent": "proc", "niva": "lovnod",
       "arskursRelevans": { "ak7": "fordjupning", "ak8": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
       "begrepp": "Förändringen i procent av det ursprungliga värdet, nytt värde efter en ökning eller minskning, mer än 100 % och flera förändringar efter varandra.",
+      "visning": null
+    },
+    /* ── Sjuans avsnitt 5 i k1-formatet (order Joachim 2026-12-22): ett löv per moment. Moment 1 Procentuell förändring
+       behåller proc-forandring:rakna; moment 2 och 3 får nya löv, F i åk 7 och kärna i åk 8 som Förändring. ── */
+    {
+      "id": "proc-nyttvarde:rakna", "namn": "Nytt värde", "parent": "proc", "niva": "lovnod",
+      "arskursRelevans": { "ak7": "fordjupning", "ak8": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
+      "begrepp": "Det nya värdet efter en ökning eller minskning i procent, i två steg, och flera förändringar efter varandra steg för steg.",
+      "visning": null
+    },
+    {
+      "id": "proc-overhundra:rakna", "namn": "Mer än 100 %", "parent": "proc", "niva": "lovnod",
+      "arskursRelevans": { "ak7": "fordjupning", "ak8": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
+      "begrepp": "Andelar och förändringar över 100 %: fördubbling, tre gånger så mycket och hur många procent mer.",
       "visning": null
     },
 

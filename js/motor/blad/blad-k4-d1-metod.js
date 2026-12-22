@@ -576,49 +576,64 @@ Object.keys(BANK_H).forEach(function(id){ BANK[id] = BANK_H[id]; });
    mallen först, med lika stor chans; mallen bestämmer slaget (riktningen, det ursprungliga värdets klass, steget eller
    frågan) och lövets talregel nedan drar talen. Inga nya tal ger ett par (från, till), en andel eller en del (H, p %)
    som finns i bladen 1–6 A och B eller i testet (FORBJUDNA, ur samma generator som bladen). F6 har bara författade
-   uppgifter. Mastery: alla sex löv loggar till lövet Förändring (proc-forandring:rakna) i kapitel 4:s store. F i åk 7
-   (grenens och lövens roll), kärna i åk 8. */
+   uppgifter. Mastery: lövet för sitt moment (se nedan, 2026-12-22) i kapitel 4:s store. F i åk 7 (grenens och lövens
+   roll), kärna i åk 8. */
 var NAMN_F = {
   F1: { namn: 'Procentuell förändring' }.namn,
   F2: { namn: 'Nytt värde i två steg' }.namn,
   F3: { namn: 'Mer än 100 %' }.namn,
   F4: { namn: 'Förändring över 100 %' }.namn,
   F5: { namn: 'Upprepade förändringar steg för steg' }.namn,
-  F6: { namn: 'Jämföra och hitta felet' }.namn
+  F6: { namn: 'Jämföra och hitta felet' }.namn,
+  F6b: { namn: 'Jämföra och hitta felet' }.namn,
+  F6c: { namn: 'Jämföra och hitta felet' }.namn
 };
 var GREN_F = { namn: 'Förändring' }.namn, FORANDRING = 'proc-forandring:rakna';
+/* FÖRÄNDRING I K1-FORMATET (order Joachim 2026-12-22): ett löv per moment (blad-k4-forandring-moment.js). F1 hör till
+   Procentuell förändring och loggar på proc-forandring:rakna, F2 och F5 till Nytt värde (proc-nyttvarde:rakna), F3 och F4
+   till Mer än 100 % (proc-overhundra:rakna). F6:s uppgifter fördelas efter innehåll (innehållsfilen
+   doc/innehall/ak8-procent-moment4-forandring-k1.md, beslut 3) och loggar på sitt moments löv: F6 (dagens nr 1, 4, 5)
+   Procentuell förändring, F6b (nr 3, 7, 8) Nytt värde, F6c (nr 2, 6) Mer än 100 %. F6 behåller sitt löv-id, så att
+   loggen från dagens F6 (som stannar på proc-forandring:rakna) färgar samma löv. Uppgifterna och talreglerna
+   oförändrade. FORBJUDNA ur bladen 1–3 A och B och de tre testen i blad-k4-forandring-moment.js (dagens alla nycklar
+   och de nya uppgifternas). */
+var NYTTVARDE = 'proc-nyttvarde:rakna', OVERHUNDRA = 'proc-overhundra:rakna';
 function FT(){ return window.BLAD_K4_D1_FORANDRING.TYPER; }
-// Paren, andelarna och delarna i bladen och testet (nyckel "par min max", "andel del hela", "del H p").
+// Paren, andelarna och delarna i bladen och testen (nyckel "par min max", "andel del hela", "del H p").
 var FORBJUDNA = (function(){ var s = {}; [
   'andel 10 40', 'andel 100 250', 'andel 100 80', 'andel 102 300', 'andel 103 50', 'andel 11 20', 'andel 110 55',
   'andel 112 50', 'andel 114 150', 'andel 114 200', 'andel 116 200', 'andel 1185 500', 'andel 12 120',
-  'andel 120 150', 'andel 126 600', 'andel 126 700', 'andel 128 160', 'andel 13 50', 'andel 135 150', 'andel 138 92',
-  'andel 14 50', 'andel 143 50', 'andel 144 400', 'andel 1440 500', 'andel 15 150', 'andel 15 60', 'andel 150 100',
-  'andel 150 250', 'andel 150 50', 'andel 1520 800', 'andel 1610 700', 'andel 170 85', 'andel 18 20', 'andel 20 200',
-  'andel 20 80', 'andel 200 250', 'andel 210 250', 'andel 24 120', 'andel 26 50', 'andel 264 600', 'andel 266 14',
-  'andel 297 900', 'andel 30 150', 'andel 30 250', 'andel 30 30', 'andel 31 25', 'andel 322 700', 'andel 332 400',
-  'andel 34 200', 'andel 34 25', 'andel 342 18', 'andel 35 35', 'andel 350 700', 'andel 368 800', 'andel 39 25',
-  'andel 44 50', 'andel 48 120', 'andel 48 80', 'andel 49 50', 'andel 5 25', 'andel 50 125', 'andel 51 150',
-  'andel 536 800', 'andel 55 250', 'andel 567 300', 'andel 580 250', 'andel 6 60', 'andel 60 150', 'andel 60 250',
-  'andel 635 500', 'andel 64 160', 'andel 648 400', 'andel 70 50', 'andel 74 20', 'andel 75 250', 'andel 78 25',
-  'andel 8 80', 'andel 80 40', 'andel 810 300', 'andel 82 50', 'andel 822 600', 'andel 84 200', 'andel 84 700',
-  'andel 85 85', 'andel 87 300', 'andel 88 160', 'andel 95 250', 'andel 99 75', 'del 1000 15', 'del 1020 20',
-  'del 1080 20', 'del 1100 10', 'del 1120 10', 'del 120 50', 'del 1200 10', 'del 12000 4', 'del 1210 10',
-  'del 1280 10', 'del 1400 20', 'del 1600 20', 'del 180 5', 'del 1900 20', 'del 2000 10', 'del 2000 20',
-  'del 20000 5', 'del 2200 10', 'del 2280 10', 'del 230 40', 'del 2400 20', 'del 300 16', 'del 300 2', 'del 300 25',
-  'del 320 20', 'del 350 30', 'del 380 15', 'del 390 30', 'del 400 20', 'del 460 40', 'del 480 15', 'del 480 35',
-  'del 520 35', 'del 550 70', 'del 600 10', 'del 600 4', 'del 660 10', 'del 700 10', 'del 700 25', 'del 710 40',
-  'del 760 75', 'del 80 50', 'del 800 16', 'del 850 20', 'del 875 20', 'del 900 10', 'del 900 18', 'del 900 20',
-  'del 990 10', 'par 100 250', 'par 116 200', 'par 120 144', 'par 120 150', 'par 125 175', 'par 14 280',
-  'par 150 165', 'par 150 250', 'par 150 264', 'par 150 270', 'par 150 285', 'par 160 288', 'par 18 360',
-  'par 180 200', 'par 198 300', 'par 20 25', 'par 20 38', 'par 200 234', 'par 213 300', 'par 24 50', 'par 25 59',
-  'par 250 280', 'par 250 305', 'par 250 310', 'par 250 345', 'par 250 400', 'par 250 450', 'par 250 460',
-  'par 250 830', 'par 256 400', 'par 30 60', 'par 300 1110', 'par 300 867', 'par 35 70', 'par 36 50', 'par 37 50',
-  'par 40 120', 'par 40 50', 'par 400 1048', 'par 432 800', 'par 50 153', 'par 50 162', 'par 50 200', 'par 50 99',
-  'par 500 1135', 'par 500 1940', 'par 55 165', 'par 574 700', 'par 60 66', 'par 60 75', 'par 600 1422',
-  'par 600 726', 'par 600 864', 'par 603 900', 'par 700 1022', 'par 700 1050', 'par 72 120', 'par 72 160',
-  'par 72 80', 'par 75 174', 'par 80 100', 'par 80 128', 'par 80 180', 'par 800 1336', 'par 800 2320', 'par 84 200',
-  'par 85 170', 'par 85 255', 'par 86 200', 'par 90 150', 'par 92 230', 'par 96 160', 'par 99 150'
+  'andel 120 150', 'andel 120 250', 'andel 126 600', 'andel 126 700', 'andel 128 160', 'andel 13 50',
+  'andel 135 150', 'andel 138 92', 'andel 14 50', 'andel 143 50', 'andel 144 400', 'andel 1440 500', 'andel 15 150',
+  'andel 15 60', 'andel 150 100', 'andel 150 250', 'andel 150 50', 'andel 1520 800', 'andel 1610 700',
+  'andel 170 85', 'andel 171 300', 'andel 18 20', 'andel 20 200', 'andel 20 80', 'andel 200 250', 'andel 210 250',
+  'andel 24 120', 'andel 26 50', 'andel 264 600', 'andel 266 14', 'andel 285 500', 'andel 297 900', 'andel 30 150',
+  'andel 30 250', 'andel 30 30', 'andel 31 25', 'andel 322 700', 'andel 332 400', 'andel 34 200', 'andel 34 25',
+  'andel 342 18', 'andel 35 35', 'andel 350 700', 'andel 368 800', 'andel 39 25', 'andel 40 250', 'andel 44 50',
+  'andel 474 600', 'andel 48 120', 'andel 48 80', 'andel 49 50', 'andel 5 125', 'andel 5 25', 'andel 50 125',
+  'andel 51 150', 'andel 52 200', 'andel 536 800', 'andel 55 250', 'andel 567 300', 'andel 580 250', 'andel 6 60',
+  'andel 60 150', 'andel 60 250', 'andel 635 500', 'andel 64 160', 'andel 648 400', 'andel 70 50', 'andel 74 20',
+  'andel 75 250', 'andel 78 25', 'andel 8 80', 'andel 80 40', 'andel 810 300', 'andel 82 50', 'andel 822 600',
+  'andel 84 200', 'andel 84 300', 'andel 84 700', 'andel 85 85', 'andel 87 300', 'andel 88 160', 'andel 95 250',
+  'andel 99 75', 'del 1000 15', 'del 1020 20', 'del 1080 20', 'del 1100 10', 'del 1120 10', 'del 120 50',
+  'del 1200 10', 'del 12000 4', 'del 1210 10', 'del 1280 10', 'del 1400 20', 'del 1600 20', 'del 1680 10',
+  'del 180 5', 'del 1900 20', 'del 2000 10', 'del 2000 20', 'del 20000 5', 'del 2100 10', 'del 2100 20',
+  'del 2200 10', 'del 2280 10', 'del 230 40', 'del 2310 20', 'del 2400 20', 'del 2520 20', 'del 2800 10',
+  'del 2800 20', 'del 300 16', 'del 300 2', 'del 300 25', 'del 320 20', 'del 3360 10', 'del 350 30', 'del 380 15',
+  'del 390 30', 'del 400 20', 'del 460 40', 'del 480 15', 'del 480 35', 'del 520 35', 'del 550 70', 'del 600 10',
+  'del 600 4', 'del 660 10', 'del 700 10', 'del 700 25', 'del 700 40', 'del 710 40', 'del 760 75', 'del 80 50',
+  'del 800 14', 'del 800 16', 'del 850 20', 'del 875 20', 'del 900 10', 'del 900 18', 'del 900 20', 'del 990 10',
+  'par 100 250', 'par 116 200', 'par 120 125', 'par 120 144', 'par 120 150', 'par 125 175', 'par 129 300',
+  'par 130 250', 'par 14 280', 'par 148 200', 'par 150 165', 'par 150 250', 'par 150 264', 'par 150 270',
+  'par 150 285', 'par 160 288', 'par 18 360', 'par 180 200', 'par 198 300', 'par 20 25', 'par 20 38', 'par 200 234',
+  'par 210 250', 'par 213 300', 'par 215 500', 'par 216 300', 'par 24 50', 'par 25 59', 'par 250 280', 'par 250 305',
+  'par 250 310', 'par 250 345', 'par 250 400', 'par 250 450', 'par 250 460', 'par 250 830', 'par 256 400',
+  'par 30 60', 'par 300 1110', 'par 300 867', 'par 35 70', 'par 36 50', 'par 37 50', 'par 40 120', 'par 40 50',
+  'par 400 1048', 'par 432 800', 'par 50 153', 'par 50 162', 'par 50 200', 'par 50 99', 'par 500 1135',
+  'par 500 1940', 'par 55 165', 'par 574 700', 'par 60 66', 'par 60 75', 'par 600 1422', 'par 600 726',
+  'par 600 864', 'par 603 900', 'par 700 1022', 'par 700 1050', 'par 72 120', 'par 72 160', 'par 72 80',
+  'par 75 174', 'par 80 100', 'par 80 128', 'par 80 180', 'par 800 1336', 'par 800 2320', 'par 84 200', 'par 85 170',
+  'par 85 255', 'par 86 200', 'par 90 150', 'par 92 230', 'par 96 160', 'par 99 150'
 ].forEach(function(k){ s[k] = 1; }); return s; })();
 function forbjuden(k){ return !!FORBJUDNA[k]; }
 // Steget i Delens stegrad (F2:s talregel, facitvägen): 25 och 75 % → 25 %, jämna tiotal → 10 %, 5, 15 … → 5 %, annars 1 %.
@@ -723,26 +738,26 @@ function draF5(m){ return function(rnd){
   return { H: H, p1: m.p1, u1: m.u1, p2: m.p2, u2: m.u2, nyckel: H + ' ' + (m.u1 ? '+' : '−') + m.p1 + ' ' + (m.u2 ? '+' : '−') + m.p2 };
 }; }
 
-/* ── F6: Joachims uppgifter (flerval och sant/falskt, svaren i olika ordning) ── */
+/* ── F6, F6b, F6c: Joachims uppgifter (flerval och sant/falskt, svaren i olika ordning), fördelade på momenten ── */
 function altF(lista){ return lista; }
 var BANK_F = {
   F1: { namn: NAMN_F.F1, nod: FORANDRING, rad: radF1, dra: draF1,
     mallar: [ { u: 25, n: 38 }, { u: 50, n: 46 }, { u: 500, n: 790 }, { u: 500, n: 260 }, { u: 125, n: 200 },
               { u: 150, n: 105 }, { u: 250, n: 430 }, { u: 150, n: 81 }, { u: 60, n: 78 }, { u: 250, n: 180 } ] },
-  F2: { namn: NAMN_F.F2, nod: FORANDRING, rad: radF2, dra: draF2,
+  F2: { namn: NAMN_F.F2, nod: NYTTVARDE, rad: radF2, dra: draF2,
     mallar: [ { sak: 'cykel', H: 210, p: 40, upp: true }, { sak: 'lampa', H: 800, p: 40, upp: false },
               { sak: 'mössa', H: 700, p: 8, upp: true }, { sak: 'kamera', H: 1200, p: 12, upp: false },
               { sak: 'stol', H: 340, p: 5, upp: true }, { sak: 'lampa', H: 400, p: 25, upp: false },
               { sak: 'vas', H: 1020, p: 25, upp: true }, { sak: 'ryggsäck', H: 1140, p: 15, upp: false },
               { sak: 'kamera', H: 200, p: 6, upp: true }, { sak: 'keps', H: 400, p: 65, upp: false } ] },
-  F3: { namn: NAMN_F.F3, nod: FORANDRING, rad: radF3, dra: draF3,
+  F3: { namn: NAMN_F.F3, nod: OVERHUNDRA, rad: radF3, dra: draF3,
     mallar: [ { a: 1491, b: 700, mer: false }, { a: 2394, b: 900, mer: false }, { a: 2280, b: 800, mer: false },
               { a: 1086, b: 600, mer: false }, { a: 1080, b: 900, mer: true }, { a: 2112, b: 800, mer: true },
               { a: 596, b: 200, mer: true }, { a: 332, b: 200, mer: true } ] },
-  F4: { namn: NAMN_F.F4, nod: FORANDRING, rad: radF1, dra: draF4,
+  F4: { namn: NAMN_F.F4, nod: OVERHUNDRA, rad: radF1, dra: draF4,
     mallar: [ { u: 20, n: 58 }, { u: 50, n: 173 }, { u: 200, n: 702 }, { u: 600, n: 1830 }, { u: 120, n: 432 },
               { u: 40, n: 132 }, { u: 20, n: 48 }, { u: 300, n: 615 } ] },
-  F5: { namn: NAMN_F.F5, nod: FORANDRING, rad: radF5, dra: draF5,
+  F5: { namn: NAMN_F.F5, nod: NYTTVARDE, rad: radF5, dra: draF5,
     mallar: [ { H: 1500, p1: 10, u1: true, p2: 10, u2: false }, { H: 1600, p1: 10, u1: false, p2: 10, u2: true },
               { H: 1300, p1: 20, u1: true, p2: 10, u2: false }, { H: 320, p1: 25, u1: false, p2: 20, u2: true },
               { H: 1500, p1: 20, u1: true, p2: 20, u2: false }, { H: 1300, p1: 10, u1: false, p2: 10, u2: false },
@@ -750,20 +765,24 @@ var BANK_F = {
   F6: { namn: NAMN_F.F6, nod: FORANDRING, uppg: function(){ var T = FT(), val = T.val, SF = T.SF; return [
     uA({ rubrik: 'Ett pris höjs från 120 kr till 150 kr. Hur många procent har priset höjts?' }.rubrik, [
       val([{ alt: 'A 20 %' }.alt, { alt: 'B 25 %' }.alt, { alt: 'C 30 %' }.alt, { alt: 'D 125 %' }.alt], 'B 25 %') ]),
-    uA({ rubrik: 'Ett antal ökar från 30 till 90. Hur många procent har antalet ökat?' }.rubrik, [
-      val([{ alt: 'A 60 %' }.alt, { alt: 'B 300 %' }.alt, { alt: 'C 200 %' }.alt, { alt: 'D 67 %' }.alt], 'C 200 %') ]),
-    uA({ rubrik: 'Sant eller falskt? Om ett pris höjs med 10 % och sedan sänks med 10 % blir det lika högt som från början.' }.rubrik, [
-      val(SF, SF[1]) ]),
     uM({ rubrik: 'Ett pris sänks från 200 kr till 150 kr. Två elever räknar ut sänkningen i procent.' }.rubrik,
        [ val([{ alt: 'A Ola' }.alt, { alt: 'B Mia' }.alt, { alt: 'C Båda' }.alt], 'A Ola', { fraga: { fraga: 'Vem har räknat rätt?' }.fraga }) ],
        [ { fraga: 'Ola: 50/200 = 1/4 = 25 %' }.fraga, { fraga: 'Mia: 50/150 = 1/3 ≈ 33 %' }.fraga ]),
     uA({ rubrik: 'Vilken höjning är störst i procent?' }.rubrik, [
-      val([{ alt: 'A Från 40 kr till 52 kr' }.alt, { alt: 'B Från 200 kr till 240 kr' }.alt, { alt: 'C Från 500 kr till 560 kr' }.alt], 'A Från 40 kr till 52 kr') ]),
-    uA({ rubrik: 'Sant eller falskt? Om ett antal fördubblas har det ökat med 200 %.' }.rubrik, [ val(SF, SF[1]) ]),
+      val([{ alt: 'A Från 40 kr till 52 kr' }.alt, { alt: 'B Från 200 kr till 240 kr' }.alt, { alt: 'C Från 500 kr till 560 kr' }.alt], 'A Från 40 kr till 52 kr') ])
+  ]; } },
+  F6b: { namn: NAMN_F.F6b, nod: NYTTVARDE, uppg: function(){ var T = FT(), val = T.val, SF = T.SF; return [
+    uA({ rubrik: 'Sant eller falskt? Om ett pris höjs med 10 % och sedan sänks med 10 % blir det lika högt som från början.' }.rubrik, [
+      val(SF, SF[1]) ]),
     uA({ rubrik: 'Ett pris höjs med 20 % och sedan med 20 % till. Hur många procent har priset höjts totalt? Pröva med 100 kr.' }.rubrik, [
       val([{ alt: 'A 40 %' }.alt, { alt: 'B 44 %' }.alt, { alt: 'C 20 %' }.alt], 'B 44 %') ]),
     uA({ rubrik: 'Ett pris höjs med 50 %. Hur många procent ska det nya priset sänkas för att bli som förut? Pröva med 100 kr.' }.rubrik, [
       val([{ alt: 'A 50 %' }.alt, { alt: 'B 150 %' }.alt, { alt: 'C 100 %' }.alt, { alt: 'D ungefär 33 %' }.alt], 'D ungefär 33 %') ])
+  ]; } },
+  F6c: { namn: NAMN_F.F6c, nod: OVERHUNDRA, uppg: function(){ var T = FT(), val = T.val, SF = T.SF; return [
+    uA({ rubrik: 'Ett antal ökar från 30 till 90. Hur många procent har antalet ökat?' }.rubrik, [
+      val([{ alt: 'A 60 %' }.alt, { alt: 'B 300 %' }.alt, { alt: 'C 200 %' }.alt, { alt: 'D 67 %' }.alt], 'C 200 %') ]),
+    uA({ rubrik: 'Sant eller falskt? Om ett antal fördubblas har det ökat med 200 %.' }.rubrik, [ val(SF, SF[1]) ])
   ]; } }
 };
 BANK_F.F1.mallar.forEach(function(m){ m.nyckel = m.u + ' → ' + m.n; });
@@ -771,7 +790,7 @@ BANK_F.F4.mallar.forEach(function(m){ m.nyckel = m.u + ' → ' + m.n; });
 BANK_F.F2.mallar.forEach(function(m){ m.nyckel = m.H + ' ' + (m.upp ? '+' : '−') + m.p; });
 BANK_F.F3.mallar.forEach(function(m){ m.nyckel = (m.mer ? 'mer ' : 'av ') + m.a + ' / ' + m.b; });
 BANK_F.F5.mallar.forEach(function(m){ m.nyckel = m.H + ' ' + (m.u1 ? '+' : '−') + m.p1 + ' ' + (m.u2 ? '+' : '−') + m.p2; });
-var ORDNING_F = ['F1', 'F2', 'F3', 'F4', 'F5', 'F6'];
+var ORDNING_F = ['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F6b', 'F6c'];
 Object.keys(BANK_F).forEach(function(id){ BANK[id] = BANK_F[id]; });
 
 /* ═══ GRENEN "PROCENTENHETER" (avsnitt 6, order Joachim 2026-12-18): löven E1–E6 ═══════════════════════════════════

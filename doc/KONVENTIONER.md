@@ -329,6 +329,25 @@ heter Procentenheter, liksom åttans kort för moment 5 (ak8/k3) och momentnamne
 till samma stöd med momentet pe-procentenheter. EVIDENSEN: drillens poster på proc-procentenheter:rakna som bär lövet
 E1 eller E2 (fältet lov, nf-k4d1-E1/-E2) flyttas till proc-jamfor:rakna och de med E6 till proc-jamforandelar:rakna,
 med tidsstämplarna; övriga poster ligger kvar (js/mastery-k4.js, flyttaProcentenheter, vid varje laddning, idempotent).
+FÖRÄNDRING I K1-FORMATET (Joachim 2026-12-22): sjuans avsnitt Förändring (ak7/k4/forandring) är byggt som
+Procentenheter: tre moment, Procentuell förändring (proc-forandring:rakna), Nytt värde (proc-nyttvarde:rakna) och Mer än
+100 % (proc-overhundra:rakna), F i åk 7 och kärna i åk 8. I varje moment Stöd: Byta form (aldrig låst), Blad 1 Metod
+(A och B), Blad 2 Lästal, Blad 3 Svårare, NivaRad-spärren per moment (k4d1_naddNiva<n>_fo-<moment>), "<Moment>, Test 1"
+(test-id forandring1, nyttvarde1, overhundra1) och metodträningens gren: F1 och F6, F2, F5 och F6b, F3, F4 och F6c.
+Dagens F6 är delad efter innehållsfilen (F6 nr 1, 4, 5; F6b nr 3, 7, 8; F6c nr 2, 6), och varje bank loggar på sitt
+moments löv. Innehållet: doc/innehall/ak8-procent-moment4-forandring-k1.md (den gamla innehållsfilen står kvar). Data:
+en momentfil, js/motor/blad/blad-k4-forandring-moment.js (BLAD_K4_FO), med radtyperna ur blad-k4-d1-forandring.js
+(bantad till TYPER; ingen annan sida läste bladen). Uppgiftssidan är den gemensamma med moment-id fo-forandring,
+fo-nyttvarde och fo-overhundra. GAMLA ADRESSER: ?moment=forandring&blad=<n><v> leder till det blad där de flesta av det
+gamla bladets uppgifter hamnade (1 → Procentuell förändring Blad 1, 2 → Nytt värde Blad 1, 3 och 4 → Mer än 100 %
+Blad 1, 5 → Nytt värde Blad 2, 6 → Nytt värde Blad 3; blad 6 delades lika och går till det första av de två
+momenten), med samma variant, ?ar= och ?retur=; ett gammalt stöddokument (?stod=…&moment=forandring) leder till samma
+stöd i Procentuell förändring. SPÄRRENS GAMLA NYCKLAR översätts generöst, bara tillägg: den högsta gamla nyckeln
+k4d1_naddNiva<n>_forandring med n ≥ 2 öppnar Blad 3 i Procentuell förändring, n ≥ 3 även i Nytt värde och n ≥ 4 även
+i Mer än 100 %. EVIDENSEN: drillens poster på proc-forandring:rakna med lövet F2 eller F5 flyttas till
+proc-nyttvarde:rakna och de med F3 eller F4 till proc-overhundra:rakna (js/mastery-k4.js, flyttaForandring, samma regel
+som Procentenheter); F1, F6 (posten visar inte vilken F6-uppgift den kommer från), bladen och testet ligger kvar.
+Åttans länk (ak8/k3 moment 4), ?ar=, ?retur=, brödsmulorna och F-märket i ak7-k4.html som för Procentenheter.
 
 UPPGIFTER (blad)
 - Blad = nivå + ev. variant: "Blad 1A", "Blad 1B", "Blad 2" — utan mellanslag;

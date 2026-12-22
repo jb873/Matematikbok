@@ -1,0 +1,122 @@
+== GAMLA ADRESSER (gamla nycklar 2–6 satta)
+1A → uppgift.html?moment=fo-forandring&blad=1A · Procentuell förändring
+1B → uppgift.html?moment=fo-forandring&blad=1B · Procentuell förändring
+2A → uppgift.html?moment=fo-nyttvarde&blad=1A · Nytt värde
+2B → uppgift.html?moment=fo-nyttvarde&blad=1B · Nytt värde
+3A → uppgift.html?moment=fo-overhundra&blad=1A · Mer än 100 %
+3B → uppgift.html?moment=fo-overhundra&blad=1B · Mer än 100 %
+4A → uppgift.html?moment=fo-overhundra&blad=1A · Mer än 100 %
+4B → uppgift.html?moment=fo-overhundra&blad=1B · Mer än 100 %
+5A → uppgift.html?moment=fo-nyttvarde&blad=2A · Nytt värde
+5B → uppgift.html?moment=fo-nyttvarde&blad=2B · Nytt värde
+6A → uppgift.html?moment=fo-nyttvarde&blad=3A · Nytt värde
+6B → uppgift.html?moment=fo-nyttvarde&blad=3B · Nytt värde
+?moment=forandring&blad=6B&ar=8&retur=../../../ak8/k3/index.html → uppgift.html?moment=fo-nyttvarde&blad=3B&retur=../../../ak8/k3/index.html&ar=8 · Nytt värde · tillbaka http://127.0.0.1:8000/ak8/k3/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 8 → ../../../ak8/index.html","Kapitel 3 → ../../../ak8/k3/index.html","Förändring → http://127.0.0.1:8000/ak7/k4/forandring/index.html?ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Findex.html"]
+?moment=forandring&blad=2A&ar=8&retur=../../../ak8/k3/index.html → uppgift.html?moment=fo-nyttvarde&blad=1A&retur=../../../ak8/k3/index.html&ar=8 · Nytt värde · tillbaka http://127.0.0.1:8000/ak8/k3/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 8 → ../../../ak8/index.html","Kapitel 3 → ../../../ak8/k3/index.html","Förändring → http://127.0.0.1:8000/ak7/k4/forandring/index.html?ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Findex.html"]
+?stod=byta-form&moment=forandring → uppgift.html?stod=byta-form&moment=fo-forandring · Byta form · tillbaka http://127.0.0.1:8000/ak7/k4/forandring/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 7 → ../../../ak7.html","Kapitel 4 → ../../../ak7-k4.html","Förändring → ../forandring/index.html"]
+?stod=byta-form&moment=forandring&ar=8&retur=../../../ak8/k3/index.html → uppgift.html?stod=byta-form&moment=fo-forandring&ar=8&retur=../../../ak8/k3/index.html · Byta form · tillbaka http://127.0.0.1:8000/ak8/k3/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 8 → ../../../ak8/index.html","Kapitel 3 → ../../../ak8/k3/index.html","Förändring → http://127.0.0.1:8000/ak7/k4/forandring/index.html?ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Findex.html"]
+?test=forandring1 → uppgift.html?test=forandring1 · Procentuell förändring, Test 1 · tillbaka http://127.0.0.1:8000/ak7/k4/forandring/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 7 → ../../../ak7.html","Kapitel 4 → ../../../ak7-k4.html","Förändring → ../forandring/index.html"]
+?test=forandring1&ar=8&retur=../../../ak8/k3/index.html → uppgift.html?test=forandring1&ar=8&retur=../../../ak8/k3/index.html · Procentuell förändring, Test 1 · tillbaka http://127.0.0.1:8000/ak8/k3/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 8 → ../../../ak8/index.html","Kapitel 3 → ../../../ak8/k3/index.html","Förändring → http://127.0.0.1:8000/ak7/k4/forandring/index.html?ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Findex.html"]
+== GAMMAL ADRESS TILL BLAD 3 UTAN NYCKLAR
+6A → index.html · Förändring
+== SPÄRREN (momentsidan, gamla nycklar k4d1_naddNiva<n>_forandring)
+tom  ["Procentuell förändring: Blad 3 låst","Nytt värde: Blad 3 låst","Mer än 100 %: Blad 3 låst"] · []
+g2   ["Procentuell förändring: Blad 3 öppet","Nytt värde: Blad 3 låst","Mer än 100 %: Blad 3 låst"] · ["k4d1_naddNiva2_forandring","k4d1_naddNiva3_fo-forandring"]
+g3   ["Procentuell förändring: Blad 3 öppet","Nytt värde: Blad 3 öppet","Mer än 100 %: Blad 3 låst"] · ["k4d1_naddNiva3_fo-forandring","k4d1_naddNiva3_fo-nyttvarde","k4d1_naddNiva3_forandring"]
+g4   ["Procentuell förändring: Blad 3 öppet","Nytt värde: Blad 3 öppet","Mer än 100 %: Blad 3 öppet"] · ["k4d1_naddNiva3_fo-forandring","k4d1_naddNiva3_fo-nyttvarde","k4d1_naddNiva3_fo-overhundra","k4d1_naddNiva4_forandring"]
+g6   ["Procentuell förändring: Blad 3 öppet","Nytt värde: Blad 3 öppet","Mer än 100 %: Blad 3 öppet"] · ["k4d1_naddNiva3_fo-forandring","k4d1_naddNiva3_fo-nyttvarde","k4d1_naddNiva3_fo-overhundra","k4d1_naddNiva6_forandring"]
+alla ["Procentuell förändring: Blad 3 öppet","Nytt värde: Blad 3 öppet","Mer än 100 %: Blad 3 öppet"] · ["k4d1_naddNiva2_forandring","k4d1_naddNiva3_fo-forandring","k4d1_naddNiva3_fo-nyttvarde","k4d1_naddNiva3_fo-overhundra","k4d1_naddNiva3_forandring","k4d1_naddNiva4_forandring","k4d1_naddNiva5_forandring","k4d1_naddNiva6_forandring"]
+== MOMENTSIDAN ÅK 7
+{
+ "url": "/ak7/k4/forandring/index.html",
+ "fel": [],
+ "smulor": [
+  "Matematikbok → ../../../index.html",
+  "Årskurs 7 → ../../../ak7.html",
+  "Kapitel 4 → ../../../ak7-k4.html"
+ ],
+ "brand": "Åk 7",
+ "tillbaka": "http://127.0.0.1:8000/ak7-k4.html",
+ "rader": [
+  "[F] FProcentuell förändring",
+  "[F] FNytt värde",
+  "[F] FMer än 100 %",
+  "[] Dagens träningKommer senare",
+  "[] Test"
+ ],
+ "moment": [
+  {
+   "rad": "FProcentuell förändring",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=fo-forandring&ar=7&retur=../forandring/index.html?moment=fo-forandring&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=fo-forandring&blad=1A&ar=7&retur=../forandring/index.html?moment=fo-forandring&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=fo-forandring&blad=2A&ar=7&retur=../forandring/index.html?moment=fo-forandring&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸Metodträning"
+   ]
+  },
+  {
+   "rad": "FNytt värde",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=fo-nyttvarde&ar=7&retur=../forandring/index.html?moment=fo-nyttvarde&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=fo-nyttvarde&blad=1A&ar=7&retur=../forandring/index.html?moment=fo-nyttvarde&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=fo-nyttvarde&blad=2A&ar=7&retur=../forandring/index.html?moment=fo-nyttvarde&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸Metodträning"
+   ]
+  },
+  {
+   "rad": "FMer än 100 %",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=fo-overhundra&ar=7&retur=../forandring/index.html?moment=fo-overhundra&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=fo-overhundra&blad=1A&ar=7&retur=../forandring/index.html?moment=fo-overhundra&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=fo-overhundra&blad=2A&ar=7&retur=../forandring/index.html?moment=fo-overhundra&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸Metodträning"
+   ]
+  },
+  {
+   "rad": "Dagens träningKommer senare",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=fo-overhundra&ar=7&retur=../forandring/index.html?moment=fo-overhundra&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=fo-overhundra&blad=1A&ar=7&retur=../forandring/index.html?moment=fo-overhundra&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=fo-overhundra&blad=2A&ar=7&retur=../forandring/index.html?moment=fo-overhundra&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸Metodträning"
+   ]
+  }
+ ],
+ "tester": []
+}
+== KORTEN
+ak7-k4.html ["[F] Del 5FFörändringÖppet› → ak7/k4/forandring/index.html","[F] Del 6FProcentenheterÖppet› → ak7/k4/procentenheter/index.html"]
+ak8/k3 ["[] Del 4FörändringÖppet› → ../../ak7/k4/forandring/index.html?ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Findex.html","[] Del 5ProcentenheterÖppet› → ../../ak7/k4/procentenheter/index.html?ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Findex.html"]
+== ÅK 8:S VÄG
+kortet → /ak7/k4/forandring/index.html?ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Findex.html · smulor ["Matematikbok → ../../../index.html","Årskurs 8 → ../../../ak8/index.html","Kapitel 3 → ../../../ak8/k3/index.html"] · tillbaka http://127.0.0.1:8000/ak8/k3/index.html · rader ["[8] 8Procentuell förändring","[8] 8Nytt värde","[8] 8Mer än 100 %","[] Dagens träningKommer senare","[] Test"]
+Blad 1-länken: Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=fo-forandring&blad=1A&ar=8&retur=../forandring/index.html?moment=fo-forandring&ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Findex.html
+Blad 1 → uppgift.html?moment=fo-forandring&blad=1A&retur=../forandring/index.html?moment=fo-forandring&ar=8 · tillbaka http://127.0.0.1:8000/ak7/k4/forandring/index.html?moment=fo-forandring · smulor ["Matematikbok → ../../../index.html","Årskurs 8 → ../../../ak8/index.html","Kapitel 3 → ../../../ak8/k3/index.html","Förändring → http://127.0.0.1:8000/ak7/k4/forandring/index.html?ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Findex.html"]
+Tillbaka → /ak7/k4/forandring/index.html?moment=fo-forandring · tillbaka http://127.0.0.1:8000/ak7-k4.html
+== FLYTTEN
+{"m":{"proc-forandring:rakna":[{"ts":1,"resultat":"ratt","lov":"nf-k4d1-F1"},{"ts":4,"resultat":"ratt","niva":2},{"ts":7,"resultat":"fel","lov":"nf-k4d1-F6"}],"proc-nyttvarde:rakna":[{"ts":0,"resultat":"ratt","niva":1},{"ts":2,"resultat":"ratt","lov":"nf-k4d1-F2"},{"ts":6,"resultat":"ratt","lov":"nf-k4d1-F5"}],"proc-overhundra:rakna":[{"ts":3,"resultat":"fel","lov":"nf-k4d1-F3"},{"ts":5,"resultat":"ratt","lov":"nf-k4d1-F4"}]},"l":{"proc-forandring:rakna":true,"proc-nyttvarde:rakna":true,"proc-overhundra:rakna":true},"fel":[]}
+== ÅK 8:S VÄG MED RÅA LÄNKAR (kedjans väg ovan följde en avkodad länk i proben, inte sidans; omkörd)
+momentsidan (från kortet): /ak7/k4/forandring/index.html?ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Findex.html · tillbaka http://127.0.0.1:8000/ak8/k3/index.html · fel [] · Blad 1 = ../d1-procent/uppgift.html?moment=fo-forandring&blad=1A&ar=8&retur=..%2Fforandring%2Findex.html%3Fmoment%3Dfo-forandring%26ar%3D8%26retur%3D..%252F..%252F..%252Fak8%252Fk3%252Findex.html
+Test-raden (åk 8): Procentuell förändring, Test 1 / Nytt värde, Test 1 / Mer än 100 %, Test 1, alla med ?ar=8&retur= till momentsidan med ?ar=8&retur=ak8/k3
+Blad 1: uppgift.html?moment=fo-forandring&blad=1A&retur=../forandring/index.html?moment=fo-forandring&ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Findex.html&ar=8 · rubrik Procentuell förändring · tillbaka http://127.0.0.1:8000/ak7/k4/forandring/index.html?moment=fo-forandring&ar=8&retur=../../../ak8/k3/index.html · fel []
+Tillbaka → /ak7/k4/forandring/index.html?moment=fo-forandring&ar=8&retur=../../../ak8/k3/index.html · dess tillbaka http://127.0.0.1:8000/ak8/k3/index.html
+åk 7 Test-raden: Procentuell förändring, Test 1 / Nytt värde, Test 1 / Mer än 100 %, Test 1 (?ar=7&retur=../forandring/index.html?ar=7)

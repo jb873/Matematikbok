@@ -20,30 +20,46 @@
   // ligger kvar. Försöken flyttas med sina tidsstämplar och står i tidsordning hos målet; målet får har-varit-lärd-flaggan,
   // och källan behåller sin om något ligger kvar där. Körs vid varje laddning och är idempotent: en flyttad post finns
   // inte längre hos källan, och nya poster från E1, E2 och E6 loggas direkt på de nya löven.
-  var FLYTT_FRAN = 'proc-procentenheter:rakna';
-  var FLYTT_LOV = { 'nf-k4d1-E1': 'proc-jamfor:rakna', 'nf-k4d1-E2': 'proc-jamfor:rakna', 'nf-k4d1-E6': 'proc-jamforandelar:rakna' };
-  function flyttaProcentenheter(){
+  // ── FLYTT: METODTRÄNINGENS EVIDENS TILL FÖRÄNDRINGENS NYA LÖV (order Joachim 2026-12-22, Förändring i k1-formatet) ──
+  // Avsnittet Förändring har tre moment med var sitt löv. F2 och F5 loggade förr på proc-forandring:rakna och loggar nu på
+  // proc-nyttvarde:rakna, F3 och F4 på proc-overhundra:rakna. Samma regel som för Procentenheter: det som redan ligger på
+  // proc-forandring:rakna flyttas där drillens post visar lövet (nf-k4d1-F2 … -F5). F1 hör till momentet Procentuell
+  // förändring och ligger kvar; dagens F6 fördelades på momenten efter uppgift, men posten visar inte vilken av F6:s
+  // uppgifter den kommer från, så den ligger kvar (F6 behåller sitt löv-id, momentet Procentuell förändring). Bladen,
+  // testet och Terminsprovet ligger kvar.
+  var FLYTTAR = [
+    { fran: 'proc-procentenheter:rakna',
+      lov: { 'nf-k4d1-E1': 'proc-jamfor:rakna', 'nf-k4d1-E2': 'proc-jamfor:rakna', 'nf-k4d1-E6': 'proc-jamforandelar:rakna' } },
+    { fran: 'proc-forandring:rakna',
+      lov: { 'nf-k4d1-F2': 'proc-nyttvarde:rakna', 'nf-k4d1-F5': 'proc-nyttvarde:rakna',
+             'nf-k4d1-F3': 'proc-overhundra:rakna', 'nf-k4d1-F4': 'proc-overhundra:rakna' } }
+  ];
+  function flytta(F){
     try {
-      var m = M.lasMatris(), fran = m[FLYTT_FRAN];
+      var m = M.lasMatris(), fran = m[F.fran];
       if(!fran || !fran.length) return 0;
       var kvar = [], mal = {}, n = 0;
       fran.forEach(function(post){
-        var t = post && FLYTT_LOV[post.lov];
+        var t = post && F.lov[post.lov];
         if(t){ (mal[t] = mal[t] || []).push(post); n++; } else kvar.push(post);
       });
       if(!n) return 0;
       Object.keys(mal).forEach(function(t){
         m[t] = (m[t] || []).concat(mal[t]).sort(function(a, b){ return (a.ts || 0) - (b.ts || 0); });
       });
-      if(kvar.length) m[FLYTT_FRAN] = kvar; else delete m[FLYTT_FRAN];
+      if(kvar.length) m[F.fran] = kvar; else delete m[F.fran];
       M.sparMatris(m);
       var lard = M.lasLard();
       Object.keys(mal).forEach(function(t){ lard[t] = true; });
-      if(!kvar.length) delete lard[FLYTT_FRAN];
+      if(!kvar.length) delete lard[F.fran];
       localStorage.setItem(M.LARD_KEY, JSON.stringify(lard));
       return n;
     } catch(e){ return 0; }
   }
+  function flyttaProcentenheter(){ return flytta(FLYTTAR[0]); }
+  function flyttaForandring(){ return flytta(FLYTTAR[1]); }
   flyttaProcentenheter();
+  flyttaForandring();
   M.flyttaProcentenheter = flyttaProcentenheter;
+  M.flyttaForandring = flyttaForandring;
 })();

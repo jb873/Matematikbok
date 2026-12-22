@@ -36,7 +36,7 @@ const args = process.argv.slice(2), opt = n => { const i = args.indexOf(n); retu
 const N = parseInt(opt('--n') || '2000', 10), BARA = opt('--lov'), SABBA = opt('--sabba');
 global.window = global;
 ['motor/figur/svg-andel.js', 'motor/figur/svg-tallinje.js', 'motor/ovamer/nya-tal.js', 'motor/blad/blad-k4-d1-procent.js', 'motor/figur/svg-algebrafigur.js', 'motor/blad/blad-k4-d1-andelen.js', 'motor/blad/blad-k4-d1-delen.js',
- 'motor/blad/blad-k4-d1-hela.js', 'motor/blad/blad-k4-d1-forandring.js', 'motor/blad/blad-k4-d1-procentenheter.js', 'motor/blad/blad-k4-procentenheter-moment.js', 'motor/blad/blad-k4-d1-metod.js', 'motor/blad/blad-k4-d1-test.js'].forEach(f => require(JS(f)));
+ 'motor/blad/blad-k4-d1-hela.js', 'motor/blad/blad-k4-d1-forandring.js', 'motor/blad/blad-k4-forandring-moment.js', 'motor/blad/blad-k4-d1-procentenheter.js', 'motor/blad/blad-k4-procentenheter-moment.js', 'motor/blad/blad-k4-d1-metod.js', 'motor/blad/blad-k4-d1-test.js'].forEach(f => require(JS(f)));
 const NT = window.NyaTal, MET = window.BLAD_K4_D1_METOD;
 if(SABBA === 'regel') MET.REGEL.B4_TAL[20].push(5);          // 5/20 går att förkorta — TALREGEL ska fälla
 
@@ -569,9 +569,11 @@ const talF = s => +String(s).replace(/\s/g, '').replace(',', '.');
 function klartextFacitF(t){
   const ren = t.replace(/(\d) (?=\d{3}(?!\d))/g, '$1');
   return ren.split(/^(?:\d+\. |\*\*\d+\*\* )/m).slice(1).map(blk => {
-    const item = [], re = /100 % = (\d+) [^|]*\| (\d+) % = (\d+)\/(\d+) = (\d+) [^|]*\| (\d+) % = (\d+) · (\d+) = (\d+) [^|]*\| (\d+) ([+−]) (\d+) = (\d+)|(Förändringen|Skillnaden) = (\d+) − (\d+) = (\d+)|Andelen = ([^%]*?) ?%/g;
+    const item = [], re = /100 % = (\d+) [^|]*\| (\d+) % = (\d+)\/(\d+) = (\d+) [^|]*\| (\d+) % = (\d+) · (\d+) = (\d+) [^|]*\| (\d+) ([+−]) (\d+) = (\d+)|(Förändringen|Skillnaden) = (\d+) − (\d+) = (\d+)|Andelen = ([^%]*?) ?%|100 % = (\d+) [^|]*\| (\d+) % = (\d+)\/(\d+) = (\d+) [^|]*\| (\d+) % = (\d+) · (\d+) = (\d+)/g;
     let x;
     while((x = re.exec(blk))){
+      // Bara delen (Delens stegrad utan kombinationsrad, "Hur många kronor höjs priset?"; k1-formatet 2026-12-22).
+      if(x[19]){ item.push({ typ: 'st', H: +x[19], s: +x[20], d: +x[22], v: +x[23], p: +x[24], f: +x[25], A: +x[27] }); continue; }
       if(x[1]) item.push({ typ: 'tva', H: +x[1], s: +x[2], d: +x[4], v: +x[5], p: +x[6], f: +x[7], A: +x[9], tecken: x[11], ny: +x[13], a: +x[10], b: +x[12] });
       else if(x[14]) item.push({ typ: 'fr', ord: x[14], a: +x[15], b: +x[16], c: +x[17] });
       else item.push({ typ: 'andel', led: x[18].split(' = ').map(s => s.trim()) });
@@ -603,6 +605,11 @@ function jamforF(namn, i, rader, doc){
         if(L[2].form !== 'decimal' || !L[2].valfri || !lika(L[2].svar, v)) b('decimalrutan ' + L[2].svar);
         if(de.length && !lika(talF(de[0]), v)) b('facits decimalform ' + de[0] + ' ≠ ' + v);
         const q1 = brak(L[1].svar); if(q1 && !lika(q1[0] / q1[1], v)) b('bråket ' + L[1].svar + ' har inte andelens värde');
+      } else if(k.typ === 'st'){
+        if(r.typ !== 'stegrad' || r.kombo || r.hela == null){ b('Delens stegrad saknas (' + r.typ + ')'); return; }
+        const egen = { H: r.hela, s: r.steg, d: 100 / r.steg, v: r.hela * r.steg / 100, p: r.procent, f: r.procent / r.steg, A: r.hela * r.procent / 100 };
+        const olika = Object.keys(egen).filter(n => !(egen[n] === k[n] || lika(egen[n], k[n])));
+        if(olika.length) b('stegraden ' + olika.map(n => n + ' ' + egen[n] + ' ≠ ' + k[n]).join(', '));
       } else {
         const h = (r.helheter || [])[0], K = r.kombo || {};
         if(!h){ b('stegraden saknas'); return; }
@@ -624,9 +631,11 @@ function talIF(rader, ut){
     else if(r.typ === 'flerled' && r.vansterText === 'Andelen') ut.add('andel ' + r.led[0].svar.replace('/', ' '));
   });
 }
-const BLADTAL = new Set(), FD = window.BLAD_K4_D1_FORANDRING;
-if(FD) FD.idn().forEach(id => FD.blad(id).grupper.forEach(g => talIF(g.rader, BLADTAL)));
-if(window.BLAD_K4_D1_TEST && window.BLAD_K4_D1_TEST.test('forandring1')) window.BLAD_K4_D1_TEST.test('forandring1').grupper.forEach(g => talIF(g.rader, BLADTAL));
+/* FÖRÄNDRING I K1-FORMATET (Joachim 2026-12-22): bladen och testen är de tre momentens (blad-k4-forandring-moment.js),
+   Blad 1–3 A och B och tre Test 1 — dagens alla uppgifter och de nya. */
+const BLADTAL = new Set(), FOM = window.BLAD_K4_FO, TESTID_F = ['forandring1', 'nyttvarde1', 'overhundra1'];
+if(FOM) FOM.momenten().forEach(D => D.idn().forEach(id => D.blad(id).grupper.forEach(g => talIF(g.rader, BLADTAL))));
+if(window.BLAD_K4_D1_TEST) TESTID_F.forEach(id => { const T = window.BLAD_K4_D1_TEST.test(id); if(T) T.grupper.forEach(g => talIF(g.rader, BLADTAL)); });
 const F_FORL = [20, 25, 50], F_FORK = [200, 300, 400, 500, 600, 700, 800, 900, 1100, 1200], F_KOMB = [40, 60, 75, 80, 120, 125, 150, 160, 250];
 const nmn = (c, u) => u / sgd(c, u);
 function klassF(c, u){
@@ -700,8 +709,17 @@ function provaF(lov, gr){
   }
   return [['FACIT', 'okänt löv']];
 }
-const KLAR_F = (() => { const t = fs.readFileSync(path.join(ROOT, 'doc/innehall/ak8-procent-moment4-forandring.md'), 'utf8').split(/^# Procent – metodträning/m)[1] || '', ut = {};
-  t.split(/^## /m).slice(1).forEach(del => { const f = del.split('**Facit**')[1]; if(f) ut[del.slice(0, 2)] = klartextFacitF(f.split(/^---|^# /m)[0]); }); return ut; })();
+/* Klartexten i k1-formatet (doc/innehall/ak8-procent-moment4-forandring-k1.md, 2026-12-22): varje moment har sin
+   metodträning (### F1 …), och F6:s uppgifter står i tre delar, en per moment: F6 (Procentuell förändring), F6b (Nytt
+   värde), F6c (Mer än 100 %). */
+const K1_F = fs.readFileSync(path.join(ROOT, 'doc/innehall/ak8-procent-moment4-forandring-k1.md'), 'utf8').replace(/\r/g, '');
+const MOM_F = K1_F.split(/^# Moment \d .*$/m).slice(1);
+const KLAR_F = (() => { const ut = {}, F6 = ['F6', 'F6b', 'F6c'];
+  MOM_F.forEach((mt, mi) => (mt.split(/^## Metodträning$/m)[1] || '').split(/^### /m).slice(1).forEach(del => {
+    const f = del.split('**Facit**')[1]; if(!f) return;
+    const id = del.slice(0, 2) === 'F6' ? F6[mi] : del.slice(0, 2);
+    ut[id] = klartextFacitF(f.split(/^---|^# |^## /m)[0]); }));
+  return ut; })();
 if(SABBA === 'bank' && KLAR_F.F1) KLAR_F.F1[0].kedjor[0].c = 14;        // klartexten säger annat än banken — BANKEN ska fälla
 if(SABBA === 'regel') MET.REGEL.F1_ALDRIG.length = 0;                     // 25, 50 och 75 % släpps in i F1 — TALREGEL ska fälla
 (MET.ORDNING_F || []).forEach(lov => {
@@ -725,7 +743,9 @@ if(SABBA === 'regel') MET.REGEL.F1_ALDRIG.length = 0;                     // 25,
     let lyckat = true; const b = (ben, t) => { lyckat = false; brot(ben, lov, i, t + '  [' + gr.rubrik + ']'); };
     const res = provaF(lov, gr), nyck = (res.filter(r => r[0] === 'nyckel')[0] || [])[1];
     res.filter(r => r[0] !== 'nyckel').forEach(r => b(r[0], r[1]));
-    if(x.blad.grupper[0].logg !== 'proc-forandring:rakna' || x.blad.grupper[0].loggStore !== 'k4') b('FACIT', 'loggar inte till lövet Förändring i k4');
+    // Lövet för momentet (k1-formatet, Joachim 2026-12-22): F1 Procentuell förändring, F2 och F5 Nytt värde, F3 och F4 Mer än 100 %.
+    const LOV_F = { F2: 'proc-nyttvarde:rakna', F5: 'proc-nyttvarde:rakna', F3: 'proc-overhundra:rakna', F4: 'proc-overhundra:rakna' }[lov] || 'proc-forandring:rakna';
+    if(x.blad.grupper[0].logg !== LOV_F || x.blad.grupper[0].loggStore !== 'k4') b('FACIT', 'loggar inte till lövet ' + LOV_F + ' i k4');
     if(nycklar.has(nyck)) b('NY', 'uppgiften är bankens');
     if(senaste.indexOf(nyck) >= 0) b('NY', 'upprepning inom tio');
     senaste.push(nyck); if(senaste.length > 10) senaste.shift();
@@ -738,15 +758,27 @@ if(SABBA === 'regel') MET.REGEL.F1_ALDRIG.length = 0;                     // 25,
   });
   console.log((ok === N ? '✓ ' : '✗ ') + lov + ' — ' + ok + '/' + N + ' nya uppgifter håller (bank ' + n + ', ' + bank.mallar.length + ' mallar)');
 });
-// TESTET: Förändring, Test 1 mot sin klartext (uppgift 1 och 5 har a och b, uppgift 6 ett flerval och en kedja).
-if(!BARA && window.BLAD_K4_D1_TEST){
-  const FT = klartextFacitF(fs.readFileSync(path.join(ROOT, 'doc/innehall/ak8-procent-moment4-forandring-test1.md'), 'utf8').split(/^# Facit/m)[1] || ''), T = window.BLAD_K4_D1_TEST.test('forandring1');
-  if(!T) brot('BANKEN', 'forandring1', 0, 'testet byggs inte');
-  else {
-    T.grupper.forEach((gr, i) => { if(!FT[i]) brot('BANKEN', 'forandring1', i + 1, 'klartexten saknar facit'); else jamforF('forandring1', i, gr.rader, FT[i]); });
-    if(T.grupper.length !== FT.length) brot('BANKEN', 'forandring1', 0, T.grupper.length + ' uppgifter, klartexten ' + FT.length);
-    console.log('  · Förändring, Test 1 — ' + T.grupper.length + ' uppgifter prövade mot klartexten');
-  }
+// BLADEN OCH TESTEN (k1-formatet, Joachim 2026-12-22): varje uppgift i de tre momentens Blad 1–3 A och B och de tre
+// Test 1 mot innehållsfilens facit (### Facit Blad n, **Blad nX**; ### Facit Test 1), uppgift för uppgift.
+if(!BARA && FOM && window.BLAD_K4_D1_TEST){
+  const NAMN_F = ['forandring', 'nyttvarde', 'overhundra'];
+  FOM.momenten().forEach((D, mi) => {
+    const mt = MOM_F[mi] || '';
+    let n = 0;
+    ['1A', '1B', '2A', '2B', '3A', '3B'].forEach(id => {
+      const fac = (mt.split('\n### Facit Blad ' + id[0] + '\n')[1] || '').split(/^## |^# /m)[0];
+      const FT = klartextFacitF((fac.split('**Blad ' + id + '**')[1] || '').split(/^\*\*Blad /m)[0]), bl = D.blad(id), namn = D.MOMENT.titel + ' ' + id;
+      bl.grupper.forEach((gr, i) => { n++; if(!FT[i]) brot('BANKEN', namn, i + 1, 'klartexten saknar facit'); else jamforF(namn, i, gr.rader, FT[i]); });
+      if(bl.grupper.length !== FT.length) brot('BANKEN', namn, 0, bl.grupper.length + ' uppgifter, klartexten ' + FT.length);
+    });
+    const T = window.BLAD_K4_D1_TEST.test(NAMN_F[mi] + '1');
+    if(!T){ brot('BANKEN', NAMN_F[mi] + '1', 0, 'testet byggs inte'); return; }
+    const sek = (mt.split('\n## ' + T.titel + '\n')[1] || '').split(/^## /m)[0];
+    const FT = klartextFacitF(sek.split(/^### Facit Test 1$/m)[1] || '');
+    T.grupper.forEach((gr, i) => { if(!FT[i]) brot('BANKEN', T.titel, i + 1, 'klartexten saknar facit'); else jamforF(T.titel, i, gr.rader, FT[i]); });
+    if(T.grupper.length !== FT.length) brot('BANKEN', T.titel, 0, T.grupper.length + ' uppgifter, klartexten ' + FT.length);
+    console.log('  · ' + D.MOMENT.titel + ' — Blad 1–3 A och B (' + n + ' uppgifter) och ' + T.titel + ' (' + T.grupper.length + ') prövade mot klartexten');
+  });
 }
 /* ═══ GRENEN PROCENTENHETER (E1–E6, order Joachim 2026-12-18) ═══════════════════════════════════════════════════
    Svarsraderna: "Skillnaden = a − b = c" och Andelens rad (E1, E2), "Förändringen = a − b = c procentenheter" och

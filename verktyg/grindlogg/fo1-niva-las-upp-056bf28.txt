@@ -1,0 +1,18 @@
+sidor 438, upptäcktsfel 2 (ak7/terminsprov/index.html, ak8/terminsprov/index.html)
+  ak7/k4/d1-procent/uppgift.html?moment=fo-forandring&blad=1A
+  ak7/k4/d1-procent/uppgift.html?moment=fo-forandring&blad=2A
+  ak7/k4/d1-procent/uppgift.html?moment=fo-forandring&blad=3A
+  ak7/k4/d1-procent/uppgift.html?moment=fo-nyttvarde&blad=1A
+  ak7/k4/d1-procent/uppgift.html?moment=fo-nyttvarde&blad=2A
+  ak7/k4/d1-procent/uppgift.html?moment=fo-nyttvarde&blad=3A
+  ak7/k4/d1-procent/uppgift.html?moment=fo-overhundra&blad=1A
+  ak7/k4/d1-procent/uppgift.html?moment=fo-overhundra&blad=2A
+  ak7/k4/d1-procent/uppgift.html?moment=fo-overhundra&blad=3A
+  ak7/k4/d1-procent/uppgift.html?stod=byta-form&moment=fo-forandring
+  ak7/k4/d1-procent/uppgift.html?stod=byta-form&moment=fo-nyttvarde
+  ak7/k4/d1-procent/uppgift.html?stod=byta-form&moment=fo-overhundra
+  ak7/k4/d1-procent/uppgift.html?test=forandring1
+  ak7/k4/d1-procent/uppgift.html?test=nyttvarde1
+  ak7/k4/d1-procent/uppgift.html?test=overhundra1
+banker k4d1: ?bank=k4d1:F1 ?bank=k4d1:F2 ?bank=k4d1:F3 ?bank=k4d1:F4 ?bank=k4d1:F5 ?bank=k4d1:F6 ?bank=k4d1:F6b ?bank=k4d1:F6c
+✓ NIVA-LAS-UPP GRÖN: 9 blad, 3 test och F1–F6c upptäckta, Blad 3 upplåst
