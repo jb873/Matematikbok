@@ -14,8 +14,9 @@
      "Kommer senare".
      ANDELEN I K1-FORMATET (order Joachim 2026-12-22): Andelens miniräknarblad är sjuans moment 6 Andelen med miniräknare
      (ak7/k4/andelen, moment-id an-miniraknare, blad-k4-andelen-moment.js). Här står en rad som länkar till momentet på
-     sjuans momentsida, med ?ar=8 och ?retur= hit (som åttans kort till Förändring och Procentenheter); Delen och Det
-     hela som förut. -->
+     sjuans momentsida, med ?ar=8 och ?retur= hit (som åttans kort till Förändring och Procentenheter).
+     DELEN OCH DET HELA I K1-FORMATET (order Joachim 2026-12-22): likadant — sjuans moment 6 Delen med miniräknare
+     (ak7/k4/delen, de-miniraknare) och Det hela med miniräknare (ak7/k4/det-hela, he-miniraknare) är var sin rad. -->
 <link rel="stylesheet" href="../../../fonts/fonts.css?v=d5d13317">
 <link rel="stylesheet" href="../../../js/motor/blad/ak7-delkapitel-kanon.css?v=3ed76829">
 <link rel="stylesheet" href="../../../js/motor/navram/navram.css?v=6ee6b4b0">
@@ -77,10 +78,8 @@
   <span>Procent</span>
 </footer>
 
-<script src="../../../js/data/k4-taxonomi.js?v=90fc9cab"></script>
+<script src="../../../js/data/k4-taxonomi.js?v=40906218"></script>
 <script src="../../../js/motor/blad/blad-k4-d1-procent.js?v=445668c8"></script>
-<script src="../../../js/motor/blad/blad-k4-d1-delen-mr.js?v=ae8f0102"></script>
-<script src="../../../js/motor/blad/blad-k4-d1-hela-mr.js?v=0fa496d0"></script>
 <script src="../../../js/motor/blad/blad-ak8-k3-d3-blandat.js?v=a8e5a4ed"></script>   <!-- åttans eget blandade blad -->
 <script src="../../../js/motor/blad/nivarad.js?v=c84c8bdb"></script>
 <script src="../../../js/motor/navram/navram.js?v=35d66bdb"></script>
@@ -101,13 +100,15 @@ if(window.Arbetsyta) window.Arbetsyta.retur();
 var T = { titel: { titel: 'Andel, del och hela med miniräknare' }.titel, blad: { etikett: 'Blad' }.etikett,
           andelen: { etikett: 'Andelen' }.etikett, delen: { etikett: 'Delen' }.etikett,
           hela: { etikett: 'Det hela' }.etikett, blandat: { etikett: 'Blandat' }.etikett,
-          anMr: { etikett: 'Andelen med miniräknare' }.etikett };
-/* OMRÅDENA: sjuans F-moment på uppgiftssidan (?moment=). Bara de som finns visas (bladfilen laddad). Retur: adressen hit
-   sett från uppgiftssidan (tre nivåer upp till roten). Bladen öppnas i variant A; B väljs i uppgiftssidans växel. */
-var HIT = '../../../ak8/k3/d3-miniraknare/index.html', UPPGIFT = '../../../ak7/k4/d1-procent/uppgift.html';
-var ANDELEN_MR = '../../../ak7/k4/andelen/index.html?moment=an-miniraknare';
-var OMRADEN = [ { namn: T.delen, moment: 'delen_mr', data: window.BLAD_K4_D1_DELEN_MR },
-                { namn: T.hela, moment: 'hela_mr', data: window.BLAD_K4_D1_HELA_MR } ].filter(function(o){ return o.data; });
+          anMr: { etikett: 'Andelen med miniräknare' }.etikett, deMr: { etikett: 'Delen med miniräknare' }.etikett,
+          heMr: { etikett: 'Det hela med miniräknare' }.etikett };
+/* OMRÅDENA (sedan 2026-12-22, Andelen, Delen och Det hela i k1-formatet): var sin rad till sjuans moment med
+   miniräknare på avsnittets momentsida, med åk 8 (?ar=8) och Tillbaka hit (?retur=); bladen och spärren står där.
+   Retur: adressen hit sett från sjuans sidor (tre nivåer upp till roten). */
+var HIT = '../../../ak8/k3/d3-miniraknare/index.html';
+var OMRADEN = [ { nr: T.andelen, namn: T.anMr, adress: '../../../ak7/k4/andelen/index.html?moment=an-miniraknare' },
+                { nr: T.delen, namn: T.deMr, adress: '../../../ak7/k4/delen/index.html?moment=de-miniraknare' },
+                { nr: T.hela, namn: T.heMr, adress: '../../../ak7/k4/det-hela/index.html?moment=he-miniraknare' } ];
 var MOMENT = [ { titel: T.titel, ar: 8, roll: 'karna', id: 'miniraknare' } ];
 var scen = document.getElementById('scen-moment');
 function visaMoment(m){
@@ -115,23 +116,11 @@ function visaMoment(m){
   var S1 = M.sektion(scen, 'Uppgifter');
   M.metodtraning(scen, null);
   var l1 = el('div', 'nf-lista');
-  /* ANDELEN (sedan 2026-12-22): en rad till sjuans moment Andelen med miniräknare, med åk 8 (?ar=8) och Tillbaka hit
-     (?retur=); bladen och spärren står på sjuans momentsida. */
-  var an = el('a', 'nf-blad');
-  an.href = ANDELEN_MR + '&ar=8&retur=' + encodeURIComponent(HIT);
-  an.appendChild(el('span', 'nf-nr', T.andelen)); an.appendChild(el('span', null, T.anMr));
-  l1.appendChild(an);
   OMRADEN.forEach(function(o){
-    var MO = o.data.MOMENT;
-    // SPÄRREN (NivaRad, §3): samma nycklar som på sjuans sida — ett blad som inte är nått står med 🔒, utan länk.
-    MO.blad.forEach(function(b){
-      var oppet = !window.NivaRad || window.NivaRad.nadd(MO.nivaPrefix, MO.nivaId, b.nr);
-      var a = el(oppet ? 'a' : 'span', 'nf-blad' + (oppet ? '' : ' is-locked'));
-      if(oppet) a.href = UPPGIFT + '?moment=' + o.moment + '&blad=' + b.nr + 'A&retur=' + encodeURIComponent(HIT);
-      else a.setAttribute('aria-disabled', 'true');
-      a.appendChild(el('span', 'nf-nr', T.blad + ' ' + b.nr)); a.appendChild(el('span', null, o.namn + (oppet ? '' : ' 🔒')));
-      l1.appendChild(a);
-    });
+    var a = el('a', 'nf-blad');
+    a.href = o.adress + '&ar=8&retur=' + encodeURIComponent(HIT);
+    a.appendChild(el('span', 'nf-nr', o.nr)); a.appendChild(el('span', null, o.namn));
+    l1.appendChild(a);
   });
   /* ÅTTANS BLANDADE BLAD (efter de tre områdena): typvalet "Vad söks?" och miniräknarraderna, på åttans uppgiftssida
      (ak8/k3/d3-miniraknare/uppgift.html, Tillbaka hit). Samma spärr (NivaRad, egna nycklar). */

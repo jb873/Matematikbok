@@ -14,8 +14,23 @@
         proc-andeljamfor:rakna   Jämföra och hitta felet                      (sjuans avsnitt 2 moment 5, samma order)
         proc-andelmr:rakna       Andelen med miniräknare                      (sjuans avsnitt 2 moment 6, F i åk 7, kärna i
                                  åk 8: åttans moment 3 länkar hit; samma order)
-        proc-delen:rakna         Delen                                        (moment 3, Blad 1–6)
-        proc-hela:rakna          Det hela                                     (moment 4, Blad 1–6)
+        proc-delenenprocent:rakna 1 %-steget                                  (sjuans avsnitt 3 Delen moment 1; order Joachim
+                                 2026-12-22, Delen och Det hela i k1-formatet)
+        proc-delentioprocent:rakna 10 %-steget                                (Delen moment 2, samma order)
+        proc-delenbrak:rakna     Procent som bråk                             (Delen moment 3, samma order)
+        proc-delen:rakna         Delen                                        (moment 3, Blad 1–6); sedan 2026-12-22 Delen
+                                 moment 4 Lästal (samma order)
+        proc-delenjamfor:rakna   Jämföra och hitta felet                      (Delen moment 5, samma order)
+        proc-delenmr:rakna       Delen med miniräknare                        (Delen moment 6, F i åk 7, kärna i åk 8: åttans
+                                 moment 3 länkar hit; samma order)
+        proc-helaenprocent:rakna 1 %-steget                                   (sjuans avsnitt 4 Det hela moment 1, samma order)
+        proc-helatioprocent:rakna 10 %-steget                                 (Det hela moment 2, samma order)
+        proc-helabrak:rakna      Procent som bråk                             (Det hela moment 3, samma order)
+        proc-hela:rakna          Det hela                                     (moment 4, Blad 1–6); sedan 2026-12-22 Det hela
+                                 moment 4 Lästal (samma order)
+        proc-helajamfor:rakna    Jämföra och hitta felet                      (Det hela moment 5, samma order)
+        proc-helamr:rakna        Det hela med miniräknare                     (Det hela moment 6, F i åk 7, kärna i åk 8:
+                                 åttans moment 3 länkar hit; samma order)
         proc-valja:metod         Välja metod                                  (delkapitel 2 Problemlösning: typvalet, Joachim 2026-11-28)
         proc-forandring:rakna    Procentuell förändring                       (avsnitt 5 Förändring, F i åk 7 och kärna i åk 8:
                                  åttans moment 4; Joachim 2026-12-18; rollen kärna som Procentenheter, efter planen
@@ -106,15 +121,75 @@ window.K4_TAXONOMI = {
       "visning": null
     },
     {
+      "id": "proc-delenenprocent:rakna", "namn": "1 %-steget", "parent": "proc", "niva": "lovnod",
+      "arskursRelevans": { "ak7": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
+      "begrepp": "Delen genom att räkna ut 1 % av det hela och multiplicera.",
+      "visning": null
+    },
+    {
+      "id": "proc-delentioprocent:rakna", "namn": "10 %-steget", "parent": "proc", "niva": "lovnod",
+      "arskursRelevans": { "ak7": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
+      "begrepp": "Delen genom att räkna ut 10 % av det hela och multiplicera.",
+      "visning": null
+    },
+    {
+      "id": "proc-delenbrak:rakna", "namn": "Procent som bråk", "parent": "proc", "niva": "lovnod",
+      "arskursRelevans": { "ak7": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
+      "begrepp": "Delen genom att skriva procenttalet som ett bråk, eller räkna med ett steg som är ett enkelt bråk (2, 4, 5, 20, 25 eller 50 %).",
+      "visning": null
+    },
+    {
       "id": "proc-delen:rakna", "namn": "Delen", "parent": "proc", "niva": "lovnod",
       "arskursRelevans": { "ak7": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
       "begrepp": "Hur stor är delen när andelen och det hela är kända?",
       "visning": null
     },
     {
+      "id": "proc-delenjamfor:rakna", "namn": "Jämföra och hitta felet", "parent": "proc", "niva": "lovnod",
+      "arskursRelevans": { "ak7": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
+      "begrepp": "Jämföra delar av olika helheter, och hitta felet i en uträkning av delen.",
+      "visning": null
+    },
+    {
+      "id": "proc-delenmr:rakna", "namn": "Delen med miniräknare", "parent": "proc", "niva": "lovnod",
+      "arskursRelevans": { "ak7": "fordjupning", "ak8": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
+      "begrepp": "Delen med miniräknaren: procenttalet i decimalform gånger det hela, avrundat.",
+      "visning": null
+    },
+    {
+      "id": "proc-helaenprocent:rakna", "namn": "1 %-steget", "parent": "proc", "niva": "lovnod",
+      "arskursRelevans": { "ak7": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
+      "begrepp": "Det hela genom att räkna ut 1 % ur delen och multiplicera med 100.",
+      "visning": null
+    },
+    {
+      "id": "proc-helatioprocent:rakna", "namn": "10 %-steget", "parent": "proc", "niva": "lovnod",
+      "arskursRelevans": { "ak7": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
+      "begrepp": "Det hela genom att räkna ut 10 % ur delen och multiplicera med 10.",
+      "visning": null
+    },
+    {
+      "id": "proc-helabrak:rakna", "namn": "Procent som bråk", "parent": "proc", "niva": "lovnod",
+      "arskursRelevans": { "ak7": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
+      "begrepp": "Det hela genom ett steg som är ett enkelt bråk (20, 25 eller 50 %): steget ur delen, sedan gånger nämnaren.",
+      "visning": null
+    },
+    {
       "id": "proc-hela:rakna", "namn": "Det hela", "parent": "proc", "niva": "lovnod",
       "arskursRelevans": { "ak7": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
       "begrepp": "Hur stort är det hela när delen och andelen är kända?",
+      "visning": null
+    },
+    {
+      "id": "proc-helajamfor:rakna", "namn": "Jämföra och hitta felet", "parent": "proc", "niva": "lovnod",
+      "arskursRelevans": { "ak7": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
+      "begrepp": "Jämföra helheter, och hitta felet i en uträkning av det hela.",
+      "visning": null
+    },
+    {
+      "id": "proc-helamr:rakna", "namn": "Det hela med miniräknare", "parent": "proc", "niva": "lovnod",
+      "arskursRelevans": { "ak7": "fordjupning", "ak8": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
+      "begrepp": "Det hela med miniräknaren: delen delad med procenttalet i decimalform, avrundat.",
       "visning": null
     },
     {

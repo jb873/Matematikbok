@@ -646,6 +646,73 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   **Godkänt 2026-12-13 (Joachim i nattens order: "jag godkänner allt"):** `elevtext-grind.js --uppdatera`, granskningslistan
   omskriven.
 
+## Delen och Det hela i k1-formatet (order Joachim 2026-12-22)
+
+- [x] **Byggt:** `ak7/k4/delen` och `ak7/k4/det-hela` som Andelen: sex moment var, 1 %-steget, 10 %-steget, Procent som
+  bråk, Lästal och Jämföra och hitta felet (kärna i åk 7), och Delen med miniräknare respektive Det hela med miniräknare
+  (F i åk 7, kärna i åk 8). Tio nya löv (`proc-delenenprocent`, `-delentioprocent`, `-delenbrak`, `-delenjamfor`,
+  `-delenmr`, `proc-helaenprocent`, `-helatioprocent`, `-helabrak`, `-helajamfor`, `-helamr`, alla `:rakna`); Lästal
+  loggar på `proc-delen:rakna` och `proc-hela:rakna`. I varje moment: Stöd: Byta form först (aldrig låst), Blad 1–3 (A och
+  B), spärren per moment, "<Moment>, Test 1" (`delenenprocent1` … `delen1` … `delenmr1`, `helaenprocent1` … `hela1` …
+  `helamr1`) och metodträningen enligt filerna: Delen D1; D2, D6b, D7b; D3, D6, D7c; D4, D5; D7. Det hela H1, H4b; H2, H4c,
+  H6b, H7b; H3, H4, H6, H7c; H5; H7. Miniräknarmomenten har ingen ("Kommer senare"). D7 nr 4 och H7 nr 8 är sant eller
+  falskt. Innehållet: `doc/innehall/ak7-procent-delen-k1.md` och `ak7-procent-hela-k1.md`. Momentfilerna
+  `js/motor/blad/blad-k4-delen-moment.js` (BLAD_K4_DE) och `blad-k4-hela-moment.js` (BLAD_K4_HE); miniräknarbladen är
+  dagens, oförändrade. `blad-k4-d1-delen.js` (446 → 48 rader), `-delen-mr.js` (267 → 48), `-hela.js` (457 → 50) och
+  `-hela-mr.js` (256 → 45) bär bara radtyperna, som metodträningen, Problemlösningen, Plugga till prov och åttans
+  repetition läser. Gamla adresser leder till bladet där de flesta uppgifterna står, med variant, `?ar=` och `?retur=`;
+  spärrens gamla nycklar översätts generöst; evidensen flyttas efter lövet. Åttans moment 3 (`ak8/k3/d3-miniraknare`) har
+  tre rader, Andelen, Delen och Det hela, till sjuans moment med miniräknare (`?ar=8&retur=`). Kontroller i node: varje
+  rad i bladen och testen mot filernas facit (Delen 187 rader och 66 valrutor, Det hela 529 kontroller och 60 valrutor),
+  varje elevtext på sin plats, antalet uppgifter per blad, flyttade uppgifter mot dagens kod, bankerna mot filernas
+  metodträning (140 texter), flytten. `spec-fuzz-procent` läser D- och H-bankernas facit ur k1-filerna och prövar de tolv
+  momentens blad och test (blocket DELEN OCH DET HELA I K1-FORMATET). KONVENTIONER (DELEN OCH DET HELA I K1-FORMATET).
+- [x] **Röktest** (1366×768, en sida i taget, `verktyg/grindlogg/dh1-rok-d2f4b3e.txt` och `dh1-kedja-d2f4b3e.txt`): 72 blad
+  A och B, tolv tester och metodträningen D1–D7c och H1–H7c gröna (facit rätt, fel fel, sant/falskt och flerval). Ett
+  blad (10 %-steget Blad 3A i Delen) var inte ritat när proben började och gröntes vid omkörning; likaså mätte första
+  körningen den gamla stödadressen i Delen mitt i omdirigeringen (rätt vid omkörning). Gamla adresser (blad 1–7 och
+  miniräknarbladen 1–3, A och B, med `?ar=8&retur=`), stödadresserna, testen, spärren (tom, 2, 3, 4, 6, 7, `_mr` 2 och 3,
+  alla), momentsidorna från åk 7, åk 8:s väg `ak8/k3/d3-miniraknare` → momentet med miniräknare → Blad 1 → Tillbaka →
+  `ak8/k3/d3-miniraknare` och flytten i webbläsaren rätt, inga JS-fel. Skärmbilder i Hämtade filer (`delen-k1-ak7.png`,
+  `det-hela-k1-ak7.png`).
+- [x] **Grindar** en i taget med minnesregeln, samordnat med kemi- och poddsessionen (`verktyg/grindlogg/dh1-*-d2f4b3e.txt`):
+  gröna versionsmärkningen, elevtext (0 nya, samma 51 borttagna), spec-fuzz-procent, momentsida (25 sidor, 0 brott),
+  niva-las-upp (36 blad, 12 test, D1–D7c och H1–H7c, Blad 3 upplåst), uppgift (562 sidor, 5976 uppgifter) och de andra
+  fuzzarna; röd bara ekv-rattare-fuzz med samma 1 brott som förut.
+- [ ] **Gamla adresser:** Delen: blad 1 och 2 → 1 %-steget Blad 1, blad 3 → Lästal Blad 2, blad 4 → 10 %-steget Blad 2,
+  blad 5 → Lästal Blad 1, blad 6 → Lästal Blad 3, blad 7 → Jämföra Blad 1 (oavgjort mot Blad 2). Det hela: blad 1 och 2 →
+  Procent som bråk Blad 1, blad 3 → 10 %-steget Blad 2 (oavgjort med Procent som bråk och Lästal), blad 4 → 1 %-steget
+  Blad 2 (oavgjort med 10 %-steget), blad 5 → Procent som bråk Blad 2, blad 6 → Lästal Blad 3, blad 7 → Procent som bråk
+  Blad 3. Räknat per deluppgift; vid oavgjort det första momentet. Rätt?
+- [ ] **Spärrens översättning:** som Andelen — högsta gamla nyckel n ≥ 2 öppnar Blad 3 i de tre stegmomenten, ≥ 4 i
+  Lästal, ≥ 7 i Jämföra och hitta felet (gamla blad 7 får aldrig en nyckel efter sig, så n = 7 räcker); `_mr` n blir samma
+  n i momentet med miniräknare. Rätt?
+- [ ] **Lövens namn på kartan:** de nya löven heter som momenten, så kartan och självskattningen har "1 %-steget",
+  "10 %-steget" och "Procent som bråk" två gånger (Delen och Det hela) och "Jämföra och hitta felet" tre gånger (med
+  Andelen). Ska namnen bära avsnittet, t.ex. "Delen: 1 %-steget"? `proc-delen:rakna` och `proc-hela:rakna` heter
+  fortfarande "Delen" och "Det hela" (som Andelen, se frågan där).
+- [ ] **Begreppen för de nya löven** (mina förslag, i `js/data/k4-taxonomi.js`): Delen 1 %-steget "Delen genom att räkna
+  ut 1 % av det hela och multiplicera."; 10 %-steget likadant med 10 %; Procent som bråk "Delen genom att skriva
+  procenttalet som ett bråk, eller räkna med ett steg som är ett enkelt bråk (2, 4, 5, 20, 25 eller 50 %)."; Jämföra och
+  hitta felet "Jämföra delar av olika helheter, och hitta felet i en uträkning av delen."; Delen med miniräknare "Delen med
+  miniräknaren: procenttalet i decimalform gånger det hela, avrundat." Det hela 1 %-steget "Det hela genom att räkna ut 1 %
+  ur delen och multiplicera med 100."; 10 %-steget likadant med 10 % och 10; Procent som bråk "Det hela genom ett steg som
+  är ett enkelt bråk (20, 25 eller 50 %): steget ur delen, sedan gånger nämnaren."; Jämföra och hitta felet "Jämföra
+  helheter, och hitta felet i en uträkning av det hela."; Det hela med miniräknare "Det hela med miniräknaren: delen delad
+  med procenttalet i decimalform, avrundat." Godkänns?
+- [ ] **Bankernas delning:** D6 (nr 1, 4, 5, 6, 8) och D7c (nr 7) i Procent som bråk, D6b (nr 2, 3, 7) och D7b (nr 6) i
+  10 %-steget, D7 (nr 1–5, 8) i Jämföra; H4b (nr 6) i 1 %-steget, H4c (nr 1, 4), H6b (nr 4) och H7b (nr 2) i 10 %-steget,
+  H4, H6 och H7c i Procent som bråk, H7 (nr 3, 4, 7, 8) i Jämföra. Originalbanken stannar där flest uppgifter hamnade;
+  evidensen följer löv-id:t (D6 → Procent som bråk, D7 och H7 → Jämföra, H4 och H6 → Procent som bråk), eftersom posten
+  inte visar uppgiften. Rätt?
+- [ ] **Det hela, Lästal Blad 3:** filens gemensamma svarsrad har Resten-raden, och facit skriver "(Resten-raden tom)";
+  nr 6 har kombinationen "Resten = 30 − 5 = 25 spelare" (B: 32 − 9 = 23 medlemmar). Byggt som dagens tvåsteg: ingen
+  Resten-rad i Blad 3, och nr 6:s kombinationsrad är "▢ − ▢ = ▢ spelare" utan ordet Resten (tvåstegets rad med
+  helheter kan inte ha vänstertext i dag). Talen stämmer. Ska Blad 3 ha Resten-raden och nr 6 heta "Resten = …" (en
+  ändring i stegraden)?
+- [ ] **"Hur mycket är …" två gånger:** stegmomentens Blad 1 i Delen har introt "Hur mycket är …" (som i dag) och uppgift
+  2 har samma rubrik enligt filen, så texten syns två gånger på bladet. Det hela har inget intro. Rätt?
+
 ## Andelen i k1-formatet (order Joachim 2026-12-22)
 
 - [x] **Byggt:** `ak7/k4/andelen` som Procentenheter och Förändring: sex moment, Förlänga (`proc-andelforlanga:rakna`),

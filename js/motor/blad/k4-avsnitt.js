@@ -21,6 +21,9 @@
    AVSNITT 2 ANDELEN sedan 2026-12-22 i k1-formatet (order Joachim, "Bygg om Andelen i k1-formatet"): sex moment, sidan
    ritar dem själv (blad-k4-andelen-moment.js); moment 6 Andelen med miniräknare (F i åk 7, kärna i åk 8) ersätter
    F-momentet andelen_mr, som åttans moment 3 länkar till. Här står bara avsnittets id, ingen data.
+   AVSNITT 3 DELEN OCH 4 DET HELA sedan 2026-12-22 i k1-formatet (order Joachim, "Bygg om Delen och Det hela i
+   k1-formatet"): sex moment var, som Andelen (blad-k4-delen-moment.js, blad-k4-hela-moment.js); moment 6 Delen med
+   miniräknare och Det hela med miniräknare ersätter F-momenten delen_mr och hela_mr.
    ELEVENS ÅRSKURS FRÅN INGÅNGEN (Joachim 2026-12-19, horisont-märket alternativ B): sidan läser ?ar= (Momentsida.elevensAr,
    utan parametern 7). Avsnitten 5 och 6 bär sitt löv (nod); märket följer lövets arskursRelevans i elevens år: F i åk 7,
    "8" (kärna) när åk 8 öppnar sidan med ?ar=8 (ak8/k3/index.html). Avsnitt utan nod märks som förut (ar 7 + roll).
@@ -39,11 +42,16 @@ var AVSNITT = {
                momenten: ['an-forlanga', 'an-forkorta', 'an-enklast', 'an-lastal', 'an-jamfor', 'an-miniraknare', 'andelen_mr'],
                tester: ['forlanga1', 'forkorta1', 'enklast1', 'andelen1', 'andeljamfor1', 'andelmr1'] },
   delen:     { titel: { titel: 'Delen' }.titel, mappnamn: 'delen', moment: 'delen', momentTitel: { titel: 'Delen' }.titel,
-               data: 'BLAD_K4_D1_DELEN', gren: 'nf-k4d1-delen', test: 'delen1',
-               fMoment: { moment: 'delen_mr', data: 'BLAD_K4_D1_DELEN_MR' } },
+               gren: 'nf-k4d1-delen', test: 'delen1',
+               // K1-FORMATET (Joachim 2026-12-22): sidan ritar sina sex moment själv (ak7/k4/delen/index.html,
+               // blad-k4-delen-moment.js); här står momentens och testens id för uppgiftssidans Tillbaka.
+               momenten: ['de-enprocent', 'de-tioprocent', 'de-brak', 'de-lastal', 'de-jamfor', 'de-miniraknare', 'delen_mr'],
+               tester: ['delenenprocent1', 'delentioprocent1', 'delenbrak1', 'delen1', 'delenjamfor1', 'delenmr1'] },
   hela:      { titel: { titel: 'Det hela' }.titel, mappnamn: 'det-hela', moment: 'hela', momentTitel: { titel: 'Det hela' }.titel,
-               data: 'BLAD_K4_D1_HELA', gren: 'nf-k4d1-hela', test: 'hela1',
-               fMoment: { moment: 'hela_mr', data: 'BLAD_K4_D1_HELA_MR' } },
+               gren: 'nf-k4d1-hela', test: 'hela1',
+               // K1-FORMATET (Joachim 2026-12-22): som Delen (ak7/k4/det-hela/index.html, blad-k4-hela-moment.js).
+               momenten: ['he-enprocent', 'he-tioprocent', 'he-brak', 'he-lastal', 'he-jamfor', 'he-miniraknare', 'hela_mr'],
+               tester: ['helaenprocent1', 'helatioprocent1', 'helabrak1', 'hela1', 'helajamfor1', 'helamr1'] },
   forandring: { titel: { titel: 'Förändring' }.titel, mappnamn: 'forandring', moment: 'forandring', momentTitel: { titel: 'Förändring' }.titel,
                gren: 'nf-k4d1-forandring', test: 'forandring1', roll: 'fordjupning', nod: 'proc-forandring:rakna',
                // K1-FORMATET (Joachim 2026-12-22): sidan ritar sina tre moment själv (ak7/k4/forandring/index.html,

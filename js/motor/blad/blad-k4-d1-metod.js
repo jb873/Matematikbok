@@ -311,7 +311,9 @@ Object.keys(BANK_A).forEach(function(id){ BANK[id] = BANK_A[id]; });
    — eleven väljer steget, leden rättas på värde och på att de hänger ihop; facit visar klartextens enklaste väg. D3
    har BRÅKRADEN (TYPER.br). D1–D3 får NYA TAL EFTER BANKEN (NyaTal.medTalregel): mallen först, med lika stor chans;
    mallen bestämmer procenttalets slag (D1, D2) eller procenttalet (D3), och lövets talregel nedan drar talen. D4–D7 har
-   bara författade uppgifter. Mastery: alla sju löv loggar till lövet Delen (proc-delen:rakna) i kapitel 4:s store. */
+   bara författade uppgifter. Mastery (Delen i k1-formatet, Joachim 2026-12-22): varje bank loggar på sitt moments löv —
+   D1 1 %-steget, D2, D6b och D7b 10 %-steget, D3, D6 och D7c Procent som bråk, D4 och D5 Lästal (proc-delen:rakna),
+   D7 Jämföra och hitta felet. */
 var NAMN_D = {
   D1: { namn: '1 %-steget' }.namn,
   D2: { namn: '10 %-steget' }.namn,
@@ -319,9 +321,16 @@ var NAMN_D = {
   D4: { namn: 'Det som är kvar' }.namn,
   D5: { namn: 'Flera delar ur samma helhet' }.namn,
   D6: { namn: 'Rabatt i kronor, och figur eller sträcka' }.namn,
-  D7: { namn: 'Jämföra' }.namn
+  D7: { namn: 'Jämföra' }.namn,
+  // Delade efter innehållsfilen (Delen i k1-formatet): D6b = dagens D6 nr 2, 3, 7; D7b = D7 nr 6; D7c = D7 nr 7.
+  D6b: { namn: 'Rabatt i kronor, och figur eller sträcka' }.namn,
+  D7b: { namn: 'Jämföra' }.namn,
+  D7c: { namn: 'Jämföra' }.namn
 };
 var GREN_D = { namn: 'Delen' }.namn, DELEN = 'proc-delen:rakna';
+// Delen i k1-formatet (Joachim 2026-12-22): ett löv per moment; D4 och D5 loggar på Lästal (proc-delen:rakna).
+var D_ENPROCENT = 'proc-delenenprocent:rakna', D_TIOPROCENT = 'proc-delentioprocent:rakna', D_BRAK = 'proc-delenbrak:rakna',
+    D_JAMFOR = 'proc-delenjamfor:rakna';
 var RDL = { hur: { rubrik: 'Hur mycket är …' }.rubrik, tecken: { rubrik: 'Vilket tecken ska stå i rutan: <, = eller >?' }.rubrik };
 // Stegraden, bråkraden och valrutan ur Delens bladfil (laddas före den här).
 function DT(){ return window.BLAD_K4_D1_DELEN.TYPER; }
@@ -333,6 +342,8 @@ function valD(alt, ratt, fraga, flera){ return DT().val(alt, ratt, fraga, flera)
 // Talet i frågan som i klartexten: tusental med mellanslag ("1 100 kr").
 function tusen(n){ return n >= 1000 ? String(n).replace(/\B(?=(\d{3})+$)/g, ' ') : String(n); }
 var KR = 'kr';
+// Sant eller falskt (D7 nr 4, H7 nr 8; Joachim 2026-12-22), som i åttans moment 5.
+var SF = [{ alt: 'Sant' }.alt, { alt: 'Falskt' }.alt];
 
 /* ── TALREGLERNA (klartextens, överst i varje löv) ── */
 // D1: "Hur mycket är p % av H kr?". H = 200, 300, …, 1200, inte 1000; 1 % = H/100 = k, heltal 2–12 (inte 10).
@@ -368,13 +379,13 @@ function draD3(m){ return function(rnd){
 
 /* ── D4–D7: Joachims uppgifter (rubriken är uppgiftens text) ── */
 var BANK_D = {
-  D1: { namn: NAMN_D.D1, nod: DELEN, rad: radD1, dra: draD1,
+  D1: { namn: NAMN_D.D1, nod: D_ENPROCENT, rad: radD1, dra: draD1,
     mallar: [ { p: 4, H: 700 }, { p: 3, H: 1100 }, { p: 8, H: 500 }, { p: 9, H: 300 }, { p: 6, H: 1200 },
               { p: 2, H: 900 }, { p: 7, H: 800 }, { p: 12, H: 400 }, { p: 15, H: 300 }, { p: 13, H: 500 } ] },
-  D2: { namn: NAMN_D.D2, nod: DELEN, rad: radD2, dra: draD2,
+  D2: { namn: NAMN_D.D2, nod: D_TIOPROCENT, rad: radD2, dra: draD2,
     mallar: [ { p: 30, H: 250 }, { p: 40, H: 80 }, { p: 70, H: 600 }, { p: 90, H: 200 }, { p: 60, H: 150 },
               { p: 20, H: 180 }, { p: 80, H: 300 }, { p: 40, H: 1200 }, { p: 30, H: 70 }, { p: 60, H: 1100 } ] },
-  D3: { namn: NAMN_D.D3, nod: DELEN, rad: radD3, dra: draD3,
+  D3: { namn: NAMN_D.D3, nod: D_BRAK, rad: radD3, dra: draD3,
     mallar: [ { p: 75, x: 240 }, { p: 25, x: 360 }, { p: 20, x: 550 }, { p: 50, x: 640 }, { p: 75, x: 1000 },
               { p: 20, x: 85 }, { p: 25, x: 140 }, { p: 75, x: 160 }, { p: 50, x: 760 }, { p: 20, x: 1200 } ] },
   // Det som är kvar: eleven räknar först 100 % − p; stegraden har det som är kvar (som Blad 3A).
@@ -412,43 +423,50 @@ var BANK_D = {
   ]; } },
   // Figurerna: sträckan (strackfigur), rutnätet med 20 rutor (delRuta 4 · 5, kvadratiska) och stapeln från 0 % till
   // 100 % (delStrip med hel, text och skala — hela stapeln är det hela).
-  D6: { namn: NAMN_D.D6, nod: DELEN, uppg: function(){ var AF = window.SvgAlgebraFigur; return [
+  D6: { namn: NAMN_D.D6, nod: D_BRAK, uppg: function(){ var AF = window.SvgAlgebraFigur; return [
     uA({ rubrik: 'En jacka kostar 1 600 kr. Rabatten är 25 %. Hur många kronor är rabatten?' }.rubrik, [ st(null, 1600, 25, 25, KR) ]),
-    uA({ rubrik: 'Ett par skor kostar 550 kr. Rabatten är 20 %. Hur många kronor är rabatten?' }.rubrik, [ st(null, 550, 20, 10, KR) ]),
-    uA({ rubrik: 'Ett spel kostar 350 kr. Rabatten är 30 %. Hur många kronor är rabatten?' }.rubrik, [ st(null, 350, 30, 10, KR) ]),
     uA({ rubrik: 'En cykel kostar 3 200 kr. Rabatten är 15 %. Hur många kronor är rabatten?' }.rubrik, [ st(null, 3200, 15, 5, KR) ]),
     uA({ rubrik: 'Hur lång är 35 % av sträckan?' }.rubrik, [
       { typ: 'svgfigur', svg: AF ? AF.strackfigur({ delar: [{ text: { etikett: '80 mm' }.etikett }], alt: 'En sträcka som är 80 mm lång' }) : '' },
       st(null, 80, 35, 5, 'mm') ]),
     uA({ rubrik: 'Hur många rutor är 45 % av rutnätet?' }.rubrik, [ { typ: 'svgfigur', svg: A.delRuta(4, 5, [], { kvadrat: true }) },
       st(null, 20, 45, 5, 'rutor') ]),
-    uA({ rubrik: 'En tank rymmer 50 liter. Den är fylld till 70 %. Hur många liter finns i tanken?' }.rubrik, [ st(null, 50, 70, 10, 'liter') ]),
     uA({ rubrik: 'Hur lång är 75 % av stapeln?' }.rubrik, [
       { typ: 'svgfigur', svg: A.delStrip(10, [], { hel: 100, text: { etikett: '320 cm' }.etikett, skala: true }) },
       st(null, 320, 75, 25, 'cm') ])
   ]; } },
-  // Tecknet och flervalet med valrutan; nr 4 ringa in (valrutan med flera rätt).
-  D7: { namn: NAMN_D.D7, nod: DELEN, uppg: function(){ var T3 = ['<', '=', '>']; return [
+  D6b: { namn: NAMN_D.D6b, nod: D_TIOPROCENT, uppg: function(){ return [
+    uA({ rubrik: 'Ett par skor kostar 550 kr. Rabatten är 20 %. Hur många kronor är rabatten?' }.rubrik, [ st(null, 550, 20, 10, KR) ]),
+    uA({ rubrik: 'Ett spel kostar 350 kr. Rabatten är 30 %. Hur många kronor är rabatten?' }.rubrik, [ st(null, 350, 30, 10, KR) ]),
+    uA({ rubrik: 'En tank rymmer 50 liter. Den är fylld till 70 %. Hur många liter finns i tanken?' }.rubrik, [ st(null, 50, 70, 10, 'liter') ])
+  ]; } },
+  // Tecknet och flervalet med valrutan; nr 4 sant eller falskt för varje påstående (Joachim 2026-12-22). D7b och D7c:
+  // dagens nr 6 och 7, som loggar på 10 %-steget och Procent som bråk.
+  D7: { namn: NAMN_D.D7, nod: D_JAMFOR, uppg: function(){ var T3 = ['<', '=', '>']; return [
     uA(RDL.tecken, [ valD(T3, '=', { fraga: '20 % av 50  □  50 % av 20' }.fraga), valD(T3, '>', { fraga: '25 % av 120  □  40 % av 70' }.fraga),
                      valD(T3, '<', { fraga: '10 % av 70  □  70 % av 20' }.fraga) ]),
     uA({ rubrik: 'Vilket är störst?' }.rubrik, [ valD(['A 25 % av 56', 'B 40 % av 40', 'C 5 % av 300'], 'B 40 % av 40') ]),
     uA({ rubrik: 'Ett par byxor kostar 400 kr. Vilken rabatt är störst?' }.rubrik, [
       valD(['A 20 % rabatt', 'B 75 kr i rabatt', 'C 1/4 av priset i rabatt'], 'C 1/4 av priset i rabatt') ]),
-    uA({ rubrik: 'Vilka påståenden stämmer? Ringa in alla som stämmer.' }.rubrik, [
-      valD(['A 10 % av 800 är 80.', 'B 50 % av 36 är 72.', 'C 25 % av 120 är lika mycket som 20 % av 150.', 'D 1 % av 600 är 60.'],
-           ['A 10 % av 800 är 80.', 'C 25 % av 120 är lika mycket som 20 % av 150.'], null, true) ]),
+    uA({ rubrik: 'Sant eller falskt?' }.rubrik, [
+      valD(SF, 'Sant', { fraga: '10 % av 800 är 80.' }.fraga), valD(SF, 'Falskt', { fraga: '50 % av 36 är 72.' }.fraga),
+      valD(SF, 'Sant', { fraga: '25 % av 120 är lika mycket som 20 % av 150.' }.fraga), valD(SF, 'Falskt', { fraga: '1 % av 600 är 60.' }.fraga) ]),
     uA({ rubrik: 'Vilket är minst?' }.rubrik, [ valD(['A 30 % av 200', 'B 60 % av 90', 'C 75 % av 80'], 'B 60 % av 90') ]),
-    uA({ rubrik: 'Butik A ger 30 % rabatt på en jacka som kostar 600 kr. Butik B ger 20 % rabatt på en jacka som kostar 800 kr. I vilken butik är rabatten störst i kronor?' }.rubrik, [
-      valD(['A Butik A', 'B Butik B', 'C Rabatten är lika stor'], 'A Butik A') ]),
-    uA(RDL.tecken, [ valD(T3, '=', { fraga: '5 % av 400  □  4 % av 500' }.fraga) ]),
     uA({ rubrik: 'Ida får 15 % av 600 kr. Omar får 40 % av 250 kr. Vem får mest?' }.rubrik, [
       valD(['A Ida', 'B Omar', 'C De får lika mycket'], 'B Omar') ])
+  ]; } },
+  D7b: { namn: NAMN_D.D7b, nod: D_TIOPROCENT, uppg: function(){ return [
+    uA({ rubrik: 'Butik A ger 30 % rabatt på en jacka som kostar 600 kr. Butik B ger 20 % rabatt på en jacka som kostar 800 kr. I vilken butik är rabatten störst i kronor?' }.rubrik, [
+      valD(['A Butik A', 'B Butik B', 'C Rabatten är lika stor'], 'A Butik A') ])
+  ]; } },
+  D7c: { namn: NAMN_D.D7c, nod: D_BRAK, uppg: function(){ var T3 = ['<', '=', '>']; return [
+    uA(RDL.tecken, [ valD(T3, '=', { fraga: '5 % av 400  □  4 % av 500' }.fraga) ])
   ]; } }
 };
 BANK_D.D1.mallar.forEach(function(m){ m.nyckel = m.p + ' % av ' + m.H; });
 BANK_D.D2.mallar.forEach(function(m){ m.nyckel = m.p + ' % av ' + m.H; });
 BANK_D.D3.mallar.forEach(function(m){ m.nyckel = m.p + ' % av ' + m.x; });
-var ORDNING_D = ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7'];
+var ORDNING_D = ['D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D6b', 'D7', 'D7b', 'D7c'];
 Object.keys(BANK_D).forEach(function(id){ BANK[id] = BANK_D[id]; });
 
 /* ═══ GRENEN "DET HELA" (moment 4, Joachim 2026-11-27): löven H1–H7 ═══════════════════════════════════════════════
@@ -458,8 +476,9 @@ Object.keys(BANK_D).forEach(function(id){ BANK[id] = BANK_D[id]; });
    mittraden får stå tom när procenttalet redan är ett steg. Facit visar klartextens enklaste väg. H5 har Resten-raden
    (TYPER.rest). H1–H3 får NYA TAL EFTER BANKEN (NyaTal.medTalregel): mallen först, med lika stor chans; mallen
    bestämmer procenttalets slag (H1), tiondelens slag (H2) eller procenttalet (H3), och lövets talregel nedan drar
-   talen. H4–H7 har bara författade uppgifter. Mastery: alla sju löv loggar till lövet Det hela (proc-hela:rakna) i
-   kapitel 4:s store. */
+   talen. H4–H7 har bara författade uppgifter. Mastery (Det hela i k1-formatet, Joachim 2026-12-22): varje bank loggar
+   på sitt moments löv — H1 och H4b 1 %-steget, H2, H4c, H6b och H7b 10 %-steget, H3, H4, H6 och H7c Procent som bråk, H5
+   Lästal (proc-hela:rakna), H7 Jämföra och hitta felet. */
 var NAMN_H = {
   H1: { namn: '1 %-steget' }.namn,
   H2: { namn: '10 %-steget' }.namn,
@@ -467,11 +486,21 @@ var NAMN_H = {
   H4: { namn: 'Rabatten i kronor, ordinarie pris söks' }.namn,
   H5: { namn: 'Delen är det som är kvar' }.namn,
   H6: { namn: 'Figur och sträcka' }.namn,
-  H7: { namn: 'Jämföra och hitta felet' }.namn
+  H7: { namn: 'Jämföra och hitta felet' }.namn,
+  // Delade efter innehållsfilen (Det hela i k1-formatet): H4b = dagens H4 nr 6; H4c = H4 nr 1, 4; H6b = H6 nr 4;
+  // H7b = H7 nr 2; H7c = H7 nr 1, 5, 6.
+  H4b: { namn: 'Rabatten i kronor, ordinarie pris söks' }.namn,
+  H4c: { namn: 'Rabatten i kronor, ordinarie pris söks' }.namn,
+  H6b: { namn: 'Figur och sträcka' }.namn,
+  H7b: { namn: 'Jämföra och hitta felet' }.namn,
+  H7c: { namn: 'Jämföra och hitta felet' }.namn
 };
 var GREN_H = { namn: 'Det hela' }.namn, HELA = 'proc-hela:rakna';
+// Det hela i k1-formatet (Joachim 2026-12-22): ett löv per moment; H5 loggar på Lästal (proc-hela:rakna).
+var H_ENPROCENT = 'proc-helaenprocent:rakna', H_TIOPROCENT = 'proc-helatioprocent:rakna', H_BRAK = 'proc-helabrak:rakna',
+    H_JAMFOR = 'proc-helajamfor:rakna';
 var RHL = { tecken: { rubrik: 'Vilket tecken ska stå i rutan: <, = eller >?' }.rubrik };
-// Den spegelvända stegraden, Resten-raden och valrutan ur Det helas bladfil; ringa in (flera rätt) med Delens valruta.
+// Den spegelvända stegraden, Resten-raden och valrutan ur Det helas bladfil.
 function HT(){ return window.BLAD_K4_D1_HELA.TYPER; }
 function hh(fraga, procent, del, steg, enhet, enhetSvar){ return HT().h(fraga, procent, del, steg, enhet, enhetSvar); }
 function hRest(r){ return HT().rest(r); }
@@ -518,22 +547,26 @@ function strackH(andel, text){
   return AF.strackfigur({ helhet: '?', delar: [{ text: [andel + ' %', text], farg: 'bla', andel: andel }, { text: ' ', andel: 100 - andel }] });
 }
 var BANK_H = {
-  H1: { namn: NAMN_H.H1, nod: HELA, rad: radH1, dra: draH1,
+  H1: { namn: NAMN_H.H1, nod: H_ENPROCENT, rad: radH1, dra: draH1,
     mallar: [ { p: 7, x: 42 }, { p: 3, x: 36 }, { p: 6, x: 54 }, { p: 8, x: 56 }, { p: 9, x: 45 },
               { p: 7, x: 84 }, { p: 3, x: 33 }, { p: 11, x: 44 }, { p: 13, x: 39 }, { p: 18, x: 54 } ] },
-  H2: { namn: NAMN_H.H2, nod: HELA, rad: radH2, dra: draH2,
+  H2: { namn: NAMN_H.H2, nod: H_TIOPROCENT, rad: radH2, dra: draH2,
     mallar: [ { p: 30, x: 36 }, { p: 40, x: 64 }, { p: 70, x: 91 }, { p: 80, x: 120 }, { p: 90, x: 72 },
               { p: 60, x: 150 }, { p: 20, x: 34 }, { p: 30, x: 210 }, { p: 40, x: 200 }, { p: 70, x: 420 } ] },
-  H3: { namn: NAMN_H.H3, nod: HELA, rad: radH3, dra: draH3,
+  H3: { namn: NAMN_H.H3, nod: H_BRAK, rad: radH3, dra: draH3,
     mallar: [ { p: 75, x: 90 }, { p: 25, x: 45 }, { p: 20, x: 26 }, { p: 50, x: 55 }, { p: 40, x: 44 },
               { p: 60, x: 75 }, { p: 80, x: 64 }, { p: 75, x: 21 }, { p: 25, x: 120 }, { p: 80, x: 200 } ] },
-  H4: { namn: NAMN_H.H4, nod: HELA, uppg: function(){ return [
+  H4b: { namn: NAMN_H.H4b, nod: H_ENPROCENT, uppg: function(){ return [
+    uA({ rubrik: 'En mobil säljs med 8 % rabatt. Rabatten är 160 kr. Vad är det ordinarie priset?' }.rubrik, [ hh(null, 8, 160, 1, KR) ])
+  ]; } },
+  H4c: { namn: NAMN_H.H4c, nod: H_TIOPROCENT, uppg: function(){ return [
     uA({ rubrik: 'En cykel säljs med 30 % rabatt. Rabatten är 750 kr. Vad är det ordinarie priset?' }.rubrik, [ hh(null, 30, 750, 10, KR) ]),
+    uA({ rubrik: 'En ryggsäck säljs med 40 % rabatt. Rabatten är 180 kr. Vad är det ordinarie priset?' }.rubrik, [ hh(null, 40, 180, 10, KR) ])
+  ]; } },
+  H4: { namn: NAMN_H.H4, nod: H_BRAK, uppg: function(){ return [
     uA({ rubrik: 'Ett par jeans säljs med 25 % rabatt. Rabatten är 95 kr. Vad är det ordinarie priset?' }.rubrik, [ hh(null, 25, 95, 25, KR) ]),
     uA({ rubrik: 'Ett par hörlurar säljs med 15 % rabatt. Rabatten är 60 kr. Vad är det ordinarie priset?' }.rubrik, [ hh(null, 15, 60, 5, KR) ]),
-    uA({ rubrik: 'En ryggsäck säljs med 40 % rabatt. Rabatten är 180 kr. Vad är det ordinarie priset?' }.rubrik, [ hh(null, 40, 180, 10, KR) ]),
     uA({ rubrik: 'Ett par skidor säljs med 35 % rabatt. Rabatten är 210 kr. Vad är det ordinarie priset?' }.rubrik, [ hh(null, 35, 210, 5, KR) ]),
-    uA({ rubrik: 'En mobil säljs med 8 % rabatt. Rabatten är 160 kr. Vad är det ordinarie priset?' }.rubrik, [ hh(null, 8, 160, 1, KR) ]),
     uA({ rubrik: 'En klocka säljs med 50 % rabatt. Rabatten är 275 kr. Vad är det ordinarie priset?' }.rubrik, [ hh(null, 50, 275, 50, KR) ]),
     uA({ rubrik: 'Ett tält säljs med 12 % rabatt. Rabatten är 96 kr. Vad är det ordinarie priset?' }.rubrik, [ hh(null, 12, 96, 4, KR) ])
   ]; } },
@@ -550,40 +583,47 @@ var BANK_H = {
   ]; } },
   // Figurerna: stapeln från 0 % till 100 % (delStrip med hel, text och skala), stapeln i lika delar (delStrip med text)
   // och sträckan (strackfigur: den blå delen är procenttalet av sträckan, "?" över hela).
-  H6: { namn: NAMN_H.H6, nod: HELA, uppg: function(){ return [
+  H6b: { namn: NAMN_H.H6b, nod: H_TIOPROCENT, uppg: function(){ return [
+    uA({ rubrik: 'Hur mycket är hela stapeln värd?' }.rubrik, [ figH(A.delStrip(10, [0, 1, 2, 3, 4, 5, 6], { text: { etikett: '56 kr' }.etikett })), hh(null, 70, 56, 10, KR) ])
+  ]; } },
+  H6: { namn: NAMN_H.H6, nod: H_BRAK, uppg: function(){ return [
     uA({ rubrik: 'Hur lång är hela stapeln?' }.rubrik, [ figH(A.delStrip(10, [], { hel: 20, text: { etikett: '15 cm' }.etikett, skala: true })), hh(null, 20, 15, 20, 'cm') ]),
     uA({ rubrik: 'Hur lång är hela stapeln?' }.rubrik, [ figH(A.delStrip(10, [], { hel: 60, text: { etikett: '48 m' }.etikett, skala: true })), hh(null, 60, 48, 20, 'm') ]),
     uA({ rubrik: 'Hur stor är trädgården?' }.rubrik, [ figH(A.delStrip(10, [], { hel: 35, text: { etikett: 'Potatis, 21 m²' }.etikett, skala: true })), hh(null, 35, 21, 5, 'm²') ]),
-    uA({ rubrik: 'Hur mycket är hela stapeln värd?' }.rubrik, [ figH(A.delStrip(10, [0, 1, 2, 3, 4, 5, 6], { text: { etikett: '56 kr' }.etikett })), hh(null, 70, 56, 10, KR) ]),
     uA({ rubrik: 'Hur mycket är hela stapeln?' }.rubrik, [ figH(A.delStrip(5, [0, 1], { text: { etikett: '18 liter' }.etikett })), hh(null, 40, 18, 20, 'liter') ]),
     uA({ rubrik: 'Hur lång är hela sträckan?' }.rubrik, [ figH(strackH(25, { etikett: '13 mm' }.etikett)), hh(null, 25, 13, 25, 'mm') ]),
     uA({ rubrik: 'Hur lång är hela sträckan?' }.rubrik, [ figH(strackH(15, { etikett: '27 mm' }.etikett)), hh(null, 15, 27, 5, 'mm') ]),
     uA({ rubrik: 'Hur stor är tomten?' }.rubrik, [ figH(A.delStrip(10, [], { hel: 80, text: { etikett: 'Skog, 1 200 m²' }.etikett, skala: true })), hh(null, 80, 1200, 20, 'm²') ])
   ]; } },
-  // Flerval och tecknet med valrutan; nr 2 med gruppens meningar; nr 8 ringa in (Delens valruta med flera rätt).
-  H7: { namn: NAMN_H.H7, nod: HELA, uppg: function(){ return [
-    uA({ rubrik: '20 % av ett tal är 14. Vilket är talet?' }.rubrik, [ valH(['A 2,8', 'B 28', 'C 70', 'D 280'], 'C 70') ]),
+  // Flerval och tecknet med valrutan; nr 2 (H7b) med gruppens meningar; dagens nr 8 sant eller falskt för varje
+  // påstående (Joachim 2026-12-22). H7b och H7c: dagens nr 2 och nr 1, 5, 6, som loggar på 10 %-steget och Procent som bråk.
+  H7b: { namn: NAMN_H.H7b, nod: H_TIOPROCENT, uppg: function(){ return [
     uM({ rubrik: '30 % av en summa är 21 kr. Två elever räknar ut hela summan.' }.rubrik,
        [ valH(['A Ola', 'B Mia', 'C Båda'], 'A Ola', { fraga: 'Vem har räknat rätt?' }.fraga) ],
        [ { fraga: 'Ola: 30 % = 21 kr, 10 % = 21/3 = 7 kr, 100 % = 10 · 7 = 70 kr' }.fraga,
-         { fraga: 'Mia: 30 % = 21 kr, 100 % = 30 · 21 = 630 kr' }.fraga ]),
-    uA({ rubrik: 'Vilket påstående stämmer?' }.rubrik, [
-      valH(['A Om 25 % är 30 kr är 100 % 120 kr.', 'B Om 10 % är 6 kr är 100 % 16 kr.', 'C Om 4 % är 8 kr är 100 % 32 kr.'], 'A Om 25 % är 30 kr är 100 % 120 kr.') ]),
-    uA({ rubrik: 'Vilket hela är störst?' }.rubrik, [ valH(['A 5 % är 7 kr', 'B 40 % är 60 kr', 'C 75 % är 105 kr'], 'B 40 % är 60 kr') ]),
+         { fraga: 'Mia: 30 % = 21 kr, 100 % = 30 · 21 = 630 kr' }.fraga ])
+  ]; } },
+  H7c: { namn: NAMN_H.H7c, nod: H_BRAK, uppg: function(){ return [
+    uA({ rubrik: '20 % av ett tal är 14. Vilket är talet?' }.rubrik, [ valH(['A 2,8', 'B 28', 'C 70', 'D 280'], 'C 70') ]),
     uA({ rubrik: 'En jacka säljs med 60 % rabatt. Rabatten är 84 kr. Vad är det ordinarie priset?' }.rubrik, [
       valH(['A 140 kr', 'B 144 kr', 'C 210 kr', 'D 56 kr'], 'A 140 kr') ]),
     uA({ rubrik: '25 % av bollarna i en låda är röda. Det är 9 bollar. Hur många bollar är inte röda?' }.rubrik, [
-      valH(['A 36', 'B 27', 'C 34', 'D 225'], 'B 27') ]),
+      valH(['A 36', 'B 27', 'C 34', 'D 225'], 'B 27') ])
+  ]; } },
+  H7: { namn: NAMN_H.H7, nod: H_JAMFOR, uppg: function(){ return [
+    uA({ rubrik: 'Vilket påstående stämmer?' }.rubrik, [
+      valH(['A Om 25 % är 30 kr är 100 % 120 kr.', 'B Om 10 % är 6 kr är 100 % 16 kr.', 'C Om 4 % är 8 kr är 100 % 32 kr.'], 'A Om 25 % är 30 kr är 100 % 120 kr.') ]),
+    uA({ rubrik: 'Vilket hela är störst?' }.rubrik, [ valH(['A 5 % är 7 kr', 'B 40 % är 60 kr', 'C 75 % är 105 kr'], 'B 40 % är 60 kr') ]),
     uA(RHL.tecken, [ valH(['<', '=', '>'], '=', { fraga: 'Talet där 20 % är 18  □  Talet där 30 % är 27' }.fraga) ]),
-    uA({ rubrik: 'Vilka påståenden stämmer? Ringa in alla som stämmer.' }.rubrik, [
-      valD(['A Om 50 % är 35 kr är 100 % 70 kr.', 'B Om 75 % är 33 kr är 100 % 44 kr.', 'C Om 20 % är 9 kr är 100 % 180 kr.'],
-           ['A Om 50 % är 35 kr är 100 % 70 kr.', 'B Om 75 % är 33 kr är 100 % 44 kr.'], null, true) ])
+    uA({ rubrik: 'Sant eller falskt?' }.rubrik, [
+      valH(SF, 'Sant', { fraga: 'Om 50 % är 35 kr är 100 % 70 kr.' }.fraga), valH(SF, 'Sant', { fraga: 'Om 75 % är 33 kr är 100 % 44 kr.' }.fraga),
+      valH(SF, 'Falskt', { fraga: 'Om 20 % är 9 kr är 100 % 180 kr.' }.fraga) ])
   ]; } }
 };
 BANK_H.H1.mallar.forEach(function(m){ m.nyckel = m.p + ' % är ' + m.x; });
 BANK_H.H2.mallar.forEach(function(m){ m.nyckel = m.p + ' % är ' + m.x; });
 BANK_H.H3.mallar.forEach(function(m){ m.nyckel = m.p + ' % är ' + m.x; });
-var ORDNING_H = ['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'H7'];
+var ORDNING_H = ['H1', 'H2', 'H3', 'H4', 'H4b', 'H4c', 'H5', 'H6', 'H6b', 'H7', 'H7b', 'H7c'];
 Object.keys(BANK_H).forEach(function(id){ BANK[id] = BANK_H[id]; });
 
 /* ═══ GRENEN "FÖRÄNDRING" (avsnitt 5, order Joachim 2026-12-18): löven F1–F6 ═══════════════════════════════════════

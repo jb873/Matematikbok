@@ -374,6 +374,28 @@ har en rad som länkar till momentet Andelen med miniräknare på sjuans sida (?
 Uppgiftssidornas upptäckt (verktyg/uppgiftssidor.js) laddar också sidans figurfiler (js/motor/figur/*.js): momentfilen
 bygger bladen när den laddas och ritar rutnät med SvgAndel; utan figurfilerna kastade den och tre moment mättes inte.
 
+DELEN OCH DET HELA I K1-FORMATET (Joachim 2026-12-22): sjuans avsnitt Delen (ak7/k4/delen) och Det hela
+(ak7/k4/det-hela) är byggda som Andelen: sex moment var, 1 %-steget, 10 %-steget, Procent som bråk, Lästal och Jämföra
+och hitta felet (kärna i åk 7), och Delen med miniräknare respektive Det hela med miniräknare (F i åk 7, kärna i åk 8).
+Löven: proc-delenenprocent, proc-delentioprocent, proc-delenbrak, proc-delen (Lästal), proc-delenjamfor, proc-delenmr;
+proc-helaenprocent, proc-helatioprocent, proc-helabrak, proc-hela (Lästal), proc-helajamfor, proc-helamr (alla :rakna).
+I varje moment Stöd: Byta form (aldrig låst), Blad 1–3 (A och B), spärren per moment (k4d1_naddNiva<n>_de-<moment>,
+_he-<moment>), "<Momentet>, Test 1" och metodträningens gren för momentet. Delen: D1; D2, D6b, D7b; D3, D6, D7c; D4, D5;
+D7. Det hela: H1, H4b; H2, H4c, H6b, H7b; H3, H4, H6, H7c; H5; H7. D6, D7, H4, H6 och H7 är delade efter
+innehållsfilerna (originalbanken stannar i momentet som fick flest uppgifter, Jämföra behåller D7 och H7; bokstäverna i
+momentens ordning), och varje bank loggar på sitt moments löv. D7 nr 4 och H7 nr 8 är sant eller falskt för varje
+påstående. Innehållet: doc/innehall/ak7-procent-delen-k1.md och ak7-procent-hela-k1.md. Momentfilerna:
+js/motor/blad/blad-k4-delen-moment.js (BLAD_K4_DE) och blad-k4-hela-moment.js (BLAD_K4_HE); miniräknarbladen är dagens,
+oförändrade. blad-k4-d1-delen.js, -delen-mr.js, -hela.js och -hela-mr.js bär bara radtyperna (TYPER), som metodträningen,
+Problemlösningen, Plugga till prov och åttans repetition läser. Moment-id på den gemensamma uppgiftssidan: de-enprocent,
+de-tioprocent, de-brak, de-lastal, de-jamfor, de-miniraknare och he-…; testen delenenprocent1, delentioprocent1,
+delenbrak1, delen1 (Lästal, samma id), delenjamfor1, delenmr1 och helaenprocent1 … hela1 … helamr1. Gamla adresser
+(?moment=delen, delen_mr, hela, hela_mr) leder till bladet där de flesta av det gamla bladets uppgifter står (oavgjort:
+det första), med varianten, ?ar= och ?retur=; stödet till 1 %-steget. Spärrens gamla nycklar översätts generöst, bara
+tillägg. Evidensen: drillens poster följer sitt löv-id (D1, D2, D3, D6, D7 och H1, H2, H3, H4, H6, H7 till sina moments
+löv); D4, D5, H5, bladen, testen och miniräknarbladen ligger kvar. Åttans moment 3 (ak8/k3/d3-miniraknare) har tre rader,
+Andelen, Delen och Det hela, som länkar till momentet med miniräknare på sjuans sida (?moment=…-miniraknare&ar=8&retur=).
+
 UPPGIFTER (blad)
 - Blad = nivå + ev. variant: "Blad 1A", "Blad 1B", "Blad 2" — utan mellanslag;
   bokstav BARA vid flera varianter (speglar K-A).

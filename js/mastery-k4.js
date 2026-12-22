@@ -35,6 +35,13 @@
   // hitta felet (dagens A7 nr 2, 5 och 8 står nu i A7b, A7c och A7d, men posten visar inte vilken uppgift den kommer
   // från). A4–A6 hör till momentet Lästal (proc-andelen:rakna) och ligger kvar, liksom bladen, testet, Terminsprovet och
   // dagens miniräknarblad (posten visar inte vilket blad den kommer från).
+  // ── FLYTT: METODTRÄNINGENS EVIDENS TILL DELENS OCH DET HELAS NYA LÖV (order Joachim 2026-12-22, Delen och Det hela i
+  // k1-formatet) ── Samma regel. Delen: D1 → proc-delenenprocent:rakna, D2 → proc-delentioprocent:rakna, D3 och D6 →
+  // proc-delenbrak:rakna, D7 → proc-delenjamfor:rakna; D4 och D5 hör till Lästal (proc-delen:rakna) och ligger kvar. Det
+  // hela: H1 → proc-helaenprocent:rakna, H2 → proc-helatioprocent:rakna, H3, H4 och H6 → proc-helabrak:rakna, H7 →
+  // proc-helajamfor:rakna; H5 hör till Lästal (proc-hela:rakna) och ligger kvar. D6, D7, H4, H6 och H7 behåller sina id i
+  // det moment som fick flest av deras uppgifter; posten visar inte vilken uppgift den kommer från, så den följer id:t.
+  // Bladen, testen, Terminsprovet och dagens miniräknarblad ligger kvar.
   var FLYTTAR = [
     { fran: 'proc-procentenheter:rakna',
       lov: { 'nf-k4d1-E1': 'proc-jamfor:rakna', 'nf-k4d1-E2': 'proc-jamfor:rakna', 'nf-k4d1-E6': 'proc-jamforandelar:rakna' } },
@@ -43,7 +50,14 @@
              'nf-k4d1-F3': 'proc-overhundra:rakna', 'nf-k4d1-F4': 'proc-overhundra:rakna' } },
     { fran: 'proc-andelen:rakna',
       lov: { 'nf-k4d1-A1': 'proc-andelforlanga:rakna', 'nf-k4d1-A2': 'proc-andelforkorta:rakna',
-             'nf-k4d1-A3': 'proc-andelenklast:rakna', 'nf-k4d1-A7': 'proc-andeljamfor:rakna' } }
+             'nf-k4d1-A3': 'proc-andelenklast:rakna', 'nf-k4d1-A7': 'proc-andeljamfor:rakna' } },
+    { fran: 'proc-delen:rakna',
+      lov: { 'nf-k4d1-D1': 'proc-delenenprocent:rakna', 'nf-k4d1-D2': 'proc-delentioprocent:rakna',
+             'nf-k4d1-D3': 'proc-delenbrak:rakna', 'nf-k4d1-D6': 'proc-delenbrak:rakna', 'nf-k4d1-D7': 'proc-delenjamfor:rakna' } },
+    { fran: 'proc-hela:rakna',
+      lov: { 'nf-k4d1-H1': 'proc-helaenprocent:rakna', 'nf-k4d1-H2': 'proc-helatioprocent:rakna',
+             'nf-k4d1-H3': 'proc-helabrak:rakna', 'nf-k4d1-H4': 'proc-helabrak:rakna', 'nf-k4d1-H6': 'proc-helabrak:rakna',
+             'nf-k4d1-H7': 'proc-helajamfor:rakna' } }
   ];
   function flytta(F){
     try {
@@ -70,10 +84,16 @@
   function flyttaProcentenheter(){ return flytta(FLYTTAR[0]); }
   function flyttaForandring(){ return flytta(FLYTTAR[1]); }
   function flyttaAndelen(){ return flytta(FLYTTAR[2]); }
+  function flyttaDelen(){ return flytta(FLYTTAR[3]); }
+  function flyttaHela(){ return flytta(FLYTTAR[4]); }
   flyttaProcentenheter();
   flyttaForandring();
   flyttaAndelen();
+  flyttaDelen();
+  flyttaHela();
   M.flyttaProcentenheter = flyttaProcentenheter;
   M.flyttaForandring = flyttaForandring;
   M.flyttaAndelen = flyttaAndelen;
+  M.flyttaDelen = flyttaDelen;
+  M.flyttaHela = flyttaHela;
 })();

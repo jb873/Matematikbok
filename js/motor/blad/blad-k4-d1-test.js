@@ -74,88 +74,31 @@ TEST.andelen1 = anTest('andelen1');
 TEST.andeljamfor1 = anTest('andeljamfor1');
 TEST.andelmr1 = anTest('andelmr1');
 
-/* DELEN, TEST 1 (moment 3, Joachim 2026-11-27). Källa: doc/innehall/k4-d1-procent-moment3-test1.md (facit
-   kontrollräknat), ordagrant; hakparentesen (bladet) står bara här. Byggt som Andelens test med Delens komponenter
-   (blad-k4-d1-delen.js, TYPER): stegraden "100 % = ▢ · ▢ % = ▢/▢ = ▢ · ▢ % = ▢ · ▢ = ▢" (eleven väljer steget; tom
-   tredje rad när steget redan är procenttalet), facit = klartextens enklaste väg. Uppgift 6: sträckan (strackfigur);
-   uppgift 7: tecknet med valrutan; uppgift 8: flerval. Mastery: lövet Delen (proc-delen:rakna) i kapitel 4:s store. */
-var TITEL_DELEN = { titel: 'Delen, Test 1' }.titel;
-var RD = {
-  hur: { rubrik: 'Hur mycket är …' }.rubrik,
-  n2: { rubrik: 'På en skola går 900 elever. 4 % av eleverna spelar schack. Hur många elever spelar schack?' }.rubrik,
-  n3: { rubrik: 'En bok har 360 sidor. Sara har läst 25 % av boken. Hur många sidor har hon kvar att läsa?' }.rubrik,
-  n4: { rubrik: 'Ett päron väger 150 g. 84 % av päronet är vatten och 10 % är socker.' }.rubrik,
-  n5: { rubrik: 'En mössa kostar 240 kr. Rabatten är 35 %. Hur många kronor är rabatten?' }.rubrik,
-  n6: { rubrik: 'Hur lång är 65 % av sträckan?' }.rubrik,
-  n7: { rubrik: 'Vilket tecken ska stå i rutan: <, = eller >?' }.rubrik,
-  n8: { rubrik: 'Ett par skor kostar 400 kr. Rabatten är 20 %. Hur många kronor är rabatten?' }.rubrik
-};
-TEST.delen1 = function(){
-  var D = window.BLAD_K4_D1_DELEN && window.BLAD_K4_D1_DELEN.TYPER, AF = window.SvgAlgebraFigur; if(!D) return null;
-  var st = D.st, val = D.val, E = D.E;
-  return Y.medNod(D.DELEN, { titel: TITEL_DELEN, grupper: [
-    // [Blad 1]
-    g(RD.hur, [ st({ fraga: '6 % av 700 kr?' }.fraga, 700, 6, 1, E.kr), st({ fraga: '80 % av 450 kr?' }.fraga, 450, 80, 10, E.kr),
-                st({ fraga: '75 % av 280 kr?' }.fraga, 280, 75, 25, E.kr) ]),
-    // [Blad 2]
-    g(RD.n2, [ st(null, 900, 4, 1, E.elever) ]),
-    // [Blad 3] Kvar: 100 % − 25 % = 75 %.
-    g(RD.n3, [ st(null, 360, 75, 25, E.sidor) ]),
-    // [Blad 4]
-    g(RD.n4, [ st({ fraga: 'Hur många gram socker finns i päronet?' }.fraga, 150, 10, 10, E.g),
-               st({ fraga: 'Hur många gram vatten finns i päronet?' }.fraga, 150, 84, 4, E.g) ]),
-    // [Blad 5]
-    g(RD.n5, [ st(null, 240, 35, 5, E.kr) ]),
-    // [Blad 5] "(Figur: en sträcka som är 40 mm lång.)"
-    g(RD.n6, [ { typ: 'svgfigur', svg: AF ? AF.strackfigur({ delar: [{ text: { etikett: '40 mm' }.etikett }], alt: 'En sträcka som är 40 mm lång' }) : '' },
-               st(null, 40, 65, 5, E.mm) ]),
-    // [Blad 6]
-    g(RD.n7, [ val(['<', '=', '>'], '=', { fraga: '20 % av 90  □  30 % av 60' }.fraga) ]),
-    // [Blad 6]
-    g(RD.n8, [ val(['A 20 kr', 'B 24 kr', 'C 80 kr', 'D 320 kr'], 'C 80 kr') ])
-  ] });
-};
-
-/* DET HELA, TEST 1 (moment 4, Joachim 2026-11-27). Källa: doc/innehall/k4-d1-procent-moment4-test1.md (facit
-   kontrollräknat), ordagrant; hakparentesen (bladet) står bara här. Byggt som Delens test med Det helas komponenter
-   (blad-k4-d1-hela.js, TYPER): den spegelvända stegraden "▢ % = ▢ / ▢ % = ▢/▢ = ▢ / 100 % = ▢ · ▢ = ▢" (eleven väljer
-   steget; tom mittrad när procenttalet redan är ett steg), facit = klartextens enklaste väg. Uppgift 5: Resten-raden;
-   uppgift 6: stapeln (delStrip hel/text/skala); uppgift 7: tecknet med valrutan; uppgift 8: flerval. Mastery: lövet
-   Det hela (proc-hela:rakna) i kapitel 4:s store. */
-var TITEL_HELA = { titel: 'Det hela, Test 1' }.titel;
-var RH = {
-  hur: { rubrik: 'Hur mycket är 100 % om …' }.rubrik,
-  n2: { rubrik: '9 % av eleverna på en skola spelar i skolorkestern. Det är 27 elever. Hur många elever går på skolan?' }.rubrik,
-  n3: { rubrik: 'Emil har sprungit 60 % av ett lopp. Det är 9 km. Hur långt är loppet?' }.rubrik,
-  n4: { rubrik: 'En lampa säljs med 20 % rabatt. Rabatten är 46 kr. Vad är det ordinarie priset?' }.rubrik,
-  n5: { rubrik: '35 % av sidorna i en tidning är reklam. Det är 14 sidor. Hur många sidor är inte reklam?' }.rubrik,
-  n6: { rubrik: 'Hur lång är hela stapeln?' }.rubrik,
-  n7: { rubrik: 'Vilket tecken ska stå i rutan: <, = eller >?' }.rubrik,
-  n8: { rubrik: '30 % av eleverna i en klubb spelar fotboll. Det är 120 elever. Hur många elever spelar inte fotboll?' }.rubrik
-};
-TEST.hela1 = function(){
-  var H = window.BLAD_K4_D1_HELA && window.BLAD_K4_D1_HELA.TYPER, AN = window.SvgAndel; if(!H || !AN) return null;
-  var h = H.h, rest = H.rest, val = H.val, fig = H.fig, E = H.E;
-  return Y.medNod(H.HELA, { titel: TITEL_HELA, grupper: [
-    // [Blad 1]
-    g(RH.hur, [ h({ fraga: '7 % är 35 kr?' }.fraga, 7, 35, 1, E.kr), h({ fraga: '40 % är 88 kr?' }.fraga, 40, 88, 10, E.kr),
-                h({ fraga: '75 % är 48 kr?' }.fraga, 75, 48, 25, E.kr) ]),
-    // [Blad 2]
-    g(RH.n2, [ h(null, 9, 27, 1, E.elever) ]),
-    // [Blad 2]
-    g(RH.n3, [ h(null, 60, 9, 20, E.km) ]),
-    // [Blad 3] 20 % är ett steg: mittraden får stå tom.
-    g(RH.n4, [ h(null, 20, 46, 20, E.kr) ]),
-    // [Blad 4] Resten = 40 − 14 = 26 sidor.
-    g(RH.n5, [ rest(h(null, 35, 14, 5, E.sidor)) ]),
-    // [Blad 5] "(Figur: delStrip(10, [], { hel: 45, text: '36 m', skala: true }) …)"
-    g(RH.n6, [ fig(AN.delStrip(10, [], { hel: 45, text: { etikett: '36 m' }.etikett, skala: true })), h(null, 45, 36, 5, 'm') ]),
-    // [Blad 6]
-    g(RH.n7, [ val(['<', '=', '>'], '>', { fraga: 'Talet där 10 % är 13  □  Talet där 25 % är 32' }.fraga) ]),
-    // [Blad 6]
-    g(RH.n8, [ val(['A 36', 'B 180', 'C 280', 'D 400'], 'C 280') ])
-  ] });
-};
+/* DELEN OCH DET HELA I K1-FORMATET (order Joachim 2026-12-22): avsnitt 3 och 4 har sex moment var och ett Test 1 per
+   moment — Delen: "1 %-steget, Test 1" (delenenprocent1), "10 %-steget, Test 1" (delentioprocent1), "Procent som bråk,
+   Test 1" (delenbrak1), "Lästal, Test 1" (delen1, samma id som förut, nytt innehåll), "Jämföra och hitta felet, Test 1"
+   (delenjamfor1) och "Delen med miniräknare, Test 1" (delenmr1); Det hela likadant med helaenprocent1, helatioprocent1,
+   helabrak1, hela1, helajamfor1 och helamr1. Testen står i momentfilerna blad-k4-delen-moment.js och
+   blad-k4-hela-moment.js (ur doc/innehall/ak7-procent-delen-k1.md och ak7-procent-hela-k1.md; dagens Test 1 är fördelat
+   på momenten); här listas de, så att uppgiftssidans ?test= hittar dem. */
+var TITEL_D = { enprocent: { titel: '1 %-steget, Test 1' }.titel, tioprocent: { titel: '10 %-steget, Test 1' }.titel,
+                brak: { titel: 'Procent som bråk, Test 1' }.titel, lastal: { titel: 'Lästal, Test 1' }.titel,
+                jamfor: { titel: 'Jämföra och hitta felet, Test 1' }.titel };
+var TITEL_DELENMR = { titel: 'Delen med miniräknare, Test 1' }.titel, TITEL_HELAMR = { titel: 'Det hela med miniräknare, Test 1' }.titel;
+function deTest(id){ return function(){ var DT = window.BLAD_K4_DE; return DT ? DT.test(id) : null; }; }
+function heTest(id){ return function(){ var HT = window.BLAD_K4_HE; return HT ? HT.test(id) : null; }; }
+TEST.delenenprocent1 = deTest('delenenprocent1');
+TEST.delentioprocent1 = deTest('delentioprocent1');
+TEST.delenbrak1 = deTest('delenbrak1');
+TEST.delen1 = deTest('delen1');
+TEST.delenjamfor1 = deTest('delenjamfor1');
+TEST.delenmr1 = deTest('delenmr1');
+TEST.helaenprocent1 = heTest('helaenprocent1');
+TEST.helatioprocent1 = heTest('helatioprocent1');
+TEST.helabrak1 = heTest('helabrak1');
+TEST.hela1 = heTest('hela1');
+TEST.helajamfor1 = heTest('helajamfor1');
+TEST.helamr1 = heTest('helamr1');
 
 /* FÖRÄNDRING I K1-FORMATET (order Joachim 2026-12-22): avsnitt 5 har tre moment och ett Test 1 per moment —
    "Procentuell förändring, Test 1" (forandring1, samma id som förut, nytt innehåll), "Nytt värde, Test 1" (nyttvarde1)
@@ -184,8 +127,13 @@ TEST.jamforandelar1 = peTest('jamforandelar1');
 
 var TESTER = [ { id: 'test1', titel: TITEL }, { id: 'forlanga1', titel: TITEL_FORLANGA }, { id: 'forkorta1', titel: TITEL_FORKORTA },
                { id: 'enklast1', titel: TITEL_ENKLAST }, { id: 'andelen1', titel: TITEL_ANDELEN },
-               { id: 'andeljamfor1', titel: TITEL_ANDELJAMFOR }, { id: 'andelmr1', titel: TITEL_ANDELMR }, { id: 'delen1', titel: TITEL_DELEN },
-               { id: 'hela1', titel: TITEL_HELA }, { id: 'forandring1', titel: TITEL_FORANDRING },
+               { id: 'andeljamfor1', titel: TITEL_ANDELJAMFOR }, { id: 'andelmr1', titel: TITEL_ANDELMR }, { id: 'delenenprocent1', titel: TITEL_D.enprocent },
+               { id: 'delentioprocent1', titel: TITEL_D.tioprocent }, { id: 'delenbrak1', titel: TITEL_D.brak },
+               { id: 'delen1', titel: TITEL_D.lastal }, { id: 'delenjamfor1', titel: TITEL_D.jamfor },
+               { id: 'delenmr1', titel: TITEL_DELENMR }, { id: 'helaenprocent1', titel: TITEL_D.enprocent },
+               { id: 'helatioprocent1', titel: TITEL_D.tioprocent }, { id: 'helabrak1', titel: TITEL_D.brak },
+               { id: 'hela1', titel: TITEL_D.lastal }, { id: 'helajamfor1', titel: TITEL_D.jamfor },
+               { id: 'helamr1', titel: TITEL_HELAMR }, { id: 'forandring1', titel: TITEL_FORANDRING },
                { id: 'nyttvarde1', titel: TITEL_NYTTVARDE }, { id: 'overhundra1', titel: TITEL_OVERHUNDRA },
                { id: 'jamfor1', titel: TITEL_JAMFOR }, { id: 'procentenheter1', titel: TITEL_PROCENTENHETER },
                { id: 'jamforandelar1', titel: TITEL_JAMFORANDELAR } ];

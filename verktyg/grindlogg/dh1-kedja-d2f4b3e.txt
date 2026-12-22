@@ -1,0 +1,345 @@
+### DELEN
+== GAMLA ADRESSER (gamla nycklar satta: delen 2–7, delen_mr 2–3)
+delen 1A → uppgift.html?moment=de-enprocent&blad=1A · 1 %-steget
+delen 1B → uppgift.html?moment=de-enprocent&blad=1B · 1 %-steget
+delen 2A → uppgift.html?moment=de-enprocent&blad=1A · 1 %-steget
+delen 2B → uppgift.html?moment=de-enprocent&blad=1B · 1 %-steget
+delen 3A → uppgift.html?moment=de-lastal&blad=2A · Lästal
+delen 3B → uppgift.html?moment=de-lastal&blad=2B · Lästal
+delen 4A → uppgift.html?moment=de-tioprocent&blad=2A · 10 %-steget
+delen 4B → uppgift.html?moment=de-tioprocent&blad=2B · 10 %-steget
+delen 5A → uppgift.html?moment=de-lastal&blad=1A · Lästal
+delen 5B → uppgift.html?moment=de-lastal&blad=1B · Lästal
+delen 6A → uppgift.html?moment=de-lastal&blad=3A · Lästal
+delen 6B → uppgift.html?moment=de-lastal&blad=3B · Lästal
+delen 7A → uppgift.html?moment=de-jamfor&blad=1A · Jämföra och hitta felet
+delen 7B → uppgift.html?moment=de-jamfor&blad=1B · Jämföra och hitta felet
+delen_mr 1A → uppgift.html?moment=de-miniraknare&blad=1A · Delen med miniräknare
+delen_mr 1B → uppgift.html?moment=de-miniraknare&blad=1B · Delen med miniräknare
+delen_mr 2A → uppgift.html?moment=de-miniraknare&blad=2A · Delen med miniräknare
+delen_mr 2B → uppgift.html?moment=de-miniraknare&blad=2B · Delen med miniräknare
+delen_mr 3A → uppgift.html?moment=de-miniraknare&blad=3A · Delen med miniräknare
+delen_mr 3B → uppgift.html?moment=de-miniraknare&blad=3B · Delen med miniräknare
+?moment=delen_mr&blad=2B&ar=8&retur=../../../ak8/k3/d3-miniraknare/index.html → uppgift.html?moment=de-miniraknare&blad=2B&retur=../../../ak8/k3/d3-miniraknare/index.html&ar=8 · Delen med miniräknare · tillbaka http://127.0.0.1:8000/ak8/k3/d3-miniraknare/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 8 → ../../../ak8/index.html","Kapitel 3 → ../../../ak8/k3/index.html","Delen → http://127.0.0.1:8000/ak7/k4/delen/index.html?ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Findex.html"]
+?moment=delen&blad=7A&ar=8&retur=../../../ak8/k3/d3-miniraknare/index.html → uppgift.html?moment=de-jamfor&blad=1A&retur=../../../ak8/k3/d3-miniraknare/index.html&ar=8 · Jämföra och hitta felet · tillbaka http://127.0.0.1:8000/ak8/k3/d3-miniraknare/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 8 → ../../../ak8/index.html","Kapitel 3 → ../../../ak8/k3/index.html","Delen → http://127.0.0.1:8000/ak7/k4/delen/index.html?ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Findex.html"]
+?moment=delen → uppgift.html?moment=de-enprocent&blad=1A · 1 %-steget · tillbaka http://127.0.0.1:8000/ak7/k4/delen/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 7 → ../../../ak7.html","Kapitel 4 → ../../../ak7-k4.html","Delen → ../delen/index.html"]
+?stod=byta-form&moment=delen → uppgift.html?stod=byta-form&moment=delen · Byta form · tillbaka http://127.0.0.1:8000/ak7/k4/grunder/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 7 → ../../../ak7.html","Kapitel 4 → ../../../ak7-k4.html","Grunder → ../grunder/index.html"] · FEL undefined @:undefined,undefined @:undefined,undefined @:undefined
+?stod=byta-form&moment=delen_mr&ar=8&retur=../../../ak8/k3/d3-miniraknare/index.html → uppgift.html?stod=byta-form&moment=de-miniraknare&ar=8&retur=../../../ak8/k3/d3-miniraknare/index.html · Byta form · tillbaka http://127.0.0.1:8000/ak8/k3/d3-miniraknare/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 8 → ../../../ak8/index.html","Kapitel 3 → ../../../ak8/k3/index.html","Delen → http://127.0.0.1:8000/ak7/k4/delen/index.html?ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Findex.html"]
+?test=delen1 → uppgift.html?test=delen1 · Lästal, Test 1 · tillbaka http://127.0.0.1:8000/ak7/k4/delen/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 7 → ../../../ak7.html","Kapitel 4 → ../../../ak7-k4.html","Delen → ../delen/index.html"]
+?test=delenmr1&ar=8&retur=../../../ak8/k3/d3-miniraknare/index.html → uppgift.html?test=delenmr1&ar=8&retur=../../../ak8/k3/d3-miniraknare/index.html · Delen med miniräknare, Test 1 · tillbaka http://127.0.0.1:8000/ak8/k3/d3-miniraknare/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 8 → ../../../ak8/index.html","Kapitel 3 → ../../../ak8/k3/index.html","Delen → http://127.0.0.1:8000/ak7/k4/delen/index.html?ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Findex.html"]
+== GAMMAL ADRESS TILL BLAD 3 UTAN NYCKLAR (spärren skickar till momentsidan)
+delen 6A → index.html · Delen
+== SPÄRREN (momentsidan, gamla nycklar k4d1_naddNiva<n>_delen och _delen_mr)
+tom  ["1 %-steget: Blad 3 låst","10 %-steget: Blad 3 låst","Procent som bråk: Blad 3 låst","Lästal: Blad 3 låst","Jämföra och hitta felet: Blad 3 låst","Delen med miniräknare: Blad 3 låst"] · []
+g2   ["1 %-steget: Blad 3 öppet","10 %-steget: Blad 3 öppet","Procent som bråk: Blad 3 öppet","Lästal: Blad 3 låst","Jämföra och hitta felet: Blad 3 låst","Delen med miniräknare: Blad 3 låst"] · ["k4d1_naddNiva2_delen","k4d1_naddNiva3_de-brak","k4d1_naddNiva3_de-enprocent","k4d1_naddNiva3_de-tioprocent"]
+g3   ["1 %-steget: Blad 3 öppet","10 %-steget: Blad 3 öppet","Procent som bråk: Blad 3 öppet","Lästal: Blad 3 låst","Jämföra och hitta felet: Blad 3 låst","Delen med miniräknare: Blad 3 låst"] · ["k4d1_naddNiva3_de-brak","k4d1_naddNiva3_de-enprocent","k4d1_naddNiva3_de-tioprocent","k4d1_naddNiva3_delen"]
+g4   ["1 %-steget: Blad 3 öppet","10 %-steget: Blad 3 öppet","Procent som bråk: Blad 3 öppet","Lästal: Blad 3 öppet","Jämföra och hitta felet: Blad 3 låst","Delen med miniräknare: Blad 3 låst"] · ["k4d1_naddNiva3_de-brak","k4d1_naddNiva3_de-enprocent","k4d1_naddNiva3_de-lastal","k4d1_naddNiva3_de-tioprocent","k4d1_naddNiva4_delen"]
+g6   ["1 %-steget: Blad 3 öppet","10 %-steget: Blad 3 öppet","Procent som bråk: Blad 3 öppet","Lästal: Blad 3 öppet","Jämföra och hitta felet: Blad 3 låst","Delen med miniräknare: Blad 3 låst"] · ["k4d1_naddNiva3_de-brak","k4d1_naddNiva3_de-enprocent","k4d1_naddNiva3_de-lastal","k4d1_naddNiva3_de-tioprocent","k4d1_naddNiva6_delen"]
+g7   ["1 %-steget: Blad 3 öppet","10 %-steget: Blad 3 öppet","Procent som bråk: Blad 3 öppet","Lästal: Blad 3 öppet","Jämföra och hitta felet: Blad 3 öppet","Delen med miniräknare: Blad 3 låst"] · ["k4d1_naddNiva3_de-brak","k4d1_naddNiva3_de-enprocent","k4d1_naddNiva3_de-jamfor","k4d1_naddNiva3_de-lastal","k4d1_naddNiva3_de-tioprocent","k4d1_naddNiva7_delen"]
+mr2  ["1 %-steget: Blad 3 låst","10 %-steget: Blad 3 låst","Procent som bråk: Blad 3 låst","Lästal: Blad 3 låst","Jämföra och hitta felet: Blad 3 låst","Delen med miniräknare: Blad 3 låst"] · ["k4d1_naddNiva2_de-miniraknare","k4d1_naddNiva2_delen_mr"]
+mr3  ["1 %-steget: Blad 3 låst","10 %-steget: Blad 3 låst","Procent som bråk: Blad 3 låst","Lästal: Blad 3 låst","Jämföra och hitta felet: Blad 3 låst","Delen med miniräknare: Blad 3 öppet"] · ["k4d1_naddNiva3_de-miniraknare","k4d1_naddNiva3_delen_mr"]
+alla ["1 %-steget: Blad 3 öppet","10 %-steget: Blad 3 öppet","Procent som bråk: Blad 3 öppet","Lästal: Blad 3 öppet","Jämföra och hitta felet: Blad 3 öppet","Delen med miniräknare: Blad 3 öppet"] · ["k4d1_naddNiva2_de-miniraknare","k4d1_naddNiva2_delen","k4d1_naddNiva2_delen_mr","k4d1_naddNiva3_de-brak","k4d1_naddNiva3_de-enprocent","k4d1_naddNiva3_de-jamfor","k4d1_naddNiva3_de-lastal","k4d1_naddNiva3_de-miniraknare","k4d1_naddNiva3_de-tioprocent","k4d1_naddNiva3_delen","k4d1_naddNiva3_delen_mr","k4d1_naddNiva4_delen","k4d1_naddNiva5_delen","k4d1_naddNiva6_delen","k4d1_naddNiva7_delen"]
+== MOMENTSIDAN ÅK 7
+{
+ "url": "/ak7/k4/delen/index.html",
+ "fel": [],
+ "smulor": [
+  "Matematikbok → ../../../index.html",
+  "Årskurs 7 → ../../../ak7.html",
+  "Kapitel 4 → ../../../ak7-k4.html"
+ ],
+ "brand": "Åk 7",
+ "tillbaka": "http://127.0.0.1:8000/ak7-k4.html",
+ "rader": [
+  "[7] 71 %-steget",
+  "[7] 710 %-steget",
+  "[7] 7Procent som bråk",
+  "[7] 7Lästal",
+  "[7] 7Jämföra och hitta felet",
+  "[F] FDelen med miniräknare",
+  "[] Dagens träningKommer senare",
+  "[] Test"
+ ],
+ "moment": [
+  {
+   "rad": "71 %-steget",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=de-enprocent&ar=7&retur=../delen/index.html?moment=de-enprocent&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=de-enprocent&blad=1A&ar=7&retur=../delen/index.html?moment=de-enprocent&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=de-enprocent&blad=2A&ar=7&retur=../delen/index.html?moment=de-enprocent&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸Metodträning"
+   ]
+  },
+  {
+   "rad": "710 %-steget",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=de-tioprocent&ar=7&retur=../delen/index.html?moment=de-tioprocent&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=de-tioprocent&blad=1A&ar=7&retur=../delen/index.html?moment=de-tioprocent&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=de-tioprocent&blad=2A&ar=7&retur=../delen/index.html?moment=de-tioprocent&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸Metodträning"
+   ]
+  },
+  {
+   "rad": "7Procent som bråk",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=de-brak&ar=7&retur=../delen/index.html?moment=de-brak&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=de-brak&blad=1A&ar=7&retur=../delen/index.html?moment=de-brak&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=de-brak&blad=2A&ar=7&retur=../delen/index.html?moment=de-brak&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸Metodträning"
+   ]
+  },
+  {
+   "rad": "7Lästal",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=de-lastal&ar=7&retur=../delen/index.html?moment=de-lastal&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=de-lastal&blad=1A&ar=7&retur=../delen/index.html?moment=de-lastal&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=de-lastal&blad=2A&ar=7&retur=../delen/index.html?moment=de-lastal&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸Metodträning"
+   ]
+  },
+  {
+   "rad": "7Jämföra och hitta felet",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=de-jamfor&ar=7&retur=../delen/index.html?moment=de-jamfor&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=de-jamfor&blad=1A&ar=7&retur=../delen/index.html?moment=de-jamfor&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=de-jamfor&blad=2A&ar=7&retur=../delen/index.html?moment=de-jamfor&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸Metodträning"
+   ]
+  },
+  {
+   "rad": "FDelen med miniräknare",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=de-miniraknare&ar=7&retur=../delen/index.html?moment=de-miniraknare&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=de-miniraknare&blad=1A&ar=7&retur=../delen/index.html?moment=de-miniraknare&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=de-miniraknare&blad=2A&ar=7&retur=../delen/index.html?moment=de-miniraknare&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸MetodträningKommer senare"
+   ]
+  },
+  {
+   "rad": "Dagens träningKommer senare",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=de-miniraknare&ar=7&retur=../delen/index.html?moment=de-miniraknare&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=de-miniraknare&blad=1A&ar=7&retur=../delen/index.html?moment=de-miniraknare&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=de-miniraknare&blad=2A&ar=7&retur=../delen/index.html?moment=de-miniraknare&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸MetodträningKommer senare"
+   ]
+  }
+ ],
+ "tester": []
+}
+== ÅK 8:S VÄG (ak8/k3/d3-miniraknare → momentet med miniräknare → Blad 1 → Tillbaka)
+d3-miniraknare: rader ["8Andel, del och hela med miniräknare"] · länkar ["AndelenAndelen med miniräknare → ../../../ak7/k4/andelen/index.html?moment=an-miniraknare&ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Fd3-miniraknare%2Findex.html%3Fmoment%3Dminiraknare%26ar%3D8","DelenDelen med miniräknare → ../../../ak7/k4/delen/index.html?moment=de-miniraknare&ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Fd3-miniraknare%2Findex.html%3Fmoment%3Dminiraknare%26ar%3D8","Det helaDet hela med miniräknare → ../../../ak7/k4/det-hela/index.html?moment=he-miniraknare&ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Fd3-miniraknare%2Findex.html%3Fmoment%3Dminiraknare%26ar%3D8","Blad 1Blandat → uppgift.html?moment=blandat&blad=1A&ar=8&retur=index.html%3Fmoment%3Dminiraknare%26ar%3D8"] · raden ../../../ak7/k4/delen/index.html?moment=de-miniraknare&ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Fd3-miniraknare%2Findex.html%3Fmoment%3Dminiraknare%26ar%3D8
+raden → /ak7/k4/delen/index.html?moment=de-miniraknare&ar=8&retur=../../../ak8/k3/d3-miniraknare/index.html?moment=miniraknare&ar=8 · smulor ["Matematikbok → ../../../index.html","Årskurs 8 → ../../../ak8/index.html","Kapitel 3 → ../../../ak8/k3/index.html"] · märket Åk 8 · tillbaka http://127.0.0.1:8000/ak8/k3/d3-miniraknare/index.html?moment=miniraknare&ar=8 · rader ["R1 %-steget","R10 %-steget","RProcent som bråk","RLästal","RJämföra och hitta felet","8Delen med miniräknare","Dagens träningKommer senare","Test"] · aktivt ["8Delen med miniräknare"] · bladen ["Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=de-miniraknare&ar=8&retur=..%2Fdelen%2Findex.html%3Fmoment%3Dde-miniraknare%26ar%3D8%26retur%3D..%252F..%252F..%252Fak8%252Fk3%252Fd3-miniraknare%252Findex.html%253Fmoment%253Dminiraknare%2526ar%253D8","Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=de-miniraknare&blad=1A&ar=8&retur=..%2Fdelen%2Findex.html%3Fmoment%3Dde-miniraknare%26ar%3D8%26retur%3D..%252F..%252F..%252Fak8%252Fk3%252Fd3-miniraknare%252Findex.html%253Fmoment%253Dminiraknare%2526ar%253D8","Blad 2Lästal → ../d1-procent/uppgift.html?moment=de-miniraknare&blad=2A&ar=8&retur=..%2Fdelen%2Findex.html%3Fmoment%3Dde-miniraknare%26ar%3D8%26retur%3D..%252F..%252F..%252Fak8%252Fk3%252Fd3-miniraknare%252Findex.html%253Fmoment%253Dminiraknare%2526ar%253D8"]
+Blad 1 → uppgift.html?moment=de-miniraknare&blad=1A&retur=../delen/index.html?moment=de-miniraknare&ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Fd3-miniraknare%2Findex.html%3Fmoment%3Dminiraknare%26ar%3D8&ar=8 · Delen med miniräknare · tillbaka http://127.0.0.1:8000/ak7/k4/delen/index.html?moment=de-miniraknare&ar=8&retur=../../../ak8/k3/d3-miniraknare/index.html?moment=miniraknare&ar=8 · smulor ["Matematikbok → ../../../index.html","Årskurs 8 → ../../../ak8/index.html","Kapitel 3 → ../../../ak8/k3/index.html","Delen → http://127.0.0.1:8000/ak7/k4/delen/index.html?ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Findex.html"]
+Tillbaka → /ak7/k4/delen/index.html?moment=de-miniraknare&ar=8&retur=../../../ak8/k3/d3-miniraknare/index.html?moment=miniraknare&ar=8 · dess tillbaka http://127.0.0.1:8000/ak8/k3/d3-miniraknare/index.html?moment=miniraknare
+== FLYTTEN (webbläsaren)
+{"m":{"proc-delen:rakna":[{"ts":5,"resultat":"ratt","lov":"nf-k4d1-D4"},{"ts":6,"resultat":"ratt","lov":"nf-k4d1-D5"},{"ts":4,"resultat":"ratt","niva":2}],"proc-delenenprocent:rakna":[{"ts":0,"resultat":"ratt","niva":1},{"ts":1,"resultat":"ratt","lov":"nf-k4d1-D1"}],"proc-delentioprocent:rakna":[{"ts":2,"resultat":"ratt","lov":"nf-k4d1-D2"}],"proc-delenbrak:rakna":[{"ts":3,"resultat":"ratt","lov":"nf-k4d1-D3"},{"ts":7,"resultat":"ratt","lov":"nf-k4d1-D6"}],"proc-delenjamfor:rakna":[{"ts":8,"resultat":"ratt","lov":"nf-k4d1-D7"}]},"l":{"proc-delen:rakna":true,"proc-delenenprocent:rakna":true,"proc-delentioprocent:rakna":true,"proc-delenbrak:rakna":true,"proc-delenjamfor:rakna":true},"fel":[]}
+
+== OMKÖRNING ?stod=byta-form&moment=delen (första körningen mätte mitt i omdirigeringen): → uppgift.html?stod=byta-form&moment=de-enprocent · tillbaka /ak7/k4/delen/index.html
+
+### DET HELA
+== GAMLA ADRESSER (gamla nycklar satta: hela 2–7, hela_mr 2–3)
+hela 1A → uppgift.html?moment=he-brak&blad=1A · Procent som bråk
+hela 1B → uppgift.html?moment=he-brak&blad=1B · Procent som bråk
+hela 2A → uppgift.html?moment=he-brak&blad=1A · Procent som bråk
+hela 2B → uppgift.html?moment=he-brak&blad=1B · Procent som bråk
+hela 3A → uppgift.html?moment=he-tioprocent&blad=2A · 10 %-steget
+hela 3B → uppgift.html?moment=he-tioprocent&blad=2B · 10 %-steget
+hela 4A → uppgift.html?moment=he-enprocent&blad=2A · 1 %-steget
+hela 4B → uppgift.html?moment=he-enprocent&blad=2B · 1 %-steget
+hela 5A → uppgift.html?moment=he-brak&blad=2A · Procent som bråk
+hela 5B → uppgift.html?moment=he-brak&blad=2B · Procent som bråk
+hela 6A → uppgift.html?moment=he-lastal&blad=3A · Lästal
+hela 6B → uppgift.html?moment=he-lastal&blad=3B · Lästal
+hela 7A → uppgift.html?moment=he-brak&blad=3A · Procent som bråk
+hela 7B → uppgift.html?moment=he-brak&blad=3B · Procent som bråk
+hela_mr 1A → uppgift.html?moment=he-miniraknare&blad=1A · Det hela med miniräknare
+hela_mr 1B → uppgift.html?moment=he-miniraknare&blad=1B · Det hela med miniräknare
+hela_mr 2A → uppgift.html?moment=he-miniraknare&blad=2A · Det hela med miniräknare
+hela_mr 2B → uppgift.html?moment=he-miniraknare&blad=2B · Det hela med miniräknare
+hela_mr 3A → uppgift.html?moment=he-miniraknare&blad=3A · Det hela med miniräknare
+hela_mr 3B → uppgift.html?moment=he-miniraknare&blad=3B · Det hela med miniräknare
+?moment=hela_mr&blad=2B&ar=8&retur=../../../ak8/k3/d3-miniraknare/index.html → uppgift.html?moment=he-miniraknare&blad=2B&retur=../../../ak8/k3/d3-miniraknare/index.html&ar=8 · Det hela med miniräknare · tillbaka http://127.0.0.1:8000/ak8/k3/d3-miniraknare/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 8 → ../../../ak8/index.html","Kapitel 3 → ../../../ak8/k3/index.html","Det hela → http://127.0.0.1:8000/ak7/k4/det-hela/index.html?ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Findex.html"]
+?moment=hela&blad=7A&ar=8&retur=../../../ak8/k3/d3-miniraknare/index.html → uppgift.html?moment=he-brak&blad=3A&retur=../../../ak8/k3/d3-miniraknare/index.html&ar=8 · Procent som bråk · tillbaka http://127.0.0.1:8000/ak8/k3/d3-miniraknare/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 8 → ../../../ak8/index.html","Kapitel 3 → ../../../ak8/k3/index.html","Det hela → http://127.0.0.1:8000/ak7/k4/det-hela/index.html?ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Findex.html"]
+?moment=hela → uppgift.html?moment=he-brak&blad=1A · Procent som bråk · tillbaka http://127.0.0.1:8000/ak7/k4/det-hela/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 7 → ../../../ak7.html","Kapitel 4 → ../../../ak7-k4.html","Det hela → ../det-hela/index.html"]
+?stod=byta-form&moment=hela → uppgift.html?stod=byta-form&moment=he-enprocent · Byta form · tillbaka http://127.0.0.1:8000/ak7/k4/det-hela/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 7 → ../../../ak7.html","Kapitel 4 → ../../../ak7-k4.html","Det hela → ../det-hela/index.html"]
+?stod=byta-form&moment=hela_mr&ar=8&retur=../../../ak8/k3/d3-miniraknare/index.html → uppgift.html?stod=byta-form&moment=he-miniraknare&ar=8&retur=../../../ak8/k3/d3-miniraknare/index.html · Byta form · tillbaka http://127.0.0.1:8000/ak8/k3/d3-miniraknare/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 8 → ../../../ak8/index.html","Kapitel 3 → ../../../ak8/k3/index.html","Det hela → http://127.0.0.1:8000/ak7/k4/det-hela/index.html?ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Findex.html"]
+?test=hela1 → uppgift.html?test=hela1 · Lästal, Test 1 · tillbaka http://127.0.0.1:8000/ak7/k4/det-hela/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 7 → ../../../ak7.html","Kapitel 4 → ../../../ak7-k4.html","Det hela → ../det-hela/index.html"]
+?test=helamr1&ar=8&retur=../../../ak8/k3/d3-miniraknare/index.html → uppgift.html?test=helamr1&ar=8&retur=../../../ak8/k3/d3-miniraknare/index.html · Det hela med miniräknare, Test 1 · tillbaka http://127.0.0.1:8000/ak8/k3/d3-miniraknare/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 8 → ../../../ak8/index.html","Kapitel 3 → ../../../ak8/k3/index.html","Det hela → http://127.0.0.1:8000/ak7/k4/det-hela/index.html?ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Findex.html"]
+== GAMMAL ADRESS TILL BLAD 3 UTAN NYCKLAR (spärren skickar till momentsidan)
+hela 6A → index.html · Det hela
+== SPÄRREN (momentsidan, gamla nycklar k4d1_naddNiva<n>_hela och _hela_mr)
+tom  ["1 %-steget: Blad 3 låst","10 %-steget: Blad 3 låst","Procent som bråk: Blad 3 låst","Lästal: Blad 3 låst","Jämföra och hitta felet: Blad 3 låst","Det hela med miniräknare: Blad 3 låst"] · []
+g2   ["1 %-steget: Blad 3 öppet","10 %-steget: Blad 3 öppet","Procent som bråk: Blad 3 öppet","Lästal: Blad 3 låst","Jämföra och hitta felet: Blad 3 låst","Det hela med miniräknare: Blad 3 låst"] · ["k4d1_naddNiva2_hela","k4d1_naddNiva3_he-brak","k4d1_naddNiva3_he-enprocent","k4d1_naddNiva3_he-tioprocent"]
+g3   ["1 %-steget: Blad 3 öppet","10 %-steget: Blad 3 öppet","Procent som bråk: Blad 3 öppet","Lästal: Blad 3 låst","Jämföra och hitta felet: Blad 3 låst","Det hela med miniräknare: Blad 3 låst"] · ["k4d1_naddNiva3_he-brak","k4d1_naddNiva3_he-enprocent","k4d1_naddNiva3_he-tioprocent","k4d1_naddNiva3_hela"]
+g4   ["1 %-steget: Blad 3 öppet","10 %-steget: Blad 3 öppet","Procent som bråk: Blad 3 öppet","Lästal: Blad 3 öppet","Jämföra och hitta felet: Blad 3 låst","Det hela med miniräknare: Blad 3 låst"] · ["k4d1_naddNiva3_he-brak","k4d1_naddNiva3_he-enprocent","k4d1_naddNiva3_he-lastal","k4d1_naddNiva3_he-tioprocent","k4d1_naddNiva4_hela"]
+g6   ["1 %-steget: Blad 3 öppet","10 %-steget: Blad 3 öppet","Procent som bråk: Blad 3 öppet","Lästal: Blad 3 öppet","Jämföra och hitta felet: Blad 3 låst","Det hela med miniräknare: Blad 3 låst"] · ["k4d1_naddNiva3_he-brak","k4d1_naddNiva3_he-enprocent","k4d1_naddNiva3_he-lastal","k4d1_naddNiva3_he-tioprocent","k4d1_naddNiva6_hela"]
+g7   ["1 %-steget: Blad 3 öppet","10 %-steget: Blad 3 öppet","Procent som bråk: Blad 3 öppet","Lästal: Blad 3 öppet","Jämföra och hitta felet: Blad 3 öppet","Det hela med miniräknare: Blad 3 låst"] · ["k4d1_naddNiva3_he-brak","k4d1_naddNiva3_he-enprocent","k4d1_naddNiva3_he-jamfor","k4d1_naddNiva3_he-lastal","k4d1_naddNiva3_he-tioprocent","k4d1_naddNiva7_hela"]
+mr2  ["1 %-steget: Blad 3 låst","10 %-steget: Blad 3 låst","Procent som bråk: Blad 3 låst","Lästal: Blad 3 låst","Jämföra och hitta felet: Blad 3 låst","Det hela med miniräknare: Blad 3 låst"] · ["k4d1_naddNiva2_he-miniraknare","k4d1_naddNiva2_hela_mr"]
+mr3  ["1 %-steget: Blad 3 låst","10 %-steget: Blad 3 låst","Procent som bråk: Blad 3 låst","Lästal: Blad 3 låst","Jämföra och hitta felet: Blad 3 låst","Det hela med miniräknare: Blad 3 öppet"] · ["k4d1_naddNiva3_he-miniraknare","k4d1_naddNiva3_hela_mr"]
+alla ["1 %-steget: Blad 3 öppet","10 %-steget: Blad 3 öppet","Procent som bråk: Blad 3 öppet","Lästal: Blad 3 öppet","Jämföra och hitta felet: Blad 3 öppet","Det hela med miniräknare: Blad 3 öppet"] · ["k4d1_naddNiva2_he-miniraknare","k4d1_naddNiva2_hela","k4d1_naddNiva2_hela_mr","k4d1_naddNiva3_he-brak","k4d1_naddNiva3_he-enprocent","k4d1_naddNiva3_he-jamfor","k4d1_naddNiva3_he-lastal","k4d1_naddNiva3_he-miniraknare","k4d1_naddNiva3_he-tioprocent","k4d1_naddNiva3_hela","k4d1_naddNiva3_hela_mr","k4d1_naddNiva4_hela","k4d1_naddNiva5_hela","k4d1_naddNiva6_hela","k4d1_naddNiva7_hela"]
+== MOMENTSIDAN ÅK 7
+{
+ "url": "/ak7/k4/det-hela/index.html",
+ "fel": [],
+ "smulor": [
+  "Matematikbok → ../../../index.html",
+  "Årskurs 7 → ../../../ak7.html",
+  "Kapitel 4 → ../../../ak7-k4.html"
+ ],
+ "brand": "Åk 7",
+ "tillbaka": "http://127.0.0.1:8000/ak7-k4.html",
+ "rader": [
+  "[7] 71 %-steget",
+  "[7] 710 %-steget",
+  "[7] 7Procent som bråk",
+  "[7] 7Lästal",
+  "[7] 7Jämföra och hitta felet",
+  "[F] FDet hela med miniräknare",
+  "[] Dagens träningKommer senare",
+  "[] Test"
+ ],
+ "moment": [
+  {
+   "rad": "71 %-steget",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=he-enprocent&ar=7&retur=../det-hela/index.html?moment=he-enprocent&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=he-enprocent&blad=1A&ar=7&retur=../det-hela/index.html?moment=he-enprocent&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=he-enprocent&blad=2A&ar=7&retur=../det-hela/index.html?moment=he-enprocent&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸Metodträning"
+   ]
+  },
+  {
+   "rad": "710 %-steget",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=he-tioprocent&ar=7&retur=../det-hela/index.html?moment=he-tioprocent&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=he-tioprocent&blad=1A&ar=7&retur=../det-hela/index.html?moment=he-tioprocent&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=he-tioprocent&blad=2A&ar=7&retur=../det-hela/index.html?moment=he-tioprocent&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸Metodträning"
+   ]
+  },
+  {
+   "rad": "7Procent som bråk",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=he-brak&ar=7&retur=../det-hela/index.html?moment=he-brak&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=he-brak&blad=1A&ar=7&retur=../det-hela/index.html?moment=he-brak&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=he-brak&blad=2A&ar=7&retur=../det-hela/index.html?moment=he-brak&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸Metodträning"
+   ]
+  },
+  {
+   "rad": "7Lästal",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=he-lastal&ar=7&retur=../det-hela/index.html?moment=he-lastal&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=he-lastal&blad=1A&ar=7&retur=../det-hela/index.html?moment=he-lastal&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=he-lastal&blad=2A&ar=7&retur=../det-hela/index.html?moment=he-lastal&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸Metodträning"
+   ]
+  },
+  {
+   "rad": "7Jämföra och hitta felet",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=he-jamfor&ar=7&retur=../det-hela/index.html?moment=he-jamfor&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=he-jamfor&blad=1A&ar=7&retur=../det-hela/index.html?moment=he-jamfor&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=he-jamfor&blad=2A&ar=7&retur=../det-hela/index.html?moment=he-jamfor&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸Metodträning"
+   ]
+  },
+  {
+   "rad": "FDet hela med miniräknare",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=he-miniraknare&ar=7&retur=../det-hela/index.html?moment=he-miniraknare&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=he-miniraknare&blad=1A&ar=7&retur=../det-hela/index.html?moment=he-miniraknare&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=he-miniraknare&blad=2A&ar=7&retur=../det-hela/index.html?moment=he-miniraknare&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸MetodträningKommer senare"
+   ]
+  },
+  {
+   "rad": "Dagens träningKommer senare",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=he-miniraknare&ar=7&retur=../det-hela/index.html?moment=he-miniraknare&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=he-miniraknare&blad=1A&ar=7&retur=../det-hela/index.html?moment=he-miniraknare&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=he-miniraknare&blad=2A&ar=7&retur=../det-hela/index.html?moment=he-miniraknare&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸MetodträningKommer senare"
+   ]
+  }
+ ],
+ "tester": []
+}
+== ÅK 8:S VÄG (ak8/k3/d3-miniraknare → momentet med miniräknare → Blad 1 → Tillbaka)
+d3-miniraknare: rader ["8Andel, del och hela med miniräknare"] · länkar ["AndelenAndelen med miniräknare → ../../../ak7/k4/andelen/index.html?moment=an-miniraknare&ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Fd3-miniraknare%2Findex.html%3Fmoment%3Dminiraknare%26ar%3D8","DelenDelen med miniräknare → ../../../ak7/k4/delen/index.html?moment=de-miniraknare&ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Fd3-miniraknare%2Findex.html%3Fmoment%3Dminiraknare%26ar%3D8","Det helaDet hela med miniräknare → ../../../ak7/k4/det-hela/index.html?moment=he-miniraknare&ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Fd3-miniraknare%2Findex.html%3Fmoment%3Dminiraknare%26ar%3D8","Blad 1Blandat → uppgift.html?moment=blandat&blad=1A&ar=8&retur=index.html%3Fmoment%3Dminiraknare%26ar%3D8"] · raden ../../../ak7/k4/det-hela/index.html?moment=he-miniraknare&ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Fd3-miniraknare%2Findex.html%3Fmoment%3Dminiraknare%26ar%3D8
+raden → /ak7/k4/det-hela/index.html?moment=he-miniraknare&ar=8&retur=../../../ak8/k3/d3-miniraknare/index.html?moment=miniraknare&ar=8 · smulor ["Matematikbok → ../../../index.html","Årskurs 8 → ../../../ak8/index.html","Kapitel 3 → ../../../ak8/k3/index.html"] · märket Åk 8 · tillbaka http://127.0.0.1:8000/ak8/k3/d3-miniraknare/index.html?moment=miniraknare&ar=8 · rader ["R1 %-steget","R10 %-steget","RProcent som bråk","RLästal","RJämföra och hitta felet","8Det hela med miniräknare","Dagens träningKommer senare","Test"] · aktivt ["8Det hela med miniräknare"] · bladen ["Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=he-miniraknare&ar=8&retur=..%2Fdet-hela%2Findex.html%3Fmoment%3Dhe-miniraknare%26ar%3D8%26retur%3D..%252F..%252F..%252Fak8%252Fk3%252Fd3-miniraknare%252Findex.html%253Fmoment%253Dminiraknare%2526ar%253D8","Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=he-miniraknare&blad=1A&ar=8&retur=..%2Fdet-hela%2Findex.html%3Fmoment%3Dhe-miniraknare%26ar%3D8%26retur%3D..%252F..%252F..%252Fak8%252Fk3%252Fd3-miniraknare%252Findex.html%253Fmoment%253Dminiraknare%2526ar%253D8","Blad 2Lästal → ../d1-procent/uppgift.html?moment=he-miniraknare&blad=2A&ar=8&retur=..%2Fdet-hela%2Findex.html%3Fmoment%3Dhe-miniraknare%26ar%3D8%26retur%3D..%252F..%252F..%252Fak8%252Fk3%252Fd3-miniraknare%252Findex.html%253Fmoment%253Dminiraknare%2526ar%253D8"]
+Blad 1 → uppgift.html?moment=he-miniraknare&blad=1A&retur=../det-hela/index.html?moment=he-miniraknare&ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Fd3-miniraknare%2Findex.html%3Fmoment%3Dminiraknare%26ar%3D8&ar=8 · Det hela med miniräknare · tillbaka http://127.0.0.1:8000/ak7/k4/det-hela/index.html?moment=he-miniraknare&ar=8&retur=../../../ak8/k3/d3-miniraknare/index.html?moment=miniraknare&ar=8 · smulor ["Matematikbok → ../../../index.html","Årskurs 8 → ../../../ak8/index.html","Kapitel 3 → ../../../ak8/k3/index.html","Det hela → http://127.0.0.1:8000/ak7/k4/det-hela/index.html?ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Findex.html"]
+Tillbaka → /ak7/k4/det-hela/index.html?moment=he-miniraknare&ar=8&retur=../../../ak8/k3/d3-miniraknare/index.html?moment=miniraknare&ar=8 · dess tillbaka http://127.0.0.1:8000/ak8/k3/d3-miniraknare/index.html?moment=miniraknare
+== FLYTTEN (webbläsaren)
+{"m":{"proc-hela:rakna":[{"ts":6,"resultat":"ratt","lov":"nf-k4d1-H5"},{"ts":4,"resultat":"ratt","niva":2}],"proc-helaenprocent:rakna":[{"ts":0,"resultat":"ratt","niva":1},{"ts":1,"resultat":"ratt","lov":"nf-k4d1-H1"}],"proc-helatioprocent:rakna":[{"ts":2,"resultat":"ratt","lov":"nf-k4d1-H2"}],"proc-helabrak:rakna":[{"ts":3,"resultat":"ratt","lov":"nf-k4d1-H3"},{"ts":5,"resultat":"ratt","lov":"nf-k4d1-H4"},{"ts":7,"resultat":"ratt","lov":"nf-k4d1-H6"}],"proc-helajamfor:rakna":[{"ts":8,"resultat":"ratt","lov":"nf-k4d1-H7"}]},"l":{"proc-hela:rakna":true,"proc-helaenprocent:rakna":true,"proc-helatioprocent:rakna":true,"proc-helabrak:rakna":true,"proc-helajamfor:rakna":true},"fel":[]}
