@@ -323,7 +323,8 @@ med procent Blad 3, niva4 Procentenheter Blad 3 och niva6 Jämföra andelar Blad
 avsnittssidor och den gemensamma uppgiftssidan visar åttans brödsmulor (Årskurs 8 › Kapitel 3, märket Åk 8;
 K4Avsnitt.smulor). Kapitelsidan ak7-k4.html visar F på korten Förändring och Procentenheter (kapitel-lista.js, hz).
 EFTER d8e995d (Joachim 2026-12-21, svar 1–6): gamla adresser och spärren som byggt. Lövet proc-procentenheter:rakna
-heter Procentenheter. blad-k4-d1-procentenheter.js bär bara radtyperna (TYPER); de gamla bladen och MOMENT är borta
+heter Procentenheter, liksom åttans kort för moment 5 (ak8/k3) och momentnamnet i Terminsprovets bok 6 (Joachim
+2026-12-22). blad-k4-d1-procentenheter.js bär bara radtyperna (TYPER); de gamla bladen och MOMENT är borta
 (ingen sida läste dem; Terminsprovet har egna data), och ett gammalt stöddokument (?stod=…&moment=procentenheter) leder
 till samma stöd med momentet pe-procentenheter. EVIDENSEN: drillens poster på proc-procentenheter:rakna som bär lövet
 E1 eller E2 (fältet lov, nf-k4d1-E1/-E2) flyttas till proc-jamfor:rakna och de med E6 till proc-jamforandelar:rakna,

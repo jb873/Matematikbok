@@ -31,7 +31,7 @@ Bok 6 av nio i Plugg till slutprov åk 8, del 3 Procent. Den testar förändring
 
 | Moment | Löv |
 |---|---|
-| Procentenheter och jämförelser | `proc-procentenheter:rakna` |
+| Procentenheter | `proc-procentenheter:rakna` |
 
 ---
 

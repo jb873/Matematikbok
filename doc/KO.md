@@ -665,9 +665,13 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
 - [x] **Grindar** en i taget med minnesregeln (`verktyg/grindlogg/pek2-*-d8e995d.txt`): gröna versionsmärkningen,
   elevtext (0 nya; samma 51 borttagna i låset som förut), momentsida (25 sidor, 0 brott) och uppgift (491 sidor, 5787
   uppgifter; de 12 gamla adresserna `?moment=procentenheter&blad=1A…6B` leder nu vidare och mäts inte, förut 503).
-- [ ] **Det gamla namnet på två ställen till, fråga:** "Procentenheter och jämförelser" står kvar som titel på åttans kort
+- [x] ~~**Det gamla namnet på två ställen till, fråga:** "Procentenheter och jämförelser" står kvar som titel på åttans kort
   för moment 5 (`ak8/k3/index.html`) och som momentnamn i Terminsprovets bok 6 (`js/data/repprov/ak8-tp-proc-6.js`). Bara
-  lövet har bytt namn. Ska de också heta Procentenheter?
+  lövet har bytt namn. Ska de också heta Procentenheter?~~ **Rättat 2026-12-22 (Joachim):** åttans kort för moment 5 och
+  momentnamnet i Terminsprovets bok 6 (A och B; momenttabellen och varje uppgifts moment) heter "Procentenheter", som
+  momentet och lövet. Ändrat i innehållsfilerna (`doc/innehall/plugg-slutprov-ak8-procent-6-procentenheter.md` och `-B.md`)
+  och likadant i den genererade filen (ingen generator i repot). Elevtext: 0 nya, samma 51 borttagna
+  (`verktyg/grindlogg/pek3-elevtext-eedde27.txt`); versionsmärkningen grön.
 
 ## Procentenheter i k1-formatet (order Joachim 2026-12-21)
 
