@@ -681,22 +681,27 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   prob-fuzz, uppst-band-fuzz, mellanled-fuzz, slump-fuzz, testgen-fuzz och spec-fuzz-k2-blad. Röd bara ekv-rattare-fuzz
   med samma 1 brott som förut (öppen punkt under Procentenheter i k1-formatet). Brytning, notation och smalruta kördes
   inte (samma grindlista som Procentenheter; punkten under Efter 99ff0ce står öppen).
-- [ ] **Gamla adresser, fråga:** ett gammalt blad leder dit de flesta av dess uppgifter hamnade: 1 → Procentuell förändring
+- [x] ~~**Gamla adresser, fråga:** ett gammalt blad leder dit de flesta av dess uppgifter hamnade: 1 → Procentuell förändring
   Blad 1, 2 → Nytt värde Blad 1, 3 och 4 → Mer än 100 % Blad 1, 5 → Nytt värde Blad 2, 6 → Nytt värde Blad 3. Blad 6
-  delades lika (3 + 3 mellan Nytt värde och Mer än 100 %) och går till det första av de två momenten. Stämmer det?
-- [ ] **Spärren, fråga:** den högsta gamla nyckeln `k4d1_naddNiva<n>_forandring` översätts generöst, bara tillägg: n ≥ 2
+  delades lika (3 + 3 mellan Nytt värde och Mer än 100 %) och går till det första av de två momenten. Stämmer det?~~ **Svar 2026-12-22 (Joachim): rätt som byggt.**
+- [x] ~~**Spärren, fråga:** den högsta gamla nyckeln `k4d1_naddNiva<n>_forandring` översätts generöst, bara tillägg: n ≥ 2
   öppnar Blad 3 i Procentuell förändring, n ≥ 3 även i Nytt värde, n ≥ 4 även i Mer än 100 % (gamla blad 1, 2 och 3 bar
-  respektive moments innehåll). Stämmer det?
-- [ ] **F6:s gamla poster, att veta:** dagens F6 är delad på tre moment, men en loggad F6-post visar inte vilken uppgift den
+  respektive moments innehåll). Stämmer det?~~ **Svar 2026-12-22 (Joachim): rätt som byggt.**
+- [x] ~~**F6:s gamla poster, att veta:** dagens F6 är delad på tre moment, men en loggad F6-post visar inte vilken uppgift den
   kommer från, så den ligger kvar på `proc-forandring:rakna`. De nya bankerna heter F6b och F6c (löv-id `nf-k4d1-F6b`,
-  `-F6c`) och har samma namn i metodträdet som F6, "Jämföra och hitta felet".
-- [ ] **Lövets namn och begrepp, fråga:** `proc-forandring:rakna` heter "Förändring" på kartan; momentet heter Procentuell
+  `-F6c`) och har samma namn i metodträdet som F6, "Jämföra och hitta felet".~~ **Svar 2026-12-22 (Joachim): ingen ändring.**
+- [x] ~~**Lövets namn och begrepp, fråga:** `proc-forandring:rakna` heter "Förändring" på kartan; momentet heter Procentuell
   förändring (avsnittet, åttans kort och Terminsprovets bok 4 heter Förändring). Byta lövets namn till "Procentuell
   förändring"? Lövets begrepp beskriver fortfarande hela avsnittet ("… nytt värde efter en ökning eller minskning, mer än
   100 % och flera förändringar efter varandra"). Förslag: "Förändringen i procent av det ursprungliga värdet: hur många
   procent ett värde har ökat eller minskat." De nya lövens begrepp skrev jag: Nytt värde "Det nya värdet efter en ökning
   eller minskning i procent, i två steg, och flera förändringar efter varandra steg för steg." och Mer än 100 % "Andelar
-  och förändringar över 100 %: fördubbling, tre gånger så mycket och hur många procent mer." Godkänns de?
+  och förändringar över 100 %: fördubbling, tre gånger så mycket och hur många procent mer." Godkänns de?~~ **Rättat 2026-12-22 (Joachim, svar 3 och 4):**
+  lövet heter "Procentuell förändring" (`js/data/k4-taxonomi.js`), liksom åttans kort för moment 4 (`ak8/k3/index.html`)
+  och momentet (stapeln) i Terminsprovets bok 5 Problemlösning, A och B (`doc/innehall/plugg-slutprov-ak8-procent-5-
+  problemlosning.md` och `-B.md`, likadant i den genererade `js/data/repprov/ak8-tp-proc-5.js`; i frågan stod felaktigt bok
+  4). Lövets begrepp: "Förändringen i procent av det ursprungliga värdet: hur många procent ett värde har ökat eller
+  minskat." De nya lövens begrepp godkända som skrivna. Elevtext: 0 nya, samma 51 borttagna.
 
 ## Svar på frågorna efter d8e995d (order Joachim 2026-12-21)
 

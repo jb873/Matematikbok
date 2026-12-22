@@ -10,10 +10,10 @@
         proc-delen:rakna         Delen                                        (moment 3, Blad 1–6)
         proc-hela:rakna          Det hela                                     (moment 4, Blad 1–6)
         proc-valja:metod         Välja metod                                  (delkapitel 2 Problemlösning: typvalet, Joachim 2026-11-28)
-        proc-forandring:rakna    Förändring                                   (avsnitt 5 Förändring, F i åk 7 och kärna i åk 8:
+        proc-forandring:rakna    Procentuell förändring                       (avsnitt 5 Förändring, F i åk 7 och kärna i åk 8:
                                  åttans moment 4; Joachim 2026-12-18; rollen kärna som Procentenheter, efter planen
                                  procent-ak8-plan-v2, Joachim 2026-12-19); sedan 2026-12-22 sjuans avsnitt 5
-                                 moment 1 Procentuell förändring (k1-formatet)
+                                 moment 1 Procentuell förändring (k1-formatet); namnet och begreppet "Procentuell förändring" (Joachim 2026-12-22)
         proc-nyttvarde:rakna     Nytt värde                                   (sjuans avsnitt 5 moment 2, F i åk 7, kärna i åk 8;
                                  order Joachim 2026-12-22, Förändring i k1-formatet)
         proc-overhundra:rakna    Mer än 100 %                                 (sjuans avsnitt 5 moment 3, samma order)
@@ -87,9 +87,9 @@ window.K4_TAXONOMI = {
       "visning": null
     },
     {
-      "id": "proc-forandring:rakna", "namn": "Förändring", "parent": "proc", "niva": "lovnod",
+      "id": "proc-forandring:rakna", "namn": "Procentuell förändring", "parent": "proc", "niva": "lovnod",
       "arskursRelevans": { "ak7": "fordjupning", "ak8": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
-      "begrepp": "Förändringen i procent av det ursprungliga värdet, nytt värde efter en ökning eller minskning, mer än 100 % och flera förändringar efter varandra.",
+      "begrepp": "Förändringen i procent av det ursprungliga värdet: hur många procent ett värde har ökat eller minskat.",
       "visning": null
     },
     /* ── Sjuans avsnitt 5 i k1-formatet (order Joachim 2026-12-22): ett löv per moment. Moment 1 Procentuell förändring

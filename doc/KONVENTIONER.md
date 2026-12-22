@@ -348,6 +348,10 @@ i Mer än 100 %. EVIDENSEN: drillens poster på proc-forandring:rakna med lövet
 proc-nyttvarde:rakna och de med F3 eller F4 till proc-overhundra:rakna (js/mastery-k4.js, flyttaForandring, samma regel
 som Procentenheter); F1, F6 (posten visar inte vilken F6-uppgift den kommer från), bladen och testet ligger kvar.
 Åttans länk (ak8/k3 moment 4), ?ar=, ?retur=, brödsmulorna och F-märket i ak7-k4.html som för Procentenheter.
+EFTER be13705 (Joachim 2026-12-22, svar 1–5): gamla adresser och spärren som byggt. Lövet proc-forandring:rakna heter
+Procentuell förändring, med begreppet "Förändringen i procent av det ursprungliga värdet: hur många procent ett värde har
+ökat eller minskat."; åttans kort för moment 4 (ak8/k3) och momentet (stapeln) i Terminsprovets bok 5 Problemlösning
+heter likadant. Avsnittet heter fortfarande Förändring (sidans rubrik, brödsmulan, metodträdets gren).
 
 UPPGIFTER (blad)
 - Blad = nivå + ev. variant: "Blad 1A", "Blad 1B", "Blad 2" — utan mellanslag;

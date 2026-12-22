@@ -31,7 +31,7 @@ Bok 5 av nio i Plugg till slutprov åk 8, del 3 Procent. Den testar förändring
 
 | Moment | Löv |
 |---|---|
-| Förändring | `proc-andelen:rakna` |
+| Procentuell förändring | `proc-andelen:rakna` |
 | Upprepade förändringar | `proc-delen:rakna` |
 
 ---
