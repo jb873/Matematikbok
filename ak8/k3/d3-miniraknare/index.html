@@ -11,7 +11,11 @@
      uppgiftssida); här står länkarna dit, med ?retur= hit, och spärren ur samma NivaRad-nycklar som på sjuans sida.
      Alla tre områdena finns (Delen och Det hela sedan 2026-12-05 kväll); bara det som finns visas. Åttans eget blandade blad med typvalet
      "Vad söks?" (nattens order punkt 6, Joachim 2026-12-07) står efter dem, på åttans egen uppgiftssida (uppgift.html). Ingen Föreläsning, Dagens träning eller Test är planerad (utanTraning); Metodträningen
-     "Kommer senare". -->
+     "Kommer senare".
+     ANDELEN I K1-FORMATET (order Joachim 2026-12-22): Andelens miniräknarblad är sjuans moment 6 Andelen med miniräknare
+     (ak7/k4/andelen, moment-id an-miniraknare, blad-k4-andelen-moment.js). Här står en rad som länkar till momentet på
+     sjuans momentsida, med ?ar=8 och ?retur= hit (som åttans kort till Förändring och Procentenheter); Delen och Det
+     hela som förut. -->
 <link rel="stylesheet" href="../../../fonts/fonts.css?v=d5d13317">
 <link rel="stylesheet" href="../../../js/motor/blad/ak7-delkapitel-kanon.css?v=3ed76829">
 <link rel="stylesheet" href="../../../js/motor/navram/navram.css?v=6ee6b4b0">
@@ -73,9 +77,8 @@
   <span>Procent</span>
 </footer>
 
-<script src="../../../js/data/k4-taxonomi.js?v=9ebdae23"></script>
+<script src="../../../js/data/k4-taxonomi.js?v=90fc9cab"></script>
 <script src="../../../js/motor/blad/blad-k4-d1-procent.js?v=445668c8"></script>
-<script src="../../../js/motor/blad/blad-k4-d1-andelen-mr.js?v=b9003b3d"></script>
 <script src="../../../js/motor/blad/blad-k4-d1-delen-mr.js?v=ae8f0102"></script>
 <script src="../../../js/motor/blad/blad-k4-d1-hela-mr.js?v=0fa496d0"></script>
 <script src="../../../js/motor/blad/blad-ak8-k3-d3-blandat.js?v=a8e5a4ed"></script>   <!-- åttans eget blandade blad -->
@@ -97,12 +100,13 @@ if(window.Arbetsyta) window.Arbetsyta.retur();
    områdets namn efter, eftersom Delen och Det hela får egna blad i samma moment. */
 var T = { titel: { titel: 'Andel, del och hela med miniräknare' }.titel, blad: { etikett: 'Blad' }.etikett,
           andelen: { etikett: 'Andelen' }.etikett, delen: { etikett: 'Delen' }.etikett,
-          hela: { etikett: 'Det hela' }.etikett, blandat: { etikett: 'Blandat' }.etikett };
+          hela: { etikett: 'Det hela' }.etikett, blandat: { etikett: 'Blandat' }.etikett,
+          anMr: { etikett: 'Andelen med miniräknare' }.etikett };
 /* OMRÅDENA: sjuans F-moment på uppgiftssidan (?moment=). Bara de som finns visas (bladfilen laddad). Retur: adressen hit
    sett från uppgiftssidan (tre nivåer upp till roten). Bladen öppnas i variant A; B väljs i uppgiftssidans växel. */
 var HIT = '../../../ak8/k3/d3-miniraknare/index.html', UPPGIFT = '../../../ak7/k4/d1-procent/uppgift.html';
-var OMRADEN = [ { namn: T.andelen, moment: 'andelen_mr', data: window.BLAD_K4_D1_ANDELEN_MR },
-                { namn: T.delen, moment: 'delen_mr', data: window.BLAD_K4_D1_DELEN_MR },
+var ANDELEN_MR = '../../../ak7/k4/andelen/index.html?moment=an-miniraknare';
+var OMRADEN = [ { namn: T.delen, moment: 'delen_mr', data: window.BLAD_K4_D1_DELEN_MR },
                 { namn: T.hela, moment: 'hela_mr', data: window.BLAD_K4_D1_HELA_MR } ].filter(function(o){ return o.data; });
 var MOMENT = [ { titel: T.titel, ar: 8, roll: 'karna', id: 'miniraknare' } ];
 var scen = document.getElementById('scen-moment');
@@ -111,6 +115,12 @@ function visaMoment(m){
   var S1 = M.sektion(scen, 'Uppgifter');
   M.metodtraning(scen, null);
   var l1 = el('div', 'nf-lista');
+  /* ANDELEN (sedan 2026-12-22): en rad till sjuans moment Andelen med miniräknare, med åk 8 (?ar=8) och Tillbaka hit
+     (?retur=); bladen och spärren står på sjuans momentsida. */
+  var an = el('a', 'nf-blad');
+  an.href = ANDELEN_MR + '&ar=8&retur=' + encodeURIComponent(HIT);
+  an.appendChild(el('span', 'nf-nr', T.andelen)); an.appendChild(el('span', null, T.anMr));
+  l1.appendChild(an);
   OMRADEN.forEach(function(o){
     var MO = o.data.MOMENT;
     // SPÄRREN (NivaRad, §3): samma nycklar som på sjuans sida — ett blad som inte är nått står med 🔒, utan länk.

@@ -6,7 +6,14 @@
    ── OMRÅDET Procent med sex lövnoder, alla åk 7 och kärna:
         proc-tillprocent:rakna   Från bråk och decimalform till procentform   (moment 1, Blad 1–4)
         proc-franprocent:rakna   Från procentform till bråk och decimalform   (moment 1, Blad 5)
-        proc-andelen:rakna       Andelen                                      (moment 2, Blad 1–6)
+        proc-andelen:rakna       Andelen                                      (moment 2, Blad 1–6); sedan 2026-12-22 sjuans
+                                 avsnitt 2 moment 4 Lästal (k1-formatet, order Joachim 2026-12-22, Andelen i k1-formatet)
+        proc-andelforlanga:rakna Förlänga                                     (sjuans avsnitt 2 moment 1, samma order)
+        proc-andelforkorta:rakna Förkorta                                     (sjuans avsnitt 2 moment 2, samma order)
+        proc-andelenklast:rakna  Enklaste form                                (sjuans avsnitt 2 moment 3, samma order)
+        proc-andeljamfor:rakna   Jämföra och hitta felet                      (sjuans avsnitt 2 moment 5, samma order)
+        proc-andelmr:rakna       Andelen med miniräknare                      (sjuans avsnitt 2 moment 6, F i åk 7, kärna i
+                                 åk 8: åttans moment 3 länkar hit; samma order)
         proc-delen:rakna         Delen                                        (moment 3, Blad 1–6)
         proc-hela:rakna          Det hela                                     (moment 4, Blad 1–6)
         proc-valja:metod         Välja metod                                  (delkapitel 2 Problemlösning: typvalet, Joachim 2026-11-28)
@@ -63,9 +70,39 @@ window.K4_TAXONOMI = {
       "visning": null
     },
     {
+      "id": "proc-andelforlanga:rakna", "namn": "Förlänga", "parent": "proc", "niva": "lovnod",
+      "arskursRelevans": { "ak7": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
+      "begrepp": "Andelen som procent genom att förlänga delen/det hela till hundradelar.",
+      "visning": null
+    },
+    {
+      "id": "proc-andelforkorta:rakna", "namn": "Förkorta", "parent": "proc", "niva": "lovnod",
+      "arskursRelevans": { "ak7": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
+      "begrepp": "Andelen som procent genom att förkorta delen/det hela till hundradelar.",
+      "visning": null
+    },
+    {
+      "id": "proc-andelenklast:rakna", "namn": "Enklaste form", "parent": "proc", "niva": "lovnod",
+      "arskursRelevans": { "ak7": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
+      "begrepp": "Andelen som procent genom att förenkla delen/det hela till enklaste form först.",
+      "visning": null
+    },
+    {
       "id": "proc-andelen:rakna", "namn": "Andelen", "parent": "proc", "niva": "lovnod",
       "arskursRelevans": { "ak7": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
       "begrepp": "Hur stor andel är delen av det hela?",
+      "visning": null
+    },
+    {
+      "id": "proc-andeljamfor:rakna", "namn": "Jämföra och hitta felet", "parent": "proc", "niva": "lovnod",
+      "arskursRelevans": { "ak7": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
+      "begrepp": "Jämföra andelar av olika helheter i procent, och hitta felet i en uträkning av andelen.",
+      "visning": null
+    },
+    {
+      "id": "proc-andelmr:rakna", "namn": "Andelen med miniräknare", "parent": "proc", "niva": "lovnod",
+      "arskursRelevans": { "ak7": "fordjupning", "ak8": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
+      "begrepp": "Andelen i procent med miniräknaren, avrundad till hela procent eller en decimal.",
       "visning": null
     },
     {

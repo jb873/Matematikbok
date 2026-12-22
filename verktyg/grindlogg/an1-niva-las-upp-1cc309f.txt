@@ -1,0 +1,33 @@
+sidor 459, upptäcktsfel 2 (ak7/terminsprov/index.html, ak8/terminsprov/index.html)
+  ak7/k4/d1-procent/uppgift.html?moment=an-enklast&blad=1A
+  ak7/k4/d1-procent/uppgift.html?moment=an-enklast&blad=2A
+  ak7/k4/d1-procent/uppgift.html?moment=an-enklast&blad=3A
+  ak7/k4/d1-procent/uppgift.html?moment=an-forkorta&blad=1A
+  ak7/k4/d1-procent/uppgift.html?moment=an-forkorta&blad=2A
+  ak7/k4/d1-procent/uppgift.html?moment=an-forkorta&blad=3A
+  ak7/k4/d1-procent/uppgift.html?moment=an-forlanga&blad=1A
+  ak7/k4/d1-procent/uppgift.html?moment=an-forlanga&blad=2A
+  ak7/k4/d1-procent/uppgift.html?moment=an-forlanga&blad=3A
+  ak7/k4/d1-procent/uppgift.html?moment=an-jamfor&blad=1A
+  ak7/k4/d1-procent/uppgift.html?moment=an-jamfor&blad=2A
+  ak7/k4/d1-procent/uppgift.html?moment=an-jamfor&blad=3A
+  ak7/k4/d1-procent/uppgift.html?moment=an-lastal&blad=1A
+  ak7/k4/d1-procent/uppgift.html?moment=an-lastal&blad=2A
+  ak7/k4/d1-procent/uppgift.html?moment=an-lastal&blad=3A
+  ak7/k4/d1-procent/uppgift.html?moment=an-miniraknare&blad=1A
+  ak7/k4/d1-procent/uppgift.html?moment=an-miniraknare&blad=2A
+  ak7/k4/d1-procent/uppgift.html?moment=an-miniraknare&blad=3A
+  ak7/k4/d1-procent/uppgift.html?stod=byta-form&moment=an-enklast
+  ak7/k4/d1-procent/uppgift.html?stod=byta-form&moment=an-forkorta
+  ak7/k4/d1-procent/uppgift.html?stod=byta-form&moment=an-forlanga
+  ak7/k4/d1-procent/uppgift.html?stod=byta-form&moment=an-jamfor
+  ak7/k4/d1-procent/uppgift.html?stod=byta-form&moment=an-lastal
+  ak7/k4/d1-procent/uppgift.html?stod=byta-form&moment=an-miniraknare
+  ak7/k4/d1-procent/uppgift.html?test=andelen1
+  ak7/k4/d1-procent/uppgift.html?test=andeljamfor1
+  ak7/k4/d1-procent/uppgift.html?test=andelmr1
+  ak7/k4/d1-procent/uppgift.html?test=enklast1
+  ak7/k4/d1-procent/uppgift.html?test=forkorta1
+  ak7/k4/d1-procent/uppgift.html?test=forlanga1
+banker k4d1: ?bank=k4d1:A1 ?bank=k4d1:A2 ?bank=k4d1:A3 ?bank=k4d1:A4 ?bank=k4d1:A5 ?bank=k4d1:A6 ?bank=k4d1:A7 ?bank=k4d1:A7b ?bank=k4d1:A7c ?bank=k4d1:A7d
+✓ NIVA-LAS-UPP GRÖN: 18 blad, 6 test och A1–A7d upptäckta, Blad 3 upplåst

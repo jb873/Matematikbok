@@ -18,7 +18,9 @@
      MALL      varje mall väljs; tomma val (mallen gav inget nytt, nästa mall togs) redovisas
      BANKEN    (alla sju löv) bankens kedjor är Joachims facit i klartexten, uppgift för uppgift
    GRENEN ANDELEN (A1–A7, 2026-11-27): A1–A3 prövas på samma sätt (TALREGEL, FACIT, NY, MALL — se blocket längre ned),
-   A4–A7 bara mot klartextens facit (BANKEN).
+   A4–A7 bara mot klartextens facit (BANKEN). Sedan 2026-12-22 (Andelen i k1-formatet) ur doc/innehall/ak7-procent-andelen-k1.md,
+   med A7 delad på momenten (A7, A7b, A7c, A7d) och varje löv på sitt moments löv; de sex momentens Blad 1–3 A och B och
+   sex Test 1 mot samma fils facit (blocket ANDELEN I K1-FORMATET längst ned).
    GRENEN DELEN (D1–D7, 2026-11-27): D1–D3 likadant med stegraden och bråkraden, D4–D7 mot klartextens facit.
    GRENEN DET HELA (H1–H7, 2026-11-27): H1–H3 likadant med den spegelvända stegraden, H4–H7 och Det hela, Test 1 mot
    klartextens facit (se blocket längre ned).
@@ -36,7 +38,7 @@ const args = process.argv.slice(2), opt = n => { const i = args.indexOf(n); retu
 const N = parseInt(opt('--n') || '2000', 10), BARA = opt('--lov'), SABBA = opt('--sabba');
 global.window = global;
 ['motor/figur/svg-andel.js', 'motor/figur/svg-tallinje.js', 'motor/ovamer/nya-tal.js', 'motor/blad/blad-k4-d1-procent.js', 'motor/figur/svg-algebrafigur.js', 'motor/blad/blad-k4-d1-andelen.js', 'motor/blad/blad-k4-d1-delen.js',
- 'motor/blad/blad-k4-d1-hela.js', 'motor/blad/blad-k4-d1-forandring.js', 'motor/blad/blad-k4-forandring-moment.js', 'motor/blad/blad-k4-d1-procentenheter.js', 'motor/blad/blad-k4-procentenheter-moment.js', 'motor/blad/blad-k4-d1-metod.js', 'motor/blad/blad-k4-d1-test.js'].forEach(f => require(JS(f)));
+ 'motor/blad/blad-k4-d1-hela.js', 'motor/blad/blad-k4-d1-forandring.js', 'motor/blad/blad-k4-forandring-moment.js', 'motor/blad/blad-k4-d1-procentenheter.js', 'motor/blad/blad-k4-procentenheter-moment.js', 'motor/blad/blad-k4-d1-andelen-mr.js', 'motor/blad/blad-k4-andelen-moment.js', 'motor/blad/blad-k4-d1-metod.js', 'motor/blad/blad-k4-d1-test.js'].forEach(f => require(JS(f)));
 const NT = window.NyaTal, MET = window.BLAD_K4_D1_METOD;
 if(SABBA === 'regel') MET.REGEL.B4_TAL[20].push(5);          // 5/20 går att förkorta — TALREGEL ska fälla
 
@@ -193,17 +195,21 @@ MET.ORDNING.forEach(lov => {
      NY, MALL  som B-löven
      BANKEN    (A1–A7) varje svarsrad = klartextens kedja (delen/det hela = mellanled [= decimalform] = procent, i
                ordning), och valrutans rätta alternativ = klartextens "Svar". */
+// Klartexten i k1-formatet (2026-12-22): varje moment har sin metodträning (### A1 …), och A7:s uppgifter står i fyra
+// delar: A7b (Förlänga), A7c (Förkorta), A7d (Enklaste form) och A7 (Jämföra och hitta felet).
+const K1_A = fs.readFileSync(path.join(ROOT, 'doc/innehall/ak7-procent-andelen-k1.md'), 'utf8').replace(/\r/g, '');
+const MOM_A = K1_A.split(/^# Moment \d .*$/m).slice(1);
 function klartextFacitA(){
-  const t = fs.readFileSync(path.join(ROOT, 'doc/innehall/k4-d1-procent-moment2-metodtraning.md'), 'utf8'), ut = {};
-  t.split(/^## /m).slice(1).forEach(del => {
-    const id = del.slice(0, 2), f = del.split('**Facit**')[1]; if(!f) return;
+  const ut = {}, A7 = ['A7b', 'A7c', 'A7d', null, 'A7'];
+  MOM_A.forEach((mt, mi) => (mt.split(/^## Metodträning$/m)[1] || '').split(/^### /m).slice(1).forEach(del => {
+    const id = del.slice(0, 2) === 'A7' ? A7[mi] : del.slice(0, 2), f = (del.split('**Facit**')[1] || '').split(/^---|^# |^## /m)[0]; if(!f || !id) return;
     ut[id] = f.split('\n').map(r => /^\d+\. (.+)$/.exec(r.trim())).filter(Boolean).map(m => {
       const rad = m[1].replace(/\s*\(även [^)]*\)/g, ''), kedjor = [], re = /(\d+\/\d+) = (\d+\/\d+)(?: = (\d+(?:,\d+)?))? = (\d+) %/g;
       let x; while((x = re.exec(rad))) kedjor.push([x[1], x[2], x[3] || null, x[4]]);
       const sv = /Svar: ([A-D])/.exec(rad);
       return { kedjor: kedjor, svar: sv ? sv[1] : null };
     });
-  });
+  }));
   return ut;
 }
 const decT = v => String(v).replace('.', ',');
@@ -280,7 +286,9 @@ if(SABBA === 'regel') MET.REGEL.A1_TAL[20].push(5);         // 5/20 går att fö
     let lyckat = true; const b = (ben, t) => { lyckat = false; brot(ben, lov, i, t + '  [' + nyck + ' = ' + rad.led[1].svar + ' = ' + rad.led[3].svar + ' %]'); };
     const r = regelA(lov, e[0], e[1]); if(r) b('TALREGEL', r);
     const f = facitA(lov, rad); if(f) b('FACIT', f);
-    if(x.blad.grupper[0].logg !== 'proc-andelen:rakna' || x.blad.grupper[0].loggStore !== 'k4') b('FACIT', 'loggar inte till lövet Andelen i k4');
+    // Lövet för momentet (k1-formatet, Joachim 2026-12-22): A1 Förlänga, A2 Förkorta, A3 Enklaste form.
+    const LOV_A = { A1: 'proc-andelforlanga:rakna', A2: 'proc-andelforkorta:rakna', A3: 'proc-andelenklast:rakna' }[lov];
+    if(x.blad.grupper[0].logg !== LOV_A || x.blad.grupper[0].loggStore !== 'k4') b('FACIT', 'loggar inte till lövet ' + LOV_A + ' i k4');
     if(nycklar.has(nyck)) b('NY', 'uppgiften är bankens');
     if(senaste.indexOf(nyck) >= 0) b('NY', 'upprepning inom tio');
     senaste.push(nyck); if(senaste.length > 10) senaste.shift();
@@ -997,6 +1005,59 @@ if(!BARA && window.BLAD_K4_D1_TEST){
     if(T.grupper.length !== FT.length) brot('BANKEN', id, 0, T.grupper.length + ' uppgifter, klartexten ' + FT.length);
     console.log('  · ' + T.titel + ' — ' + T.grupper.length + ' uppgifter prövade mot klartexten');
   });
+}
+/* ═══ ANDELEN I K1-FORMATET (order Joachim 2026-12-22) ═══════════════════════════════════════════════════════════
+   Varje uppgift i de sex momentens Blad 1–3 A och B och sex Test 1 (blad-k4-andelen-moment.js) mot innehållsfilens facit
+   (doc/innehall/ak7-procent-andelen-k1.md: ### Facit Blad n, **Blad nX**; ### Facit Test 1), uppgift för uppgift: varje
+   Andelens rad "delen/det hela = mellanled … = p %" står i uppgiftens facit, miniräknarraden "delen/det hela ≈ d = p %"
+   med uppgiftens decimaler, och valrutans rätta bokstav (eller Sant/Falskt) är facits, i ordning. Varje grupp loggar på
+   sitt moments löv i k4. --sabba bank fäller blocket (en kedja i facit ändras). */
+const BANKEN_AN = window.BLAD_K4_AN;
+if(!BARA && BANKEN_AN){
+  const decK = (v, d) => Number(v).toFixed(d).replace('.', ',');
+  const posterA = t => { const ut = {}; t.split(/^\*\*(\d+)\*\*/m).forEach((x, i, a) => { if(i % 2) ut[x] = a[i + 1].replace(/\s+/g, ' '); }); return ut; };
+  const bokstaver = t => { const ut = [], re = /(?:^ ?|Svar: |[a-f]\) |\) )([A-D]|Sant|Falskt)(?=[ .(]|$)/g; let x; while((x = re.exec(t))) ut.push(x[1]); return ut; };
+  let antal = 0;
+  function provaAn(namn, grupper, fac, lov){
+    grupper.forEach((gr, i) => {
+      antal++;
+      let f = fac[String(i + 1)]; if(f == null){ brot('BANKEN', namn, i + 1, 'klartexten saknar facit'); return; }
+      if(SABBA === 'bank' && i === 0) f = f.replace(/(\d+)\/(\d+) = /, '$1/$2 = 7/7 = ');
+      if(gr.logg !== lov || gr.loggStore !== 'k4') brot('FACIT', namn, i + 1, 'loggar inte till lövet ' + lov + ' i k4');
+      const bok = bokstaver(f); let vi = 0;
+      gr.rader.forEach(r => {
+        if(r.typ === 'flerled' && r.led.length === 4){
+          const k = r.led[0].svar + ' = ' + r.led[1].svar + ' ';
+          if(!f.includes(k) || !new RegExp('[ =]' + decT(r.led[3].svar) + ' %').test(f)) brot('BANKEN', namn, i + 1, '"' + r.led[0].svar + ' = ' + r.led[1].svar + ' = ' + r.led[3].svar + ' %" står inte i facit');
+        } else if(r.typ === 'flerled'){
+          const k = r.led[0].svar + ' ≈ ' + decK(r.led[1].svar, r.led[1].decimaler) + ' = ' + decK(r.led[2].svar, r.led[2].decimaler) + ' %';
+          if(!f.includes(k)) brot('BANKEN', namn, i + 1, '"' + k + '" står inte i facit');
+        } else if(r.typ === 'valruta'){
+          const ratt = String(r.ratt[0]), b0 = /^(Sant|Falskt)/.exec(ratt) ? ratt.split(' ')[0] : ratt[0];
+          // Facit med bara bokstaven sist ("… A") eller i parentesen ("C (…)"): bokstäverna i ordning.
+          const fb = bok[vi++] || (bok.length ? bok[bok.length - 1] : null);
+          if(fb !== b0) brot('BANKEN', namn, i + 1, 'rätt alternativ "' + ratt + '", facit ' + fb);
+        }
+      });
+    });
+  }
+  BANKEN_AN.momenten().forEach((D, mi) => {
+    const mt = MOM_A[mi] || '', lov = D.MOMENT.nod;
+    ['1', '2', '3'].forEach(n => {
+      const fac = (mt.split('\n### Facit Blad ' + n + '\n')[1] || '').split(/^## |^# /m)[0];
+      ['A', 'B'].forEach(v => {
+        const id = n + v, FT = posterA((fac.split('**Blad ' + id + '**')[1] || '').split(/^\*\*Blad /m)[0]), bl = D.blad(id);
+        if(bl.grupper.length !== Object.keys(FT).length) brot('BANKEN', D.MOMENT.titel + ' ' + id, 0, bl.grupper.length + ' uppgifter, klartexten ' + Object.keys(FT).length);
+        provaAn(D.MOMENT.titel + ' ' + id, bl.grupper, FT, lov);
+      });
+    });
+    const T = BANKEN_AN.TESTER[mi], TB = window.BLAD_K4_D1_TEST ? window.BLAD_K4_D1_TEST.test(T.id) : null;
+    if(!TB){ brot('BANKEN', T.id, 0, 'testet byggs inte (blad-k4-d1-test.js)'); return; }
+    const sek = (mt.split('\n## ' + T.titel + '\n')[1] || '').split(/^## /m)[0], FT = posterA(sek.split(/^### Facit Test 1$/m)[1] || '');
+    if(TB.grupper.length !== Object.keys(FT).length) brot('BANKEN', T.titel, 0, TB.grupper.length + ' uppgifter, klartexten ' + Object.keys(FT).length);
+    provaAn(T.titel, TB.grupper, FT, lov);
+  });
+  console.log('  · Andelen i k1-formatet — sex moment, Blad 1–3 A och B och sex Test 1 (' + antal + ' uppgifter) prövade mot klartexten');
 }
 if(args.includes('--mallar')){ console.log('\n  MALLARNA (valda, tomma val = mallen gav inget nytt och nästa mall togs):'); RAPPORT.forEach(t => console.log('      ' + t)); }
 Object.keys(brott).forEach(ben => { console.log('\n  ✗ ' + ben + ' (' + brott[ben].length + ')'); brott[ben].slice(0, 4).forEach(t => console.log('      ' + t)); });

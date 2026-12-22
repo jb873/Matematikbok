@@ -18,6 +18,9 @@
    AVSNITT 6 PROCENTENHETER (order Joachim 2026-12-18, "Procent moment 5 Procentenheter och jämförelser"): som avsnitt 5 —
    F i åk 7, kärna i åk 8 (åttans moment 5 länkar hit). Sedan 2026-12-21 i k1-formatet: tre moment, sidan ritar dem
    själv (blad-k4-procentenheter-moment.js); här står bara avsnittets id för Tillbaka och brödsmulan, ingen data.
+   AVSNITT 2 ANDELEN sedan 2026-12-22 i k1-formatet (order Joachim, "Bygg om Andelen i k1-formatet"): sex moment, sidan
+   ritar dem själv (blad-k4-andelen-moment.js); moment 6 Andelen med miniräknare (F i åk 7, kärna i åk 8) ersätter
+   F-momentet andelen_mr, som åttans moment 3 länkar till. Här står bara avsnittets id, ingen data.
    ELEVENS ÅRSKURS FRÅN INGÅNGEN (Joachim 2026-12-19, horisont-märket alternativ B): sidan läser ?ar= (Momentsida.elevensAr,
    utan parametern 7). Avsnitten 5 och 6 bär sitt löv (nod); märket följer lövets arskursRelevans i elevens år: F i åk 7,
    "8" (kärna) när åk 8 öppnar sidan med ?ar=8 (ak8/k3/index.html). Avsnitt utan nod märks som förut (ar 7 + roll).
@@ -30,8 +33,11 @@ var AVSNITT = {
   grunder:   { titel: { titel: 'Grunder' }.titel, mappnamn: 'grunder', moment: 'byta', momentTitel: { titel: 'Procent och byta form' }.titel,
                data: 'BLAD_K4_D1_PROCENT', gren: 'nf-k4d1-byta', test: 'test1' },
   andelen:   { titel: { titel: 'Andelen' }.titel, mappnamn: 'andelen', moment: 'andelen', momentTitel: { titel: 'Andelen' }.titel,
-               data: 'BLAD_K4_D1_ANDELEN', gren: 'nf-k4d1-andelen', test: 'andelen1',
-               fMoment: { moment: 'andelen_mr', data: 'BLAD_K4_D1_ANDELEN_MR' } },
+               gren: 'nf-k4d1-andelen', test: 'andelen1',
+               // K1-FORMATET (Joachim 2026-12-22): sidan ritar sina sex moment själv (ak7/k4/andelen/index.html,
+               // blad-k4-andelen-moment.js); här står momentens och testens id för uppgiftssidans Tillbaka.
+               momenten: ['an-forlanga', 'an-forkorta', 'an-enklast', 'an-lastal', 'an-jamfor', 'an-miniraknare', 'andelen_mr'],
+               tester: ['forlanga1', 'forkorta1', 'enklast1', 'andelen1', 'andeljamfor1', 'andelmr1'] },
   delen:     { titel: { titel: 'Delen' }.titel, mappnamn: 'delen', moment: 'delen', momentTitel: { titel: 'Delen' }.titel,
                data: 'BLAD_K4_D1_DELEN', gren: 'nf-k4d1-delen', test: 'delen1',
                fMoment: { moment: 'delen_mr', data: 'BLAD_K4_D1_DELEN_MR' } },
@@ -52,7 +58,7 @@ var AVSNITT = {
 };
 var STOD_TEXT = { nr: { etikett: 'Stöd:' }, namn: { etikett: 'Byta form' } };
 
-// Avsnittet för ett moment, ett test eller ett metodlöv (B1 … H7, F1 … F6c, E1 … E6) — uppgiftssidans och drillens Tillbaka.
+// Avsnittet för ett moment, ett test eller ett metodlöv (B1 … H7, A1 … A7d, F1 … F6c, E1 … E6) — uppgiftssidans och drillens Tillbaka.
 function avsnittAv(o){
   o = o || {};
   var id = null;

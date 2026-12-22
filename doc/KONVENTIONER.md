@@ -353,6 +353,27 @@ Procentuell förändring, med begreppet "Förändringen i procent av det ursprun
 ökat eller minskat."; åttans kort för moment 4 (ak8/k3) och momentet (stapeln) i Terminsprovets bok 5 Problemlösning
 heter likadant. Avsnittet heter fortfarande Förändring (sidans rubrik, brödsmulan, metodträdets gren).
 
+ANDELEN I K1-FORMATET (Joachim 2026-12-22): sjuans avsnitt Andelen (ak7/k4/andelen) är byggt som Procentenheter och
+Förändring: sex moment, Förlänga (proc-andelforlanga:rakna), Förkorta (proc-andelforkorta:rakna), Enklaste form
+(proc-andelenklast:rakna), Lästal (proc-andelen:rakna) och Jämföra och hitta felet (proc-andeljamfor:rakna), kärna i åk 7,
+och Andelen med miniräknare (proc-andelmr:rakna), F i åk 7 och kärna i åk 8. I varje moment Stöd: Byta form (aldrig
+låst), Blad 1 Metod (A och B), Blad 2 Lästal, Blad 3 Svårare, spärren per moment (k4d1_naddNiva<n>_an-<moment>),
+"<Momentet>, Test 1" och metodträningens gren för momentet: A1 och A7b; A2 och A7c; A3 och A7d; A4–A6; A7;
+miniräknarmomentet ingen. A7 är delad efter innehållsfilen (A7 nr 1, 3, 4, 6, 7; A7b nr 2; A7c nr 5; A7d nr 8), och
+varje bank loggar på sitt moments löv. Innehållet: doc/innehall/ak7-procent-andelen-k1.md. En momentfil,
+js/motor/blad/blad-k4-andelen-moment.js (BLAD_K4_AN); miniräknarbladen är dagens, oförändrade.
+blad-k4-d1-andelen.js och blad-k4-d1-andelen-mr.js bär bara radtyperna (TYPER). Moment-id på den gemensamma
+uppgiftssidan: an-forlanga, an-forkorta, an-enklast, an-lastal, an-jamfor, an-miniraknare; testen forlanga1, forkorta1,
+enklast1, andelen1 (Lästal, samma id), andeljamfor1, andelmr1. Gamla adresser (?moment=andelen&blad=<n><v>,
+?moment=andelen_mr&blad=<n><v>) leder till bladet där de flesta av det gamla bladets uppgifter står (oavgjort: det
+första), med varianten, ?ar= och ?retur=. Spärrens gamla nycklar översätts generöst, bara tillägg (andelen n ≥ 2 →
+Blad 3 i Förlänga, Förkorta och Enklaste form, n ≥ 4 → Lästal, n ≥ 7 → Jämföra och hitta felet; andelen_mr n → samma
+n i Andelen med miniräknare). Evidensen: drillens poster på proc-andelen:rakna följer sitt löv-id (A1, A2, A3, A7 till
+sina moments löv); A4–A6, bladen, testet och miniräknarbladen ligger kvar. Åttans moment 3 (ak8/k3/d3-miniraknare)
+har en rad som länkar till momentet Andelen med miniräknare på sjuans sida (?moment=an-miniraknare&ar=8&retur=).
+Uppgiftssidornas upptäckt (verktyg/uppgiftssidor.js) laddar också sidans figurfiler (js/motor/figur/*.js): momentfilen
+bygger bladen när den laddas och ritar rutnät med SvgAndel; utan figurfilerna kastade den och tre moment mättes inte.
+
 UPPGIFTER (blad)
 - Blad = nivå + ev. variant: "Blad 1A", "Blad 1B", "Blad 2" — utan mellanslag;
   bokstav BARA vid flera varianter (speglar K-A).

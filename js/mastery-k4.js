@@ -27,12 +27,23 @@
   // förändring och ligger kvar; dagens F6 fördelades på momenten efter uppgift, men posten visar inte vilken av F6:s
   // uppgifter den kommer från, så den ligger kvar (F6 behåller sitt löv-id, momentet Procentuell förändring). Bladen,
   // testet och Terminsprovet ligger kvar.
+  // ── FLYTT: METODTRÄNINGENS EVIDENS TILL ANDELENS NYA LÖV (order Joachim 2026-12-22, Andelen i k1-formatet) ──
+  // Avsnittet Andelen har sex moment med var sitt löv. A1 loggade förr på proc-andelen:rakna och loggar nu på
+  // proc-andelforlanga:rakna, A2 på proc-andelforkorta:rakna, A3 på proc-andelenklast:rakna och A7 på
+  // proc-andeljamfor:rakna. Samma regel: det som redan ligger på proc-andelen:rakna flyttas där drillens post visar lövet
+  // (nf-k4d1-A1, -A2, -A3, -A7). Posten följer sitt löv-id, som F6: A7 behåller sitt id och hör till momentet Jämföra och
+  // hitta felet (dagens A7 nr 2, 5 och 8 står nu i A7b, A7c och A7d, men posten visar inte vilken uppgift den kommer
+  // från). A4–A6 hör till momentet Lästal (proc-andelen:rakna) och ligger kvar, liksom bladen, testet, Terminsprovet och
+  // dagens miniräknarblad (posten visar inte vilket blad den kommer från).
   var FLYTTAR = [
     { fran: 'proc-procentenheter:rakna',
       lov: { 'nf-k4d1-E1': 'proc-jamfor:rakna', 'nf-k4d1-E2': 'proc-jamfor:rakna', 'nf-k4d1-E6': 'proc-jamforandelar:rakna' } },
     { fran: 'proc-forandring:rakna',
       lov: { 'nf-k4d1-F2': 'proc-nyttvarde:rakna', 'nf-k4d1-F5': 'proc-nyttvarde:rakna',
-             'nf-k4d1-F3': 'proc-overhundra:rakna', 'nf-k4d1-F4': 'proc-overhundra:rakna' } }
+             'nf-k4d1-F3': 'proc-overhundra:rakna', 'nf-k4d1-F4': 'proc-overhundra:rakna' } },
+    { fran: 'proc-andelen:rakna',
+      lov: { 'nf-k4d1-A1': 'proc-andelforlanga:rakna', 'nf-k4d1-A2': 'proc-andelforkorta:rakna',
+             'nf-k4d1-A3': 'proc-andelenklast:rakna', 'nf-k4d1-A7': 'proc-andeljamfor:rakna' } }
   ];
   function flytta(F){
     try {
@@ -58,8 +69,11 @@
   }
   function flyttaProcentenheter(){ return flytta(FLYTTAR[0]); }
   function flyttaForandring(){ return flytta(FLYTTAR[1]); }
+  function flyttaAndelen(){ return flytta(FLYTTAR[2]); }
   flyttaProcentenheter();
   flyttaForandring();
+  flyttaAndelen();
   M.flyttaProcentenheter = flyttaProcentenheter;
   M.flyttaForandring = flyttaForandring;
+  M.flyttaAndelen = flyttaAndelen;
 })();

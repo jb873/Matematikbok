@@ -646,6 +646,63 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   **Godkänt 2026-12-13 (Joachim i nattens order: "jag godkänner allt"):** `elevtext-grind.js --uppdatera`, granskningslistan
   omskriven.
 
+## Andelen i k1-formatet (order Joachim 2026-12-22)
+
+- [x] **Byggt:** `ak7/k4/andelen` som Procentenheter och Förändring: sex moment, Förlänga (`proc-andelforlanga:rakna`),
+  Förkorta (`proc-andelforkorta:rakna`), Enklaste form (`proc-andelenklast:rakna`), Lästal (`proc-andelen:rakna`) och
+  Jämföra och hitta felet (`proc-andeljamfor:rakna`), kärna i åk 7, och Andelen med miniräknare (`proc-andelmr:rakna`),
+  F i åk 7 och kärna i åk 8 (fem nya löv). I varje moment: Stöd: Byta form först (aldrig låst), Blad 1 Metod (A och B),
+  Blad 2 Lästal, Blad 3 Svårare, spärren per moment (`k4d1_naddNiva<n>_an-<moment>`), "<Moment>, Test 1" (`forlanga1`,
+  `forkorta1`, `enklast1`, `andelen1`, `andeljamfor1`, `andelmr1`) och metodträningen: A1 och A7b; A2 och A7c; A3 och A7d;
+  A4–A6; A7; miniräknarmomentet ingen ("Kommer senare"). A7 är delad efter innehållsfilen (A7 nr 1, 3, 4, 6, 7; A7b nr 2;
+  A7c nr 5; A7d nr 8). Innehållet: `doc/innehall/ak7-procent-andelen-k1.md`. En momentfil,
+  `js/motor/blad/blad-k4-andelen-moment.js` (BLAD_K4_AN): moment 1–5 byggda ur innehållsfilen (alla 183 gamla
+  andelsrader finns kvar, 129 flyttade uppgifter jämförda med dagens kod), miniräknarbladen dagens, oförändrade.
+  `blad-k4-d1-andelen.js` (444 → 34 rader) och `blad-k4-d1-andelen-mr.js` (255 → 41 rader) bär bara radtyperna; ingen
+  annan sida läste bladen. Gamla adresser leder till bladet där de flesta uppgifterna står, med variant, `?ar=` och
+  `?retur=`; spärrens gamla nycklar översätts generöst; evidensen flyttas efter lövet (nedan). Åttans moment 3
+  (`ak8/k3/d3-miniraknare`) har en rad "Andelen · Andelen med miniräknare" till sjuans moment
+  (`?moment=an-miniraknare&ar=8&retur=`) i stället för de tre bladraderna. Kontroller i node: varje rad i bladen och testen
+  mot innehållsfilens facit (323 rader, 65 valrutor), varje elevtext på sin plats, antalet uppgifter per blad, flytten.
+  `spec-fuzz-procent` läser nu A-bankernas facit ur k1-filen (A7 delad) och prövar de sex momentens blad och test mot den.
+  KONVENTIONER (ANDELEN I K1-FORMATET).
+- [x] **Röktest** (1366×768, en sida i taget; `verktyg/grindlogg/an1-rok-1cc309f.txt`, `an1-kedja-1cc309f.txt`): 36 blad (A
+  och B), sex tester och A1–A7d gröna (facit rätt, fel fel, fel val fel, inga JS-fel, inget spill). Gamla adresser
+  `?moment=andelen&blad=1A…7B` och `?moment=andelen_mr&blad=1A…3B` leder rätt, också med `?ar=8&retur=`; stödadressen till
+  Förlänga (från andelen_mr till Andelen med miniräknare); `?test=andelen1` öppnar "Lästal, Test 1". Spärren: utan nycklar
+  är alla Blad 3 låsta och en gammal adress till ett låst Blad 3 leder till momentsidan. Åk 8: d3-miniraknare → Andelen med
+  miniräknare (förvalt, "8"; de andra momenten "R") → Blad 1 → Tillbaka → momentet → Tillbaka till d3-miniraknare. Flytten i
+  webbläsaren rätt. Skärmbilder i Hämtade filer: andelen-k1-ak7.png, andelen-k1-ak8.png, andelen-k1-jamfora-blad1A.png.
+- [x] **Grindar** en i taget med minnesregeln, samordnat med kemi- och poddsessionen (`verktyg/grindlogg/an1-*-1cc309f.txt`):
+  gröna versionsmärkningen, elevtext (0 nya, samma 51 borttagna i låset), momentsida (25 sidor, 0 brott), niva-las-upp (18
+  blad, 6 test och A1–A7d upptäckta), uppgift (502 sidor, 5595 uppgifter) och 16 fuzzar (spec-fuzz-procent prövar 220
+  uppgifter i de sex momenten mot k1-filen); röd bara ekv-rattare-fuzz med samma 1 brott som förut. Uppgift-grinden mätte
+  först bara Förlänga, Förkorta och Enklaste form: upptäckten (`verktyg/uppgiftssidor.js`) laddade inte sidans figurfiler,
+  och momentfilen, som bygger bladen när den laddas, kastade vid rutnätet (SvgAndel). Upptäckten laddar nu också
+  `js/motor/figur/*.js` (listan får exakt de 18 bladen till, inget annat ändras), och uppgift-grinden för
+  `ak7/k4/d1-procent` kördes om grön (137 sidor, 1682 uppgifter, `an1-uppgift-procent-1cc309f.txt`).
+- [ ] **Gamla adresser vid oavgjort:** gamla blad 1 och 2 delades lika på Förlänga, Förkorta och Enklaste form och leder
+  till Förlänga Blad 1 (det första); gamla blad 7 (3 uppgifter i Jämföra Blad 1, 3 i Blad 3) leder till Jämföra Blad 1.
+  Övriga: blad 3 → Lästal Blad 1, blad 4 och 5 → Lästal Blad 2, blad 6 → Lästal Blad 3. Rätt?
+- [ ] **Spärrens översättning:** högsta gamla nyckel n (k4d1_naddNiva<n>_andelen) ≥ 2 öppnar Blad 3 i Förlänga, Förkorta
+  och Enklaste form, ≥ 4 i Lästal, ≥ 7 i Jämföra och hitta felet; andelen_mr n blir samma n i Andelen med miniräknare
+  (bladen är desamma). Rätt?
+- [ ] **Åttans rad:** i `ak8/k3/d3-miniraknare` står Andelen nu som en rad ("Andelen" · "Andelen med miniräknare") till
+  sjuans moment, där bladen och spärren visas; Delen och Det hela har kvar sina bladrader. Rätt form, eller ska åttans sida
+  visa Andelens tre blad direkt (med länk till sjuans uppgiftssida)?
+- [ ] **Lövets namn:** `proc-andelen:rakna` heter fortfarande "Andelen" (kartan, självskattningen) fast momentet heter
+  Lästal; Terminsprovet och Problemlösningen loggar också dit. Byta till "Lästal"?
+- [ ] **Begreppen för de nya löven** (mina förslag): Förlänga "Andelen som procent genom att förlänga delen/det hela till
+  hundradelar."; Förkorta "Andelen som procent genom att förkorta delen/det hela till hundradelar."; Enklaste form
+  "Andelen som procent genom att förenkla delen/det hela till enklaste form först."; Jämföra och hitta felet "Jämföra
+  andelar av olika helheter i procent, och hitta felet i en uträkning av andelen."; Andelen med miniräknare "Andelen i
+  procent med miniräknaren, avrundad till hela procent eller en decimal." Godkänns?
+- [ ] **Evidensen:** drillens poster på `proc-andelen:rakna` följer sitt löv-id: A1 → Förlänga, A2 → Förkorta, A3 →
+  Enklaste form, A7 → Jämföra och hitta felet (också poster från dagens A7 nr 2, 5, 8, som nu står i A7b–A7d; posten visar
+  inte uppgiften). A4–A6, bladen, testet och dagens miniräknarblad (posten visar inte bladet) ligger kvar. Rätt?
+- [ ] **Åk 8:s karta:** det nya lövet Andelen med miniräknare (kärna i åk 8) står nu på åttans kunskapsläge, som Nytt värde
+  efter Förändring. Rätt?
+
 ## Förändring i k1-formatet (order Joachim 2026-12-22)
 
 - [x] **Byggt:** `ak7/k4/forandring` som Procentenheter: tre moment, Procentuell förändring (`proc-forandring:rakna`),

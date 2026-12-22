@@ -1,0 +1,176 @@
+== GAMLA ADRESSER (gamla nycklar satta: andelen 2–7, andelen_mr 2–3)
+andelen 1A → uppgift.html?moment=an-forlanga&blad=1A · Förlänga
+andelen 1B → uppgift.html?moment=an-forlanga&blad=1B · Förlänga
+andelen 2A → uppgift.html?moment=an-forlanga&blad=1A · Förlänga
+andelen 2B → uppgift.html?moment=an-forlanga&blad=1B · Förlänga
+andelen 3A → uppgift.html?moment=an-lastal&blad=1A · Lästal
+andelen 3B → uppgift.html?moment=an-lastal&blad=1B · Lästal
+andelen 4A → uppgift.html?moment=an-lastal&blad=2A · Lästal
+andelen 4B → uppgift.html?moment=an-lastal&blad=2B · Lästal
+andelen 5A → uppgift.html?moment=an-lastal&blad=2A · Lästal
+andelen 5B → uppgift.html?moment=an-lastal&blad=2B · Lästal
+andelen 6A → uppgift.html?moment=an-lastal&blad=3A · Lästal
+andelen 6B → uppgift.html?moment=an-lastal&blad=3B · Lästal
+andelen 7A → uppgift.html?moment=an-jamfor&blad=1A · Jämföra och hitta felet
+andelen 7B → uppgift.html?moment=an-jamfor&blad=1B · Jämföra och hitta felet
+andelen_mr 1A → uppgift.html?moment=an-miniraknare&blad=1A · Andelen med miniräknare
+andelen_mr 1B → uppgift.html?moment=an-miniraknare&blad=1B · Andelen med miniräknare
+andelen_mr 2A → uppgift.html?moment=an-miniraknare&blad=2A · Andelen med miniräknare
+andelen_mr 2B → uppgift.html?moment=an-miniraknare&blad=2B · Andelen med miniräknare
+andelen_mr 3A → uppgift.html?moment=an-miniraknare&blad=3A · Andelen med miniräknare
+andelen_mr 3B → uppgift.html?moment=an-miniraknare&blad=3B · Andelen med miniräknare
+?moment=andelen_mr&blad=2B&ar=8&retur=../../../ak8/k3/d3-miniraknare/index.html → uppgift.html?moment=an-miniraknare&blad=2B&retur=../../../ak8/k3/d3-miniraknare/index.html&ar=8 · Andelen med miniräknare · tillbaka http://127.0.0.1:8000/ak8/k3/d3-miniraknare/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 8 → ../../../ak8/index.html","Kapitel 3 → ../../../ak8/k3/index.html","Andelen → http://127.0.0.1:8000/ak7/k4/andelen/index.html?ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Findex.html"]
+?moment=andelen&blad=7A&ar=8&retur=../../../ak8/k3/d3-miniraknare/index.html → uppgift.html?moment=an-jamfor&blad=1A&retur=../../../ak8/k3/d3-miniraknare/index.html&ar=8 · Jämföra och hitta felet · tillbaka http://127.0.0.1:8000/ak8/k3/d3-miniraknare/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 8 → ../../../ak8/index.html","Kapitel 3 → ../../../ak8/k3/index.html","Andelen → http://127.0.0.1:8000/ak7/k4/andelen/index.html?ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Findex.html"]
+?moment=andelen → uppgift.html?moment=an-forlanga&blad=1A · Förlänga · tillbaka http://127.0.0.1:8000/ak7/k4/andelen/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 7 → ../../../ak7.html","Kapitel 4 → ../../../ak7-k4.html","Andelen → ../andelen/index.html"]
+?stod=byta-form&moment=andelen → uppgift.html?stod=byta-form&moment=an-forlanga · Byta form · tillbaka http://127.0.0.1:8000/ak7/k4/andelen/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 7 → ../../../ak7.html","Kapitel 4 → ../../../ak7-k4.html","Andelen → ../andelen/index.html"]
+?stod=byta-form&moment=andelen_mr&ar=8&retur=../../../ak8/k3/d3-miniraknare/index.html → uppgift.html?stod=byta-form&moment=an-miniraknare&ar=8&retur=../../../ak8/k3/d3-miniraknare/index.html · Byta form · tillbaka http://127.0.0.1:8000/ak8/k3/d3-miniraknare/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 8 → ../../../ak8/index.html","Kapitel 3 → ../../../ak8/k3/index.html","Andelen → http://127.0.0.1:8000/ak7/k4/andelen/index.html?ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Findex.html"]
+?test=andelen1 → uppgift.html?test=andelen1 · Lästal, Test 1 · tillbaka http://127.0.0.1:8000/ak7/k4/andelen/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 7 → ../../../ak7.html","Kapitel 4 → ../../../ak7-k4.html","Andelen → ../andelen/index.html"]
+?test=andelmr1&ar=8&retur=../../../ak8/k3/d3-miniraknare/index.html → uppgift.html?test=andelmr1&ar=8&retur=../../../ak8/k3/d3-miniraknare/index.html · Andelen med miniräknare, Test 1 · tillbaka http://127.0.0.1:8000/ak8/k3/d3-miniraknare/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 8 → ../../../ak8/index.html","Kapitel 3 → ../../../ak8/k3/index.html","Andelen → http://127.0.0.1:8000/ak7/k4/andelen/index.html?ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Findex.html"]
+== GAMMAL ADRESS TILL BLAD 3 UTAN NYCKLAR (spärren skickar till momentsidan)
+andelen 6A → index.html · Andelen
+== SPÄRREN (momentsidan, gamla nycklar k4d1_naddNiva<n>_andelen och _andelen_mr)
+tom  ["Förlänga: Blad 3 låst","Förkorta: Blad 3 låst","Enklaste form: Blad 3 låst","Lästal: Blad 3 låst","Jämföra och hitta felet: Blad 3 låst","Andelen med miniräknare: Blad 3 låst"] · []
+g2   ["Förlänga: Blad 3 öppet","Förkorta: Blad 3 öppet","Enklaste form: Blad 3 öppet","Lästal: Blad 3 låst","Jämföra och hitta felet: Blad 3 låst","Andelen med miniräknare: Blad 3 låst"] · ["k4d1_naddNiva2_andelen","k4d1_naddNiva3_an-enklast","k4d1_naddNiva3_an-forkorta","k4d1_naddNiva3_an-forlanga"]
+g3   ["Förlänga: Blad 3 öppet","Förkorta: Blad 3 öppet","Enklaste form: Blad 3 öppet","Lästal: Blad 3 låst","Jämföra och hitta felet: Blad 3 låst","Andelen med miniräknare: Blad 3 låst"] · ["k4d1_naddNiva3_an-enklast","k4d1_naddNiva3_an-forkorta","k4d1_naddNiva3_an-forlanga","k4d1_naddNiva3_andelen"]
+g4   ["Förlänga: Blad 3 öppet","Förkorta: Blad 3 öppet","Enklaste form: Blad 3 öppet","Lästal: Blad 3 öppet","Jämföra och hitta felet: Blad 3 låst","Andelen med miniräknare: Blad 3 låst"] · ["k4d1_naddNiva3_an-enklast","k4d1_naddNiva3_an-forkorta","k4d1_naddNiva3_an-forlanga","k4d1_naddNiva3_an-lastal","k4d1_naddNiva4_andelen"]
+g6   ["Förlänga: Blad 3 öppet","Förkorta: Blad 3 öppet","Enklaste form: Blad 3 öppet","Lästal: Blad 3 öppet","Jämföra och hitta felet: Blad 3 låst","Andelen med miniräknare: Blad 3 låst"] · ["k4d1_naddNiva3_an-enklast","k4d1_naddNiva3_an-forkorta","k4d1_naddNiva3_an-forlanga","k4d1_naddNiva3_an-lastal","k4d1_naddNiva6_andelen"]
+g7   ["Förlänga: Blad 3 öppet","Förkorta: Blad 3 öppet","Enklaste form: Blad 3 öppet","Lästal: Blad 3 öppet","Jämföra och hitta felet: Blad 3 öppet","Andelen med miniräknare: Blad 3 låst"] · ["k4d1_naddNiva3_an-enklast","k4d1_naddNiva3_an-forkorta","k4d1_naddNiva3_an-forlanga","k4d1_naddNiva3_an-jamfor","k4d1_naddNiva3_an-lastal","k4d1_naddNiva7_andelen"]
+mr2  ["Förlänga: Blad 3 låst","Förkorta: Blad 3 låst","Enklaste form: Blad 3 låst","Lästal: Blad 3 låst","Jämföra och hitta felet: Blad 3 låst","Andelen med miniräknare: Blad 3 låst"] · ["k4d1_naddNiva2_an-miniraknare","k4d1_naddNiva2_andelen_mr"]
+mr3  ["Förlänga: Blad 3 låst","Förkorta: Blad 3 låst","Enklaste form: Blad 3 låst","Lästal: Blad 3 låst","Jämföra och hitta felet: Blad 3 låst","Andelen med miniräknare: Blad 3 öppet"] · ["k4d1_naddNiva2_an-miniraknare","k4d1_naddNiva2_andelen_mr","k4d1_naddNiva3_an-miniraknare","k4d1_naddNiva3_andelen_mr"]
+alla ["Förlänga: Blad 3 öppet","Förkorta: Blad 3 öppet","Enklaste form: Blad 3 öppet","Lästal: Blad 3 öppet","Jämföra och hitta felet: Blad 3 öppet","Andelen med miniräknare: Blad 3 öppet"] · ["k4d1_naddNiva2_an-miniraknare","k4d1_naddNiva2_andelen","k4d1_naddNiva2_andelen_mr","k4d1_naddNiva3_an-enklast","k4d1_naddNiva3_an-forkorta","k4d1_naddNiva3_an-forlanga","k4d1_naddNiva3_an-jamfor","k4d1_naddNiva3_an-lastal","k4d1_naddNiva3_an-miniraknare","k4d1_naddNiva3_andelen","k4d1_naddNiva3_andelen_mr","k4d1_naddNiva4_andelen","k4d1_naddNiva5_andelen","k4d1_naddNiva6_andelen","k4d1_naddNiva7_andelen"]
+== ÅK 8:S VÄG (ak8/k3/d3-miniraknare → Andelen med miniräknare → Blad 1 → Tillbaka)
+d3-miniraknare: rader ["8Andel, del och hela med miniräknare"] · länkar ["AndelenAndelen med miniräknare → ../../../ak7/k4/andelen/index.html?moment=an-miniraknare&ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Fd3-miniraknare%2Findex.html%3Fmoment%3Dminiraknare%26ar%3D8","Blad 1Delen → ../../../ak7/k4/d1-procent/uppgift.html?moment=delen_mr&blad=1A&retur=..%2F..%2F..%2Fak8%2Fk3%2Fd3-miniraknare%2Findex.html%3Fmoment%3Dminiraknare%26ar%3D8&ar=8","Blad 2Delen → ../../../ak7/k4/d1-procent/uppgift.html?moment=delen_mr&blad=2A&retur=..%2F..%2F..%2Fak8%2Fk3%2Fd3-miniraknare%2Findex.html%3Fmoment%3Dminiraknare%26ar%3D8&ar=8","Blad 1Det hela → ../../../ak7/k4/d1-procent/uppgift.html?moment=hela_mr&blad=1A&retur=..%2F..%2F..%2Fak8%2Fk3%2Fd3-miniraknare%2Findex.html%3Fmoment%3Dminiraknare%26ar%3D8&ar=8","Blad 2Det hela → ../../../ak7/k4/d1-procent/uppgift.html?moment=hela_mr&blad=2A&retur=..%2F..%2F..%2Fak8%2Fk3%2Fd3-miniraknare%2Findex.html%3Fmoment%3Dminiraknare%26ar%3D8&ar=8","Blad 1Blandat → uppgift.html?moment=blandat&blad=1A&ar=8&retur=index.html%3Fmoment%3Dminiraknare%26ar%3D8"] · Andelen-raden ../../../ak7/k4/andelen/index.html?moment=an-miniraknare&ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Fd3-miniraknare%2Findex.html%3Fmoment%3Dminiraknare%26ar%3D8
+raden → /ak7/k4/andelen/index.html?moment=an-miniraknare&ar=8&retur=../../../ak8/k3/d3-miniraknare/index.html?moment=miniraknare&ar=8 · smulor ["Matematikbok → ../../../index.html","Årskurs 8 → ../../../ak8/index.html","Kapitel 3 → ../../../ak8/k3/index.html"] · märket Åk 8 · tillbaka http://127.0.0.1:8000/ak8/k3/d3-miniraknare/index.html?moment=miniraknare&ar=8 · rader ["RFörlänga","RFörkorta","REnklaste form","RLästal","RJämföra och hitta felet","8Andelen med miniräknare","Dagens träningKommer senare","Test"] · aktivt ["8Andelen med miniräknare"] · bladen ["Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=an-miniraknare&ar=8&retur=..%2Fandelen%2Findex.html%3Fmoment%3Dan-miniraknare%26ar%3D8%26retur%3D..%252F..%252F..%252Fak8%252Fk3%252Fd3-miniraknare%252Findex.html%253Fmoment%253Dminiraknare%2526ar%253D8","Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=an-miniraknare&blad=1A&ar=8&retur=..%2Fandelen%2Findex.html%3Fmoment%3Dan-miniraknare%26ar%3D8%26retur%3D..%252F..%252F..%252Fak8%252Fk3%252Fd3-miniraknare%252Findex.html%253Fmoment%253Dminiraknare%2526ar%253D8","Blad 2Lästal → ../d1-procent/uppgift.html?moment=an-miniraknare&blad=2A&ar=8&retur=..%2Fandelen%2Findex.html%3Fmoment%3Dan-miniraknare%26ar%3D8%26retur%3D..%252F..%252F..%252Fak8%252Fk3%252Fd3-miniraknare%252Findex.html%253Fmoment%253Dminiraknare%2526ar%253D8"]
+Blad 1 → uppgift.html?moment=an-miniraknare&blad=1A&retur=../andelen/index.html?moment=an-miniraknare&ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Fd3-miniraknare%2Findex.html%3Fmoment%3Dminiraknare%26ar%3D8&ar=8 · Andelen med miniräknare · tillbaka http://127.0.0.1:8000/ak7/k4/andelen/index.html?moment=an-miniraknare&ar=8&retur=../../../ak8/k3/d3-miniraknare/index.html?moment=miniraknare&ar=8 · smulor ["Matematikbok → ../../../index.html","Årskurs 8 → ../../../ak8/index.html","Kapitel 3 → ../../../ak8/k3/index.html","Andelen → http://127.0.0.1:8000/ak7/k4/andelen/index.html?ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Findex.html"]
+Tillbaka → /ak7/k4/andelen/index.html?moment=an-miniraknare&ar=8&retur=../../../ak8/k3/d3-miniraknare/index.html?moment=miniraknare&ar=8 · dess tillbaka http://127.0.0.1:8000/ak8/k3/d3-miniraknare/index.html?moment=miniraknare
+== FLYTTEN (webbläsaren)
+{"m":{"proc-andelen:rakna":[{"ts":4,"resultat":"ratt","niva":2},{"ts":5,"resultat":"ratt","lov":"nf-k4d1-A4"}],"proc-andelforlanga:rakna":[{"ts":0,"resultat":"ratt","niva":1},{"ts":1,"resultat":"ratt","lov":"nf-k4d1-A1"}],"proc-andelforkorta:rakna":[{"ts":2,"resultat":"ratt","lov":"nf-k4d1-A2"}],"proc-andelenklast:rakna":[{"ts":3,"resultat":"fel","lov":"nf-k4d1-A3"}],"proc-andeljamfor:rakna":[{"ts":6,"resultat":"ratt","lov":"nf-k4d1-A7"}]},"l":{"proc-andelen:rakna":true,"proc-andelforlanga:rakna":true,"proc-andelforkorta:rakna":true,"proc-andelenklast:rakna":true,"proc-andeljamfor:rakna":true},"fel":[]}
+== MOMENTSIDAN ÅK 7
+{
+ "url": "/ak7/k4/andelen/index.html",
+ "fel": [],
+ "smulor": [
+  "Matematikbok → ../../../index.html",
+  "Årskurs 7 → ../../../ak7.html",
+  "Kapitel 4 → ../../../ak7-k4.html"
+ ],
+ "brand": "Åk 7",
+ "tillbaka": "http://127.0.0.1:8000/ak7-k4.html",
+ "rader": [
+  "[7] 7Förlänga",
+  "[7] 7Förkorta",
+  "[7] 7Enklaste form",
+  "[7] 7Lästal",
+  "[7] 7Jämföra och hitta felet",
+  "[F] FAndelen med miniräknare",
+  "[] Dagens träningKommer senare",
+  "[] Test"
+ ],
+ "moment": [
+  {
+   "rad": "7Förlänga",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=an-forlanga&ar=7&retur=../andelen/index.html?moment=an-forlanga&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=an-forlanga&blad=1A&ar=7&retur=../andelen/index.html?moment=an-forlanga&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=an-forlanga&blad=2A&ar=7&retur=../andelen/index.html?moment=an-forlanga&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸Metodträning"
+   ]
+  },
+  {
+   "rad": "7Förkorta",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=an-forkorta&ar=7&retur=../andelen/index.html?moment=an-forkorta&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=an-forkorta&blad=1A&ar=7&retur=../andelen/index.html?moment=an-forkorta&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=an-forkorta&blad=2A&ar=7&retur=../andelen/index.html?moment=an-forkorta&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸Metodträning"
+   ]
+  },
+  {
+   "rad": "7Enklaste form",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=an-enklast&ar=7&retur=../andelen/index.html?moment=an-enklast&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=an-enklast&blad=1A&ar=7&retur=../andelen/index.html?moment=an-enklast&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=an-enklast&blad=2A&ar=7&retur=../andelen/index.html?moment=an-enklast&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸Metodträning"
+   ]
+  },
+  {
+   "rad": "7Lästal",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=an-lastal&ar=7&retur=../andelen/index.html?moment=an-lastal&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=an-lastal&blad=1A&ar=7&retur=../andelen/index.html?moment=an-lastal&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=an-lastal&blad=2A&ar=7&retur=../andelen/index.html?moment=an-lastal&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸Metodträning"
+   ]
+  },
+  {
+   "rad": "7Jämföra och hitta felet",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=an-jamfor&ar=7&retur=../andelen/index.html?moment=an-jamfor&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=an-jamfor&blad=1A&ar=7&retur=../andelen/index.html?moment=an-jamfor&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=an-jamfor&blad=2A&ar=7&retur=../andelen/index.html?moment=an-jamfor&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸Metodträning"
+   ]
+  },
+  {
+   "rad": "FAndelen med miniräknare",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=an-miniraknare&ar=7&retur=../andelen/index.html?moment=an-miniraknare&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=an-miniraknare&blad=1A&ar=7&retur=../andelen/index.html?moment=an-miniraknare&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=an-miniraknare&blad=2A&ar=7&retur=../andelen/index.html?moment=an-miniraknare&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸MetodträningKommer senare"
+   ]
+  },
+  {
+   "rad": "Dagens träningKommer senare",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=an-miniraknare&ar=7&retur=../andelen/index.html?moment=an-miniraknare&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=an-miniraknare&blad=1A&ar=7&retur=../andelen/index.html?moment=an-miniraknare&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=an-miniraknare&blad=2A&ar=7&retur=../andelen/index.html?moment=an-miniraknare&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸MetodträningKommer senare"
+   ]
+  }
+ ],
+ "tester": []
+}
+== NODE: facit, text, flytt (före webbläsaren)
+rader 323 valrutor 65 fel 9
+1 blandat (A och F): rätt {"proc-andelen:rakna":[{"ts":1,"r
+2 idempotent: rätt
+3 allt flyttat: rätt
+4 bara blad och A5: rätt

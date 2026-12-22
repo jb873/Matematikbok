@@ -1,0 +1,31 @@
+SPEC-FUZZ — 60 prov/profil · 8 noder
+
+▸ mult-rakna:pow10   [åk7 blad-k1-d5 (mult10: 10·6,75 · 100·4,5 · 1000·45,123) · åk9 ova1 tpMult (5,3·100 · 76,9·0,01)]
+   ✓ ak7(=ak8)  240 uppg · gen[mult-rakna-pow10]
+   ✓ ak9  240 uppg · gen[mult-rakna-pow10]
+
+▸ div-rakna:pow10   [åk7 blad-k1-d5 (div10: 0,5/10 · 703,8/1000 · 83/100) · åk9 ova1 tpDiv (5,4/10 · 32,5/0,1 · 2,8/0,01)]
+   ✓ ak7(=ak8)  210 uppg · gen[div-rakna-pow10]
+   ✓ ak9  240 uppg · gen[div-rakna-pow10]
+
+▸ mult-rakna:stora   [åk7 blad-k1-d6 (stora: 800·6 · 23·2000 · 6000·900) · åk9 ova2 (50000·2000 …)]
+   ✓ ak7(=ak8)  480 uppg · gen[mult-rakna-stora,mult-sma-dec]
+   ✓ ak9  231 uppg · gen[mult-rakna-stora,mult-sma-dec]
+
+▸ mult-rakna:sma   [åk7 blad-k1-d6 (sma) · åk9 ova2 multDec — decimalfaktorer {0,5;0,25;0,2;0,1}]
+   ✓ ak9  229 uppg · gen[mult-rakna-sma]
+
+▸ mult-rakna:storasma   [åk7 blad-k1-d6 (storasma: 60·0,3) · åk9 ova2 g5 (7000·0,4) — KOMPENSATIONS-mellanled]
+   ✓ ak7(=ak8)  212 uppg · gen[mult-rakna-storasma,mult-rakna-storasma-ml]
+   ✓ ak9  236 uppg · gen[mult-rakna-storasma,mult-rakna-storasma-ml]
+
+▸ div-rakna:sma   [åk9 ova2 divSkala (34,8/0,04 · 78,42/0,6) — FÖRLÄNGNINGS-mellanled, divisorer {0,01;0,2;0,5;0,03;0,04;0,6}]
+   ✓ ak9  240 uppg · gen[div-sma-dec,div-rakna-sma,div-rakna-sma-ml]
+
+▸ prio-prioritering:metod   [åk7 blad-k1-d2 (27/3−3·2 · (32−8)/(4+6) · 20+8,3·100)]
+   ✓ ak7(=ak8)  240 uppg · gen[prio-uttryck]
+
+▸ prio-prioritering:rakna   [åk9 ova3 (4–6 op, nästlade parenteser, bråkstreck)]
+   ✓ ak9  240 uppg · gen[prio-uttryck-ml]
+
+── Summa: 12 rena profiler · 0 grind-avvikelser (enforce) · 0 dokumenterade (pending) ──

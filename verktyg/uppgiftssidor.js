@@ -29,7 +29,9 @@ function sidor(){
     const test = /window\.(BLAD_\w+_TEST)\b/.exec(html);
     if(!karta && !test) return;
     const ctx = {}; ctx.window = ctx; ctx.document = {}; vm.createContext(ctx);
-    (html.match(/<script src="[^"]*js\/motor\/blad\/blad-[^"?]+\.js(\?[^"]*)?"/g) || []).forEach(t => {   // länken bär ?v=<märke>
+    // Figurfilerna också (js/motor/figur/*.js), i sidans ordning: Andelens momentfil bygger bladen när den laddas och ritar
+    // rutnät med window.SvgAndel (Andelen i k1-formatet, 2026-12-22); utan dem kastar filen och momenten mäts inte.
+    (html.match(/<script src="[^"]*js\/motor\/(?:blad\/blad-|figur\/)[^"?]+\.js(\?[^"]*)?"/g) || []).forEach(t => {   // länken bär ?v=<märke>
       const fil = path.resolve(path.dirname(path.join(ROOT, sida)), /src="([^"?]+)/.exec(t)[1]);
       try { vm.runInContext(fs.readFileSync(fil, 'utf8'), ctx, { filename: fil }); } catch(e){}
     });

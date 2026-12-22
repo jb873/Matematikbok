@@ -157,7 +157,14 @@ var ORDNING = ['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7'];
    det hela (exakt) = mellanled (på värde) = decimalform (valfri) = procent. En uppgift per blad i drillen.
    A1–A3 får NYA TAL EFTER BANKEN (NyaTal.medTalregel): mallen först, med lika stor chans; mallen bestämmer nämnaren
    (A1, A2) eller enklaste formen (A3), och lövets talregel nedan drar talen. A4–A7 har bara författade uppgifter.
-   Mastery: alla sju löv loggar till lövet Andelen (proc-andelen:rakna) i kapitel 4:s store. */
+   Mastery: alla sju löv loggade förut till lövet Andelen (proc-andelen:rakna) i kapitel 4:s store.
+   ANDELEN I K1-FORMATET (order Joachim 2026-12-22): ett löv per moment (blad-k4-andelen-moment.js). A1 hör till
+   Förlänga (proc-andelforlanga:rakna), A2 till Förkorta (proc-andelforkorta:rakna), A3 till Enklaste form
+   (proc-andelenklast:rakna), A4–A6 till Lästal (proc-andelen:rakna, som förut). A7:s uppgifter fördelas efter
+   innehållsfilen doc/innehall/ak7-procent-andelen-k1.md och loggar på sitt moments löv: A7 (dagens nr 1, 3, 4, 6, 7)
+   Jämföra och hitta felet (proc-andeljamfor:rakna), A7b (nr 2) Förlänga, A7c (nr 5) Förkorta, A7d (nr 8) Enklaste
+   form. A7 behåller sitt löv-id. Uppgifterna och talreglerna oförändrade. Andelen med miniräknare har ingen
+   metodträning. */
 var NAMN_A = {
   A1: { namn: 'Förlänga till hundradelar' }.namn,
   A2: { namn: 'Förkorta till hundradelar' }.namn,
@@ -165,9 +172,14 @@ var NAMN_A = {
   A4: { namn: 'Det hela räknas ut först' }.namn,
   A5: { namn: 'Delen läggs ihop eller är det som är kvar' }.namn,
   A6: { namn: 'Byta enhet och tid' }.namn,
-  A7: { namn: 'Jämföra två andelar' }.namn
+  A7: { namn: 'Jämföra två andelar' }.namn,
+  A7b: { namn: 'Jämföra två andelar' }.namn,
+  A7c: { namn: 'Jämföra två andelar' }.namn,
+  A7d: { namn: 'Jämföra två andelar' }.namn
 };
 var GREN_A = { namn: 'Andelen' }.namn, ANDELEN = 'proc-andelen:rakna';
+var A_FORLANGA = 'proc-andelforlanga:rakna', A_FORKORTA = 'proc-andelforkorta:rakna', A_ENKLAST = 'proc-andelenklast:rakna',
+    A_JAMFOR = 'proc-andeljamfor:rakna';
 var RA = { hur: { rubrik: 'Hur många procent är …' }.rubrik };
 // Svarsraden och valrutan ur Andelens bladfil (laddas före den här på momentsidan och i drillen).
 function AN(){ return window.BLAD_K4_D1_ANDELEN.TYPER; }
@@ -202,13 +214,13 @@ function draA3(m){ return function(rnd){
 
 /* ── A4–A7: Joachims uppgifter (rubriken är uppgiftens text) ── */
 var BANK_A = {
-  A1: { namn: NAMN_A.A1, nod: ANDELEN, rad: radA1, dra: draA1,
+  A1: { namn: NAMN_A.A1, nod: A_FORLANGA, rad: radA1, dra: draA1,
     mallar: [ { a: 19, d: 20 }, { a: 3, d: 25 }, { a: 14, d: 25 }, { a: 16, d: 25 }, { a: 23, d: 25 },
               { a: 19, d: 25 }, { a: 21, d: 50 }, { a: 31, d: 50 }, { a: 43, d: 50 }, { a: 9, d: 50 } ] },
-  A2: { namn: NAMN_A.A2, nod: ANDELEN, rad: radA2, dra: draA2,
+  A2: { namn: NAMN_A.A2, nod: A_FORKORTA, rad: radA2, dra: draA2,
     mallar: [ { k: 8, d: 200 }, { k: 8, d: 300 }, { k: 11, d: 400 }, { k: 3, d: 500 }, { k: 11, d: 600 },
               { k: 5, d: 700 }, { k: 7, d: 800 }, { k: 9, d: 900 }, { k: 6, d: 1100 }, { k: 9, d: 1200 } ] },
-  A3: { namn: NAMN_A.A3, nod: ANDELEN, rad: radA3, dra: draA3,
+  A3: { namn: NAMN_A.A3, nod: A_ENKLAST, rad: radA3, dra: draA3,
     mallar: [ { a: 3, d: 4, k: 3 }, { a: 2, d: 5, k: 7 }, { a: 1, d: 4, k: 6 }, { a: 3, d: 4, k: 7 }, { a: 2, d: 5, k: 8 },
               { a: 3, d: 4, k: 8 }, { a: 1, d: 4, k: 8 }, { a: 3, d: 5, k: 9 }, { a: 3, d: 4, k: 12 }, { a: 1, d: 2, k: 13 } ] },   // nr 10: 13 av 26 (Joachim 2026-11-27, förr 22 av 44)
   A4: { namn: NAMN_A.A4, nod: ANDELEN, uppg: function(){ return [
@@ -251,13 +263,10 @@ var BANK_A = {
     en({ etikett: '66 cm av 6 m?' }.etikett, 66, 600, '11/100')
   ]; } },
   // A7: två eller tre svarsrader och sedan valrutan.
-  A7: { namn: NAMN_A.A7, nod: ANDELEN, uppg: function(){ return [
+  A7: { namn: NAMN_A.A7, nod: A_JAMFOR, uppg: function(){ return [
     uA({ rubrik: 'Saga gjorde mål på 19 av 25 straffar. Omar gjorde mål på 15 av 20 straffar.' }.rubrik, [
       andel({ etikett: 'Saga:' }.etikett, 19, 25, '76/100'), andel({ etikett: 'Omar:' }.etikett, 15, 20, '3/4'),
       valA(['A Saga', 'B Omar', 'C De var lika bra'], 'A Saga', { fraga: 'Vem var bäst?' }.fraga) ]),
-    uA({ rubrik: 'I klass 7C äter 29 av 50 elever frukost hemma. I klass 7D äter 14 av 25 elever frukost hemma.' }.rubrik, [
-      andel({ etikett: '7C:' }.etikett, 29, 50, '58/100'), andel({ etikett: '7D:' }.etikett, 14, 25, '56/100'),
-      valA(['A 7C', 'B 7D', 'C Andelen är lika stor'], 'A 7C', { fraga: 'I vilken klass är andelen störst?' }.fraga) ]),
     uA({ rubrik: 'Kim fick 42 av 50 poäng på ett prov och 168 av 200 poäng på ett annat.' }.rubrik, [
       andel({ etikett: 'Prov 1:' }.etikett, 42, 50, '84/100'), andel({ etikett: 'Prov 2:' }.etikett, 168, 200, '84/100'),
       valA(['A Prov 1', 'B Prov 2', 'C Lika bra på båda'], 'C Lika bra på båda', { fraga: 'På vilket prov lyckades Kim bäst?' }.fraga) ]),
@@ -265,16 +274,26 @@ var BANK_A = {
       andel({ etikett: 'A: 30 av 200' }.etikett, 30, 200, '15/100'), andel({ etikett: 'B: 4 av 25' }.etikett, 4, 25, '16/100'),
       andel({ etikett: 'C: 42 av 300' }.etikett, 42, 300, '14/100'),
       valA(['A', 'B', 'C'], 'B', { fraga: 'Svar:' }.fraga) ]),
-    uA({ rubrik: 'På skola 1 cyklar 24 av 400 elever. På skola 2 cyklar 40 av 500 elever.' }.rubrik, [
-      andel({ etikett: 'Skola 1:' }.etikett, 24, 400, '6/100'), andel({ etikett: 'Skola 2:' }.etikett, 40, 500, '8/100'),
-      valA(['A Skola 1', 'B Skola 2', 'C Andelen är lika stor'], 'B Skola 2', { fraga: 'Var är andelen som cyklar störst?' }.fraga) ]),
     uA({ rubrik: 'Lag A vann 9 av 12 matcher. Lag B vann 19 av 25 matcher.' }.rubrik, [
       andel({ etikett: 'Lag A:' }.etikett, 9, 12, '3/4'), andel({ etikett: 'Lag B:' }.etikett, 19, 25, '76/100'),
       valA(['A Lag A', 'B Lag B', 'C Lika stor andel'], 'B Lag B', { fraga: 'Vilket lag vann störst andel av matcherna?' }.fraga) ]),
     uA({ rubrik: 'Vilken andel är minst?' }.rubrik, [
       andel({ etikett: 'A: 21 av 28' }.etikett, 21, 28, '3/4'), andel({ etikett: 'B: 37 av 50' }.etikett, 37, 50, '74/100'),
       andel({ etikett: 'C: 19 av 25' }.etikett, 19, 25, '76/100'),
-      valA(['A', 'B', 'C'], 'B', { fraga: 'Svar:' }.fraga) ]),
+      valA(['A', 'B', 'C'], 'B', { fraga: 'Svar:' }.fraga) ])
+  ]; } },
+  // A7b, A7c, A7d: A7:s uppgifter nr 2, 5 och 8, som loggar på Förlänga, Förkorta och Enklaste form.
+  A7b: { namn: NAMN_A.A7b, nod: A_FORLANGA, uppg: function(){ return [
+    uA({ rubrik: 'I klass 7C äter 29 av 50 elever frukost hemma. I klass 7D äter 14 av 25 elever frukost hemma.' }.rubrik, [
+      andel({ etikett: '7C:' }.etikett, 29, 50, '58/100'), andel({ etikett: '7D:' }.etikett, 14, 25, '56/100'),
+      valA(['A 7C', 'B 7D', 'C Andelen är lika stor'], 'A 7C', { fraga: 'I vilken klass är andelen störst?' }.fraga) ])
+  ]; } },
+  A7c: { namn: NAMN_A.A7c, nod: A_FORKORTA, uppg: function(){ return [
+    uA({ rubrik: 'På skola 1 cyklar 24 av 400 elever. På skola 2 cyklar 40 av 500 elever.' }.rubrik, [
+      andel({ etikett: 'Skola 1:' }.etikett, 24, 400, '6/100'), andel({ etikett: 'Skola 2:' }.etikett, 40, 500, '8/100'),
+      valA(['A Skola 1', 'B Skola 2', 'C Andelen är lika stor'], 'B Skola 2', { fraga: 'Var är andelen som cyklar störst?' }.fraga) ])
+  ]; } },
+  A7d: { namn: NAMN_A.A7d, nod: A_ENKLAST, uppg: function(){ return [
     uA({ rubrik: 'Mira svarade rätt på 24 av 32 frågor. Leo svarade rätt på 15 av 20 frågor.' }.rubrik, [
       andel({ etikett: 'Mira:' }.etikett, 24, 32, '3/4'), andel({ etikett: 'Leo:' }.etikett, 15, 20, '3/4'),
       valA(['A Mira', 'B Leo', 'C Lika stor andel'], 'C Lika stor andel', { fraga: 'Vem svarade rätt på störst andel?' }.fraga) ])
@@ -283,7 +302,7 @@ var BANK_A = {
 BANK_A.A1.mallar.forEach(function(m){ m.nyckel = m.a + '/' + m.d; });
 BANK_A.A2.mallar.forEach(function(m){ m.nyckel = (m.k * m.d / 100) + '/' + m.d; });
 BANK_A.A3.mallar.forEach(function(m){ m.nyckel = (m.a * m.k) + '/' + (m.d * m.k); });
-var ORDNING_A = ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7'];
+var ORDNING_A = ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A7b', 'A7c', 'A7d'];
 Object.keys(BANK_A).forEach(function(id){ BANK[id] = BANK_A[id]; });
 
 /* ═══ GRENEN "DELEN" (moment 3, Joachim 2026-11-27): löven D1–D7 ═══════════════════════════════════════════════════
