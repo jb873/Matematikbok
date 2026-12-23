@@ -1,0 +1,3 @@
+AVBRUTEN två gånger av minnesregeln (ledigt minne 1,38 GB efter 124 s och 1,47 GB efter 104 s, under 1,5 GB). Inte körd till slut; utskriften nedan är den andra körningens början.
+
+PROB    ✓ 32000 kedjor: som förut 16828 · upprepning fälld 15172 · oförklarade skillnader 0

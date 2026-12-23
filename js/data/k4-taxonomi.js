@@ -4,8 +4,14 @@
    Områden har dessutom { grupp, implemented }.
 
    ── OMRÅDET Procent med sex lövnoder, alla åk 7 och kärna:
-        proc-tillprocent:rakna   Från bråk och decimalform till procentform   (moment 1, Blad 1–4)
-        proc-franprocent:rakna   Från procentform till bråk och decimalform   (moment 1, Blad 5)
+        proc-tillprocent:rakna   Från bråk och decimalform till procentform   (moment 1, Blad 1–4); sedan 2026-12-22 sjuans
+                                 avsnitt 1 Grunder moment 1 Tre former (order Joachim 2026-12-22, Grunder i k1-formatet)
+        proc-standardbrak:rakna  Standardbråk                                 (Grunder moment 2, samma order)
+        proc-formenklast:rakna   Enklaste form                                (Grunder moment 3, samma order)
+        proc-hundradelar:rakna   Hundradelar                                  (Grunder moment 4, samma order)
+        proc-franprocent:rakna   Från procentform till bråk och decimalform   (moment 1, Blad 5); sedan 2026-12-22 Grunder
+                                 moment 5 Från procent (samma order)
+        proc-hundraprocent:rakna Det hela är 100 %                            (Grunder moment 6, samma order)
         proc-andelen:rakna       Andelen                                      (moment 2, Blad 1–6); sedan 2026-12-22 sjuans
                                  avsnitt 2 moment 4 Lästal (k1-formatet, order Joachim 2026-12-22, Andelen i k1-formatet)
         proc-andelforlanga:rakna Förlänga                                     (sjuans avsnitt 2 moment 1, samma order)
@@ -78,10 +84,34 @@ window.K4_TAXONOMI = {
       "visning": null
     },
     {
+      "id": "proc-standardbrak:rakna", "namn": "Standardbråk", "parent": "proc", "niva": "lovnod",
+      "arskursRelevans": { "ak7": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
+      "begrepp": "Standardbråken (halvor, fjärdedelar, femtedelar, tiondelar och tredjedelar) i decimalform och procentform.",
+      "visning": null
+    },
+    {
+      "id": "proc-formenklast:rakna", "namn": "Enklaste form", "parent": "proc", "niva": "lovnod",
+      "arskursRelevans": { "ak7": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
+      "begrepp": "Förenkla bråket till enklaste form, och skriv det sedan i decimalform och procentform.",
+      "visning": null
+    },
+    {
+      "id": "proc-hundradelar:rakna", "namn": "Hundradelar", "parent": "proc", "niva": "lovnod",
+      "arskursRelevans": { "ak7": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
+      "begrepp": "Förläng eller förkorta bråket till hundradelar, och skriv det sedan i decimalform och procentform.",
+      "visning": null
+    },
+    {
       "id": "proc-franprocent:rakna", "namn": "Från procentform till bråk och decimalform", "parent": "proc", "niva": "lovnod",
       "arskursRelevans": { "ak7": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
       "begrepp": "Skriv procenten i hundradelar, i enklaste form och i decimalform; det hela är 100 %.",
       "delatMed": { "kalla": "k2-taxonomi", "beskrivning": "Procentformen utökar bråkens byta form (hänvisning, loggas i k4).", "noder": ["brak-byta"] },
+      "visning": null
+    },
+    {
+      "id": "proc-hundraprocent:rakna", "namn": "Det hela är 100 %", "parent": "proc", "niva": "lovnod",
+      "arskursRelevans": { "ak7": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
+      "begrepp": "Det hela är 100 %: den del som är kvar är 100 % minus den kända delen.",
       "visning": null
     },
     {

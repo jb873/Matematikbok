@@ -39,7 +39,7 @@ const N = parseInt(opt('--n') || '2000', 10), BARA = opt('--lov'), SABBA = opt('
 global.window = global;
 ['motor/figur/svg-andel.js', 'motor/figur/svg-tallinje.js', 'motor/ovamer/nya-tal.js', 'motor/blad/blad-k4-d1-procent.js', 'motor/figur/svg-algebrafigur.js', 'motor/blad/blad-k4-d1-andelen.js', 'motor/blad/blad-k4-d1-delen.js',
  'motor/blad/blad-k4-d1-hela.js', 'motor/blad/blad-k4-d1-forandring.js', 'motor/blad/blad-k4-forandring-moment.js', 'motor/blad/blad-k4-d1-procentenheter.js', 'motor/blad/blad-k4-procentenheter-moment.js', 'motor/blad/blad-k4-d1-andelen-mr.js', 'motor/blad/blad-k4-andelen-moment.js',
- 'motor/blad/blad-k4-d1-delen-mr.js', 'motor/blad/blad-k4-delen-moment.js', 'motor/blad/blad-k4-d1-hela-mr.js', 'motor/blad/blad-k4-hela-moment.js', 'motor/blad/blad-k4-d1-metod.js', 'motor/blad/blad-k4-d1-test.js'].forEach(f => require(JS(f)));
+ 'motor/blad/blad-k4-d1-delen-mr.js', 'motor/blad/blad-k4-delen-moment.js', 'motor/blad/blad-k4-d1-hela-mr.js', 'motor/blad/blad-k4-hela-moment.js', 'motor/blad/blad-k4-grunder-moment.js', 'motor/blad/blad-k4-d1-metod.js', 'motor/blad/blad-k4-d1-test.js'].forEach(f => require(JS(f)));
 const NT = window.NyaTal, MET = window.BLAD_K4_D1_METOD;
 if(SABBA === 'regel') MET.REGEL.B4_TAL[20].push(5);          // 5/20 går att förkorta — TALREGEL ska fälla
 
@@ -1130,6 +1130,80 @@ if(!BARA && BANKEN_AN){
   });
   console.log('  · ' + NAMN + ' i k1-formatet — sex moment, Blad 1–3 A och B och sex Test 1 (' + antal + ' uppgifter) prövade mot klartexten');
 });
+/* ═══ GRUNDER I K1-FORMATET (order Joachim 2026-12-22) ════════════════════════════════════════════════════════════
+   Varje uppgift i de sex momentens Blad 1–3 A och B och sex Test 1 (blad-k4-grunder-moment.js) mot innehållsfilens facit
+   (doc/innehall/ak7-procent-grunder-k1.md): lika många uppgifter som filen; varje ruta (bråk, enklaste form,
+   hundradelar, decimalform, procentform, "▢ %"), varje para ihop och varje valruta (Sant/Falskt och bokstaven, i
+   ordning) står i bladets facit; rubriker, frågor, intron och alternativ står ordagrant i bladets avsnitt. Varje grupp
+   loggar på sitt moments löv i k4, och metodträningens banker (B1–B7) loggar på löven enligt METOD_LOV. --sabba bank
+   fäller blocket (ett svar i facit ändras). */
+(() => {
+  const X = window.BLAD_K4_GR;
+  if(BARA || !X) return;
+  const k1 = fs.readFileSync(path.join(ROOT, 'doc/innehall/ak7-procent-grunder-k1.md'), 'utf8').replace(/\r/g, '');
+  const delar = k1.split(/^# Moment \d+ /m).slice(1);
+  const sektion = (txt, rubrik) => { const i = txt.indexOf('\n## ' + rubrik + '\n'); if(i < 0) return null; const j = txt.indexOf('\n## ', i + 5); const s = txt.slice(i, j < 0 ? undefined : j); return /Test 1/.test(rubrik) ? s : s.split('### Facit')[0]; };
+  const facitAv = (txt, n, v) => { const i = txt.indexOf('### Facit Blad ' + n); if(i < 0) return ''; const j = txt.indexOf('\n## ', i); const s = txt.slice(i, j < 0 ? undefined : j);
+    const a = s.indexOf('**Blad ' + n + v + '**'), b = v === 'A' ? s.indexOf('**Blad ' + n + 'B**') : -1; return a < 0 ? '' : s.slice(a, b < 0 ? undefined : b); };
+  const kom = s => String(s).replace('.', ',');
+  const svar = r => {
+    const ut = [], cell = c => c.form === 'decimal' ? kom(c.svar) : c.form === 'procent' ? c.svar + ' %' : String(c.svar);
+    if(r.typ === 'flerled') r.led.forEach(l => { if(l.text == null) ut.push(cell(l)); });
+    else if(r.typ === 'tabell') r.matris.forEach(rr => rr.forEach(c => { if(c && typeof c === 'object') ut.push(cell(c)); }));
+    else if(r.typ === 'paraihop') r.par.forEach(pp => ut.push(pp.fraga[0] + ' ' + pp.ratt));
+    else if(r.typ === 'text' || r.typ === 'bild') ut.push(r.svar + ' %');
+    return ut;
+  };
+  let antal = 0, rutor = 0;
+  function prova(namn, grupper, fac, lov, sek){
+    if(SABBA === 'bank') fac = fac.replace(/\d+/g, '9999');
+    const f = fac.replace(/\s+/g, ' '), sekN = (sek || '').replace(/\s+/g, ' ');
+    const sf = [], val = [];
+    grupper.forEach((gr, i) => {
+      antal++;
+      if(gr.logg !== lov || gr.loggStore !== 'k4') brot('FACIT', namn, i + 1, 'loggar inte till lövet ' + lov + ' i k4');
+      const tx = [gr.rubrik];
+      gr.rader.forEach(r => {
+        if(r.fraga) tx.push(r.fraga); if(r.etikett) tx.push(r.etikett);
+        if(r.typ === 'valruta'){
+          if(r.alt.join() === 'Sant,Falskt') sf.push(r.ratt[0]); else { val.push(String(r.ratt[0]).slice(0, 1)); if(r.alt.join() !== '1,2,3,4,5') r.alt.forEach(x => tx.push(x)); }
+          return;
+        }
+        svar(r).forEach(s => {
+          rutor++;
+          const ok = /^[A-E] \d$/.test(s) ? f.includes(s) : new RegExp('(^|[^0-9,/])' + s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&') + '(?![0-9,/])').test(f);
+          if(!ok) brot('BANKEN', namn, i + 1, 'svaret "' + s + '" står inte i facit');
+        });
+      });
+      tx.forEach(s => { if(s && sek && !sekN.includes(s)) brot('BANKEN', namn, i + 1, 'texten "' + s + '" står inte i filen'); });
+    });
+    const ff = f.match(/\b(Sant|Falskt)\b/g) || [];
+    if(sf.join() !== ff.join()) brot('BANKEN', namn, 0, 'sant/falskt ' + sf.join() + ', facit ' + ff.join());
+    const fb = (f.replace(/\([^)]*\)/g, ' ').replace(/\b[A-E] \d\b/g, ' ').replace(/\*\*[^*]*\*\*/g, ' ').match(/(?:^|\s)([A-C])(?=\s|$)/g) || []).map(s => s.trim());
+    if(val.join() !== fb.join()) brot('BANKEN', namn, 0, 'flerval ' + val.join() + ', facit ' + fb.join());
+  }
+  X.momenten().forEach((D, mi) => {
+    const txt = delar[mi] || '', lov = D.MOMENT.nod;
+    if(!txt.startsWith(D.MOMENT.titel)) brot('BANKEN', D.MOMENT.titel, 0, 'momentet heter något annat i filen');
+    if((txt.match(/Löv: `([^`]+)`/) || [])[1] !== lov) brot('FACIT', D.MOMENT.titel, 0, 'lövet ' + lov + ' är inte filens');
+    ['1', '2', '3'].forEach(n => ['A', 'B'].forEach(v => {
+      const id = n + v, bl = D.blad(id), sek = sektion(txt, 'Blad ' + id) || '';
+      const nU = (sek.match(/^\*\*\d+\*\*/mg) || []).length;
+      if(bl.grupper.length !== nU) brot('BANKEN', D.MOMENT.titel + ' ' + id, 0, bl.grupper.length + ' uppgifter, klartexten ' + nU);
+      prova('Grunder ' + D.MOMENT.titel + ' ' + id, bl.grupper, facitAv(txt, n, v), lov, sek + (bl.intro ? '' : ''));
+      if(bl.intro && !sek.replace(/\s+/g, ' ').includes(bl.intro)) brot('BANKEN', D.MOMENT.titel + ' ' + id, 0, 'introt står inte i filen');
+    }));
+    const T = X.TESTER[mi], TB = window.BLAD_K4_D1_TEST ? window.BLAD_K4_D1_TEST.test(T.id) : null;
+    if(!TB){ brot('BANKEN', T.id, 0, 'testet byggs inte (blad-k4-d1-test.js)'); return; }
+    const tsek = sektion(txt, T.titel) || '', tdel = tsek.split('### Facit Test 1');
+    const nT = (tdel[0].match(/^\*\*\d+\*\*/mg) || []).length;
+    if(TB.grupper.length !== nT) brot('BANKEN', 'Grunder ' + T.titel, 0, TB.grupper.length + ' uppgifter, klartexten ' + nT);
+    prova('Grunder ' + T.titel, TB.grupper, tdel[1] || '', lov, tdel[0]);
+    // Metodträningen: momentets banker loggar på momentets löv.
+    (X.METOD_LOV[Object.keys(X.METOD_LOV)[mi]] || []).forEach(b => { const bk = MET.bank(b); if(!bk || bk.nod !== lov) brot('FACIT', 'bank ' + b, 0, 'loggar på ' + (bk && bk.nod) + ', inte ' + lov); });
+  });
+  console.log('  · Grunder i k1-formatet — sex moment, Blad 1–3 A och B och sex Test 1 (' + antal + ' uppgifter, ' + rutor + ' svar) prövade mot klartexten; B1–B7 på momentens löv');
+})();
 if(args.includes('--mallar')){ console.log('\n  MALLARNA (valda, tomma val = mallen gav inget nytt och nästa mall togs):'); RAPPORT.forEach(t => console.log('      ' + t)); }
 Object.keys(brott).forEach(ben => { console.log('\n  ✗ ' + ben + ' (' + brott[ben].length + ')'); brott[ben].slice(0, 4).forEach(t => console.log('      ' + t)); });
 console.log('\n' + (fel ? '✗ SPEC-FUZZ PROCENT RÖD (' + fel + ')' : '✓ SPEC-FUZZ PROCENT GRÖN'));

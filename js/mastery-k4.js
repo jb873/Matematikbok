@@ -42,6 +42,12 @@
   // proc-helajamfor:rakna; H5 hör till Lästal (proc-hela:rakna) och ligger kvar. D6, D7, H4, H6 och H7 behåller sina id i
   // det moment som fick flest av deras uppgifter; posten visar inte vilken uppgift den kommer från, så den följer id:t.
   // Bladen, testen, Terminsprovet och dagens miniräknarblad ligger kvar.
+  // ── FLYTT: METODTRÄNINGENS EVIDENS TILL GRUNDERS NYA LÖV (order Joachim 2026-12-22, Grunder i k1-formatet) ── Samma
+  // regel. B2 → proc-standardbrak:rakna, B3 → proc-formenklast:rakna, B4 och B5 → proc-hundradelar:rakna (förr
+  // proc-tillprocent:rakna), B7 → proc-hundraprocent:rakna (förr proc-franprocent:rakna). B1 hör till Tre former
+  // (proc-tillprocent:rakna) och B6 till Från procent (proc-franprocent:rakna) och ligger kvar. Dagens blad 1–5 och testet
+  // loggade på de två löven utan att posten visar bladet, så de ligger kvar, liksom pluggen, åttans repetition och
+  // Terminsprovet ("till procent").
   var FLYTTAR = [
     { fran: 'proc-procentenheter:rakna',
       lov: { 'nf-k4d1-E1': 'proc-jamfor:rakna', 'nf-k4d1-E2': 'proc-jamfor:rakna', 'nf-k4d1-E6': 'proc-jamforandelar:rakna' } },
@@ -57,7 +63,12 @@
     { fran: 'proc-hela:rakna',
       lov: { 'nf-k4d1-H1': 'proc-helaenprocent:rakna', 'nf-k4d1-H2': 'proc-helatioprocent:rakna',
              'nf-k4d1-H3': 'proc-helabrak:rakna', 'nf-k4d1-H4': 'proc-helabrak:rakna', 'nf-k4d1-H6': 'proc-helabrak:rakna',
-             'nf-k4d1-H7': 'proc-helajamfor:rakna' } }
+             'nf-k4d1-H7': 'proc-helajamfor:rakna' } },
+    { fran: 'proc-tillprocent:rakna',
+      lov: { 'nf-k4d1-B2': 'proc-standardbrak:rakna', 'nf-k4d1-B3': 'proc-formenklast:rakna',
+             'nf-k4d1-B4': 'proc-hundradelar:rakna', 'nf-k4d1-B5': 'proc-hundradelar:rakna' } },
+    { fran: 'proc-franprocent:rakna',
+      lov: { 'nf-k4d1-B7': 'proc-hundraprocent:rakna' } }
   ];
   function flytta(F){
     try {
@@ -86,14 +97,17 @@
   function flyttaAndelen(){ return flytta(FLYTTAR[2]); }
   function flyttaDelen(){ return flytta(FLYTTAR[3]); }
   function flyttaHela(){ return flytta(FLYTTAR[4]); }
+  function flyttaGrunder(){ return flytta(FLYTTAR[5]) + flytta(FLYTTAR[6]); }
   flyttaProcentenheter();
   flyttaForandring();
   flyttaAndelen();
   flyttaDelen();
   flyttaHela();
+  flyttaGrunder();
   M.flyttaProcentenheter = flyttaProcentenheter;
   M.flyttaForandring = flyttaForandring;
   M.flyttaAndelen = flyttaAndelen;
   M.flyttaDelen = flyttaDelen;
   M.flyttaHela = flyttaHela;
+  M.flyttaGrunder = flyttaGrunder;
 })();

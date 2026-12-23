@@ -101,6 +101,11 @@ function smalB6(x){ return x.p <= 9; }
 
 /* ── LÖVEN: banken (10 uppgifter, klartextens ordning) och mallarnas data ── */
 var TILL = Y.TILL, FRAN = Y.FRAN;
+/* GRUNDER I K1-FORMATET (order Joachim 2026-12-22): bankerna loggar på sitt moments löv (doc/innehall/ak7-procent-grunder-k1.md,
+   blad-k4-grunder-moment.js METOD_LOV): B1 Tre former (TILL), B2 Standardbråk, B3 Enklaste form, B4 och B5 Hundradelar,
+   B6 Från procent (FRAN), B7 Det hela är 100 %. Trädet, ordningen och bank-id:na som förut. */
+var B_STANDARDBRAK = 'proc-standardbrak:rakna', B_FORMENKLAST = 'proc-formenklast:rakna', B_HUNDRADELAR = 'proc-hundradelar:rakna',
+    B_HUNDRAPROCENT = 'proc-hundraprocent:rakna';
 function fig(svg, led){ return kedja(null, led, { svg: svg }); }
 var BANK = {
   B1: { namn: NAMN.B1, nod: TILL, rubrik: Y.R.b1n1, uppg: function(){ return [
@@ -115,22 +120,22 @@ var BANK = {
     fig(A.delRuta(5, 5, upp(7), { kvadrat: true }), [br('7/25'), hun('28/100'), dec(0.28), pro(28)]),
     fig(A.delRuta(5, 10, upp(13), { kvadrat: true }), [br('13/50'), hun('26/100'), dec(0.26), pro(26)])
   ]; } },
-  B2: { namn: NAMN.B2, nod: TILL, rubrik: Y.I.b2, rad: radB2, dra: draB2, smal: smalB2,
+  B2: { namn: NAMN.B2, nod: B_STANDARDBRAK, rubrik: Y.I.b2, rad: radB2, dra: draB2, smal: smalB2,
     mallar: [ { a: 1, d: 2, fast: true }, { a: 1, d: 4 }, { a: 3, d: 4 }, { a: 1, d: 5 }, { a: 3, d: 5 },
               { a: 1, d: 3, fast: true }, { a: 2, d: 3, fast: true }, { a: 7, d: 10 }, { a: 23, d: 100 }, { a: 4, d: 100 } ] },
-  B3: { namn: NAMN.B3, nod: TILL, rubrik: Y.I.b3, rad: radB3, dra: draB3,
+  B3: { namn: NAMN.B3, nod: B_FORMENKLAST, rubrik: Y.I.b3, rad: radB3, dra: draB3,
     mallar: [ { a: 1, d: 2, k: 8 }, { a: 1, d: 4, k: 6 }, { a: 3, d: 5, k: 3 }, { a: 2, d: 5, k: 5 }, { a: 3, d: 4, k: 8 },
               { a: 2, d: 5, k: 6 }, { a: 3, d: 4, k: 10 }, { a: 1, d: 4, k: 11 }, { a: 4, d: 5, k: 7 }, { a: 3, d: 5, k: 9 } ] },
-  B4: { namn: NAMN.B4, nod: TILL, rubrik: Y.I.b4, rad: radB4, dra: draB4,
+  B4: { namn: NAMN.B4, nod: B_HUNDRADELAR, rubrik: Y.I.b4, rad: radB4, dra: draB4,
     mallar: [ { a: 9, d: 20 }, { a: 3, d: 20 }, { a: 4, d: 25 }, { a: 11, d: 25 }, { a: 16, d: 25 },
               { a: 12, d: 25 }, { a: 3, d: 50 }, { a: 19, d: 50 }, { a: 31, d: 50 }, { a: 41, d: 50 } ] },
-  B5: { namn: NAMN.B5, nod: TILL, rubrik: Y.I.b4, rad: radB5, dra: draB5,
+  B5: { namn: NAMN.B5, nod: B_HUNDRADELAR, rubrik: Y.I.b4, rad: radB5, dra: draB5,
     mallar: [ { k: 6, d: 200, niva: 1 }, { k: 8, d: 300, niva: 1 }, { k: 11, d: 400, niva: 1 }, { k: 7, d: 500, niva: 1 },
               { k: 5, d: 600, niva: 1 }, { k: 4, d: 700, niva: 1 }, { k: 9, d: 900, niva: 1 }, { k: 3, d: 1100, niva: 1 },
               { k: 43, d: 300, niva: 2 }, { k: 21, d: 500, niva: 2 } ] },
   B6: { namn: NAMN.B6, nod: FRAN, rubrik: RM.b6, rad: radB6, dra: draB6, smal: smalB6,
     mallar: [ { p: 10 }, { p: 90 }, { p: 25 }, { p: 60 }, { p: 5 }, { p: 55 }, { p: 16 }, { p: 24 }, { p: 6 }, { p: 85 } ] },
-  B7: { namn: NAMN.B7, nod: FRAN, rubrik: Y.R.hela, uppg: function(){ return [
+  B7: { namn: NAMN.B7, nod: B_HUNDRAPROCENT, rubrik: Y.R.hela, uppg: function(){ return [
     rest({ fraga: '72 % av eleverna har mobilen med sig. Hur många procent har inte mobilen med sig?' }.fraga, 28),
     { typ: 'bild', svg: A.delRuta(10, 10, upp(63)), fraga: { fraga: 'Hur många procent är inte färgade?' }.fraga, svar: 37, enhet: ' %' },
     rest({ fraga: '1/2 av klassen åker buss till skolan. Hur många procent åker inte buss?' }.fraga, 50),

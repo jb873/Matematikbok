@@ -646,6 +646,57 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   **Godkänt 2026-12-13 (Joachim i nattens order: "jag godkänner allt"):** `elevtext-grind.js --uppdatera`, granskningslistan
   omskriven.
 
+## Grunder i k1-formatet (order Joachim 2026-12-22)
+
+- [x] **Byggt:** `ak7/k4/grunder` som Andelen: sex moment, alla kärna i åk 7: Tre former (`proc-tillprocent:rakna`),
+  Standardbråk (`proc-standardbrak:rakna`, nytt), Enklaste form (`proc-formenklast:rakna`, nytt), Hundradelar
+  (`proc-hundradelar:rakna`, nytt), Från procent (`proc-franprocent:rakna`) och Det hela är 100 %
+  (`proc-hundraprocent:rakna`, nytt). I varje moment: Stöd: Byta form först (aldrig låst), Blad 1–3 (A och B), spärren
+  per moment, "<Moment>, Test 1" (`treformer1`, `standardbrak1`, `formenklast1`, `hundradelar1`, `franprocent1`,
+  `hundraprocent1`) och metodträningen enligt filen (B1; B2; B3; B4 och B5; B6; B7; ingen bank delad). Figurerna ritas
+  med den befintliga andelsfiguren (stapel, kvadrat, 100 rutor, cirkel i fjärdedelar) och tallinjen; ingen figur behövde
+  en mening, ingen ny figurtyp. Dagens blad 1 nr 5 är sant eller falskt för varje tal. Innehållet:
+  `doc/innehall/ak7-procent-grunder-k1.md`. Momentfilen `js/motor/blad/blad-k4-grunder-moment.js` (BLAD_K4_GR);
+  `blad-k4-d1-procent.js` (319 → 84 rader) bär bara radtyperna, som testen, metodträningen, Problemlösningen, Plugga till
+  prov, åttans repetition och de andra momentfilerna läser (bladen lästes bara av uppgiftssidan och `k4-avsnitt.js`).
+  Gamla adresser och `?test=test1` leder vidare, spärrens gamla nycklar översätts generöst och drillens evidens flyttas
+  efter lövet. Kontroller i node: varje blad och test mot filens facit och text (129 uppgifter), lövet per grupp och
+  bank, flytten. `spec-fuzz-procent` prövar de sex momentens blad och test (blocket GRUNDER I K1-FORMATET).
+  KONVENTIONER (GRUNDER I K1-FORMATET).
+- [x] **Röktest** (1366×768, en sida i taget, `verktyg/grindlogg/gr1-rok-1d5cd2b.txt` och `gr1-kedja-1d5cd2b.txt`): 36 blad
+  A och B, sex tester och metodträningen B1–B7 gröna (facit rätt, fel fel, sant/falskt, flerval, para ihop). Första
+  körningen gav Det hela är 100 % (Blad 1–3, testet) och B7 rött därför att proben skrev in tomt i rutan "▢ %" (facit i
+  `data-svar`, inte `data-visa`); sidan rättade rätt, och efter rättningen av proben är de gröna. Gamla adresser
+  (`?blad=1A`–`5B` utan `?moment=`, `?moment=byta`, med `?ar=8&retur=`), sidan utan parametrar, stödet med och utan
+  `?moment=` (också från åk 8:s Grundläggande och sjuans Bråk och decimalform), `?test=test1`, spärren (tom, 2, 3, 4, 5,
+  alla), direktlänken till ett låst Blad 3, momentsidan från åk 7 och flytten i webbläsaren rätt, inga JS-fel.
+  Skärmbilder i Hämtade filer (`grunder-k1-ak7.png`, `grunder-k1-det-hela-100-blad1A.png`).
+- [x] **Grindar** en i taget med minnesregeln, samordnat med kemi- och poddsessionen (`verktyg/grindlogg/gr1-*-1d5cd2b.txt`):
+  gröna versionsmärkningen, elevtext (0 nya, samma 51 borttagna), spec-fuzz-procent, momentsida (25 sidor, 0 brott),
+  niva-las-upp (18 blad, 6 test och B1–B7, Blad 3 upplåst), uppgift (593 sidor, 6087 uppgifter) och de andra fuzzarna.
+- [ ] **ekv-rattare-fuzz inte körd till slut:** avbruten två gånger av minnesregeln (1,38 GB ledigt efter 124 s och 1,47 GB
+  efter 104 s). Grinden mäter ekvationsrättaren, som Grunder inte rör; senast körd i dh1 (röd med samma 1 brott som
+  förut). Köras om när datorn har mer ledigt minne.
+- [ ] **Gamla adresser:** blad 1 → Tre former Blad 1 (4 av 7 uppgifter), blad 2 → Standardbråk Blad 1 (6 av 7), blad 3
+  → Enklaste form Blad 1 (3 av 4), blad 4 → Hundradelar Blad 1 (6 av 7), blad 5 → Från procent Blad 1 (3 av 5; 2 i Det
+  hela är 100 %). `?test=test1` (dagens "Procent och byta form, Test 1", fördelat på de sex testen) visar "Tre former,
+  Test 1". Rätt?
+- [ ] **Spärrens översättning:** gammal nyckel n ≥ 2, 3, 4, 5 öppnar Blad 3 i Tre former, Standardbråk, Enklaste form,
+  Hundradelar; n = 5 öppnar också Från procent och Det hela är 100 % (gamla blad 5 får aldrig en nyckel efter sig, som
+  Jämföra i Delen och Det hela). Rätt?
+- [ ] **Lövens namn på kartan:** `proc-tillprocent:rakna` heter fortfarande "Från bråk och decimalform till procentform"
+  och `proc-franprocent:rakna` "Från procentform till bråk och decimalform", medan momenten heter Tre former och Från
+  procent (pluggen, åttans repetition och Terminsprovet loggar dit). Ska löven heta som momenten? Och "Enklaste form"
+  står nu två gånger på kartan (Andelen och Grunder).
+- [ ] **Begreppen för de nya löven** (mina förslag, i `js/data/k4-taxonomi.js`): Standardbråk "Standardbråken (halvor,
+  fjärdedelar, femtedelar, tiondelar och tredjedelar) i decimalform och procentform."; Enklaste form "Förenkla bråket
+  till enklaste form, och skriv det sedan i decimalform och procentform."; Hundradelar "Förläng eller förkorta bråket
+  till hundradelar, och skriv det sedan i decimalform och procentform."; Det hela är 100 % "Det hela är 100 %: den del
+  som är kvar är 100 % minus den kända delen." Godkänns?
+- [ ] **Evidensen:** B2, B3, B4, B5 och B7 flyttas till de nya löven. Dagens blad 1–5 och testet loggade på
+  `proc-tillprocent` och `proc-franprocent` utan att posten visar bladet, så de ligger kvar där (Tre former och Från
+  procent). Rätt?
+
 ## Delen och Det hela i k1-formatet (order Joachim 2026-12-22)
 
 - [x] **Byggt:** `ak7/k4/delen` och `ak7/k4/det-hela` som Andelen: sex moment var, 1 %-steget, 10 %-steget, Procent som

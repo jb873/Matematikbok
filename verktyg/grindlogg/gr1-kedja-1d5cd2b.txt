@@ -1,0 +1,155 @@
+== GAMLA ADRESSER (?blad=<n><v> utan ?moment=, momentet "byta")
+blad 1A → uppgift.html?moment=gr-treformer&blad=1A · Tre former
+blad 1B → uppgift.html?moment=gr-treformer&blad=1B · Tre former
+blad 2A → uppgift.html?moment=gr-standardbrak&blad=1A · Standardbråk
+blad 2B → uppgift.html?moment=gr-standardbrak&blad=1B · Standardbråk
+blad 3A → uppgift.html?moment=gr-enklaste&blad=1A · Enklaste form
+blad 3B → uppgift.html?moment=gr-enklaste&blad=1B · Enklaste form
+blad 4A → uppgift.html?moment=gr-hundradelar&blad=1A · Hundradelar
+blad 4B → uppgift.html?moment=gr-hundradelar&blad=1B · Hundradelar
+blad 5A → uppgift.html?moment=gr-franprocent&blad=1A · Från procent
+blad 5B → uppgift.html?moment=gr-franprocent&blad=1B · Från procent
+?moment=byta&blad=3B → uppgift.html?moment=gr-enklaste&blad=1B · Enklaste form · tillbaka http://127.0.0.1:8000/ak7/k4/grunder/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 7 → ../../../ak7.html","Kapitel 4 → ../../../ak7-k4.html","Grunder → ../grunder/index.html"]
+?blad=4B&ar=8&retur=../../../ak8/k3/d1-grundlaggande/index.html → uppgift.html?moment=gr-hundradelar&blad=1B&retur=../../../ak8/k3/d1-grundlaggande/index.html&ar=8 · Hundradelar · tillbaka http://127.0.0.1:8000/ak8/k3/d1-grundlaggande/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 8 → ../../../ak8/index.html","Kapitel 3 → ../../../ak8/k3/index.html","Grunder → http://127.0.0.1:8000/ak7/k4/grunder/index.html?ar=8&retur=..%2F..%2F..%2Fak8%2Fk3%2Findex.html"]
+(utan parametrar) → uppgift.html?moment=gr-treformer&blad=1A · Tre former · tillbaka http://127.0.0.1:8000/ak7/k4/grunder/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 7 → ../../../ak7.html","Kapitel 4 → ../../../ak7-k4.html","Grunder → ../grunder/index.html"]
+?stod=byta-form → uppgift.html?stod=byta-form · Byta form · tillbaka http://127.0.0.1:8000/ak7/k4/grunder/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 7 → ../../../ak7.html","Kapitel 4 → ../../../ak7-k4.html","Grunder → ../grunder/index.html"]
+?stod=byta-form&retur=../../../ak8/k3/d1-grundlaggande/index.html → uppgift.html?stod=byta-form&retur=../../../ak8/k3/d1-grundlaggande/index.html · Byta form · tillbaka http://127.0.0.1:8000/ak8/k3/d1-grundlaggande/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 7 → ../../../ak7.html","Kapitel 4 → ../../../ak7-k4.html","Grunder → ../grunder/index.html"]
+?stod=byta-form&retur=../../../ak7/k1/d4-brak-decimal/index.html → uppgift.html?stod=byta-form&retur=../../../ak7/k1/d4-brak-decimal/index.html · Byta form · tillbaka http://127.0.0.1:8000/ak7/k1/d4-brak-decimal/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 7 → ../../../ak7.html","Kapitel 4 → ../../../ak7-k4.html","Grunder → ../grunder/index.html"]
+?stod=byta-form&moment=gr-hundraprocent → uppgift.html?stod=byta-form&moment=gr-hundraprocent · Byta form · tillbaka http://127.0.0.1:8000/ak7/k4/grunder/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 7 → ../../../ak7.html","Kapitel 4 → ../../../ak7-k4.html","Grunder → ../grunder/index.html"]
+?test=test1 → uppgift.html?test=test1 · Tre former, Test 1 · tillbaka http://127.0.0.1:8000/ak7/k4/grunder/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 7 → ../../../ak7.html","Kapitel 4 → ../../../ak7-k4.html","Grunder → ../grunder/index.html"]
+?test=hundraprocent1 → uppgift.html?test=hundraprocent1 · Det hela är 100 %, Test 1 · tillbaka http://127.0.0.1:8000/ak7/k4/grunder/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 7 → ../../../ak7.html","Kapitel 4 → ../../../ak7-k4.html","Grunder → ../grunder/index.html"]
+?moment=gr-hundraprocent&blad=1A → uppgift.html?moment=gr-hundraprocent&blad=1A · Det hela är 100 % · tillbaka http://127.0.0.1:8000/ak7/k4/grunder/index.html · smulor ["Matematikbok → ../../../index.html","Årskurs 7 → ../../../ak7.html","Kapitel 4 → ../../../ak7-k4.html","Grunder → ../grunder/index.html"]
+== DIREKTLÄNK TILL BLAD 3 UTAN NYCKLAR (spärren skickar till momentsidan)
+gr-standardbrak 3A → index.html · Grunder
+== SPÄRREN (momentsidan, gamla nycklar k4d1_naddNiva<n>_byta)
+tom  ["Tre former: Blad 3 låst","Standardbråk: Blad 3 låst","Enklaste form: Blad 3 låst","Hundradelar: Blad 3 låst","Från procent: Blad 3 låst","Det hela är 100 %: Blad 3 låst"] · []
+g2   ["Tre former: Blad 3 öppet","Standardbråk: Blad 3 låst","Enklaste form: Blad 3 låst","Hundradelar: Blad 3 låst","Från procent: Blad 3 låst","Det hela är 100 %: Blad 3 låst"] · ["k4d1_naddNiva2_byta","k4d1_naddNiva3_gr-treformer"]
+g3   ["Tre former: Blad 3 öppet","Standardbråk: Blad 3 öppet","Enklaste form: Blad 3 låst","Hundradelar: Blad 3 låst","Från procent: Blad 3 låst","Det hela är 100 %: Blad 3 låst"] · ["k4d1_naddNiva3_byta","k4d1_naddNiva3_gr-standardbrak","k4d1_naddNiva3_gr-treformer"]
+g4   ["Tre former: Blad 3 öppet","Standardbråk: Blad 3 öppet","Enklaste form: Blad 3 öppet","Hundradelar: Blad 3 låst","Från procent: Blad 3 låst","Det hela är 100 %: Blad 3 låst"] · ["k4d1_naddNiva3_gr-enklaste","k4d1_naddNiva3_gr-standardbrak","k4d1_naddNiva3_gr-treformer","k4d1_naddNiva4_byta"]
+g5   ["Tre former: Blad 3 öppet","Standardbråk: Blad 3 öppet","Enklaste form: Blad 3 öppet","Hundradelar: Blad 3 öppet","Från procent: Blad 3 öppet","Det hela är 100 %: Blad 3 öppet"] · ["k4d1_naddNiva3_gr-enklaste","k4d1_naddNiva3_gr-franprocent","k4d1_naddNiva3_gr-hundradelar","k4d1_naddNiva3_gr-hundraprocent","k4d1_naddNiva3_gr-standardbrak","k4d1_naddNiva3_gr-treformer","k4d1_naddNiva5_byta"]
+alla ["Tre former: Blad 3 öppet","Standardbråk: Blad 3 öppet","Enklaste form: Blad 3 öppet","Hundradelar: Blad 3 öppet","Från procent: Blad 3 öppet","Det hela är 100 %: Blad 3 öppet"] · ["k4d1_naddNiva2_byta","k4d1_naddNiva3_byta","k4d1_naddNiva3_gr-enklaste","k4d1_naddNiva3_gr-franprocent","k4d1_naddNiva3_gr-hundradelar","k4d1_naddNiva3_gr-hundraprocent","k4d1_naddNiva3_gr-standardbrak","k4d1_naddNiva3_gr-treformer","k4d1_naddNiva4_byta","k4d1_naddNiva5_byta"]
+== MOMENTSIDAN ÅK 7
+{
+ "url": "/ak7/k4/grunder/index.html",
+ "fel": [],
+ "smulor": [
+  "Matematikbok → ../../../index.html",
+  "Årskurs 7 → ../../../ak7.html",
+  "Kapitel 4 → ../../../ak7-k4.html"
+ ],
+ "brand": "Åk 7",
+ "tillbaka": "http://127.0.0.1:8000/ak7-k4.html",
+ "rader": [
+  "[7] 7Tre former",
+  "[7] 7Standardbråk",
+  "[7] 7Enklaste form",
+  "[7] 7Hundradelar",
+  "[7] 7Från procent",
+  "[7] 7Det hela är 100 %",
+  "[] Dagens träningKommer senare",
+  "[] Test"
+ ],
+ "moment": [
+  {
+   "rad": "7Tre former",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=gr-treformer&ar=7&retur=../grunder/index.html?moment=gr-treformer&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=gr-treformer&blad=1A&ar=7&retur=../grunder/index.html?moment=gr-treformer&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=gr-treformer&blad=2A&ar=7&retur=../grunder/index.html?moment=gr-treformer&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸Metodträning"
+   ]
+  },
+  {
+   "rad": "7Standardbråk",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=gr-standardbrak&ar=7&retur=../grunder/index.html?moment=gr-standardbrak&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=gr-standardbrak&blad=1A&ar=7&retur=../grunder/index.html?moment=gr-standardbrak&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=gr-standardbrak&blad=2A&ar=7&retur=../grunder/index.html?moment=gr-standardbrak&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸Metodträning"
+   ]
+  },
+  {
+   "rad": "7Enklaste form",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=gr-enklaste&ar=7&retur=../grunder/index.html?moment=gr-enklaste&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=gr-enklaste&blad=1A&ar=7&retur=../grunder/index.html?moment=gr-enklaste&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=gr-enklaste&blad=2A&ar=7&retur=../grunder/index.html?moment=gr-enklaste&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸Metodträning"
+   ]
+  },
+  {
+   "rad": "7Hundradelar",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=gr-hundradelar&ar=7&retur=../grunder/index.html?moment=gr-hundradelar&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=gr-hundradelar&blad=1A&ar=7&retur=../grunder/index.html?moment=gr-hundradelar&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=gr-hundradelar&blad=2A&ar=7&retur=../grunder/index.html?moment=gr-hundradelar&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸Metodträning"
+   ]
+  },
+  {
+   "rad": "7Från procent",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=gr-franprocent&ar=7&retur=../grunder/index.html?moment=gr-franprocent&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=gr-franprocent&blad=1A&ar=7&retur=../grunder/index.html?moment=gr-franprocent&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=gr-franprocent&blad=2A&ar=7&retur=../grunder/index.html?moment=gr-franprocent&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸Metodträning"
+   ]
+  },
+  {
+   "rad": "7Det hela är 100 %",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=gr-hundraprocent&ar=7&retur=../grunder/index.html?moment=gr-hundraprocent&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=gr-hundraprocent&blad=1A&ar=7&retur=../grunder/index.html?moment=gr-hundraprocent&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=gr-hundraprocent&blad=2A&ar=7&retur=../grunder/index.html?moment=gr-hundraprocent&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸Metodträning"
+   ]
+  },
+  {
+   "rad": "Dagens träningKommer senare",
+   "blad": [
+    "Stöd:Byta form → ../d1-procent/uppgift.html?stod=byta-form&moment=gr-hundraprocent&ar=7&retur=../grunder/index.html?moment=gr-hundraprocent&ar=7",
+    "Blad 1Metod (A och B) → ../d1-procent/uppgift.html?moment=gr-hundraprocent&blad=1A&ar=7&retur=../grunder/index.html?moment=gr-hundraprocent&ar=7",
+    "Blad 2Lästal → ../d1-procent/uppgift.html?moment=gr-hundraprocent&blad=2A&ar=7&retur=../grunder/index.html?moment=gr-hundraprocent&ar=7",
+    "Blad 3Svårare 🔒 (låst)"
+   ],
+   "sektioner": [
+    "▾Uppgifter",
+    "▸FöreläsningarKommer senare",
+    "▸Metodträning"
+   ]
+  }
+ ],
+ "tester": []
+}
+== FLYTTEN (webbläsaren)
+{"m":{"proc-tillprocent:rakna":[{"ts":1,"resultat":"ratt","lov":"nf-k4d1-B1"},{"ts":6,"resultat":"ratt","niva":2}],"proc-franprocent:rakna":[{"ts":7,"resultat":"ratt","lov":"nf-k4d1-B6"}],"proc-standardbrak:rakna":[{"ts":2,"resultat":"ratt","lov":"nf-k4d1-B2"}],"proc-formenklast:rakna":[{"ts":3,"resultat":"ratt","lov":"nf-k4d1-B3"}],"proc-hundradelar:rakna":[{"ts":4,"resultat":"ratt","lov":"nf-k4d1-B4"},{"ts":5,"resultat":"ratt","lov":"nf-k4d1-B5"}],"proc-hundraprocent:rakna":[{"ts":8,"resultat":"ratt","lov":"nf-k4d1-B7"}]},"l":{"proc-tillprocent:rakna":true,"proc-franprocent:rakna":true,"proc-standardbrak:rakna":true,"proc-formenklast:rakna":true,"proc-hundradelar:rakna":true,"proc-hundraprocent:rakna":true},"fel":[]}

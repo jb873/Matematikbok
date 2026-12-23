@@ -396,6 +396,26 @@ tillägg. Evidensen: drillens poster följer sitt löv-id (D1, D2, D3, D6, D7 oc
 löv); D4, D5, H5, bladen, testen och miniräknarbladen ligger kvar. Åttans moment 3 (ak8/k3/d3-miniraknare) har tre rader,
 Andelen, Delen och Det hela, som länkar till momentet med miniräknare på sjuans sida (?moment=…-miniraknare&ar=8&retur=).
 
+GRUNDER I K1-FORMATET (Joachim 2026-12-22): sjuans avsnitt Grunder (ak7/k4/grunder) är byggt som Andelen: sex moment,
+alla kärna i åk 7: Tre former (proc-tillprocent), Standardbråk (proc-standardbrak), Enklaste form (proc-formenklast),
+Hundradelar (proc-hundradelar), Från procent (proc-franprocent) och Det hela är 100 % (proc-hundraprocent), alla :rakna.
+I varje moment Stöd: Byta form (aldrig låst), Blad 1–3 (A och B), spärren per moment (k4d1_naddNiva<n>_gr-<moment>),
+"<Momentet>, Test 1" och metodträningens gren Procent och byta form: B1; B2; B3; B4 och B5; B6; B7, varje bank på sitt
+moments löv. Figurerna (stapel, kvadrat, kvadrat med 100 rutor, cirkel i fjärdedelar, tallinjen) ritas med SvgAndel och
+SvgTallinje som förut; ingen ny figurtyp. Dagens blad 1 nr 5 är sant eller falskt för varje tal. Innehållet:
+doc/innehall/ak7-procent-grunder-k1.md. Momentfilen: js/motor/blad/blad-k4-grunder-moment.js (BLAD_K4_GR).
+blad-k4-d1-procent.js bär bara radtyperna (TYPER), som testen, metodträningen, Problemlösningen, Plugga till prov, åttans
+repetition och de andra momentfilerna läser. Moment-id på den gemensamma uppgiftssidan: gr-treformer, gr-standardbrak,
+gr-enklaste, gr-hundradelar, gr-franprocent, gr-hundraprocent (sidan utan ?moment= visar Tre former); testen treformer1,
+standardbrak1, formenklast1, hundradelar1, franprocent1, hundraprocent1. Det gamla momentet "byta" finns inte: en gammal
+adress ?blad=<n><v> (utan ?moment= eller med ?moment=byta) leder till bladet där de flesta av det gamla bladets uppgifter
+står (blad 1 → Tre former Blad 1, 2 → Standardbråk Blad 1, 3 → Enklaste form Blad 1, 4 → Hundradelar Blad 1, 5 → Från
+procent Blad 1), med varianten, ?ar= och ?retur=; ?test=test1 visar Tre former, Test 1; ?stod=byta-form utan ?moment= som
+förut. Spärrens gamla nycklar (k4d1_naddNiva<n>_byta) översätts generöst, bara tillägg (n ≥ 2, 3, 4, 5 öppnar Blad 3 i
+Tre former, Standardbråk, Enklaste form, Hundradelar; n = 5 också i Från procent och Det hela är 100 %). Evidensen:
+drillens poster B2, B3, B4, B5 och B7 flyttas till sina moments löv (js/mastery-k4.js, flyttaGrunder); B1, B6, dagens
+blad 1–5 och testet ligger kvar på proc-tillprocent och proc-franprocent.
+
 UPPGIFTER (blad)
 - Blad = nivå + ev. variant: "Blad 1A", "Blad 1B", "Blad 2" — utan mellanslag;
   bokstav BARA vid flera varianter (speglar K-A).

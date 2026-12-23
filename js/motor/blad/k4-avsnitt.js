@@ -18,6 +18,9 @@
    AVSNITT 6 PROCENTENHETER (order Joachim 2026-12-18, "Procent moment 5 Procentenheter och jämförelser"): som avsnitt 5 —
    F i åk 7, kärna i åk 8 (åttans moment 5 länkar hit). Sedan 2026-12-21 i k1-formatet: tre moment, sidan ritar dem
    själv (blad-k4-procentenheter-moment.js); här står bara avsnittets id för Tillbaka och brödsmulan, ingen data.
+   AVSNITT 1 GRUNDER sedan 2026-12-22 i k1-formatet (order Joachim, "Bygg om Grunder i k1-formatet"): sex moment, sidan
+   ritar dem själv (blad-k4-grunder-moment.js); momentet "byta" finns inte längre (gamla adresser leder vidare på
+   uppgiftssidan). Här står bara avsnittets id, ingen data; montera() används inte längre av någon sida.
    AVSNITT 2 ANDELEN sedan 2026-12-22 i k1-formatet (order Joachim, "Bygg om Andelen i k1-formatet"): sex moment, sidan
    ritar dem själv (blad-k4-andelen-moment.js); moment 6 Andelen med miniräknare (F i åk 7, kärna i åk 8) ersätter
    F-momentet andelen_mr, som åttans moment 3 länkar till. Här står bara avsnittets id, ingen data.
@@ -33,8 +36,12 @@
 var UPPGIFT = '../d1-procent/uppgift.html';
 // ELEVTEXT som fält (elevtext-låset ser fältnamnen).
 var AVSNITT = {
-  grunder:   { titel: { titel: 'Grunder' }.titel, mappnamn: 'grunder', moment: 'byta', momentTitel: { titel: 'Procent och byta form' }.titel,
-               data: 'BLAD_K4_D1_PROCENT', gren: 'nf-k4d1-byta', test: 'test1' },
+  grunder:   { titel: { titel: 'Grunder' }.titel, mappnamn: 'grunder', moment: 'byta', momentTitel: { titel: 'Grunder' }.titel,
+               gren: 'nf-k4d1-byta', test: 'test1',
+               // K1-FORMATET (Joachim 2026-12-22): sidan ritar sina sex moment själv (ak7/k4/grunder/index.html,
+               // blad-k4-grunder-moment.js); här står momentens och testens id för uppgiftssidans Tillbaka.
+               momenten: ['gr-treformer', 'gr-standardbrak', 'gr-enklaste', 'gr-hundradelar', 'gr-franprocent', 'gr-hundraprocent'],
+               tester: ['treformer1', 'standardbrak1', 'formenklast1', 'hundradelar1', 'franprocent1', 'hundraprocent1'] },
   andelen:   { titel: { titel: 'Andelen' }.titel, mappnamn: 'andelen', moment: 'andelen', momentTitel: { titel: 'Andelen' }.titel,
                gren: 'nf-k4d1-andelen', test: 'andelen1',
                // K1-FORMATET (Joachim 2026-12-22): sidan ritar sina sex moment själv (ak7/k4/andelen/index.html,

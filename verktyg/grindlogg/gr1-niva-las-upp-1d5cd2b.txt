@@ -1,0 +1,33 @@
+sidor 527, upptäcktsfel 2 (ak7/terminsprov/index.html, ak8/terminsprov/index.html)
+  ak7/k4/d1-procent/uppgift.html?moment=gr-enklaste&blad=1A
+  ak7/k4/d1-procent/uppgift.html?moment=gr-enklaste&blad=2A
+  ak7/k4/d1-procent/uppgift.html?moment=gr-enklaste&blad=3A
+  ak7/k4/d1-procent/uppgift.html?moment=gr-franprocent&blad=1A
+  ak7/k4/d1-procent/uppgift.html?moment=gr-franprocent&blad=2A
+  ak7/k4/d1-procent/uppgift.html?moment=gr-franprocent&blad=3A
+  ak7/k4/d1-procent/uppgift.html?moment=gr-hundradelar&blad=1A
+  ak7/k4/d1-procent/uppgift.html?moment=gr-hundradelar&blad=2A
+  ak7/k4/d1-procent/uppgift.html?moment=gr-hundradelar&blad=3A
+  ak7/k4/d1-procent/uppgift.html?moment=gr-hundraprocent&blad=1A
+  ak7/k4/d1-procent/uppgift.html?moment=gr-hundraprocent&blad=2A
+  ak7/k4/d1-procent/uppgift.html?moment=gr-hundraprocent&blad=3A
+  ak7/k4/d1-procent/uppgift.html?moment=gr-standardbrak&blad=1A
+  ak7/k4/d1-procent/uppgift.html?moment=gr-standardbrak&blad=2A
+  ak7/k4/d1-procent/uppgift.html?moment=gr-standardbrak&blad=3A
+  ak7/k4/d1-procent/uppgift.html?moment=gr-treformer&blad=1A
+  ak7/k4/d1-procent/uppgift.html?moment=gr-treformer&blad=2A
+  ak7/k4/d1-procent/uppgift.html?moment=gr-treformer&blad=3A
+  ak7/k4/d1-procent/uppgift.html?stod=byta-form&moment=gr-enklaste
+  ak7/k4/d1-procent/uppgift.html?stod=byta-form&moment=gr-franprocent
+  ak7/k4/d1-procent/uppgift.html?stod=byta-form&moment=gr-hundradelar
+  ak7/k4/d1-procent/uppgift.html?stod=byta-form&moment=gr-hundraprocent
+  ak7/k4/d1-procent/uppgift.html?stod=byta-form&moment=gr-standardbrak
+  ak7/k4/d1-procent/uppgift.html?stod=byta-form&moment=gr-treformer
+  ak7/k4/d1-procent/uppgift.html?test=formenklast1
+  ak7/k4/d1-procent/uppgift.html?test=franprocent1
+  ak7/k4/d1-procent/uppgift.html?test=hundradelar1
+  ak7/k4/d1-procent/uppgift.html?test=hundraprocent1
+  ak7/k4/d1-procent/uppgift.html?test=standardbrak1
+  ak7/k4/d1-procent/uppgift.html?test=treformer1
+banker k4d1: ?bank=k4d1:B1 ?bank=k4d1:B2 ?bank=k4d1:B3 ?bank=k4d1:B4 ?bank=k4d1:B5 ?bank=k4d1:B6 ?bank=k4d1:B7
+✓ NIVA-LAS-UPP GRÖN: 18 blad, 6 test och B1–B7 upptäckta, Blad 3 upplåst
