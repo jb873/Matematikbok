@@ -646,6 +646,55 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   **Godkänt 2026-12-13 (Joachim i nattens order: "jag godkänner allt"):** `elevtext-grind.js --uppdatera`, granskningslistan
   omskriven.
 
+## Bråk d1 och d2 i k1-formatet (order Joachim 2026-12-23)
+
+- [x] **Byggt:** `ak7/k2/d1-andel-antal` med fem moment, ett per löv, alla kärna i åk 7: Andel av en figur (`andel-figur:rakna`),
+  Bråk på tallinjen (`andel-tallinje:begrepp`), Andel av ett antal (`andel-antal:rakna`), Hela tal i bråkform
+  (`andel-hela:resonera`) och Andel kontra antal (`andel-kontra:resonera`). `ak7/k2/d2-byta-form` med tre moment: Blandad
+  form och bråkform (`brak-blandad:rakna`), Decimaltal och blandad form (`brak-blandad:dec-blandad`, ingen metodträning)
+  och Tid i bråkform (`brak-tid:rakna`), först i varje moment "Stöd: Bråkform och decimalform" (länk till k1 d4, aldrig
+  låst). I varje moment Blad 1–3 (A och B), spärren per moment, "<Moment>, Test 1" och metodträningen (dagens drill i
+  k2-ramen). Innehållet: `doc/innehall/k2-d1-andel-och-antal-k1.md` och `k2-d2-byta-form-k1.md`. Momentfilerna
+  `js/motor/blad/blad-k2-d1-moment.js` (BLAD_K2_AA) och `blad-k2-d2-moment.js` (BLAD_K2_BF). Bladkärnan fick rutnätet
+  och "tre olika sätt" (avvikelse 11) och luckan som nämnare ("3 = 12/▢"). `blad-k2-d1.js` borttagen (ingen annan sida
+  läste den), `blad-k2-d2.js` (1388 → 1123 rader) bär bara Räkna med former. `spec-fuzz-k2-moment` (ny grind) prövar alla
+  blad och test mot filernas facit och text, lövet, store, spärren och de gamla adresserna. KONVENTIONER (BRÅK D1 OCH D2
+  I K1-FORMATET).
+- [x] **Röktest** (1366×768, en sida i taget): 30 blad och 5 test i d1, 18 blad och 3 test i d2 gröna (627 rutor, 8 rutnät,
+  4 "tre olika sätt", 45 val: facit rätt, fel fel; inget spill, inga JS-fel). Momentsidorna, Stöd-länken till k1 d4,
+  Räkna med former, de sju drillarna i k2-ramen, gamla adresser (med `?ar=` och `?retur=`) och spärren (tom, nådd, gamla
+  nycklar, direktlänk till låst Blad 3) rätt. Rättat under röktestet: en gammal adress till ett låst blad (d2
+  `?visa=uppgift:1` → Decimaltal och blandad form Blad 3) skickade eleven ut till retur-sidan; nu öppnas momentsidan, och
+  `?ar=` följer med. På Bråk på tallinjen stod "B = ▢" till vänster om "a)"; kärnan fick indraget (`rad.indrag`, bara
+  tillägg). Skärmbilder i Hämtade filer (`brak-d1-k1-ak7.png`, `brak-d2-k1-ak7.png`, `brak-d1-tallinje-blad1A.png`).
+- [x] **Grindar** en i taget med minnesregeln, samordnat med kemi- och poddsessionen (`verktyg/grindlogg/k2a-*-0938a9f.txt`,
+  omkörda `k2b-*`): gröna versionsmärkningen, elevtext (0 nya, samma 51 borttagna), spec-fuzz-k2-moment (ny), spec-fuzz-k2-blad,
+  momentsida (27 sidor, 0 brott; första körningen fällde Räkna med former utan Metodträning-rubrik, rättat: Föreläsningar och
+  Metodträning "Kommer senare"), niva-las-upp (24 blad och 8 test upptäckta, Blad 3 upplåst; samma två upptäcktsfel i
+  terminsprovssidorna som förut), uppgift (593 sidor, 6050 uppgifter), mellanled-grind och de andra fuzzarna; röd bara
+  ekv-rattare-fuzz med samma 1 brott som förut.
+- [ ] **mellanled-grind `--sabba-genvag`** (inte i grindlistan) sabbar genvägen i rättningen av fliken Bråk ↔ decimal, som inte
+  finns längre: körd med benet blev grinden grön (`k2b-mellanled-grind-sabba-genvag-0938a9f.txt`, 51 grupper i andra kapitel,
+  ingen i d2), så benet mäter inget. Ta bort benet eller peka om det?
+- [ ] **Gamla adresser:** d1 `?visa=uppgift:1` → Andel av en figur Blad 1A (9 av dagens 17 deluppgifter). d2
+  `?visa=uppgift:1` (Bråk ↔ decimal) → Decimaltal och blandad form Blad 3A, där de sju flyttade talen står; resten av
+  bladet finns redan i k1 d4. Ska den i stället gå till k1 d4 Bråkform och decimalform? `?visa=uppgift:2` → Blandad form
+  och bråkform Blad 1A, `?visa=uppgift:3` → Räkna med former (egen sida, `rakna-former.html`).
+- [ ] **Spärren:** d1 hade inga nivåer (inget att översätta). d2: `brak2_naddNiva2_blandad` öppnar Blandad form och
+  bråkform Blad 3, `brak2_naddNiva2_btform` Decimaltal och blandad form Blad 3 (bara tillägg). Rätt?
+- [ ] **Evidensen:** ingen flyttad. Dagens d1-blad och d2:s flikar Bråk ↔ decimal och Blandad form loggade inte; bara
+  Räkna med former loggar (på `brak-add`/`brak-sub`), och den ligger kvar. Drillarna loggar som förut.
+- [ ] **Räkna med former** står som fjärde rad i d2:s momentlista (bara Uppgifter, en länk till `rakna-former.html`, dagens
+  blad oförändrat) tills d5 migreras. Rätt så?
+- [ ] **Decimaltal och blandad form** (`brak-blandad:dec-blandad`) har bara åk 8 i taxonomin; märket visar kärna i åk 7 som
+  ordern säger (efter årskurs och roll). Ska lövet få åk 7 i `js/data/k2-taxonomi.js`?
+- [ ] **Metodträningen** öppnar dagens drill i k2-ramen i hela fönstret med Tillbaka hit (generatordrill, undantaget B1 i
+  KONVENTIONER utvidgat till kapitel 2). Rätt?
+- [ ] **Blandad form utan enhet:** rutan för blandad form har ingen enhet efter sig, så fyra lästal (Decimaltal och blandad
+  form Blad 2 nr 2–3, km och kg; Tid i bråkform Blad 3 nr 3, timmar; A och B) har enheten bara i frågan. Ska kärnan få en
+  enhet efter blandad form?
+- [ ] **Blad 3B i Andel av en figur** saknar L-figuren (innehållsfilens avvikelse 2), så 3A och 3B har olika antal uppgifter.
+
 ## Grunder i k1-formatet (order Joachim 2026-12-22)
 
 - [x] **Byggt:** `ak7/k4/grunder` som Andelen: sex moment, alla kärna i åk 7: Tre former (`proc-tillprocent:rakna`),

@@ -28,7 +28,7 @@ window.K2_TAXONOMI = {
     /* ─────────────── Del 1 · Andel och antal (öppen; BILDBASERAT) ───────────────
        Nästan helt visuellt: figurerna (delad figur, tallinje, rutnät, antalsfigur,
        rutnäts-area) genereras som SVG i bokens palett — inga PNG ur läromedlet i
-       repot. Öva-bladet (blad-k2-d1.js) är Joachims uppgifter, exakt. Kärnan är
+       repot. Öva-bladets uppgifter (Joachims, exakt) står sedan 2026-12-23 i momenten (blad-k2-d1-moment.js, k1-formatet). Kärnan är
        "andel kontra antal" (vem har flest blå vs störst andel blå). Färdighetstränings-
        drillar byggs när figurgeneratorerna är klara (delad figur = pilot). */
     {

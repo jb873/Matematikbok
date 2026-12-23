@@ -1,0 +1,34 @@
+sidor 561, upptäcktsfel 2 (ak7/terminsprov/index.html: inga länkar till uppgiftssidan hittades, ak8/terminsprov/index.html: inga länkar till uppgiftssidan hittades)
+  ak7/k2/d1-andel-antal/uppgift.html?moment=aa-antal&blad=1A
+  ak7/k2/d1-andel-antal/uppgift.html?moment=aa-antal&blad=2A
+  ak7/k2/d1-andel-antal/uppgift.html?moment=aa-antal&blad=3A
+  ak7/k2/d1-andel-antal/uppgift.html?moment=aa-figur&blad=1A
+  ak7/k2/d1-andel-antal/uppgift.html?moment=aa-figur&blad=2A
+  ak7/k2/d1-andel-antal/uppgift.html?moment=aa-figur&blad=3A
+  ak7/k2/d1-andel-antal/uppgift.html?moment=aa-hela&blad=1A
+  ak7/k2/d1-andel-antal/uppgift.html?moment=aa-hela&blad=2A
+  ak7/k2/d1-andel-antal/uppgift.html?moment=aa-hela&blad=3A
+  ak7/k2/d1-andel-antal/uppgift.html?moment=aa-kontra&blad=1A
+  ak7/k2/d1-andel-antal/uppgift.html?moment=aa-kontra&blad=2A
+  ak7/k2/d1-andel-antal/uppgift.html?moment=aa-kontra&blad=3A
+  ak7/k2/d1-andel-antal/uppgift.html?moment=aa-tallinje&blad=1A
+  ak7/k2/d1-andel-antal/uppgift.html?moment=aa-tallinje&blad=2A
+  ak7/k2/d1-andel-antal/uppgift.html?moment=aa-tallinje&blad=3A
+  ak7/k2/d1-andel-antal/uppgift.html?test=antal1
+  ak7/k2/d1-andel-antal/uppgift.html?test=figur1
+  ak7/k2/d1-andel-antal/uppgift.html?test=hela1
+  ak7/k2/d1-andel-antal/uppgift.html?test=kontra1
+  ak7/k2/d1-andel-antal/uppgift.html?test=tallinje1
+  ak7/k2/d2-byta-form/uppgift.html?moment=bf-blandad&blad=1A
+  ak7/k2/d2-byta-form/uppgift.html?moment=bf-blandad&blad=2A
+  ak7/k2/d2-byta-form/uppgift.html?moment=bf-blandad&blad=3A
+  ak7/k2/d2-byta-form/uppgift.html?moment=bf-decimal&blad=1A
+  ak7/k2/d2-byta-form/uppgift.html?moment=bf-decimal&blad=2A
+  ak7/k2/d2-byta-form/uppgift.html?moment=bf-decimal&blad=3A
+  ak7/k2/d2-byta-form/uppgift.html?moment=bf-tid&blad=1A
+  ak7/k2/d2-byta-form/uppgift.html?moment=bf-tid&blad=2A
+  ak7/k2/d2-byta-form/uppgift.html?moment=bf-tid&blad=3A
+  ak7/k2/d2-byta-form/uppgift.html?test=blandad1
+  ak7/k2/d2-byta-form/uppgift.html?test=decblandad1
+  ak7/k2/d2-byta-form/uppgift.html?test=tid1
+✓ NIVA-LAS-UPP GRÖN: 24 blad och 8 test i Bråk d1 och d2 upptäckta, Blad 3 upplåst

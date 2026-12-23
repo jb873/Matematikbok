@@ -63,13 +63,18 @@ const UTAN_METOD = [
   { sida: 'ak8/terminsprov/index.html', bevis: 'utanTraning: true', skal: 'Terminsprovet har bara fälten med böckerna' },
 ];
 
-/* TILLFÄLLIGT UNDANTAG B1 (KONVENTIONER METODTRÄNING, Joachim 2026-12-06): på kapitel 1:s momentsidor öppnar ett löv
+/* TILLFÄLLIGT UNDANTAG B1 (KONVENTIONER METODTRÄNING, Joachim 2026-12-06): på kapitel 1:s (och 2026-12-23 kapitel 2:s
+   d1 och d2) momentsidor öppnar ett löv
    utan bank dagens generatordrill i ramen (ak7-k1-ram.html?ko=…&formaga=…) tills banken finns. Beviset står i sidan
    (den laddar delkapitlets momentfil); ett sådant löv godtas bara på de listade sidorna och bara som ?ko=&formaga= till
    ramen (aldrig ?view=, provbyggaren eller färdiga test). Ett löv med bank mäts som förut. */
 const GENERATORDRILL = [
   { sida: 'ak7/k1/d1-positionssystem/index.html', bevis: 'blad-k1-d1-moment.js', ram: 'ak7-k1-ram.html' },
   { sida: 'ak7/k1/d2-fyraraknesatt/index.html', bevis: 'blad-k1-d2-metod.js', ram: 'ak7-k1-ram.html' },
+  // Bråk d1 och d2 i k1-formatet (Joachim 2026-12-23): innehållsfilernas metodträning är d1:s och d2:s drillar i
+  // färdighetsträningen (generatorer utan fasta uppgifter, oförändrade), en per löv, i k2-ramen.
+  { sida: 'ak7/k2/d1-andel-antal/index.html', bevis: 'blad-k2-d1-moment.js', ram: 'ak7-k2-ram.html' },
+  { sida: 'ak7/k2/d2-byta-form/index.html', bevis: 'blad-k2-d2-moment.js', ram: 'ak7-k2-ram.html' },
 ];
 function arGeneratordrill(sida, href){
   const g = GENERATORDRILL.filter(x => x.sida === sida)[0]; if(!g) return false;

@@ -1,0 +1,58 @@
+✓ aa-figur 1A        rutor 16/16 rätt, fel 16/16 · val 0/0, fel val 0/0 · rutnät 4/4, fel 4 · spill 0
+✓ aa-figur 1B        rutor 16/16 rätt, fel 16/16 · val 0/0, fel val 0/0 · rutnät 4/4, fel 4 · spill 0
+✓ aa-figur 2A        rutor 8/8 rätt, fel 8/8 · val 0/0, fel val 0/0 · spill 0
+✓ aa-figur 2B        rutor 8/8 rätt, fel 8/8 · val 0/0, fel val 0/0 · spill 0
+✓ aa-figur 3A        rutor 16/16 rätt, fel 16/16 · val 0/0, fel val 0/0 · spill 0
+✓ aa-figur 3B        rutor 10/10 rätt, fel 10/10 · val 0/0, fel val 0/0 · spill 0
+✓ aa-tallinje 1A     rutor 27/27 rätt, fel 27/27 · val 0/0, fel val 0/0 · spill 0
+✓ aa-tallinje 1B     rutor 27/27 rätt, fel 27/27 · val 0/0, fel val 0/0 · spill 0
+✓ aa-tallinje 2A     rutor 8/8 rätt, fel 8/8 · val 0/0, fel val 0/0 · spill 0
+✓ aa-tallinje 2B     rutor 8/8 rätt, fel 8/8 · val 0/0, fel val 0/0 · spill 0
+✓ aa-tallinje 3A     rutor 27/27 rätt, fel 27/27 · val 0/0, fel val 0/0 · spill 0
+✓ aa-tallinje 3B     rutor 27/27 rätt, fel 27/27 · val 0/0, fel val 0/0 · spill 0
+✓ aa-antal 1A        rutor 16/16 rätt, fel 16/16 · val 0/0, fel val 0/0 · spill 0
+✓ aa-antal 1B        rutor 16/16 rätt, fel 16/16 · val 0/0, fel val 0/0 · spill 0
+✓ aa-antal 2A        rutor 8/8 rätt, fel 8/8 · val 0/0, fel val 0/0 · spill 0
+✓ aa-antal 2B        rutor 8/8 rätt, fel 8/8 · val 0/0, fel val 0/0 · spill 0
+✓ aa-antal 3A        rutor 6/6 rätt, fel 6/6 · val 0/0, fel val 0/0 · spill 0
+✓ aa-antal 3B        rutor 6/6 rätt, fel 6/6 · val 0/0, fel val 0/0 · spill 0
+✓ aa-hela 1A         rutor 9/9 rätt, fel 9/9 · val 0/0, fel val 0/0 · tre sätt 1/1, fel 1 · spill 0
+✓ aa-hela 1B         rutor 9/9 rätt, fel 9/9 · val 0/0, fel val 0/0 · tre sätt 1/1, fel 1 · spill 0
+✓ aa-hela 2A         rutor 4/4 rätt, fel 4/4 · val 0/0, fel val 0/0 · spill 0
+✓ aa-hela 2B         rutor 4/4 rätt, fel 4/4 · val 0/0, fel val 0/0 · spill 0
+✓ aa-hela 3A         rutor 3/3 rätt, fel 3/3 · val 0/0, fel val 0/0 · tre sätt 1/1, fel 1 · spill 0
+✓ aa-hela 3B         rutor 3/3 rätt, fel 3/3 · val 0/0, fel val 0/0 · tre sätt 1/1, fel 1 · spill 0
+✓ aa-kontra 1A       rutor 0/0 rätt, fel 0/0 · val 4/4, fel val 4/4 · spill 0
+✓ aa-kontra 1B       rutor 0/0 rätt, fel 0/0 · val 4/4, fel val 4/4 · spill 0
+✓ aa-kontra 2A       rutor 0/0 rätt, fel 0/0 · val 4/4, fel val 4/4 · spill 0
+✓ aa-kontra 2B       rutor 0/0 rätt, fel 0/0 · val 4/4, fel val 4/4 · spill 0
+✓ aa-kontra 3A       rutor 0/0 rätt, fel 0/0 · val 8/8, fel val 8/8 · spill 0
+✓ aa-kontra 3B       rutor 0/0 rätt, fel 0/0 · val 8/8, fel val 8/8 · spill 0
+✓ test figur1        rutor 8/8 rätt, fel 8/8 · val 0/0, fel val 0/0 · spill 0
+✓ test tallinje1     rutor 13/13 rätt, fel 13/13 · val 0/0, fel val 0/0 · spill 0
+✓ test antal1        rutor 6/6 rätt, fel 6/6 · val 0/0, fel val 0/0 · spill 0
+✓ test hela1         rutor 4/4 rätt, fel 4/4 · val 0/0, fel val 0/0 · spill 0
+✓ test kontra1       rutor 0/0 rätt, fel 0/0 · val 5/5, fel val 5/5 · spill 0
+✓ bf-blandad 1A      rutor 20/20 rätt, fel 20/20 · val 2/2, fel val 2/2 · spill 0
+✓ bf-blandad 1B      rutor 20/20 rätt, fel 20/20 · val 2/2, fel val 2/2 · spill 0
+✓ bf-blandad 2A      rutor 10/10 rätt, fel 10/10 · val 0/0, fel val 0/0 · spill 0
+✓ bf-blandad 2B      rutor 10/10 rätt, fel 10/10 · val 0/0, fel val 0/0 · spill 0
+✓ bf-blandad 3A      rutor 32/32 rätt, fel 32/32 · val 0/0, fel val 0/0 · spill 0
+✓ bf-blandad 3B      rutor 32/32 rätt, fel 32/32 · val 0/0, fel val 0/0 · spill 0
+✓ bf-decimal 1A      rutor 24/24 rätt, fel 24/24 · val 2/2, fel val 2/2 · spill 0
+✓ bf-decimal 1B      rutor 24/24 rätt, fel 24/24 · val 2/2, fel val 2/2 · spill 0
+✓ bf-decimal 2A      rutor 8/8 rätt, fel 8/8 · val 0/0, fel val 0/0 · spill 0
+✓ bf-decimal 2B      rutor 8/8 rätt, fel 8/8 · val 0/0, fel val 0/0 · spill 0
+✓ bf-decimal 3A      rutor 16/16 rätt, fel 16/16 · val 0/0, fel val 0/0 · spill 0
+✓ bf-decimal 3B      rutor 16/16 rätt, fel 16/16 · val 0/0, fel val 0/0 · spill 0
+✓ bf-tid 1A          rutor 17/17 rätt, fel 17/17 · val 0/0, fel val 0/0 · spill 0
+✓ bf-tid 1B          rutor 17/17 rätt, fel 17/17 · val 0/0, fel val 0/0 · spill 0
+✓ bf-tid 2A          rutor 5/5 rätt, fel 5/5 · val 0/0, fel val 0/0 · spill 0
+✓ bf-tid 2B          rutor 5/5 rätt, fel 5/5 · val 0/0, fel val 0/0 · spill 0
+✓ bf-tid 3A          rutor 6/6 rätt, fel 6/6 · val 0/0, fel val 0/0 · spill 0
+✓ bf-tid 3B          rutor 6/6 rätt, fel 6/6 · val 0/0, fel val 0/0 · spill 0
+✓ test blandad1      rutor 13/13 rätt, fel 13/13 · val 0/0, fel val 0/0 · spill 0
+✓ test decblandad1   rutor 12/12 rätt, fel 12/12 · val 0/0, fel val 0/0 · spill 0
+✓ test tid1          rutor 5/5 rätt, fel 5/5 · val 0/0, fel val 0/0 · spill 0
+summa {"rutor":627,"rn":8,"ts":4,"val":45}
+✓ alla gröna

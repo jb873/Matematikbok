@@ -1,0 +1,13 @@
+SPEC-FUZZ-NIAN — två band-drivna dk2-drillgeneratorer · 30000 sampel (mål ≥30 000)
+
+══ genMgn (brak-mgn:rakna) ══
+  facit-diff (L ≠ lcm)      : 0
+  spec-villkor-avvikelser   : 0
+  distinkta uppgifter       : 11312
+
+══ genNarmevardeOrdna (brak-jmf-narmevarde:resonera) ══
+  facit-diff (ordning fel)  : 0
+  spec-villkor-avvikelser   : 0
+  distinkta uppgifter       : 7300
+
+✓ GRIND GRÖN — facit-diff 0, spec-villkor 0, fuzz ≥30k

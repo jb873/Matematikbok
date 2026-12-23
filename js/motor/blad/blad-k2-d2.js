@@ -1,7 +1,10 @@
 /* ============================================================
-   FAMILJ A · ARBETSSIDANS MOTOR — ak7-k2-d2-byta-form.html
+   FAMILJ A · ARBETSSIDANS MOTOR — Räkna med former (ak7/k2/d2-byta-form/rakna-former.html)
    Byte-identiskt utbrutet (hela scriptet, logik orörd). Egen generation,
    ej hopslagen med blad-karna.js (drift). Laddas via <script src>.
+   BANTAD 2026-12-23 (Bråk d1 och d2 i k1-formatet): bara Räkna med former och kärnan; Bråk ↔ decimal och
+   Blandad form står i blad-k2-d2-moment.js. Läses av rakna-former.html, ak7-k2-ram.html (laddar filen) och
+   verktyg/spec-fuzz-k2-blad.js (poolerna RK_*).
    ============================================================ */
 // ============================================================
 //  HJÄLPARE
@@ -42,51 +45,6 @@ function mixedSpan(o){
 function mixedText(o){
   if(o.t === 0) return '' + o.hel;
   return (o.hel ? o.hel + ' ' : '') + o.t + '/' + o.n;
-}
-
-// ── Radbyggare ──
-// Räkneuttryck med svar i bråkform (svar alltid i enklaste form)
-function radBerakna(t1, n1, op, t2, n2){
-  var v = frVarde(t1, n1, op, t2, n2);
-  return {typ:'brakSvar', vanster: fracSpan(t1,n1) + opSpan(op) + fracSpan(t2,n2),
-          likhet:true, svar: kanonisk(v.t, v.n)};
-}
-// Flerterms-uttryck (2 eller 3 termer), svar i enklaste form.
-// termer: [{t,n}, {op:'+'/'-', t, n}, ...]
-function radTermer(termer){
-  var t = termer[0].t, n = termer[0].n;
-  var vanster = fracSpan(t, n);
-  for(var i = 1; i < termer.length; i++){
-    vanster += opSpan(termer[i].op) + fracSpan(termer[i].t, termer[i].n);
-    var v = frVarde(t, n, termer[i].op, termer[i].t, termer[i].n);
-    t = v.t; n = v.n;
-  }
-  return {typ:'brakSvar', vanster: vanster, likhet:true, svar: kanonisk(t, n)};
-}
-// Vilket tal saknas (lucka i en täljare). Heltalssvar = x.
-function radSaknad(t1, n1, op, nLucka, x){
-  var v = frVarde(t1, n1, op, x, nLucka);
-  var res = kanonisk(v.t, v.n);
-  var luckBrak = '<span class="ovn-brak"><span class="ovn-brak-taljare">@IN@</span>'
-    + '<span class="ovn-brak-strecket"></span>'
-    + '<span class="ovn-brak-namnare">' + nLucka + '</span></span>';
-  var html = fracSpan(t1,n1) + opSpan(op) + luckBrak
-    + '<span class="ovn-text" style="margin:0 6px;">=</span>' + mixedSpan(res);
-  return {typ:'brakSaknad', html: html, svar: x};
-}
-// "Vilket tal ska adderas med base för att summan ska bli target?"  svar = target - base
-function radFragaAdd(bt, bn, tgt){
-  var ans = frVarde(tgt.t, tgt.n, '-', bt, bn);
-  var fraga = 'Vilket tal ska adderas med ' + fracSpan(bt,bn)
-    + ' för att summan ska bli ' + mixedSpan(kanonisk(tgt.t, tgt.n)) + ' ?';
-  return {typ:'brakSvar', fraga:true, vanster: fraga, svar: kanonisk(ans.t, ans.n)};
-}
-// "Vilket tal ska subtraheras med base för att differensen ska bli target?"  n - base = target -> n = target + base
-function radFragaSub(bt, bn, tgt){
-  var ans = frVarde(tgt.t, tgt.n, '+', bt, bn);
-  var fraga = 'Vilket tal ska subtraheras med ' + fracSpan(bt,bn)
-    + ' för att differensen ska bli ' + mixedSpan(kanonisk(tgt.t, tgt.n)) + ' ?';
-  return {typ:'brakSvar', fraga:true, vanster: fraga, svar: kanonisk(ans.t, ans.n)};
 }
 
 // ============================================================
@@ -805,184 +763,17 @@ function fyllFacitData(rotEl, blad){
 }
 
 // ============================================================
-//  DEL 1 · BRÅK ↔ DECIMAL
+//  BRÅK ↔ DECIMAL OCH BLANDAD FORM flyttade 2026-12-23 (Joachim, "Bygg om Bråk d1 och d2 i k1-formatet") till
+//  momentfilen js/motor/blad/blad-k2-d2-moment.js (doc/innehall/k2-d2-byta-form-k1.md): Blandad form och bråkform,
+//  Decimaltal och blandad form. Här står bara Räkna med former (nivå 1 och 2), som ligger kvar tills d5 migreras,
+//  och kärnan som ritar och rättar den. Sidan: ak7/k2/d2-byta-form/rakna-former.html.
 // ============================================================
-function avr(x, d){ var p = Math.pow(10, d); return Math.round(x * p) / p; }
-
-// Decimaltal-rad: bråk visas, eleven skriver decimaltalet
-function radBrakDec(t, n, val, note, rund){
-  return {typ:'brakTillDec', taljare:t, namnare:n, svar:val, not:note||'', rund:rund||''};
-}
-// Bråk-rad: decimaltal visas, eleven skriver bråket i enklaste form (återanvänder brakSvar).
-// FRIVILLIGT MELLANLED (Joachim 2026-10-26): 0,35 = 35/100 = 7/20, men 0,35 = 7/20 godtas också. Ledet är
-// decimaltalet som tiondels-, hundradels- eller tusendelsbråk; ett ifyllt led rättas på VÄRDET, ett tomt led
-// är varken fel eller räknas. Gruppen bär mellanled: 'frivilligt' i datan.
-// NIVÅ 2 (Joachim 2026-11-10): ENKLASTE FORM ÄR ALDRIG BLANDAD FORM. Ett tal > 1 får svaret som oäkta bråk
-// (1,75 = 175/100 = 7/4), utan heltalsruta, och ledet KRÄVS: krav 'kravt' på raden. a–b (talet < 1) bär
-// 'frivilligt' på raden. Radens flagga går före gruppens. Nivå 1 (bara tal < 1) är oförändrad: krav saknas.
-function radDecBrak(t, n, dec, krav){
-  var d = (String(dec).split(',')[1] || '').length, N = Math.pow(10, d), T = Math.round(parseFloat(String(dec).replace(',', '.')) * N);
-  var g = gcd(t, n);
-  var r = {typ:'brakSvar', vanster:'<span class="ovn-text ovn-num">' + dec + '</span>',
-    svar: krav === 'kravt' ? {hel: 0, t: t / g, n: n / g} : kanonisk(t, n), opnd:{slag:'decBrak', t:t, n:n, dec:dec},
-    frivilligtLed: {t: T, n: N}};
-  if(krav) r.mellanled = krav;
-  return r;
-}
-
-// ── Talpooler per nivå ──
-// NIVÅ 1: vanliga äkta bråk, nämnare ≤ 10, exakta decimaler – [täljare, nämnare, decimalsträng]
-var TERM1 = [
-  [1,2,'0,5'], [1,4,'0,25'], [3,4,'0,75'],
-  [1,5,'0,2'], [2,5,'0,4'], [3,5,'0,6'], [4,5,'0,8'],
-  [1,10,'0,1'], [3,10,'0,3'], [7,10,'0,7'], [9,10,'0,9']
-];
-// NIVÅ 2 extra: åttondelar (exakta decimaler) + tal > 1 som går jämnt ut
-var TERM2_ATTON = [ [1,8,'0,125'], [3,8,'0,375'], [5,8,'0,625'], [7,8,'0,875'] ];
-var TERM2_OAKTA = [ [5,4,'1,25'], [7,4,'1,75'], [6,5,'1,2'], [7,5,'1,4'], [8,5,'1,6'], [9,5,'1,8'], [5,2,'2,5'], [7,2,'3,5'] ];
-// Nivå 2-poolen för BÅDA riktningar (alla går jämnt ut, så de är reversibla)
-var TERM2 = TERM1.concat(TERM2_ATTON, TERM2_OAKTA);
-
-// Bråk som måste avrundas (bara bråk→decimal) – [t, n, avrundat, sträng, godkända svar]
-// BARA NÄMNARE VARS DECIMALFORM INTE TAR SLUT (tredjedelar). Ett tal som går jämnt ut skrivs exakt med =.
-var RUND1 = [ [1,3, 0.33, '0,33', '0,33|0,3'], [2,3, 0.67, '0,67', '0,67|0,7'] ];
-// Nivå 2 får även tredjedels-tal > 1 som avrundas i bråk→decimal-riktningen
-var RUND2 = RUND1.concat([
-  [10,3, 3.33, '3,33', '3,33|3,3'], [11,3, 3.67, '3,67', '3,67|3,7']
-]);
-// 9/8 och 11/8 GÅR JÄMNT UT (Joachim 2026-11-10, v3 fråga A): förr bland de avrundade (≈ 1,13 och ≈ 1,38,
-// och det exakta 1,125 underkändes). Nu exakta med =, svaren 1,125 och 1,375. Bara bråk→decimal-riktningen:
-// talen hör inte till "Skriv som bråk", vars tal > 1 är TERM2_OAKTA.
-var BD2_EXAKT_EXTRA = [ [9,8,'1,125'], [11,8,'1,375'] ];
-
-function rundRad(p){ return radBrakDec(p[0], p[1], p[2], '≈', p[4]); }
-
 // Plocka k unika element ur en lista (utan återläggning)
 function gSample(arr, k){
   var kopia = arr.slice();
   for(var i = kopia.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = kopia[i]; kopia[i] = kopia[j]; kopia[j] = t; }
   return kopia.slice(0, k);
 }
-
-// Bygg ett blad ur poolerna för given nivå
-// "SKRIV SOM BRÅK" PÅ NIVÅ 2 HAR FAST UPPSTÄLLNING (Joachim 2026-11-10), även efter Nytt blad: a–b tal < 1
-// (TERM1 + åttondelar, ledet frivilligt), c–f tal > 1 (TERM2_OAKTA, ledet krävs, svaret oäkta bråk).
-var DB2_UNDER = TERM1.concat(TERM2_ATTON);
-function bladBTform(niva, forsta){
-  var bdPool = niva === 2 ? TERM2.concat(BD2_EXAKT_EXTRA) : TERM1;
-  var rund   = niva === 2 ? RUND2 : RUND1;
-  var bd, rd, db;
-  if(forsta){
-    // Representativ, fast första uppsättning per nivå
-    if(niva === 1){
-      bd = [[1,2,'0,5'],[3,4,'0,75'],[2,5,'0,4'],[7,10,'0,7']];
-      rd = [RUND1[0], RUND1[1]];
-      db = [[1,2,'0,5'],[1,4,'0,25'],[4,5,'0,8'],[3,5,'0,6'],[1,5,'0,2'],[3,10,'0,3']];
-    } else {
-      bd = [[5,8,'0,625'],[3,8,'0,375'],[5,4,'1,25'],[7,5,'1,4']];
-      rd = [RUND2[0], gPick([RUND2[2],RUND2[3]])];
-      db = { under: [[1,8,'0,125'],[7,8,'0,875']], over: [[7,4,'1,75'],[7,2,'3,5'],[6,5,'1,2'],[5,2,'2,5']] };
-    }
-  } else {
-    bd = gSample(bdPool, 4);
-    rd = gSample(rund, 2);
-    db = niva === 2 ? { under: gSample(DB2_UNDER, 2), over: gSample(TERM2_OAKTA, 4) } : gSample(TERM1, 6);
-  }
-  var dbRader = niva === 2
-    ? db.under.map(function(p){ return radDecBrak(p[0], p[1], p[2], 'frivilligt'); })
-        .concat(db.over.map(function(p){ return radDecBrak(p[0], p[1], p[2], 'kravt'); }))
-    : db.map(function(p){ return radDecBrak(p[0], p[1], p[2]); });
-  return {
-    titel: 'Bråk ↔ decimal – nivå ' + niva,
-    keypadOps: [','],
-    grupper: [
-      {rubrik:'Skriv bråket som decimaltal', rader:
-        bd.map(function(p){ return radBrakDec(p[0], p[1], avr(p[0]/p[1], 6)); })
-        .concat(rd.map(function(p){ return rundRad(p); }))},
-      {rubrik:'Skriv som bråk i enklaste form', mellanled:'frivilligt', rader: dbRader}
-    ]
-  };
-}
-
-function GRUND_BTFORM_N1(){ return bladBTform(1, true); }
-function GEN_BTFORM_N1(){ return bladBTform(1, false); }
-function GRUND_BTFORM_N2(){ return bladBTform(2, true); }
-function GEN_BTFORM_N2(){ return bladBTform(2, false); }
-
-// ============================================================
-//  DEL 2 · BLANDAD FORM  (växla mellan blandad form, bråk, decimal)
-// ============================================================
-// (Talpoolerna BL_N1/BL_N2 och radBrakDec2 användes bara av det gamla samlingstestet — borttagna 2026-11-10.)
-
-// Bråk visas, eleven skriver blandad form (brakSvar med blandat svar)
-function radBrakBlandad(t, n){
-  return {typ:'brakSvar', vanster: fracSpan(t, n), likhet:true, svar: kanonisk(t, n)};
-}
-// Bråk visas, eleven fyller i BÅDE decimal och blandad form
-function radBlandadBada(t, n){
-  return {typ:'brakTillBanda', taljare:t, namnare:n, decSvar: avr(t/n, 6), brakSvar: kanonisk(t, n)};
-}
-
-  + 'I bråkform skriver du bara täljare och nämnare (t.ex. 7/4).';
-
-// ── Nya radtyper för blandad form ↔ bråkform ──
-// Oäkta bråk → blandad form (visar t/n, svar = blandad form)
-//   återanvänder radBrakBlandad(t,n) som redan finns.
-// Blandad form → oäkta bråk (visar "hel t/n", svar = oäkta bråk i enklaste form)
-function oaktaEnklast(hel, t, n){
-  var T = hel * n + t;
-  var g = gcd(T, n);
-  return {t: T / g, n: n / g};
-}
-function radBlandadTillOakta(hel, t, n){
-  var o = oaktaEnklast(hel, t, n);
-  return {typ:'brakSvar', vanster: mixedSpan({hel:hel, t:t, n:n}), likhet:true, svar:{hel:0, t:o.t, n:o.n}, opnd:{slag:'blandadOakta', hel:hel, t:t, n:n}};
-}
-// Blandat tal med oäkta bråkdel → enklaste blandade form (visar "hel t/n", svar = kanonisk)
-function radEnklasteForm(hel, t, n){
-  var T = hel * n + t;
-  return {typ:'brakSvar', vanster: mixedSpan({hel:hel, t:t, n:n}), likhet:true, svar: kanonisk(T, n)};
-}
-
-// ── Talpooler (seedade med Joachims papper) ──
-// Nivå 1
-var BL1_OAKTA   = [[7,2],[18,5],[13,3],[17,7],[10,3],[19,8],[16,5],[29,4]];           // skriv i blandad form
-var BL1_BLANDAD = [[3,1,3],[1,2,7],[2,3,4],[2,3,5],[1,3,7],[1,5,6],[7,2,3],[5,3,4]];  // skriv i bråkform
-// Nivå 2
-var BL2_OAKTA    = [[31,5],[48,7],[34,3],[62,9],[51,8],[57,5],[92,17],[97,15]];                 // skriv i blandad form
-var BL2_BLANDAD  = [[13,1,4],[16,2,5],[11,3,11],[19,1,3],[12,2,7],[14,3,8],[17,1,6],[15,4,9]];  // skriv i bråkform
-var BL2_ENKLASTE = [[2,7,6],[7,8,5],[5,9,7],[11,7,3],[7,7,4],[4,10,3]];                         // skriv i enklaste form
-
-function bladBlandad(niva, forsta){
-  var poolO = niva === 2 ? BL2_OAKTA   : BL1_OAKTA;
-  var poolB = niva === 2 ? BL2_BLANDAD : BL1_BLANDAD;
-  var oakta, blandad, enklaste;
-  if(forsta){
-    oakta    = poolO.slice(0, 4);
-    blandad  = poolB.slice(0, 4);
-    enklaste = niva === 2 ? BL2_ENKLASTE.slice(0, 3) : [];
-  } else {
-    oakta    = gSample(poolO, 4);
-    blandad  = gSample(poolB, 4);
-    enklaste = niva === 2 ? gSample(BL2_ENKLASTE, 3) : [];
-  }
-  var grupper = [
-    {rubrik:'Skriv i blandad form', rader: oakta.map(function(p){ return radBrakBlandad(p[0], p[1]); })},
-    {rubrik:'Skriv i bråkform',     rader: blandad.map(function(p){ return radBlandadTillOakta(p[0], p[1], p[2]); })}
-  ];
-  if(niva === 2){
-    grupper.push({rubrik:'Skriv i enklaste form', rader: enklaste.map(function(p){ return radEnklasteForm(p[0], p[1], p[2]); })});
-  }
-  return {
-    titel: 'Blandad form och bråkform – nivå ' + niva,
-    keypadOps: [],
-    grupper: grupper
-  };
-}
-function GRUND_BLANDAD_N1(){ return bladBlandad(1, true); }
-function GEN_BLANDAD_N1(){ return bladBlandad(1, false); }
-function GRUND_BLANDAD_N2(){ return bladBlandad(2, true); }
-function GEN_BLANDAD_N2(){ return bladBlandad(2, false); }
 
 // ============================================================
 //  DEL 3 · RÄKNA MED FORMER  (räkna med tal i olika former, svara i decimal)
@@ -1268,9 +1059,8 @@ function GEN_RAKNA_N2(){ return bladRakna(2, false); }
 // den avrundande räkna-raden (≈). Verifierat att inget annat i repot använde testet eller dess talpooler.
 
 // ============================================================
-//  GRINDAR / LÅS  (sparas i localStorage)
+//  NIVÅERNA (sparas i localStorage, nycklarna som förut: brak2_niva_rakna, brak2_naddNiva2_rakna, brak2_besokt_*)
 // ============================================================
-var PRAKTIKFLIKAR = ['btform','blandad','rakna'];
 function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
 function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 
@@ -1280,29 +1070,13 @@ function devLas(){
   try { return /[?&]dev=1\b/.test(location.search); } catch(e) { return false; }
 }
 
-function markeraKlar(tabId){ lsSet('brak2_klar_' + tabId, '1'); uppdateraLas(); }
-
-function setLas(tabId, locked){
-  var btn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
-  if(btn) btn.classList.toggle('is-locked', locked);
-  var lasBox = document.getElementById('las-' + tabId);
-  var innehall = document.getElementById(tabId + '-innehall');
-  if(lasBox) lasBox.style.display = locked ? '' : 'none';
-  if(innehall) innehall.style.display = locked ? 'none' : '';
-}
-function uppdateraLas(){
-  var allaKlara = devLas() || PRAKTIKFLIKAR.every(function(id){ return lsGet('brak2_klar_' + id) === '1'; });
-  setLas('test', !allaKlara);
-}
+// Bladet "klart" (nivå 1): sparas som förut. Testfliken som låstes upp av de tre bladen finns inte längre.
+function markeraKlar(tabId){ lsSet('brak2_klar_' + tabId, '1'); }
 
 // ============================================================
 //  ORKESTRERING
 // ============================================================
 var GENERATORER = {
-  btform: { nivaer: { 1: { grund: GRUND_BTFORM_N1, gen: GEN_BTFORM_N1 },
-                      2: { grund: GRUND_BTFORM_N2, gen: GEN_BTFORM_N2 } } },
-  blandad: { nivaer: { 1: { grund: GRUND_BLANDAD_N1, gen: GEN_BLANDAD_N1 },
-                       2: { grund: GRUND_BLANDAD_N2, gen: GEN_BLANDAD_N2 } } },
   rakna:  { nivaer: { 1: { grund: GRUND_RAKNA_N1,   gen: GEN_RAKNA_N1 },
                       2: { grund: GRUND_RAKNA_N2,   gen: GEN_RAKNA_N2 } } }
 };
@@ -1317,72 +1091,33 @@ function byggSheet(sheetId, forstaBesoket, niva){
   var def = GENERATORER[sheetId];
   if(!def) return;
   var blad;
-  if(def.nivaer){
-    var n = niva || aktuellNiva(sheetId);
-    var ld = def.nivaer[n];
-    var key = sheetId + '_n' + n;
-    if(forstaBesoket && !harBesokt(key)){ blad = ld.grund(); markeraBesokt(key); }
-    else { blad = ld.gen(); }
-    blad.niva = n;
-    blad.tvaNivaer = true;
-    blad.nivaAntal = Object.keys(def.nivaer).length;   // antalet steg är DATA, inte två hårdkodade knappar
-    blad.niva2Upplast = devLas() || (lsGet('brak2_naddNiva2_' + sheetId) === '1') || (n === 2);
-  } else {
-    if(forstaBesoket && !harBesokt(sheetId)){ blad = def.grund(); markeraBesokt(sheetId); }
-    else { blad = def.gen(); }
-  }
+  var n = niva || aktuellNiva(sheetId);
+  var ld = def.nivaer[n];
+  var key = sheetId + '_n' + n;
+  if(forstaBesoket && !harBesokt(key)){ blad = ld.grund(); markeraBesokt(key); }
+  else { blad = ld.gen(); }
+  blad.niva = n;
+  blad.tvaNivaer = true;
+  blad.nivaAntal = Object.keys(def.nivaer).length;   // antalet steg är DATA, inte två hårdkodade knappar
+  blad.niva2Upplast = devLas() || (lsGet('brak2_naddNiva2_' + sheetId) === '1') || (n === 2);
   blad.tabId = sheetId;
   blad.kanGenerera = true;
   bygg_blad(rotEl, blad);
   fyllFacitData(rotEl, blad);
 }
 
-// Flikväxling (låsta flikar reagerar inte)
-var tabRow = document.getElementById('tab-row');
-// Modulen laddas även i testramen (talbanken) där flikraden inte finns → vakt i stället för krasch.
-if(tabRow) tabRow.querySelectorAll('.tab-btn').forEach(function(btn){
-  btn.addEventListener('click', function(){
-    if(btn.classList.contains('is-locked')) return;
-    var id = btn.dataset.tab;
-    tabRow.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.toggle('is-active', b === btn); });
-    document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.toggle('is-active', p.dataset.panel === id); });
-    window.scrollTo({top:0, behavior:'smooth'});
-  });
-});
-
-uppdateraLas();
-byggSheet('btform', true);
-byggSheet('blandad', true);
+// Modulen laddas även i k2-ramen och i spec-fuzz-k2-blad (utan #sheet-rakna) → byggSheet avstår.
 byggSheet('rakna', true);
 
 // Visa en liten badge i hörnet om dev-läget är aktivt
-if(devLas()){
+if(devLas() && document.getElementById('sheet-rakna')){
   var devBadge = document.createElement('div');
   devBadge.textContent = '🔧 DEV — alla lås öppna';
   devBadge.style.cssText = 'position:fixed;top:10px;right:10px;background:#fbbf24;color:#1f2937;'
     + 'padding:4px 10px;border-radius:4px;font-family:monospace;font-size:11px;font-weight:700;'
     + 'z-index:9999;box-shadow:0 2px 6px rgba(0,0,0,.18);';
   document.body.appendChild(devBadge);
-  console.info('🔧 DEV-läge aktiverat — alla lås är öppna (test-fliken och nivå 2 på alla flikar).');
+  console.info('🔧 DEV-läge aktiverat — alla lås är öppna (nivå 2).');
 }
-
-// ══ TALBANK — testets tal ur ÖVA-bladets data (order 2026-09-23). Se blad-k2-d5.js. ════════════
-window.BLAD_K2_D2 = (function(){
-  var bank = {};
-  function lagg(nod, post){ (bank[nod] = bank[nod] || []).push(post); }
-  var byggare = [];
-  ['GRUND_BTFORM_N1','GRUND_BTFORM_N2','GRUND_BL_N1','GRUND_BL_N2','GRUND_RAKNA_N1','GRUND_RAKNA_N2'].forEach(function(namn){
-    if(typeof window[namn] === 'function') byggare.push(window[namn]);
-  });
-  byggare.forEach(function(bygg){
-    var b; try { b = bygg(); } catch(e){ return; }
-    (b.grupper || []).forEach(function(g){
-      (g.rader || []).forEach(function(r){
-        if(r.typ === 'brakTillDec') lagg('bd-vaxla:rakna', { slag:'brakDec', t:r.taljare, n:r.namnare, dec:r.svar });
-        else if(r.opnd && r.opnd.slag === 'decBrak') lagg('bd-tillbrak:rakna', r.opnd);
-        else if(r.opnd && r.opnd.slag === 'blandadOakta') lagg('brak-blandad:rakna', r.opnd);
-      });
-    });
-  });
-  return { talBank: function(nod){ return (bank[String(nod)] || []).slice(); } };
-})();
+// TALBANKEN (window.BLAD_K2_D2.talBank) togs bort 2026-12-23: den läste bara Bråk ↔ decimal (bd-vaxla, bd-tillbrak,
+// som ingen sida läste) och gav inga tal för brak-blandad:rakna (k2-ramens enda läsare får null, som förut).

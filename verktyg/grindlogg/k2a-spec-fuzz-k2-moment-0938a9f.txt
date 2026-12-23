@@ -1,0 +1,40 @@
+SPEC-FUZZ K2-MOMENT — Bråk d1 och d2 i k1-formatet, momentfilerna mot innehållsfilernas facit
+
+d1 Andel och antal
+Andel av en figur (aa-figur): 1A 12 delupg/12 rutor, 1B 12 delupg/12 rutor, 2A 4 delupg/4 rutor, 2B 4 delupg/4 rutor, 3A 6 delupg/8 rutor, 3B 5 delupg/5 rutor; Andel av en figur, Test 1 4 delupg/4 rutor
+Bråk på tallinjen (aa-tallinje): 1A 8 delupg/13 rutor, 1B 8 delupg/13 rutor, 2A 4 delupg/4 rutor, 2B 4 delupg/4 rutor, 3A 6 delupg/12 rutor, 3B 6 delupg/12 rutor; Bråk på tallinjen, Test 1 4 delupg/6 rutor
+Andel av ett antal (aa-antal): 1A 8 delupg/8 rutor, 1B 8 delupg/8 rutor, 2A 4 delupg/4 rutor, 2B 4 delupg/4 rutor, 3A 3 delupg/3 rutor, 3B 3 delupg/3 rutor; Andel av ett antal, Test 1 3 delupg/3 rutor
+Hela tal i bråkform (aa-hela): 1A 10 delupg/10 rutor, 1B 10 delupg/10 rutor, 2A 4 delupg/4 rutor, 2B 4 delupg/4 rutor, 3A 4 delupg/4 rutor, 3B 4 delupg/4 rutor; Hela tal i bråkform, Test 1 4 delupg/4 rutor
+Andel kontra antal (aa-kontra): 1A 4 delupg/4 rutor, 1B 4 delupg/4 rutor, 2A 4 delupg/4 rutor, 2B 4 delupg/4 rutor, 3A 8 delupg/8 rutor, 3B 8 delupg/8 rutor; Andel kontra antal, Test 1 5 delupg/5 rutor
+Deluppgifter: A 89, B 88, test 20 = 197
+✓ 0 brott
+
+d2 Byta form
+  Moment 1 1A   10 svar (3 uppgifter)
+  Moment 1 1B   10 svar (3 uppgifter)
+  Moment 1 2A    4 svar (4 uppgifter)
+  Moment 1 2B    4 svar (4 uppgifter)
+  Moment 1 3A   14 svar (4 uppgifter)
+  Moment 1 3B   14 svar (4 uppgifter)
+  Moment 1 Test  5 svar (3 uppgifter)
+  Moment 1 Blandad form och bråkform: 61 svar, nivaId bf-blandad, drill {"sida":"ak7-k2-ram.html","ko":"brak-blandad","formaga":"rakna"}
+  Moment 2 1A   14 svar (4 uppgifter)
+  Moment 2 1B   14 svar (4 uppgifter)
+  Moment 2 2A    4 svar (4 uppgifter)
+  Moment 2 2B    4 svar (4 uppgifter)
+  Moment 2 3A   10 svar (3 uppgifter)
+  Moment 2 3B   10 svar (3 uppgifter)
+  Moment 2 Test  6 svar (3 uppgifter)
+  Moment 2 Decimaltal och blandad form: 62 svar, nivaId bf-decimal, drill null
+  Moment 3 1A   12 svar (3 uppgifter)
+  Moment 3 1B   12 svar (3 uppgifter)
+  Moment 3 2A    4 svar (4 uppgifter)
+  Moment 3 2B    4 svar (4 uppgifter)
+  Moment 3 3A    4 svar (4 uppgifter)
+  Moment 3 3B    4 svar (4 uppgifter)
+  Moment 3 Test  4 svar (4 uppgifter)
+  Moment 3 Tid i bråkform: 44 svar, nivaId bf-tid, drill {"sida":"ak7-k2-ram.html","ko":"brak-tid","formaga":"rakna"}
+  Tester: blandad1:Blandad form och bråkform, Test 1 | decblandad1:Decimaltal och blandad form, Test 1 | tid1:Tid i bråkform, Test 1
+✓ 167 svar stämmer mot facit; löv, store, spärr och gamla adresser rätt
+
+✓ SPEC-FUZZ K2-MOMENT GRÖN

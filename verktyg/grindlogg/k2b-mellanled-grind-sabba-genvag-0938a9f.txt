@@ -1,0 +1,192 @@
+MELLANLED-GRIND — en uppgift som begär mellanled måste ha plats för det
+
+✓ ak7/k1/d10-pluggtillprov · 4. Metoder i de fyra räkne · "2. Beräkna med talsorterna var för sig" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 4. Metoder i de fyra räkne · "6. Beräkna med talsorterna var för sig" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 7. Prioriteringsregeln · "1. Beräkna" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 7. Prioriteringsregeln · "2. Beräkna" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 7. Prioriteringsregeln · "3. Beräkna" [data:kravt] 2 rader, alla med plats · genvägen stängd (2 provade)
+✓ ak7/k1/d10-pluggtillprov · 13. Överslagsräkning · "1. Beräkna med överslagsräkning" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 13. Överslagsräkning · "2. Beräkna med överslagsräkning" [data:kravt] 2 rader, alla med plats · genvägen stängd (2 provade)
+✓ ak7/k1/d10-pluggtillprov · 13. Överslagsräkning · "3. Beräkna med överslagsräkning" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 13. Överslagsräkning · "4. Beräkna med överslagsräkning" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 13. Överslagsräkning · "5. Beräkna med överslagsräkning" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 13. Överslagsräkning · "6. Beräkna med överslagsräkning" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 13. Överslagsräkning · "7. Beräkna med överslagsräkning" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 13. Överslagsräkning · "8. Beräkna med överslagsräkning" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga nivå 1 · "1. Förläng med 2 – skriv mellanledet och svaret" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga nivå 1 · "2. Förläng med 3 – skriv mellanledet och svaret" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga nivå 1 nytt 1 · "1. Förläng med 2 – skriv mellanledet och svaret" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga nivå 1 nytt 1 · "2. Förläng med 3 – skriv mellanledet och svaret" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga nivå 1 nytt 2 · "1. Förläng med 2 – skriv mellanledet och svaret" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga nivå 1 nytt 2 · "2. Förläng med 3 – skriv mellanledet och svaret" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga nivå 1 nytt 3 · "1. Förläng med 2 – skriv mellanledet och svaret" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga nivå 1 nytt 3 · "2. Förläng med 3 – skriv mellanledet och svaret" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga nivå 2 · "1. Förläng till nämnaren som står – skriv mellanledet och sv" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga nivå 2 · "2. Förläng så att nämnaren blir 60" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga nivå 2 · "3. Förläng två bråk till minsta gemensamma nämnare" [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga nivå 2 nytt 1 · "1. Förläng till nämnaren som står – skriv mellanledet och sv" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga nivå 2 nytt 1 · "2. Förläng så att nämnaren blir 60" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga nivå 2 nytt 1 · "3. Förläng två bråk till minsta gemensamma nämnare" [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga nivå 2 nytt 2 · "1. Förläng till nämnaren som står – skriv mellanledet och sv" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga nivå 2 nytt 2 · "2. Förläng så att nämnaren blir 60" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga nivå 2 nytt 2 · "3. Förläng två bråk till minsta gemensamma nämnare" [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga nivå 2 nytt 3 · "1. Förläng till nämnaren som står – skriv mellanledet och sv" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga nivå 2 nytt 3 · "2. Förläng så att nämnaren blir 60" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förlänga nivå 2 nytt 3 · "3. Förläng två bråk till minsta gemensamma nämnare" [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta nivå 1 · "1. Förkorta med 2 – skriv mellanledet och svaret" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta nivå 1 · "2. Förkorta med 5 – skriv mellanledet och svaret" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta nivå 1 · "3. Förkorta till enklaste form – skriv mellanledet och svare" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta nivå 1 nytt 1 · "1. Förkorta med 2 – skriv mellanledet och svaret" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta nivå 1 nytt 1 · "2. Förkorta med 5 – skriv mellanledet och svaret" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta nivå 1 nytt 1 · "3. Förkorta till enklaste form – skriv mellanledet och svare" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta nivå 1 nytt 2 · "1. Förkorta med 2 – skriv mellanledet och svaret" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta nivå 1 nytt 2 · "2. Förkorta med 5 – skriv mellanledet och svaret" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta nivå 1 nytt 2 · "3. Förkorta till enklaste form – skriv mellanledet och svare" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta nivå 1 nytt 3 · "1. Förkorta med 2 – skriv mellanledet och svaret" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta nivå 1 nytt 3 · "2. Förkorta med 5 – skriv mellanledet och svaret" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta nivå 1 nytt 3 · "3. Förkorta till enklaste form – skriv mellanledet och svare" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta nivå 2 · "1. Förkorta så långt som möjligt – skriv mellanledet och sva" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta nivå 2 · "2. Förkorta till blandad form – skriv mellanledet och svaret" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta nivå 2 nytt 1 · "1. Förkorta så långt som möjligt – skriv mellanledet och sva" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta nivå 2 nytt 1 · "2. Förkorta till blandad form – skriv mellanledet och svaret" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta nivå 2 nytt 2 · "1. Förkorta så långt som möjligt – skriv mellanledet och sva" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta nivå 2 nytt 2 · "2. Förkorta till blandad form – skriv mellanledet och svaret" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta nivå 2 nytt 3 · "1. Förkorta så långt som möjligt – skriv mellanledet och sva" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta · Förkorta nivå 2 nytt 3 · "2. Förkorta till blandad form – skriv mellanledet och svaret" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d5-addsub-brak · Förläng en nämnare · "3. Beräkna – förläng en nämnare" [data:kravt] 4 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak · Förläng en nämnare nytt 1 · "3. Beräkna – förläng en nämnare" [data:kravt] 4 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak · Förläng en nämnare nytt 2 · "3. Beräkna – förläng en nämnare" [data:kravt] 4 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak · Förläng en nämnare nytt 3 · "3. Beräkna – förläng en nämnare" [data:kravt] 4 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna nivå 1 · "1. Beräkna med bråk" [data:kravt] 4 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna nivå 1 · "2. Beräkna med bråk" [data:kravt] 4 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna nivå 1 nytt 1 · "1. Beräkna med bråk" [data:kravt] 4 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna nivå 1 nytt 1 · "2. Beräkna med bråk" [data:kravt] 4 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna nivå 1 nytt 2 · "1. Beräkna med bråk" [data:kravt] 4 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna nivå 1 nytt 2 · "2. Beräkna med bråk" [data:kravt] 4 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna nivå 1 nytt 3 · "1. Beräkna med bråk" [data:kravt] 4 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna nivå 1 nytt 3 · "2. Beräkna med bråk" [data:kravt] 4 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna nivå 2 · "1. Beräkna med bråk" [data:kravt] 3 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna nivå 2 · "2. Beräkna med bråk" [data:kravt] 4 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna nivå 2 nytt 1 · "1. Beräkna med bråk" [data:kravt] 3 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna nivå 2 nytt 1 · "2. Beräkna med bråk" [data:kravt] 4 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna nivå 2 nytt 2 · "1. Beräkna med bråk" [data:kravt] 3 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna nivå 2 nytt 2 · "2. Beräkna med bråk" [data:kravt] 4 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna nivå 2 nytt 3 · "1. Beräkna med bråk" [data:kravt] 3 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak · Förläng båda nämnarna nivå 2 nytt 3 · "2. Beräkna med bråk" [data:kravt] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak · Stora tal nivå 1 · "1. Beräkna – förkorta korsvis innan beräkning" [data:kravt] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak · Stora tal nivå 1 · "2. Beräkna – förkorta korsvis innan beräkning (svårare)" [data:kravt] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak · Stora tal nivå 1 nytt 1 · "1. Beräkna – förkorta korsvis innan beräkning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak · Stora tal nivå 1 nytt 2 · "1. Beräkna – förkorta korsvis innan beräkning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak · Stora tal nivå 1 nytt 3 · "1. Beräkna – förkorta korsvis innan beräkning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak · Stora tal nivå 2 · "1. Beräkna – ta bort ett mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak · Stora tal nivå 2 nytt 1 · "1. Beräkna – ta bort ett mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak · Stora tal nivå 2 nytt 2 · "1. Beräkna – ta bort ett mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak · Stora tal nivå 2 nytt 3 · "1. Beräkna – ta bort ett mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak7/k3/d7-pluggtillprov · 2Negativa tal› · "3. Beräkna – visa mellanled" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k3/d7-pluggtillprov · 2Negativa tal› · "4. Beräkna – visa mellanled" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak8/k1/addsub-brak.html · 1Blad 1 · "3. Beräkna – visa mellanled, svara i enklaste form" [data:kravt] 4 rader, alla med plats
+✓ ak8/k1/addsub-brak.html · 1Blad 1 · "4. Beräkna med bråktal – visa mellanled och svara i enklaste" [data:kravt] 4 rader, alla med plats
+✓ ak8/k1/addsub-brak.html · 1Blad 1 · "5. Beräkna med blandad form – visa mellanled, svara i enklas" [data:kravt] 4 rader, alla med plats
+✓ ak8/k1/addsub-brak.html · 2Blad 2 · "1. Beräkna – visa mellanled (behöver inte visa förlängning) " [data:kravt] 3 rader, alla med plats
+✓ ak8/k1/addsub-brak.html · 2Blad 2 · "2. Beräkna – visa mellanled och svara i enklaste form" [data:kravt] 3 rader, alla med plats
+✓ ak8/k1/addsub-brak.html · 2Blad 2 · "3. Beräkna – visa mellanled (behöver inte visa förlängning) " [data:kravt] 3 rader, alla med plats
+✓ ak8/k1/addsub-brak.html · 2Blad 2 · "4. Beräkna – visa mellanled (behöver inte visa förlängning) " [data:kravt] 2 rader, alla med plats
+✓ ak8/k1/addsub-brak.html · 2Blad 2 · "5. Beräkna – visa mellanled (behöver inte visa förlängning) " [data:kravt] 2 rader, alla med plats
+✓ ak8/k1/berakningar.html · 2Små tal · "2. Beräkna – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k1/berakningar.html · 2Små tal · "4. Beräkna – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k1/berakningar.html · 4Stora och små tal · "1. Beräkna – visa mellanled" [data:kravt] 3 rader, alla med plats
+✓ ak8/k1/berakningar.html · 4Stora och små tal · "2. Beräkna – visa mellanled" [data:kravt] 3 rader, alla med plats
+✓ ak8/k1/berakningar.html · 4Stora och små tal · "3. Beräkna – visa mellanled" [data:kravt] 3 rader, alla med plats
+✓ ak8/k1/berakningar.html · 4Stora och små tal · "4. Beräkna – visa mellanled" [data:kravt] 3 rader, alla med plats
+✓ ak8/k1/div-brak.html · 1Blad 1 · "4. Beräkna med metoden förlänga – visa mellanledet som stapl" [data:kravt] 3 rader, alla med plats
+✓ ak8/k1/div-brak.html · 1Blad 1 · "5. Beräkna med metoden invertera – visa mellanled, svara i e" [data:kravt] 3 rader, alla med plats
+✓ ak8/k1/div-brak.html · 2Blad 2 · "1. Beräkna – visa mellanled (två varianter går bra)" [data:kravt] 3 rader, alla med plats
+✓ ak8/k1/div-brak.html · 2Blad 2 · "3. Beräkna – visa mellanled, förkorta innan beräkning" [data:kravt] 2 rader, alla med plats
+✓ ak8/k1/div-brak.html · 2Blad 2 · "4. Beräkna – visa mellanled, svara i enklaste form" [data:kravt] 3 rader, alla med plats
+✓ ak8/k1/mult-brak.html · 1Blad 1 · "2. Beräkna – visa mellanled och svara i enklaste form" [data:kravt] 4 rader, alla med plats
+✓ ak8/k1/mult-brak.html · 2Blad 2 · "1. Beräkna – visa mellanled och förenkla innan beräkning, sv" [data:kravt] 3 rader, alla med plats
+✓ ak8/k1/mult-brak.html · 2Blad 2 · "3. Beräkna – visa mellanled, förenkla innan beräkning, svara" [data:kravt] 3 rader, alla med plats
+✓ ak8/k1/rakna-med-brak.html · 1Grunder i bråk · "7. Förläng — visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 1 · "1. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 1 · "2. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 1 · "6. Förenkla uttrycket – visa mellanled – och beräkna värdet " [data:kravt] 3 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 1 · "9. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 1 · "14. Förenkla uttrycket – visa mellanled – och beräkna värdet" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 2 · "1. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 2 · "2. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 2 · "3. Förenkla uttrycket – visa mellanled" [data:kravt] 3 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 2 · "4. Linus har (13x + 3) hockeybilder. Han ger bort (4x − 5) b" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 2 · "5. Förenkla uttrycket" [data:kravt] 3 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 2 · "6. Förenkla uttrycket" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 2 · "7. Skriv ett uttryck för längden av den röda sträckan och fö" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 2 · "9. Maja köper x kg äpplen och y kg päron. Noa köper y kg äpp" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 2 · "10. Bilden visar en rektangel och en liksidig triangel" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 3 · "1. Förenkla uttrycket – visa mellanled" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 3 · "2. Förenkla uttrycket – visa mellanled – och beräkna värdet " [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 3 · "3. Förenkla uttrycket – visa mellanled" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 3 · "4. Summan av två uttryck är 5x − 3b + 14. Det ena uttrycket " [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 3 · "5. Summan av två uttryck är x + y. Det ena uttrycket är x8 −" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 3 · "8. Figuren visar två rektanglar" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 1 · "2. Multiplicera in i parentesen och förenkla uttrycket" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 1 · "5. Skriv ett uttryck för vad tre suddgummin och två anteckni" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 2 · "1. Förenkla uttrycken" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 2 · "4. Förenkla uttrycket" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 2 · "7. Multiplicera in i parentesen och förenkla uttrycket" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 3 · "1. Förenkla uttrycket" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 3 · "5. Förenkla uttrycket" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 3 · "7. Förenkla uttrycket" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 3 · "8. Skriv ett förenklat uttryck för arean av" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 3 · "9. Skriv ett förenklat uttryck för arean av det färgade områ" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · Fördjupning · "1. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · Fördjupning · "2. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · Fördjupning · "3. Skriv ett uttryck för figurens area och förenkla det" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · Fördjupning · "4. Förenkla uttrycket – visa mellanled" [data:kravt] 3 rader, alla med plats
+✓ ak8/k2/d3-parentes · Fördjupning · "5. Skriv ett uttryck för det färgade områdets area och fören" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 1Minus eller plus framför  · "1. Förenkla uttrycket – visa mellanled" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · 1Minus eller plus framför  · "2. Förenkla uttrycket – visa mellanled – och beräkna värdet " [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 1Minus eller plus framför  · "3. Förenkla uttrycket – visa mellanled" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · 1Minus eller plus framför  · "4. Summan av två uttryck är 5x − 3b + 14. Det ena uttrycket " [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 1Minus eller plus framför  · "5. Summan av två uttryck är x + y. Det ena uttrycket är x8 −" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 1Minus eller plus framför  · "8. Figuren visar två rektanglar" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 2Multiplikation med parent · "1. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · 2Multiplikation med parent · "2. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · 2Multiplikation med parent · "3. Skriv ett uttryck för figurens area och förenkla det" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 2Multiplikation med parent · "4. Förenkla uttrycket – visa mellanled" [data:kravt] 3 rader, alla med plats
+✓ ak8/k2/d3-parentes · 2Multiplikation med parent · "5. Skriv ett uttryck för det färgade områdets area och fören" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 1Nivå 1 · "1. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · 1Nivå 1 · "2. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · 1Nivå 1 · "3. Skriv ett uttryck för figurens area och förenkla det" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 1Nivå 1 · "4. Förenkla uttrycket – visa mellanled" [data:kravt] 3 rader, alla med plats
+✓ ak8/k2/d3-parentes · 1Nivå 1 · "5. Skriv ett uttryck för det färgade områdets area och fören" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 2Nivå 2 · "1. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · 2Nivå 2 · "2. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · 2Nivå 2 · "3. Skriv ett uttryck för figurens area och förenkla det" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 2Nivå 2 · "4. Förenkla uttrycket – visa mellanled" [data:kravt] 3 rader, alla med plats
+✓ ak8/k2/d3-parentes · 2Nivå 2 · "5. Skriv ett uttryck för det färgade områdets area och fören" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 3Nivå 3 · "1. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · 3Nivå 3 · "2. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · 3Nivå 3 · "3. Skriv ett uttryck för figurens area och förenkla det" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 3Nivå 3 · "4. Förenkla uttrycket – visa mellanled" [data:kravt] 3 rader, alla med plats
+✓ ak8/k2/d3-parentes · 3Nivå 3 · "5. Skriv ett uttryck för det färgade områdets area och fören" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 1Nivå 1 · "2. Multiplicera in i parentesen och förenkla uttrycket" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · 1Nivå 1 · "5. Skriv ett uttryck för vad tre suddgummin och två anteckni" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 2Nivå 2 · "1. Förenkla uttrycken" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · 2Nivå 2 · "4. Förenkla uttrycket" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · 2Nivå 2 · "7. Multiplicera in i parentesen och förenkla uttrycket" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · 3Nivå 3 · "1. Förenkla uttrycket" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · 3Nivå 3 · "5. Förenkla uttrycket" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · 3Nivå 3 · "7. Förenkla uttrycket" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · 3Nivå 3 · "8. Skriv ett förenklat uttryck för arean av" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · 3Nivå 3 · "9. Skriv ett förenklat uttryck för arean av det färgade områ" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 4Fördjupning · "1. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · 4Fördjupning · "2. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · 4Fördjupning · "3. Skriv ett uttryck för figurens area och förenkla det" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 4Fördjupning · "4. Förenkla uttrycket – visa mellanled" [data:kravt] 3 rader, alla med plats
+✓ ak8/k2/d3-parentes · 4Fördjupning · "5. Skriv ett uttryck för det färgade områdets area och fören" [data:kravt] 1 rader, alla med plats
+
+LEGACY-VOKABULÄR (2 poster — mål: noll)
+  ✓ "talsorterna var för sig" — alla sådana grupper bär nu flaggan; posten kan tas bort
+  ✓ "dubbla och halvera" — alla sådana grupper bär nu flaggan; posten kan tas bort
+
+183 grupper med mellanledskrav i DATAN · ingen drift
+✓ MELLANLED-GRIND GRÖN

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matematik · Bråk · Räkna med former</title>
+<!-- RÄKNA MED FORMER (nivå 1 och 2), dagens tredje Öva-blad i Byta form, ordagrant och oförändrat. Det ligger kvar här
+     tills d5 (Addition och subtraktion) migreras (order Joachim 2026-12-23, "Bygg om Bråk d1 och d2 i k1-formatet").
+     Bladet och dess kärna: js/motor/blad/blad-k2-d2.js (bantad till Räkna med former); evidensen på brak-add:rakna och
+     brak-sub:rakna i kapitel 2:s store, nivånycklarna som förut (brak2_niva_rakna, brak2_naddNiva2_rakna). Nås från
+     Byta forms momentsida (index.html?moment=rakna-former) och den gamla adressen index.html?visa=uppgift:3. -->
+<link rel="stylesheet" href="../../../fonts/fonts.css?v=d5d13317">
+<!-- Uttryckscellernas stil (formkedjan och Heltal och bråk, Räkna med former nivå 1 och 2). FÖRE sjuans kanon: där båda sätter samma
+     egenskap vinner sjuans ark, som på k1-sidorna. Utskriftsradens ram tas bort i ak7-brakblad-kanon.css. -->
+<link rel="stylesheet" href="../../../js/motor/blad/ak8-blad-ui.css?v=898991e4">
+<link rel="stylesheet" href="../../../js/motor/blad/ak7-delkapitel-kanon.css?v=3ed76829">
+<link rel="stylesheet" href="../../../js/motor/blad/ak7-brakblad-kanon.css?v=8dee1ec3">
+<link rel="stylesheet" href="../../../js/motor/navram/navram.css?v=6ee6b4b0">
+<!-- Keypadens formgivning: DELAD fil. Låg förr som en ordagrann kopia här. -->
+<link rel="stylesheet" href="../../../js/motor/keypad.css?v=854b92c9">
+<style>
+/* Sidspecifika + isärdrivna regler (kvar efter css-flytten 2026-09-19). Det delade ligger i ak7-delkapitel-kanon.css + ak7-brakblad-kanon.css, länkade ovan. */
+:root{
+  --ink:#12110f; --ink-soft:#3d3630; --ink-faint:#7a6e65;
+  --paper:#f6f1e8; --paper-lt:#faf7f1; --paper-dk:#ede6d6;
+  --navy:#0f1e2e; --navy-mid:#1a3045;
+  --gold:#9a7228; --gold-lt:#c49a40;
+  --blue:#1b4b8a; --blue-lt:#2560a8;
+  --green:#2d6a4f;
+
+  --serif:'Cormorant Garamond', Georgia, serif;
+  --cinzel:'Cinzel', 'Times New Roman', serif;
+  --body:'Source Serif 4', Georgia, serif;
+}
+.placeholder-note{
+  display:flex;gap:13px;align-items:flex-start;
+  background:var(--paper-dk);border-radius:5px;padding:15px 17px;
+  font-size:13px;color:var(--ink-soft);line-height:1.6;
+}
+.placeholder-note .pn-icon{font-size:17px;flex-shrink:0;}
+/* ── FLIKRAD (delkapitlets undersidor) ── */.tab-row{
+  max-width:920px;margin:0 auto;padding:28px 28px 0;
+  display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;
+  border-bottom:1px solid var(--paper-dk);
+  -webkit-overflow-scrolling:touch;
+}
+.tab-btn{
+  flex-shrink:0;
+  font-family:var(--cinzel);font-size:12px;font-weight:500;letter-spacing:.06em;
+  color:var(--ink-faint);background:none;border:none;cursor:pointer;
+  padding:13px 17px;border-bottom:3px solid transparent;
+  transition:color .15s, border-color .15s;white-space:nowrap;
+}
+@keyframes panelIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.ovn-grupp-rubrik{
+  font-family:'Source Serif 4',Georgia,serif;
+  font-size:21px;font-weight:700;
+  color:var(--ink);margin-bottom:14px;
+  letter-spacing:-.005em;
+}
+.ovn-in{
+  width:90px;height:42px;text-align:center;
+  font-family:'Source Serif 4',Georgia,serif;font-size:20px;font-weight:600;
+  border:2px solid var(--c-rakna);border-radius:6px;
+  background:#fff;color:var(--c-rakna);outline:none;padding:0 6px;
+  font-feature-settings:'tnum';
+  transition:background .2s, border-color .2s, color .2s;
+}
+/* Pulserande blink när rättning sker */@keyframes ovn-pulse{
+  0%   { transform:scale(1);   }
+  40%  { transform:scale(1.08);}
+  100% { transform:scale(1);   }
+}
+@keyframes ovn-mark-in{
+  from{ transform:scale(0); opacity:0; }
+  to  { transform:scale(1); opacity:1; }
+}
+/* Skärmtangentbord – samma stil som öva-delen */
+/* Delad AK8_UI-keypad (migrerad från egen .ovn-keypad). ALLTID fixed nedtill; keypad-clearance.js
+   sätter mätt body-padding. Universella nav-paletten (--paper-lt m.fl.) finns i sidans :root. */
+.kp-kbrakbtn{color:var(--navy);}
+.kp-kbrak{display:inline-flex;flex-direction:column;align-items:center;line-height:1;gap:1.5px;}
+.kp-kbrak-f{width:13px;height:7px;border:1.4px solid currentColor;border-radius:2px;}
+.kp-kbrak-l{width:18px;height:2.5px;background:currentColor;}
+@keyframes konfetti-fall{
+  0%   { transform:translateY(0) rotate(0deg);   opacity:1; }
+  100% { transform:translateY(110vh) rotate(720deg); opacity:1; }
+}
+@media print{
+  .topnav,.hero,.tab-row,.lecture-list,.lecture-player,footer,
+    .keypad,.ovn-keypad,.ovn-kontroll-rad,.ovn-skriv-ut,
+    .konfetti-lager,.ovn-mark{display:none !important;}
+}
+/* ============================================================
+   TILLÄGG FÖR DELKAPITEL 5 · BRÅK – ADDITION & SUBTRAKTION
+   ============================================================ */
+
+/* Variabler som motorns CSS refererar till men som saknades i mallen */:root{
+  --c-rakna:#16a34a;
+  --success:#16a34a; --success-bg:#dcfce7;
+  --error:#dc2626;   --error-bg:#fee2e2;
+  --bg-warm:#f3ecdd;
+  --mono:'Source Serif 4',Georgia,serif;
+  --rod:#b23b2e; --rod-lt:#c0392b;
+  --las:#9a9388;
+}
+/* ── Färgkodade & låsbara flikar ── */.tab-btn{display:inline-flex;align-items:center;}
+.placeholder-note{
+  max-width:920px;margin:32px auto;padding:30px 28px;
+  background:var(--paper-lt);border:1px dashed var(--paper-dk);border-radius:6px;
+  text-align:center;color:var(--ink-faint);font-size:14px;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.placeholder-note .pn-icon{font-size:30px;opacity:.6;}
+/* ── Svarsbråk: heltalsruta + täljare/streck/nämnare med inmatning ── */.brak-svar{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;margin-left:2px;}
+.brak-hel{width:34px;height:48px;}
+.brak-svar-frak .ovn-in{width:34px;height:27px;font-size:17px;padding:0 2px;}
+.brak-svar-frak .ovn-brak-strecket{height:2px;background:var(--ink);width:100%;min-width:34px;margin:2px 0;}
+@media(max-width:600px){
+  .brak-svar-frak .ovn-in{width:36px;}
+  .brak-hel{width:36px;}
+}
+.brak-heltal{width:64px;}
+.bl-fall{display:inline-flex;flex-direction:column;align-items:center;gap:3px;vertical-align:middle;}
+.bl-etikett{font-family:var(--cinzel);font-size:10px;letter-spacing:.06em;color:var(--ink-faint);text-transform:uppercase;}
+.bl-fall{display:inline-flex;flex-direction:column;align-items:flex-start;gap:3px;}
+.bl-etikett{font-family:var(--cinzel);font-size:10px;letter-spacing:.07em;color:var(--ink-faint);text-transform:uppercase;}
+.blad-nav-btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--cinzel,'Cinzel');font-size:12.5px;letter-spacing:.03em;color:var(--ink-soft,#3d3630);background:var(--paper-lt,#faf7f1);border:1px solid var(--paper-dk,#ede6d6);border-radius:8px;padding:9px 15px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,box-shadow .15s;}
+.blad-nav-btn:hover{border-color:var(--gold-lt,#c49a40);color:var(--ink,#12110f);}
+.blad-nav-nr{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;flex-shrink:0;background:var(--paper-dk,#ede6d6);color:var(--ink-faint,#7a6e65);font-family:var(--cinzel,'Cinzel');font-size:11px;font-weight:600;transition:background .15s,color .15s;}
+.blad-nav-btn.is-active{background:var(--navy,#0f1e2e);border-color:var(--navy,#0f1e2e);color:#fff;box-shadow:0 3px 10px rgba(15,30,46,.18);}
+.blad-nav-btn.is-active .blad-nav-nr{background:var(--gold-lt,#c49a40);color:var(--navy,#0f1e2e);}
+.fard-skill-titel{font-family:var(--serif,'Cormorant Garamond');font-size:15.5px;font-weight:500;color:var(--ink,#12110f);line-height:1.25;}
+.blad-mount[hidden]{display:none;}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="nav-brand">Matematik <span>·</span> Åk 7</div>
+  <div class="nav-crumbs">
+    <a href="../../../index.html">Hem</a>
+    <span class="crumb-sep">›</span>
+    <a href="../../../ak7.html">Åk 7</a>
+    <span class="crumb-sep">›</span>
+    <a href="../../../ak7-k2.html">Kapitel 2 · Bråk</a>
+    <span class="crumb-sep">›</span>
+    <a href="index.html?moment=rakna-former">Byta form</a>
+    <span class="crumb-sep">›</span>
+    <span class="crumb-current">Räkna med former</span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-eyebrow">Delkapitel 2 · Kapitel 2</div>
+  <h1 class="hero-title">Räkna med <em>former</em></h1>
+  <a class="hero-back" id="nf-tillbaka" href="index.html?moment=rakna-former">← Tillbaka</a>
+</header>
+
+<section class="tab-panel is-active" data-panel="ova">
+  <div class="ovn-wrap" id="sheet-rakna"></div>
+</section>
+
+<footer>
+  <div>Digitalt läromedel i matematik</div>
+  <span>Kapitel 2 · Delkapitel 2</span>
+</footer>
+
+<script src="../../../js/motor/blad/ak8-blad-ui.js?v=25be6b72"></script>
+<!-- Räkna med former, nivå 1 och 2: den delade rättaren och k2-storen (evidens per rad). -->
+<script src="../../../js/motor/blad/likhetsrattare.js?v=2ba96541"></script>
+<script src="../../../js/mastery-karna.js?v=9bb61aab"></script>
+<script src="../../../js/mastery-k2.js?v=f9bb346c"></script>
+<script src="../../../js/motor/blad/blad-k2-d2.js?v=1bb6e67a"></script>
+<script>
+/* TILLBAKA: ?retur= (relativ adress, som uppgiftssidornas) går före; annars momentsidan med Räkna med former vald. */
+(function(){
+  var r = null; try { r = new URLSearchParams(location.search).get('retur'); } catch(e){}
+  var s = String(r || '').replace(/[\u0000- ]/g, '');
+  if(s && !/^[a-z][a-z0-9+.\-]*:/i.test(s) && !/^[\/\\]/.test(s)) document.getElementById('nf-tillbaka').href = r;
+})();
+</script>
+<script src="../../../js/motor/keypad-clearance.js?v=3acb2b62"></script>
+<script src="../../../js/elevfeedback.js?v=6ddfcedb" defer></script>
+</body>
+</html>

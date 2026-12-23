@@ -3,18 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Matematik · Byta form</title>
+<title>Matematik · Bråk · Byta form</title>
+<!-- MOMENTSIDAN för kapitel 2 Bråk, Del 2 Byta form (åk 7) i K1-FORMATET (order Joachim 2026-12-23, "Bygg om Bråk d1
+     och d2 i k1-formatet"), som k1 d6 och sjuans procent. Tre moment, ett per befintligt löv, alla kärna i åk 7
+     (Momentsida.horisont): Blandad form och bråkform, Decimaltal och blandad form (ingen metodträning tills vidare) och
+     Tid i bråkform. ÖVERST i varje moment: Stöd: Bråkform och decimalform — en länk till k1 d4:s moment (ingen kopia),
+     som Stöd: Byta form i procenten, aldrig låst. Sedan Blad 1–3 (A och B), spärren per moment (NivaRad), "<Momentet>,
+     Test 1" och metodträningen (momentets drill i färdighetsträningen i k2-ramen, KONVENTIONER METODTRÄNING B1).
+     RÄKNA MED FORMER (dagens tredje Öva-blad) ligger kvar tills d5 migreras: sist i listan, med bladet på
+     rakna-former.html (blad-k2-d2.js, bantad till det bladet). Momenten, bladen och testen:
+     js/motor/blad/blad-k2-d2-moment.js (ur doc/innehall/k2-d2-byta-form-k1.md). Uppgiftssidan: uppgift.html bredvid.
+     Samma adress som den gamla sidan; de gamla adresserna ?visa=uppgift:1|2|3 (Bråk ↔ decimal, Blandad form, Räkna med
+     former) leder till bladet där de flesta av det gamla bladets uppgifter står nu (BLAD_K2_BF.gammalAdress). De gamla
+     nivånycklarna översätts generöst i momentfilen (BLAD_K2_BF.oversattSparren). Skalet: js/motor/arbetsyta/momentsida.js. -->
 <link rel="stylesheet" href="../../../fonts/fonts.css?v=d5d13317">
-<!-- Uttryckscellernas stil (formkedjan och Heltal och bråk, Räkna med former nivå 1 och 2). FÖRE sjuans kanon: där båda sätter samma
-     egenskap vinner sjuans ark, som på k1-sidorna. Utskriftsradens ram tas bort i ak7-brakblad-kanon.css. -->
-<link rel="stylesheet" href="../../../js/motor/blad/ak8-blad-ui.css?v=898991e4">
 <link rel="stylesheet" href="../../../js/motor/blad/ak7-delkapitel-kanon.css?v=3ed76829">
-<link rel="stylesheet" href="../../../js/motor/blad/ak7-brakblad-kanon.css?v=8dee1ec3">
 <link rel="stylesheet" href="../../../js/motor/navram/navram.css?v=6ee6b4b0">
-<!-- Keypadens formgivning: DELAD fil. Låg förr som en ordagrann kopia här. -->
-<link rel="stylesheet" href="../../../js/motor/keypad.css?v=854b92c9">
+<link rel="stylesheet" href="../../../js/motor/arbetsyta/momentsida.css?v=3af5936c">
 <style>
-/* Sidspecifika + isärdrivna regler (kvar efter css-flytten 2026-09-19). Det delade ligger i ak7-delkapitel-kanon.css + ak7-brakblad-kanon.css, länkade ovan. */
 :root{
   --ink:#12110f; --ink-soft:#3d3630; --ink-faint:#7a6e65;
   --paper:#f6f1e8; --paper-lt:#faf7f1; --paper-dk:#ede6d6;
@@ -22,279 +28,172 @@
   --gold:#9a7228; --gold-lt:#c49a40;
   --blue:#1b4b8a; --blue-lt:#2560a8;
   --green:#2d6a4f;
-
   --serif:'Cormorant Garamond', Georgia, serif;
   --cinzel:'Cinzel', 'Times New Roman', serif;
   --body:'Source Serif 4', Georgia, serif;
 }
-.placeholder-note{
-  display:flex;gap:13px;align-items:flex-start;
-  background:var(--paper-dk);border-radius:5px;padding:15px 17px;
-  font-size:13px;color:var(--ink-soft);line-height:1.6;
-}
-.placeholder-note .pn-icon{font-size:17px;flex-shrink:0;}
-/* ── FLIKRAD (delkapitlets undersidor) ── */.tab-row{
-  max-width:920px;margin:0 auto;padding:28px 28px 0;
-  display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;
-  border-bottom:1px solid var(--paper-dk);
-  -webkit-overflow-scrolling:touch;
-}
-.tab-btn{
-  flex-shrink:0;
-  font-family:var(--cinzel);font-size:12px;font-weight:500;letter-spacing:.06em;
-  color:var(--ink-faint);background:none;border:none;cursor:pointer;
-  padding:13px 17px;border-bottom:3px solid transparent;
-  transition:color .15s, border-color .15s;white-space:nowrap;
-}
-@keyframes panelIn{from{opacity:0}to{opacity:1}}
-@keyframes fadeUp{
-  from{opacity:0;transform:translateY(18px)}
-  to{opacity:1;transform:translateY(0)}
-}
-.ovn-grupp-rubrik{
-  font-family:'Source Serif 4',Georgia,serif;
-  font-size:21px;font-weight:700;
-  color:var(--ink);margin-bottom:14px;
-  letter-spacing:-.005em;
-}
-.ovn-in{
-  width:90px;height:42px;text-align:center;
-  font-family:'Source Serif 4',Georgia,serif;font-size:20px;font-weight:600;
-  border:2px solid var(--c-rakna);border-radius:6px;
-  background:#fff;color:var(--c-rakna);outline:none;padding:0 6px;
-  font-feature-settings:'tnum';
-  transition:background .2s, border-color .2s, color .2s;
-}
-/* Pulserande blink när rättning sker */@keyframes ovn-pulse{
-  0%   { transform:scale(1);   }
-  40%  { transform:scale(1.08);}
-  100% { transform:scale(1);   }
-}
-@keyframes ovn-mark-in{
-  from{ transform:scale(0); opacity:0; }
-  to  { transform:scale(1); opacity:1; }
-}
-/* Skärmtangentbord – samma stil som öva-delen */
-/* Delad AK8_UI-keypad (migrerad från egen .ovn-keypad). ALLTID fixed nedtill; keypad-clearance.js
-   sätter mätt body-padding. Universella nav-paletten (--paper-lt m.fl.) finns i sidans :root. */
-.kp-kbrakbtn{color:var(--navy);}
-.kp-kbrak{display:inline-flex;flex-direction:column;align-items:center;line-height:1;gap:1.5px;}
-.kp-kbrak-f{width:13px;height:7px;border:1.4px solid currentColor;border-radius:2px;}
-.kp-kbrak-l{width:18px;height:2.5px;background:currentColor;}
-@keyframes konfetti-fall{
-  0%   { transform:translateY(0) rotate(0deg);   opacity:1; }
-  100% { transform:translateY(110vh) rotate(720deg); opacity:1; }
-}
-@media print{
-  .topnav,.hero,.tab-row,.lecture-list,.lecture-player,footer,
-    .keypad,.ovn-keypad,.ovn-kontroll-rad,.ovn-skriv-ut,
-    .konfetti-lager,.ovn-mark{display:none !important;}
-}
-/* ============================================================
-   TILLÄGG FÖR DELKAPITEL 5 · BRÅK – ADDITION & SUBTRAKTION
-   ============================================================ */
-
-/* Variabler som motorns CSS refererar till men som saknades i mallen */:root{
-  --c-rakna:#16a34a;
-  --success:#16a34a; --success-bg:#dcfce7;
-  --error:#dc2626;   --error-bg:#fee2e2;
-  --bg-warm:#f3ecdd;
-  --mono:'Source Serif 4',Georgia,serif;
-  --rod:#b23b2e; --rod-lt:#c0392b;
-  --las:#9a9388;
-}
-/* ── Färgkodade & låsbara flikar ── */.tab-btn{display:inline-flex;align-items:center;}
-.placeholder-note{
-  max-width:920px;margin:32px auto;padding:30px 28px;
-  background:var(--paper-lt);border:1px dashed var(--paper-dk);border-radius:6px;
-  text-align:center;color:var(--ink-faint);font-size:14px;
-  display:flex;flex-direction:column;align-items:center;gap:10px;
-}
-.placeholder-note .pn-icon{font-size:30px;opacity:.6;}
-/* ── Svarsbråk: heltalsruta + täljare/streck/nämnare med inmatning ── */.brak-svar{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;margin-left:2px;}
-.brak-hel{width:34px;height:48px;}
-.brak-svar-frak .ovn-in{width:34px;height:27px;font-size:17px;padding:0 2px;}
-.brak-svar-frak .ovn-brak-strecket{height:2px;background:var(--ink);width:100%;min-width:34px;margin:2px 0;}
-@media(max-width:600px){
-  .brak-svar-frak .ovn-in{width:36px;}
-  .brak-hel{width:36px;}
-}
-.brak-heltal{width:64px;}
-.bl-fall{display:inline-flex;flex-direction:column;align-items:center;gap:3px;vertical-align:middle;}
-.bl-etikett{font-family:var(--cinzel);font-size:10px;letter-spacing:.06em;color:var(--ink-faint);text-transform:uppercase;}
-.bl-fall{display:inline-flex;flex-direction:column;align-items:flex-start;gap:3px;}
-.bl-etikett{font-family:var(--cinzel);font-size:10px;letter-spacing:.07em;color:var(--ink-faint);text-transform:uppercase;}
-.blad-nav-btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--cinzel,'Cinzel');font-size:12.5px;letter-spacing:.03em;color:var(--ink-soft,#3d3630);background:var(--paper-lt,#faf7f1);border:1px solid var(--paper-dk,#ede6d6);border-radius:8px;padding:9px 15px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,box-shadow .15s;}
-.blad-nav-btn:hover{border-color:var(--gold-lt,#c49a40);color:var(--ink,#12110f);}
-.blad-nav-nr{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;flex-shrink:0;background:var(--paper-dk,#ede6d6);color:var(--ink-faint,#7a6e65);font-family:var(--cinzel,'Cinzel');font-size:11px;font-weight:600;transition:background .15s,color .15s;}
-.blad-nav-btn.is-active{background:var(--navy,#0f1e2e);border-color:var(--navy,#0f1e2e);color:#fff;box-shadow:0 3px 10px rgba(15,30,46,.18);}
-.blad-nav-btn.is-active .blad-nav-nr{background:var(--gold-lt,#c49a40);color:var(--navy,#0f1e2e);}
-.fard-skill-titel{font-family:var(--serif,'Cormorant Garamond');font-size:15.5px;font-weight:500;color:var(--ink,#12110f);line-height:1.25;}
-.blad-mount[hidden]{display:none;}
+/* Momentsidans formgivning (skalet): js/motor/arbetsyta/momentsida.css. */
 </style>
-
+</head>
 <body>
 
 <nav class="topnav">
-  <div class="nav-brand">Matematik <span>·</span> Åk 7</div>
+  <div class="nav-brand">Matematik<span class="nav-sep">·</span><span>Åk 7</span></div>
   <div class="nav-crumbs">
-    <a href="../../../index.html">Hem</a>
+    <a href="../../../index.html">Matematikbok</a>
     <span class="crumb-sep">›</span>
-    <a href="../../../ak7.html">Åk 7</a>
+    <a href="../../../ak7.html">Årskurs 7</a>
     <span class="crumb-sep">›</span>
-    <a href="../../../ak7-k2.html">Kapitel 2 · Bråk</a>
+    <a href="../../../ak7-k2.html">Kapitel 2</a>
     <span class="crumb-sep">›</span>
     <span class="crumb-current">Byta form</span>
   </div>
 </nav>
 
-<header class="hero">
-  <div class="hero-eyebrow">Delkapitel 2 · Kapitel 2</div>
-  <h1 class="hero-title">Byta <em>form</em></h1>
-  <p class="hero-desc">Träna på att gå mellan bråkform, blandad form och decimalform. Arbeta igenom delarna i ordning – när de tre övningsdelarna är klara låses testet upp.</p>
-  <a class="hero-back" href="../../../ak7-k2.html">← Alla delkapitel</a>
+<div class="nf-topp"><a class="nf-tillbaka" id="nf-tillbaka" href="../../../ak7-k2.html">← Tillbaka</a></div>
+<header class="nf-huvud">
+  <span class="nf-kapitel">Bråk</span>
+  <h1>Byta form</h1>
 </header>
 
-<!-- FLIKRAD (val-rad) — flik-växlingen wireas av blad-k2-d2.js via #tab-row -->
-<div class="tab-row" id="tab-row">
-  <button class="tab-btn is-active" data-tab="ova">Öva</button>
-  <button class="tab-btn" data-tab="fardighet">Färdighetsträning</button>
-  <button class="tab-btn" data-tab="test">Test</button>
-</div>
-
-<!-- NAVIGATIONSRAMEN ritas hit (lagerväxlare + två spalter). Flikraden ovan
-     göms av navram-delkapitel.js men står KVAR — motorfilen läser #tab-row. -->
 <div id="navram"></div>
 
-<!-- PANEL: ÖVA — blad-nav + ett blad i taget (renderas av blad-k2-d2.js in i sheet-*) -->
-<section class="tab-panel is-active" data-panel="ova">
-  <div class="blad-nav" id="blad-nav" role="tablist" aria-label="Delkapitlets blad"></div>
-  <div id="blad-btform" class="blad-mount" hidden><div class="ovn-wrap" id="sheet-btform"></div></div>
-  <div id="blad-blandad" class="blad-mount" hidden><div class="ovn-wrap" id="sheet-blandad"></div></div>
-  <div id="blad-rakna" class="blad-mount" hidden><div class="ovn-wrap" id="sheet-rakna"></div></div>
-</section>
-
-<!-- PANEL: FÄRDIGHETSTRÄNING -->
-<section class="tab-panel" data-panel="fardighet">
-  <div class="fard-layout">
-    <div class="fard-lista" id="fardighet-lista" role="tablist" aria-label="Färdigheter"></div>
-    <div class="fard-scen" id="fard-scen">
-      <div class="fard-tom" id="fard-tom"><p>Välj en färdighet till vänster</p></div>
-      <iframe class="fard-frame" id="fard-frame" title="Färdighetsdrill" loading="lazy"></iframe>
-    </div>
+<!-- Vyerna byggs här och flyttas in i ramens ytor (samma mönster som referenssidan). Mina kunskaper: kapitel 2:s
+     kunskapslägessida (karta och självskattning), som förut. -->
+<div id="scener" hidden>
+  <div class="nr-scen" id="scen-moment"></div>
+  <div class="nr-mview is-on" id="mv-kunskapslage">
+    <iframe class="nr-karta-frame" id="karta-frame" title="Kunskapsläge" loading="lazy"
+            src="../kunskapslage/index.html?embed=1"></iframe>
   </div>
-</section>
-
-<!-- PANEL: TEST -->
-<section class="tab-panel" data-panel="test">
-  <div style="max-width:920px;margin:24px auto;padding:28px;background:var(--paper-lt,#faf7f1);border:1px solid var(--paper-dk,#ede6d6);border-left:4px solid var(--gold,#9a7228);border-radius:6px;text-align:center;color:var(--ink-soft,#3d3630);">
-    <h3 style="font-family:var(--cinzel);font-size:20px;color:var(--ink,#12110f);margin-bottom:8px;">Test</h3>
-    <p style="font-size:14px;line-height:1.6;max-width:480px;margin:0 auto;">Bygg ett eget prov ur kapitlets färdigheter i provbyggaren. Filtrera på delkapitel och färg, gör det på skärmen — det rättas och färgar kartan.</p>
-    <a href="../../../ak7-k2-ram.html?view=test-config&del=k2d2" style="display:inline-block;margin-top:16px;font-family:var(--cinzel,'Cinzel');font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--navy,#0f1e2e);padding:10px 20px;border-radius:5px;text-decoration:none;">Till kapitlets provbyggare →</a>
+  <div class="nr-mview" id="mv-sjalvskattning">
+    <iframe class="nr-karta-frame" id="sjalv-frame" title="Självskattning" loading="lazy"
+            src="../kunskapslage/index.html?embed=1&amp;tab=sjalv"></iframe>
   </div>
-</section>
+</div>
 
 <footer>
   <div>Digitalt läromedel i matematik</div>
-  <span>Kapitel 2 · Delkapitel 2</span>
+  <span>Byta form</span>
 </footer>
 
-<script src="../../../js/motor/blad/ak8-blad-ui.js?v=25be6b72"></script>
-<!-- Räkna med former, nivå 1 och 2: den delade rättaren och k2-storen (evidens per rad). -->
-<script src="../../../js/motor/blad/likhetsrattare.js?v=2ba96541"></script>
-<script src="../../../js/mastery-karna.js?v=9bb61aab"></script>
-<script src="../../../js/mastery-k2.js?v=f9bb346c"></script>
-<script src="../../../js/motor/blad/blad-k2-d2.js?v=502ab3b1"></script>
-
-<!-- TAXONOMI: k2 (Blandad form) + k1 (bråk↔decimal återanvänds via delatMed — single-source) -->
-<script src="../../../js/data/k2-taxonomi.js?v=741828d2"></script>
-<script src="../../../js/data/k2-fardiga-test.js?v=c6c23681"></script>
-<script src="../../../js/data/k1-taxonomi.js?v=e484b69d"></script>
-
-<!-- NAVIGATIONSRAMEN: delad nivårad + ram + delkapitel-receptet -->
+<script src="../../../js/data/k2-taxonomi.js?v=781e37af"></script>
+<script src="../../../js/motor/blad/blad-k2-d2-moment.js?v=89eee4bc"></script>
 <script src="../../../js/motor/blad/nivarad.js?v=c84c8bdb"></script>
 <script src="../../../js/motor/navram/navram.js?v=35d66bdb"></script>
-<script src="../../../js/motor/navram/navram-delkapitel.js?v=5864a7c7"></script>
-
-<!-- SKAL: blad-nav (Öva) + Färdighetsträning. Byta form blandar k1-noder (→ k1-ramen) och k2:s Blandad form (→ k2-ramen). Motorn orörd. -->
+<script src="../../../js/motor/arbetsyta/arbetsyta.js?v=73c56b41"></script>
+<script src="../../../js/motor/arbetsyta/momentsida.js?v=15874115"></script>
 <script>
+/* MOMENTSIDAN I K1-FORMATET (Joachim 2026-12-23): skalet (momentsida.js) bär märket, de fällbara sektionerna och ramen;
+   här står delkapitlets innehåll — momenten och bladen, som k1 d6 och procentens avsnitt. Tillbaka: Arbetsyta.retur
+   (?retur=, annars kapitel 2). */
 (function(){
-  var RAM_K2 = '../../../ak7-k2-ram.html', RAM_K1 = '../../../ak7-k1-ram.html';
-  // Bygg "Byta form"-gruppen: k1:s bråk↔decimal (ur delatMed, återanvänds) + k2:s Blandad form.
-  function byggByta(){
-    var k2 = window.K2_TAXONOMI, k1 = window.K1_TAXONOMI;
-    var k2noder = (k2 && k2.noder) || [], k1noder = (k1 && k1.noder) || [];
-    var rader = [];
-    // k1-noderna som Del 2 delar (single-source — id-lista i brak-byta.delatMed)
-    var byta = k2noder.filter(function(n){ return n.id === 'brak-byta'; })[0];
-    var delade = (byta && byta.delatMed && byta.delatMed.noder) || [];
-    delade.forEach(function(id){
-      var n = k1noder.filter(function(x){ return x.id === id; })[0];
-      if(!n || !n.visning) return; var v = n.visning;
-      rader.push({ titel: (v.titel || n.namn), formaga: v.etikett, ko: n.id.split(':')[0], formagaKey: v.formagaKey || 'rakna', ram: 'k1', ord: v.radordning, kommer: !!v.kommer });
-    });
-    // k2:s egna k2d2-lövnoder (Blandad form)
-    k2noder.filter(function(n){ return n.niva === 'lovnod' && n.visning && n.visning.utbudslista === 'k2d2'; }).forEach(function(n){
-      var v = n.visning; rader.push({ titel: (v.titel || n.namn), formaga: v.etikett, ko: n.id.split(':')[0], formagaKey: v.formagaKey || 'rakna', ram: 'k2', ord: v.radordning, kommer: !!v.kommer });
-    });
-    rader.sort(function(a, b){ return a.ord - b.ord; });
-    return rader.length ? [{ ko: 'Byta form', drills: rader }] : [];
-  }
-  // Testlåset öppet (som k1): ta bort is-locked på testfliken efter att blad-filen låst den.
-  var tb = document.querySelector('.tab-btn[data-tab="test"]'); if(tb) tb.classList.remove('is-locked');
-  // ÖVA: blad-nav över bladen
-  var OVA = [ {titel:'Bråk ↔ decimal', mount:'btform'}, {titel:'Blandad form', mount:'blandad'}, {titel:'Räkna med former', mount:'rakna'} ];
-  var navEl = document.getElementById('blad-nav');
-  if(navEl){
-    var mounts = [], knappar = [];
-    function visa(i){ OVA.forEach(function(b, j){ if(mounts[j]) mounts[j].hidden = (j !== i); if(knappar[j]){ var on = (j === i); knappar[j].classList.toggle('is-active', on); knappar[j].setAttribute('aria-selected', on ? 'true' : 'false'); } }); }
-    OVA.forEach(function(b, i){
-      mounts[i] = document.getElementById('blad-' + b.mount);
-      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'blad-nav-btn'; btn.setAttribute('role', 'tab'); btn.title = b.titel;
-      btn.innerHTML = '<span class="blad-nav-nr">' + (i + 1) + '</span>' + b.titel;
-      btn.onclick = function(){ visa(i); };
-      navEl.appendChild(btn); knappar[i] = btn;
-    });
-    visa(0);
-  }
-  // FÄRDIGHETSTRÄNING — Byta form (k1 + k2 blandat, rätt ram per rad)
-  var fardEl = document.getElementById('fardighet-lista'), frame = document.getElementById('fard-frame'), scen = document.getElementById('fard-scen');
-  if(fardEl){
-    var alla = [];
-    function oppna(btn, p){
-      alla.forEach(function(b){ b.classList.remove('is-active'); b.setAttribute('aria-selected', 'false'); });
-      btn.classList.add('is-active'); btn.setAttribute('aria-selected', 'true');
-      var ram = (p.ram === 'k1') ? RAM_K1 : RAM_K2;
-      var fk = p.formagaKey || p.formaga, url = ram + '?ko=' + encodeURIComponent(p.ko) + '&formaga=' + encodeURIComponent(fk) + '&embed=1';
-      if(frame){ frame.style.height = ''; frame.src = url; } if(scen) scen.classList.add('har-drill');
-    }
-    byggByta().forEach(function(g){
-      var gr = document.createElement('div'); gr.className = 'fard-grupp';
-      var rub = document.createElement('div'); rub.className = 'fard-ko'; rub.textContent = g.ko; gr.appendChild(rub);
-      g.drills.forEach(function(p){
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'fard-skill'; b.setAttribute('role', 'tab');
-        if(p.kommer){ b.classList.add('is-kommer'); b.disabled = true; b.setAttribute('aria-disabled', 'true'); }   // visning.kommer: platsen syns, men leder inte in i tomrum
-        b.innerHTML = '<span class="fard-skill-titel">' + p.titel + '</span><span class="fard-skill-formaga">' + p.formaga + '</span>';
-        b.onclick = function(){ oppna(b, p); };
-        gr.appendChild(b); alla.push(b);
-      });
-      fardEl.appendChild(gr);
-    });
-  }
-  window.addEventListener('message', function(e){
-    if(!frame || !e || !e.data || typeof e.data.__fardHeight !== 'number') return;
-    if(e.source !== frame.contentWindow) return;
-    frame.style.height = Math.max(320, Math.min(e.data.__fardHeight, 2200)) + 'px';
-  });
+'use strict';
+var BF = window.BLAD_K2_BF;
+/* DE GAMLA ADRESSERNA (?visa=uppgift:<n>[:grupp], de tre Öva-bladen): Bråk ↔ decimal och Blandad form → bladet där de
+   flesta av det gamla bladets uppgifter står nu; Räkna med former → dess egen sida. ?retur= följer med. ?visa=film:… och
+   ?visa=mina:… gällde den gamla ramen; sidan visas som vanligt. */
+var q0 = new URLSearchParams(location.search), ga = BF && q0.get('visa') ? BF.gammalAdress(q0.get('visa')) : null;
+/* GAMMAL ADRESS → momentet och bladet (bladfilen, gammalAdress), med ?ar= och ?retur=. Är bladet inte nått (spärren),
+   öppnas momentsidan i stället: uppgiftssidans spärr hade annars skickat eleven ut till retur-sidan. */
+if(ga){ var rq = ['ar', 'retur'].filter(function(k){ return q0.get(k); }).map(function(k){ return k + '=' + encodeURIComponent(q0.get(k)); }).join('&');
+        var gaLast = ga.moment && window.NivaRad && !window.NivaRad.nadd('k2d2', ga.moment, parseInt(ga.blad, 10));
+        location.replace(ga.sida ? ga.sida + (rq ? '?' + rq : '') : gaLast ? 'index.html?moment=' + ga.moment + (rq ? '&' + rq : '')
+          : 'uppgift.html?moment=' + ga.moment + '&blad=' + ga.blad + (rq ? '&' + rq : '')); return; }
+var M = window.Momentsida, el = M.el;
+var TAX = (window.K2_TAXONOMI && window.K2_TAXONOMI.noder) || [];
+var ELEVENS_AR = M.elevensAr(7);   // elevens årskurs från ingången (?ar=), annars 7
+if(window.Arbetsyta) window.Arbetsyta.retur();
+var UPPGIFT = 'uppgift.html';
+/* STÖD: k1 d4:s moment Bråkform och decimalform (innehållsfilen, "Stöd: Byta form": länk, ingen kopia). */
+var STOD = { nr: { etikett: 'Stöd:' }.etikett, namn: { etikett: 'Bråkform och decimalform' }.etikett,
+             href: '../../k1/d4-brak-decimal/index.html?moment=brakdec' };
+/* RÄKNA MED FORMER: dagens tredje Öva-blad, kvar tills d5 migreras (rakna-former.html). */
+var RAKNA = { id: 'rakna-former', titel: { titel: 'Räkna med former' }.titel, nr: { etikett: 'Blad' }.etikett,
+              href: 'rakna-former.html' };
 
-  /* NAVIGATIONSRAMEN monteras SIST: receptet speglar #blad-nav och #fardighet-lista, så de måste
-     vara byggda först. Sidans logik är oförändrad — varje variant i vänsterspalten delegerar
-     klicket till originalknappen. Kunskapsläget = k2:s egen karta (../kunskapslage, default). */
-  if(window.NavRamDelkapitel) window.NavRamDelkapitel.montera({ nivaPrefix: 'k2d2' });
+/* METODTRÄNING: momentets drill i färdighetsträningen (innehållsfilen, "Metodträning": en generator per löv, utan fasta
+   uppgifter, oförändrad). Lövet öppnar drillen i k2-ramen (?ko=&formaga=) i hela fönstret med Tillbaka hit — skalets
+   generatordrill (KONVENTIONER METODTRÄNING, undantag B1, här för kapitel 2:s drillar). Lövets namn är drillens namn
+   i färdighetsträningen (taxonomins visning). */
+var FORMAGA = { rakna: 'RAKNA', begrepp: 'BEGREPP', resonera: 'RESONERA' };
+function nodAv(id){ return TAX.filter(function(n){ return n.id === id; })[0] || null; }
+function metodFor(m){
+  if(!m.drill) return null;
+  var n = nodAv(m.nod), namn = n ? ((n.visning && n.visning.titel) || n.namn) : m.titel;
+  var AR = (n && n.arskursRelevans) || { ak7: 'mal' };
+  return { rot: { id: 'nf-k2d2', namn: 'Byta form' }, arskursRelevans: AR, arskurs: 'ak7',
+           prefKey: 'k2d2.metodtrad.pref.v1', utfalld: ['nf-k2d2', 'nf-k2d2-' + m.id], rotNamn: 'Kapitel 2',
+           orsakFramtid: 'åk 8',
+           kategorier: [ { id: 'nf-k2d2-' + m.id, namn: m.titel, roll: 'karna',
+                           lov: [ { id: 'nf-k2d2-' + m.id + '-drill', namn: namn, nod: m.nod, roll: 'karna',
+                                    formaga: FORMAGA[m.drill.formaga] || 'RAKNA', drill: m.drill } ] } ] };
+}
+
+/* ── MOMENTEN: Blandad form och bråkform, Decimaltal och blandad form och Tid i bråkform, Blad 1–3 i A och B
+   (doc/innehall/k2-d2-byta-form-k1.md). Decimaltal och blandad form: lövet brak-blandad:dec-blandad har ingen åk 7 i
+   taxonomin, så märket kommer ur momentets årskurs och roll (kärna i åk 7, ordern), inte ur lövet (nod: null). ── */
+var MOMENT = (BF ? BF.momenten() : []).map(function(D){
+  var MO = D.MOMENT;
+  return { id: MO.nivaId, titel: MO.titel, ar: MO.ar || 7, roll: MO.roll, nod: MO.nod || undefined, bladen: MO.blad,
+           niva: { prefix: MO.nivaPrefix, id: MO.nivaId }, drill: D.drill };
+});
+
+var scen = document.getElementById('scen-moment');
+function visaMoment(m){
+  scen.innerHTML = '';
+  // Uppgifter ÖPPEN, Föreläsningar "Kommer senare", Metodträning ihopfälld.
+  var S1 = M.sektion(scen, 'Uppgifter');
+  M.sektionKommer(scen, 'Föreläsningar');
+  var S3 = M.metodtraning(scen, metodFor(m));
+  // UPPGIFTER — ett blad per rad; Blad A/B väljs med växeln på uppgiftssidan. SPÄRREN (NivaRad, §3) per moment — ett
+  // blad som inte är nått står med 🔒, utan länk.
+  var l1 = el('div', 'nf-lista');
+  // STÖDET först, aldrig låst (som Stöd: Byta form i procenten).
+  var stod = el('a', 'nf-blad nf-stod-lank'); stod.href = STOD.href;
+  stod.appendChild(el('span', 'nf-nr', STOD.nr)); stod.appendChild(el('span', null, STOD.namn));
+  l1.appendChild(stod);
+  m.bladen.forEach(function(b){
+    var oppet = !window.NivaRad || !m.niva || window.NivaRad.nadd(m.niva.prefix, m.niva.id, b.nr);
+    var a = el(oppet ? 'a' : 'span', 'nf-blad' + (oppet ? '' : ' is-locked'));
+    if(oppet) a.href = UPPGIFT + '?moment=' + m.id + '&blad=' + b.nr + 'A';
+    else a.setAttribute('aria-disabled', 'true');
+    a.appendChild(el('span', 'nf-nr', 'Blad ' + b.nr)); a.appendChild(el('span', null, b.titel + (oppet ? '' : ' 🔒')));
+    l1.appendChild(a);
+  });
+  S1.body.appendChild(l1);
+  S1.satt(true); if(S3) S3.satt(false);
+}
+
+// RÄKNA MED FORMER: bara Uppgifter, med bladet (nivå 1 och 2) på sin egen sida. Märket: kärna i åk 7, som löven
+// brak-add:rakna och brak-sub:rakna som bladet loggar på.
+var RAKNA_MARK = M.horisont({ ar: 7, roll: 'karna' }, TAX, ELEVENS_AR);
+function visaRakna(){
+  scen.innerHTML = '';
+  var S1 = M.sektion(scen, 'Uppgifter'), l1 = el('div', 'nf-lista'), a = el('a', 'nf-blad');
+  a.href = RAKNA.href;
+  a.appendChild(el('span', 'nf-nr', RAKNA.nr)); a.appendChild(el('span', null, RAKNA.titel));
+  l1.appendChild(a); S1.body.appendChild(l1);
+  // Som de andra momenten: Föreläsningar och Metodträning "Kommer senare" (ingen drill tills d5 migreras).
+  M.sektionKommer(scen, 'Föreläsningar');
+  M.metodtraning(scen, null);
+  S1.satt(true);
+}
+var moment = MOMENT.map(function(m){
+  return { titel: M.horisont(m, TAX, ELEVENS_AR) + m.titel, id: m.id, kommer: false, valj: function(){ visaMoment(m); } };
+}).concat([ { titel: RAKNA_MARK + RAKNA.titel, id: RAKNA.id, kommer: false, valj: visaRakna } ]);
+
+// TEST: "<Momentet>, Test 1" för alla tre momenten (blad-k2-d2-moment.js), på uppgiftssidan (?test=<id>).
+var TESTER = BF ? BF.TESTER.map(function(t){ return { id: t.id, titel: t.titel }; }) : [];
+
+M.montera({
+  vard: document.getElementById('navram'), rubrik: 'Byta form', moment: moment, tester: TESTER,
+  testAdress: UPPGIFT + '?test=',
+  mina: [ { titel: 'Kunskapsläge', sub: '', vy: 'mv-kunskapslage' },
+          { titel: 'Självskattning', sub: '', vy: 'mv-sjalvskattning' } ]
+});
 })();
 </script>
-
-<script src="../../../js/motor/keypad-clearance.js?v=3acb2b62"></script>
 <script src="../../../js/elevfeedback.js?v=6ddfcedb" defer></script>
 </body>
 </html>

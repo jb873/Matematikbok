@@ -128,39 +128,9 @@ while(rader < 30000){
 }
 console.log('\n  ' + rader + ' rader ur ' + GEN.join(', ') + ' (' + varv + ' varv) · ' + blandRader + ' i "Heltal och bråk" (blandad form)');
 
-// (4) "BRÅK ↔ DECIMAL" (v3 fråga A och 9/8): ≈ bara där decimalformen inte tar slut; varje exakt rad har exakt
-// facit. "Skriv som bråk" nivå 2: a–b tal < 1 (ledet frivilligt), c–f tal > 1 (ledet krävt, svaret ett oäkta
-// bråk i enklaste form — aldrig blandad form). Nivå 1 oförändrad: tal < 1, ingen radflagga.
-const GENBT = ['GRUND_BTFORM_N1', 'GEN_BTFORM_N1', 'GRUND_BTFORM_N2', 'GEN_BTFORM_N2'];
-let raderBT = 0, varvBT = 0, kravtBT = 0; const fBT = brott;
-while(raderBT < 30000){
-  GENBT.forEach(function(namn){
-    const blad = vm.runInContext(namn + '()', S), n2 = /_N2$/.test(namn);
-    blad.grupper[0].rader.forEach(function(r){
-      raderBT++;
-      const k = gcd(r.taljare, r.namnare), slut = !andra(r.namnare / k);
-      if(r.not === '≈' && slut) fel(namn + ': ' + r.taljare + '/' + r.namnare + ' går jämnt ut men har ≈');
-      if(r.not !== '≈' && !slut) fel(namn + ': ' + r.taljare + '/' + r.namnare + ' tar inte slut men saknar ≈');
-      if(r.not !== '≈' && Math.abs(r.svar - r.taljare / r.namnare) > 1e-12) fel(namn + ': ' + r.taljare + '/' + r.namnare + ' har facit ' + r.svar);
-    });
-    const g2 = blad.grupper[1];
-    if(n2 && g2.rader.length !== 6) fel(namn + ': "Skriv som bråk" har ' + g2.rader.length + ' rader, inte 6');
-    g2.rader.forEach(function(r, i){
-      raderBT++;
-      const v = r.opnd.t / r.opnd.n, sv = r.svar, sant = sv.hel + sv.t / sv.n;
-      if(Math.abs(sant - v) > 1e-12) fel(namn + ': ' + r.opnd.dec + ' har facit ' + sv.hel + ' ' + sv.t + '/' + sv.n);
-      if(n2 && sv.hel > 0) fel(namn + ': ' + r.opnd.dec + ' har ett blandat svar (' + sv.hel + ' ' + sv.t + '/' + sv.n + ')');
-      if(!n2){ if(r.mellanled) fel(namn + ': nivå 1 har radflaggan ' + r.mellanled); if(v >= 1) fel(namn + ': nivå 1 har ' + r.opnd.dec + ' > 1'); return; }
-      const over = i >= 2;
-      if(over !== (v > 1)) fel(namn + ': rad ' + 'abcdef'[i] + ' är ' + r.opnd.dec + ' (a–b ska vara < 1, c–f > 1)');
-      if(r.mellanled !== (over ? 'kravt' : 'frivilligt')) fel(namn + ': rad ' + 'abcdef'[i] + ' (' + r.opnd.dec + ') har flaggan ' + r.mellanled);
-      if(over){ kravtBT++; if(gcd(sv.t, sv.n) !== 1) fel(namn + ': ' + r.opnd.dec + ' har svaret ' + sv.t + '/' + sv.n + ', inte förkortat');
-        if(gcd(r.frivilligtLed.t, r.frivilligtLed.n) === 1) fel(namn + ': ' + r.opnd.dec + ' har ledet ' + r.frivilligtLed.t + '/' + r.frivilligtLed.n + ' = svaret (genvägen går inte att pröva)'); }
-    });
-  });
-  varvBT++;
-}
-console.log('  ' + (brott === fBT ? '✓' : '✗') + ' Bråk ↔ decimal: ' + raderBT + ' rader ur ' + GENBT.join(', ') + ' (' + varvBT + ' varv) · ' + kravtBT + ' rader med krävt led');
+// (4) "BRÅK ↔ DECIMAL" (v3 fråga A och 9/8) prövades här t.o.m. 2026-12-22. Bladet finns inte längre i blad-k2-d2.js:
+// dess sju tal står i Decimaltal och blandad form Blad 3 (blad-k2-d2-moment.js, Joachim 2026-12-23, "Bygg om Bråk d1 och
+// d2 i k1-formatet"), resten i k1 d4. Den filens facit prövas mot innehållsfilen (doc/innehall/k2-d2-byta-form-k1.md).
 
 // ── d3 "Förlänga och förkorta" ──────────────────────────────────────────────────────────────────
 const FL = SPEC.BLAD['k2d3:forlanga'], FK = SPEC.BLAD['k2d3:forkorta'];

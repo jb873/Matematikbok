@@ -1,12 +1,13 @@
 /* ============================================================
    svg-andel.js — DELAD SVG-figurmodul för k2 Del 1 "Andel och antal".
    Genererar figurerna i bokens palett (inga PNG ur läromedlet). Används av
-   BÅDE Öva-bladet (blad-k2-d1.js) OCH Färdighetstränings-drillarna
-   (ovamer-k2-andel.js) — en källa, "flytta och dela".
+   BÅDE d1:s moment (blad-k2-d1-moment.js; förr Öva-bladet blad-k2-d1.js) OCH
+   Färdighetstränings-drillarna (ovamer-k2-andel.js) — en källa, "flytta och dela".
+   Också procentens moment (k4) ritar sina stapel-, kvadrat- och cirkelfigurer här.
 
    window.SvgAndel = { färger, svg(), delRuta, delKryss, delAtta, delCirkel,
    delTriangel4, delHexagon, delStrip, hackKvadrat, olikStrip, ratTriKvart,
-   diagKvadratAtta, tallinje, antalsfigur, husFigur, LFigur }.
+   diagKvadratAtta, hackVar, olikVar, tallinje, antalsfigur, husFigur, LFigur }.
    Laddas som klassiskt <script> FÖRE blad-/ovamer-filerna.
    ============================================================ */
 (function(){

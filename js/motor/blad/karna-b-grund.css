@@ -106,3 +106,14 @@
    rutan växer med det eleven skriver (Joachim 2026-12-10, K-E). Golvet följer facit (nattens order 1d): facits tecken (--facit-ch, satt av kärnan; siffrorna är
    tabellsiffror, 1ch var) + padding, kant och luft. Aldrig smalare än den vanliga rutan. */
 .ovn-in.ovn-langsvar{width:max(90px, calc(var(--facit-ch, 8) * 1ch + 30px));}
+/* RUTNÄTET OCH DE TRE SÄTTEN (Joachim 2026-12-23, Bråk d1 i k1-formatet; formen ur blad-k2-d1.js): rutorna 30 px med
+   figurernas linje och fyllnad (SvgAndel C_LINE, C_FILL), markerad ruta fylld; rättad ruta får grön eller röd ram. */
+.ovn-rutnatrad{align-items:center;gap:14px;flex-wrap:wrap;}
+.ovn-rut-etikett{min-width:44px;}
+.ovn-rutnat{display:inline-flex;flex-wrap:wrap;}
+.ovn-rut{width:30px;height:30px;border:1.5px solid #3d3630;margin-left:-1.5px;cursor:pointer;background:#fff;transition:background .1s;}
+.ovn-rut.fylld{background:#2f6ea0;}
+.ovn-rut.ratt{outline:2px solid #2f7d4f;outline-offset:-3px;}
+.ovn-rut.fel{outline:2px solid #c0392b;outline-offset:-3px;}
+.ovn-tresatt{align-items:center;gap:6px;flex-wrap:wrap;}
+.ovn-tresatt-komma{font-size:20px;margin:0 4px;}

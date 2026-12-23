@@ -1052,7 +1052,22 @@ function sidSumma(sidor){
 // DELUPPGIFTENS BOKSTAV. Tom bokstav = ingen etikett: gruppen har bara en uppgift, och då finns
 // inget att skilja den från. Funktionen finns för att regeln ska gälla varje radtyp, också de som
 // skrivs i morgon — förr stod utskriften på tjugo ställen.
-function lbl(b){ return b ? '<span class="ovn-label">' + b + ')</span>' : ''; }
+/* STORE-ROUTEN (Joachim 2026-12-23, Bråk d1 och d2 i k1-formatet): bladets data-logg-store väljer kapitlets store — k2
+   (MasteryK2, bråken), k3 (MasteryK3), k4 (MasteryK4), annars k1 (Mastery). Förr stod uttrycket på sju ställen, utan k2. */
+function loggStoreAv(el){
+  var s = el && el.getAttribute && el.getAttribute('data-logg-store');
+  return s === 'k2' ? window.MasteryK2 : s === 'k3' ? window.MasteryK3 : s === 'k4' ? window.MasteryK4 : window.Mastery;
+}
+/* Rutnätets och de tre sättens facit (ELEVTEXT som fält, ordagrant ur blad-k2-d1.js). */
+var RUTNAT_TEXT = { du: { text: 'du markerade' }.text, ska: { text: 'ska vara' }.text,
+                    tre: { text: 'tre olika bråk lika med' }.text, tex: { text: 't.ex.' }.text };
+/* INDRAG PÅ FORTSÄTTNINGSRADEN (Joachim 2026-12-23, Bråk d1 Bråk på tallinjen: "a) [tallinjen] A = ▢" och under den
+   "B = ▢"): rad.forts med rad.indrag får en tom kolumn lika bred som bokstavens (ingen .ovn-label, så omnumreringen och K-A inte
+   ser den), och kedjan står i linje med raden ovanför. Utan rad.indrag
+   som förut. */
+var INDRAG_BOKSTAV = '\u0001indrag';
+function lbl(b){ if(b === INDRAG_BOKSTAV) return '<span class="ovn-indrag" aria-hidden="true" style="flex:0 0 auto;min-width:28px;"></span>';   // bokstavskolumnens bredd (.ovn-label), ingen bokstav
+  return b ? '<span class="ovn-label">' + b + ')</span>' : ''; }
 /* EN TABELL UTAN RUTOR bär inget svar (Joachim 2026-11-28, procent moment 3 Blad 6 nr 9: "Månadspeng – Liam 400 kr,
    Ida 300 kr") — den hör till uppgiften som en figur och tar ingen bokstav. Med en formruta i matrisen: som förut. */
 function tabellUtanRuta(r){
@@ -1406,6 +1421,7 @@ function bladHTML(blad){
          under a), före b)) tar ingen bokstav och flyttar inte heller nästa — förr blev nästa deluppgift c). */
       if(rad.typ !== 'figur' && !rad.forts) bokstavNr++;
       var bokstav = _delar <= 1 || rad.forts ? '' : String.fromCharCode(96 + ((bokstavNr - 1) % 26) + 1); // a, b, c...
+      if(rad.forts && rad.indrag && _delar > 1) bokstav = INDRAG_BOKSTAV;   // osynlig bokstav (lbl)
       // (radtyper ur k1-d10/k3-d7 — plugg till prov — flyttade till kärnan 2026-09-19; kolliderande namn omdöpta)
       /* FAKTORPARET (TILLÄGG, Joachim 2026-12-07, k1 d1 "Faktorisera talet i två faktorer": "15 = ▢ · ▢"): rad.par ger
          två rutor med gångertecknet emellan. Alla par godtas utom 1 · n (samma regel som faktorträdet): båda faktorerna
@@ -1805,6 +1821,33 @@ function bladHTML(blad){
       }
       // Talföljd: vissa termer givna, andra (null) är ifyllnadsrutor
       // FIGUR: mönstrets tre första figurer, ritade ur regeln (SvgMonster). Inget svar.
+      /* RUTNÄTET (Joachim 2026-12-23, Bråk d1 i k1-formatet; flyttat ur blad-k2-d1.js, innehållsfilens avvikelse 11 — "Markera
+         rätt antal rutor så andelen stämmer"): rad.etikett (bråket, staplat) och rad.celler rutor att klicka (markerad eller
+         inte). Rättas som dagens blad på ANTALET markerade rutor mot rad.antal: en enhet i nämnaren, en evidens. Ingen ruta
+         markerad = obesvarad. Rättningen i Kontrollera (.ovn-rutnat). */
+      if(rad.typ === 'rutnat'){
+        var _rn = '';
+        for(var _ri = 0; _ri < rad.celler; _ri++) _rn += '<span class="ovn-rut" data-i="' + _ri + '"></span>';
+        html += '<div class="ovn-rad ovn-rutnatrad" data-rad="' + radNummer + '">' + lbl(bokstav)
+          + (rad.etikett != null ? '<span class="ovn-text ovn-num ovn-rut-etikett">' + matteUt(String(rad.etikett)) + '</span>' : '')
+          + '<span class="ovn-rutnat" data-facit="' + rad.antal + '">' + _rn + '</span></div>';
+        return;
+      }
+      /* TRE OLIKA SÄTT (Joachim 2026-12-23, Bråk d1; flyttat ur blad-k2-d1.js, avvikelse 11 — "Skriv två hela i bråkform på
+         tre olika sätt"): rad.antal staplade bråkrutor med komma emellan. Rättas som dagens blad: alla bråken har värdet
+         rad.varde och inga två är samma bråk (2/1, 4/2 och 6/3 godtas). En enhet i nämnaren, en evidens. Alla rutor tomma =
+         obesvarad. Rättningen i Kontrollera (.ovn-tresatt). */
+      if(rad.typ === 'treSatt'){
+        var _ts3 = [];
+        for(var _ti = 0; _ti < (rad.antal || 3); _ti++) _ts3.push('<span class="ovn-brak brak-svar-frak">'
+          + '<input class="ovn-in brak-cell ovn-tresatt-in" data-brakdel="t" inputmode="numeric" autocomplete="off" aria-label="täljare">'
+          + '<span class="ovn-brak-strecket"></span>'
+          + '<input class="ovn-in brak-cell ovn-tresatt-in" data-brakdel="n" inputmode="numeric" autocomplete="off" aria-label="nämnare">'
+          + '</span>');
+        html += '<div class="ovn-rad ovn-tresatt" data-rad="' + radNummer + '" data-varde="' + rad.varde + '">' + lbl(bokstav)
+          + _ts3.join('<span class="ovn-text ovn-tresatt-komma">,</span>') + '</div>';
+        return;
+      }
       if(rad.typ === 'svgfigur'){
         /* REN FIGURRAD: bara en SVG, ingen svarsruta. 'bild' ritar en figur OCH en svarsruta,
            och gav data-svar=undefined nar raden bara skulle visa figuren. Additiv, oberoende av
@@ -2503,9 +2546,14 @@ function bladHTML(blad){
         if(rad.fraga) html = fragaPaRaden(html, bokstav, rad.tabb ? matteUt(rad.fraga) : brakUt(rad.fraga));
         /* LUCKAN I EN TÄLJARE (tillägg 2026-11-24, metodträningens R2 nr 5 "[□ | 4] + 3 = 8"): direkt efter luckan
            "/<tal>" → luckan står som täljare i ett staplat bråk med talet som nämnare (K-H). Annars som förut. */
+        /* LUCKAN I EN NÄMNARE (tillägg 2026-12-23, Bråk d1 Hela tal i bråkform: "3 = 12/▢"): direkt före luckan "<tal>/" →
+           luckan står som nämnare i ett staplat bråk med talet som täljare, spegelbilden av luckan i en täljare. */
+        var _lt = null;
         bitar.forEach(function(b, bi){
           var _ln = bi > 0 ? /^\/(\d+)/.exec(b) : null;
           if(_ln) b = b.slice(_ln[0].length);
+          _lt = bi < bitar.length - 1 ? /(\d+)\/$/.exec(b) : null;
+          if(_lt) b = b.slice(0, -_lt[0].length);
           if(b !== '') html += '<span class="ovn-text ovn-num">' + _lut(b) + '</span>';
           if(bi < bitar.length - 1){
             var _lsvar = _lsv[Math.min(bi, _lsv.length - 1)];
@@ -2520,7 +2568,9 @@ function bladHTML(blad){
             if(_skilje){ bitar[bi + 1] = bitar[bi + 1].slice(1); _lin = '<span class="ovn-lucka-hop" style="display:inline-flex;align-items:center;white-space:nowrap;">'
               + _lin + '<span class="ovn-text ovn-num">' + _skilje[0] + '</span></span>'; }
             html += _nast ? '<span class="ovn-brak ovn-lucka-brak"><span class="ovn-brak-taljare">' + _lin
-              + '</span><span class="ovn-brak-strecket"></span><span class="ovn-brak-namnare">' + _nast[1] + '</span></span>' : _lin;
+              + '</span><span class="ovn-brak-strecket"></span><span class="ovn-brak-namnare">' + _nast[1] + '</span></span>'
+              : _lt ? '<span class="ovn-brak ovn-lucka-brak"><span class="ovn-brak-taljare">' + _lt[1]
+              + '</span><span class="ovn-brak-strecket"></span><span class="ovn-brak-namnare">' + _lin + '</span></span>' : _lin;
           }
         });
       } else if(rad.typ === 'berakna'){
@@ -2900,6 +2950,10 @@ function bygg_blad(rotEl, blad){
       ch.addEventListener('click', function(){ ch.parentNode.querySelectorAll('.ak8-chip').forEach(function(o){ o.classList.remove('ratt', 'fel'); }); });
     });
   }
+  // RUTNÄTET (2026-12-23): en klickad ruta markeras eller avmarkeras; förra rättningens färg på rutan försvinner.
+  rotEl.querySelectorAll('.ovn-rut').forEach(function(r){
+    r.addEventListener('click', function(){ r.classList.toggle('fylld'); r.classList.remove('ratt', 'fel'); });
+  });
   rotEl.querySelectorAll('.valruta-grid').forEach(function(grid){
     var flera = grid.dataset.flera === '1';
     if(grid.dataset.typval){
@@ -2914,7 +2968,7 @@ function bygg_blad(rotEl, blad){
           if(!grid.dataset.forsta){
             grid.dataset.forsta = ok ? 'ratt' : 'fel';
             var _tg = grid.closest('[data-logg]'), _tn = _tg && _tg.getAttribute('data-logg'), _ts = _tg && _tg.getAttribute('data-logg-store');
-            var _tst = _ts === 'k4' ? window.MasteryK4 : _ts === 'k3' ? window.MasteryK3 : window.Mastery;
+            var _tst = loggStoreAv(_tg);
             if(_tn && window.AK8_UI && AK8_UI.loggaForstaForsoket) AK8_UI.loggaForstaForsoket(grid, _tst, _tn, ok);
           }
           if(!ok) return;
@@ -2957,6 +3011,8 @@ function bygg_blad(rotEl, blad){
     // Den öppna talföljden rättas som EN enhet mot villkoret, i egen loop nedan — rutorna har
     // inget data-svar och skulle annars räknas som obesvarade fel.
     aktivaInputs = aktivaInputs.filter(function(inp){ return !inp.classList.contains('ovn-oppen-in'); });
+    // TRE OLIKA SÄTT rättas som EN enhet i egen loop nedan (rutorna har inget data-svar).    (2026-12-23)
+    aktivaInputs = aktivaInputs.filter(function(inp){ return !inp.classList.contains('ovn-tresatt-in'); });
     /* TRAPPAN (Joachims regel 2026-10-07): i förlängningens rad är rutorna EFTER radens första
        fel tysta — varken markering eller facitrad — tills ledet före är rätt. Bara den första
        felande rutan får sitt besked. Listan håller de rader som redan fått sitt fel och
@@ -3334,7 +3390,7 @@ function bygg_blad(rotEl, blad){
       var _loggNod = _grEl && _grEl.getAttribute('data-logg');
       // STORE-ROUTE: k1-taxonomin bor i window.Mastery, k3 (algebra) i window.MasteryK3. Utan route
       // hamnade algebra-evidensen i k1-storen. data-logg-store sätts av bladets data (grupp.loggStore).
-      var _store = (_grEl && _grEl.getAttribute('data-logg-store') === 'k3') ? window.MasteryK3 : (_grEl && _grEl.getAttribute('data-logg-store') === 'k4') ? window.MasteryK4 : window.Mastery;
+      var _store = loggStoreAv(_grEl);
       // MELLANLED LOGGAR INTE. Omskrivningscellen (data-oms) och förlängningens två led
       // (data-forlled, data-forlbrak) är steg i samma uppgift — svarsrutan bär loggen. Utan
       // undantaget ger en förlängningsuppgift fem evidenspunkter i stället för en.
@@ -3433,7 +3489,7 @@ function bygg_blad(rotEl, blad){
       if(!_ri.some(function(i){ return String(i.value).trim() !== ''; })) return;
       var _rok = _ri.every(function(i){ return i.classList.contains('correct'); });
       var _rg = rr.closest('[data-logg]') || rr.closest('.ovn-grupp'), _rn = _rg && _rg.getAttribute('data-logg');
-      var _rs = (_rg && _rg.getAttribute('data-logg-store') === 'k3') ? window.MasteryK3 : (_rg && _rg.getAttribute('data-logg-store') === 'k4') ? window.MasteryK4 : window.Mastery;
+      var _rs = loggStoreAv(_rg);
       if(_rn && window.AK8_UI && AK8_UI.loggaForstaForsoket) AK8_UI.loggaForstaForsoket(rr, _rs, _rn, _rok);
     });
     /* KLICKRUTNÄTEN LOGGAR OCKSÅ (order 2026-10-09). Förr loggade bara rutorna i loopen ovan, så en
@@ -3441,7 +3497,7 @@ function bygg_blad(rotEl, blad){
        — loggnings-grind.js fann det. Bara ett BESVARAT rutnät loggar, och bara första försöket. */
     function loggaGrid(grid, ok){
       var _gg = grid.closest('[data-logg]') || grid.closest('.ovn-grupp'), _ng = _gg && _gg.getAttribute('data-logg');
-      var _sg = (_gg && _gg.getAttribute('data-logg-store') === 'k3') ? window.MasteryK3 : (_gg && _gg.getAttribute('data-logg-store') === 'k4') ? window.MasteryK4 : window.Mastery;
+      var _sg = loggStoreAv(_gg);
       if(_ng && window.AK8_UI && AK8_UI.loggaForstaForsoket) AK8_UI.loggaForstaForsoket(grid, _sg, _ng, ok);
     }
     // Rätta valruta-grids (välj rätt uttryck, ev. flera rätta)
@@ -3524,6 +3580,47 @@ function bygg_blad(rotEl, blad){
       }).join(' <span class="ovn-text">' + (rad.dataset.minstForst ? '&lt;' : '&gt;') + '</span> ');
       rad.insertAdjacentElement('afterend', fas);
     });
+    // RUTNÄTET (2026-12-23): antalet markerade rutor mot facit. Hela rutnätet är ETT svar; markerade rutor färgas.
+    rotEl.querySelectorAll('.ovn-rutnat').forEach(function(rn){
+      totalt++;
+      var rad = rn.closest('.ovn-rad') || rn, rutor = [].slice.call(rn.querySelectorAll('.ovn-rut'));
+      rad.querySelectorAll('.ovn-fasit, .ovn-mark').forEach(function(x){ x.remove(); });
+      rutor.forEach(function(r){ r.classList.remove('ratt', 'fel'); });
+      var fyllt = rutor.filter(function(r){ return r.classList.contains('fylld'); }).length, facit = parseInt(rn.dataset.facit, 10);
+      if(!fyllt) return;   // obesvarad: räknad, men inte rättad
+      var okN = fyllt === facit;
+      rutor.forEach(function(r){ if(r.classList.contains('fylld')) r.classList.add(okN ? 'ratt' : 'fel'); });
+      var mkN = document.createElement('span'); mkN.className = 'ovn-mark ' + (okN ? 'ok' : 'fel'); mkN.textContent = okN ? '✓' : '✗';
+      rad.appendChild(mkN);
+      if(okN) ratt++;
+      else { var fN = document.createElement('span'); fN.className = 'ovn-fasit'; fN.textContent = RUTNAT_TEXT.du + ' ' + fyllt + ', ' + RUTNAT_TEXT.ska + ' ' + facit; rad.appendChild(fN); }
+      var _gN = rad.closest('[data-logg]') || rad.closest('.ovn-grupp'), _nN = _gN && _gN.getAttribute('data-logg');
+      if(_nN && window.AK8_UI && AK8_UI.loggaForstaForsoket) AK8_UI.loggaForstaForsoket(rad, loggStoreAv(_gN), _nN, okN);
+    });
+    // TRE OLIKA SÄTT (2026-12-23): alla bråken har radens värde och inga två är samma bråk. Raden är ETT svar.
+    rotEl.querySelectorAll('.ovn-tresatt').forEach(function(rad){
+      totalt++;
+      var rutor = [].slice.call(rad.querySelectorAll('.ovn-tresatt-in'));
+      rad.querySelectorAll('.ovn-fasit, .ovn-mark').forEach(function(x){ x.remove(); });
+      rutor.forEach(function(i){ i.classList.remove('correct', 'wrong', 'just-checked'); });
+      if(rutor.every(function(i){ return String(i.value).trim() === ''; })) return;   // obesvarad
+      var varde = parseFloat(rad.dataset.varde), sedda = {}, olika = true, giltiga = true;
+      [].slice.call(rad.querySelectorAll('.ovn-brak')).forEach(function(b){
+        var t = parseInt(b.querySelector('[data-brakdel="t"]').value, 10), n = parseInt(b.querySelector('[data-brakdel="n"]').value, 10);
+        if(!isFinite(t) || !isFinite(n) || n === 0 || Math.abs(t / n - varde) > 1e-9){ giltiga = false; return; }
+        if(sedda[t + '/' + n]) olika = false; sedda[t + '/' + n] = 1;
+      });
+      var okT = giltiga && olika;
+      rutor.forEach(function(i){ if(String(i.value).trim() !== '') i.classList.add(okT ? 'correct' : 'wrong', 'just-checked'); });
+      var mkT = document.createElement('span'); mkT.className = 'ovn-mark ' + (okT ? 'ok' : 'fel'); mkT.textContent = okT ? '✓' : '✗';
+      rad.appendChild(mkT);
+      if(okT) ratt++;
+      else { var fT = document.createElement('span'); fT.className = 'ovn-fasit';
+             fT.textContent = RUTNAT_TEXT.tre + ' ' + String(varde).replace('.', ',') + ' (' + RUTNAT_TEXT.tex + ' ' + [1, 2, 3].map(function(k){ return (varde * k) + '/' + k; }).join(', ') + ')';
+             rad.appendChild(fT); }
+      var _gT = rad.closest('[data-logg]') || rad.closest('.ovn-grupp'), _nT = _gT && _gT.getAttribute('data-logg');
+      if(_nT && window.AK8_UI && AK8_UI.loggaForstaForsoket) AK8_UI.loggaForstaForsoket(rad, loggStoreAv(_gT), _nT, okT);
+    });
     // ÖPPEN TALFÖLJD: rättas mot villkoret, inte mot ett facit. Hela raden är ETT svar.
     rotEl.querySelectorAll('.ovn-oppenfoljd').forEach(function(rad){
       totalt++;
@@ -3573,7 +3670,7 @@ function bygg_blad(rotEl, blad){
         box.appendChild(fs2);
       }
       var _gr = box.closest('.ovn-grupp'), _nod = _gr && _gr.getAttribute('data-logg');
-      var _st = (_gr && _gr.getAttribute('data-logg-store') === 'k3') ? window.MasteryK3 : (_gr && _gr.getAttribute('data-logg-store') === 'k4') ? window.MasteryK4 : window.Mastery;
+      var _st = loggStoreAv(_gr);
       if(_nod && window.AK8_UI && AK8_UI.loggaForstaForsoket) AK8_UI.loggaForstaForsoket(box, _st, _nod, okS);
     });
 
@@ -3592,7 +3689,7 @@ function bygg_blad(rotEl, blad){
       if(res.ratt) ratt++;
       // Loggning ur bladets data (data-logg på raden eller gruppen), inte ur adressen.
       var _gu = box.closest('[data-logg]') || box.closest('.ovn-grupp'), _nu = _gu && _gu.getAttribute('data-logg');
-      var _su = (_gu && _gu.getAttribute('data-logg-store') === 'k3') ? window.MasteryK3 : (_gu && _gu.getAttribute('data-logg-store') === 'k4') ? window.MasteryK4 : window.Mastery;
+      var _su = loggStoreAv(_gu);
       if(_nu && window.AK8_UI && AK8_UI.loggaForstaForsoket) AK8_UI.loggaForstaForsoket(box, _su, _nu, res.ratt);
     });
 
@@ -3643,7 +3740,7 @@ function bygg_blad(rotEl, blad){
       if(_fok) ratt++;
       d.classList.add(_fok ? 'correct' : 'wrong');
       var _fgr = d.closest('[data-logg]') || d.closest('.ovn-grupp'), _fnod = _fgr && _fgr.getAttribute('data-logg');
-      var _fst = (_fgr && _fgr.getAttribute('data-logg-store') === 'k3') ? window.MasteryK3 : (_fgr && _fgr.getAttribute('data-logg-store') === 'k4') ? window.MasteryK4 : window.Mastery;
+      var _fst = loggStoreAv(_fgr);
       if(_fnod && window.AK8_UI && AK8_UI.loggaForstaForsoket) AK8_UI.loggaForstaForsoket(d, _fst, _fnod, _fok);
       var _fm = document.createElement('span');
       _fm.className = 'ovn-mark ' + (_fok ? 'ok' : 'fel'); _fm.textContent = _fok ? '✓' : '✗';
@@ -3730,6 +3827,7 @@ function bygg_blad(rotEl, blad){
     rotEl.querySelectorAll('.ovn-typval-dold').forEach(function(d){ d.hidden = true; });
     rotEl.querySelectorAll('.ovn-tecken .ak8-chip').forEach(function(c){ c.classList.remove('sel', 'ratt', 'fel'); });   // teckenrutan
     rotEl.querySelectorAll('.ovn-ftrad').forEach(function(d){ ftradRensa(d); if(d.__ft) d.__ft.satt(null); });   // faktorträden tomma
+    rotEl.querySelectorAll('.ovn-rut').forEach(function(r){ r.classList.remove('fylld', 'ratt', 'fel'); });   // rutnätet (2026-12-23)
     rotEl.querySelectorAll('.ovn-fasit, .ovn-mark').forEach(function(f){ f.remove(); });
     // Nollställ flervalsknappar – ta bort vald, rätt och fel
     rotEl.querySelectorAll('.ovn-val-grid').forEach(function(grid){

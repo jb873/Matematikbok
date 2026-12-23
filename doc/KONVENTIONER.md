@@ -418,6 +418,37 @@ blad 1–5 och testet ligger kvar på proc-tillprocent och proc-franprocent. EFT
 proc-tillprocent "Tre former" och proc-franprocent "Från procent" (kartan, kunskapsläget), och Terminsprovets bok 1 (A och B)
 har momenten "Tre former" och "Från procent"; "Enklaste form" står i både Andelen och Grunder (olika grenar).
 
+BRÅK D1 OCH D2 I K1-FORMATET (Joachim 2026-12-23): kapitel 2:s Del 1 Andel och antal (ak7/k2/d1-andel-antal) och Del 2
+Byta form (ak7/k2/d2-byta-form) är momentsidor som k1 d6 och sjuans procent, med uppgiftssidan uppgift.html bredvid. d1 har
+fem moment, ett per befintligt löv: Andel av en figur (aa-figur, andel-figur:rakna), Bråk på tallinjen (aa-tallinje,
+andel-tallinje:begrepp), Andel av ett antal (aa-antal, andel-antal:rakna), Hela tal i bråkform (aa-hela,
+andel-hela:resonera) och Andel kontra antal (aa-kontra, andel-kontra:resonera). d2 har tre: Blandad form och bråkform
+(bf-blandad, brak-blandad:rakna), Decimaltal och blandad form (bf-decimal, brak-blandad:dec-blandad; ingen metodträning tills
+vidare; lövet har ingen åk 7 i taxonomin, så märket kommer ur momentets årskurs och roll) och Tid i bråkform (bf-tid,
+brak-tid:rakna). Alla kärna i åk 7. I varje moment Blad 1–3 (A och B: Metod, Lästal, Svårare), spärren per moment
+(k2d1_naddNiva<n>_aa-<moment>, k2d2_naddNiva<n>_bf-<moment>), "<Momentet>, Test 1" (figur1, tallinje1, antal1, hela1,
+kontra1; blandad1, decblandad1, tid1) och metodträningen: momentets drill i färdighetsträningen (generatorn i k2-ramen,
+?ko=&formaga=, undantaget B1 nedan). I d2 står överst i varje moment Stöd: Bråkform och decimalform, en länk till k1 d4:s
+moment (index.html?moment=brakdec), aldrig låst. Innehållet: doc/innehall/k2-d1-andel-och-antal-k1.md och
+k2-d2-byta-form-k1.md. Momentfilerna: js/motor/blad/blad-k2-d1-moment.js (BLAD_K2_AA) och blad-k2-d2-moment.js
+(BLAD_K2_BF); varje grupp loggar på momentets löv i kapitel 2:s store (loggStore 'k2', MasteryK2 — bladkärnans store-route,
+loggStoreAv). Figurerna ritas med SvgAndel som förut; ingen ny figur. Tallinjen över 1 (beslut A): markeringen i bråkform i
+bråkrutan och talet i blandad form i en egen deluppgift (formrutan blandad). BLADKÄRNAN fick ur d1:s gamla blad (innehållsfilens
+avvikelse 11): rutnätet (typ 'rutnat', "Markera rätt antal rutor", rättas på antalet markerade rutor) och de tre sätten
+(typ 'treSatt', tre olika bråk med samma värde), båda en enhet och en evidens; och luckan i en nämnare ("3 = 12/▢"),
+spegelbilden av luckan i en täljare. RÄKNA MED FORMER (dagens tredje Öva-blad i d2) ligger kvar tills d5 migreras: sist i
+d2:s lista, med bladet på rakna-former.html (blad-k2-d2.js, bantad till det bladet och dess kärna; nivånycklarna som förut).
+blad-k2-d1.js finns inte längre (ingen annan sida läste den). DE GAMLA ADRESSERNA: d1 ?visa=uppgift:1 (Öva-bladet) → Andel av
+en figur Blad 1A; d2 ?visa=uppgift:1 (Bråk ↔ decimal) → Decimaltal och blandad form Blad 3A, uppgift:2 (Blandad form) →
+Blandad form och bråkform Blad 1A, uppgift:3 → rakna-former.html; ?ar= och ?retur= följer med. Är bladet inte nått (spärren),
+öppnar den gamla adressen momentsidan för momentet i stället (uppgiftssidans spärr hade annars skickat eleven ut till
+retur-sidan). INDRAGET (kärnan, tillägg): en fortsättningsrad med rad.indrag (Bråk på tallinjen: "B = ▢" under "a)
+[tallinjen] A = ▢") får en tom kolumn lika bred som bokstavens och står i linje med raden ovanför; utan rad.indrag som förut. Spärrens gamla nycklar översätts
+generöst, bara tillägg: brak2_naddNiva2_blandad öppnar Blad 3 i Blandad form och bråkform, brak2_naddNiva2_btform Blad 3 i
+Decimaltal och blandad form (d1:s gamla blad hade ingen spärr). Evidensen: de gamla Öva-bladen i d1 och d2 (Bråk ↔ decimal,
+Blandad form) loggade inget, och drillarna loggar på samma löv som förut, så ingen post flyttas. Grinden:
+verktyg/spec-fuzz-k2-moment.js (momentfilerna mot innehållsfilernas facit).
+
 UPPGIFTER (blad)
 - Blad = nivå + ev. variant: "Blad 1A", "Blad 1B", "Blad 2" — utan mellanslag;
   bokstav BARA vid flera varianter (speglar K-A).
@@ -437,7 +468,7 @@ METODTRÄNING = färdighetsträningens träd (INTE platta chips)
   problemlösningens (`bank: 'prob-ak7:<typ>/<variant>'`, serverad av `js/motor/ovamer/k3-forfattad-kalla.js`).
   *Joachim 2026-11-22.*
 - Har inget löv en bank står Metodträning med 'Kommer senare', på samma sätt som Test. Joachim 2026-11-24.
-- TILLFÄLLIGT UNDANTAG, KAPITEL 1 (Joachim 2026-12-06, B1): ett löv utan bank öppnar dagens generatordrill (`ak7-k1-ram.html?ko=…&formaga=…`, maxniva som förut, ramens retur till momentsidan med Metodträning utfälld) tills banken finns; då byts länken löv för löv. Lövet bär `drill: { sida, ko, formaga, maxniva }` i trädets data (`metodtrad.html`, `Momentsida.metodtraning`). Drillen loggar som förut på lövets nod i k1-storen men skriver inget lov-fält, så lövet färgas inte i trädet förrän banken finns. Momentsida-grinden godtar sådana löv bara på sidorna i sin lista `GENERATORDRILL`. Negativa tal och prioriteringsregeln länkar k3:s banker (B4). d1: inget löv kvar under undantaget sedan 2026-12-07 (alla 19 löv har bank).
+- TILLFÄLLIGT UNDANTAG, KAPITEL 1 (Joachim 2026-12-06, B1; från 2026-12-23 också kapitel 2:s d1 och d2, `ak7-k2-ram.html`, där innehållsfilerna anger drillarna som metodträning): ett löv utan bank öppnar dagens generatordrill (`ak7-k1-ram.html?ko=…&formaga=…`, maxniva som förut, ramens retur till momentsidan med Metodträning utfälld) tills banken finns; då byts länken löv för löv. Lövet bär `drill: { sida, ko, formaga, maxniva }` i trädets data (`metodtrad.html`, `Momentsida.metodtraning`). Drillen loggar som förut på lövets nod i k1-storen men skriver inget lov-fält, så lövet färgas inte i trädet förrän banken finns. Momentsida-grinden godtar sådana löv bara på sidorna i sin lista `GENERATORDRILL`. Negativa tal och prioriteringsregeln länkar k3:s banker (B4). d1: inget löv kvar under undantaget sedan 2026-12-07 (alla 19 löv har bank).
 - NYA TAL EFTER BANKEN: I ett räknelöv är de författade uppgifterna mallar. Drillen serverar först banken i ordning. Därefter ger 'Nytt blad' en uppgift med samma form som en mall (samma antal termer, samma räknesätt, samma svarsform) och nya tal inom mallarnas band: talen håller sig inom lövets talregler och mellan bankens minsta och största. Aldrig svårare än banken; svårare = nästa författade nivå (takregeln). Valuppgifter, ringa in och löv där sammanhanget bär uppgiften (tolka, teckna, tillämpning) har bara författade uppgifter. Joachim 2026-11-25.
   - ANDRA INGÅNGEN, `NyaTal.medTalregel` (`js/motor/ovamer/nya-tal.js`): samma mekanism, för löv där talreglerna inte kan uttryckas som band (procent, bråk). Lövet lämnar en talregel per mall; mekanismen sköter resten: mallen väljs först med lika chans, banken kommer först, inga upprepningar, och en mall som inte ger något nytt byts slumpvis. Fasta mallar (som 1/2, 1/3, 2/3) får återkomma med samma tal. Regler "per blad" gäller per tiotal efter banken. Joachim 2026-11-27.
 - NYTT BLAD EFTER BANKENS SLUT: I ett löv med bara författade uppgifter börjar banken om i ny, slumpad ordning när
