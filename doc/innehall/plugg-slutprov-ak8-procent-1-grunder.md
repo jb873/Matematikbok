@@ -35,8 +35,8 @@ Bok 1 av nio i Plugg till slutprov åk 8, del 3 Procent. Den testar förståelse
 
 | Moment | Löv |
 |---|---|
-| Till procentform | `proc-tillprocent:rakna` |
-| Från procentform | `proc-franprocent:rakna` |
+| Tre former | `proc-tillprocent:rakna` |
+| Från procent | `proc-franprocent:rakna` |
 
 ---
 

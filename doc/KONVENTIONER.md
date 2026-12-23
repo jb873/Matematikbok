@@ -414,7 +414,9 @@ procent Blad 1), med varianten, ?ar= och ?retur=; ?test=test1 visar Tre former, 
 förut. Spärrens gamla nycklar (k4d1_naddNiva<n>_byta) översätts generöst, bara tillägg (n ≥ 2, 3, 4, 5 öppnar Blad 3 i
 Tre former, Standardbråk, Enklaste form, Hundradelar; n = 5 också i Från procent och Det hela är 100 %). Evidensen:
 drillens poster B2, B3, B4, B5 och B7 flyttas till sina moments löv (js/mastery-k4.js, flyttaGrunder); B1, B6, dagens
-blad 1–5 och testet ligger kvar på proc-tillprocent och proc-franprocent.
+blad 1–5 och testet ligger kvar på proc-tillprocent och proc-franprocent. EFTER 4164f04 (Joachim 2026-12-23): löven heter som momenten,
+proc-tillprocent "Tre former" och proc-franprocent "Från procent" (kartan, kunskapsläget), och Terminsprovets bok 1 (A och B)
+har momenten "Tre former" och "Från procent"; "Enklaste form" står i både Andelen och Grunder (olika grenar).
 
 UPPGIFTER (blad)
 - Blad = nivå + ev. variant: "Blad 1A", "Blad 1B", "Blad 2" — utan mellanslag;

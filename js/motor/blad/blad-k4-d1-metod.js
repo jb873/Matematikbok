@@ -16,8 +16,8 @@
    med samma tal efter banken; regeln om nya tal gäller de mallar som kan variera.
    PER TIOTAL (Joachim 2026-11-26: "per blad" gäller varje tiotal nya uppgifter efter banken): B2 och B6 har minst en
    0,0x-uppgift per tiotal (på plats 10 tvingas en om ingen kommit), B5 har nivå 2 bara på plats 9 och 10 (högst två).
-   Mastery (kapitel 4:s store): B1–B5 "Från bråk och decimalform till procentform", B6–B7 "Från procentform till bråk
-   och decimalform". Spec-fuzzen: verktyg/spec-fuzz-procent.js. Ingen nätväg. */
+   Mastery (kapitel 4:s store): sedan 2026-12-22 (Grunder i k1-formatet) loggar varje bank på sitt moments löv: B1 "Tre
+   former", B2 Standardbråk, B3 Enklaste form, B4 och B5 Hundradelar, B6 "Från procent", B7 Det hela är 100 %. Spec-fuzzen: verktyg/spec-fuzz-procent.js. Ingen nätväg. */
 (function(){
 'use strict';
 var P = window.BLAD_K4_D1_PROCENT; if(!P) return;

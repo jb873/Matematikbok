@@ -677,25 +677,25 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
 - [ ] **ekv-rattare-fuzz inte körd till slut:** avbruten två gånger av minnesregeln (1,38 GB ledigt efter 124 s och 1,47 GB
   efter 104 s). Grinden mäter ekvationsrättaren, som Grunder inte rör; senast körd i dh1 (röd med samma 1 brott som
   förut). Köras om när datorn har mer ledigt minne.
-- [ ] **Gamla adresser:** blad 1 → Tre former Blad 1 (4 av 7 uppgifter), blad 2 → Standardbråk Blad 1 (6 av 7), blad 3
+- [x] ~~**Gamla adresser:** blad 1 → Tre former Blad 1 (4 av 7 uppgifter), blad 2 → Standardbråk Blad 1 (6 av 7), blad 3
   → Enklaste form Blad 1 (3 av 4), blad 4 → Hundradelar Blad 1 (6 av 7), blad 5 → Från procent Blad 1 (3 av 5; 2 i Det
   hela är 100 %). `?test=test1` (dagens "Procent och byta form, Test 1", fördelat på de sex testen) visar "Tre former,
-  Test 1". Rätt?
-- [ ] **Spärrens översättning:** gammal nyckel n ≥ 2, 3, 4, 5 öppnar Blad 3 i Tre former, Standardbråk, Enklaste form,
+  Test 1". Rätt?~~ **Svar (Joachim 2026-12-23):** rätt som byggt, också `test1` → Tre former, Test 1.
+- [x] ~~**Spärrens översättning:** gammal nyckel n ≥ 2, 3, 4, 5 öppnar Blad 3 i Tre former, Standardbråk, Enklaste form,
   Hundradelar; n = 5 öppnar också Från procent och Det hela är 100 % (gamla blad 5 får aldrig en nyckel efter sig, som
-  Jämföra i Delen och Det hela). Rätt?
-- [ ] **Lövens namn på kartan:** `proc-tillprocent:rakna` heter fortfarande "Från bråk och decimalform till procentform"
+  Jämföra i Delen och Det hela). Rätt?~~ **Svar (Joachim 2026-12-23):** rätt som byggt.
+- [x] ~~**Lövens namn på kartan:** `proc-tillprocent:rakna` heter fortfarande "Från bråk och decimalform till procentform"
   och `proc-franprocent:rakna` "Från procentform till bråk och decimalform", medan momenten heter Tre former och Från
   procent (pluggen, åttans repetition och Terminsprovet loggar dit). Ska löven heta som momenten? Och "Enklaste form"
-  står nu två gånger på kartan (Andelen och Grunder).
-- [ ] **Begreppen för de nya löven** (mina förslag, i `js/data/k4-taxonomi.js`): Standardbråk "Standardbråken (halvor,
+  står nu två gånger på kartan (Andelen och Grunder).~~ **Rättat (Joachim 2026-12-23):** löven heter som momenten, `proc-tillprocent:rakna` "Tre former" och `proc-franprocent:rakna` "Från procent" (`js/data/k4-taxonomi.js`, så kartan och kunskapsläget), och Terminsprovets bok 1 (A och B) har momenten "Tre former" och "Från procent" (förut "Till procentform" och "Från procentform"; `js/data/repprov/ak8-tp-proc-1.js` och innehållsfilerna). "Enklaste form" står i både Andelen och Grunder (olika grenar).
+- [x] ~~**Begreppen för de nya löven** (mina förslag, i `js/data/k4-taxonomi.js`): Standardbråk "Standardbråken (halvor,
   fjärdedelar, femtedelar, tiondelar och tredjedelar) i decimalform och procentform."; Enklaste form "Förenkla bråket
   till enklaste form, och skriv det sedan i decimalform och procentform."; Hundradelar "Förläng eller förkorta bråket
   till hundradelar, och skriv det sedan i decimalform och procentform."; Det hela är 100 % "Det hela är 100 %: den del
-  som är kvar är 100 % minus den kända delen." Godkänns?
-- [ ] **Evidensen:** B2, B3, B4, B5 och B7 flyttas till de nya löven. Dagens blad 1–5 och testet loggade på
+  som är kvar är 100 % minus den kända delen." Godkänns?~~ **Svar (Joachim 2026-12-23):** godkända som byggda.
+- [x] ~~**Evidensen:** B2, B3, B4, B5 och B7 flyttas till de nya löven. Dagens blad 1–5 och testet loggade på
   `proc-tillprocent` och `proc-franprocent` utan att posten visar bladet, så de ligger kvar där (Tre former och Från
-  procent). Rätt?
+  procent). Rätt?~~ **Svar (Joachim 2026-12-23):** rätt; poster som inte går att spåra ligger kvar.
 
 ## Delen och Det hela i k1-formatet (order Joachim 2026-12-22)
 

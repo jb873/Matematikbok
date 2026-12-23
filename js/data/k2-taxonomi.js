@@ -70,8 +70,8 @@ window.K2_TAXONOMI = {
 
     /* ═══ PROCENTENS BYTA FORM BOR I k4-taxonomi.js (Joachim 2026-11-26) ═══
        Procentformen utökar bråkens byta form, men noderna hör till kapitel 4: js/data/k4-taxonomi.js har lövnoderna
-       "Från bråk och decimalform till procentform" (proc-tillprocent:rakna) och "Från procentform till bråk och
-       decimalform" (proc-franprocent:rakna). De bär en delatMed-HÄNVISNING hit, till brak-byta — bara en hänvisning:
+       "Tre former" (proc-tillprocent:rakna) och "Från procent" (proc-franprocent:rakna; namnen sedan 2026-12-23, förut
+       "Från bråk och decimalform till procentform" och "Från procentform till bråk och decimalform"). De bär en delatMed-HÄNVISNING hit, till brak-byta — bara en hänvisning:
        evidensen loggas i kapitel 4:s store (js/mastery-k4.js). Inga procentnoder här, ingen parallell struktur.
        (Skälet: lövnoder under brak-byta hade stått som röda luckor på kapitel 2:s karta och i självskattningen långt
        innan eleven når kapitel 4 — Joachims väg b.)
