@@ -674,9 +674,9 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
 - [x] **Grindar** en i taget med minnesregeln, samordnat med kemi- och poddsessionen (`verktyg/grindlogg/gr1-*-1d5cd2b.txt`):
   gröna versionsmärkningen, elevtext (0 nya, samma 51 borttagna), spec-fuzz-procent, momentsida (25 sidor, 0 brott),
   niva-las-upp (18 blad, 6 test och B1–B7, Blad 3 upplåst), uppgift (593 sidor, 6087 uppgifter) och de andra fuzzarna.
-- [ ] **ekv-rattare-fuzz inte körd till slut:** avbruten två gånger av minnesregeln (1,38 GB ledigt efter 124 s och 1,47 GB
+- [x] ~~**ekv-rattare-fuzz inte körd till slut:** avbruten två gånger av minnesregeln (1,38 GB ledigt efter 124 s och 1,47 GB
   efter 104 s). Grinden mäter ekvationsrättaren, som Grunder inte rör; senast körd i dh1 (röd med samma 1 brott som
-  förut). Köras om när datorn har mer ledigt minne.
+  förut). Köras om när datorn har mer ledigt minne.~~ **Körd (Joachim 2026-12-23):** en gång med minnesregeln (minst 3,73 GB ledigt, `verktyg/grindlogg/gr2-ekv-rattare-fuzz-4164f04.txt`): röd med samma 1 brott som förut.
 - [x] ~~**Gamla adresser:** blad 1 → Tre former Blad 1 (4 av 7 uppgifter), blad 2 → Standardbråk Blad 1 (6 av 7), blad 3
   → Enklaste form Blad 1 (3 av 4), blad 4 → Hundradelar Blad 1 (6 av 7), blad 5 → Från procent Blad 1 (3 av 5; 2 i Det
   hela är 100 %). `?test=test1` (dagens "Procent och byta form, Test 1", fördelat på de sex testen) visar "Tre former,
