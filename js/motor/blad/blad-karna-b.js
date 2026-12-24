@@ -1173,6 +1173,51 @@ window.provaBrak5 = provaBrak5;
 /* BRÅK D6 (2026-12-23, "Bygg om Bråk d6 i k1-formatet"): dagens d6-rader (ur blad-k2-d6.js) i bladkärnan, se raderna
    mulHeltal, mulAndel, mulBrak och mulEkvation nedan. ELEVTEXT som fält (ordagrant ur blad-k2-d6.js). */
 var MUL6_TEXT = { av: { text: 'av' }.text, x: { text: 'x =' }.text };
+/* ══ BRÅK D7 (TILLÄGG, order Joachim 2026-12-24, "Bygg om Bråk d7 i k1-formatet") ══════════════════════════════════════
+   DAGENS D7-RADER (ur blad-k2-d7.js) i bladkärnan, bara tillägg: divisionen som staplat (komplext) bråk och mellanledet
+   som i dag.
+     divBH  (t/n) / h  = t/n · [1/h] = [svaret]
+     divHB  h / (t/n)  = h · [n/t] = [svaret]
+     divBB  femstegskedjan (a/b)/(c/d) = (a/b · d/c)/(c/d · d/c) = [ad/bc]/[cd/dc] = [förkortat]/1 = [svaret]
+   SVAR ÖVER 1 (beslut 2026-12-23, formkedjan från d2): [bråket i enklaste form] = [blandad form] som sista steg.
+   rad.enheter: rutorna i ordning, { hel, t, n } var. Varje är en SVARSENHET som i dag (ett bråk: täljare och nämnare
+   exakt, så att 2/6 underkänns där 1/3 krävs; heltal i talrutan; blandad form: alla tre), rättad med provaBrak5. En tom
+   enhet färgas inte och räknas i nämnaren. Raden loggar EN evidens på gruppens löv och bara när alla enheter är
+   ifyllda: rätt om alla är rätt (som HEL KEDJA). ✓/✗ efter raden när den är ifylld eller har ett fel; vid fel står hela
+   uträkningen som facit. grupp.divExempel { a, b, c, d }: femstegskedjan färdigräknad överst i gruppen, utan bokstav
+   (dagens metodexempel). Formgivning: karna-b-grund.css (.ovn-div7). */
+function div7Enhet(s, statisk){
+  if(statisk) return s.t === 0 ? '<span class="ovn-text ovn-num">' + s.hel + '</span>'
+    : (s.hel ? '<span class="ovn-text ovn-num">' + s.hel + '</span>' : '') + brak5Staplat(s.t, s.n);
+  var c = function(kl, aria){ return '<input class="ovn-in brak-cell brak5-cell ' + kl + '" inputmode="numeric" autocomplete="off" aria-label="' + aria + '">'; };
+  var a = ' data-hel="' + s.hel + '" data-t="' + s.t + '" data-n="' + s.n + '"';
+  if(s.t === 0) return '<span class="brak-svar div7-enhet"' + a + '>' + c('brak-hel brak-heltal', 'heltal') + '</span>';
+  return '<span class="brak-svar div7-enhet"' + a + '>' + (s.hel > 0 ? c('brak-hel', 'heltal') : '')
+    + '<span class="ovn-brak brak-svar-frak">' + c('brak-t', 'täljare') + '<span class="ovn-brak-strecket"></span>' + c('brak-n', 'nämnare') + '</span></span>';
+}
+function div7Kfr(uppe, nere){
+  return '<span class="ovn-brak div7-kfr"><span class="ovn-brak-taljare">' + uppe + '</span><span class="ovn-brak-strecket"></span>'
+    + '<span class="ovn-brak-namnare">' + nere + '</span></span>';
+}
+// Kedjan för en d7-rad; statisk: rutorna som färdiga tal (exemplet och facit).
+function div7Kedja(rad, statisk){
+  var eq = '<span class="ovn-text femled-eq">=</span>', gg = brak5Op('\u00b7'), st = brak5Staplat;
+  var tal = function(x){ return '<span class="ovn-text ovn-num">' + x + '</span>'; };
+  var E = rad.enheter.map(function(s){ return div7Enhet(s, statisk); }), grp = function(x){ return '<span class="femled-grp">' + x + '</span>'; };
+  if(rad.typ === 'divBH') return grp(div7Kfr(st(rad.t, rad.n), tal(rad.h))) + eq + grp(st(rad.t, rad.n) + gg + E[0]) + E.slice(1).map(function(x){ return eq + grp(x); }).join('');
+  if(rad.typ === 'divHB') return grp(div7Kfr(tal(rad.h), st(rad.t, rad.n))) + eq + grp(tal(rad.h) + gg + E[0]) + E.slice(1).map(function(x){ return eq + grp(x); }).join('');
+  return grp(div7Kfr(st(rad.a, rad.b), st(rad.c, rad.d))) + eq
+    + grp(div7Kfr(st(rad.a, rad.b) + gg + st(rad.d, rad.c), st(rad.c, rad.d) + gg + st(rad.d, rad.c))) + eq
+    + grp(div7Kfr(E[0], E[1])) + eq + grp(div7Kfr(E[2], tal(1))) + E.slice(3).map(function(x){ return eq + grp(x); }).join('');
+}
+// Exemplet (grupp.divExempel): femstegskedjan med sina enheter uträknade.
+function div7Exempel(x){
+  var gcd7 = function(p, q){ while(q){ var r = p % q; p = q; q = r; } return p; };
+  var pt = x.a * x.d, pn = x.b * x.c, g = gcd7(pt, pn), rt = pt / g, rn = pn / g, hel = Math.floor(rt / rn);
+  var en = [{ hel: 0, t: pt, n: pn }, { hel: 0, t: x.c * x.d, n: x.d * x.c }, { hel: 0, t: rt, n: rn }, { hel: 0, t: rt, n: rn }];
+  if(rn !== 1 && hel > 0) en.push({ hel: hel, t: rt - hel * rn, n: rn });
+  return '<div class="ovn-brak-rad ovn-div7-exempel brak-femled">' + div7Kedja({ typ: 'divBB', a: x.a, b: x.b, c: x.c, d: x.d, enheter: en }, true) + '</div>';
+}
 /* "HELTAL OCH BRÅK" (ur blad-k2-d2.js, provaBlandKedja, Joachim 2026-11-10): svaret exakt i blandad form; rätt värde i
    annan form underkänns med rättarens besked. Leden är frivilliga: ett ifyllt led rättas på värdet, och ett led som
    redan är svaret underkänns. ledEls = de synliga ledens .ak8-expr i ordning. */
@@ -1556,6 +1601,8 @@ function bladHTML(blad){
        under rubriken i klartexten ("Pella: …", "Jacka A: …"), en per rad, som matematik (bråken staplade) — samma
        utseende som para ihops meningar. Utan grupp.meningar som förut. */
     if(grupp.meningar) html += '<div class="ovn-text ovn-meningar" style="line-height:1.8;margin:2px 0 8px;">' + grupp.meningar.map(matteUt).join('<br>') + '</div>';
+    // BRÅK D7 (2026-12-24): metodexemplet överst, färdigräknat, utan bokstav. Utan grupp.divExempel som förut.
+    if(grupp.divExempel) html += div7Exempel(grupp.divExempel);
     // EN DELUPPGIFT = INGEN BOKSTAV. "a)" finns för att man ska kunna säga "tal 4 b"; har gruppen
     // bara en uppgift finns inget att skilja, och bokstaven blir en etikett utan funktion
     // (Joachims granskning 2026-10-04). Figurrader bär inget svar och räknas inte med.
@@ -1696,6 +1743,13 @@ function bladHTML(blad){
            mulAndel     t/n av N = (t · N)/n = (tN)/n = svaret (ett heltal: svarets heltalsruta)
            mulEkvation  "6/7 · x = 1   x = ▢" (x i enklaste form, över 1 i blandad form)
          Raden bär facit (data-hel, data-t, data-n, data-facit) och kravet på mellanled (data-mellanled, mellanled-grind). ══ */
+      /* ══ BRÅK D7 (2026-12-24): DAGENS D7-RADER (divBH, divHB, divBB), se div7Kedja. Raden bär facit (hela uträkningen,
+         data-facit-html) och kravet på mellanled (data-mellanled, mellanled-grind). ══ */
+      if(rad.typ === 'divBH' || rad.typ === 'divHB' || rad.typ === 'divBB'){
+        html += '<div class="ovn-brak-rad ovn-div7 brak-femled' + (rad.typ === 'divBB' ? ' div7-femsteg' : '') + '" data-rad="' + radNummer + '" data-mellanled="kravt"'
+          + ' data-facit-html="' + encodeURIComponent(div7Kedja(rad, true)) + '">' + lbl(bokstav) + div7Kedja(rad, false) + '</div>';
+        return;
+      }
       if(rad.typ === 'mulHeltal' || rad.typ === 'mulBrak' || rad.typ === 'mulAndel' || rad.typ === 'mulEkvation'){
         var _m6 = rad.svar, _m6eq = '<span class="ovn-text femled-eq">=</span>';
         var _m6a = ' data-hel="' + _m6.hel + '" data-t="' + _m6.t + '" data-n="' + _m6.n + '" data-facit="' + brak5Text(_m6) + '"';
@@ -3181,6 +3235,14 @@ function bygg_blad(rotEl, blad){
       row.querySelectorAll('.brak5-cell').forEach(function(c){ c.classList.remove('correct', 'wrong'); });
     });
   });
+  // BRÅK D7 (2026-12-24): en ändring tar bort radens ✓/✗, facit och den ändrade enhetens färg.
+  rotEl.querySelectorAll('.ovn-div7').forEach(function(row){
+    row.addEventListener('input', function(e){
+      var en = e.target.closest && e.target.closest('.div7-enhet'); if(!en) return;
+      row.querySelectorAll('.ovn-fasit, .ovn-mark').forEach(function(x){ x.remove(); });
+      en.querySelectorAll('.brak5-cell').forEach(function(c){ c.classList.remove('correct', 'wrong'); });
+    });
+  });
 
   // Flervalsknappar – markera valt alternativ
   rotEl.querySelectorAll('.ovn-val-grid').forEach(function(grid){
@@ -4069,6 +4131,31 @@ function bygg_blad(rotEl, blad){
       else { var f5 = document.createElement('span'); f5.className = 'ovn-fasit'; f5.innerHTML = MELLANLED_TEXT.ratt + ' ' + matteUt(row.dataset.facit); row.appendChild(f5); }
       var _g5 = row.closest('[data-logg]') || row.closest('.ovn-grupp'), _n5 = _g5 && _g5.getAttribute('data-logg');
       if(_n5 && window.AK8_UI && AK8_UI.loggaForstaForsoket) AK8_UI.loggaForstaForsoket(row, loggStoreAv(_g5), _n5, r5.ok);
+    });
+    /* BRÅK D7 (2026-12-24): DAGENS D7-RADER. Varje enhet rättas exakt (provaBrak5) och räknas; en tom enhet färgas inte.
+       ✓ när alla enheter är ifyllda och rätt; ✗ och hela uträkningen som facit när någon ifylld enhet är fel. EN evidens på
+       gruppens löv, bara när alla enheter är ifyllda (rätt om alla är rätt). */
+    rotEl.querySelectorAll('.ovn-div7').forEach(function(row){
+      row.querySelectorAll('.ovn-fasit, .ovn-mark').forEach(function(x){ x.remove(); });
+      var alla = true, fyllda = true, fel7 = false;
+      row.querySelectorAll('.div7-enhet').forEach(function(en){
+        var bx = [].slice.call(en.querySelectorAll('.brak5-cell'));
+        bx.forEach(function(b){ b.classList.remove('correct', 'wrong', 'just-checked'); });
+        totalt++;
+        var v7 = function(k){ var x = en.querySelector('.brak-' + k); return x ? x.value : ''; };
+        var r7 = provaBrak5({ hel: +en.dataset.hel, t: +en.dataset.t, n: +en.dataset.n }, v7('hel'), v7('t'), v7('n'));
+        if(r7.status === 'tom'){ fyllda = false; alla = false; return; }
+        bx.forEach(function(b){ if(String(b.value).trim() !== '') b.classList.add(r7.ok ? 'correct' : 'wrong'); });
+        if(r7.ok) ratt++; else { alla = false; fel7 = true; }
+      });
+      if(fyllda || fel7){
+        var mk7 = document.createElement('span'); mk7.className = 'ovn-mark ' + (alla ? 'ok' : 'fel'); mk7.textContent = alla ? '✓' : '✗';
+        row.appendChild(mk7);
+      }
+      if(fel7){ var f7 = document.createElement('span'); f7.className = 'ovn-fasit div7-fasit'; f7.innerHTML = MELLANLED_TEXT.ratt + ' ' + decodeURIComponent(row.dataset.facitHtml); row.appendChild(f7); }
+      if(!fyllda) return;
+      var _g7 = row.closest('[data-logg]') || row.closest('.ovn-grupp'), _n7 = _g7 && _g7.getAttribute('data-logg');
+      if(_n7 && window.AK8_UI && AK8_UI.loggaForstaForsoket) AK8_UI.loggaForstaForsoket(row, loggStoreAv(_g7), _n7, alla);
     });
     /* BRÅK D5 (2026-12-23): FORMKEDJAN (Räkna med former, ur blad-k2-d2.js). Mellanled, tillagda led och svar rättas som EN
        enhet av Likhetsrattare.provaFormledKedja; beskedet säger vad som är fel, facit visar ett korrekt led och svaret.

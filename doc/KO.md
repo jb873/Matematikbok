@@ -646,6 +646,34 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   **Godkänt 2026-12-13 (Joachim i nattens order: "jag godkänner allt"):** `elevtext-grind.js --uppdatera`, granskningslistan
   omskriven.
 
+## Bråk d7 i k1-formatet (order Joachim 2026-12-24)
+
+- [x] **Byggt:** `ak7/k2/d7-division-brak` med tre moment, ett per löv, alla fördjupning i åk 7 (F ur taxonomin): Bråk ÷
+  heltal (`db-bh`, `brak-div-bh:rakna`, divBrakHeltalEngine), Heltal ÷ bråk (`db-hb`, `brak-div-hb:rakna`,
+  divHeltalBrakEngine) och Bråk ÷ bråk, visa metoden (`db-bb`, `brak-div-bb:rakna`, divBrakBrakEngine). I varje Blad 1–3 (A
+  och B), spärren (`k2d7`) och "<Moment>, Test 1" (`bh1`, `hb1`, `bb1`). Innehållet: `doc/innehall/k2-d7-div-brak-k1.md`
+  (lika med den kontrollerade filen), 62 deluppgifter; Joachims 18 uppgifter ordagrant där filen placerar dem, exemplet 1/2
+  ÷ 3/4 överst i Bråk ÷ bråk Blad 1A och 1B. Invertera och Skriva reciprok ingår inte. Momentfilen
+  `js/motor/blad/blad-k2-d7-moment.js` (BLAD_K2_DB), `uppgift.html`. Bladkärnan (bara tillägg): dagens d7-rader divBH,
+  divHB och femstegskedjan divBB, svar över 1 med blandad form sist (avvikelse 1). `blad-k2-d7.js` borttagen.
+  Röktest (1366×768, en sida i taget, `verktyg/grindlogg/k2h-rok-425d40c.txt`): 18 blad och 3 test gröna (52 rader med
+  146 svarsenheter, 4 bråksvar och 6 talrutor i lästalen, en loggning per deluppgift på momentets löv, 62), inget spill,
+  inga JS-fel; 2/6 och 2/12 underkänns, blandad form tom ger ingen ✓ och ingen loggning, 20/20 i femstegskedjan röd;
+  gamla adressen, spärren och de tre drillarna rätt. Skärmbilder i Hämtade filer (`brak-d7-k1-ak7.png`,
+  `brak-d7-bb-blad1A.png`, `brak-d7-hb-blad3A.png`).
+  Grindar en i taget med minnesregeln (`verktyg/grindlogg/k2h-*-425d40c.txt`, minst 4,25 GB ledigt): gröna
+  versionsmärkningen, elevtext (0 nya), spec-fuzzarna (d7: 62 deluppgifter, `--sabba d7` röd), repprov-grind, momentsida
+  (32 sidor), uppgift (593 sidor, 5975 uppgifter; dagens d7-sida hade 6 och den nya `uppgift.html` mäts inte förrän
+  sidlistan tagit k1-formatets sidor), niva-las-upp d7, mellanled-grind, navram-beteende och de andra fuzzarna;
+  mellanled-grind `--sabba-genvag` röd som den ska; röda sedan tidigare koppling-grind (samma 1 brott) och sidlist-grind
+  (samma 14 brott, nästa commit).
+- [ ] **Ordertexten "Bygg om Bråk d7 i k1-formatet" kom aldrig till matte-chatten** (2026-12-24): bara svaret efter 425d40c
+  ("Kör d7 enligt ordern …"). Byggt efter innehållsfilen och d1–d6. Tre val som ordern kan ha sagt annat om:
+  (a) LOGGNINGEN: en evidens per deluppgift, bara när alla rutor i raden är ifyllda, rätt om alla är rätt (som HEL KEDJA);
+  dagens blad loggade varje svarsenhet för sig. (b) DEN GAMLA ADRESSEN `?visa=uppgift:1:<grupp>`: grupp 1–6 till momentet
+  där gruppen står nu (Blad 1A för 1–3, 1B för 4–6), utan grupp Bråk ÷ heltal Blad 1A. (c) RUTORNA i Heltal ÷ bråk Blad 3
+  och testet: andra rutan är bråket i enklaste form (14/3, inte 28/6), tredje blandad form, som filens regel. Stämmer det?
+
 ## Svar efter 77b8077 (Joachim 2026-12-24)
 
 - [x] **1. Bråk d3 "____/100 = ____": raden rätt bara när båda rutorna är rätt.** Nytt radfält `rad.helKedja` i
@@ -690,6 +718,9 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   brak-mult-rakna, brak-div-reciprok, brak-div-bb, brak-div-inv). Ordern (de fyra löven till sin drill med `?ar=7` och
   `?retur=`, övriga till sitt moment) kräver att länken byggs: ska den byggas nu, och vart leder ett moment med flera
   löv?
+  **Svar (Joachim 2026-12-24, efter 425d40c):** byggs inte nu. Punkten står kvar och avgörs när sjuans kapitel är
+  migrerade (fråga 1: alla prov eller bara ak7-tp-brak; fråga 2: vart ett moment med flera löv leder). Ingen ändring
+  på resultatsidan nu.
 - [ ] **sidlist-grind (beställd 2026-12-24, efter d7, egen commit):** för in k1-formatets sidor (k4, åk 8 k3, k2 d1–d7) i
   `verktyg/sidor.js` och ta bort de handskrivna sökvägarna, så att grindarna mäter dem. Grön sidlist-grind.
 - [x] **Arbetskopiorna** `Matematikbok-d4`, `-d5`, `-d6` och de lokala grenarna `d3-bas`, `d4-arbete`, `d5-arbete`,

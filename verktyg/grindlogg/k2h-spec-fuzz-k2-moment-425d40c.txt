@@ -1,0 +1,166 @@
+SPEC-FUZZ K2-MOMENT — Bråk d1–d7 i k1-formatet, momentfilerna mot innehållsfilernas facit
+
+d1 Andel och antal
+Andel av en figur (aa-figur): 1A 12 delupg/12 rutor, 1B 12 delupg/12 rutor, 2A 4 delupg/4 rutor, 2B 4 delupg/4 rutor, 3A 6 delupg/8 rutor, 3B 5 delupg/5 rutor; Andel av en figur, Test 1 4 delupg/4 rutor
+Bråk på tallinjen (aa-tallinje): 1A 8 delupg/13 rutor, 1B 8 delupg/13 rutor, 2A 4 delupg/4 rutor, 2B 4 delupg/4 rutor, 3A 6 delupg/12 rutor, 3B 6 delupg/12 rutor; Bråk på tallinjen, Test 1 4 delupg/6 rutor
+Andel av ett antal (aa-antal): 1A 8 delupg/8 rutor, 1B 8 delupg/8 rutor, 2A 4 delupg/4 rutor, 2B 4 delupg/4 rutor, 3A 3 delupg/3 rutor, 3B 3 delupg/3 rutor; Andel av ett antal, Test 1 3 delupg/3 rutor
+Hela tal i bråkform (aa-hela): 1A 10 delupg/10 rutor, 1B 10 delupg/10 rutor, 2A 4 delupg/4 rutor, 2B 4 delupg/4 rutor, 3A 4 delupg/4 rutor, 3B 4 delupg/4 rutor; Hela tal i bråkform, Test 1 4 delupg/4 rutor
+Andel kontra antal (aa-kontra): 1A 4 delupg/4 rutor, 1B 4 delupg/4 rutor, 2A 4 delupg/4 rutor, 2B 4 delupg/4 rutor, 3A 8 delupg/8 rutor, 3B 8 delupg/8 rutor; Andel kontra antal, Test 1 5 delupg/5 rutor
+Deluppgifter: A 89, B 88, test 20 = 197
+✓ 0 brott
+
+d2 Byta form
+  Moment 1 1A   10 svar (3 uppgifter)
+  Moment 1 1B   10 svar (3 uppgifter)
+  Moment 1 2A    4 svar (4 uppgifter)
+  Moment 1 2B    4 svar (4 uppgifter)
+  Moment 1 3A   14 svar (4 uppgifter)
+  Moment 1 3B   14 svar (4 uppgifter)
+  Moment 1 Test  5 svar (3 uppgifter)
+  Moment 1 Blandad form och bråkform: 61 svar, nivaId bf-blandad, drill {"sida":"ak7-k2-ram.html","ko":"brak-blandad","formaga":"rakna"}
+  Moment 2 1A   14 svar (4 uppgifter)
+  Moment 2 1B   14 svar (4 uppgifter)
+  Moment 2 2A    4 svar (4 uppgifter)
+  Moment 2 2B    4 svar (4 uppgifter)
+  Moment 2 3A   10 svar (3 uppgifter)
+  Moment 2 3B   10 svar (3 uppgifter)
+  Moment 2 Test  6 svar (3 uppgifter)
+  Moment 2 Decimaltal och blandad form: 62 svar, nivaId bf-decimal, drill null
+  Moment 3 1A   12 svar (3 uppgifter)
+  Moment 3 1B   12 svar (3 uppgifter)
+  Moment 3 2A    4 svar (4 uppgifter)
+  Moment 3 2B    4 svar (4 uppgifter)
+  Moment 3 3A    4 svar (4 uppgifter)
+  Moment 3 3B    4 svar (4 uppgifter)
+  Moment 3 Test  4 svar (4 uppgifter)
+  Moment 3 Tid i bråkform: 44 svar, nivaId bf-tid, drill {"sida":"ak7-k2-ram.html","ko":"brak-tid","formaga":"rakna"}
+  Tester: blandad1:Blandad form och bråkform, Test 1 | decblandad1:Decimaltal och blandad form, Test 1 | tid1:Tid i bråkform, Test 1
+✓ 167 svar stämmer mot facit; löv, store, spärr och gamla adresser rätt
+
+d3 Förlänga och förkorta
+  Moment 1 1A   14 delupg, 14 svar (4 uppgifter)
+  Moment 1 1B   14 delupg, 14 svar (4 uppgifter)
+  Moment 1 2A    4 delupg,  4 svar (4 uppgifter)
+  Moment 1 2B    4 delupg,  4 svar (4 uppgifter)
+  Moment 1 3A    4 delupg,  4 svar (1 uppgifter)
+  Moment 1 3B    4 delupg,  4 svar (1 uppgifter)
+  Moment 1 Test  4 delupg,  4 svar (3 uppgifter)
+  Moment 1 Förlänga bråk: 48 delupg, 48 svar, nivaId ff-forlanga, drill {"sida":"ak7-k2-ram.html","ko":"brak-forlanga","formaga":"rakna"}
+  Moment 2 1A   10 delupg, 10 svar (3 uppgifter)
+  Moment 2 1B   10 delupg, 10 svar (3 uppgifter)
+  Moment 2 2A    4 delupg,  5 svar (4 uppgifter)
+  Moment 2 2B    4 delupg,  5 svar (4 uppgifter)
+  Moment 2 3A    8 delupg,  8 svar (3 uppgifter)
+  Moment 2 3B    8 delupg,  8 svar (3 uppgifter)
+  Moment 2 Test  4 delupg,  4 svar (3 uppgifter)
+  Moment 2 Likformiga bråk: 48 delupg, 50 svar, nivaId ff-likformig, drill {"sida":"ak7-k2-ram.html","ko":"brak-likformig","formaga":"rakna"}
+  Moment 3 1A   13 delupg, 16 svar (5 uppgifter)
+  Moment 3 1B   13 delupg, 16 svar (5 uppgifter)
+  Moment 3 2A    4 delupg,  4 svar (4 uppgifter)
+  Moment 3 2B    4 delupg,  4 svar (4 uppgifter)
+  Moment 3 3A   12 delupg, 15 svar (5 uppgifter)
+  Moment 3 3B   12 delupg, 15 svar (5 uppgifter)
+  Moment 3 Test  3 delupg,  3 svar (2 uppgifter)
+  Moment 3 Förkorta bråk: 61 delupg, 73 svar, nivaId ff-forkorta, drill {"sida":"ak7-k2-ram.html","ko":"brak-forkorta","formaga":"rakna"}
+  Moment 4 1A    9 delupg, 12 svar (3 uppgifter)
+  Moment 4 1B    9 delupg, 12 svar (3 uppgifter)
+  Moment 4 2A    4 delupg,  8 svar (4 uppgifter)
+  Moment 4 2B    4 delupg,  8 svar (4 uppgifter)
+  Moment 4 3A    4 delupg, 10 svar (2 uppgifter)
+  Moment 4 3B    4 delupg, 10 svar (2 uppgifter)
+  Moment 4 Test  3 delupg,  5 svar (2 uppgifter)
+  Moment 4 Minsta gemensamma nämnare: 37 delupg, 65 svar, nivaId ff-mgn, drill {"sida":"ak7-k2-ram.html","ko":"brak-mgn","formaga":"rakna"}
+  Tester: forlanga1:Förlänga bråk, Test 1 | likformig1:Likformiga bråk, Test 1 | forkorta1:Förkorta bråk, Test 1 | mgn1:Minsta gemensamma nämnare, Test 1
+✓ 194 deluppgifter, 236 svar stämmer mot facit; rutval, löv, store, spärr och gamla adresser rätt
+
+d4 Jämföra bråk
+  Moment 1 1A   10 delupg, 10 svar (3 uppgifter)
+  Moment 1 1B   10 delupg, 10 svar (3 uppgifter)
+  Moment 1 2A    3 delupg,  3 svar (3 uppgifter)
+  Moment 1 2B    3 delupg,  3 svar (3 uppgifter)
+  Moment 1 3A    5 delupg,  5 svar (3 uppgifter)
+  Moment 1 3B    5 delupg,  5 svar (3 uppgifter)
+  Moment 1 Test  4 delupg,  4 svar (2 uppgifter)
+  Moment 1 Samma täljare eller nämnare: 40 delupg, 40 svar, nivaId jb-lika, drill {"sida":"ak7-k2-ram.html","ko":"brak-jmf-lika","formaga":"begrepp"}
+  Moment 2 1A   19 delupg, 19 svar (4 uppgifter)
+  Moment 2 1B   19 delupg, 19 svar (4 uppgifter)
+  Moment 2 2A    3 delupg,  3 svar (3 uppgifter)
+  Moment 2 2B    3 delupg,  3 svar (3 uppgifter)
+  Moment 2 3A    8 delupg,  8 svar (2 uppgifter)
+  Moment 2 3B    8 delupg,  8 svar (2 uppgifter)
+  Moment 2 Test  5 delupg,  5 svar (3 uppgifter)
+  Moment 2 Mot 1/2 och 1: 65 delupg, 65 svar, nivaId jb-riktmark, drill {"sida":"ak7-k2-ram.html","ko":"brak-jmf-riktmark","formaga":"begrepp"}
+  Moment 3 1A    3 delupg, 12 svar (2 uppgifter)
+  Moment 3 1B    3 delupg, 12 svar (2 uppgifter)
+  Moment 3 2A    2 delupg,  8 svar (2 uppgifter)
+  Moment 3 2B    2 delupg,  8 svar (2 uppgifter)
+  Moment 3 3A    3 delupg, 11 svar (2 uppgifter)
+  Moment 3 3B    3 delupg, 11 svar (2 uppgifter)
+  Moment 3 Test  2 delupg,  8 svar (1 uppgifter)
+  Moment 3 Storleksordna: 18 delupg, 70 svar, nivaId jb-ordna, drill {"sida":"ak7-k2-ram.html","ko":"brak-jmf-ordna","formaga":"resonera"}
+  Moment 4 1A    4 delupg,  4 svar (1 uppgifter)
+  Moment 4 1B    4 delupg,  4 svar (1 uppgifter)
+  Moment 4 2A    2 delupg,  2 svar (2 uppgifter)
+  Moment 4 2B    2 delupg,  2 svar (2 uppgifter)
+  Moment 4 3A    3 delupg,  3 svar (1 uppgifter)
+  Moment 4 3B    3 delupg,  3 svar (1 uppgifter)
+  Moment 4 Test  2 delupg,  2 svar (1 uppgifter)
+  Moment 4 Summa mot 1: 20 delupg, 20 svar, nivaId jb-summa, drill {"sida":"ak7-k2-ram.html","ko":"brak-jmf-summa","formaga":"resonera"}
+  Moment 5 1A    2 delupg,  2 svar (2 uppgifter)
+  Moment 5 1B    2 delupg,  2 svar (2 uppgifter)
+  Moment 5 3A    2 delupg,  2 svar (2 uppgifter)
+  Moment 5 3B    2 delupg,  2 svar (2 uppgifter)
+  Moment 5 Test  2 delupg,  2 svar (2 uppgifter)
+  Moment 5 Konstruera bråk: 10 delupg, 10 svar, nivaId jb-konstr, drill {"sida":"ak7-k2-ram.html","ko":"brak-jmf-konstr","formaga":"resonera"}
+  Tester: lika1:Samma täljare eller nämnare, Test 1 | riktmark1:Mot 1/2 och 1, Test 1 | ordna1:Storleksordna, Test 1 | summa1:Summa mot 1, Test 1 | konstr1:Konstruera bråk, Test 1
+✓ 153 deluppgifter, 205 svar stämmer mot facit; texterna ordagrant; 10 konstruktionsrader (exemplen godkänns, bråk utanför villkoret fälls); löv, store, drill, spärrens ordning och den gamla adressen rätt
+
+d5 Addition och subtraktion med bråk
+  provaBrak5: 11 prov (9/6 underkänns där 1 1/2 krävs, luckan godtar 2)
+  Moment 1 1A   13 delupg (5 uppgifter)
+  Moment 1 1B   13 delupg (5 uppgifter)
+  Moment 1 2A    4 delupg (4 uppgifter)
+  Moment 1 2B    4 delupg (4 uppgifter)
+  Moment 1 3A   12 delupg (6 uppgifter)
+  Moment 1 3B   11 delupg (6 uppgifter)
+  Moment 1 Test  4 delupg (2 uppgifter)
+  Moment 1 Addition med bråk: 61 delupg, pool 29, 400 nya blad prövade, nivaId as-add, drill {"sida":"ak7-k2-ram.html","ko":"brak-add","formaga":"rakna"}
+  Moment 2 1A    9 delupg (3 uppgifter)
+  Moment 2 1B    9 delupg (3 uppgifter)
+  Moment 2 2A    3 delupg (3 uppgifter)
+  Moment 2 2B    3 delupg (3 uppgifter)
+  Moment 2 3A    6 delupg (5 uppgifter)
+  Moment 2 3B    6 delupg (5 uppgifter)
+  Moment 2 Test  3 delupg (2 uppgifter)
+  Moment 2 Heltal minus bråk: 39 delupg, pool 7, 400 nya blad prövade, nivaId as-heltal, drill null
+  Moment 3 1A   11 delupg (4 uppgifter)
+  Moment 3 1B   11 delupg (4 uppgifter)
+  Moment 3 2A    4 delupg (4 uppgifter)
+  Moment 3 2B    4 delupg (4 uppgifter)
+  Moment 3 3A   14 delupg (6 uppgifter)
+  Moment 3 3B   14 delupg (6 uppgifter)
+  Moment 3 Test  4 delupg (2 uppgifter)
+  Moment 3 Subtraktion med bråk: 62 delupg, pool 40, 400 nya blad prövade, nivaId as-sub, drill {"sida":"ak7-k2-ram.html","ko":"brak-sub","formaga":"rakna"}
+  Tester: add1:Addition med bråk, Test 1 | heltal1:Heltal minus bråk, Test 1 | sub1:Subtraktion med bråk, Test 1
+✓ 162 deluppgifter stämmer mot facit (svar, uttryck, uppställning); pooler, nytt blad, löv, store, spärr och gamla adresser rätt
+
+d6 Multiplikation med bråk
+  provaBrak5: 7 prov (6/15 underkänns där 2/5 krävs)
+  1A   31 delupg (7 uppgifter)
+  1B   31 delupg (7 uppgifter)
+  2A    4 delupg (4 uppgifter)
+  2B    4 delupg (4 uppgifter)
+  3A   28 delupg (7 uppgifter)
+  3B   28 delupg (7 uppgifter)
+  Test  5 delupg (3 uppgifter)
+  Tester: mult1:Multiplikation med bråk, Test 1
+✓ 131 deluppgifter stämmer mot facit (svar, uttryck, mellanled, Sant / Falskt); löv, store, drill, spärr och gamla adresser rätt
+
+d7 Division med bråk
+  provaBrak5: 7 prov (2/6 underkänns där 1/3 krävs)
+  Bråk ÷ heltal (db-bh): 1A 5, 1B 5, 2A 2, 2B 2, 3A 4, 3B 4, Test 2
+  Heltal ÷ bråk (db-hb): 1A 5, 1B 5, 2A 2, 2B 2, 3A 3, 3B 3, Test 2
+  Bråk ÷ bråk, visa metoden (db-bb): 1A 3, 1B 3, 2A 1, 2B 1, 3A 3, 3B 3, Test 2
+✓ 62 deluppgifter (156 svarsenheter) stämmer mot facit (uttryck, rutor, blandad form, lästal), rubrikerna ordagrant; löv, store, drill och den gamla adressen rätt
+
+✓ SPEC-FUZZ K2-MOMENT GRÖN

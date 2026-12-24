@@ -171,3 +171,19 @@
 .form-kedja .ak8-mer[hidden],.bland-kedja .ak8-mer[hidden]{display:none;}
 .form-kedja .rakna-uttryck .ovn-brak,.bland-kedja .rakna-uttryck .ovn-brak,.form-facit .ovn-brak{margin:0 2px;}
 .form-facit{display:inline-flex;align-items:center;white-space:nowrap;}
+/* BRÅK D7 (2026-12-24, "Bygg om Bråk d7 i k1-formatet"): DAGENS D7-RADER i bladkärnan (divBH, divHB, divBB). Formen ur d7:s
+   gamla sida (det staplade, komplexa bråket .dv-cfr och de kompakta svarsrutorna, order 2026-09-23) under radernas egna
+   klasser. Svarsenheterna som bråksvarsradens (.ovn-brak5), smalare så att femstegskedjan ryms. */
+.ovn-div7 .brak-svar{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;}
+.ovn-div7 .brak-hel{width:44px;height:38px;}
+.ovn-div7 .brak-heltal{width:58px;}
+.ovn-div7 .brak-svar-frak{display:inline-flex;flex-direction:column;align-items:center;margin:0;}
+.ovn-div7 .brak-svar-frak .ovn-in{width:50px;height:30px;font-size:17px;padding:0 3px;}
+.ovn-div7 .brak-svar-frak .ovn-brak-strecket{height:2px;background:var(--ink);width:100%;min-width:50px;margin:3px 0;}
+.div7-kfr{margin:0 4px;}
+.div7-kfr>.ovn-brak-strecket{height:2.5px;background:var(--ink);min-width:60px;}
+.div7-kfr>.ovn-brak-taljare,.div7-kfr>.ovn-brak-namnare{display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;}
+.div7-kfr .ovn-brak .ovn-brak-taljare,.div7-kfr .ovn-brak .ovn-brak-namnare{font-size:16px;padding:0 5px 1px;}
+.div7-kfr .ovn-brak .ovn-brak-strecket{min-width:22px;}
+.ovn-div7-exempel{padding:8px 0 14px 36px;border-bottom:1px dotted var(--paper-dk);margin-bottom:6px;}
+.div7-fasit{flex-basis:100%;display:flex;align-items:center;flex-wrap:wrap;gap:0;margin-top:6px;}

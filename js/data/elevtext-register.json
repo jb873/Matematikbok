@@ -5270,14 +5270,6 @@
   "titel | Stora tal – blad 1",
   "titel | Stora tal – blad 2 (tre bråk)"
  ],
- "js/motor/blad/blad-k2-d7.js": [
-  "rubrik | 1. Dividera bråktal med heltal",
-  "rubrik | 2. Dividera heltal med bråktal",
-  "rubrik | 3. Dividera bråktal med bråktal",
-  "rubrik | 4. Dividera bråktal med heltal",
-  "rubrik | 5. Dividera heltal med bråktal",
-  "rubrik | 6. Dividera bråktal med bråktal"
- ],
  "js/motor/blad/blad-k3-d1-metod.js": [
   "fraga | Fyll i ett uttryck för omkretsen:",
   "intro | Ringa in alla tal som är möjliga.",
@@ -9989,6 +9981,38 @@
   "titel | Lästal",
   "titel | Metod (A och B)",
   "titel | Multiplikation med bråk",
+  "titel | Svårare",
+  "titel | Test 1"
+ ],
+ "ak7/k2/d7-division-brak/index.html": [
+  "namn | Division med bråk",
+  "rubrik | Division med bråk",
+  "titel | Kunskapsläge",
+  "titel | Självskattning"
+ ],
+ "js/motor/blad/blad-k2-d7-moment.js": [
+  "rubrik | 2/3 kg godis delas lika i 4 påsar. Hur mycket godis blir det i varje påse?",
+  "rubrik | 3/4 liter saft hälls upp lika i 2 glas. Hur mycket saft blir det i varje glas?",
+  "rubrik | Dividera bråktal med bråktal. Skriv femstegskedjan.",
+  "rubrik | Dividera bråktal med heltal.",
+  "rubrik | Dividera bråktal med heltal. Förkorta svaret.",
+  "rubrik | Dividera bråktal med heltal: multiplicera med 1 genom heltalet.",
+  "rubrik | Dividera heltal med bråktal.",
+  "rubrik | Dividera heltal med bråktal. Förkorta svaret.",
+  "rubrik | Dividera heltal med bråktal: multiplicera med bråket uppochner.",
+  "rubrik | En halv pizza delas lika mellan 3 personer. Hur stor del av hela pizzan får var och en?",
+  "rubrik | En tredjedel av en tårta delas lika mellan 4 personer. Hur stor del av hela tårtan får var och en?",
+  "rubrik | Ett band är 4/5 m långt. Hur många bitar på 2/5 m kan klippas av bandet?",
+  "rubrik | Ett mått rymmer 1/4 dl. Hur många mått ryms i 3/4 dl?",
+  "rubrik | Ett rep är 6 m långt. Det klipps i bitar som är 2/3 m långa. Hur många bitar blir det?",
+  "rubrik | Ett varv runt sjön är 3/4 km. Hur många varv springer Leo när han springer 6 km?",
+  "rubrik | Mjöl fylls i påsar på 1/2 kg. Hur många påsar blir det av 5 kg mjöl?",
+  "rubrik | Moa fyller glas som rymmer 1/4 liter ur en kanna med 2 liter. Hur många glas kan hon fylla?",
+  "titel | Bråk ÷ bråk, visa metoden",
+  "titel | Bråk ÷ heltal",
+  "titel | Heltal ÷ bråk",
+  "titel | Lästal",
+  "titel | Metod (A och B)",
   "titel | Svårare",
   "titel | Test 1"
  ]

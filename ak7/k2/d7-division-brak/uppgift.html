@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matematik · Bråk · Division med bråk</title>
+<!-- UPPGIFTSSIDAN för kapitel 2 Del 7 Division med bråk i K1-FORMATET (doc/KONVENTIONER.md "Uppgiftssidan
+     (arbetsytan)"; order Joachim 2026-12-24, "Bygg om Bråk d7 i k1-formatet", som d1–d6). Ett blad per sida, Blad A/B
+     som växel: ?moment=db-bh&blad=1A …, och "<Moment>, Test 1" (?test=bh1, hb1, bb1). Bladen:
+     js/motor/blad/blad-k2-d7-moment.js (ur doc/innehall/k2-d7-div-brak-k1.md), ritade av bladkärnan (blad-karna-b.js:
+     dagens d7-rader divBH, divHB och femstegskedjan divBB med metodexemplet, bråksvarsraden och lästalens rutor).
+     Evidensen: kapitel 2:s store (MasteryK2), på momentets löv (brak-div-bh, -hb, -bb:rakna). Spärren: NivaRad (§3).
+     Skalet: js/motor/arbetsyta/. -->
+<link rel="stylesheet" href="../../../fonts/fonts.css?v=d5d13317">
+<link rel="stylesheet" href="../../../js/motor/blad/ak7-delkapitel-kanon.css?v=3ed76829">
+<link rel="stylesheet" href="../../../js/motor/blad/ak7-k1blad-kanon.css?v=4b120c41">
+<link rel="stylesheet" href="../../../js/motor/blad/karna-b-grund.css?v=3c176461">
+<link rel="stylesheet" href="../../../js/motor/keypad.css?v=854b92c9">
+<link rel="stylesheet" href="../../../js/motor/arbetsyta/arbetsyta.css?v=2f71b10b">
+<style>
+:root{
+  --ink:#12110f; --ink-soft:#3d3630; --ink-faint:#7a6e65;
+  --paper:#f6f1e8; --paper-lt:#faf7f1; --paper-dk:#ede6d6;
+  --navy:#0f1e2e; --navy-mid:#1a3045;
+  --gold:#9a7228; --gold-lt:#c49a40;
+  --blue:#1b4b8a; --blue-lt:#2560a8;
+  --green:#2d6a4f;
+  --serif:'Cormorant Garamond', Georgia, serif;
+  --cinzel:'Cinzel', 'Times New Roman', serif;
+  --body:'Source Serif 4', Georgia, serif;
+  --c-rakna:#16a34a;
+  --success:#16a34a; --success-bg:#dcfce7;
+  --error:#dc2626;   --error-bg:#fee2e2;
+  --bg-warm:#f3ecdd;
+  --mono:'Source Serif 4',Georgia,serif;
+  --rod:#b23b2e; --rod-lt:#c0392b;
+  --las:#9a9388;
+}
+/* Skalets formgivning (arbetsytan): arbetsyta.css. Bladkärnans: karna-b-grund.css. */
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="nav-brand">Matematik<span class="nav-sep">·</span><span>Åk 7</span></div>
+  <div class="nav-crumbs">
+    <a href="../../../index.html">Matematikbok</a>
+    <span class="crumb-sep">›</span>
+    <a href="../../../ak7.html">Årskurs 7</a>
+    <span class="crumb-sep">›</span>
+    <a href="../../../ak7-k2.html">Kapitel 2</a>
+    <span class="crumb-sep">›</span>
+    <a href="index.html">Division med bråk</a>
+  </div>
+</nav>
+<div class="nf-topp"><a class="nf-tillbaka" id="nf-tillbaka" href="index.html">← Tillbaka</a></div>
+<main class="nf-yta" id="nf-yta">
+  <!-- Blad A/B som växel (kanonens bladnavigering) + "Föreläsning"; filmen fälls ut överst, under raden. -->
+  <div class="nf-verktyg" id="nf-verktyg">
+    <div class="blad-nav" id="nf-bladnav" role="tablist" aria-label="Bladets varianter"></div>
+    <button type="button" class="blad-nav-btn nf-genomgang" id="nf-genomgang" aria-expanded="false" hidden>Föreläsning</button>
+  </div>
+  <section class="nf-film" id="nf-film" hidden></section>
+</main>
+<footer>
+  <div>Digitalt läromedel i matematik</div>
+  <span>Division med bråk</span>
+</footer>
+<!-- MASTERY (k2-storen). Varje grupp loggar på momentets löv (loggStore 'k2'). -->
+<script src="../../../js/mastery-karna.js?v=9bb61aab"></script>
+<script src="../../../js/mastery-k2.js?v=f9bb346c"></script>
+<!-- MOTOR: bladkärnan och dess UI -->
+<script src="../../../js/motor/blad/ak8-blad-ui.js?v=25be6b72"></script>
+<script src="../../../js/motor/blad/likhetsrattare.js?v=2ba96541"></script>
+<script src="../../../js/motor/blad/blad-karna-b.js?v=187f413a"></script>
+<script src="../../../js/motor/blad/blad-k2-d7-moment.js?v=7b5e2517"></script>
+<script src="../../../js/motor/blad/nivarad.js?v=c84c8bdb"></script>
+<script src="../../../js/data/forelasningar.js?v=921d627b"></script>
+<script src="../../../js/motor/arbetsyta/arbetsyta.js?v=29f15a7d"></script>
+<script>
+/* ── VAD SOM VISAS: ?moment=<id>&blad=<nr><variant>, t.ex. ?moment=db-hb&blad=3A, eller ?test=<id>. Utan moment:
+   Bråk ÷ heltal. De gamla adresserna (?visa=uppgift:1[:<grupp>]) leder hit via momentsidan. Bladen kommer ur datafilen; sidan
+   väljer bara vilket. Skalet (Arbetsyta) bär Tillbaka, växeln, Föreläsning och placeringen av knappsatsen. ── */
+(function(){
+  var AY = window.Arbetsyta, AA = window.BLAD_K2_DB;
+  var q = AY.retur();
+  if(!AA || !window.bygg_blad) return;
+  /* TEST (?test=bh1, hb1, bb1, KONVENTIONER "Arbetssidan", TEST): Joachims författade
+     test, ett blad utan växel. Tillbaka: momentsidan med testets moment. Aldrig provbyggaren. */
+  if(q.get('test')){
+    var tid = AA.test(q.get('test')) ? q.get('test') : AA.TESTER[0].id, tb = AA.test(tid);
+    var tinfo = AA.TESTER.filter(function(t){ return t.id === tid; })[0];
+    if(!q.get('retur') && tinfo) document.getElementById('nf-tillbaka').href = 'index.html?moment=' + tinfo.moment;
+    var nav0 = document.getElementById('nf-bladnav'); if(nav0) nav0.hidden = true;
+    document.title = 'Matematik · Bråk · ' + tb.titel;
+    AY.vaxel({ nav: nav0, yta: document.getElementById('nf-yta'), varianter: [''], start: '',
+      id: function(){ return 'sheet-' + tid; }, etikett: function(){ return tb.titel; },
+      rita: function(mnt){ window.bygg_blad(mnt, tb); },
+      vidVisa: function(){
+        window.NF_BLAD = tid;
+        var kp = document.getElementById('ovn-keypad-shared');
+        if(kp && window.AK8_UI && AK8_UI.keypadBokstaver) AK8_UI.keypadBokstaver(kp, window.bladBokstaver(tb));
+      } });
+    var kpT = document.getElementById('ovn-keypad-shared');
+    if(kpT) AY.placera({ keypad: kpT, knapprader: '.nf-yta .ovn-kontroll-rad' });
+    return;
+  }
+  var MOMENTEN = {}; AA.momenten().forEach(function(D){ MOMENTEN[D.MOMENT.nivaId] = D; });
+  var forsta = AA.momenten()[0].MOMENT.nivaId;
+  var momentId = MOMENTEN[q.get('moment')] ? q.get('moment') : forsta, DATA = MOMENTEN[momentId];
+  // Tillbaka utan ?retur=: till momentsidan med DETTA moment öppet.
+  if(!q.get('retur')) document.getElementById('nf-tillbaka').href = 'index.html?moment=' + momentId;
+  var yta = document.getElementById('nf-yta'), nav = document.getElementById('nf-bladnav');
+  var m = /^(\d)([A-Za-z])?$/.exec(q.get('blad') || '') || [];
+  var MO = DATA.MOMENT;
+  var info = MO.blad.filter(function(b){ return String(b.nr) === m[1]; })[0] || MO.blad[0];
+  var start = (m[2] || 'A').toUpperCase(), data = {}, NR = window.NivaRad;
+  /* SPÄRREN (NivaRad, KONVENTIONER §3): Blad 1 och 2 alltid öppna, Blad 3 vid 80 % rätta rutor på Blad 2. En direktlänk
+     till ett låst blad går tillbaka till momentsidan. */
+  if(NR && MO.nivaPrefix && !NR.nadd(MO.nivaPrefix, MO.nivaId, info.nr)){ location.replace(document.getElementById('nf-tillbaka').href); return; }
+  var varianter = MO.varianter;
+  if(varianter.length < 2) nav.hidden = true;
+  document.title = 'Matematik · Bråk · ' + MO.titel + ' · Blad ' + info.nr;
+  AY.vaxel({ nav: nav, yta: yta, varianter: varianter, start: start,
+    id: function(b){ return 'sheet-' + momentId + '-' + info.nr + b; },
+    rita: function(mnt, b){
+      data[b] = DATA.blad(info.nr + b);
+      // Varje Kontrollera: rätta rutor av alla → NivaRad, som låser upp nästa blad när kravet nås (80 % på rutor).
+      data[b].onResultat = function(ratt, totalt){
+        if(NR && MO.nivaPrefix) NR.klarade(MO.nivaPrefix, MO.nivaId, info.nr, MO.blad.length, ratt, totalt, MO.nivaKrav);
+      };
+      window.bygg_blad(mnt, data[b]);
+    },
+    vidVisa: function(b){
+      window.NF_BLAD = info.nr + b;
+      var kp = document.getElementById('ovn-keypad-shared');
+      if(kp && window.AK8_UI && AK8_UI.keypadBokstaver) AK8_UI.keypadBokstaver(kp, window.bladBokstaver(data[b]));
+      try { var r = q.get('retur'), ar = q.get('ar');
+            history.replaceState(null, '', '?moment=' + momentId + '&blad=' + info.nr + b + (ar ? '&ar=' + ar : '') + (r ? '&retur=' + encodeURIComponent(r) : '')); } catch(e){}
+    } });
+  /* FÖRELÄSNING: ingen film per blad — filmerna står på momentsidan (Föreläsningar kommer senare). */
+  AY.film({ knapp: document.getElementById('nf-genomgang'), yta: document.getElementById('nf-film'), video: null });
+  var kp = document.getElementById('ovn-keypad-shared');
+  if(kp) AY.placera({ keypad: kp, knapprader: '.nf-yta .ovn-kontroll-rad' });
+})();
+</script>
+<script src="../../../js/motor/keypad-clearance.js?v=3acb2b62"></script>
+<script src="../../../js/elevfeedback.js?v=6ddfcedb" defer></script>
+</body>
+</html>

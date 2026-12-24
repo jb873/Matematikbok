@@ -281,10 +281,10 @@ window.K2_TAXONOMI = {
 
     /* ─────────────── Del 7 · Division med bråk (öppen; FÖRDJUPNING i åk7) ───────────────
        Hela Del 7 är fördjupning i sjuan (roll: fordjupning) och promoteras till mål i åttan.
-       Öva-bladet (blad-k2-d7.js) är EXAKT det Joachim författat i "Division med bråk.docx"
-       (6 grupper × 3 uppgifter, komplexa/staplade bråk). Grupp 3 och 6 visar hela femstegs-
-       mellanledet (multiplicera täljare och nämnare med inverterade bråket → nämnaren blir 1).
-       Tre lövnoder = tre färdigheter som övas separat i Färdighetsträningen. */
+       Joachims blad ("Division med bråk.docx", 6 grupper × 3 uppgifter, komplexa/staplade bråk) står
+       sedan 2026-12-24 i k1-formatet (js/motor/blad/blad-k2-d7-moment.js, ett moment per lövnod; grupp 3
+       och 6 med hela femstegsmellanledet: multiplicera täljare och nämnare med inverterade bråket →
+       nämnaren blir 1). Tre lövnoder = tre färdigheter, var och en med sin drill i metodträningen. */
     {
       "id": "brak-div", "namn": "Division med bråk", "parent": null, "niva": "omrade",
       "arskursRelevans": { "ak7": "fordjupning", "ak8": "mal" }, "roll": "fordjupning", "formaga": null, "generator": null,

@@ -516,6 +516,28 @@ NYCKLAR: inga (dagens sida hade en nivå utan spärr). EVIDENSEN: dagens blad lo
 samma löv som momenten, så ingen post flyttas. Grinden: verktyg/spec-fuzz-k2-moment.js (d4: 153 deluppgifter mot facit,
 texterna ordagrant, konstruktionsradernas villkor genom provaKonstr, spärrens ordning och den gamla adressen; --sabba d4).
 
+BRÅK D7 I K1-FORMATET (Joachim 2026-12-24): kapitel 2:s Del 7 Division med bråk (ak7/k2/d7-division-brak) är en
+momentsida som d1–d6, med uppgift.html bredvid. Tre moment, ett per löv (beslut C), alla fördjupning i åk 7 (F-märket ur
+taxonomin: ak7 fordjupning, ak8 mal): Bråk ÷ heltal (db-bh, brak-div-bh:rakna, divBrakHeltalEngine), Heltal ÷ bråk (db-hb,
+brak-div-hb:rakna, divHeltalBrakEngine) och Bråk ÷ bråk, visa metoden (db-bb, brak-div-bb:rakna, divBrakBrakEngine), med
+?ko=<löv>&formaga=rakna. Invertera (brak-div-inv) och Skriva reciprok (brak-div-reciprok) ingår inte; löven och drillarna
+står orörda. I varje moment Blad 1–3 (A och B), spärren (k2d7_naddNiva<n>_<id>) och "<Moment>, Test 1" (bh1, hb1, bb1).
+Innehållet: doc/innehall/k2-d7-div-brak-k1.md (62 deluppgifter; Joachims 18 uppgifter ordagrant där filen placerar dem).
+Momentfilen: js/motor/blad/blad-k2-d7-moment.js (BLAD_K2_DB); varje grupp loggar på momentets löv i kapitel 2:s store, som
+dagens blad. RADERNA (dagens d7-rader flyttade till bladkärnan, bara tillägg): divBH "(t/n)/h = t/n · [1/h] = [svaret]",
+divHB "h/(t/n) = h · [n/t] = [svaret]" och femstegskedjan divBB (steg 3–5: produkterna, det förkortade bråket över 1,
+svaret), divisionen som staplat (komplext) bråk. rad.enheter: rutorna i ordning; varje är en svarsenhet som i dag (bråk:
+täljare och nämnare exakt, så att 2/6 underkänns där 1/3 krävs; heltal i talrutan), rättad med provaBrak5; en tom enhet
+färgas inte. SVAR ÖVER 1 (avvikelse 1, beslut 2026-12-23): bråket i enklaste form och sist blandad form ("= 10/3 = 3 1/3").
+Raden loggar EN evidens, bara när alla enheter är ifyllda (rätt om alla är rätt, som HEL KEDJA); ✓/✗ efter raden, vid fel
+hela uträkningen som facit. grupp.divExempel { a, b, c, d }: metodexemplet (1/2 ÷ 3/4) färdigräknat överst, utan bokstav
+(Bråk ÷ bråk Blad 1A och 1B). Lästalen: bråksvar i bråksvarsraden med enhet, heltalssvar i den vanliga talrutan med enhet.
+DEN GAMLA ADRESSEN (?visa=uppgift:1[:<grupp>], navramens enda Uppgifter-rad): grupp 1 och 4 → Bråk ÷ heltal, 2 och 5 →
+Heltal ÷ bråk, 3 och 6 → Bråk ÷ bråk, Blad 1A för grupp 1–3 och 1B för 4–6; utan grupp Bråk ÷ heltal Blad 1A; ?ar= och
+?retur= följer med. Dagens sida hade ingen spärr: inga gamla nycklar. blad-k2-d7.js borttagen (bara den gamla sidan läste
+den). Grinden: verktyg/spec-fuzz-k2-moment.js (d7: 62 deluppgifter och 156 svarsenheter mot facit, rubrikerna ordagrant,
+metodexemplet, den gamla adressen och provaBrak5; --sabba d7).
+
 BRÅK D6 I K1-FORMATET (Joachim 2026-12-23): kapitel 2:s Del 6 Multiplikation med bråk (ak7/k2/d6-multiplikation-brak) är
 en momentsida som d1–d5, med uppgift.html bredvid. Ett moment: Multiplikation med bråk (mb-mult, brak-mult-rakna:rakna,
 kärna i åk 7, metodträning multBrakEngine, ?ko=brak-mult-rakna&formaga=rakna). Förkorta innan multiplikation
