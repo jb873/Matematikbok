@@ -14,16 +14,17 @@
    d3 "FÖRLÄNGA OCH FÖRKORTA" (nivå 1 och 2) — villkoren 'k2d3:forlanga' och 'k2d3:forkorta':
      (1) HELA POOLEN: varje förläng- och förkortpool — bråket i enklaste form med nämnare 3–10, och
          vid förkortning en faktor ur nivåns lista som är största gemensamma delaren.
-         Tecken och flerval: det givna bråket likadant, det andra ett sådant bråk eller en förlängning av
-         ett; flervalet har exakt ett likvärdigt alternativ (det givna bråket förlängt).
-     (2) ≥30 000 RADER ur bladets generatorer: mellanledsraderna, luckan (ett steg), mgn-paren, tecken
-         och flerval mot samma villkor, räknat oberoende ur radens tal; varje förläng- och förkortgrupp
+         Flervalet: det givna bråket likadant, och exakt ett likvärdigt alternativ (det givna bråket förlängt).
+     (2) ≥30 000 RADER ur bladets generatorer: mellanledsraderna, luckan (ett steg), mgn-paren och
+         flervalet mot samma villkor, räknat oberoende ur radens tal; varje förläng- och förkortgrupp
          bär mellanled: 'kravt' i datan.
      blad-k2-d3.js är bantad (Bråk d3 i k1-formatet, Joachim 2026-12-23): bladen står i blad-k2-d3-moment.js (prövade
      av spec-fuzz-k2-moment.js mot innehållsfilen); här finns bara poolerna, generatorerna och talbanken kvar, och de
-     prövas som förut — talbanken bär k2-ramens test, och poolerna är dagens d3-tal (FORL_TECKEN till d4).
+     prövas som förut — talbanken bär k2-ramens test, och poolerna är dagens d3-tal. Tecken < = > (FORL_TECKEN) har
+     flyttat till d4 (blad-k2-d4-moment.js, Joachim 2026-12-23, "Bygg om Bråk d4 i k1-formatet") och prövas där
+     (spec-fuzz-k2-moment.js och bladfilens egen kontroll, tecknet räknat ur bråken).
    --sabba d3   lägger [16,40] i poolen "Förläng med 3" → (1) och (2) ska fälla.
-   --sabba d3t  lägger 2/2 mot 4/4 i tecken och 1/2 i flervalet → (1) och (2) ska fälla.
+   --sabba d3t  lägger 1/2 i flervalet → (1) och (2) ska fälla.
 
    d5 'k2d5:forlang' (förläng en/båda nämnarna) och 'k2:addsub' (gemensam nämnare ≤ 42 i addition och
    subtraktion, alla flikar; rader i decimalform räknas upp men mäts inte). d6 'k2d6:korsvis' (två och tre
@@ -144,8 +145,8 @@ else {
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'js/motor/blad/blad-k2-d3.js'), 'utf8'), S3, { filename: 'blad-k2-d3.js' });
   if(process.argv.includes('--sabba') && process.argv.includes('d3')){ vm.runInContext('FORL_MED3.push([16,40])', S3); console.log('\n  [SABBA d3: [16,40] i poolen "Förläng med 3"]'); }
   if(process.argv.includes('--sabba') && process.argv.includes('d3t')){
-    vm.runInContext('FORL_TECKEN.push([2,2,4,4]); FORL_MC.push({mal:[1,2], alternativ:[[1,3],[2,4],[3,5],[1,4],[3,4]], ratt:1})', S3);
-    console.log('\n  [SABBA d3t: 2/2 mot 4/4 i tecken, 1/2 i flervalet]');
+    vm.runInContext('FORL_MC.push({mal:[1,2], alternativ:[[1,3],[2,4],[3,5],[1,4],[3,4]], ratt:1})', S3);
+    console.log('\n  [SABBA d3t: 1/2 i flervalet]');
   }
   const inom = n => n >= FL.tak.minNamnare && n <= FL.tak.maxNamnare;
   // förläng: t/n är det givna bråket
@@ -166,14 +167,9 @@ else {
                FORL_TILL60: ['till60', 0, 'Förläng så att nämnaren blir 60'], FORL_LUCKA: ['till', 0, 'Vilket tal saknas?'], MGN_PAIRS: ['mgn', 0, 'Minsta gemensamma nämnare'],
                FORK_MED2: ['fk', 1, 'Förkorta med 2'], FORK_MED5: ['fk', 1, 'Förkorta med 5'], FORK_ENK1: ['fk', 1, 'Förkorta till enklaste form'],
                FORK_LANG: ['fk', 2, 'Förkorta så långt som möjligt'], FORK_BLAND: ['fk', 2, 'Förkorta till blandad form'],
-               FORL_TECKEN: ['tecken', 0, 'Vilket tecken ska stå mellan bråken?'], FORL_MC: ['mc', 0, 'Vilket bråk är likvärdigt?'] };
-  // tecken och flerval (Joachim 2026-10-25): det givna bråket i enklaste form med nämnare 3–10; det andra
-  // bråket är ett sådant eller en förlängning av ett. Flervalet har exakt ett likvärdigt alternativ, och det
-  // är det givna bråket förlängt med en heltalsfaktor.
-  const tecken = (a, b, var_) => {
-    forlang(a[0], a[1], undefined, var_);
-    const g = gcd(b[0], b[1]); forlang(b[0] / g, b[1] / g, undefined, var_ + ' (andra bråket förkortat)');
-  };
+               FORL_MC: ['mc', 0, 'Vilket bråk är likvärdigt?'] };
+  // flervalet (Joachim 2026-10-25): det givna bråket i enklaste form med nämnare 3–10, exakt ett likvärdigt
+  // alternativ, och det är det givna bråket förlängt med en heltalsfaktor.
   const mc = (o, var_) => {
     forlang(o.mal[0], o.mal[1], undefined, var_);
     const lika = o.alternativ.map(function(x, i){ return x[0] * o.mal[1] === o.mal[0] * x[1] ? i : -1; }).filter(function(i){ return i >= 0; });
@@ -189,7 +185,6 @@ else {
       else if(slag === 'till'){ forlang(u[0], u[1], u[2] / u[1], v); }
       else if(slag === 'till60') forlang(u[0], u[1], 60 / u[1], v);
       else if(slag === 'mgn'){ forlang(u[0], u[1], undefined, v); forlang(u[2], u[3], undefined, v); }
-      else if(slag === 'tecken') tecken([u[0], u[1]], [u[2], u[3]], v);
       else if(slag === 'mc') mc(u, v);
       else forkort(u[0], u[1], gcd(u[0], u[1]), x, v);
       if(slag === 'fk' && namn === 'Förkorta med 2' && gcd(u[0], u[1]) !== 2) fel(v + ': ' + u[0] + '/' + u[1] + ' förkortas inte med 2');
@@ -216,7 +211,6 @@ else {
             if(r.slag === 'forlang') forlang(r.t, r.n, r.k, v);
             else forkort(r.t, r.n, r.k, niva, v);
           } else if(r.typ === 'mgn'){ forlang(r.a[0], r.a[1], undefined, v); forlang(r.b[0], r.b[1], undefined, v); }
-          else if(r.typ === 'tecken') tecken(r.a, r.b, v);
           else if(r.typ === 'mc') mc(r, v);
           else if(r.typ === 'kedja'){
             if(r.led.length !== 2) fel(v + ': luckan har ' + r.led.length + ' led (en förlängning per uppgift)');

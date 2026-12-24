@@ -1,0 +1,30 @@
+UPPST-BAND-FUZZ — 400 omgångar per räknesätt/nivå
+
+räknesätt   nivå  uppg   facit  band  dubbl  fördeln   drag/uppg  avslag (band | struktur | spridning:operand = A' omdragen uppgift) · spridn = omgångar som bryter · ombyggen/omg   [fördeln = nivå 3/4: alla profiler i varje omgång; stegvis-krav räknas i band]
+add         1    2000   0      0     0      0         2.90       struktur:minnessiffra 3383, band:summa 845, spridning:operand 485   spridn 0    ombyggen/omg: resultat 0.02
+add         2    2000   0      0     0      0         2.23       struktur:minnessiffra 3103, spridning:operand 29   spridn 0    ombyggen/omg: resultat 0.01
+add         3    2000   0      0     0      0         2.25       struktur:minnessiffra 3222, spridning:operand 28   spridn 0    ombyggen/omg: resultat 0.01
+add         4    2000   0      0     0      0         2.26       struktur:minnessiffra 3321, spridning:operand 2   spridn 0    ombyggen/omg: resultat 0.01
+sub         1    2000   0      0     0      0         2.54       band:differens 2280, struktur:vaxling 1446, spridning:operand 147   spridn 0    ombyggen/omg: resultat 0.01
+sub         2    2000   0      0     0      0         1.56       band:differens 288, struktur:vaxling 1189, spridning:operand 18   spridn 0    ombyggen/omg: resultat 0.01
+sub         3    2000   0      0     0      0         1.56       struktur:vaxling 1200, band:differens 258, spridning:operand 22   spridn 0    ombyggen/omg: resultat 0.01
+sub         4    2000   0      0     0      0         1.22       struktur:vaxling 522, band:differens 26, spridning:operand 4   spridn 0    ombyggen/omg: resultat 0.01
+mult        1    1200   0      0     0      0         1.43       struktur:ental 772, spridning:operand 28   spridn 0    ombyggen/omg: resultat 0.09, liten-samma 0.02
+mult        2    1200   0      0     0      0         1.41       struktur:ental 862, spridning:operand 4   spridn 0    ombyggen/omg: resultat 0.11, liten-samma 0.03
+mult        3    1200   0      0     0      0         1.43       struktur:ental 854, spridning:operand 1   spridn 0    ombyggen/omg: resultat 0.12, liten-samma 0.04
+mult        4    1200   0      0     0      0         1.43       struktur:ental 809   spridn 0    ombyggen/omg: liten-samma 0.02, resultat 0.06
+mult-fler   1    2000   0      0     0      0         2.02       struktur:ental 2564, spridning:operand 75   spridn 0    ombyggen/omg: resultat 0.01
+mult-fler   2    2000   0      0     0      0         2.06       struktur:ental 2750, spridning:operand 8   spridn 0    ombyggen/omg: resultat 0.02
+mult-fler   3    2000   0      0     0      0         1.90       struktur:ental 2372, spridning:operand 8   spridn 0    ombyggen/omg: resultat 0.01
+mult-fler   4    2000   0      0     0      0         1.95       struktur:ental 2487, spridning:operand 1   spridn 0    ombyggen/omg: resultat 0.01
+div         1    2000   0      0     0      0         1.02       spridning:operand 38   spridn 0    ombyggen/omg: liten-samma 0.00, resultat 0.01
+div         2    2000   0      0     0      0         1.09       struktur:minnessiffra 221, spridning:operand 10   spridn 0    ombyggen/omg: resultat 0.01
+div         3    2000   0      0     0      0         1.02       struktur:minnessiffra 50, spridning:operand 3   spridn 0    ombyggen/omg: —
+oka-minska  1    2400   0      0     0      0         1.40       band:minuend 530, spridning:operand 502   spridn 0    ombyggen/omg: resultat 0.01, forstaSteg 0.01
+oka-minska  2    2400   0      0     0      0         1.00       spridning:operand 4, band:minuend 1   spridn 0    ombyggen/omg: resultat 0.00, forstaSteg 0.02
+oka-minska  3    2400   0      0     0      0         1.01       band:minuend 21, spridning:operand 10, band:subtrahend 1   spridn 0    ombyggen/omg: forstaSteg 0.01, resultat 0.00
+bakifran    1    2000   0      0     0      0         1.51       spridning:operand 513, band:minuend 507, band:subtrahend 124   spridn 0    ombyggen/omg: forstaSteg 0.01, resultat 0.01
+bakifran    2    2000   0      0     0      0         1.00       band:subtrahend 4, band:minuend 1, spridning:operand 1   spridn 0    ombyggen/omg: forstaSteg 0.01, resultat 0.01
+bakifran    3    2000   0      0     0      0         1.01       band:subtrahend 4, band:minuend 18, spridning:operand 8   spridn 0    ombyggen/omg: forstaSteg 0.02, resultat 0.01
+
+── GRIND GRÖN ──

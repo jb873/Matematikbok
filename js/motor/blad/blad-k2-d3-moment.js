@@ -6,7 +6,7 @@
      Förkorta bråk               (moment-id ff-forkorta)   lövet brak-forkorta:rakna    kärna i åk 7
      Minsta gemensamma nämnare   (moment-id ff-mgn)        lövet brak-mgn:rakna         märket ur taxonomin (ak8 mål)
    Blad 1 Metod (A och B), Blad 2 Lästal, Blad 3 Svårare. Inga nya löv. Tecken < = > (FORL_TECKEN) följer inte med: det
-   flyttar till d4 (brak-jmf-lika) när d4 migreras; poolen står kvar i blad-k2-d3.js tills dess.
+   flyttade till d4 (blad-k2-d4-moment.js, brak-jmf-lika) 2026-12-23, och poolen är borta ur blad-k2-d3.js.
    INNEHÅLLET: doc/innehall/k2-d3-forlanga-forkorta-k1.md (innehållschatten, kontrollräknad av ramverkschatten 2026-12-23),
    ordagrant: uppgifterna, facit och rutorna. Kommentaren säger varifrån uppgiften kommer ("dagens" = flyttad ur
    blad-k2-d3.js, hakparentesen är förlagan). Ändra innehållsfilen först, sedan här.

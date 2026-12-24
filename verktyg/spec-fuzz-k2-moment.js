@@ -1,16 +1,22 @@
-/* spec-fuzz-k2-moment.js — BRÅK D1, D2 OCH D3 I K1-FORMATET (order Joachim 2026-12-23, "Bygg om Bråk d1 och d2 i
-   k1-formatet" och "Bygg om Bråk d3 i k1-formatet"): momentfilernas svar mot innehållsfilernas facit, tolkade oberoende
+/* spec-fuzz-k2-moment.js — BRÅK D1–D4 I K1-FORMATET (order Joachim 2026-12-23, "Bygg om Bråk d1 och d2 i
+   k1-formatet", "Bygg om Bråk d3 i k1-formatet" och "Bygg om Bråk d4 i k1-formatet"): momentfilernas svar mot innehållsfilernas facit, tolkade oberoende
    av filerna.
      d1  js/motor/blad/blad-k2-d1-moment.js  mot doc/innehall/k2-d1-andel-och-antal-k1.md (fem moment, 197 deluppgifter)
      d2  js/motor/blad/blad-k2-d2-moment.js  mot doc/innehall/k2-d2-byta-form-k1.md (tre moment, 167 rutor)
      d3  js/motor/blad/blad-k2-d3-moment.js  mot doc/innehall/k2-d3-forlanga-forkorta-k1.md (fyra moment, 194
          deluppgifter): mellanledsraderna (bråket, faktorn och svaret ur facits "(4 · 2)/(5 · 2) = 8/10"), luckorna,
          valrutorna, parningen, stambråket och lästalens rutor; rutvalet (ingen värde-lik bråkruta, form 'brak').
+     d4  js/motor/blad/blad-k2-d4-moment.js  mot doc/innehall/k2-d4-jamfora-brak-k1.md (fem moment, 153 deluppgifter):
+         knappraderna (valrutan: rätt alternativ), tecknet (också räknat ur bråken), storleksordningens rutor (form
+         'exakt', bråken i ordning), summorna och konstruktionsraderna (villkoret och exemplen ur facits "Villkor: …
+         T.ex. …"; bladkärnans provaKonstr godkänner exemplen och fäller bråk utanför villkoret och två förslag med samma
+         värde); rubrikerna och deluppgifternas text ordagrant mot uppgiftsdelen; spärrens ordning (Konstruera bråk:
+         Blad 1 → Blad 3) och den gamla adressen.
    Varje blad (1A–3B) och varje Test 1: svaren i ordning (bråk, blandad form, decimaltal, luckor, rutnätets antal, de
    tre sätten, valrutans rätta alternativ) mot facit-avsnitten; gruppernas löv och store ('k2'); bladlistan; de gamla
    adresserna och spärrens översättning (d2, med ett falskt localStorage). Figurernas SVG får inte vara tom.
-   --sabba d1 | d2 | d3  byter ett svar i innehållsfilens facit (i minnet) → grinden ska fälla.
-   KÖR:  node verktyg/spec-fuzz-k2-moment.js [--sabba d1|d2|d3]     Ingen nätväg, ingen fil ändras. */
+   --sabba d1 | d2 | d3 | d4  byter ett svar i innehållsfilens facit (i minnet) → grinden ska fälla.
+   KÖR:  node verktyg/spec-fuzz-k2-moment.js [--sabba d1|d2|d3|d4]     Ingen nätväg, ingen fil ändras. */
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
@@ -20,7 +26,7 @@ function las(fil, vem){
   if(SABBA === vem){
     // första facitsvaret efter "### Facit Blad 1" i Moment 1 byts mot ett annat tal (d1: "1/4"; d2: svaret efter
     // likhetstecknet, "7/2 = 3 1/2" → "7/2 = 99/100")
-    // (d3: svaret efter mellanledet, "4/5 = (4 · 2)/(5 · 2) = 8/10" → "= 99/100")
+    // (d3: svaret efter mellanledet, "4/5 = (4 · 2)/(5 · 2) = 8/10" → "= 99/100"; d4: första bråket, "7/8")
     const i = t.indexOf('### Facit Blad 1'), re = vem === 'd2' ? /= (\d+ \d+\/\d+|\d+\/\d+)/ : vem === 'd3' ? /\) = (\d+\/\d+)/ : /\d+\/\d+/;
     const mm = re.exec(t.slice(i)), m = mm[1] || mm[0], j = i + mm.index + mm[0].indexOf(m);
     console.log('  [SABBA ' + vem + ': ' + m + ' → 99/100 i facit]');
@@ -322,13 +328,171 @@ function d3(){
   return fel;
 }
 
-console.log('SPEC-FUZZ K2-MOMENT — Bråk d1, d2 och d3 i k1-formatet, momentfilerna mot innehållsfilernas facit\n');
+function d4(){
+  global.localStorage = { getItem: () => null, setItem: () => {} };
+  require(path.join(ROOT, 'js/motor/blad/blad-k2-d4-moment.js'));
+  require(path.join(ROOT, 'js/motor/blad/blad-karna-b.js'));
+  const JB = global.BLAD_K2_JB, PK = global.provaKonstr;
+  let fel = 0; const F = m => { fel++; console.log('  ✗ ' + m); };
+  if(!JB){ console.log('✗ BLAD_K2_JB saknas'); return 1; }
+  if(typeof PK !== 'function'){ console.log('✗ bladkärnans provaKonstr saknas'); return 1; }
+  // den gamla adressen: dagens enda Öva-blad → Mot 1/2 och 1 Blad 1A
+  const ga = JSON.stringify([JB.gammalAdress('uppgift:1'), JB.gammalAdress('uppgift:1:13'), JB.gammalAdress('uppgift:2'), JB.gammalAdress('film:1')]);
+  if(ga !== JSON.stringify([{moment:'jb-riktmark',blad:'1A'},{moment:'jb-riktmark',blad:'1A'},null,null])) F('gamla adresser: ' + ga);
+
+  // ── innehållsfilen, tolkad oberoende av momentfilen ──
+  const T = las('doc/innehall/k2-d4-jamfora-brak-k1.md', 'd4');
+  const FR = '\\d+\\/\\d+|\\d+';
+  function br(s){ const p = String(s).split('/'); return [+p[0], p.length > 1 ? +p[1] : 1]; }
+  function jmf(a, b){ const x = br(a), y = br(b), d = x[0] * y[1] - y[0] * x[1]; return d < 0 ? '<' : d > 0 ? '>' : '='; }
+  // en facitrad → svar
+  function facitSvar(l){
+    l = l.replace(/^- [a-z]\)\s*/, '').replace(/^\*\*\d+\.\*\*\s*/, '').trim();
+    let m;
+    if((m = /^Villkor: (.*?)\. Alla bråk .*?T\.ex\. (.*)$/.exec(l))){
+      const v = {}, txt = m[1];
+      let x;
+      if((x = /täljare (\d+)/.exec(txt))) v.taljare = +x[1];
+      if((x = /nämnare (\d+)/.exec(txt))) v.namnare = +x[1];
+      if((x = new RegExp('(' + FR + ') < bråket < (' + FR + ')').exec(txt))){ v.min = x[1]; v.max = x[2]; }
+      if((x = new RegExp('vart och ett < (' + FR + ')').exec(txt))){ v.min = '0'; v.max = x[1]; }
+      const antal = /tre olika värden/.test(txt) ? 3 : 1; if(antal === 3) v.distinkt = true;
+      return ['konstr:' + JSON.stringify(v) + ':' + antal + ':' + m[2].trim()];
+    }
+    if((m = /: (sant|falskt)$/.exec(l))) return [m[1] === 'sant' ? 'Sant' : 'Falskt'];
+    if((m = /: (större|mindre) än 1$/.exec(l))){
+      const s = /^(\d+\/\d+) \+ (\d+\/\d+) = (\d+\/\d+)/.exec(l), a = br(s[1]), b = br(s[2]), c = br(s[3]);
+      if(a[0] * b[1] + b[0] * a[1] !== 0 && (a[0] * b[1] + b[0] * a[1]) * c[1] !== c[0] * a[1] * b[1]) F('facit: summan ' + s[0] + ' stämmer inte');
+      return [m[1]];
+    }
+    if((m = /^([A-Za-zÅÄÖåäö]+) \((.*)\)$/.exec(l))) return [m[1]];        // "Moa (3/8 < 5/8)", "mer (3/5 + 2/3 = 19/15)"
+    const del = l.split(/\s*(<|=|>)\s*/);
+    if(del.length === 3) return [del[1]];                                    // tecknet: "5/9 < 7/9"
+    if(del.length > 3){ const ut = []; for(let i = 0; i < del.length; i += 2){ ut.push(del[i]); if(i && del[i - 1] !== '<') F('facit: ordningen ' + l + ' har ' + del[i - 1]); } return ut; }
+    if(new RegExp('^(' + FR + ')$').test(l)) return [l];                    // knapprad/valruta: bråket
+    F('facit: okänd rad ' + l); return [];
+  }
+  function sektion(mom){ const i = T.indexOf('# Moment ' + mom), j = T.indexOf('\n# ', i + 5); return T.slice(i, j < 0 ? T.indexOf('\n---', i) : j); }
+  function facit(mom, id){
+    const sek = sektion(mom); let blk;
+    if(id === 'Test'){ const a = sek.indexOf('### Facit Test 1'); blk = sek.slice(a, sek.indexOf('\n## ', a)); }
+    else {
+      const a = sek.indexOf('### Facit Blad ' + id[0]), b = sek.indexOf('\n## ', a), fb = sek.slice(a, b < 0 ? undefined : b);
+      const s0 = fb.indexOf('**Blad ' + id + '**'), s1 = fb.indexOf('**Blad ', s0 + 5); blk = fb.slice(s0, s1 < 0 ? undefined : s1);
+    }
+    const ut = [];
+    blk.split('\n').forEach(l => { l = l.trim(); if(/^- [a-z]\)/.test(l) || /^\*\*\d+\.\*\* (?!.*[?.]$)\S/.test(l) && !/^\*\*\d+\.\*\* [A-ZÅÄÖ][a-zåäö]+ [a-zåäö]/.test(l)) ut.push(...facitSvar(l)); });
+    return ut;
+  }
+  // uppgifterna (rubrik och deluppgifternas text) ur bladets frågedel
+  function fragor(mom, id){
+    const sek = sektion(mom);
+    const rub = id === 'Test' ? /\n## [^\n]*, Test 1\n/.exec(sek) : new RegExp('\\n## Blad ' + id + '\\n').exec(sek);
+    const a = rub.index + rub[0].length, b = sek.indexOf('\n## ', a), c = sek.indexOf('\n### ', a);
+    const blk = sek.slice(a, Math.min(b < 0 ? 1e9 : b, c < 0 ? 1e9 : c));
+    const ut = []; let cur = null;
+    blk.split('\n').forEach(l => {
+      let m;
+      if((m = /^\*\*\d+\.\*\* (.*?)(?: \[[^\]]*\])?$/.exec(l.trim()))){ cur = { rubrik: m[1], del: [], svar: null }; ut.push(cur); return; }
+      if(cur && (m = /^- [a-z]\) (.*)$/.exec(l.trim()))) cur.del.push(m[1].replace(/\s{2,}(< \/ = \/ >|Sant \/ Falskt|större \/ mindre)$/, '').trim());
+      if(cur && (m = /^Svar: (.*?)\s{2,}\(/.exec(l.trim()))) cur.svar = m[1];
+    });
+    return ut;
+  }
+  // ── momentfilens svar och texter ──
+  function modell(b){
+    const ut = [], upg = []; let n = 0;
+    b.grupper.forEach(gr => {
+      if(gr.loggStore !== 'k2' || !gr.logg) F(b.titel + ': grupp utan löv/store');
+      const u = { rubrik: gr.rubrik, del: [], svar: null }; upg.push(u);
+      gr.rader.forEach(r => {
+        n++;
+        if(r.typ === 'valruta'){
+          if(r.alt.indexOf(r.ratt[0]) < 0) F('valruta: rätt saknas bland alternativen');
+          if(r.ratt.length !== 1 || r.flera) F('valruta med flera rätta: ' + gr.rubrik);
+          ut.push(r.ratt[0]);
+          if(r.fraga) u.del.push(r.fraga);
+          else if(/^\d+\/\d+$/.test(r.alt[0])) u.del.push(r.alt.join('   '));
+          else u.svar = r.alt.join(' / ');
+        }
+        else if(r.typ === 'tecken'){ if(r.alt.join() !== '<,=,>' || !r.matte) F('tecknet: alternativen ' + r.alt); ut.push(r.ratt); u.del.push(r.text.replace(' ___ ', ' ☐ ')); }
+        else if(r.typ === 'flerled'){ r.led.forEach(l => { if(l.form !== 'exakt') F('storleksordningen: ruta ' + l.form); ut.push(String(l.svar)); }); if(r.fraga) u.del.push(r.fraga.split('\t').join('   ')); else u.svar = r.led.map(() => '____').join(' < '); }
+        else if(r.typ === 'konstr'){ const v = {}; ['taljare', 'namnare', 'min', 'max', 'distinkt'].forEach(k => { if(r.villkor[k] != null) v[k] = r.villkor[k]; });
+          ut.push('konstr:' + JSON.stringify(v) + ':' + r.antal + ':' + r.exempel); u.del.push(Array(r.antal).fill('____').join(', ')); }
+        else F('okänd radtyp ' + r.typ);
+      });
+    });
+    return { svar: ut, delar: n, upg: upg };
+  }
+  function norm(o){ return JSON.stringify(o, Object.keys(o).sort()); }
+  // konstruktionsradens villkor i kärnan: facits exempel godkänns, ett bråk utanför fälls
+  function provaVillkor(s, var_){
+    const m = /^konstr:(\{.*\}):(\d):(.*)$/.exec(s); if(!m) return;
+    const v = JSON.parse(m[1]), ex = m[3].split(/\s*,\s*/), antal = +m[2];
+    const svar = ex.slice(0, antal).map(f => ({ t: f.split('/')[0], n: f.split('/')[1] }));
+    if(!PK(v, svar).ok) F(var_ + ': facits exempel ' + ex.slice(0, antal).join(', ') + ' underkänns');
+    const ute = [{ t: '1', n: '1' }].concat(v.taljare != null ? [{ t: String(v.taljare + 1), n: '100' }] : [], v.namnare != null ? [{ t: '1', n: String(v.namnare + 1) }] : []);
+    ute.forEach(u => { const s2 = svar.slice(); s2[0] = u; if(PK(v, s2).ok) F(var_ + ': ' + u.t + '/' + u.n + ' utanför villkoret godkänns'); });
+    if(antal > 1){ const s3 = svar.slice(); s3[1] = { t: String(+svar[0].t * 2), n: String(+svar[0].n * 2) }; if(PK(v, s3).ok) F(var_ + ': två förslag med samma värde godkänns'); }
+  }
+  const LOV = ['brak-jmf-lika:begrepp', 'brak-jmf-riktmark:begrepp', 'brak-jmf-ordna:resonera', 'brak-jmf-summa:resonera', 'brak-jmf-konstr:resonera'];
+  const KO = [['brak-jmf-lika', 'begrepp'], ['brak-jmf-riktmark', 'begrepp'], ['brak-jmf-ordna', 'resonera'], ['brak-jmf-summa', 'resonera'], ['brak-jmf-konstr', 'resonera']];
+  const TID = ['lika1', 'riktmark1', 'ordna1', 'summa1', 'konstr1'];
+  let tot = 0, totDel = 0, konstr = 0;
+  JB.momenten().forEach((D, mi) => {
+    const k = String(mi + 1); let n = 0, nd = 0;
+    const ids = mi === 4 ? ['1A', '1B', '3A', '3B'] : ['1A', '1B', '2A', '2B', '3A', '3B'];
+    if(D.idn().join() !== ids.join()) F(D.MOMENT.titel + ': bladen ' + D.idn());
+    if(D.MOMENT.blad.map(b => b.nr).join() !== (mi === 4 ? '1,3' : '1,2,3')) F(D.MOMENT.titel + ': bladlistan');
+    if(D.MOMENT.nod !== LOV[mi] || D.MOMENT.nivaPrefix !== 'k2d4' || D.MOMENT.roll !== 'karna') F(D.MOMENT.titel + ': nod/prefix/roll');
+    if(!D.drill || D.drill.sida !== 'ak7-k2-ram.html' || D.drill.ko !== KO[mi][0] || D.drill.formaga !== KO[mi][1]) F(D.MOMENT.titel + ': drill');
+    if(mi === 4 && D.MOMENT.nastaNiva(1) !== 3) F('Konstruera bråk: Blad 1 öppnar inte Blad 3');
+    if(mi < 4 && (D.MOMENT.nastaNiva(1) !== 2 || D.MOMENT.nastaNiva(2) !== 3 || D.MOMENT.nastaNiva(3) !== null)) F(D.MOMENT.titel + ': spärrens ordning');
+    const lista = ids.map(id => [id, D.blad(id)]).concat([['Test', JB.test(TID[mi])]]);
+    lista.forEach(([id, b]) => {
+      if(!b) return F('Moment ' + k + ' ' + id + ' saknas');
+      b.grupper.forEach(gr => { if(gr.logg !== LOV[mi]) F('Moment ' + k + ' ' + id + ' fel löv ' + gr.logg); });
+      const fa = facit(k, id), mo = modell(b), fr = fragor(k, id);
+      if(fa.length !== mo.svar.length) F('Moment ' + k + ' ' + id + ': ' + mo.svar.length + ' svar i filen, ' + fa.length + ' i facit (' + mo.svar.join(' | ') + ' ‖ ' + fa.join(' | ') + ')');
+      else fa.forEach((f, i) => {
+        const a = mo.svar[i];
+        if(/^konstr:/.test(f)){ konstr++; const pf = /^konstr:(\{.*\}):(\d):(.*)$/.exec(f), pa = /^konstr:(\{.*\}):(\d):(.*)$/.exec(a || '');
+          if(!pa || norm(JSON.parse(pf[1])) !== norm(JSON.parse(pa[1])) || pf[2] !== pa[2] || pf[3] !== pa[3]) F('Moment ' + k + ' ' + id + ' konstruktion ' + (i + 1) + ': fil ' + a + ', facit ' + f);
+          provaVillkor(a, 'Moment ' + k + ' ' + id); }
+        else if(f !== a) F('Moment ' + k + ' ' + id + ' svar ' + (i + 1) + ': fil ' + a + ', facit ' + f);
+      });
+      // texterna ordagrant: rubriken och deluppgifterna
+      if(fr.length !== mo.upg.length) F('Moment ' + k + ' ' + id + ': ' + mo.upg.length + ' uppgifter i filen, ' + fr.length + ' i innehållsfilen');
+      else fr.forEach((u, i) => {
+        const m = mo.upg[i];
+        if(u.rubrik !== m.rubrik) F('Moment ' + k + ' ' + id + ' uppgift ' + (i + 1) + ' rubrik: fil "' + m.rubrik + '", innehållsfilen "' + u.rubrik + '"');
+        if(u.del.join(' | ') !== m.del.join(' | ')) F('Moment ' + k + ' ' + id + ' uppgift ' + (i + 1) + ' deluppgifter: fil "' + m.del.join(' | ') + '", innehållsfilen "' + u.del.join(' | ') + '"');
+        if(u.svar && u.svar !== m.svar) F('Moment ' + k + ' ' + id + ' uppgift ' + (i + 1) + ' knappar: fil "' + m.svar + '", innehållsfilen "' + u.svar + '"');
+      });
+      // tecknet räknat ur bråken (oberoende av bladfilens kontroll)
+      b.grupper.forEach(gr => gr.rader.forEach(r => { if(r.typ === 'tecken'){ const p = r.text.split(' ___ '); if(jmf(p[0], p[1]) !== r.ratt) F('tecknet ' + r.text + ' ' + r.ratt); } }));
+      console.log('  Moment ' + k + ' ' + id.padEnd(4) + ' ' + String(mo.delar).padStart(2) + ' delupg, ' + String(mo.svar.length).padStart(2) + ' svar (' + b.grupper.length + ' uppgifter)');
+      n += mo.svar.length; nd += mo.delar;
+    });
+    console.log('  Moment ' + k + ' ' + D.MOMENT.titel + ': ' + nd + ' delupg, ' + n + ' svar, nivaId ' + D.MOMENT.nivaId + ', drill ' + JSON.stringify(D.drill));
+    tot += n; totDel += nd;
+  });
+  if(totDel !== 153) F('deluppgifter: ' + totDel + ', innehållsfilen säger 153');
+  console.log('  Tester: ' + JB.TESTER.map(t => t.id + ':' + t.titel).join(' | '));
+  console.log(fel ? '✗ ' + fel + ' fel' : '✓ ' + totDel + ' deluppgifter, ' + tot + ' svar stämmer mot facit; texterna ordagrant; ' + konstr + ' konstruktionsrader (exemplen godkänns, bråk utanför villkoret fälls); löv, store, drill, spärrens ordning och den gamla adressen rätt');
+  return fel;
+}
+
+
+console.log('SPEC-FUZZ K2-MOMENT — Bråk d1, d2, d3 och d4 i k1-formatet, momentfilerna mot innehållsfilernas facit\n');
 console.log('d1 Andel och antal');
 const f1 = d1();
 console.log('\nd2 Byta form');
 const f2 = d2();
 console.log('\nd3 Förlänga och förkorta');
 const f3 = d3();
-const brott = f1 + f2 + f3;
+console.log('\nd4 Jämföra bråk');
+const f4 = d4();
+const brott = f1 + f2 + f3 + f4;
 console.log('\n' + (brott ? '✗ SPEC-FUZZ K2-MOMENT RÖD: ' + brott + ' brott' : '✓ SPEC-FUZZ K2-MOMENT GRÖN'));
 process.exit(brott ? 1 : 0);

@@ -1067,6 +1067,30 @@ var RUTNAT_TEXT = { du: { text: 'du markerade' }.text, ska: { text: 'ska vara' }
 /* Mellanledsradens och stambråksradens texter (ELEVTEXT som fält, ordagrant ur blad-k2-d3.js; Bråk d3 2026-12-23). */
 var MELLANLED_TEXT = { ratt: { text: 'rätt svar:' }.text, stam: { text: 'Ett stambråk:' }.text,
                        stamFacit: { text: '1 i täljaren, ett heltal ≥ 2 i nämnaren' }.text };
+/* KONSTRUKTIONSRADENS VILLKOR (flyttat ur blad-k2-d4.js 2026-12-23, Bråk d4 i k1-formatet; dagens KONSTR, öppen: alla bråk
+   som uppfyller villkoret godkänns). v = { taljare?, namnare?, min? ('1/2', '0'), max? ('1', '2/3'), distinkt? }: täljaren
+   och nämnaren heltal ≥ 1, täljaren eller nämnaren den som står, bråket strikt mellan min och max (exakt, korsvis
+   multiplikation), och med distinkt olika värden (4/8 och 1/2 är samma). svar = [{ t, n }] som eleven skrev (text).
+   → { ok, per: [true|false per bråk] }. Global (window.provaKonstr) för grindar och prober. */
+var KONSTR_TEXT = { tex: { hint: 'T.ex.' }.hint };
+function konstrTal(x){ var m = /^\s*(\d+)(?:\s*\/\s*(\d+))?\s*$/.exec(String(x == null ? '' : x)); return m ? [parseInt(m[1], 10), m[2] ? parseInt(m[2], 10) : 1] : null; }
+function provaKonstr(v, svar){
+  var lo = v.min != null ? konstrTal(v.min) : null, hi = v.max != null ? konstrTal(v.max) : null, sett = {};
+  var per = (svar || []).map(function(s){
+    var ts = String(s.t == null ? '' : s.t).replace(/\s+/g, ''), ns = String(s.n == null ? '' : s.n).replace(/\s+/g, '');
+    if(!/^\d+$/.test(ts) || !/^\d+$/.test(ns)) return false;
+    var t = parseInt(ts, 10), n = parseInt(ns, 10);
+    if(t < 1 || n < 1) return false;
+    if(v.taljare != null && t !== v.taljare) return false;
+    if(v.namnare != null && n !== v.namnare) return false;
+    if(lo && !(t * lo[1] > lo[0] * n)) return false;
+    if(hi && !(t * hi[1] < hi[0] * n)) return false;
+    if(v.distinkt){ var a = t, b = n; while(b){ var r = a % b; a = b; b = r; } var k = (t / a) + '/' + (n / a); if(sett[k]) return false; sett[k] = 1; }
+    return true;
+  });
+  return { ok: per.length > 0 && per.every(function(x){ return x; }), per: per };
+}
+window.provaKonstr = provaKonstr;
 /* Mellanledsradens facit, staplat så som eleven skriver det (ur blad-k2-d3.js, Joachim 2026-10-25): 4/2 över 6/2 = 2/3. */
 function mellanledFacitHTML(slag, t, n, k, blandad){
   var tkn = slag === 'forlang' ? ' · ' : '/', T = slag === 'forlang' ? t * k : t / k, N = slag === 'forlang' ? n * k : n / k;
@@ -1904,6 +1928,24 @@ function bladHTML(blad){
           + '<span class="ovn-brak-namnare"><input class="ovn-in brak-cell ovn-stam-in ovn-stam-n" data-visa="5" inputmode="numeric" autocomplete="off" aria-label="nämnare"></span></span></div>';
         return;
       }
+      /* KONSTRUKTIONSRADEN (flyttad ur blad-k2-d4.js 2026-12-23, Bråk d4 i k1-formatet; dagens KONSTR): rad.antal staplade
+         bråkrutor (1 eller 3, åtskilda med komma), öppen — alla bråk som uppfyller rad.villkor godkänns (provaKonstr).
+         rad.exempel ('8/9, 8/13, 8/15') är facits exempel: rutornas data-visa och "T.ex." vid fel. EN enhet, EN evidens. */
+      if(rad.typ === 'konstr'){
+        var _kv = rad.villkor || {}, _kex = String(rad.exempel || '').split(/\s*,\s*/), _kn = rad.antal || 1;
+        html += '<div class="ovn-rad ovn-konstrrad" data-rad="' + radNummer + '" data-villkor="' + encodeURIComponent(JSON.stringify({ taljare: _kv.taljare, namnare: _kv.namnare,
+          min: _kv.min, max: _kv.max, distinkt: !!_kv.distinkt })) + '" data-exempel="' + encodeURIComponent(rad.exempel || '') + '">' + lbl(bokstav);
+        for(var _ki = 0; _ki < _kn; _ki++){
+          var _kp = String(_kex[_ki] || _kex[0] || '').split('/');
+          if(_ki) html += '<span class="ovn-text" style="margin:0 6px 0 2px;">,</span>';
+          html += '<span class="ovn-brak ovn-konstr-brak"><span class="ovn-brak-taljare"><input class="ovn-in brak-cell ovn-konstr-in ovn-konstr-t" data-visa="' + (_kp[0] || '')
+            + '" inputmode="numeric" autocomplete="off" aria-label="täljare"></span><span class="ovn-brak-strecket"></span>'
+            + '<span class="ovn-brak-namnare"><input class="ovn-in brak-cell ovn-konstr-in ovn-konstr-n" data-visa="' + (_kp[1] || '')
+            + '" inputmode="numeric" autocomplete="off" aria-label="nämnare"></span></span>';
+        }
+        html += '</div>';
+        return;
+      }
       if(rad.typ === 'rutnat'){
         var _rn = '';
         for(var _ri = 0; _ri < rad.celler; _ri++) _rn += '<span class="ovn-rut" data-i="' + _ri + '"></span>';
@@ -2603,8 +2645,9 @@ function bladHTML(blad){
            teckenruta, utbruten till delad komponent (AK8_UI.teckenKnappar/bindTecken, tecken.css). text har '___' där
            rutorna står; ratt = det rätta tecknet per ruta. Varje ruta rättas som en valruta (en ruta = ett svar). */
         var _tbit = rad.text.split('___'), _trat = [].concat(rad.ratt), _ttxt = '';
+        /* rad.matte (tillägg 2026-12-23, Bråk d4 "5/9 ▢ 7/9"): texten som matematik, bråken staplade (matteUt). Utan som förut. */
         _tbit.forEach(function(b, bi){
-          if(b !== '') _ttxt += b;
+          if(b !== '') _ttxt += rad.matte ? matteUt(b) : b;
           if(bi < _tbit.length - 1) _ttxt += '<span class="ak8-teckenslot ovn-tecken" data-ratt="' + encodeURIComponent(_trat[Math.min(bi, _trat.length - 1)]) + '">'
             + AK8_UI.teckenKnappar(rad.alt) + '</span>';
         });
@@ -3094,6 +3137,8 @@ function bygg_blad(rotEl, blad){
     aktivaInputs = aktivaInputs.filter(function(inp){ return !inp.classList.contains('ovn-tresatt-in'); });
     // MELLANLEDSRADEN och STAMBRÅKSRADEN rättas som EN enhet var i egna loopar nedan.    (2026-12-23, Bråk d3)
     aktivaInputs = aktivaInputs.filter(function(inp){ return !inp.classList.contains('ovn-ml-in') && !inp.classList.contains('ovn-stam-in'); });
+    // KONSTRUKTIONSRADEN rättas som EN enhet i egen loop nedan (rutorna har inget data-svar).    (2026-12-23, Bråk d4)
+    aktivaInputs = aktivaInputs.filter(function(inp){ return !inp.classList.contains('ovn-konstr-in'); });
     /* TRAPPAN (Joachims regel 2026-10-07): i förlängningens rad är rutorna EFTER radens första
        fel tysta — varken markering eller facitrad — tills ledet före är rätt. Bara den första
        felande rutan får sitt besked. Listan håller de rader som redan fått sitt fel och
@@ -3746,6 +3791,25 @@ function bygg_blad(rotEl, blad){
       else { var fS = document.createElement('span'); fS.className = 'ovn-fasit'; fS.textContent = MELLANLED_TEXT.stamFacit; rad.appendChild(fS); }
       var _gS = rad.closest('[data-logg]') || rad.closest('.ovn-grupp'), _nS = _gS && _gS.getAttribute('data-logg');
       if(_nS && window.AK8_UI && AK8_UI.loggaForstaForsoket) AK8_UI.loggaForstaForsoket(rad, loggStoreAv(_gS), _nS, okS);
+    });
+    /* KONSTRUKTIONSRADEN (2026-12-23, ur blad-k2-d4.js): villkoret (provaKonstr), varje bråk markeras för sig. Raden är EN
+       enhet och EN evidens; alla rutor tomma = obesvarad. Fel: "T.ex." och facits exempel. */
+    rotEl.querySelectorAll('.ovn-konstrrad').forEach(function(rad){
+      totalt++;
+      rad.querySelectorAll('.ovn-fasit, .ovn-mark').forEach(function(x){ x.remove(); });
+      var bra = [].slice.call(rad.querySelectorAll('.ovn-konstr-brak'));
+      rad.querySelectorAll('.ovn-konstr-in').forEach(function(c){ c.classList.remove('correct', 'wrong', 'just-checked'); });
+      if([].slice.call(rad.querySelectorAll('.ovn-konstr-in')).every(function(c){ return String(c.value).trim() === ''; })) return;   // obesvarad
+      var vK = JSON.parse(decodeURIComponent(rad.dataset.villkor));
+      var resK = provaKonstr(vK, bra.map(function(b){ return { t: AK8_UI.avTusental(b.querySelector('.ovn-konstr-t').value), n: AK8_UI.avTusental(b.querySelector('.ovn-konstr-n').value) }; }));
+      bra.forEach(function(b, i){ b.querySelectorAll('.ovn-konstr-in').forEach(function(c){ if(String(c.value).trim() !== '') c.classList.add(resK.per[i] ? 'correct' : 'wrong'); }); });
+      var mkK = document.createElement('span'); mkK.className = 'ovn-mark ' + (resK.ok ? 'ok' : 'fel'); mkK.textContent = resK.ok ? '✓' : '✗';
+      rad.appendChild(mkK);
+      if(resK.ok) ratt++;
+      else if(rad.dataset.exempel){ var fK = document.createElement('span'); fK.className = 'ovn-fasit';
+             fK.innerHTML = KONSTR_TEXT.tex + ' ' + matteUt(decodeURIComponent(rad.dataset.exempel)); rad.appendChild(fK); }
+      var _gK = rad.closest('[data-logg]') || rad.closest('.ovn-grupp'), _nK = _gK && _gK.getAttribute('data-logg');
+      if(_nK && window.AK8_UI && AK8_UI.loggaForstaForsoket) AK8_UI.loggaForstaForsoket(rad, loggStoreAv(_gK), _nK, resK.ok);
     });
     // ÖPPEN TALFÖLJD: rättas mot villkoret, inte mot ett facit. Hela raden är ETT svar.
     rotEl.querySelectorAll('.ovn-oppenfoljd').forEach(function(rad){

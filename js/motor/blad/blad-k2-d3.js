@@ -6,8 +6,11 @@
        brak-forkorta;
      · poolerna (FORL_*, MGN_PAIRS, FORK_*) och generatorerna (GRUND_/GEN_FORLANGA_N1/N2, GRUND_/GEN_FORKORTA_N1/N2) med
        radbyggarna — verktyg/spec-fuzz-k2-blad.js prövar dem, och talbanken byggs ur dem.
-   FORL_TECKEN (Tecken < = >) följer inte med till k1-formatet; den flyttar till d4 (brak-jmf-lika) när d4 migreras och
-   står kvar här tills dess. Utdata (generatorerna med samma slump, talbanken, poolerna) är oförändrad mot före bantningen.
+   FORL_TECKEN (Tecken < = >, 7 par) har flyttat till d4 (blad-k2-d4-moment.js, Samma täljare eller nämnare, brak-jmf-lika;
+   order Joachim 2026-12-23, "Bygg om Bråk d4 i k1-formatet") och är borta här: poolen, teckenraden (radTecken), gruppen
+   "Vilket tecken …" i Förlänga nivå 1 och talbankens tecken-poster (ingen läste dem: k2-ramen läser bara förläng och
+   förkorta). Utdata i övrigt (generatorerna, talbanken för förlänga, förkorta och minsta gemensamma nämnare, poolerna) är
+   oförändrad; GEN_FORLANGA_N1 drar inte längre fyra par ur tecken-poolen, så dess slump efter den platsen går annorlunda.
    Renderingen, rättningen, låsen, flikarna och dev-märket är borta: ingen sida använde dem (de gamla flikarna är
    momentsidan nu, och de delade hjälparna definieras också av blad-k2-d5.js och -d6.js, som k2-ramen laddar efter).
    Ingen sida bygger blad ur filen. */
@@ -40,11 +43,6 @@ function radMellanled(slag, t, n, k, extra){
 }
 function radForlangMed(p, k){ return radMellanled('forlang', p[0], p[1], k); }
 function radForlangTill(p, malN){ return radMellanled('forlang', p[0], p[1], malN / p[1], {fastN:true}); }
-function radTecken(t1, n1, t2, n2){
-  var v = t1 * n2 - t2 * n1;
-  var s = v < 0 ? '<' : (v > 0 ? '>' : '=');
-  return {typ:'tecken', a:[t1,n1], b:[t2,n2], svar:s};
-}
 function radMC(o){ return {typ:'mc', mal:o.mal, alternativ:o.alternativ, ratt:o.ratt}; }
 function radKedja(led){ return {typ:'kedja', led: led}; }
 // "Vilket tal saknas?" — ett steg: 3/5 = ▢/20
@@ -54,11 +52,7 @@ function radMGN(t1, n1, t2, n2){ var M = n1 * n2 / gcd(n1, n2); return {typ:'mgn
 // Pooler — [täljare, nämnare] i enklaste form, nämnare 3–10
 var FORL_MED2 = [[4,5],[3,4],[2,5],[1,5],[2,3],[3,7],[5,9],[7,10]];
 var FORL_MED3 = [[2,9],[3,4],[4,7],[5,8],[1,6],[2,5],[3,10],[5,7]];
-// Tecken och flerval i samma talområde (Joachim 2026-10-25): det givna bråket i enklaste form med nämnare
-// 3–10; det andra är ett sådant bråk eller en förlängning av ett (då står likhetstecknet).
-var FORL_TECKEN = [ // [t1,n1,t2,n2]
-  [5,9,7,9],[3,4,3,8],[4,9,8,18],[3,5,6,10],[5,6,7,8],[3,5,7,10],[7,10,2,3]
-];
+// Flervalet i samma talområde (Joachim 2026-10-25): det givna bråket i enklaste form med nämnare 3–10.
 var FORL_LUCKA = [[3,5,20],[2,3,12],[3,4,20],[4,9,27],[5,6,24],[2,7,21]];   // [t, n, ny nämnare]
 var FORL_MC = [
   {mal:[2,5], alternativ:[[3,6],[4,10],[4,7],[2,10],[5,8]], ratt:1},
@@ -87,7 +81,6 @@ function bladForlanga(niva, forsta){
   }
   var med2   = forsta ? FORL_MED2.slice(0,3)   : gSample(FORL_MED2, 3);
   var med3   = forsta ? FORL_MED3.slice(0,3)   : gSample(FORL_MED3, 3);
-  var tecken = forsta ? FORL_TECKEN.slice(0,4) : gSample(FORL_TECKEN, 4);
   var lucka  = forsta ? FORL_LUCKA.slice(0,3)  : gSample(FORL_LUCKA, 3);
   var mc     = forsta ? FORL_MC.slice(0,2)     : gSample(FORL_MC, 2);
   return {
@@ -95,7 +88,6 @@ function bladForlanga(niva, forsta){
     grupper: [
       {rubrik:'Förläng med 2 – skriv mellanledet och svaret', mellanled:'kravt', rader: med2.map(function(p){ return radForlangMed(p, 2); })},
       {rubrik:'Förläng med 3 – skriv mellanledet och svaret', mellanled:'kravt', rader: med3.map(function(p){ return radForlangMed(p, 3); })},
-      {rubrik:'Vilket tecken ska stå mellan bråken? <, = eller >', rader: tecken.map(function(p){ return radTecken(p[0], p[1], p[2], p[3]); })},
       {rubrik:'Vilket tal saknas?', rader: lucka.map(radLucka)},
       {rubrik:'Vilket bråk är likvärdigt? Välj rätt alternativ', rader: mc.map(function(x){ return radMC(x); })}
     ]
@@ -172,7 +164,6 @@ window.BLAD_K2_D3 = (function(){
       (g.rader || []).forEach(function(r){
         if(r.typ === 'mellanled' && r.slag === 'forlang') lagg('brak-forlanga:rakna', { slag:'forlang', t:r.t, n:r.n, malN:r.n * r.k });
         else if(r.typ === 'mellanled' && !r.blandad) lagg('brak-forkorta:rakna', { slag:'forkorta', t:r.t, n:r.n, f:r.k });
-        else if(r.typ === 'tecken') lagg('brak-jmf-lika:begrepp', { slag:'tecken', a:r.a, b:r.b, svar:r.svar });
         else if(r.typ === 'mgn') lagg('brak-mgn:rakna', { slag:'mgn', t1:r.t1, n1:r.n1, t2:r.t2, n2:r.n2 });
       });
     });

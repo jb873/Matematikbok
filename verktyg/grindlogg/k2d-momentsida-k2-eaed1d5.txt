@@ -1,0 +1,8 @@
+MOMENTSIDE-GRIND — trädet, Test och inga gamla sidor
+
+✓ ak7/k2/d1-andel-antal/index.html  (Andel av en figur 1 löv, Bråk på tallinjen 1 löv, Andel av ett antal 1 löv, Hela tal i bråkform 1 löv, Andel kontra antal 1 löv; 5 test)
+✓ ak7/k2/d2-byta-form/index.html  (Blandad form och bråkform 1 löv, Decimaltal och blandad form Metodträning: Kommer senare, Tid i bråkform 1 löv, Räkna med former Metodträning: Kommer senare; 3 test)
+✓ ak7/k2/d3-forlanga-forkorta/index.html  (Förlänga bråk 1 löv, Likformiga bråk 1 löv, Förkorta bråk 1 löv, FFMinsta gemensamma nämnare 1 löv; 4 test)
+✓ ak7/k2/d4-jamfora-brak/index.html  (Samma täljare eller nämnare 1 löv, Mot 1/2 och 1 1 löv, Storleksordna 1 löv, Summa mot 1 1 löv, Konstruera bråk 1 löv; 5 test)
+
+4 momentsidor mätta, 0 med brott.

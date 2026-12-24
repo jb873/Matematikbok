@@ -646,6 +646,52 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   **Godkänt 2026-12-13 (Joachim i nattens order: "jag godkänner allt"):** `elevtext-grind.js --uppdatera`, granskningslistan
   omskriven.
 
+## Bråk d4 i k1-formatet (order Joachim 2026-12-23)
+
+- [x] **Byggt:** `ak7/k2/d4-jamfora-brak` med fem moment, ett per löv, alla kärna i åk 7 (märket 7 ur taxonomin): Samma
+  täljare eller nämnare (`brak-jmf-lika:begrepp`), Mot 1/2 och 1 (`brak-jmf-riktmark:begrepp`), Storleksordna
+  (`brak-jmf-ordna:resonera`), Summa mot 1 (`brak-jmf-summa:resonera`) och Konstruera bråk (`brak-jmf-konstr:resonera`; Blad
+  1, Blad 3 och test, inget Blad 2). I varje moment bladen (A och B), spärren per moment (`k2d4`), "<Moment>, Test 1"
+  (`lika1`, `riktmark1`, `ordna1`, `summa1`, `konstr1`) och metodträningen med lövets drill i k2-ramen (klickaStorstEngine,
+  markeraRiktmarkEngine, storleksordnaEngine, summaMot1Engine, konstrueraEngine). Innehållet:
+  `doc/innehall/k2-d4-jamfora-brak-k1.md`, 153 deluppgifter; Joachims 13 uppgifter ordagrant där filen placerar dem, uppg 2,
+  3 och 4 sant eller falskt per bråk. Momentfilen `js/motor/blad/blad-k2-d4-moment.js` (BLAD_K2_JB); `index.html`
+  (momentsidan) och `uppgift.html`. Bladkärnan (bara tillägg): konstruktionsraden (`konstr`, dagens KONSTR, med villkoren
+  täljare, nämnare, min < bråket < max och olika värden; `window.provaKonstr`) och bråken staplade i teckenrutan
+  (`rad.matte`). Tecken < = > (FORL_TECKEN) flyttat från d3 till Samma täljare eller nämnare; poolen borta ur
+  `blad-k2-d3.js`. `blad-k2-d4.js` borttagen. `spec-fuzz-k2-moment` prövar d4 (grön, röd med `--sabba d4`).
+  momentsida-grind (GENERATORDRILL), navram-beteende (d4 ur MASTE_HA_RAM), spec-fuzz-k2-blad (FORL_TECKEN borta). Elevtexten
+  godkänd för d4:s filer. KONVENTIONER (BRÅK D4 I K1-FORMATET).
+- [x] ~~**Röktest och grindarna med webbläsare**~~ **Körda 2026-12-24:** röktestet (1366×768, en sida i taget,
+  `verktyg/grindlogg/k2d-rok-eaed1d5.txt`): 28 blad och 5 test gröna med facit och röda med fel (140 rutor, 94 val, 31 tecken,
+  10 konstruktionsrader), inget spill, inga JS-fel; sant och falskt per bråk rätt och fel i samma uppgift; konstruktionsraden
+  fäller 8/17, 9/10 och 8/8 utanför villkoret och godkänner 8/11 (inte facits); tre förslag med lika värde (1/4, 2/8) fälls;
+  Blad 1 i Konstruera bråk med facit sätter `k2d4_naddNiva3_jb-konstr`; gamla adresser, spärren och de fem drillarna rätt.
+  Grindarna (`k2d-*-eaed1d5.txt`; momentsida och uppgift för kapitel 2, hela listan körs efter d6) gröna utom sidlist-grind
+  (samma 14 brott som före d4) och mellanled-grind `--sabba-genvag` (röd som den ska). niva-las-upp fällde först Konstruera
+  bråk Blad 3A: verktyget låste upp `naddNiva2`…`naddNiva<antal blad>` och nådde aldrig 3 när Blad 2 saknas; rättat i
+  `verktyg/niva-las-upp.js` (högsta bladnumret), sedan grön (14 blad, 5 test).
+- [ ] **markeraRiktmarkEngine är ett flerval med flera rätta** (frågan i ordern, ingen ändring): ja.
+  `js/motor/ovamer/ovamer-k2-jmf.js` rad 49 `var k = ri(1, 3)` väljer 1–3 bråk som uppfyller villkoret, rad 55 fyller på
+  till fem kort med bråk som inte gör det; rad 240 låter varje kort växla `sel` utan `enkelval` (klickaStorstEngine och
+  summaMot1Engine skickar `enkelval: true`, rad 299 och 308); rad 246 rättar allt eller inget (valt och rätt → ratt, valt och
+  fel → fel, rätt men ovalt → miss), rad 249 loggar en gång per uppgift; rad 293–296 "Markera alla bråk som är …".
+  Innehållsfilen säger "Inget flerval med flera rätta: 'Vilka av bråken …' är sant eller falskt per bråk" (rad 25), och
+  bladen följer den, men metodträningen gör det inte. Ska drillen bli sant eller falskt per bråk (en enhet per bråk), eller
+  får den stå som den är?
+- [ ] **Knappraden** är valrutan med ett val (som i d1): frågan på bokstavens rad, knapparna under. Lästalens knappar
+  ("Svar: Leo / Moa", "Svar: mer / mindre") står utan etiketten "Svar:". Rätt så?
+- [ ] **"☐/9" i rubriken** (Mot 1/2 och 1 Blad 3A och 3B) står som text, inte staplad, eftersom ☐ inte är ett tal. Rätt så?
+- [ ] **Momentens namn** som "Mot 1/2 och 1" står med snedstreck i listan och rubriken (som filen), inte med staplat bråk.
+  Rätt så?
+- [ ] **Gamla adresser:** `?visa=uppgift:1` (och `:1:<uppg>`) → Mot 1/2 och 1 Blad 1A (uppg 2, 3, 4 och 7 där), oavsett
+  uppgiftsnumret. Ska `:<uppg>` i stället leda till sin uppgifts moment (t.ex. `:13` till Konstruera bråk)?
+- [ ] **Spärren:** inga gamla nycklar (dagens sida hade en nivå utan spärr). Konstruera bråk: Blad 3 öppnas av 80 % på
+  Blad 1. Rätt?
+- [ ] **Evidensen:** ingen flyttad. Dagens blad loggade på samma löv i store `k2` som momenten.
+- [ ] **Ordna med närmevärde:** `brak-jmf-narmevarde` har kvar `visning.utbudslista: 'k2d4'` i `k2-taxonomi.js` (orört
+  enligt ordern; momentsidan läser inte utbudslistan). Ska raden tas bort ur k2d4-listan?
+
 ## Bråk d3 i k1-formatet (order Joachim 2026-12-23)
 
 - [x] **Byggt:** `ak7/k2/d3-forlanga-forkorta` med fyra moment, ett per löv: Förlänga bråk (`brak-forlanga:rakna`), Likformiga

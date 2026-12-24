@@ -151,11 +151,11 @@ window.K2_TAXONOMI = {
       "visning": { "utbudslista": "k2d3", "grupp": "Förlänga och förkorta", "gruppordning": 0, "radordning": 3, "etikett": "räkna", "formagaKey": "rakna", "niva": null }
     },
 
-    /* ─────────────── Del 4 · Jämföra bråk (öppen; Öva = exakt-författat blad) ───────────────
-       Öva-bladet (blad-k2-d4.js) är EXAKT det Joachim författat i "Jämföra bråk.docx"
-       (13 uppgifter, ordagrant). Ingen generator ännu — lövnoderna beskriver färdigheterna
-       bladet tränar. Färdighetstränings-drillar (generator/visning) byggs i ett senare steg;
-       formåga BEGREPP/RESONERA är förslag som finjusteras i finputsen. */
+    /* ─────────────── Del 4 · Jämföra bråk (k1-formatet 2026-12-23) ───────────────
+       Fem moment, ett per löv (brak-jmf-lika, -riktmark, -ordna, -summa, -konstr), i
+       js/motor/blad/blad-k2-d4-moment.js. Joachims 13 uppgifter ur "Jämföra bråk.docx" (förut
+       Öva-bladet blad-k2-d4.js, nu borttaget) står ordagrant där doc/innehall/k2-d4-jamfora-brak-k1.md
+       placerar dem. brak-jmf-narmevarde ingår inte i momenten och står kvar på nians väg. */
     {
       "id": "brak-jamf", "namn": "Jämföra bråk", "parent": null, "niva": "omrade",
       "arskursRelevans": { "ak7": "mal", "ak8": "repetition" }, "roll": "karna", "formaga": null, "generator": null,

@@ -116,7 +116,9 @@ const nyPre = require('./typval-visa').snutt + `
 (function(){
   function lasUpp(){ Object.keys(window).forEach(function(k){
     var M = /^BLAD_/.test(k) && window[k] && window[k].MOMENT; if(!M || !M.nivaPrefix) return;
-    for(var n = 2; n <= M.blad.length; n++) try { localStorage.setItem(M.nivaPrefix + '_naddNiva' + n + '_' + M.nivaId, '1'); } catch(e){} }); }
+    /* Högsta bladnumret, inte antalet (Bråk d4 2026-12-24: Konstruera bråk har Blad 1 och 3, inget Blad 2). */
+    var mx = (M.blad || []).reduce(function(a, b){ return Math.max(a, (b && b.nr) || 0); }, (M.blad || []).length);
+    for(var n = 2; n <= mx; n++) try { localStorage.setItem(M.nivaPrefix + '_naddNiva' + n + '_' + M.nivaId, '1'); } catch(e){} }); }
   var nr; Object.defineProperty(window, 'NivaRad', { configurable: true, get: function(){ return nr; }, set: function(x){ nr = x; lasUpp(); } });
   var ms; Object.defineProperty(window, 'Momentsida', { configurable: true, get: function(){ return ms; }, set: function(x){
     ms = x;

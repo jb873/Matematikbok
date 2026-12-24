@@ -1,0 +1,18 @@
+sidor 597, upptäcktsfel 2 (ak7/terminsprov/index.html: inga länkar till uppgiftssidan hittades, ak8/terminsprov/index.html: inga länkar till uppgiftssidan hittades)
+  ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=1A
+  ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=2A
+  ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=3A
+  ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=1A
+  ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=2A
+  ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=3A
+  ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=1A
+  ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=2A
+  ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=3A
+  ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=1A
+  ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=2A
+  ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=3A
+  ak7/k2/d3-forlanga-forkorta/uppgift.html?test=forkorta1
+  ak7/k2/d3-forlanga-forkorta/uppgift.html?test=forlanga1
+  ak7/k2/d3-forlanga-forkorta/uppgift.html?test=likformig1
+  ak7/k2/d3-forlanga-forkorta/uppgift.html?test=mgn1
+✓ NIVA-LAS-UPP D3 GRÖN: 12 blad och 4 test i Bråk d3 upptäckta, Blad 3 upplåst

@@ -284,7 +284,8 @@ const MASTE_HA_RAM = [
   'ak7/k1/d10-pluggtillprov', 'ak8/k2/d1-algebraiska-uttryck', 'ak8/k2/d3-parentes',
   // ak7/k2/d1-andel-antal och ak7/k2/d2-byta-form: i nytt format sedan 2026-12-23 (Bråk d1 och d2 i k1-formatet).
   // ak7/k2/d3-forlanga-forkorta: likaså sedan 2026-12-23 (Bråk d3 i k1-formatet).
-  'ak7/k2/d4-jamfora-brak', 'ak7/k2/d5-addsub-brak', 'ak7/k2/d6-multiplikation-brak', 'ak7/k2/d7-division-brak'   // bråk-migreringen 2026-10-09
+  // ak7/k2/d4-jamfora-brak: likaså sedan 2026-12-23 (Bråk d4 i k1-formatet).
+  'ak7/k2/d5-addsub-brak', 'ak7/k2/d6-multiplikation-brak', 'ak7/k2/d7-division-brak'   // bråk-migreringen 2026-10-09
 ];
 
 /* BEN G i node: länkarna sidan samlade efter varje klick. Målet ska finnas, ligga ovanför sidans

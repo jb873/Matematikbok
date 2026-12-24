@@ -475,8 +475,8 @@ enklaste form" formRuta enklaste, "6/12, 8/12 och 9/12" formRuta exakt, "▢/100
 talrutan, formRuta decimal, rättad på värde (gäller också d2). Taljarrutan tar f.enhet ("▢/6 dl"). Flera bråk i en deluppgift
 (Minsta gemensamma nämnare): en mellanledsrad per bråk, "och" efter raden, de följande fortsättningsrader med indrag.
 "Förläng med talet som står" (Förlänga bråk Blad 3): talet står före bråket ("Förläng med 8:", rad.fore). TECKEN < = >
-(FORL_TECKEN) följer inte med; det flyttar till d4 (brak-jmf-lika) när d4 migreras, och poolen står kvar i blad-k2-d3.js.
-blad-k2-d3.js (1041 → 182 rader) bär bara poolerna, generatorerna och talbanken (k2-ramens test och spec-fuzz-k2-blad);
+(FORL_TECKEN) följer inte med; det flyttade till d4 (brak-jmf-lika, se BRÅK D4 I K1-FORMATET) och poolen är borta ur
+blad-k2-d3.js. blad-k2-d3.js (1041 → 182 → 172 rader) bär bara poolerna, generatorerna och talbanken (k2-ramens test och spec-fuzz-k2-blad);
 utdata oförändrad. DE GAMLA ADRESSERNA (?visa=uppgift:1 Förlänga, :2 Förkorta; nivån i brak3_niva_<flik>): Förlänga nivå 1 →
 Förlänga bråk Blad 1A, nivå 2 → Likformiga bråk Blad 1A; Förkorta nivå 1 → Förkorta bråk Blad 1A, nivå 2 → Förkorta bråk
 Blad 3A; ?ar= och ?retur= följer med, och ett låst blad öppnar momentsidan. SPÄRRENS GAMLA NYCKLAR, generöst och bara
@@ -487,6 +487,34 @@ METODTRÄDETS ÅRSKURS (d3, 2026-12-23, efter momentsida-grinden): metodFor sät
 gäller där, annars lövets första år med mål. Ett FF-moment (Minsta gemensamma nämnare från åk 7) är öppet på momentsidan med
 sina blad, och dess drill står då inte grå "ej åk 7" i trädet (grått är kartans överblick). Förut 'ak7' fast, så lövet var
 grått också med ?ar=8.
+
+BRÅK D4 I K1-FORMATET (Joachim 2026-12-23): kapitel 2:s Del 4 Jämföra bråk (ak7/k2/d4-jamfora-brak) är en momentsida som
+d1–d3, med uppgift.html bredvid. Fem moment, ett per löv, alla kärna i åk 7 (märket 7 ur taxonomin): Samma täljare eller
+nämnare (jb-lika, brak-jmf-lika:begrepp), Mot 1/2 och 1 (jb-riktmark, brak-jmf-riktmark:begrepp), Storleksordna (jb-ordna,
+brak-jmf-ordna:resonera), Summa mot 1 (jb-summa, brak-jmf-summa:resonera) och Konstruera bråk (jb-konstr,
+brak-jmf-konstr:resonera). Ordna med närmevärde (brak-jmf-narmevarde) ingår inte; lövet och drillen står kvar orörda på
+nians väg. I varje moment Blad 1–3 (A och B: Metod, Lästal, Svårare; Konstruera bråk har inget Blad 2), spärren per moment
+(k2d4_naddNiva<n>_jb-<moment>; Konstruera bråk: Blad 3 öppnas av 80 % på Blad 1, MOMENT.nastaNiva), "<Momentet>, Test 1"
+(lika1, riktmark1, ordna1, summa1, konstr1) och metodträningen: lövets befintliga drill i k2-ramen (klickaStorstEngine,
+markeraRiktmarkEngine, storleksordnaEngine, summaMot1Engine, konstrueraEngine; undantaget B1). Innehållet:
+doc/innehall/k2-d4-jamfora-brak-k1.md, 153 deluppgifter; Joachims 13 uppgifter (förut Öva-bladet blad-k2-d4.js) står
+ordagrant där filen placerar dem, och dagens uppg 2, 3 och 4 (valrutan med flera rätta) är sant eller falskt per bråk.
+Momentfilen: js/motor/blad/blad-k2-d4-moment.js (BLAD_K2_JB); varje grupp loggar på momentets löv i store 'k2'. RADERNA är
+dagens d4-rader, inga nya radtyper: KNAPPRADEN är valrutan med ett val (som i d1: Sant/Falskt, större/mindre, mer/mindre,
+två namn, två bråk; frågan på bokstavens rad), TECKNET I RUTAN är bladkärnans teckenruta ('tecken', < = >) med bråken
+staplade (rad.matte, tillägg), STORLEKSORDNINGEN är formkedjans staplade bråkrutor med "<" mellan, "Svar: ▢ < ▢ < ▢ < ▢",
+form 'exakt' (bara bråket som det står), och KONSTRUKTIONSRADEN (typ 'konstr', dagens KONSTR flyttad till bladkärnan,
+tillägg; prövningen window.provaKonstr): öppen, varje bråk som uppfyller villkoret godkänns — täljaren eller nämnaren som
+står, bråket strikt mellan två gränser (min < bråket < max, korsmultiplicerat), flera förslag med olika värden (distinkt,
+förkortade) — varje bråk markeras för sig, raden är en enhet, och vid fel visas facits exempel ("T.ex. …"). Nya villkor
+("1/2 < bråket < 2/3") är samma rad med andra gränser. TECKEN < = > (FORL_TECKEN, 7 par) har flyttat från d3 till Samma
+täljare eller nämnare (Blad 1A uppgift 3 och Blad 3A uppgift 1 enligt filen); poolen är borta ur blad-k2-d3.js (181 → 172
+rader; utdata oförändrad utom GEN_FORLANGA_N1:s slumpström och jmf-lika-banken, som ingen läser). blad-k2-d4.js borttagen
+(bara den gamla sidan läste den). DEN GAMLA ADRESSEN (?visa=uppgift:1[:<uppg>], dagens enda Öva-blad) → Mot 1/2 och 1 Blad
+1A, där flest av de 13 hamnade (uppg 2, 3, 4 och 7), med ?ar= och ?retur=; ett låst blad öppnar momentsidan. SPÄRRENS GAMLA
+NYCKLAR: inga (dagens sida hade en nivå utan spärr). EVIDENSEN: dagens blad loggade varje uppgift på dess löv i store 'k2',
+samma löv som momenten, så ingen post flyttas. Grinden: verktyg/spec-fuzz-k2-moment.js (d4: 153 deluppgifter mot facit,
+texterna ordagrant, konstruktionsradernas villkor genom provaKonstr, spärrens ordning och den gamla adressen; --sabba d4).
 
 UPPGIFTER (blad)
 - Blad = nivå + ev. variant: "Blad 1A", "Blad 1B", "Blad 2" — utan mellanslag;
