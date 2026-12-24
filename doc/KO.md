@@ -646,6 +646,61 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   **Godkänt 2026-12-13 (Joachim i nattens order: "jag godkänner allt"):** `elevtext-grind.js --uppdatera`, granskningslistan
   omskriven.
 
+## Bråk d6 i k1-formatet (order Joachim 2026-12-23)
+
+- [x] **Byggt:** `ak7/k2/d6-multiplikation-brak` med ett moment, Multiplikation med bråk (`mb-mult`, `brak-mult-rakna:rakna`,
+  kärna i åk 7, metodträning multBrakEngine med `?ko=brak-mult-rakna&formaga=rakna`). Blad 1–3 (A och B), spärren (`k2d6`),
+  "Multiplikation med bråk, Test 1" (`mult1`). Innehållet: `doc/innehall/k2-d6-mult-brak-k1.md`, 131 deluppgifter (34 Sant
+  / Falskt). Momentfilen `js/motor/blad/blad-k2-d6-moment.js` (BLAD_K2_MB). Bladkärnan fick dagens d6-rader som
+  bråksvarsrader (bara tillägg): heltal · bråk, andel av antal, bråk · bråk och "av" med mellanledet (t · t)/(n · n), och
+  x-raden. Förkorta innan multiplikation (`brak-mult-forkorta`) ingår inte; lövet och multForkortaEngine står orörda i
+  åttan. `blad-k2-d6.js` (1090 → 366 rader) bär talbanken och byggarna; utdata oförändrad. KONVENTIONER (BRÅK D6 I
+  K1-FORMATET).
+- [ ] **Stora tal till åttans migrering.** De tio talen (Joachims tal 2026-10-25 och 2026-10-26) finns inte i
+  `blad-ak8-d7.js`. De står kvar som data i `blad-k2-d6.js` (GRUND_STORATAL_N1/N2, gStoraRad, gStoraTreRad) tills åttans
+  Förkorta innan multiplikation har tagit dem:
+
+  | Blad (dagens Stora tal) | Uppgift | Svar |
+  |---|---|---|
+  | 1, "förkorta korsvis innan beräkning" | 3/4 · 2/9 | 1/6 |
+  | 1, "förkorta korsvis innan beräkning" | 3/5 · 1/6 | 1/10 |
+  | 1, "förkorta korsvis innan beräkning" | 2/3 · 9/10 | 3/5 |
+  | 1, "förkorta korsvis innan beräkning (svårare)" | 8/45 · 9/16 | 1/10 |
+  | 1, "förkorta korsvis innan beräkning (svårare)" | 20/9 · 9/28 | 5/7 |
+  | 1, "förkorta korsvis innan beräkning (svårare)" | 7/12 · 12/5 | 1 2/5 |
+  | 2, "ta bort ett mellanled" | 3/8 · 4/5 · 5/6 | 1/4 |
+  | 2, "ta bort ett mellanled" | 5/18 · 6/7 · 14/15 | 2/9 |
+  | 2, "ta bort ett mellanled" | 11/4 · 9/22 · 16/5 | 3 3/5 |
+  | 2, "ta bort ett mellanled" | 15/8 · 2/3 · 14/15 | 1 1/6 |
+
+- [x] ~~**Röktest och grindarna med webbläsare**~~ **Körda 2026-12-24:** röktestet (1366×768, en sida i taget,
+  `verktyg/grindlogg/k2f-rok-29581ea.txt`): Blad 1–3 (A och B) och testet gröna med facit och röda med fel (328 rutor,
+  93 bråksvar, 34 Sant / Falskt), inget spill, inga JS-fel; Sant / Falskt per produkt rätt och fel i samma uppgift; 6/15
+  underkänns där 2/5 krävs (✗, "rätt svar: 2/5"), 24/11 underkänns där 2 2/11 krävs; gamla adresser (Stora tal →
+  momentsidan), spärren, de gamla nycklarna och drillen (brak-mult-rakna) rätt. Skärmbilder i Hämtade filer
+  (`brak-d6-k1-ak7.png`, `brak-d6-blad3A.png`). Grindarna (`k2f-*-29581ea.txt`, hela listan, en i taget, minst 2,89 GB
+  ledigt): gröna versionsmärkningen, elevtext (0 nya), spec-fuzzarna, momentsida (31 sidor, 0 brott), uppgift (593 sidor,
+  5981 uppgifter), niva-las-upp d1–d6, mellanled-grind, navram-beteende och de andra fuzzarna; mellanled-grind
+  --sabba-genvag röd som den ska; röda sedan tidigare ekv-rattare-fuzz (samma 1 brott) och sidlist-grind (samma 14 brott,
+  d6:s uppgiftssida står nu också i listorna utanför mätningen).
+- [ ] **Andel av ett antal** har svaret i bråksvarsradens heltalsruta (60), rättat på heltalet; mellanledet (t · N)/n och
+  produkten står före. Rätt så, eller den vanliga talrutan utan led?
+- [ ] **Talbanken:** Bråk · bråk och "av" (mulBrak) ligger sedan d6 under `brak-mult-rakna:rakna` (förut
+  `brak-mult-forkorta:rakna`); de korsvisa raderna (mulKors) står kvar under forkorta. Drillens varianttal i ak7-k2-ram
+  (multVariant) får därmed fler tal i sjuan (22 → 36 poster, forkorta 20 → 6). Rätt så?
+- [ ] **Gamla adresser:** `?visa=uppgift:1` (Heltal · bråk), `:2` (Bråk · bråk) och `:4` (Blandad form) → Blad 1A, med
+  nivå 2 (`brak6_niva_<flik>`) Blad 3A; `:3` (Stora tal) → momentsidan; `:5` (Problemlösning, tom) → sidan som förut.
+  Spärren: var och en av `brak6_naddNiva2_heltal`, `_brakbrak`, `_blandad` och `_storatal` öppnar Blad 3 (generöst, Stora
+  tal medräknad). Rätt?
+- [ ] **Evidensen:** ingen flyttad. Dagens d6-blad loggade inte (blad-k2-d6.js hade ingen loggning); rättningen gäller
+  bladen och talbanken.
+- [ ] **Avvikelse 4 och 5 i filen:** 7/9 av 8118 (= 6314) står kvar ordagrant; x-uppgifterna står i Blad 3.
+- [ ] **Förkortningslövet i sjuans utbud:** `brak-mult-forkorta:rakna` har kvar `utbudslista 'k2d6'` i k2-taxonomi.js
+  (orört enligt ordern). Ska sjuans utbud släppa det?
+- [ ] **spec-fuzz-k2-blad:** d5 tog bort `blad-k2-d2.js` men listorna i "inga negativa svar" och "inga dubbletter" läste
+  den ännu (nodelen kraschade). d2 struken ur listorna; `--sabba neg` och `--sabba dubb` pekar på d2:s pooler och fäller
+  inte längre. Ska de pekas om till `BLAD_K2_AS.RK`?
+
 ## Bråk d5 i k1-formatet (order Joachim 2026-12-23)
 
 - [x] **Byggt:** `ak7/k2/d5-addsub-brak` med tre moment, ett per löv, alla kärna i åk 7: Addition med bråk (`brak-add:rakna`,

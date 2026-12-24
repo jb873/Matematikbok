@@ -1170,6 +1170,9 @@ function provaBrak5(svar, hel, t, n, hela){
   return { status: ok ? 'ratt' : 'fel', ok: ok };
 }
 window.provaBrak5 = provaBrak5;
+/* BRÅK D6 (2026-12-23, "Bygg om Bråk d6 i k1-formatet"): dagens d6-rader (ur blad-k2-d6.js) i bladkärnan, se raderna
+   mulHeltal, mulAndel, mulBrak och mulEkvation nedan. ELEVTEXT som fält (ordagrant ur blad-k2-d6.js). */
+var MUL6_TEXT = { av: { text: 'av' }.text, x: { text: 'x =' }.text };
 /* "HELTAL OCH BRÅK" (ur blad-k2-d2.js, provaBlandKedja, Joachim 2026-11-10): svaret exakt i blandad form; rätt värde i
    annan form underkänns med rättarens besked. Leden är frivilliga: ett ifyllt led rättas på värdet, och ett led som
    redan är svaret underkänns. ledEls = de synliga ledens .ak8-expr i ordning. */
@@ -1682,6 +1685,45 @@ function bladHTML(blad){
         else if(rad.uttryck) html += '<span class="ovn-text ovn-num">' + matteUt(rad.uttryck) + '</span>' + _b5eq + brak5Rutor(_b5) + _b5en;
         else html += '<span class="brak-svarlabel">' + BRAK5_TEXT.svar + '</span>' + brak5Rutor(_b5) + _b5en;
         html += '</div>';
+        return;
+      }
+      /* ══ BRÅK D6 (2026-12-23, "Bygg om Bråk d6 i k1-formatet"): DAGENS D6-RADER (ur blad-k2-d6.js), flyttade hit bredvid
+         d5:s bråksvarsrad och med samma klass (ovn-brak5) och samma rättning: uppställningens rutor på värdet (evalArith),
+         var och en räknas, en tom ruta färgas inte; svaret är EN enhet, exakt (provaBrak5: heltal, täljare och nämnare var
+         för sig, så att 6/15 underkänns där 2/5 krävs), EN evidens på gruppens löv. Mellanledet som i dag:
+           mulHeltal    h · t/n = (h · t)/n = (ht)/n = svaret
+           mulBrak      t1/n1 · t2/n2 (rad.ord 'av': "av") = (t1 · t2)/(n1 · n2) = (t1t2)/(n1n2) = svaret
+           mulAndel     t/n av N = (t · N)/n = (tN)/n = svaret (ett heltal: svarets heltalsruta)
+           mulEkvation  "6/7 · x = 1   x = ▢" (x i enklaste form, över 1 i blandad form)
+         Raden bär facit (data-hel, data-t, data-n, data-facit) och kravet på mellanled (data-mellanled, mellanled-grind). ══ */
+      if(rad.typ === 'mulHeltal' || rad.typ === 'mulBrak' || rad.typ === 'mulAndel' || rad.typ === 'mulEkvation'){
+        var _m6 = rad.svar, _m6eq = '<span class="ovn-text femled-eq">=</span>';
+        var _m6a = ' data-hel="' + _m6.hel + '" data-t="' + _m6.t + '" data-n="' + _m6.n + '" data-facit="' + brak5Text(_m6) + '"';
+        if(rad.typ === 'mulEkvation'){
+          html += '<div class="ovn-brak-rad ovn-brak5 brak-ekv-rad" data-rad="' + radNummer + '"' + _m6a + '>' + lbl(bokstav)
+            + '<span class="ovn-text ovn-num">' + matteUt(rad.uttryck) + '</span><span class="ovn-text" style="margin:0 8px 0 22px;">'
+            + MUL6_TEXT.x + '</span>' + brak5Rutor(_m6) + '</div>';
+          return;
+        }
+        var _m6c = function(v){ return '<input class="ovn-in brak-steg-cell smal" data-svar="' + v + '" inputmode="numeric" autocomplete="off">'; };
+        var _m6g = '<span class="prod-gng">\u00b7</span>';
+        var _m6p = function(uppe, nere){ return '<span class="ovn-brak brak-stegfrak brak-prodfrak"><span class="ovn-brak-taljare">'
+          + uppe.map(_m6c).join(_m6g) + '</span><span class="ovn-brak-strecket"></span><span class="ovn-brak-namnare">' + nere.map(_m6c).join(_m6g) + '</span></span>'; };
+        var _m6u, _m6l, _m6s;
+        if(rad.typ === 'mulHeltal'){
+          _m6u = '<span class="ovn-text ovn-num">' + rad.h + '</span>' + brak5Op('\u00b7') + brak5Staplat(rad.t, rad.n);
+          _m6l = _m6p([rad.h, rad.t], [rad.n]); _m6s = brak5Steg(rad.h * rad.t, rad.n);
+        } else if(rad.typ === 'mulAndel'){
+          _m6u = brak5Staplat(rad.t, rad.n) + '<span class="ovn-text" style="margin:0 5px;">' + MUL6_TEXT.av + ' ' + rad.N + '</span>';
+          _m6l = _m6p([rad.t, rad.N], [rad.n]); _m6s = brak5Steg(rad.t * rad.N, rad.n);
+        } else {
+          _m6u = brak5Staplat(rad.t1, rad.n1) + (rad.ord === 'av' ? '<span class="ovn-text" style="margin:0 6px;">' + MUL6_TEXT.av + '</span>' : brak5Op('\u00b7'))
+            + brak5Staplat(rad.t2, rad.n2);
+          _m6l = _m6p([rad.t1, rad.t2], [rad.n1, rad.n2]); _m6s = brak5Steg(rad.t1 * rad.t2, rad.n1 * rad.n2);
+        }
+        html += '<div class="ovn-brak-rad ovn-brak5 brak-femled" data-rad="' + radNummer + '" data-mellanled="kravt"' + _m6a + '>' + lbl(bokstav)
+          + '<span class="femled-grp">' + _m6u + '</span>' + _m6eq + '<span class="femled-grp">' + _m6l + '</span>' + _m6eq
+          + '<span class="femled-grp">' + _m6s + '</span>' + _m6eq + '<span class="femled-grp">' + brak5Rutor(_m6) + '</span></div>';
         return;
       }
       /* ══ BRÅK D5 (2026-12-23): RÄKNA MED FORMER (formKedja, blandKedja), ur blad-k2-d2.js. Radens rubrik (rad.fraga,

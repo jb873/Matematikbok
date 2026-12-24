@@ -1,0 +1,35 @@
+MÖNSTER-FUZZ — figuren ritas ur regeln, antalet räknas ur figuren
+
+✓ kulorRad             2n − 1   · n=1…30 · figur 1–3 = 1, 3, 5
+✓ bollarTva            3n + 2   · n=1…30 · figur 1–3 = 5, 8, 11
+✓ prickarTriangel      2n + 1   · n=1…30 · figur 1–3 = 3, 5, 7
+✓ knappar4             4n + 1   · n=1…30 · figur 1–3 = 5, 9, 13
+✓ kulorBlock           4n       · n=1…30 · figur 1–3 = 4, 8, 12
+✓ blaRoda              6n − 1   · n=1…30 · figur 1–3 = 5, 11, 17
+✓ kvadrater            3n + 1   · n=1…30 · figur 1–3 = 4, 7, 10
+✓ trianglar            2n + 1   · n=1…30 · figur 1–3 = 3, 5, 7
+✓ sexhorningar         5n + 1   · n=1…30 · figur 1–3 = 6, 11, 16
+✓ langaSexhorningar    5n + 1   · n=1…30 · figur 1–3 = 6, 11, 16
+✓ fristaendeTrianglar  3n       · n=1…30 · figur 1–3 = 3, 6, 9
+✓ femkronor            3n − 2   · n=1…30 · figur 1–3 = 1, 4, 7
+✓ triangelremsa        4n − 1   · n=1…30 · figur 1–3 = 3, 7, 11
+✓ kvadraterDiagonal    5n       · n=1…30 · figur 1–3 = 5, 10, 15
+✓ fristaendeSexhorningar 6n       · n=1…30 · figur 1–3 = 6, 12, 18
+✓ langbord             6n + 2   · n=1…30 · figur 1–3 = 8, 14, 20
+✓ bordRad              2n + 2   · n=1…30 · figur 1–3 = 4, 6, 8
+✓ rosor                4n + 2   · n=1…30 · figur 1–3 = 6, 10, 14
+✓ ram                  4n + 8   · n=1…30 · figur 1–3 = 12, 16, 20
+✓ knapparVinkel        2n       · n=1…30 · figur 1–3 = 2, 4, 6
+
+VILLKORSRÄTTAREN (öppna talföljder)
+  ✓ godtas fyra tal som ökar med 3
+  ✓ godtas fyra tal, tre gånger plus ett
+  ✓ godtas negativa tal
+  ✓ fälls  tre tal i stället för fyra
+  ✓ fälls  differens 4 i stället för 3
+  ✓ fälls  bara första steget följer regeln
+  ✓ fälls  tom ruta i mitten
+  ✓ fälls  bokstav i stället för tal
+  ✓ fälls  sista steget fel
+
+✓ MÖNSTER-FUZZ GRÖN · 20 familjer

@@ -516,6 +516,26 @@ NYCKLAR: inga (dagens sida hade en nivå utan spärr). EVIDENSEN: dagens blad lo
 samma löv som momenten, så ingen post flyttas. Grinden: verktyg/spec-fuzz-k2-moment.js (d4: 153 deluppgifter mot facit,
 texterna ordagrant, konstruktionsradernas villkor genom provaKonstr, spärrens ordning och den gamla adressen; --sabba d4).
 
+BRÅK D6 I K1-FORMATET (Joachim 2026-12-23): kapitel 2:s Del 6 Multiplikation med bråk (ak7/k2/d6-multiplikation-brak) är
+en momentsida som d1–d5, med uppgift.html bredvid. Ett moment: Multiplikation med bråk (mb-mult, brak-mult-rakna:rakna,
+kärna i åk 7, metodträning multBrakEngine, ?ko=brak-mult-rakna&formaga=rakna). Förkorta innan multiplikation
+(brak-mult-forkorta:rakna, åk 8) ingår inte; lövet och multForkortaEngine står orörda i åttan. Blad 1–3 (A och B), spärren
+(k2d6_naddNiva<n>_mb-mult), "Multiplikation med bråk, Test 1" (mult1). Innehållet: doc/innehall/k2-d6-mult-brak-k1.md (131
+deluppgifter). Momentfilen: js/motor/blad/blad-k2-d6-moment.js (BLAD_K2_MB); varje grupp loggar på brak-mult-rakna:rakna i
+kapitel 2:s store (andel av antal som förut, bråk · bråk och "av" flyttade från brak-mult-forkorta:rakna). RADERNA, inga
+nya radtyper (dagens d6-rader flyttade till bladkärnan som bråksvarsrader, bara tillägg): mulHeltal (h · t/n), mulAndel
+(t/n av N), mulBrak (t1/n1 · t2/n2, ord 'av') har mellanledet (h · t)/n respektive (t1 · t2)/(n1 · n2) och produkten,
+rättade på värdet, och svaret rättat exakt i enklaste form, över 1 i blandad form (6/15 underkänns där 2/5 krävs);
+mulEkvation (x-raden) har bara svaret. Blandad form räknas som brakSvar med uttrycket. Lästal med heltalssvar i den
+vanliga talrutan med enhet, med bråksvar i bråksvarsraden med enhet. "Markera alla …" är Sant / Falskt per produkt i
+knappraden (valruta med matte, som d4). DE GAMLA ADRESSERNA (?visa=uppgift:<n>, nivån i brak6_niva_<flik>): 1 Heltal ·
+bråk, 2 Bråk · bråk och 4 Blandad form → Blad 1A, nivå 2 Blad 3A; 3 Stora tal → momentsidan; ?ar= och ?retur= följer med,
+ett låst blad öppnar momentsidan. SPÄRRENS GAMLA NYCKLAR, generöst och bara tillägg: brak6_naddNiva2_heltal, _brakbrak,
+_blandad och _storatal öppnar Blad 3. EVIDENSEN: dagens d6-blad loggade inte, så ingen post flyttas. blad-k2-d6.js bär bara
+talbanken (window.BLAD_K2_D6, ak7-k2-ram:s multVariant; mulBrak under brak-mult-rakna:rakna) och byggarna med Stora tal,
+som står kvar som data tills åttans migrering har tagit dem (doc/KO.md). Grinden: verktyg/spec-fuzz-k2-moment.js (d6: 131
+deluppgifter mot facit, mellanledet, Sant / Falskt, spärren, gamla adresser och provaBrak5; --sabba d6).
+
 BRÅK D5 I K1-FORMATET (Joachim 2026-12-23): kapitel 2:s Del 5 Addition och subtraktion med bråk (ak7/k2/d5-addsub-brak) är
 en momentsida som d1–d4, med uppgift.html bredvid. Tre moment, ett per löv, alla kärna i åk 7 (märket ur taxonomin):
 Addition med bråk (as-add, brak-add:rakna, metodträning raknaEngine('addition'), ?ko=brak-add&formaga=rakna), Heltal minus

@@ -1,0 +1,6 @@
+sidor 616
+  ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=1A
+  ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=2A
+  ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=3A
+  ak7/k2/d6-multiplikation-brak/uppgift.html?test=mult1
+✓ NIVA-LAS-UPP d6 GRÖN: 3 blad och 1 test upptäckta, Blad 3 upplåst

@@ -528,11 +528,10 @@
   "titel | Självskattning"
  ],
  "ak7/k2/d6-multiplikation-brak/index.html": [
-  "titel | Blandad form",
-  "titel | Bråk × bråk",
-  "titel | Heltal & andel",
-  "titel | Problemlösning",
-  "titel | Stora tal"
+  "namn | Multiplikation med bråk",
+  "rubrik | Multiplikation med bråk",
+  "titel | Kunskapsläge",
+  "titel | Självskattning"
  ],
  "ak7/k3/d1-algebraiska-uttryck-nyformat/index.html": [
   "rubrik | Algebraiska uttryck",
@@ -9960,6 +9959,36 @@
   "titel | Lästal",
   "titel | Metod (A och B)",
   "titel | Subtraktion med bråk",
+  "titel | Svårare",
+  "titel | Test 1"
+ ],
+ "js/motor/blad/blad-k2-d6-moment.js": [
+  "rubrik | Ali har 360 kr. Han använder 3/4 av pengarna till en jacka. Hur mycket kostar jackan?",
+  "rubrik | Av skolans 240 elever åker 5/8 buss till skolan. Hur många elever åker buss?",
+  "rubrik | Beräkna andelen av antalet.",
+  "rubrik | Beräkna andelen av antalet. Multiplicera täljaren med antalet, dela med nämnaren.",
+  "rubrik | Beräkna.",
+  "rubrik | En flaska rymmer 2/5 liter. Hur mycket rymmer 7 flaskor?",
+  "rubrik | En planka är 3 1/3 m lång. Hur långt är 3/5 av plankan?",
+  "rubrik | En påse innehåller 3/4 kg godis. Hur mycket godis är det i 6 påsar?",
+  "rubrik | En stig är 4 1/2 km lång. Hur långt är 2/3 av stigen?",
+  "rubrik | Ett rep är 2 1/2 m långt. Hur långt är 3/5 av repet?",
+  "rubrik | Hur mycket är …?",
+  "rubrik | Hur mycket är …? \"Av\" betyder gånger.",
+  "rubrik | I en sats bullar ska det vara 2/3 dl socker. Lisa gör en halv sats. Hur mycket socker behöver hon?",
+  "rubrik | I en sås ska det vara 3/4 dl grädde. Omar gör 2/3 av satsen. Hur mycket grädde behöver han?",
+  "rubrik | Multiplicera heltalet med täljaren, nämnaren står kvar. Beräkna.",
+  "rubrik | Multiplicera tal i blandad form.",
+  "rubrik | Skriv om till bråkform först. Multiplicera tal i blandad form.",
+  "rubrik | Täljare gånger täljare, nämnare gånger nämnare. Beräkna.",
+  "rubrik | Vilka av produkterna är mellan 0,5 och 1? Välj sant eller falskt för varje produkt.",
+  "rubrik | Vilka av produkterna är större än 1? Välj sant eller falskt för varje produkt.",
+  "rubrik | Vilka av produkterna är större än 2/3? Välj sant eller falskt för varje produkt.",
+  "rubrik | Vilka av produkterna är större än 3/5? Välj sant eller falskt för varje produkt.",
+  "rubrik | Vilket tal ska stå istället för x?",
+  "titel | Lästal",
+  "titel | Metod (A och B)",
+  "titel | Multiplikation med bråk",
   "titel | Svårare",
   "titel | Test 1"
  ]
