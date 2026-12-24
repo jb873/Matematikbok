@@ -103,6 +103,16 @@ function placera(o){
   kp.classList.add('nf-kalkylator');
   var LUFT = 10, KANT = 20;
   function placera(){
+    /* NYTT BLAD PÅ EGEN RAD (Joachim 2026-12-24, Bråk d5 Blad 3): "↻ Nytt blad med andra tal" står inte i den fasta
+       knappraden (den blev bredare än knappsatsen, bladet smalare och växeln A/B bröts) utan på en egen rad direkt under
+       bladet, i flödet. Knappen flyttas med sin lyssnare; Börja om och ett nytt blad ritar en ny knapp, som flyttas igen.
+       Utan knappen som förut. */
+    Array.prototype.forEach.call(document.querySelectorAll(SEL), function(a){
+      var nb = a.querySelector('[data-action="nytt-blad"]');
+      if(!nb) return;
+      var rad = document.createElement('div'); rad.className = 'nf-nytt-rad';
+      a.parentNode.insertBefore(rad, a.nextSibling); rad.appendChild(nb);
+    });
     var akt = document.querySelectorAll(SEL);
     Array.prototype.forEach.call(akt, function(a){ a.classList.add('nf-knapprad'); });
     if(innerWidth <= 640){            // telefon: knappsatsen över hela bredden, knappraden i flödet (CSS:en)

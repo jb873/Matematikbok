@@ -1,0 +1,9 @@
+MELLANLED-FUZZ — 30000 dragningar i headless Chromium
+
+  facitet godkänns      : ✓
+  omkastad ordning      : ✓
+  hopslaget underkänns  : ✓
+  bytt tecken → tecken  : ✓
+  kravAv mot oberoende  : ✓
+
+✓ MELLANLED-FUZZ GRÖN · 30000 dragningar

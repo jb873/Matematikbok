@@ -1,0 +1,14 @@
+sidor 616
+  ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=1A
+  ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=2A
+  ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=3A
+  ak7/k2/d5-addsub-brak/uppgift.html?moment=as-heltal&blad=1A
+  ak7/k2/d5-addsub-brak/uppgift.html?moment=as-heltal&blad=2A
+  ak7/k2/d5-addsub-brak/uppgift.html?moment=as-heltal&blad=3A
+  ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=1A
+  ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=2A
+  ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=3A
+  ak7/k2/d5-addsub-brak/uppgift.html?test=add1
+  ak7/k2/d5-addsub-brak/uppgift.html?test=heltal1
+  ak7/k2/d5-addsub-brak/uppgift.html?test=sub1
+✓ NIVA-LAS-UPP d5 GRÖN: 9 blad och 3 test upptäckta, Blad 3 upplåst

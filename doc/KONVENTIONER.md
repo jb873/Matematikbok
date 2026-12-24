@@ -575,6 +575,23 @@ uppgiften), och ingen källa i åk 7 loggar additioner på brak-lana:rakna; inge
 verktyg/spec-fuzz-k2-moment.js (d5: svar, uttryck och uppställningens faktorer mot facit, pooler, nytt blad, provaBrak5,
 spärren och de gamla adresserna; --sabba d5) och spec-fuzz-k2-blad.js (Räkna med former ur d5:s Blad 3).
 
+SVAR EFTER 77b8077 (Joachim 2026-12-24), fyra rättningar i bråkens k1-format:
+HEL KEDJA (rad.helKedja, bladkärnan, bara tillägg): en formkedja vars rutor hör ihop ("____/100 = ____" i Bråk d3,
+Likformiga bråk Blad 2 uppg 2) är rätt bara när varje ruta är rätt. Rutorna rättas i ordning; efter radens första tomma
+eller felaktiga ruta är resten tyst (ingen markering, inget facit, ingen loggning), som trappan. Raden loggar en gång
+(rad.loggRad) och bara när alla rutor är ifyllda: 0,6 med tom täljare är inte klar. Utan fältet som förut.
+NYTT BLAD PÅ EGEN RAD (arbetsytan, js/motor/arbetsyta/arbetsyta.js): "↻ Nytt blad med andra tal" står inte i den fasta
+knappraden utan på en egen rad direkt under bladet (.nf-nytt-rad), så att bladet behåller full bredd och flikarna A och B
+står bredvid varandra. Gäller alla sidor i arbetsytan; i dag har bara Bråk d5 Blad 3 knappen.
+SANT ELLER FALSKT PER KORT (drillen, ovamer-k2-jmf.js): korOvningKlick har läget santFalskt — knapparna Sant och Falskt
+under varje kort, ett val per kort, varje kort en enhet (rättas, markeras och loggas för sig, resultatet räknas i kort).
+markeraRiktmarkEngine (brak-jmf-riktmark) använder läget med samma villkor och kort som förut. Inget flerval med flera
+rätta i drillarna, som på bladen.
+SJUANS UTBUD (k2-taxonomi.js): ett löv som inte hör till sjuan har visning.utbudslista null (brak-jmf-narmevarde,
+brak-mult-forkorta, brak-lana, brak-div-inv, brak-div-reciprok). Sjuans delkapitel, provbyggare och färdiga test listar
+det inte; lövet, årskursrelevansen och drillen står kvar för åk 8 och 9, som listar det på sina egna sidor.
+koppling-grind.js räknar därför inte k2-löv utan åk 7 som osynliga (samma regel som för k1).
+
 UPPGIFTER (blad)
 - Blad = nivå + ev. variant: "Blad 1A", "Blad 1B", "Blad 2" — utan mellanslag;
   bokstav BARA vid flera varianter (speglar K-A).

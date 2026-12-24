@@ -508,7 +508,7 @@ else {
 // Generatorbladen d2, d3, d5 och d6 laddas i var sin sandlåda; varje GRUND_-byggare en gång och varje GEN_-
 // byggare (Nytt blad) 300 gånger. Varje facitfält i raderna läses: tal < 0, en text som börjar med minus, ett
 // bråk {hel, t, n} med negativt värde. d1, d4 och d7 är statiska blad (inga generatorer) — se kalla.
-//   --sabba neg   lägger 1 1/4 − 2 1/2 (= −1 1/4) i d2:s "Blandad form och oäkta bråk" → ska fälla.
+//   --sabba neg   lägger 1 1/4 − 2 1/2 (= −1 1/4) i d5:s RK-pool "Blandad form och oäkta bråk" (BLAD_K2_AS.RK) → ska fälla.
 {
   const EN = SPEC.BLAD['k2:ejNegativ'];
   if(!EN){ fel('spec-villkor-k2.js saknar BLAD[k2:ejNegativ]'); }
@@ -523,15 +523,13 @@ else {
       return false;
     };
     const tomtE = { classList: { toggle(){}, add(){}, remove(){}, contains(){ return false; } }, style: {}, dataset: {}, appendChild(){}, addEventListener(){}, querySelector(){ return null; }, querySelectorAll(){ return []; } };
-    // d2 utgår (2026-12-23, Bråk d5 i k1-formatet): blad-k2-d2.js är borttagen och listan kraschade på filen. Dess
-    // pooler (Räkna med former, BLAD_K2_AS.RK) prövas i RK-blocket överst; --sabba neg och dubb pekar på d2 och fäller
-    // inte längre (i KO).
+    // d2 utgår (2026-12-23, Bråk d5 i k1-formatet): blad-k2-d2.js är borttagen. Dess pooler (Räkna med former) bor i
+    // BLAD_K2_AS.RK och prövas efter listan nedan; --sabba neg pekar dit (Joachim 2026-12-24).
     ['d3', 'd5', 'd6'].forEach(function(d){
       const SN = { console: { log(){}, info(){}, warn(){}, error(){} }, Math: Math, location: { search: '' }, localStorage: { getItem(){ return null; }, setItem(){} },
         document: { getElementById(){ return null; }, querySelector(){ return null; }, querySelectorAll(){ return []; }, createElement(){ return tomtE; }, body: tomtE, addEventListener(){} }, setTimeout(){} };
       SN.window = SN; vm.createContext(SN);
       vm.runInContext(fs.readFileSync(path.join(ROOT, 'js/motor/blad/blad-k2-' + d + '.js'), 'utf8'), SN, { filename: 'blad-k2-' + d + '.js' });
-      if(d === 'd2' && SABBA('neg')){ vm.runInContext("RK_G3_N2.push([['mixed',1,1,4], '−', ['mixed',2,1,2]])", SN); console.log('  [SABBA neg: 1 1/4 − 2 1/2 i d2 "Blandad form och oäkta bråk"]'); }
       const byggare = Object.keys(SN).filter(function(n){ return /^(GRUND|GEN)_/.test(n) && typeof SN[n] === 'function'; });
       const fore = brott; let rader = 0;
       byggare.forEach(function(namn){
@@ -552,6 +550,17 @@ else {
       });
       console.log('  ' + (brott === fore ? '✓' : '✗') + ' blad-k2-' + d + ': ' + byggare.length + ' byggare, ' + rader + ' rader');
     });
+    // RÄKNA MED FORMER (d5:s RK-pooler, BLAD_K2_AS.RK, Joachim 2026-12-24): varje uppgifts värde räknas ur talen.
+    if(SABBA('neg')){ vm.runInContext("RK_G3_N2.push([['mixed',1,1,4], '−', ['mixed',2,1,2]])", SR); console.log('  [SABBA neg: 1 1/4 − 2 1/2 i d5:s RK-pool "Blandad form och oäkta bråk"]'); }
+    const foreRK = brott; let rkN = 0;
+    Object.keys(POOLER).forEach(function(p){
+      vm.runInContext(p, SR).forEach(function(u){
+        rkN++;
+        const a = frac(u[0]), b = frac(u[2]), s = u[1] === '−' ? -1 : 1, v = (a.t * b.n + s * b.t * a.n) / (a.n * b.n);
+        if(v < EN.kravs.minSvar) fel('d5 RK ' + POOLER[p] + ': "' + text(u) + '" ger negativt svar');
+      });
+    });
+    console.log('  ' + (brott === foreRK ? '✓' : '✗') + ' blad-k2-d5-moment (Räkna med former, BLAD_K2_AS.RK): ' + rkN + ' uppgifter');
   }
 }
 
@@ -559,23 +568,21 @@ else {
 // Varje talpool i generatorbladen d2, d3, d5 och d6: en global var med VERSALNAMN vars poster är listor eller
 // objekt. Två poster som är exakt samma uppgift (samma tal i samma ordning) fäller. Poolerna läses ur
 // källan, så en ny pool kommer med av sig själv.
-//   --sabba dubb   lägger 9/4 − 1 1/2 en gång till i d2:s "Blandad form och oäkta bråk" → ska fälla.
+//   --sabba dubb   lägger 9/4 − 1 1/2 en gång till i d5:s RK-pool "Blandad form och oäkta bråk" (BLAD_K2_AS.RK) → ska fälla.
 {
   const ID = SPEC.BLAD['k2:ingaDubbletter'];
   if(!ID){ fel('spec-villkor-k2.js saknar BLAD[k2:ingaDubbletter]'); }
   else {
     console.log('\nSPEC-FUZZ k2-BLAD — inga dubbletter i en pool\n');
     const tomtD = { classList: { toggle(){}, add(){}, remove(){}, contains(){ return false; } }, style: {}, dataset: {}, appendChild(){}, addEventListener(){}, querySelector(){ return null; }, querySelectorAll(){ return []; } };
-    // d2 utgår (2026-12-23, Bråk d5 i k1-formatet): blad-k2-d2.js är borttagen och listan kraschade på filen. Dess
-    // pooler (Räkna med former, BLAD_K2_AS.RK) prövas i RK-blocket överst; --sabba neg och dubb pekar på d2 och fäller
-    // inte längre (i KO).
+    // d2 utgår (2026-12-23, Bråk d5 i k1-formatet): blad-k2-d2.js är borttagen. Dess pooler (Räkna med former) bor i
+    // BLAD_K2_AS.RK och prövas efter listan nedan; --sabba dubb pekar dit (Joachim 2026-12-24).
     ['d3', 'd5', 'd6'].forEach(function(d){
       const fil = path.join(ROOT, 'js/motor/blad/blad-k2-' + d + '.js'), kalla = fs.readFileSync(fil, 'utf8');
       const SD2 = { console: { log(){}, info(){}, warn(){}, error(){} }, Math: Math, location: { search: '' }, localStorage: { getItem(){ return null; }, setItem(){} },
         document: { getElementById(){ return null; }, querySelector(){ return null; }, querySelectorAll(){ return []; }, createElement(){ return tomtD; }, body: tomtD, addEventListener(){} }, setTimeout(){} };
       SD2.window = SD2; vm.createContext(SD2);
       vm.runInContext(kalla, SD2, { filename: path.basename(fil) });
-      if(d === 'd2' && SABBA('dubb')){ vm.runInContext("RK_G3_N2.push([['imp',9,4], '−', ['mixed',1,1,2]])", SD2); console.log('  [SABBA dubb: 9/4 − 1 1/2 en gång till i d2 "Blandad form och oäkta bråk"]'); }
       const namn = Array.from(new Set((kalla.match(/^var ([A-Z][A-Z0-9_]+)\s*=/gm) || []).map(function(s){ return s.replace(/^var\s+|\s*=$/g, ''); })));
       const fore = brott; let pooler = 0, poster = 0;
       namn.forEach(function(n){
@@ -588,6 +595,16 @@ else {
       });
       console.log('  ' + (brott === fore ? '✓' : '✗') + ' blad-k2-' + d + ': ' + pooler + ' pooler, ' + poster + ' poster');
     });
+    // RÄKNA MED FORMER (d5:s RK-pooler, BLAD_K2_AS.RK, Joachim 2026-12-24): samma uppgift två gånger i en pool fäller.
+    if(SABBA('dubb')){ vm.runInContext("RK_G3_N2.push([['imp',9,4], '−', ['mixed',1,1,2]])", SR); console.log('  [SABBA dubb: 9/4 − 1 1/2 en gång till i d5:s RK-pool "Blandad form och oäkta bråk"]'); }
+    const foreRKD = brott; let rkP = 0;
+    Object.keys(POOLER).forEach(function(p){
+      const v = vm.runInContext(p, SR), sett = {};
+      rkP += v.length;
+      v.forEach(function(u, i){ const k = JSON.stringify(u);
+        if(sett[k] !== undefined) fel('d5 RK ' + POOLER[p] + ': dubblett ' + k + ' (plats ' + (sett[k] + 1) + ' och ' + (i + 1) + ')'); else sett[k] = i; });
+    });
+    console.log('  ' + (brott === foreRKD ? '✓' : '✗') + ' blad-k2-d5-moment (Räkna med former, BLAD_K2_AS.RK): ' + Object.keys(POOLER).length + ' pooler, ' + rkP + ' poster');
   }
 }
 

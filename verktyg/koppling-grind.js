@@ -172,7 +172,9 @@ const OSYNLIG_UNDANTAG = {
   'add-metoder:metod': 'picker "Välj metod"', 'sub-metoder:metod': 'picker "Välj metod"', 'mult-metoder:metod': 'picker "Välj metod"', 'div-metoder:metod': 'picker "Välj metod"',
   'prio-lagar:rakna': 'picker "Räknelagar" (lagarna listas var för sig)',
   'mult-rakna:rakna': 'aggregat "Blandade beräkningar" (pow10/stora/sma listas var för sig)', 'div-rakna:rakna': 'aggregat "Blandade beräkningar"',
-  'mult-begrepp:metod': 'dubblett av primtal:metod (faktorträd, listad i d1)'
+  'mult-begrepp:metod': 'dubblett av primtal:metod (faktorträd, listad i d1)',
+  // INTE I SJUANS UTBUD (Joachim 2026-12-24): fördjupning i åk 7 men listas inte där; åttan når den (ak8-k1-bok).
+  'brak-div-inv:rakna': 'fördjupning i åk 7, inte i sjuans utbud (Joachim 2026-12-24); åttan listar den'
 };   // add-begrepp:rakna + div-begrepp:rakna (pickers med drillar bakom) LISTAS sedan 2026-09-19 — Joachim: "ingen elev går via kartan"
 function osynliga() {
   const k1r = k1Renderare(read('ak7-k1-ram.html')), k2r = k2Renderare(read('ak7-k2-ram.html'));
@@ -181,6 +183,10 @@ function osynliga() {
     if (n.surfad) continue;
     // Bara åk7-mål: åk8-only-noder (potenser, tiopotenser, grundpotenser) surfas via åk8-sidornas egna listor, ej visning.
     if (n.area === 'k1' && !n.ak7) continue;
+    /* Samma regel för k2 (Joachim 2026-12-24, sjuans utbud): åttans och nians bråklöv (lån, förkorta innan multiplikation,
+       reciprok, närmevärde) har visning.utbudslista null och listas av åttans och nians egna sidor (ak8-k1-bok, nians
+       Räkna med bråk). */
+    if (n.area === 'k2' && !n.ak7) continue;
     const harRend = n.area === 'k1' ? !!(k1r[n.prefix] && k1r[n.prefix].has(n.suffix)) : n.area === 'k2' ? k2r.has(n.prefix) : false;
     if (!harRend) continue;
     if (OSYNLIG_UNDANTAG[n.id]) { undantag.push(n.id + ' (' + OSYNLIG_UNDANTAG[n.id] + ')'); continue; }

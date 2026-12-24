@@ -1,0 +1,21 @@
+sidor 616
+  ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-konstr&blad=1A
+  ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-konstr&blad=3A
+  ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-lika&blad=1A
+  ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-lika&blad=2A
+  ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-lika&blad=3A
+  ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-ordna&blad=1A
+  ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-ordna&blad=2A
+  ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-ordna&blad=3A
+  ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=1A
+  ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=2A
+  ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=3A
+  ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-summa&blad=1A
+  ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-summa&blad=2A
+  ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-summa&blad=3A
+  ak7/k2/d4-jamfora-brak/uppgift.html?test=konstr1
+  ak7/k2/d4-jamfora-brak/uppgift.html?test=lika1
+  ak7/k2/d4-jamfora-brak/uppgift.html?test=ordna1
+  ak7/k2/d4-jamfora-brak/uppgift.html?test=riktmark1
+  ak7/k2/d4-jamfora-brak/uppgift.html?test=summa1
+✓ NIVA-LAS-UPP d4 GRÖN: 14 blad och 5 test upptäckta, Blad 3 upplåst

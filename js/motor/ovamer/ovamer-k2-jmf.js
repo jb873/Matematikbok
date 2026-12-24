@@ -10,7 +10,7 @@
 
    Fem noder:
      brak-jmf-lika       → klickaStorstEngine   (klicka störst)
-     brak-jmf-riktmark   → markeraRiktmarkEngine (markera alla mot ½ och 1)
+     brak-jmf-riktmark   → markeraRiktmarkEngine (sant eller falskt per kort mot ½ och 1; förr markera alla)
      brak-jmf-ordna      → storleksordnaEngine  (ordna, minst först)
      brak-jmf-summa      → summaMot1Engine       (binärt: större/mindre än 1)
      brak-jmf-konstr     → konstrueraEngine      (inmatning + VILLKORS-VALIDERING)
@@ -200,7 +200,13 @@
       + '.jmf-ordnr{position:absolute;top:-9px;left:-9px;width:24px;height:24px;border-radius:50%;background:#0f1e2e;color:#fff;'
       + 'font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;}'
       + '.jmf-villkor{font-size:19px;margin:6px 0 2px;} .jmf-villkor .brak{margin:0 3px;}'
-      + '.jmf-txtkort{font-size:17px;font-family:inherit;}';
+      + '.jmf-txtkort{font-size:17px;font-family:inherit;}'
+      // SANT ELLER FALSKT PER KORT (Joachim 2026-12-24): bråket och två knappar under, ett val per kort.
+      + '.jmf-sf{display:inline-flex;flex-direction:column;align-items:center;gap:8px;}'
+      + '.jmf-sf .jmf-kort{cursor:default;}'
+      + '.jmf-sfknappar{display:flex;gap:6px;}'
+      + '.jmf-sfval{padding:6px 10px;border:2px solid #e2d9c6;border-radius:8px;background:#fff;cursor:pointer;font:inherit;font-size:15px;}'
+      + '.jmf-sfval.sel{border-color:#0f1e2e;background:#0f1e2e;color:#fff;}';
       document.head.appendChild(s);
     }
     function scorebar(idx, results, OMG){ var d = ''; for(var i = 0; i < OMG; i++){ var c = i < idx ? (results[i] ? 'right' : 'wrong') : (i === idx ? 'current' : ''); d += '<div class="score-dot ' + c + '"></div>'; } return d; }
@@ -223,11 +229,21 @@
       var app = window.app || document.getElementById('app');
       var hero = document.getElementById('hero'); if(hero) hero.style.display = 'none';
       var level = 1, omgang = [], idx = 0, results = [], OMG = 6;
-      function nyOmgang(){ omgang = []; for(var i = 0; i < OMG; i++) omgang.push(opts.gen(level)); idx = 0; results = []; }
+      /* SANT ELLER FALSKT PER KORT (opts.santFalskt, Joachim 2026-12-24, som bladen i Mot 1/2 och 1): varje kort har
+         knapparna Sant och Falskt och är en egen enhet — rättas, markeras och loggas för sig. Omgångens resultat räknas
+         i kort (kortRatt av kortAlla); prickraden visar uppgiften grön när alla kort i den är rätt. Utan fältet som förut. */
+      var kortRatt = 0, kortAlla = 0;
+      function nyOmgang(){ omgang = []; for(var i = 0; i < OMG; i++) omgang.push(opts.gen(level)); idx = 0; results = []; kortRatt = 0; kortAlla = 0; }
       function render(){
-        if(idx >= omgang.length){ var right = results.filter(Boolean).length; var adj = adjustLevel(level, right, OMG); level = adj.level; klart(app, right, OMG, level, opts.back, nyOmgang, render, adj); return; }   // DELAD nivåmodell (metod-karna) — förr egen klättra-logik utan adjustLevel
+        if(idx >= omgang.length){
+          if(opts.santFalskt){ var adjS = adjustLevel(level, kortRatt, kortAlla); level = adjS.level; klart(app, kortRatt, kortAlla, level, opts.back, nyOmgang, render, adjS); return; }
+          var right = results.filter(Boolean).length; var adj = adjustLevel(level, right, OMG); level = adj.level; klart(app, right, OMG, level, opts.back, nyOmgang, render, adj); return; }   // DELAD nivåmodell (metod-karna) — förr egen klättra-logik utan adjustLevel
         var task = omgang[idx]; window.__aktuellNiva = level;   // nivåbrygga (FAS 2)
-        var kortHtml = task.kort.map(function(k, ki){ return '<button class="jmf-kort' + (k.txt ? ' jmf-txtkort' : '') + '" data-i="' + ki + '">' + k.html + '</button>'; }).join('');
+        var kortHtml = opts.santFalskt
+          ? task.kort.map(function(k, ki){ return '<div class="jmf-sf" data-i="' + ki + '"><span class="jmf-kort">' + k.html + '</span>'
+              + '<span class="jmf-sfknappar"><button type="button" class="jmf-sfval" data-v="1">' + SF_TEXT.sant + '</button>'
+              + '<button type="button" class="jmf-sfval" data-v="0">' + SF_TEXT.falskt + '</button></span></div>'; }).join('')
+          : task.kort.map(function(k, ki){ return '<button class="jmf-kort' + (k.txt ? ' jmf-txtkort' : '') + '" data-i="' + ki + '">' + k.html + '</button>'; }).join('');
         app.innerHTML = '<div class="view"><div class="exercise-card">'
           + '<div class="ex-header"><h2 class="ex-title">' + opts.titel + '</h2><div class="ex-sub">' + opts.sub + '</div><span class="ex-level">Nivå ' + level + '</span></div>'
           + '<div class="scorebar">' + scorebar(idx, results, OMG) + '</div>'
@@ -236,6 +252,7 @@
           + '<div class="ex-feedback" id="fb"></div>'
           + '<div class="ex-actions"><button class="btn primary" id="check">Kontrollera</button>'
           + '<button class="btn subtle" id="back">Tillbaka</button></div></div></div>';
+        if(opts.santFalskt){ sfKoppla(task); return; }
         var kort = Array.prototype.slice.call(app.querySelectorAll('.jmf-kort'));
         kort.forEach(function(el){ el.onclick = function(){ if(el.className.indexOf('ratt') > -1 || el.className.indexOf('fel') > -1 || el.className.indexOf('miss') > -1) return; if(opts.enkelval) kort.forEach(function(o){ if(o !== el) o.classList.remove('sel'); }); el.classList.toggle('sel'); }; });
         document.getElementById('back').onclick = opts.back;
@@ -250,8 +267,34 @@
           var b = document.createElement('button'); b.className = 'btn primary'; b.textContent = (idx + 1 >= OMG ? 'Se resultat' : 'Nästa'); b.onclick = function(){ idx++; render(); }; document.getElementById('check').replaceWith(b);
         };
       }
+      function sfKoppla(task){
+        var sf = Array.prototype.slice.call(app.querySelectorAll('.jmf-sf'));
+        sf.forEach(function(el){
+          var kn = Array.prototype.slice.call(el.querySelectorAll('.jmf-sfval'));
+          kn.forEach(function(b){ b.onclick = function(){ if(el.dataset.klar) return; kn.forEach(function(o){ o.classList.toggle('sel', o === b); }); }; });
+        });
+        document.getElementById('back').onclick = opts.back;
+        document.getElementById('check').onclick = function(){
+          var fb = document.getElementById('fb');
+          var val = sf.map(function(el){ var s = el.querySelector('.jmf-sfval.sel'); return s ? s.dataset.v === '1' : null; });
+          // Alla kort ska ha ett val innan uppgiften rättas (en tom knapprad rättas inte, som på bladet).
+          if(val.some(function(v){ return v === null; })){ fb.className = 'ex-feedback show'; fb.textContent = SF_TEXT.valj; return; }
+          fb.className = 'ex-feedback show'; var ok = true;
+          sf.forEach(function(el, ki){
+            var ratt = val[ki] === task.kort[ki].ratt, kortEl = el.querySelector('.jmf-kort');
+            el.dataset.klar = '1'; kortEl.classList.add(ratt ? 'ratt' : 'fel');
+            kortAlla++; if(ratt) kortRatt++; else ok = false;
+            if(window.k2Logga) window.k2Logga(ratt);   // EN ENHET PER KORT: en evidens per kort
+          });
+          if(ok){ fb.classList.add('correct'); fb.textContent = 'Rätt!'; } else { fb.classList.add('wrong'); fb.innerHTML = task.facitText; }
+          results.push(ok);
+          var b = document.createElement('button'); b.className = 'btn primary'; b.textContent = (idx + 1 >= OMG ? 'Se resultat' : 'Nästa'); b.onclick = function(){ idx++; render(); }; document.getElementById('check').replaceWith(b);
+        };
+      }
       nyOmgang(); render(); window.scrollTo({ top: 0, behavior: 'smooth' });
     };
+    // Elevtexten i sant-eller-falskt-läget (ordagrant som bladen i Mot 1/2 och 1).
+    var SF_TEXT = { sant: { alt: 'Sant' }.alt, falskt: { alt: 'Falskt' }.alt, valj: { hint: 'Välj sant eller falskt för varje bråk.' }.hint };
 
     // ── Ordna-loop (klicka i ordning, minst först) ──
     window.korOvningOrdna = function korOvningOrdna(opts){
@@ -291,9 +334,11 @@
 
     // ── ENGINES ──
     window.markeraRiktmarkEngine = function(){
-      window.korOvningKlick({ titel: 'Jämföra mot en halv och en hel', sub: 'Markera alla bråk som uppfyller villkoret.', back: window.renderOversikt,
+      /* SANT ELLER FALSKT PER KORT (Joachim 2026-12-24): samma villkor och kort som förut (genMarkeraAlla), men varje kort
+         besvaras med Sant eller Falskt och är en egen enhet, som bladen. Förr: markera alla, rättat allt eller inget. */
+      window.korOvningKlick({ titel: 'Jämföra mot en halv och en hel', sub: { sub: 'Välj sant eller falskt för varje bråk.' }.sub, back: window.renderOversikt, santFalskt: true,
         gen: function(level){ var u = genMarkeraAlla(level); var facit = u.brak.filter(function(f, i){ return u.ratt[i]; }).map(function(f){ return frac(f[0], f[1]); });
-          return { fragaHtml: 'Markera alla bråk som är <strong>' + u.villkorText + '</strong>.', kort: u.brak.map(function(f, i){ return { html: frac(f[0], f[1]), ratt: u.ratt[i] }; }), facitText: 'Rätt: ' + (facit.length ? facit.join(' &nbsp; ') : '(inga)') }; } });
+          return { fragaHtml: { fraga: 'Vilka av bråken är ' }.fraga + '<strong>' + u.villkorText + '</strong>?', kort: u.brak.map(function(f, i){ return { html: frac(f[0], f[1]), ratt: u.ratt[i] }; }), facitText: 'Rätt: ' + (facit.length ? facit.join(' &nbsp; ') : '(inga)') }; } });
     };
     window.klickaStorstEngine = function(){
       window.korOvningKlick({ titel: 'Vilket bråk är störst?', sub: 'Klicka på det största bråket.', back: window.renderOversikt, enkelval: true,

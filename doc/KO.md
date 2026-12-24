@@ -646,6 +646,55 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   **Godkänt 2026-12-13 (Joachim i nattens order: "jag godkänner allt"):** `elevtext-grind.js --uppdatera`, granskningslistan
   omskriven.
 
+## Svar efter 77b8077 (Joachim 2026-12-24)
+
+- [x] **1. Bråk d3 "____/100 = ____": raden rätt bara när båda rutorna är rätt.** Nytt radfält `rad.helKedja` i
+  bladkärnan (`blad-karna-b.js`, bara tillägg): rutorna rättas i ordning, och efter radens första tomma eller felaktiga
+  ruta är resten tyst (ingen markering, inget facit, ingen loggning), som trappan. Raden loggar en gång (`rad.loggRad`),
+  och bara när alla rutor är ifyllda. Satt på Likformiga bråk Blad 2A och 2B uppg 2 (`hel()` i `blad-k2-d3-moment.js`).
+  Röktest (`ratt1`, en sida per fall): 0,6 med tom täljare → båda rutorna omärkta, ingen loggning; 60 och 0,6 → båda
+  gröna, en loggning rätt; 6 och 0,6 → täljaren röd, decimalrutan tyst, en loggning fel; 60 och tom decimalruta →
+  täljaren grön, ingen loggning; 2B: 35 och 0,35 gröna, en loggning rätt.
+- [x] **2. Bråk d5 Blad 3: "Nytt blad med andra tal" på egen rad.** Arbetsytan (`js/motor/arbetsyta/arbetsyta.js`,
+  `arbetsyta.css`) flyttar knappen ur den fasta knappraden till en egen rad direkt under bladet; utan knappen som förut
+  (ingen annan sida i k1-formatet har den). Röktest: Subtraktion 3A och Addition 3B 936 px breda som Blad 1A, flikarna A
+  och B på samma rad, knappen på egen rad före och efter "Nytt blad". Skärmbilder i Hämtade filer
+  (`brak-d5-sub-blad3A-egenrad.png`, `brak-d5-sub-blad3A-nyttblad-rad.png`).
+- [x] **3. Drillen markeraRiktmarkEngine: sant eller falskt per kort.** `ovamer-k2-jmf.js`: klickslingan har läget
+  `santFalskt` (knapparna Sant och Falskt under varje kort, ett val per kort; varje kort rättas, markeras och loggas för
+  sig; resultatet räknas i kort). Samma villkor och kort (`genMarkeraAlla`). Frågan "Vilka av bråken är …? Välj sant
+  eller falskt för varje bråk." som bladen; Kontrollera utan val på alla kort rättar inget. Röktest: sex uppgifter, fem
+  kort var, fem loggningar per uppgift på `brak-jmf-riktmark:begrepp`, "Du klarade 11 av 30". Skärmbild i Hämtade filer
+  (`brak-d4-riktmark-drill-sf.png`).
+- [x] **4. Utbudet i sjuan.** `brak-jmf-narmevarde`, `brak-mult-forkorta`, `brak-lana`, `brak-div-inv` och
+  `brak-div-reciprok` har `visning.utbudslista: null` i `k2-taxonomi.js` (alla fem stod där: k2d4, k2d6, k2d5, k2d7, k2d7);
+  sjuans delkapitel, provbyggare och färdiga test listar dem inte. Löven, årskursrelevansen och drillarna orörda.
+  `koppling-grind.js`: OSYNLIG-benet hoppar över k2-löv utan åk 7 (som för k1), `brak-div-inv` (fördjupning i åk 7)
+  undantagen med skäl; grinden har kvar sitt enda brott från förut (`alg-forenkla-parentes:problem`). Röktest: d7:s
+  gamla sida listar tre färdigheter, utan reciprok och invertera.
+- [x] ~~**Terminsprovet i sjuan** (uppmätt 2026-12-24, ingen ändring): `js/data/repprov/ak7-tp-brak-2.js` (uppg 7, Låna en
+  hel, `brak-lana:rakna`) och `ak7-tp-brak-3.js` (uppg 6 reciprok, uppg 10 förkorta innan multiplikation, momenten med
+  `brak-div-inv:rakna`) har kvar uppgifter på löven som inte längre står i sjuans utbud. Ska de stå kvar?~~
+  **Svar (Joachim 2026-12-24):** uppgifterna står kvar som de är (Joachims val till provet). Grindarna räknar dem inte
+  som dolda drillar: repprov-grind prövar inte utbudet (grön efter ändringen, 85 prov) och koppling-grind har regeln
+  ovan.
+- [x] **Grindar** (verktyg/grindlogg/k2g-*-77b8077.txt, en i taget med minnesregeln, samordnat med kemisessionen):
+  gröna versionsmärkningen, elevtext (0 nya), spec-fuzz-k2, -nian, -akr9, -k2-blad (`--sabba neg` och `--sabba dubb`
+  röda mot d5:s RK-pooler), spec-fuzz-k2-moment, mellanled-fuzz, testgen-fuzz, momentsida (31 sidor, 0 brott), uppgift
+  (593 sidor, 5981 uppgifter), niva-las-upp d3–d5, mellanled-grind och navram-beteende; mellanled-grind
+  `--sabba-genvag` röd som den ska; koppling-grind (samma 1 brott) och sidlist-grind (samma 14 brott) röda sedan tidigare.
+- [ ] **Länken efter provet finns inte i dag** (uppmätt 2026-12-24, svar efter 77b8077):
+  resultatsidan i `repprov-bok.js` har "Du behöver träna mer på: <moment>" som text och knappen "Träna på detta i
+  dagens uppgift →" som platshållare (`aria-disabled`, "kopplingen till dagens uppgift byggs senare", 2026-12-05).
+  Ingen länk leder i dag till ett moment i k1-formatet. Provets moment samlar dessutom flera löv ("Bråk med bråk":
+  brak-mult-rakna, brak-div-reciprok, brak-div-bb, brak-div-inv). Ordern (de fyra löven till sin drill med `?ar=7` och
+  `?retur=`, övriga till sitt moment) kräver att länken byggs: ska den byggas nu, och vart leder ett moment med flera
+  löv?
+- [ ] **sidlist-grind (beställd 2026-12-24, efter d7, egen commit):** för in k1-formatets sidor (k4, åk 8 k3, k2 d1–d7) i
+  `verktyg/sidor.js` och ta bort de handskrivna sökvägarna, så att grindarna mäter dem. Grön sidlist-grind.
+- [x] **Arbetskopiorna** `Matematikbok-d4`, `-d5`, `-d6` och de lokala grenarna `d3-bas`, `d4-arbete`, `d5-arbete`,
+  `d6-arbete` borttagna (Joachim 2026-12-24).
+
 ## Bråk d6 i k1-formatet (order Joachim 2026-12-23)
 
 - [x] **Byggt:** `ak7/k2/d6-multiplikation-brak` med ett moment, Multiplikation med bråk (`mb-mult`, `brak-mult-rakna:rakna`,
@@ -683,23 +732,30 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   5981 uppgifter), niva-las-upp d1–d6, mellanled-grind, navram-beteende och de andra fuzzarna; mellanled-grind
   --sabba-genvag röd som den ska; röda sedan tidigare ekv-rattare-fuzz (samma 1 brott) och sidlist-grind (samma 14 brott,
   d6:s uppgiftssida står nu också i listorna utanför mätningen).
-- [ ] **Andel av ett antal** har svaret i bråksvarsradens heltalsruta (60), rättat på heltalet; mellanledet (t · N)/n och
-  produkten står före. Rätt så, eller den vanliga talrutan utan led?
-- [ ] **Talbanken:** Bråk · bråk och "av" (mulBrak) ligger sedan d6 under `brak-mult-rakna:rakna` (förut
+- [x] ~~**Andel av ett antal** har svaret i bråksvarsradens heltalsruta (60), rättat på heltalet; mellanledet (t · N)/n och
+  produkten står före. Rätt så, eller den vanliga talrutan utan led?~~
+  **Svar (Joachim 2026-12-24):** ja, mellanledet före heltalsrutan, som filen.
+- [x] ~~**Talbanken:** Bråk · bråk och "av" (mulBrak) ligger sedan d6 under `brak-mult-rakna:rakna` (förut
   `brak-mult-forkorta:rakna`); de korsvisa raderna (mulKors) står kvar under forkorta. Drillens varianttal i ak7-k2-ram
-  (multVariant) får därmed fler tal i sjuan (22 → 36 poster, forkorta 20 → 6). Rätt så?
-- [ ] **Gamla adresser:** `?visa=uppgift:1` (Heltal · bråk), `:2` (Bråk · bråk) och `:4` (Blandad form) → Blad 1A, med
+  (multVariant) får därmed fler tal i sjuan (22 → 36 poster, forkorta 20 → 6). Rätt så?~~
+  **Svar (Joachim 2026-12-24):** ja, 36 varianter i drillen.
+- [x] ~~**Gamla adresser:** `?visa=uppgift:1` (Heltal · bråk), `:2` (Bråk · bråk) och `:4` (Blandad form) → Blad 1A, med
   nivå 2 (`brak6_niva_<flik>`) Blad 3A; `:3` (Stora tal) → momentsidan; `:5` (Problemlösning, tom) → sidan som förut.
   Spärren: var och en av `brak6_naddNiva2_heltal`, `_brakbrak`, `_blandad` och `_storatal` öppnar Blad 3 (generöst, Stora
-  tal medräknad). Rätt?
+  tal medräknad). Rätt?~~
+  **Svar (Joachim 2026-12-24):** ja, gamla adresser och spärrnycklar som byggt.
 - [ ] **Evidensen:** ingen flyttad. Dagens d6-blad loggade inte (blad-k2-d6.js hade ingen loggning); rättningen gäller
   bladen och talbanken.
-- [ ] **Avvikelse 4 och 5 i filen:** 7/9 av 8118 (= 6314) står kvar ordagrant; x-uppgifterna står i Blad 3.
-- [ ] **Förkortningslövet i sjuans utbud:** `brak-mult-forkorta:rakna` har kvar `utbudslista 'k2d6'` i k2-taxonomi.js
-  (orört enligt ordern). Ska sjuans utbud släppa det?
-- [ ] **spec-fuzz-k2-blad:** d5 tog bort `blad-k2-d2.js` men listorna i "inga negativa svar" och "inga dubbletter" läste
+- [x] ~~**Avvikelse 4 och 5 i filen:** 7/9 av 8118 (= 6314) står kvar ordagrant; x-uppgifterna står i Blad 3.~~
+  **Svar (Joachim 2026-12-24):** ja.
+- [x] ~~**Förkortningslövet i sjuans utbud:** `brak-mult-forkorta:rakna` har kvar `utbudslista 'k2d6'` i k2-taxonomi.js
+  (orört enligt ordern). Ska sjuans utbud släppa det?~~
+  **Rättat 2026-12-24 (svar efter 77b8077):** borta ur sjuans utbud (punkt 4, se överst).
+- [x] ~~**spec-fuzz-k2-blad:** d5 tog bort `blad-k2-d2.js` men listorna i "inga negativa svar" och "inga dubbletter" läste
   den ännu (nodelen kraschade). d2 struken ur listorna; `--sabba neg` och `--sabba dubb` pekar på d2:s pooler och fäller
-  inte längre. Ska de pekas om till `BLAD_K2_AS.RK`?
+  inte längre. Ska de pekas om till `BLAD_K2_AS.RK`?~~
+  **Rättat 2026-12-24 (svar efter 77b8077):** `--sabba neg` och `--sabba dubb` pekar på d5:s RK-pooler
+  (`BLAD_K2_AS.RK`) och fäller (1 brott var); utan sabotage grönt (80 uppgifter, 6 pooler).
 
 ## Bråk d5 i k1-formatet (order Joachim 2026-12-23)
 
@@ -717,23 +773,30 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   `?moment=rakna-former`, `rakna-former.html`), spärren och de två drillarna rätt. Grindarna: `k2e-*-e3feba2.txt`.
   spec-fuzz-k2-blad läste ännu `blad-k2-d2.js` i två listor och kraschade; d2 struken ur listorna (`--sabba neg` och `dubb`
   pekar på d2 och fäller inte längre: ska de pekas om till `BLAD_K2_AS.RK`?).
-- [ ] **Blad 3 med "Nytt blad med andra tal"** (skärmbilden Subtraktion Blad 3A, 1366×768): knappraden har fyra knappar,
+- [x] ~~**Blad 3 med "Nytt blad med andra tal"** (skärmbilden Subtraktion Blad 3A, 1366×768): knappraden har fyra knappar,
   bladet blir smalare (cirka 690 px mot 935 px) och flikarna Blad A och Blad B står under varandra. Rätt så, eller ska
-  knappen ligga på en egen rad?
-- [ ] **Blandad form utan uppställning:** filen skriver "Mellanledet krävs (femledad uppställning, som i dag)" vid
+  knappen ligga på en egen rad?~~
+  **Rättat 2026-12-24 (svar efter 77b8077):** knappen på egen rad under bladet (punkt 2, se överst).
+- [x] ~~**Blandad form utan uppställning:** filen skriver "Mellanledet krävs (femledad uppställning, som i dag)" vid
   "Räkna med blandad form" (Addition och Subtraktion Blad 3 nr 3, testens c). Dagens blad hade ingen uppställning där, och
   den femledade passar bara bråk. Bygget: svaret i blandad form, utan led. Rätt så, eller en egen uppställning (heltalen för
-  sig, bråken för sig)?
-- [ ] **Luckan i ☐ − bråk** har alla tre rutorna (heltal, täljare, nämnare) oavsett svaret, så att formen inte avslöjar
-  svaret. Ett heltal står i heltalsrutan (2), ett äkta bråk med heltalsrutan tom eller 0. Rätt så?
-- [ ] **Gamla adresser:** Förläng båda nämnarna nivå 1 står lika (4 och 4) i Addition och Subtraktion Blad 1; bygget väljer
+  sig, bråken för sig)?~~
+  **Svar (Joachim 2026-12-24):** ja, ingen ny komponent.
+- [x] ~~**Luckan i ☐ − bråk** har alla tre rutorna (heltal, täljare, nämnare) oavsett svaret, så att formen inte avslöjar
+  svaret. Ett heltal står i heltalsrutan (2), ett äkta bråk med heltalsrutan tom eller 0. Rätt så?~~
+  **Svar (Joachim 2026-12-24):** ja, tre rutor.
+- [x] ~~**Gamla adresser:** Förläng båda nämnarna nivå 1 står lika (4 och 4) i Addition och Subtraktion Blad 1; bygget väljer
   Addition Blad 1A. `rakna-former.html` är ingen bladsida längre utan en vidarekoppling (huvudsessionen 2026-12-24,
   ordern: "de gamla adresserna leder hit"): den leder via d2:s `?moment=rakna-former` till d5, med `?ar=` och `?retur=`,
-  som d2:s `?visa=uppgift:3`. Rätt?
-- [ ] **Nytt blad** ritar bara Räkna med former om (resten av Blad 3 står kvar). Raderna får olika grupper ur poolen, så
-  bladets rubriker kan skifta (Addition Blad 3A: tre av fem grupper). Rätt så?
-- [ ] **Talbanken i blad-k2-d5.js** lägger dagens blandad form (också additioner) under `brak-lana:rakna`; ingen läser den
-  nyckeln. Generatorerna står kvar för talbanken och spec-fuzz-k2-blad. Ska talbanken byggas av den nya filen i stället?
+  som d2:s `?visa=uppgift:3`. Rätt?~~
+  **Svar (Joachim 2026-12-24):** Förläng båda nämnarna (lika många): till Addition, som byggt. (Vidarekopplingen
+  `rakna-former.html` fick inget eget svar; den står som byggd.)
+- [x] ~~**Nytt blad** ritar bara Räkna med former om (resten av Blad 3 står kvar). Raderna får olika grupper ur poolen, så
+  bladets rubriker kan skifta (Addition Blad 3A: tre av fem grupper). Rätt så?~~
+  **Svar (Joachim 2026-12-24):** ja, nytt blad bara för Räkna med former.
+- [x] ~~**Talbanken i blad-k2-d5.js** lägger dagens blandad form (också additioner) under `brak-lana:rakna`; ingen läser den
+  nyckeln. Generatorerna står kvar för talbanken och spec-fuzz-k2-blad. Ska talbanken byggas av den nya filen i stället?~~
+  **Svar (Joachim 2026-12-24):** låt ligga.
 - [ ] **Evidensen:** ingen flyttad. Dagens d5-blad loggade inte; ingen källa i åk 7 loggar additioner på `brak-lana:rakna`;
   d2:s Räkna med former loggade heltal minus bråk på `brak-sub:rakna`, och loggen visar inte uppgiften.
 - [ ] **⌫ i ett byggt bråk** i Räkna med former och "+ led" (åttans bindning, som på d2:s gamla blad) prövas i röktestet.
@@ -763,26 +826,33 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   (samma 14 brott som före d4) och mellanled-grind `--sabba-genvag` (röd som den ska). niva-las-upp fällde först Konstruera
   bråk Blad 3A: verktyget låste upp `naddNiva2`…`naddNiva<antal blad>` och nådde aldrig 3 när Blad 2 saknas; rättat i
   `verktyg/niva-las-upp.js` (högsta bladnumret), sedan grön (14 blad, 5 test).
-- [ ] **markeraRiktmarkEngine är ett flerval med flera rätta** (frågan i ordern, ingen ändring): ja.
+- [x] ~~**markeraRiktmarkEngine är ett flerval med flera rätta** (frågan i ordern, ingen ändring): ja.
   `js/motor/ovamer/ovamer-k2-jmf.js` rad 49 `var k = ri(1, 3)` väljer 1–3 bråk som uppfyller villkoret, rad 55 fyller på
   till fem kort med bråk som inte gör det; rad 240 låter varje kort växla `sel` utan `enkelval` (klickaStorstEngine och
   summaMot1Engine skickar `enkelval: true`, rad 299 och 308); rad 246 rättar allt eller inget (valt och rätt → ratt, valt och
   fel → fel, rätt men ovalt → miss), rad 249 loggar en gång per uppgift; rad 293–296 "Markera alla bråk som är …".
   Innehållsfilen säger "Inget flerval med flera rätta: 'Vilka av bråken …' är sant eller falskt per bråk" (rad 25), och
   bladen följer den, men metodträningen gör det inte. Ska drillen bli sant eller falskt per bråk (en enhet per bråk), eller
-  får den stå som den är?
-- [ ] **Knappraden** är valrutan med ett val (som i d1): frågan på bokstavens rad, knapparna under. Lästalens knappar
-  ("Svar: Leo / Moa", "Svar: mer / mindre") står utan etiketten "Svar:". Rätt så?
-- [ ] **"☐/9" i rubriken** (Mot 1/2 och 1 Blad 3A och 3B) står som text, inte staplad, eftersom ☐ inte är ett tal. Rätt så?
-- [ ] **Momentens namn** som "Mot 1/2 och 1" står med snedstreck i listan och rubriken (som filen), inte med staplat bråk.
-  Rätt så?
-- [ ] **Gamla adresser:** `?visa=uppgift:1` (och `:1:<uppg>`) → Mot 1/2 och 1 Blad 1A (uppg 2, 3, 4 och 7 där), oavsett
-  uppgiftsnumret. Ska `:<uppg>` i stället leda till sin uppgifts moment (t.ex. `:13` till Konstruera bråk)?
-- [ ] **Spärren:** inga gamla nycklar (dagens sida hade en nivå utan spärr). Konstruera bråk: Blad 3 öppnas av 80 % på
-  Blad 1. Rätt?
+  får den stå som den är?~~
+  **Rättat 2026-12-24 (svar efter 77b8077):** drillen är sant eller falskt per kort (punkt 3, se överst).
+- [x] ~~**Knappraden** är valrutan med ett val (som i d1): frågan på bokstavens rad, knapparna under. Lästalens knappar
+  ("Svar: Leo / Moa", "Svar: mer / mindre") står utan etiketten "Svar:". Rätt så?~~
+  **Svar (Joachim 2026-12-24):** ja, utan "Svar:".
+- [x] ~~**"☐/9" i rubriken** (Mot 1/2 och 1 Blad 3A och 3B) står som text, inte staplad, eftersom ☐ inte är ett tal. Rätt så?~~
+  **Svar (Joachim 2026-12-24):** ja, som text.
+- [x] ~~**Momentens namn** som "Mot 1/2 och 1" står med snedstreck i listan och rubriken (som filen), inte med staplat bråk.
+  Rätt så?~~
+  **Svar (Joachim 2026-12-24):** ja, "Mot 1/2 och 1" i listan.
+- [x] ~~**Gamla adresser:** `?visa=uppgift:1` (och `:1:<uppg>`) → Mot 1/2 och 1 Blad 1A (uppg 2, 3, 4 och 7 där), oavsett
+  uppgiftsnumret. Ska `:<uppg>` i stället leda till sin uppgifts moment (t.ex. `:13` till Konstruera bråk)?~~
+  **Svar (Joachim 2026-12-24):** `uppgift:1:<n>`: nej, adressen leder till bladet (som byggt).
+- [x] ~~**Spärren:** inga gamla nycklar (dagens sida hade en nivå utan spärr). Konstruera bråk: Blad 3 öppnas av 80 % på
+  Blad 1. Rätt?~~
+  **Svar (Joachim 2026-12-24):** ja, Blad 3 i Konstruera bråk öppnas av Blad 1.
 - [ ] **Evidensen:** ingen flyttad. Dagens blad loggade på samma löv i store `k2` som momenten.
-- [ ] **Ordna med närmevärde:** `brak-jmf-narmevarde` har kvar `visning.utbudslista: 'k2d4'` i `k2-taxonomi.js` (orört
-  enligt ordern; momentsidan läser inte utbudslistan). Ska raden tas bort ur k2d4-listan?
+- [x] ~~**Ordna med närmevärde:** `brak-jmf-narmevarde` har kvar `visning.utbudslista: 'k2d4'` i `k2-taxonomi.js` (orört
+  enligt ordern; momentsidan läser inte utbudslistan). Ska raden tas bort ur k2d4-listan?~~
+  **Rättat 2026-12-24 (svar efter 77b8077):** borta ur sjuans utbud (punkt 4, se överst).
 
 ## Bråk d3 i k1-formatet (order Joachim 2026-12-23)
 
@@ -808,28 +878,36 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   mellanled-grind `--sabba-genvag` röd som den ska (GENVÄGEN ÖPPEN på d3 Förlänga bråk Blad 1A). momentsida-grind fällde
   först Minsta gemensamma nämnare ("inga klickbara löv": drillen grå "ej åk 7" i trädet); rättat i `index.html` (trädets
   årskurs = elevens år om lövet gäller där, annars lövets första år med mål; förut 'ak7' fast), sedan grön.
-- [ ] **sidlist-grind röd sedan tidigare (14 brott, uppmätt 2026-12-24):** sidlistan i `verktyg/sidor.js` har inte följt
+- [x] ~~**sidlist-grind röd sedan tidigare (14 brott, uppmätt 2026-12-24):** sidlistan i `verktyg/sidor.js` har inte följt
   med k1-formatets sidor (k4 Grunder, Andelen, Delen, Det hela m.fl., åk 8 k3, k2 d1–d3): 16–32 bladsidor utanför
   mätningen i kontroll-svep, yt-kontrakt, keypad-grind m.fl., 9 motorfiler utan räknad sida, handskrivna sökvägar i
   hjalptext-grind, matpunkt och momentsida-grind. Inte orsakat av d3 (d3:s uppgift.html är en till i samma listor). Ingen
-  ändring utan order.
-- [ ] **"Förläng med talet som står"** (Förlänga bråk Blad 3): filen visar inte talet i uppgiften (bara i facit). Bygget
-  skriver det före bråket: "a) Förläng med 8: 5/7 = ▢ = ▢". Rätt så?
-- [ ] **Flera bråk i en deluppgift** (Minsta gemensamma nämnare Blad 1 nr 2, Blad 3, Test 1): en mellanledsrad per bråk,
+  ändring utan order.~~
+  **Beställt (Joachim 2026-12-24):** efter d7, egen commit (se "Svar efter 77b8077" överst).
+- [x] ~~**"Förläng med talet som står"** (Förlänga bråk Blad 3): filen visar inte talet i uppgiften (bara i facit). Bygget
+  skriver det före bråket: "a) Förläng med 8: 5/7 = ▢ = ▢". Rätt så?~~
+  **Svar (Joachim 2026-12-24):** ja, "Förläng med 8: 5/7 = ▢ = ▢".
+- [x] ~~**Flera bråk i en deluppgift** (Minsta gemensamma nämnare Blad 1 nr 2, Blad 3, Test 1): en mellanledsrad per bråk,
   "1/3 = ▢ = ▢ och" och under den "1/4 = ▢ = ▢" (indragen, ingen egen bokstav), inte på en rad. Varje rad rättas och loggas
-  för sig. Rätt så?
-- [ ] **Parningen** står i filens ordning (bokstäverna A–D är redan blandade mot bråken), inte omblandad vid varje besök som
-  dagens blad. Rätt så?
-- [ ] **Gamla adresser:** `?visa=uppgift:1` (Förlänga) → Förlänga bråk Blad 1A (nivå 1: 8 av 15, 3 till Likformiga bråk, 4
+  för sig. Rätt så?~~
+  **Svar (Joachim 2026-12-24):** ja, en mellanledsrad per bråk, indragen.
+- [x] ~~**Parningen** står i filens ordning (bokstäverna A–D är redan blandade mot bråken), inte omblandad vid varje besök som
+  dagens blad. Rätt så?~~
+  **Rättat 2026-12-24 (svar efter 77b8077):** bokstävernas ordning blandas vid varje besök, som dagens blad (`blanda`
+  i `para()`, `blad-k2-d3-moment.js`). Röktest: tre besök, tre olika ordningar, rätta bokstäver gröna.
+- [x] ~~**Gamla adresser:** `?visa=uppgift:1` (Förlänga) → Förlänga bråk Blad 1A (nivå 1: 8 av 15, 3 till Likformiga bråk, 4
   tecken till d4); med nivå 2 (`brak3_niva_forlanga`) → Likformiga bråk Blad 1A (3 där, 3 i Blad 3A, 2 i Minsta gemensamma
   nämnare Blad 1A; lika många i Blad 1 och 3, Blad 1 är öppet). `?visa=uppgift:2` (Förkorta) → Förkorta bråk Blad 1A, med
-  nivå 2 Blad 3A (alla 7 där). Rätt?
-- [ ] **Spärren:** `brak3_naddNiva2_forlanga` öppnar Blad 3 i Förlänga bråk, Likformiga bråk och Minsta gemensamma nämnare;
-  `brak3_naddNiva2_forkorta` Blad 3 i Förkorta bråk (bara tillägg). Rätt?
+  nivå 2 Blad 3A (alla 7 där). Rätt?~~
+  **Svar (Joachim 2026-12-24):** ja.
+- [x] ~~**Spärren:** `brak3_naddNiva2_forlanga` öppnar Blad 3 i Förlänga bråk, Likformiga bråk och Minsta gemensamma nämnare;
+  `brak3_naddNiva2_forkorta` Blad 3 i Förkorta bråk (bara tillägg). Rätt?~~
+  **Svar (Joachim 2026-12-24):** ja.
 - [ ] **Evidensen:** ingen flyttad. Dagens d3-blad loggade inte (`blad-k2-d3.js` har ingen loggning); drillarna loggar som
   förut.
-- [ ] **Märket för Minsta gemensamma nämnare** är FF från åk 7 (märkesregeln: årskursen över elevens ger FF) och 8 från
-  `?ar=8`. Filen säger "åk 8". Rätt så?
+- [x] ~~**Märket för Minsta gemensamma nämnare** är FF från åk 7 (märkesregeln: årskursen över elevens ger FF) och 8 från
+  `?ar=8`. Filen säger "åk 8". Rätt så?~~
+  **Svar (Joachim 2026-12-24):** ja, FF i åk 7 och 8 med `?ar=8`; märkesregeln gäller.
 
 ## Bråk d1 och d2 i k1-formatet (order Joachim 2026-12-23)
 

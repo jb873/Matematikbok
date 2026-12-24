@@ -1,0 +1,87 @@
+SPEC-FUZZ-AKR9 — nians Åk9-spårets dk2-variantmotor
+Uppgifter: 55 · sampel totalt: 51000 (mål ≥30 000)
+
+══ Förkastningstal per uppgift ══
+  ova1#0 G1a         pass  974  kast   26  (2.6%)  distinkta 870
+  ova1#1 G2a         pass  140  kast  860  (86.0%)  distinkta 121
+  ova1#2 G2b         pass  152  kast  848  (84.8%)  distinkta 125
+  ova1#3 G2c         pass  123  kast  877  (87.7%)  distinkta 106
+  ova1#4 G2d         pass  154  kast  846  (84.6%)  distinkta 117
+  ova1#5 G2e         pass  135  kast  865  (86.5%)  distinkta 114
+  ova1#6 G3a         pass   59  kast  941  (94.1%)  distinkta 59
+  ova1#7 G3b         pass   28  kast  972  (97.2%)  distinkta 28
+  ova1#8 G3c         pass   35  kast  965  (96.5%)  distinkta 35
+  ova1#9 G3d         pass   43  kast  957  (95.7%)  distinkta 43
+  ova1#10 G4a        pass  151  kast  849  (84.9%)  distinkta 151
+  ova1#11 G4b        pass  156  kast  844  (84.4%)  distinkta 153
+  ova1#12 G4c        pass  159  kast  841  (84.1%)  distinkta 154
+  ova1#13 G4d        pass  154  kast  846  (84.6%)  distinkta 151
+  ova1#14 G5a        pass  584  kast  416  (41.6%)  distinkta 227
+  ova1#15 G5b        pass  725  kast  275  (27.5%)  distinkta 586
+  ova1#16 G5c        pass  574  kast  426  (42.6%)  distinkta 219
+  ova1#17 G5d        pass  606  kast  394  (39.4%)  distinkta 236
+  ova1#18 G6a        pass  188  kast  812  (81.2%)  distinkta 188
+  ova1#19 G6b        pass   55  kast  945  (94.5%)  distinkta 55
+  ova1#20 G6c        pass   53  kast  947  (94.7%)  distinkta 53
+  ova1#21 G6d        pass   44  kast  956  (95.6%)  distinkta 44
+  ova2#0 G1a         pass  613  kast  387  (38.7%)  distinkta 239
+  ova2#1 G1b         pass  631  kast  369  (36.9%)  distinkta 247
+  ova2#2 G1c         pass  620  kast  380  (38.0%)  distinkta 240
+  ova2#3 G2a         pass  557  kast  443  (44.3%)  distinkta 283
+  ova2#4 G2b         pass  594  kast  406  (40.6%)  distinkta 291
+  ova2#5 G2c         pass  842  kast  158  (15.8%)  distinkta 624
+  ova2#6 G2d         pass  821  kast  179  (17.9%)  distinkta 615
+  ova2#7 G3a         pass  795  kast  205  (20.5%)  distinkta 184
+  ova2#8 G3b         pass  779  kast  221  (22.1%)  distinkta 179
+  ova2#9 G3c         pass  796  kast  204  (20.4%)  distinkta 181
+  ova2#10 G3d        pass  798  kast  202  (20.2%)  distinkta 181
+  ova2#11 G4a        pass 1000  kast    0  (0.0%)  distinkta 286
+  ova2#12 G4b        pass 1000  kast    0  (0.0%)  distinkta 295
+  ova2#13 G4c        pass 1000  kast    0  (0.0%)  distinkta 948
+  ova2#14 G4d        pass 1000  kast    0  (0.0%)  distinkta 953
+  ova2#15 G4e        pass  990  kast   10  (1.0%)  distinkta 717
+  ova2#16 G4f        pass 1000  kast    0  (0.0%)  distinkta 1000
+  ova2#17 G5a        pass  804  kast  196  (19.6%)  distinkta 26
+  ova2#18 G5b        FAST
+  ova2#19 G5c        FAST
+  ova2#20 G6a        pass  786  kast  214  (21.4%)  distinkta 249
+  ova2#21 G6b        pass  791  kast  209  (20.9%)  distinkta 264
+  ova2#22 G6c        pass  803  kast  197  (19.7%)  distinkta 256
+  ova2#23 G6d        pass  781  kast  219  (21.9%)  distinkta 244
+  ova2#24 G7a        pass  566  kast  434  (43.4%)  distinkta 236
+  ova2#25 G7b        pass  588  kast  412  (41.2%)  distinkta 241
+  ova2#26 G8a        pass  562  kast  438  (43.8%)  distinkta 234
+  ova2#27 G8b        pass  574  kast  426  (42.6%)  distinkta 235
+  ova2#28 G9a        pass 1000  kast    0  (0.0%)  distinkta 393
+  ova2#29 G9b        pass 1000  kast    0  (0.0%)  distinkta 871
+  ova2#30 G9c        pass 1000  kast    0  (0.0%)  distinkta 877
+  ova2#31 G10a       FAST
+  ova2#32 G10b       FAST
+
+══ Svarsform (band ⟷ grupp ⟷ facit) ══
+  ova1 G1     krav enklaste  band ordning            facit ordna           ✓
+  ova1 G2     krav enklaste  band tecken             facit tecken          ✓
+  ova1 G3     krav enklaste  band mgn                facit mgn             ✓
+  ova1 G4     krav enklaste  band enklaste|enklaste|enklaste facit blandad,brak    ✓
+  ova1 G5     krav enklaste  band enklaste|enklaste|enklaste facit brak,blandad    ✓
+  ova1 G6     krav enklaste  band enklaste|enklaste|enklaste facit kedja           ✓
+  ova2 G1     krav enklaste  band enklaste|enklaste  facit blandad,tal     ✓
+  ova2 G2     krav enklaste  band enklaste|enklaste  facit brak,blandad    ✓
+  ova2 G3     krav enklaste  band enklaste           facit brak            ✓
+  ova2 G4     krav enklaste  band enklaste           facit kedja           ✓
+  ova2 G5     krav brak      band brak               facit reciprok        ✓
+  ova2 G6     krav enklaste  band enklaste           facit tal,blandad     ✓
+  ova2 G7     krav enklaste  band enklaste           facit blandad,brak    ✓
+  ova2 G8     krav enklaste  band enklaste|enklaste  facit blandad,brak    ✓
+  ova2 G9     krav enklaste  band enklaste|enklaste  facit kedja           ✓
+  ova2 G10    krav enklaste  band —                  facit kedja           ✓
+  → svarform-avvikelser: 0
+
+══ RESULTAT ══
+  svarform-avvikelser        : 0
+  facit-välformat-avvikelser : 0
+  spec-villkor-avvikelser    : 0
+  facit-diff-fel (variant 0–3): 0
+  distinkthets-larm          : 0
+
+✓ GRIND GRÖN — facit-diff 0, spec-villkor 0, svarform bunden, fuzz ≥30k

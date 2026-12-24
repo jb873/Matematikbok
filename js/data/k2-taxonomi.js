@@ -22,7 +22,11 @@
 
    Källor (lästa, ej rörda): ak7-k2-ram.html (OMRADEN), ak7-k2.html (delkapitel-
    texter), ovamer-k2.js (engine-namn). Generator-refs pekar på öva-mer-motorerna.
-   Handskriven ren data — inga motorer/blad/mellanled rörda. */
+   Handskriven ren data — inga motorer/blad/mellanled rörda.
+
+   INTE I SJUANS UTBUD (Joachim 2026-12-24): brak-jmf-narmevarde (nian), brak-mult-forkorta, brak-lana, brak-div-inv och
+   brak-div-reciprok (åttan) har visning.utbudslista null — sjuans delkapitel, provbyggare och färdiga test listar dem inte.
+   Löven, deras årskursrelevans och drillarna står kvar orörda för åk 8 och 9. */
 window.K2_TAXONOMI = {
   "noder": [
     /* ─────────────── Del 1 · Andel och antal (öppen; BILDBASERAT) ───────────────
@@ -196,7 +200,7 @@ window.K2_TAXONOMI = {
       "id": "brak-jmf-narmevarde:resonera", "namn": "Storleksordna med närmevärde", "parent": "brak-jamf", "niva": "lovnod",
       "arskursRelevans": { "ak9": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RESONERA", "generator": "narmevardeOrdnaEngine",
       "begrepp": "Storleksordna bråk genom att avrunda till närmevärde (avrundningsregel) — egen metod skild från jämförelse via gemensam nämnare.",
-      "visning": { "utbudslista": "k2d4", "grupp": "Jämföra bråk", "gruppordning": 0, "radordning": 3, "titel": "Ordna med närmevärde", "etikett": "resonera", "formagaKey": "resonera", "niva": null }
+      "visning": { "utbudslista": null, "grupp": "Jämföra bråk", "gruppordning": 0, "radordning": 3, "titel": "Ordna med närmevärde", "etikett": "resonera", "formagaKey": "resonera", "niva": null }
     },
     {
       "id": "brak-jmf-summa:resonera", "namn": "Uppskatta summa mot 1", "parent": "brak-jamf", "niva": "lovnod",
@@ -252,7 +256,7 @@ window.K2_TAXONOMI = {
       "id": "brak-lana:rakna", "namn": "Låna i blandad form", "parent": "brak-lana", "niva": "lovnod",
       "arskursRelevans": { "ak8": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": "lanaEngine",
       "begrepp": "Räkna ut differensen i blandad form med lån från heltalet; flera giltiga vägar (låna eller via oäkta bråk). Öva-bladet rättar equality-baserat.",
-      "visning": { "utbudslista": "k2d5", "grupp": "Addition och subtraktion", "gruppordning": 0, "radordning": 3, "etikett": "räkna", "formagaKey": "rakna", "niva": null }
+      "visning": { "utbudslista": null, "grupp": "Addition och subtraktion", "gruppordning": 0, "radordning": 3, "etikett": "räkna", "formagaKey": "rakna", "niva": null }
     },
 
     /* ─────────────── Del 6 · Multiplikation med bråk (öppen; ram-drill byggs i wiring) ─────────────── */
@@ -272,7 +276,7 @@ window.K2_TAXONOMI = {
       "id": "brak-mult-forkorta:rakna", "namn": "Förkorta innan multiplikation", "parent": "brak-mult", "niva": "lovnod",
       "arskursRelevans": { "ak8": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": "multForkortaEngine",
       "begrepp": "Korsförkorta täljare och nämnare (i valfri ordning) innan multiplikation; svar i enklaste/blandad form. Öva-bladet rättar equality-baserat (flera giltiga vägar).",
-      "visning": { "utbudslista": "k2d6", "grupp": "Multiplikation med bråk", "gruppordning": 0, "radordning": 1, "etikett": "räkna", "formagaKey": "rakna", "niva": null }
+      "visning": { "utbudslista": null, "grupp": "Multiplikation med bråk", "gruppordning": 0, "radordning": 1, "etikett": "räkna", "formagaKey": "rakna", "niva": null }
     },
 
     /* ─────────────── Del 7 · Division med bråk (öppen; FÖRDJUPNING i åk7) ───────────────
@@ -324,7 +328,7 @@ window.K2_TAXONOMI = {
       "id": "brak-div-inv:rakna", "namn": "Dividera bråktal med bråktal (invertera)", "parent": "brak-div-inv", "niva": "lovnod",
       "arskursRelevans": { "ak7": "fordjupning", "ak8": "mal" }, "nivamodell": "nytt", "roll": "fordjupning", "formaga": "RAKNA", "generator": "divBrakBrak",
       "begrepp": "Invertera nämnaren och multiplicera direkt; svar i enklaste form. Ingen utskriven femstegskedja krävs.",
-      "visning": { "utbudslista": "k2d7", "grupp": "Division med bråk", "gruppordning": 0, "radordning": 3, "titel": "Dividera bråk med bråk – invertera", "etikett": "räkna", "formagaKey": "rakna", "niva": null }
+      "visning": { "utbudslista": null, "grupp": "Division med bråk", "gruppordning": 0, "radordning": 3, "titel": "Dividera bråk med bråk – invertera", "etikett": "räkna", "formagaKey": "rakna", "niva": null }
     },
     {
       "id": "brak-div-reciprok", "namn": "Skriva reciprok (invertera ett tal)", "parent": "brak-div", "niva": "deldoman",
@@ -336,7 +340,7 @@ window.K2_TAXONOMI = {
       "id": "brak-div-reciprok:rakna", "namn": "Skriva reciprok", "parent": "brak-div-reciprok", "niva": "lovnod",
       "arskursRelevans": { "ak8": "mal" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": "reciprokEngine",
       "begrepp": "Skriv reciproken till ett bråk eller algebraiskt uttryck genom att byta plats på täljare och nämnare.",
-      "visning": { "utbudslista": "k2d7", "grupp": "Division med bråk", "gruppordning": 0, "radordning": 4, "etikett": "räkna", "formagaKey": "rakna", "niva": null }
+      "visning": { "utbudslista": null, "grupp": "Division med bråk", "gruppordning": 0, "radordning": 4, "etikett": "räkna", "formagaKey": "rakna", "niva": null }
     },
 
     /* ─────────────── Fördjupnings-strand · bråk och variabler (åk7-fördjupning) ───────────────

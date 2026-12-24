@@ -2329,7 +2329,8 @@ function bladHTML(blad){
         /* Formkedjan som börjar med sitt tecken ("≈ ▢ kr", k1 d8 blad 1.2): rutan står efter tecknet, inget fritt svar
            (K-K:s "Svar:" gäller rader utan tecken). */
         + (rad.typ === 'flerled' && rad.vansterText == null && rad.led && rad.led[0] && rad.led[0].tecken ? ' data-svar-i-meningen="1"' : '')
-        + (rad.loggRad ? ' data-logg-rad="1"' : '') + '>';   // EN EVIDENS PER RAD (rad.loggRad, se rättningen)
+        + (rad.loggRad ? ' data-logg-rad="1"' : '')   // EN EVIDENS PER RAD (rad.loggRad, se rättningen)
+        + (rad.helKedja ? ' data-kedja-hel="1"' : '') + '>';   // HEL KEDJA (rad.helKedja, se rättningen)
       html += lbl(bokstav);
       if(rad.typ === 'uppstallning'){
         // INGEN TYST ÅTERGÅNG (beslut 2026-10-08): kan raden inte ritas som uppställning ska det
@@ -3364,6 +3365,7 @@ function bygg_blad(rotEl, blad){
        felande rutan får sitt besked. Listan håller de rader som redan fått sitt fel och
        nollställs per Kontrollera-tryck, eftersom den bor i passet. */
     var _forlFelRad = [];
+    var _kedjaStopp = [];   // HEL KEDJA (rad.helKedja): raderna som redan har en tom eller felaktig ruta i detta tryck
     // STEGRADEN: tredje raden som bara upprepar talet och står tom rättas inte (stegTredjeTom).
     rotEl.querySelectorAll('.ovn-stegrad').forEach(function(sr){
       if(stegTredjeTom(sr)) sr.dataset.tom3 = '1'; else delete sr.dataset.tom3;
@@ -3395,6 +3397,13 @@ function bygg_blad(rotEl, blad){
       if(inp.dataset.krav === 'frivilligt' && String(inp.value).trim() === '') return;
       if(STEG_TREDJE[inp.dataset.steg] && inp.closest('.ovn-stegrad').dataset.tom3 === '1') return;
       if(STEG_MITT[inp.dataset.steg] && inp.closest('.ovn-stegrad').dataset.tom2 === '1') return;
+      /* HEL KEDJA (rad.helKedja, Joachim 2026-12-24, Bråk d3 "____/100 = ____"): raden är rätt bara när varje ruta är
+         rätt. Rutorna rättas i ordning; efter radens första tomma eller felaktiga ruta är resten tyst (ingen markering,
+         inget facit, ingen loggning), som trappan. 0,6 med tom täljare: inte klar. Raden loggar en gång (rad.loggRad),
+         och bara när alla rutor är ifyllda. Utan fältet som förut. */
+      var _hk = inp.closest('[data-kedja-hel]');
+      if(_hk && _kedjaStopp.indexOf(_hk) >= 0){ totalt++; return; }
+      if(_hk && String(inp.value).trim() === ''){ _kedjaStopp.push(_hk); totalt++; return; }
       if(String(inp.value).trim() === ''){ totalt++; return; }
       var ok, _besked = null;
       if(inp.dataset.steg !== undefined){
@@ -3724,6 +3733,7 @@ function bygg_blad(rotEl, blad){
       if(_trappa && !_trappa.querySelector('.ovn-in[data-forlled]')) _trappa = null;
       if(_trappa && _forlFelRad.indexOf(_trappa) >= 0){ totalt++; return; }
       if(_trappa && !ok) _forlFelRad.push(_trappa);
+      if(_hk && !ok) _kedjaStopp.push(_hk);   // HEL KEDJA: resten av raden tyst
       totalt++;
       // FAS 2 · loggning: bara grupper med data-logg matar mastery. En besvarad (ej tom) ruta
       // loggas som försök — FEL registreras som 'fel' (orange), rätt som 'ratt'. Grupp 4
@@ -3833,6 +3843,8 @@ function bygg_blad(rotEl, blad){
          inte: raden är rätt när de övriga rutorna är rätta (Det hela med miniräknare, 2026-12-05). Ifylld räknas den. */
       var _ri = [].slice.call(rr.querySelectorAll('input.ovn-in')).filter(function(i){ return !(i.dataset.krav === 'frivilligt' && String(i.value).trim() === ''); });
       if(!_ri.some(function(i){ return String(i.value).trim() !== ''; })) return;
+      // HEL KEDJA (rad.helKedja): en tom ruta betyder inte klar, och raden loggar inte.
+      if(rr.dataset.kedjaHel && _ri.some(function(i){ return String(i.value).trim() === ''; })) return;
       var _rok = _ri.every(function(i){ return i.classList.contains('correct'); });
       var _rg = rr.closest('[data-logg]') || rr.closest('.ovn-grupp'), _rn = _rg && _rg.getAttribute('data-logg');
       var _rs = loggStoreAv(_rg);

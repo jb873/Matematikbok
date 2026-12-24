@@ -61,6 +61,9 @@ function de(v, enhet){ var f = { form: 'decimal', svar: v }; if(enhet) f.enhet =
 function med(f, tecken){ f.tecken = tecken; return f; }
 // Formkedjan utan vänsterled ("Svar: ▢/15"), med etikett ("4 och 6: ▢").
 function kedja(led, etikett){ var r = { typ: 'flerled', led: [].concat(led) }; if(etikett) r.etikett = etikett; return r; }
+// HEL KEDJA (Joachim 2026-12-24): "____/100 = ____" är rätt bara när båda rutorna är rätt; en tom ruta = inte klar.
+// Raden loggar en gång (loggRad). Se bladkärnans rättning (rad.helKedja).
+function hel(r){ r.helKedja = true; r.loggRad = true; return r; }
 // Luckraden (☐): "3/5 = __/20".
 function luc(text, svar){ return { typ: 'lucka', tabb: true, text: text, svar: [].concat(svar) }; }
 // Faktorn i täljare och nämnare: "3/7 = (3 · ▢)/(7 · ▢) = 12/28" (forlang) och "21/28 = (21/▢)/(28/▢) = 3/4" (forkort).
@@ -70,9 +73,16 @@ function fak(slag, t, n, k){
 }
 // Valrutan: bråket och fem alternativ, ett rätt.
 function val(fraga, alt, ratt){ return { typ: 'valruta', matte: true, fraga: fraga, alt: alt, ratt: [ratt] }; }
-// Parningen: poster [bråk, förkortat bråk], lista = de förkortade bråken i bokstavsordning (A–D).
+// Parningen: poster [bråk, förkortat bråk], lista = de förkortade bråken (A–D).
+// BLANDAS VID VARJE BESÖK (Joachim 2026-12-24, som dagens blad): bokstävernas ordning dras om när bladet byggs.
 var BOKST = ['A', 'B', 'C', 'D'];
+function blanda(arr){
+  var k = arr.slice();
+  for(var i = k.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var x = k[i]; k[i] = k[j]; k[j] = x; }
+  return k;
+}
 function para(poster, lista){
+  lista = blanda(lista);
   return { typ: 'paraihop', matte: true, meningar: lista.map(function(f, i){ return BOKST[i] + '. ' + f; }),
            par: poster.map(function(p){ return { fraga: p[0], ratt: BOKST[lista.indexOf(p[1])] }; }), alt: BOKST.slice(0, lista.length) };
 }
@@ -211,7 +221,7 @@ function bladen_likformig(){
       // 1 [II G36, OO G41]
       g({ rubrik: 'En pizza är delad i 8 lika bitar. Ella ska äta 3/4 av pizzan. Hur många bitar ska hon ta?' }.rubrik, [ kedja(de(6, E.bitar)) ]),
       // 2 [II G62, OO G68] — två rutor i samma rad: förlängningen först, sedan decimaltalet (0,6 utan 60/100 fälls)
-      g({ rubrik: 'Max har läst 3/5 av en bok. Förläng till hundradelar. Skriv sedan andelen som decimaltal.' }.rubrik, [ kedja([ta(60, 100), de(0.6)]) ]),
+      g({ rubrik: 'Max har läst 3/5 av en bok. Förläng till hundradelar. Skriv sedan andelen som decimaltal.' }.rubrik, [ hel(kedja([ta(60, 100), de(0.6)])) ]),
       // 3 [QQ 44, II G36]
       g({ rubrik: 'En timme är 60 minuter. Skriv 3/4 timme i sextiondelar av en timme.' }.rubrik, [ kedja(ta(45, 60)) ]),
       // 4 [OO G41, GG 4035]
@@ -219,7 +229,7 @@ function bladen_likformig(){
     ]); },
     '2B': function(){ return s('2B', [
       g({ rubrik: 'En pizza är delad i 12 lika bitar. Adam ska äta 5/6 av pizzan. Hur många bitar ska han ta?' }.rubrik, [ kedja(de(10, E.bitar)) ]),
-      g({ rubrik: 'Nora har sparat 7/20 av pengarna hon behöver. Förläng till hundradelar. Skriv sedan andelen som decimaltal.' }.rubrik, [ kedja([ta(35, 100), de(0.35)]) ]),
+      g({ rubrik: 'Nora har sparat 7/20 av pengarna hon behöver. Förläng till hundradelar. Skriv sedan andelen som decimaltal.' }.rubrik, [ hel(kedja([ta(35, 100), de(0.35)])) ]),
       g({ rubrik: 'En timme är 60 minuter. Skriv 2/3 timme i sextiondelar av en timme.' }.rubrik, [ kedja(ta(40, 60)) ]),
       g({ rubrik: 'Ett recept behöver 3/4 dl mjölk. Måttet har bara streck för åttondels dl. Skriv mängden i åttondels dl.' }.rubrik, [ kedja(ta(6, 8, E.dl)) ])
     ]); },

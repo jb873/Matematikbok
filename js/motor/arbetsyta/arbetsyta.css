@@ -24,6 +24,8 @@
    den på sin plats i stället för att tas bort: inget annat på sidan flyttar sig (Kontrollera, rutorna). */
 #prob-keypad.keypad-hidden,.nf-kalkylator.keypad-hidden{display:flex !important;visibility:hidden;}
 .nf-yta .prob-kort .actions,.nf-knapprad{position:fixed;z-index:101;margin:0;}
+/* Nytt blad med andra tal på egen rad under bladet (arbetsyta.js, Joachim 2026-12-24). */
+.nf-nytt-rad{display:flex;margin:14px 0 0;}
 /* Växeln Blad A/B (kanonens .blad-nav) och "Föreläsning" på en rad överst; filmen fälls ut under raden. */
 .nf-verktyg{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 28px 0;}
 .nf-yta .blad-nav{max-width:none;margin:0;padding:0;}
