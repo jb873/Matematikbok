@@ -13,10 +13,14 @@
              25 noder plattades ut i Familj 4: korten skickade parent (del-nyckel) som ingen renderare
              har → tyst startsida. Den här kontrollen hade fångat alla 28 trasiga korten före ett klick.
 
-   Kör:  node verktyg/koppling-grind.js            (alla tre kraven; exit 1 om något brister)
+   LÄNKEN  — varje lov i provfilerna ger ett mål för länken efter provet (verktyg/lov-mal.js), och
+             js/data/lov-mal.js är aktuell (Joachim 2026-12-24).
+
+   Kör:  node verktyg/koppling-grind.js            (alla kraven; exit 1 om något brister)
          node verktyg/koppling-grind.js --bakat    (bara bakåt: mastery-nycklar → taxonomi)
          node verktyg/koppling-grind.js --framat   (bara framåt: generator → öva/drill)
          node verktyg/koppling-grind.js --deeplink (bara deeplink: färdighetskort → drill-renderare)
+         node verktyg/koppling-grind.js --lank     (bara länken efter provet: lov → mål)
 
    Noll nätväg. Ingen källfil ändras. */
 'use strict';
@@ -231,7 +235,7 @@ function deeplink() {
 
 // ── Kör ─────────────────────────────────────────────────────────────────────────────────────────
 const tax = taxonomi();
-const bara = process.argv.find(a => a === '--bakat' || a === '--framat' || a === '--deeplink' || a === '--nivatak');
+const bara = process.argv.find(a => a === '--bakat' || a === '--framat' || a === '--deeplink' || a === '--nivatak' || a === '--lank');
 let fel = 0;
 
 if (!bara || bara === '--bakat') {
@@ -313,6 +317,23 @@ if (!bara || bara === '--nivatak') {
   if (oavgjorda.length) console.log('  ⓘ statiskt oavgjorda (dispatch på argument / nyckel via variabel): ' + oavgjorda.length + ' — se node verktyg/nivatak-svep.js');
   if (sv.saknade.length) { console.log('  ✗ kort utan deeplink-post: ' + sv.saknade.join(', ')); fel += sv.saknade.length; }
   if (sv.kommerUtanDrill && sv.kommerUtanDrill.length) console.log('  ⓘ deklarerade platser utan drill (visning.kommer): ' + sv.kommerUtanDrill.length + ' — ' + sv.kommerUtanDrill.join(', '));
+}
+
+if (!bara || bara === '--lank') {
+  // ── LÄNKEN EFTER PROVET (Joachim 2026-12-24): varje lov i provfilerna (js/data/repprov/) ska ge ett mål enligt a–c
+  // (verktyg/lov-mal.js: momentet i elevens årskurs, lövets drill utanför året, Öva-sidan i ett kapitel som inte är
+  // migrerat), och js/data/lov-mal.js — det resultatsidan läser — ska vara aktuell. ──────────────────────────────────
+  const LM = require(path.join(__dirname, 'lov-mal.js')), k = LM.kontroll();
+  console.log('\n── LÄNKEN EFTER PROVET: varje lov i provfilerna har ett mål ──');
+  const prov = LM.provLov();
+  if (!k.brott.length) console.log('  ✓ alla ' + prov.length + ' lov (per årskurs) i provfilerna har ett mål.');
+  else {
+    console.log('  ✗ lov utan mål (inget moment i årskursen, ingen drill utanför året, ingen Öva-sida i ett omigrerat kapitel):');
+    k.brott.forEach(b => console.log('      åk ' + b.ar + ' ' + b.lov + '  (först i ' + b.fil + ')'));
+    fel += k.brott.length;
+  }
+  if (k.aktuell) console.log('  ✓ ' + LM.UTFIL + ' är aktuell.');
+  else { console.log('  ✗ ' + LM.UTFIL + ' är inte aktuell — kör node verktyg/lov-mal.js --skriv'); fel++; }
 }
 
 console.log('\n────────────────────────────────────────');

@@ -888,6 +888,53 @@ function tranaMer(res){
     .map(function(x){ return x.m; });
 }
 
+/* LÄNKEN EFTER PROVET (Joachim 2026-12-24): "Du behöver träna mer på …" utgår från uppgiften. Varje löv med fel
+   (lövets delar i uppgiften inte alla rätta: fel eller obesvarade) står en gång, i provets ordning (uppgifterna, och i en
+   uppgift lövens ordning). Provets moment är bara rubrik. */
+function lovMedFel(def, res){
+  var ut = [];
+  def.uppgifter.forEach(function(u){
+    var up = res.uppgifter[u.nr];
+    uppgiftLov(u).forEach(function(l){ if(up && up.lov[l] !== 'ratt' && ut.indexOf(l) < 0) ut.push(l); });
+  });
+  return ut;
+}
+// Elevens årskurs: ?ar= (ingången), annars sidans årskurs (ak<N>/ i adressen), annars 7
+function elevensAr(){
+  var a = parseInt(new URLSearchParams(location.search).get('ar'), 10);
+  if(a >= 7 && a <= 9) return a;
+  var m = /\/ak([789])\//.exec(location.pathname);
+  return m ? parseInt(m[1], 10) : 7;
+}
+// Relativ adress från sidan fran till adressen till (båda absoluta, samma ursprung)
+function relativ(fran, till){
+  var a = new URL(fran), b = new URL(till);
+  if(a.origin !== b.origin) return b.href;
+  var fa = a.pathname.split('/').slice(0, -1), fb = b.pathname.split('/'), i = 0;
+  while(i < fa.length && i < fb.length - 1 && fa[i] === fb[i]) i++;
+  return new Array(fa.length - i + 1).join('../') + fb.slice(i).join('/') + b.search + b.hash;
+}
+/* MÅLET (EN funktion, samma för länkarna och knappen): js/data/lov-mal.js, genererad av verktyg/lov-mal.js ur
+   momentsidorna, kapitelsidorna och taxonomin — a. momentet i elevens årskurs (?moment=), b. lövets drill utanför
+   året, c. Öva-sidan i ett kapitel som inte är migrerat. Alla får ?ar= och ?retur= (resultatet): momentsidan och
+   Öva-sidan tar en relativ adress (Arbetsyta.retur, NavRam, DelkapitelSkal), ramens drill den absoluta (som kartan);
+   drillen och Öva-sidan får retur_txt (utan den skriver ramen "← Till kunskapsläget" och skalet "← Alla delkapitel").
+   Ger adressen (relativ till sidan) eller null när lövet inte har något mål. */
+function tranaMal(lov, ar){ var t = window.LOV_MAL && window.LOV_MAL[ar]; return (t && t[lov]) || null; }
+function tranaAdress(lov, ar, retur, returTxt){
+  var m = tranaMal(lov, ar), s = document.querySelector('script[src*="js/data/lov-mal.js"]');
+  if(!m || !s) return null;
+  var mal = s.src.replace(/js\/data\/lov-mal\.js[^]*$/, '') + m.sida, p = [];
+  var lagg = function(k, v){ p.push(k + '=' + encodeURIComponent(v)); };
+  if(m.moment) lagg('moment', m.moment);
+  if(m.ko){ lagg('ko', m.ko); lagg('formaga', m.formaga); }
+  if(m.bank) lagg('bank', m.bank);
+  lagg('ar', String(ar));
+  lagg('retur', m.typ === 'drill' ? retur : relativ(mal, retur));
+  if(returTxt && m.typ !== 'moment') lagg('retur_txt', returTxt);
+  return relativ(location.href, mal + '?' + p.join('&'));
+}
+
 /* ---------- Lagringen, spärren och försöken ---------- */
 
 function nyckel(id){ return 'repprov.' + id + '.v1'; }
@@ -975,6 +1022,6 @@ window.Repprov = {
   moment: moment, momentAv: momentAv, delMoment: delMoment, lasProcent: lasProcent, momentRubrik: momentRubrik, maxPoang: maxPoang, uppgiftPoang: uppgiftPoang, nod: nod, momentNamn: momentNamn,
   lasTal: lasTal, lasPotens: lasPotens, rattaDel: rattaDel, lovAv: lovAv, uppgiftLov: uppgiftLov, antalRutor: antalRutor, harMellanled: harMellanled, harMetodled: harMetodled, lasSlut: lasSlut, formBesked: formBesked, FORMER: FORMER, FORMBESKED: FORMBESKED, storeFor: storeFor, brakText: brakText, harOverslag: harOverslag, raderAv: raderAv, ekvationDom: ekvationDom, probInmatning: probInmatning, ratta: ratta, farg: farg, tranaMer: tranaMer,
   las: las, spara: spara, status: status, starta: starta, sparaSvar: sparaSvar, avsluta: avsluta, tidText: tidText, tidKort: tidKort, namn: namn,
-  nyckel: nyckel
+  nyckel: nyckel, lovMedFel: lovMedFel, elevensAr: elevensAr, relativ: relativ, tranaMal: tranaMal, tranaAdress: tranaAdress
 };
 })();

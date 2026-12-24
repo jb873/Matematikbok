@@ -179,9 +179,19 @@ function forelasning(nyckel){
   window.FOREL.renderFlik(document.querySelector('.tab-panel[data-panel="forelasningar"]'), nyckel);
 }
 
+/* VÄGEN TILLBAKA (länken efter provet, Joachim 2026-12-24): med en relativ ?retur= leder sidans "← Alla delkapitel"
+   (.hero-back) dit, med ?retur_txt= som text; utan parametern som förut. Samma regel som NavRam (navram-delkapitel.js). */
+function retur(){
+  var q; try { q = new URLSearchParams(location.search); } catch(e){ return; }
+  var r = q.get('retur'), a = document.querySelector('.hero-back');
+  if(!a || !r || /^[a-z][a-z0-9+.\-]*:/i.test(r) || /^[\/\\]/.test(r)) return;
+  a.setAttribute('href', r);
+  if(q.get('retur_txt')) a.textContent = q.get('retur_txt');
+}
 function montera(cfg){
   cfg = cfg || {};
   var tax = (typeof cfg.taxonomi === 'function') ? cfg.taxonomi() : cfg.taxonomi;
+  retur();
   flikar();
   ova(cfg.ova);
   fardighet(tax, cfg.utbudslista, cfg.ram);

@@ -75,6 +75,7 @@ var TEXT = {
   allaGrona:  { intro: 'Du har full poäng på alla moment.' },
   ingetRes:   { intro: 'Resultatet visas här när du har avslutat testet.' },
   tranaKnapp: { titel: 'Träna på detta i dagens uppgift →' },
+  tillbaka:   { etikett: '← Tillbaka' },             // drillens väg tillbaka till resultatet (retur_txt, som metodträningens)
   perMoment:  { rubrik: 'Poäng per moment' },
   exempelRuta: { rubrik: 'Exempel' },
   nyRad:      { titel: '+ Ny rad' },                 // samma knapp som ekvationssidans (EKV_TEXT.nyRad)
@@ -723,12 +724,21 @@ function ritaResultat(){
     resH.replaceChildren();
     return;
   }
-  var res = Repprov.ratta(def, f.svar), mer = Repprov.tranaMer(res);
-  var tranaText = mer.length
-    ? [h('span', { text: TEXT.trana.intro }), mer.map(function(m, i){
-        return [i ? (i === mer.length - 1 ? TEXT.ochOrd.etikett : ', ') : '', h('strong', { class: 'rp-farg-' + m.farg, text: m.namn })];
+  /* LÄNKEN EFTER PROVET (Joachim 2026-12-24): en länk per löv med fel, i provets ordning, utan dubbletter
+     (Repprov.lovMedFel); målet ur Repprov.tranaAdress (momentet i elevens årskurs, lövets drill utanför året, eller
+     Öva-sidan i ett kapitel som inte är migrerat), med ?ar= och ?retur= hit (?visa=resultat öppnar resultatet). Ett
+     löv utan mål står som text. Knappen leder dit länken för det första lövet med fel leder; inaktiv bara utan fel. */
+  var res = Repprov.ratta(def, f.svar), felLov = Repprov.lovMedFel(def, res), ar = Repprov.elevensAr();
+  var hit = new URL(location.href); hit.hash = ''; hit.searchParams.set('visa', 'resultat');
+  var mal = felLov.map(function(l){ return { lov: l, namn: Repprov.momentNamn(def, l), adress: Repprov.tranaAdress(l, ar, hit.href, TEXT.tillbaka.etikett) }; });
+  var tranaText = mal.length
+    ? [h('span', { text: TEXT.trana.intro }), mal.map(function(m, i){
+        return [i ? (i === mal.length - 1 ? TEXT.ochOrd.etikett : ', ') : '',
+          m.adress ? h('a', { class: 'rp-trana-lank', href: m.adress, 'data-lov': m.lov, text: m.namn })
+                   : h('strong', { 'data-lov': m.lov, text: m.namn })];
       }), '.']
     : TEXT.allaGrona.intro;
+  var forsta = mal.filter(function(m){ return m.adress; })[0] || null;   // det första lövet med fel (som har ett mål)
   resV.replaceChildren(
     h('p', { class: 'rp-overrad', text: fyll(TEXT.resultat.rubrik, { namn: namn }) }),
     h('h1', { class: 'rp-klart', text: TEXT.resultat.titel }),
@@ -736,8 +746,8 @@ function ritaResultat(){
       h('span', { class: 'rp-summa-av', text: fyll(TEXT.poang.etikett, { max: res.max }) })),
     h('p', { class: 'rp-trana' }, tranaText),
     h('div', { class: 'rp-start-fot' },
-      // PLATSHÅLLARE (ordern 2026-12-05): kopplingen till dagens uppgift byggs senare
-      h('button', { type: 'button', class: 'rp-knapp rp-knapp-gron', 'aria-disabled': 'true', 'data-platshallare': '' }, TEXT.tranaKnapp.titel)));
+      forsta ? h('a', { class: 'rp-knapp rp-knapp-gron', href: forsta.adress, 'data-lov': forsta.lov }, TEXT.tranaKnapp.titel)
+             : h('a', { class: 'rp-knapp rp-knapp-gron', 'aria-disabled': 'true', role: 'link' }, TEXT.tranaKnapp.titel)));
   resH.replaceChildren(
     h('h2', { class: 'rp-innehall-rubrik', text: TEXT.perMoment.rubrik }),
     h('ul', { class: 'rp-staplar' }, res.moment.map(function(m){
@@ -978,8 +988,10 @@ function oppna(c){
     var b = document.body;
     if(!oppnad && b.dataset.klar === '1'){
       var o = document.querySelector('[data-oppna]');
-      // alltid på startuppslaget (bokskalet minns annars läsplatsen)
-      if(o){ oppnad = true; o.click(); gaTillSida(1); ritaRutor(); ritaRail(); }
+      // alltid på startuppslaget (bokskalet minns annars läsplatsen); ?visa=resultat (vägen tillbaka från länken efter
+      // provet, Joachim 2026-12-24) öppnar resultatet när det finns ett avslutat försök
+      var tillRes = new URLSearchParams(location.search).get('visa') === 'resultat' && Repprov.status(def.id).senaste && !(Repprov.status(def.id).pagaende);
+      if(o){ oppnad = true; o.click(); if(tillRes) gaTillPost('rp-res-v'); else gaTillSida(1); ritaRutor(); ritaRail(); }
     }
     if(oppnad && !b.classList.contains('bok-oppen') && cfg.tillbaka) location.href = cfg.tillbaka;
   }).observe(document.body, { attributes: true, attributeFilter: ['class', 'data-klar'] });

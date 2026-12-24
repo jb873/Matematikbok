@@ -36,6 +36,7 @@ body.repprov-sida > .hero-banner, body.repprov-sida > main.sida { display: none 
 .rp-knapp-gron { background: #4e7d43; }
 .rp-knapp[aria-disabled="true"] { cursor: default; }
 .rp-knapp[aria-disabled="true"]:hover { filter: none; }
+a.rp-knapp { display: inline-block; text-decoration: none; }   /* knappen efter provet är en länk (Joachim 2026-12-24) */
 
 .rp-innehall-rubrik { font-family: var(--rubrik); font-weight: 400; font-size: 1.15em; letter-spacing: .06em;
   color: var(--rp-guld); margin: 0 0 .8em; }
@@ -129,6 +130,7 @@ body.repprov-sida > .hero-banner, body.repprov-sida > main.sida { display: none 
 .rp-trana strong.rp-farg-rod { color: var(--rp-rod); }
 .rp-trana strong.rp-farg-orange { color: var(--rp-orange); }
 .rp-trana strong.rp-farg-gul { color: var(--rp-gul); }
+.rp-trana a.rp-trana-lank { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: .15em; }
 .rp-staplar { list-style: none; margin: 0; padding: 0; }
 .rp-staplar li { padding: .45em 0 .6em; border-bottom: 1px solid var(--linje); }
 .rp-stapel-rad { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .3em; }

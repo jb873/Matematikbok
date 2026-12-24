@@ -711,16 +711,48 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   röda mot d5:s RK-pooler), spec-fuzz-k2-moment, mellanled-fuzz, testgen-fuzz, momentsida (31 sidor, 0 brott), uppgift
   (593 sidor, 5981 uppgifter), niva-las-upp d3–d5, mellanled-grind och navram-beteende; mellanled-grind
   `--sabba-genvag` röd som den ska; koppling-grind (samma 1 brott) och sidlist-grind (samma 14 brott) röda sedan tidigare.
-- [ ] **Länken efter provet finns inte i dag** (uppmätt 2026-12-24, svar efter 77b8077):
+- [x] ~~**Länken efter provet finns inte i dag** (uppmätt 2026-12-24, svar efter 77b8077):
   resultatsidan i `repprov-bok.js` har "Du behöver träna mer på: <moment>" som text och knappen "Träna på detta i
   dagens uppgift →" som platshållare (`aria-disabled`, "kopplingen till dagens uppgift byggs senare", 2026-12-05).
   Ingen länk leder i dag till ett moment i k1-formatet. Provets moment samlar dessutom flera löv ("Bråk med bråk":
   brak-mult-rakna, brak-div-reciprok, brak-div-bb, brak-div-inv). Ordern (de fyra löven till sin drill med `?ar=7` och
   `?retur=`, övriga till sitt moment) kräver att länken byggs: ska den byggas nu, och vart leder ett moment med flera
-  löv?
+  löv?~~
   **Svar (Joachim 2026-12-24, efter 425d40c):** byggs inte nu. Punkten står kvar och avgörs när sjuans kapitel är
   migrerade (fråga 1: alla prov eller bara ak7-tp-brak; fråga 2: vart ett moment med flera löv leder). Ingen ändring
   på resultatsidan nu.
+  **Rättat (order Joachim 2026-12-24, "Länken efter provet"):** gäller alla prov på resultatsidan (terminsproven i
+  åk 7 och 8, repetitionsproven). "Du behöver träna mer på …" är en länk per löv med fel, i provets ordning, utan
+  dubbletter; provets moment är bara rubrik. Målet ur EN funktion (`verktyg/lov-mal.js`, skriven till
+  `js/data/lov-mal.js`, läst av `Repprov.tranaAdress`): (a) momentet i elevens årskurs, (b) lövets drill utanför året,
+  (c) Öva-sidan i ett omigrerat kapitel; med `?ar=` och `?retur=` till resultatet (`?visa=resultat`). Knappen leder dit
+  det första lövet med fel leder. Kartläggningen läses ur momentsidorna, kapitelsidorna och taxonomin. Ny grindpunkt i
+  koppling-grind (LÄNKEN EFTER PROVET). KONVENTIONER (REPETITIONSPROV, LÄNKEN EFTER PROVET och §5).
+  Sidoeffekt: Öva-sidorna på det delade skalet (`delkapitel-skal.js`: åk 7 k3 d1–d5, åk 8 k2) följer nu en relativ
+  `?retur=` med "← Alla delkapitel" (texten ur `retur_txt`), annars som förut; behövdes för att c-länkarna ska leda
+  tillbaka. Röktest (1366×768, en sida i taget, `verktyg/grindlogg/lk-rok-430a15e.txt`): ak7-tp-brak-2 med fel på
+  brak-add och brak-lana (a: Addition med bråk i d5, b: drillen i k2-ramen), ak7-tp-brak-3 med fel på
+  brak-div-reciprok (b), ak7-tp-alg-4 (c: ak7/k3/d4-ekvationer), ak8-tp-proc-1 (a: ak8/k3/d2-repetition), ak8-tp-alg-3
+  (c: ak8/k2/d3-parentes, b: alg-berakna i k3-ramen) och repetitionsprovet i taluppfattning (a: k1 d1); 26 fall gröna,
+  momentet öppet, vägen tillbaka från moment, drill och Öva-sida visar resultatet, inga JS-fel. Skärmbilder i Hämtade
+  filer (lank-resultat-brak2.png, lank-resultat-ak8-alg3.png).
+- [ ] **Löv utan mål för länken efter provet** (uppmätt 2026-12-24, koppling-grind LÄNKEN EFTER PROVET, 17 brott): de
+  står som text på resultatsidan, utan länk. Inget av a–c ger ett mål:
+  - åk 7, kapitlet migrerat men inget moment loggar lövet: `rakneträning:rakna` (ak7-tp-tal-1),
+    `alg-samla-faktor:rakna` (ak7-tp-alg-3).
+  - åk 8, lövet utanför året utan drill (ingen generator): `alg-talfoljd:resonera`, `alg-monster-uttryck:kommunikation`,
+    `alg-monster-rakna:rakna` (ak8-tp-alg-5), `alg-samla-faktor:rakna` (ak8-tp-alg-2), `alg-ekv-parentes:resonera`
+    (ak8-tp-alg-7), `avr-overslag:rakna` (ak8-tp-tal-5).
+  - åk 8, i årets utbud men varken moment eller Öva-sida i åttans kapitel: `alg-prob-instruktion`, `-delar`, `-procent`
+    (ak8-tp-alg-10), `alg-prob-foljd`, `-omkrets`, `-vinklar` (ak8-tp-alg-9) (alla `:problem`; utbudslistan `prob1`/`prob3`
+    har ingen sida i åttan), `proc-ranta:rakna` (ak8-tp-proc-7), `proc-forandringsfaktor:rakna` (ak8-tp-proc-8),
+    `proc-ekvationer:rakna` (ak8-tp-proc-9).
+  Ska de få ett mål (t.ex. sjuans momentsida med `?ar=8` för ett löv utan drill, eller en ny plats i åttan), eller ska
+  grindpunkten ha undantag?
+- [ ] **Elevtext "← Tillbaka" på resultatsidan** (2026-12-24, länken efter provet): drillens väg tillbaka till
+  resultatet (`retur_txt`; utan den skriver ramen "← Till kunskapsläget" och Öva-sidans skal "← Alla delkapitel") står i `repprov-bok.js` (TEXT.tillbaka), med
+  samma lydelse som metodträningens godkända "← Tillbaka" (`metodtrad.html`). elevtext-grind: 1 ny mall utan
+  godkännande. Godkänns den?
 - [ ] **sidlist-grind (beställd 2026-12-24, efter d7, egen commit):** för in k1-formatets sidor (k4, åk 8 k3, k2 d1–d7) i
   `verktyg/sidor.js` och ta bort de handskrivna sökvägarna, så att grindarna mäter dem. Grön sidlist-grind.
 - [x] **Arbetskopiorna** `Matematikbok-d4`, `-d5`, `-d6` och de lokala grenarna `d3-bas`, `d4-arbete`, `d5-arbete`,
