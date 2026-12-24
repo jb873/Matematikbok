@@ -3,9 +3,11 @@
    uppgifter själv nåddes inte av någon av dem. Den här läser bladets kod i en sandlåda, utan sida, och
    prövar uppgifterna mot bladets villkor i js/data/spec-villkor-k2.js (BLAD).
 
-   d2 "RÄKNA MED FORMER" (nivå 1 och 2, formkedjan) — villkoret 'k2d2:rakna-former':
-     (1) HELA POOLEN: varje uppgift i talpoolerna har bråkvägens minsta gemensamma nämnare ≤ taket.
-     (2) ≥30 000 SAMPEL ur bladets generatorer (första bladet och "nytt blad", båda nivåerna): varje rad
+   "RÄKNA MED FORMER" (d2:s formkedja och pooler, sedan 2026-12-23 i d5: blad-k2-d5-moment.js, Blad 3 i Addition,
+   Heltal minus bråk och Subtraktion, pool för nytt blad) — villkoret 'k2d2:rakna-former':
+     (1) HELA POOLEN: varje uppgift i talpoolerna har bråkvägens minsta gemensamma nämnare ≤ taket; poolerna delade
+         efter räknesätt (29, 7, 40), inga lån.
+     (2) ≥30 000 RADER ur d5:s Blad 3 (första bladet och "nytt blad", A och B, tre moment): varje rad
          inom taket; nämnaren räknas OBEROENDE ur radens tal (förkortade) och jämförs med radens mgn.
      (3) radens väg är rätt (bråk när en nämnare har andra faktorer än 2 och 5), gruppen kräver
          mellanledet i datan (mellanled: 'kravt'), och svaret är exakt (inget ≈ kvar).
@@ -31,6 +33,7 @@
    bråk). Drillarnas talval (förkorta, förlänga, likformiga, addition/subtraktion) och ramens testgeneratorer
    (faktorled, andelens rutnät, decimaltal som bråk med frivilligt led, gemensam nämnare i add/sub), de
    senare i sidan via cdp-kor.
+   --sabba b1 | gen  (Räkna med former, se nedan) fäller (1)–(2) respektive (2).
    --sabba d5 | addsub | d6 | d6t | drill | drill42 | test | test42   fäller var sitt ben.
 
    KÖR:  node verktyg/spec-fuzz-k2-blad.js [--sabba <ben>]     Noll nätväg, ingen fil ändras. */
@@ -49,7 +52,12 @@ const S = { console: { log(){}, info(){}, warn(){}, error(){} }, Math: Math,
   document: { getElementById(){ return null; }, querySelector(){ return null; }, querySelectorAll(){ return []; }, createElement(){ return tomt; }, body: tomt } };
 S.window = S;
 vm.createContext(S);
-vm.runInContext(fs.readFileSync(path.join(ROOT, 'js/motor/blad/blad-k2-d2.js'), 'utf8'), S, { filename: 'blad-k2-d2.js' });
+/* RÄKNA MED FORMER (Joachim 2026-12-23, "Bygg om Bråk d5 i k1-formatet"): d2:s sex pooler står ordagrant i d5:s momentfil
+   (BLAD_K2_AS.RK) och är pool för nytt blad i Blad 3 i varje moment; blad-k2-d2.js är borttagen. Poolerna läses ur en
+   egen sandlåda (SR) under sina gamla namn (RK_G1_N1 …, samma listor, så att --sabba b1 når bladen). */
+const SR = Object.assign({}, S); SR.window = SR; vm.createContext(SR);
+vm.runInContext(fs.readFileSync(path.join(ROOT, 'js/motor/blad/blad-k2-d5-moment.js'), 'utf8'), SR, { filename: 'blad-k2-d5-moment.js' });
+vm.runInContext("['G1N1','G2N1','G3N1','G1N2','G2N2','G3N2'].forEach(function(k){ window['RK_' + k.slice(0, 2) + '_' + k.slice(2)] = BLAD_K2_AS.RK[k]; })", SR);
 
 function gcd(a, b){ a = Math.abs(a); b = Math.abs(b); while(b){ const t = b; b = a % b; a = t; } return a || 1; }
 function lcm(a, b){ return a / gcd(a, b) * b; }
@@ -66,7 +74,7 @@ function text(u){ return u.map(function(x){ return Array.isArray(x) ? (x[0] === 
 
 let brott = 0;
 const fel = m => { brott++; if(brott <= 20) console.log('  ✗ ' + m); };
-console.log('SPEC-FUZZ k2-BLAD — d2 "Räkna med former": bråkvägens minsta gemensamma nämnare ≤ ' + TAK + ' (' + BAND.kalla.slice(0, 60) + '…)\n');
+console.log('SPEC-FUZZ k2-BLAD — "Räkna med former" (d2:s pooler, i d5): bråkvägens minsta gemensamma nämnare ≤ ' + TAK + ' (' + BAND.kalla.slice(0, 60) + '…)\n');
 
 // (1) HELA POOLEN
 const POOLER = { RK_G1_N1: 'nivå 1 · 1. Heltal och bråk', RK_G2_N1: 'nivå 1 · 2. Decimaltal och bråk', RK_G3_N1: 'nivå 1 · 3. Blandad form och oäkta bråk',
@@ -74,7 +82,7 @@ const POOLER = { RK_G1_N1: 'nivå 1 · 1. Heltal och bråk', RK_G2_N1: 'nivå 1 
 // (1) körs efter --sabba-benen nedan (de ändrar poolen) — därför i en funktion.
 function poolProv(){
 Object.keys(POOLER).forEach(function(p){
-  const pool = vm.runInContext(p, S);
+  const pool = vm.runInContext(p, SR);
   let storst = 0;
   pool.forEach(function(u){ const a = frac(u[0]), b = frac(u[2]), m = lcm(a.n, b.n); storst = Math.max(storst, m); if(m > TAK) fel('POOL ' + POOLER[p] + ': "' + text(u) + '" gemensam nämnare ' + m + ' > ' + TAK);
     if(p === 'RK_G1_N1'){   // Heltal och bråk: svaret i blandad form — större än 1 och inte ett heltal
@@ -86,51 +94,64 @@ Object.keys(POOLER).forEach(function(p){
 });
 }
 
-/* v3 (Joachim 2026-11-10). "Heltal och bråk" på nivå 1 (grupp 1): svaret ALLTID i blandad form (heltal > 0,
-   bråkdel i enklaste form), ledet frivilligt (mellanled: 'frivilligt'). Övriga grupper: formkedjan, krävt led.
-   Inget ≈ i någon grupp. Benen prövas med --sabba:
-     b1    1 − 2/3 (= 1/3, inte blandad form) i "Heltal och bråk"     → (1)–(2) ska fälla
-     gen   ett avrundat ≈-led BARA efter Nytt blad (GEN_RAKNA_N1)        → (2) ska fälla, första bladet grönt
-     rund  9/8 tillbaka bland de avrundade (≈ 1,13)                      → (4) ska fälla
-     a     blandat svar (1 3/4) på c–f i "Skriv som bråk", nivå 2       → (4) ska fälla */
+/* v3 (Joachim 2026-11-10). "Heltal och bråk" (grupp G1N1): svaret ALLTID i blandad form (heltal > 0, bråkdel i
+   enklaste form), ledet frivilligt. Övriga grupper: formkedjan, krävt led. Inget ≈. Sedan 2026-12-23 (d5) prövas
+   bladen som eleven får: Blad 3 i varje d5-moment, första bladet och "Nytt blad" (nyttBlad3), och poolernas delning
+   (Addition alla med +, Heltal minus bråk heltal − bråk, Subtraktion övriga med − utan de fyra med lån; 29, 7, 40).
+   Benen prövas med --sabba:
+     b1    1 − 2/3 (= 1/3, inte blandad form) i "Heltal och bråk"      → (1)–(2) ska fälla
+     gen   ett avrundat ≈-led BARA efter Nytt blad (Subtraktion)        → (2) ska fälla, första bladet grönt */
 const SAB2 = v => process.argv.includes('--sabba') && process.argv.includes(v);
-if(SAB2('b1')){ vm.runInContext("RK_G1_N1.push([['int',1], '−', ['frac',2,3]])", S); console.log('\n  [SABBA b1: 1 − 2/3 i "Heltal och bråk"]'); }
-if(SAB2('gen')){ vm.runInContext("GEN_RAKNA_N1 = (function(f){ return function(){ var b = f(); b.grupper[1].rader[0] = {typ:'rakna', not:'≈', rund:'0,33|0,3', svar:0.33}; return b; }; })(GEN_RAKNA_N1)", S); console.log('\n  [SABBA gen: ≈-rad bara efter Nytt blad, nivå 1]'); }
-if(SAB2('rund')){ vm.runInContext("RUND2.push([9,8, 1.13, '1,13', '1,13|1,1'])", S); console.log('\n  [SABBA rund: 9/8 ≈ 1,13 tillbaka]'); }
-if(SAB2('a')){ vm.runInContext("radDecBrak = (function(f){ return function(t,n,d,k){ var r = f(t,n,d,k); if(k === 'kravt') r.svar = kanonisk(t, n); return r; }; })(radDecBrak)", S); console.log('\n  [SABBA a: blandat svar på c–f]'); }
+if(SAB2('b1')){ vm.runInContext("RK_G1_N1.push([['int',1], '−', ['frac',2,3]])", SR); console.log('\n  [SABBA b1: 1 − 2/3 i "Heltal och bråk"]'); }
+if(SAB2('gen')){ vm.runInContext("BLAD_K2_AS_SUB.nyttBlad3 = (function(f){ return function(v, fo, r){ var b = f(v, fo, r); b.grupper.filter(function(g){ return g.rk; })[0].rader[0] = {typ:'rakna', not:'≈', rund:'0,33|0,3', svar:0.33}; return b; }; })(BLAD_K2_AS_SUB.nyttBlad3)", SR); console.log('\n  [SABBA gen: ≈-rad bara efter Nytt blad, Subtraktion]'); }
 poolProv();
 
-// (2)+(3) SAMPEL ur bladets generatorer
-const GEN = ['GRUND_RAKNA_N1', 'GEN_RAKNA_N1', 'GRUND_RAKNA_N2', 'GEN_RAKNA_N2'];
+// (2)+(3) SAMPEL: Blad 3 i varje moment, första bladet och nytt blad, A och B
+const AS5 = vm.runInContext('BLAD_K2_AS', SR), MOM5 = AS5.momenten();
+{
+  const ANTAL = [29, 7, 40], ff = brott;
+  MOM5.forEach(function(D, i){
+    const pool = D.pool(), lan = pool.filter(function(p){ return AS5.LAN.indexOf(AS5.rkText(p.tal)) >= 0; });
+    if(pool.length !== ANTAL[i] && !SAB2('b1')) fel(D.MOMENT.titel + ': poolen har ' + pool.length + ' tal, innehållsfilen ' + ANTAL[i]);
+    if(lan.length) fel(D.MOMENT.titel + ': lån i poolen: ' + lan.map(function(p){ return AS5.rkText(p.tal); }).join(', '));
+    pool.forEach(function(p){ const plus = p.tal[1] === '+', ok = i === 0 ? plus : i === 1 ? (!plus && p.grupp === 'G1N1') : (!plus && p.grupp !== 'G1N1'); if(!ok) fel(D.MOMENT.titel + ': ' + AS5.rkText(p.tal) + ' hör inte till momentet'); });
+  });
+  console.log('  ' + (brott === ff ? '✓' : '✗') + ' poolerna delade: ' + MOM5.map(function(D){ return D.MOMENT.titel + ' ' + D.pool().length; }).join(', '));
+}
 let rader = 0, varv = 0, blandRader = 0;
 while(rader < 30000){
-  GEN.forEach(function(namn){
-    const blad = vm.runInContext(namn + '()', S);
-    blad.grupper.forEach(function(g, gi){
-      const bland = /_N1$/.test(namn) && gi === 0;
-      if(bland && g.mellanled !== 'frivilligt') fel(namn + ' · ' + g.rubrik + ': ledet ska vara frivilligt i datan (mellanled: \'frivilligt\')');
-      if(!bland && g.mellanled !== 'kravt') fel(namn + ' · ' + g.rubrik + ': gruppen kräver inte mellanledet i datan');
-      g.rader.forEach(function(r){
-        rader++;
-        if(r.not === '≈' || r.rund){ fel(namn + ' · ' + g.rubrik + ': avrundat facit (≈) kvar'); return; }
-        if(bland){
-          if(r.typ !== 'blandKedja'){ fel(namn + ' · ' + g.rubrik + ': radtypen ' + r.typ + ' (inte blandad form)'); return; }
-          blandRader++;
-          const a = r.uppg.termer[0], b = r.uppg.termer[1], s = r.uppg.ops[0] === '−' ? -1 : 1;
-          const vt = a.t * b.n + s * b.t * a.n, vn = a.n * b.n, sv = r.svar;
-          if(!(sv.hel > 0 && sv.t > 0 && sv.t < sv.n && gcd(sv.t, sv.n) === 1)) fel(namn + ' · ' + g.rubrik + ': svaret ' + sv.hel + ' ' + sv.t + '/' + sv.n + ' är inte blandad form');
-          else if(Math.abs((sv.hel + sv.t / sv.n) - vt / vn) > 1e-12) fel(namn + ': svaret ' + sv.hel + ' ' + sv.t + '/' + sv.n + ' ≠ uppgiftens värde ' + vt + '/' + vn);
-        } else if(r.typ !== 'formKedja'){ fel(namn + ' · ' + g.rubrik + ': radtypen ' + r.typ + ' (inte formkedjan)'); return; }
-        const T = r.uppg.termer.map(function(x){ const k = gcd(x.t, x.n); return { t: x.t / k, n: x.n / k }; });
-        const m = lcm(T[0].n, T[1].n);
-        if(m !== r.mgn) fel(namn + ': radens mgn ' + r.mgn + ' ≠ omräknad ' + m);
-        if(m > TAK) fel(namn + ' · ' + g.rubrik + ': gemensam nämnare ' + m + ' > ' + TAK);
+  MOM5.forEach(function(D){
+    ['A', 'B'].forEach(function(v){
+      const namn = D.MOMENT.titel + ' Blad 3' + v + (varv ? ' (nytt blad)' : '');
+      const blad = varv ? D.nyttBlad3(v) : D.blad('3' + v);
+      if(!blad.kanGenerera && !varv) fel(namn + ': ingen "Nytt blad"');
+      blad.grupper.forEach(function(g){
+        if(!g.rk) return;
+        const harForm = g.rader.some(function(r){ return r.typ === 'formKedja'; });
+        if(g.mellanled !== (harForm ? 'kravt' : 'frivilligt')) fel(namn + ' · ' + g.rubrik + ': mellanledet i datan ' + g.mellanled);
+        g.rader.forEach(function(r){
+          rader++;
+          if(r.not === '≈' || r.rund){ fel(namn + ' · ' + g.rubrik + ': avrundat facit (≈) kvar'); return; }
+          const bland = r.rk && r.rk.grupp === 'G1N1';
+          if(bland){
+            if(r.typ !== 'blandKedja'){ fel(namn + ': radtypen ' + r.typ + ' (inte blandad form)'); return; }
+            blandRader++;
+            const a = r.uppg.termer[0], b = r.uppg.termer[1], s = r.uppg.ops[0] === '−' ? -1 : 1;
+            const vt = a.t * b.n + s * b.t * a.n, vn = a.n * b.n, sv = r.svar;
+            if(!(sv.hel > 0 && sv.t > 0 && sv.t < sv.n && gcd(sv.t, sv.n) === 1)) fel(namn + ': svaret ' + sv.hel + ' ' + sv.t + '/' + sv.n + ' är inte blandad form');
+            else if(Math.abs((sv.hel + sv.t / sv.n) - vt / vn) > 1e-12) fel(namn + ': svaret ' + sv.hel + ' ' + sv.t + '/' + sv.n + ' ≠ uppgiftens värde ' + vt + '/' + vn);
+          } else if(r.typ !== 'formKedja'){ fel(namn + ': radtypen ' + r.typ + ' (inte formkedjan)'); return; }
+          const T = r.uppg.termer.map(function(x){ const k = gcd(x.t, x.n); return { t: x.t / k, n: x.n / k }; });
+          const m = lcm(T[0].n, T[1].n);
+          if(m !== r.mgn) fel(namn + ': radens mgn ' + r.mgn + ' ≠ omräknad ' + m);
+          if(m > TAK) fel(namn + ': gemensam nämnare ' + m + ' > ' + TAK);
+        });
       });
     });
   });
   varv++;
 }
-console.log('\n  ' + rader + ' rader ur ' + GEN.join(', ') + ' (' + varv + ' varv) · ' + blandRader + ' i "Heltal och bråk" (blandad form)');
+console.log('\n  ' + rader + ' rader i Räkna med former ur Blad 3 (A och B) i d5:s tre moment (' + varv + ' varv, första bladet och nytt blad) · ' + blandRader + ' i "Heltal och bråk" (blandad form)');
 
 // (4) "BRÅK ↔ DECIMAL" (v3 fråga A och 9/8) prövades här t.o.m. 2026-12-22. Bladet finns inte längre i blad-k2-d2.js:
 // dess sju tal står i Decimaltal och blandad form Blad 3 (blad-k2-d2-moment.js, Joachim 2026-12-23, "Bygg om Bråk d1 och
@@ -502,7 +523,10 @@ else {
       return false;
     };
     const tomtE = { classList: { toggle(){}, add(){}, remove(){}, contains(){ return false; } }, style: {}, dataset: {}, appendChild(){}, addEventListener(){}, querySelector(){ return null; }, querySelectorAll(){ return []; } };
-    ['d2', 'd3', 'd5', 'd6'].forEach(function(d){
+    // d2 utgår (2026-12-23, Bråk d5 i k1-formatet): blad-k2-d2.js är borttagen och listan kraschade på filen. Dess
+    // pooler (Räkna med former, BLAD_K2_AS.RK) prövas i RK-blocket överst; --sabba neg och dubb pekar på d2 och fäller
+    // inte längre (i KO).
+    ['d3', 'd5', 'd6'].forEach(function(d){
       const SN = { console: { log(){}, info(){}, warn(){}, error(){} }, Math: Math, location: { search: '' }, localStorage: { getItem(){ return null; }, setItem(){} },
         document: { getElementById(){ return null; }, querySelector(){ return null; }, querySelectorAll(){ return []; }, createElement(){ return tomtE; }, body: tomtE, addEventListener(){} }, setTimeout(){} };
       SN.window = SN; vm.createContext(SN);
@@ -542,7 +566,10 @@ else {
   else {
     console.log('\nSPEC-FUZZ k2-BLAD — inga dubbletter i en pool\n');
     const tomtD = { classList: { toggle(){}, add(){}, remove(){}, contains(){ return false; } }, style: {}, dataset: {}, appendChild(){}, addEventListener(){}, querySelector(){ return null; }, querySelectorAll(){ return []; } };
-    ['d2', 'd3', 'd5', 'd6'].forEach(function(d){
+    // d2 utgår (2026-12-23, Bråk d5 i k1-formatet): blad-k2-d2.js är borttagen och listan kraschade på filen. Dess
+    // pooler (Räkna med former, BLAD_K2_AS.RK) prövas i RK-blocket överst; --sabba neg och dubb pekar på d2 och fäller
+    // inte längre (i KO).
+    ['d3', 'd5', 'd6'].forEach(function(d){
       const fil = path.join(ROOT, 'js/motor/blad/blad-k2-' + d + '.js'), kalla = fs.readFileSync(fil, 'utf8');
       const SD2 = { console: { log(){}, info(){}, warn(){}, error(){} }, Math: Math, location: { search: '' }, localStorage: { getItem(){ return null; }, setItem(){} },
         document: { getElementById(){ return null; }, querySelector(){ return null; }, querySelectorAll(){ return []; }, createElement(){ return tomtD; }, body: tomtD, addEventListener(){} }, setTimeout(){} };

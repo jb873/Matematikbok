@@ -6,11 +6,11 @@
                                                           ur taxonomin: lövet har ak7 mål, Joachim 2026-12-23)
      Tid i bråkform               (moment-id bf-tid)      lövet brak-tid:rakna (finns)            kärna i åk 7
    Blad 1 Metod (A och B), Blad 2 Lästal, Blad 3 Svårare. Överst på momentsidan står Stöd: länken till k1 d4:s moment
-   Bråkform och decimalform (ingen kopia). Räkna med former (dagens tredje Öva-flik) ligger kvar i blad-k2-d2.js tills d5
-   migreras; den finns inte här.
+   Bråkform och decimalform (ingen kopia). Räkna med former (dagens tredje Öva-flik) har flyttat till d5
+   (blad-k2-d5-moment.js, Blad 3 i Addition, Heltal minus bråk och Subtraktion; Joachim 2026-12-23).
    INNEHÅLLET: doc/innehall/k2-d2-byta-form-k1.md (innehållschatten, kontrollräknad av ramverkschatten 2026-12-23),
    ordagrant: uppgifterna, facit och svarsraderna. Kommentaren säger varifrån uppgiften kommer ("dagens" = flyttad ur
-   blad-k2-d2.js, hakparentesen är förlagan). Ändra innehållsfilen först, sedan här.
+   blad-k2-d2.js, som nu är borttagen; hakparentesen är förlagan). Ändra innehållsfilen först, sedan här.
    SVARSRADERNA är bladkärnans b (blad-karna-b.js), inga nya radtyper: formkedjan (flerled med formRuta: blandad, brak,
    enklaste, decimal; "≈" och två decimaler när uppgiften säger "Avrunda till hundradelar", facit ett svar), luckraden
    (☐, som k1 d1 och d6: lucka med tabb, en lucka i täljaren när "/n" står direkt efter), valrutan (ett rätt
@@ -22,7 +22,7 @@
    Blad 2. DE GAMLA NYCKLARNA (brak2_naddNiva2_<flik>, nivå 2 i dagens flikar) översätts generöst när filen laddas, bara
    tillägg (oversattSparren).
    DE GAMLA ADRESSERNA (index.html?visa=uppgift:<n>, dagens tre Öva-blad): GAMLA ger momentet och bladet där de flesta av
-   bladets uppgifter står nu, eller sidan (Räkna med former).
+   bladets uppgifter står nu, eller sidan (k1 d4; Räkna med former → d5).
    METODTRÄNINGEN: momentets drill i färdighetsträningen (k2-ramen, generatordrill, oförändrad): Blandad form
    (ko=brak-blandad) och Tid i bråkform (ko=brak-tid). Decimaltal och blandad form har ingen drill (beslut: ingen
    metodträning tills vidare). Varje grupp loggar på momentets löv, i kapitel 2:s store (loggStore 'k2').
@@ -305,8 +305,8 @@ Object.keys(TEST).forEach(function(id){ var t = TEST[id](), mid = MID.filter(fun
 
 /* ── SPÄRRENS GAMLA NYCKLAR → de nya momentens Blad 3, generöst, bara tillägg. Dagens flikar hade två nivåer
    (brak2_naddNiva2_<flik> = nivå 2 öppen). Blandad forms nivå 2 står nu i Blandad form och bråkform Blad 3; Bråk ↔
-   decimals nivå 2 (de sju flyttade talen) i Decimaltal och blandad form Blad 3. Räkna med former behåller sin nyckel
-   (bladet ligger kvar). ── */
+   decimals nivå 2 (de sju flyttade talen) i Decimaltal och blandad form Blad 3. Räkna med formers nyckel
+   (brak2_naddNiva2_rakna) översätts i d5 (blad-k2-d5-moment.js). ── */
 var OVERSATT = [ { gammal: 'brak2_naddNiva2_blandad', moment: 'blandad' }, { gammal: 'brak2_naddNiva2_btform', moment: 'decimal' } ];
 function oversattSparren(){
   try {
@@ -324,10 +324,11 @@ oversattSparren();
    där de flesta av bladets uppgifter står nu (innehållsfilen, "Flyttat"): 1 Bråk ↔ decimal → k1 d4:s moment Bråkform och
    decimalform, där de flesta av bladets uppgifter finns (Joachim 2026-12-23; sju tal flyttade till Decimaltal och
    blandad form Blad 3A), med ?ar= och ?retur= tillbaka till d2; 2 Blandad form (startnivån, nivå 1, står i Blad 1) →
-   Blandad form och bråkform Blad 1; 3 Räkna med former → sidan rakna-former.html (ligger kvar tills d5 migreras).
+   Blandad form och bråkform Blad 1; 3 Räkna med former → d5:s momentsida med ?visa=rakna (Subtraktion med bråk Blad 3, där de flesta av
+   talen hamnade; Joachim 2026-12-23, "Bygg om Bråk d5 i k1-formatet"); rakna-former.html är borttagen.
    sida med "?" (k1 d4) får ?ar= och ?retur= med "&" efter sig (index.html). ── */
 var GAMLA = { 1: { sida: '../../k1/d4-brak-decimal/index.html?moment=brakdec', retur: true }, 2: { moment: ID.blandad, blad: 1 },
-              3: { sida: 'rakna-former.html' } };
+              3: { sida: '../d5-addsub-brak/index.html?visa=rakna' } };
 function gammalAdress(visa){
   var m = /^uppgift:(\d+)(?::\d+)?$/i.exec(String(visa || ''));
   var g0 = m && GAMLA[m[1]];

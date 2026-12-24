@@ -1,0 +1,73 @@
+SPEC-FUZZ k2-BLAD — "Räkna med former" (d2:s pooler, i d5): bråkvägens minsta gemensamma nämnare ≤ 30 (Joachim 2026-10-10 (arbetsorder v2): största gemensamma nämn…)
+
+  ✓ nivå 1 · 1. Heltal och bråk                                 15 uppgifter · största gemensamma nämnare 10
+  ✓ nivå 1 · 2. Decimaltal och bråk                             14 uppgifter · största gemensamma nämnare 20
+  ✓ nivå 1 · 3. Blandad form och oäkta bråk                     14 uppgifter · största gemensamma nämnare 20
+  ✓ nivå 2 · 1. Bråk och decimaltal med tredjedelar             13 uppgifter · största gemensamma nämnare 30
+  ✓ nivå 2 · 2. Decimaltal och bråk                             11 uppgifter · största gemensamma nämnare 10
+  ✓ nivå 2 · 3. Blandad form och oäkta bråk                     13 uppgifter · största gemensamma nämnare 20
+  ✓ poolerna delade: Addition med bråk 29, Heltal minus bråk 7, Subtraktion med bråk 40
+
+  30005 rader i Räkna med former ur Blad 3 (A och B) i d5:s tre moment (1765 varv, första bladet och nytt blad) · 5297 i "Heltal och bråk" (blandad form)
+
+SPEC-FUZZ k2-BLAD — d3 "Förlänga och förkorta": enklaste form, nämnare 3–10, en faktor
+
+  ✓ Förläng med 2                              8 uppgifter
+  ✓ Förläng med 3                              8 uppgifter
+  ✓ Förläng till nämnaren som står             6 uppgifter
+  ✓ Förläng så att nämnaren blir 60            5 uppgifter
+  ✓ Vilket tal saknas?                         6 uppgifter
+  ✓ Minsta gemensamma nämnare                  5 uppgifter
+  ✓ Förkorta med 2                             8 uppgifter
+  ✓ Förkorta med 5                             7 uppgifter
+  ✓ Förkorta till enklaste form                6 uppgifter
+  ✓ Förkorta så långt som möjligt              8 uppgifter
+  ✓ Förkorta till blandad form                 6 uppgifter
+  ✓ Vilket bråk är likvärdigt?                 5 uppgifter
+
+  30030 rader ur GRUND_FORLANGA_N1, GEN_FORLANGA_N1, GRUND_FORLANGA_N2, GEN_FORLANGA_N2, GRUND_FORKORTA_N1, GEN_FORKORTA_N1, GRUND_FORKORTA_N2, GEN_FORKORTA_N2 (21560 mellanledsrader)
+
+SPEC-FUZZ k2-BLAD — d5 "Förläng en/båda nämnarna": varje bråk i enklaste form, nämnare 3–10, en faktor per bråk, mellanled i datan
+
+  ✓ Förläng en nämnare                         4 nämnarpar
+  ✓ Förläng båda nämnarna, nivå 1             10 nämnarpar
+  ✓ Förläng båda nämnarna, nivå 2             10 nämnarpar
+
+  30024 rader ur GRUND_FORLANG1, GEN_FORLANG1, GRUND_FORLANG2_N1, GEN_FORLANG2_N1, GRUND_FORLANG2_N2, GEN_FORLANG2_N2 (15846 med förlängningsled)
+  ✓ addition och subtraktion: 30060 rader ur alla flikar, största gemensamma nämnare 42 (≤ 42) · 4008 rader i decimalform mäts inte
+
+SPEC-FUZZ k2-BLAD — d6 "Förkorta korsvis": båda bråken i enklaste form, faktorer ur nivån, svaret i enklaste form med nämnare 3–10
+
+  30006 korsvisa rader ur GRUND_STORATAL_N1, GEN_STORATAL_N1, GRUND_STORATAL_N2, GEN_STORATAL_N2
+
+SPEC-FUZZ k2 — drillarna: bråket i enklaste form, nämnare 3–10, en faktor (förkorta: 2, 3, 4, 5, 6 · sista nivån 4, 6, 8, 9, 12)
+
+  ✓ 36000 uppgifter ur genForkortaTal, genForlangaTal och genLikformig (nivå 1–3)
+  ✓ addition/subtraktion-drillen: 16 par och 5 nämnare, gemensam nämnare ≤ 42
+  ✓ ledFaktor: rätt faktor, omvänd ordning, olika faktor uppe och nere, genvägen (8 prov)
+
+SPEC-FUZZ k2 — testgeneratorerna: faktorledet, bandet och andelens rutnät
+
+  ✓ brak-forlanga     2800 deluppgifter med faktorled
+  ✓ brak-likformig    2800 deluppgifter med faktorled
+  ✓ brak-forkorta     2800 deluppgifter med faktorled
+  ✓ andel-brak        2800 deluppgifter: rutnätet ritat ur facits tal
+  ✓ dec-brak          2800 deluppgifter med frivilligt led
+  ✓ brak-add          2800 deluppgifter · största gemensamma nämnare 30
+  ✓ brak-sub          2800 deluppgifter · största gemensamma nämnare 10
+  ✓ brak-sub:blandad  2800 deluppgifter · största gemensamma nämnare 40
+  ✓ losut-taljare     2800 deluppgifter · största gemensamma nämnare 8
+
+SPEC-FUZZ k2-BLAD — inga negativa svar i sjuans bråkblad (minSvar 0)
+
+  ✓ blad-k2-d3: 8 byggare, 11739 rader
+  ✓ blad-k2-d5: 10 byggare, 15949 rader
+  ✓ blad-k2-d6: 16 byggare, 12055 rader
+
+SPEC-FUZZ k2-BLAD — inga dubbletter i en pool
+
+  ✓ blad-k2-d3: 13 pooler, 81 poster
+  ✓ blad-k2-d5: 4 pooler, 33 poster
+  ✓ blad-k2-d6: 0 pooler, 0 poster
+
+✓ SPEC-FUZZ k2-BLAD GRÖN

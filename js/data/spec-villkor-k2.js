@@ -278,7 +278,7 @@
        maxGemNamnare  bråkvägens MINSTA gemensamma nämnare (talen i förkortad form: 0,375 = 3/8) —
                       gäller VARJE uppgift, även de som räknas med decimaltal. */
   var BLAD = {
-    'k2d2:rakna-former': {   // d2 "Räkna med former", nivå 1 och 2 (formkedjan)
+    'k2d2:rakna-former': {   // "Räkna med former" (formkedjan), d2:s pooler, sedan 2026-12-23 i d5 (blad-k2-d5-moment.js, BLAD_K2_AS.RK)
       kalla: 'Joachim 2026-10-10 (arbetsorder v2): största gemensamma nämnare 30 — femtondelar ryms, fyrtiondelar och större tas bort, även i decimalvägens uppgifter',
       tak: { maxGemNamnare: 30 },
       kravs: { exakt: true, mellanled: 'kravt' },

@@ -77,6 +77,8 @@ const GENERATORDRILL = [
   { sida: 'ak7/k2/d2-byta-form/index.html', bevis: 'blad-k2-d2-moment.js', ram: 'ak7-k2-ram.html' },
   { sida: 'ak7/k2/d3-forlanga-forkorta/index.html', bevis: 'blad-k2-d3-moment.js', ram: 'ak7-k2-ram.html' },
   { sida: 'ak7/k2/d4-jamfora-brak/index.html', bevis: 'blad-k2-d4-moment.js', ram: 'ak7-k2-ram.html' },
+  // Bråk d5 i k1-formatet (Joachim 2026-12-23): raknaEngine('addition') och ('subtraktion'); Heltal minus bråk "Kommer senare".
+  { sida: 'ak7/k2/d5-addsub-brak/index.html', bevis: 'blad-k2-d5-moment.js', ram: 'ak7-k2-ram.html' },
 ];
 function arGeneratordrill(sida, href){
   const g = GENERATORDRILL.filter(x => x.sida === sida)[0]; if(!g) return false;

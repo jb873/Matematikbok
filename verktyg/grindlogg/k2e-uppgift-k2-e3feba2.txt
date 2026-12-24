@@ -1,0 +1,10 @@
+UPPGIFT-GRIND — K-A bokstav · K-A egen rad · K-B beräkna-kedjan · K-C två rutor
+
+✓ ak7/k2/d6-multiplikation-brak (22 uppgifter)
+✓ ak7/k2/d7-division-brak (6 uppgifter)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 16 anmälda mätvärden blev verkliga värden
+
+✓ UPPGIFT-GRIND GRÖN · 8 sidor, 28 uppgifter

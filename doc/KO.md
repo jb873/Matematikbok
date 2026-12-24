@@ -646,6 +646,43 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   **Godkänt 2026-12-13 (Joachim i nattens order: "jag godkänner allt"):** `elevtext-grind.js --uppdatera`, granskningslistan
   omskriven.
 
+## Bråk d5 i k1-formatet (order Joachim 2026-12-23)
+
+- [x] **Byggt:** `ak7/k2/d5-addsub-brak` med tre moment, ett per löv, alla kärna i åk 7: Addition med bråk (`brak-add:rakna`,
+  raknaEngine('addition')), Heltal minus bråk (`brak-sub:heltal`, "Metodträning: Kommer senare") och Subtraktion med bråk
+  (`brak-sub:rakna`, raknaEngine('subtraktion')). Blad 1–3 (A och B), spärren (`k2d5`), test `add1`, `heltal1`, `sub1`.
+  Innehållet: `doc/innehall/k2-d5-addsub-brak-k1.md`, 162 deluppgifter. Momentfilen `js/motor/blad/blad-k2-d5-moment.js`
+  (BLAD_K2_AS). Bladkärnan fick bråksvarsraden (femledad uppställning, luckraden ☐ − bråk) och d2:s Räkna med former, bara
+  tillägg. Räkna med former borta ur d2 (`rakna-former.html` en vidarekoppling), `blad-k2-d2.js` borttagen, `blad-k2-d5.js` bantad (utdata
+  oförändrad). KONVENTIONER (BRÅK D5 I K1-FORMATET).
+- [x] ~~**Röktest och grindarna med webbläsare**~~ **Körda 2026-12-24:** röktestet (1366×768, en sida i taget,
+  `verktyg/grindlogg/k2e-rok-e3feba2.txt`): 18 blad, 3 test och nytt blad i Blad 3 (A och B) gröna med facit och röda med fel
+  (740 rutor, 167 bråksvar, 28 formkedjor, 6 Heltal och bråk), inget spill, inga JS-fel; 9/6 underkänns där 1 1/2 krävs (✗,
+  facit visas), luckan ☐ − 3/4 = 1 1/4 godtar 2; gamla adresser, d2:s Räkna med former (`?visa=uppgift:3`,
+  `?moment=rakna-former`, `rakna-former.html`), spärren och de två drillarna rätt. Grindarna: `k2e-*-e3feba2.txt`.
+  spec-fuzz-k2-blad läste ännu `blad-k2-d2.js` i två listor och kraschade; d2 struken ur listorna (`--sabba neg` och `dubb`
+  pekar på d2 och fäller inte längre: ska de pekas om till `BLAD_K2_AS.RK`?).
+- [ ] **Blad 3 med "Nytt blad med andra tal"** (skärmbilden Subtraktion Blad 3A, 1366×768): knappraden har fyra knappar,
+  bladet blir smalare (cirka 690 px mot 935 px) och flikarna Blad A och Blad B står under varandra. Rätt så, eller ska
+  knappen ligga på en egen rad?
+- [ ] **Blandad form utan uppställning:** filen skriver "Mellanledet krävs (femledad uppställning, som i dag)" vid
+  "Räkna med blandad form" (Addition och Subtraktion Blad 3 nr 3, testens c). Dagens blad hade ingen uppställning där, och
+  den femledade passar bara bråk. Bygget: svaret i blandad form, utan led. Rätt så, eller en egen uppställning (heltalen för
+  sig, bråken för sig)?
+- [ ] **Luckan i ☐ − bråk** har alla tre rutorna (heltal, täljare, nämnare) oavsett svaret, så att formen inte avslöjar
+  svaret. Ett heltal står i heltalsrutan (2), ett äkta bråk med heltalsrutan tom eller 0. Rätt så?
+- [ ] **Gamla adresser:** Förläng båda nämnarna nivå 1 står lika (4 och 4) i Addition och Subtraktion Blad 1; bygget väljer
+  Addition Blad 1A. `rakna-former.html` är ingen bladsida längre utan en vidarekoppling (huvudsessionen 2026-12-24,
+  ordern: "de gamla adresserna leder hit"): den leder via d2:s `?moment=rakna-former` till d5, med `?ar=` och `?retur=`,
+  som d2:s `?visa=uppgift:3`. Rätt?
+- [ ] **Nytt blad** ritar bara Räkna med former om (resten av Blad 3 står kvar). Raderna får olika grupper ur poolen, så
+  bladets rubriker kan skifta (Addition Blad 3A: tre av fem grupper). Rätt så?
+- [ ] **Talbanken i blad-k2-d5.js** lägger dagens blandad form (också additioner) under `brak-lana:rakna`; ingen läser den
+  nyckeln. Generatorerna står kvar för talbanken och spec-fuzz-k2-blad. Ska talbanken byggas av den nya filen i stället?
+- [ ] **Evidensen:** ingen flyttad. Dagens d5-blad loggade inte; ingen källa i åk 7 loggar additioner på `brak-lana:rakna`;
+  d2:s Räkna med former loggade heltal minus bråk på `brak-sub:rakna`, och loggen visar inte uppgiften.
+- [ ] **⌫ i ett byggt bråk** i Räkna med former och "+ led" (åttans bindning, som på d2:s gamla blad) prövas i röktestet.
+
 ## Bråk d4 i k1-formatet (order Joachim 2026-12-23)
 
 - [x] **Byggt:** `ak7/k2/d4-jamfora-brak` med fem moment, ett per löv, alla kärna i åk 7 (märket 7 ur taxonomin): Samma

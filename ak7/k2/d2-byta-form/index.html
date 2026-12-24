@@ -10,8 +10,8 @@
      Tid i bråkform. ÖVERST i varje moment: Stöd: Bråkform och decimalform — en länk till k1 d4:s moment (ingen kopia),
      som Stöd: Byta form i procenten, aldrig låst. Sedan Blad 1–3 (A och B), spärren per moment (NivaRad), "<Momentet>,
      Test 1" och metodträningen (momentets drill i färdighetsträningen i k2-ramen, KONVENTIONER METODTRÄNING B1).
-     RÄKNA MED FORMER (dagens tredje Öva-blad) ligger kvar tills d5 migreras: sist i listan, med bladet på
-     rakna-former.html (blad-k2-d2.js, bantad till det bladet). Momenten, bladen och testen:
+     RÄKNA MED FORMER (dagens tredje Öva-blad) har flyttat till d5 (Joachim 2026-12-23, "Bygg om Bråk d5 i
+     k1-formatet"): raden och rakna-former.html är borttagna, de gamla adresserna leder dit. Momenten, bladen och testen:
      js/motor/blad/blad-k2-d2-moment.js (ur doc/innehall/k2-d2-byta-form-k1.md). Uppgiftssidan: uppgift.html bredvid.
      Samma adress som den gamla sidan; de gamla adresserna ?visa=uppgift:1|2|3 (Bråk ↔ decimal, Blandad form, Räkna med
      former) leder till bladet där de flesta av det gamla bladets uppgifter står nu (BLAD_K2_BF.gammalAdress). De gamla
@@ -78,7 +78,7 @@
 </footer>
 
 <script src="../../../js/data/k2-taxonomi.js?v=f42f9e71"></script>
-<script src="../../../js/motor/blad/blad-k2-d2-moment.js?v=84d662ce"></script>
+<script src="../../../js/motor/blad/blad-k2-d2-moment.js?v=c7a9295f"></script>
 <script src="../../../js/motor/blad/nivarad.js?v=c84c8bdb"></script>
 <script src="../../../js/motor/navram/navram.js?v=35d66bdb"></script>
 <script src="../../../js/motor/arbetsyta/arbetsyta.js?v=73c56b41"></script>
@@ -93,9 +93,11 @@ var BF = window.BLAD_K2_BF;
 /* DE GAMLA ADRESSERNA (?visa=uppgift:<n>[:grupp], de tre Öva-bladen): Bråk ↔ decimal → k1 d4:s moment Bråkform och
    decimalform, där de flesta av bladets uppgifter finns (Joachim 2026-12-23), med ?ar= och ?retur= tillbaka hit (och
    hitom med sidans egen ?ar= och ?retur=); Blandad form → bladet där de flesta av det gamla bladets uppgifter står nu;
-   Räkna med former → dess egen sida. ?retur= följer med. ?visa=film:… och ?visa=mina:… gällde den gamla ramen; sidan
+   Räkna med former (och ?moment=rakna-former, den borttagna raden) → d5:s momentsida (?visa=rakna), som
+   öppnar bladet där de flesta talen hamnade. ?retur= följer med. ?visa=film:… och ?visa=mina:… gällde den gamla ramen; sidan
    visas som vanligt. */
 var q0 = new URLSearchParams(location.search), ga = BF && q0.get('visa') ? BF.gammalAdress(q0.get('visa')) : null;
+if(!ga && q0.get('moment') === 'rakna-former') ga = BF ? BF.gammalAdress('uppgift:3') : null;
 /* GAMMAL ADRESS → momentet och bladet (bladfilen, gammalAdress), med ?ar= och ?retur=. Är bladet inte nått (spärren),
    öppnas momentsidan i stället: uppgiftssidans spärr hade annars skickat eleven ut till retur-sidan. */
 if(ga){ var rq = ['ar', 'retur'].filter(function(k){ return q0.get(k); }).map(function(k){ return k + '=' + encodeURIComponent(q0.get(k)); }).join('&');
@@ -103,7 +105,7 @@ if(ga){ var rq = ['ar', 'retur'].filter(function(k){ return q0.get(k); }).map(fu
           location.replace(ga.sida + (ar0 ? '&ar=' + encodeURIComponent(ar0) : '')
             + '&retur=' + encodeURIComponent('../../k2/d2-byta-form/index.html' + (rq ? '?' + rq : ''))); return; }
         var gaLast = ga.moment && window.NivaRad && !window.NivaRad.nadd('k2d2', ga.moment, parseInt(ga.blad, 10));
-        location.replace(ga.sida ? ga.sida + (rq ? '?' + rq : '') : gaLast ? 'index.html?moment=' + ga.moment + (rq ? '&' + rq : '')
+        location.replace(ga.sida ? ga.sida + (rq ? (ga.sida.indexOf('?') < 0 ? '?' : '&') + rq : '') : gaLast ? 'index.html?moment=' + ga.moment + (rq ? '&' + rq : '')
           : 'uppgift.html?moment=' + ga.moment + '&blad=' + ga.blad + (rq ? '&' + rq : '')); return; }
 var M = window.Momentsida, el = M.el;
 var TAX = (window.K2_TAXONOMI && window.K2_TAXONOMI.noder) || [];
@@ -113,9 +115,6 @@ var UPPGIFT = 'uppgift.html';
 /* STÖD: k1 d4:s moment Bråkform och decimalform (innehållsfilen, "Stöd: Byta form": länk, ingen kopia). */
 var STOD = { nr: { etikett: 'Stöd:' }.etikett, namn: { etikett: 'Bråkform och decimalform' }.etikett,
              href: '../../k1/d4-brak-decimal/index.html?moment=brakdec' };
-/* RÄKNA MED FORMER: dagens tredje Öva-blad, kvar tills d5 migreras (rakna-former.html). */
-var RAKNA = { id: 'rakna-former', titel: { titel: 'Räkna med former' }.titel, nr: { etikett: 'Blad' }.etikett,
-              href: 'rakna-former.html' };
 
 /* METODTRÄNING: momentets drill i färdighetsträningen (innehållsfilen, "Metodträning": en generator per löv, utan fasta
    uppgifter, oförändrad). Lövet öppnar drillen i k2-ramen (?ko=&formaga=) i hela fönstret med Tillbaka hit — skalets
@@ -170,23 +169,9 @@ function visaMoment(m){
   S1.satt(true); if(S3) S3.satt(false);
 }
 
-// RÄKNA MED FORMER: bara Uppgifter, med bladet (nivå 1 och 2) på sin egen sida. Märket: kärna i åk 7, som löven
-// brak-add:rakna och brak-sub:rakna som bladet loggar på.
-var RAKNA_MARK = M.horisont({ ar: 7, roll: 'karna' }, TAX, ELEVENS_AR);
-function visaRakna(){
-  scen.innerHTML = '';
-  var S1 = M.sektion(scen, 'Uppgifter'), l1 = el('div', 'nf-lista'), a = el('a', 'nf-blad');
-  a.href = RAKNA.href;
-  a.appendChild(el('span', 'nf-nr', RAKNA.nr)); a.appendChild(el('span', null, RAKNA.titel));
-  l1.appendChild(a); S1.body.appendChild(l1);
-  // Som de andra momenten: Föreläsningar och Metodträning "Kommer senare" (ingen drill tills d5 migreras).
-  M.sektionKommer(scen, 'Föreläsningar');
-  M.metodtraning(scen, null);
-  S1.satt(true);
-}
 var moment = MOMENT.map(function(m){
   return { titel: M.horisont(m, TAX, ELEVENS_AR) + m.titel, id: m.id, kommer: false, valj: function(){ visaMoment(m); } };
-}).concat([ { titel: RAKNA_MARK + RAKNA.titel, id: RAKNA.id, kommer: false, valj: visaRakna } ]);
+});
 
 // TEST: "<Momentet>, Test 1" för alla tre momenten (blad-k2-d2-moment.js), på uppgiftssidan (?test=<id>).
 var TESTER = BF ? BF.TESTER.map(function(t){ return { id: t.id, titel: t.titel }; }) : [];

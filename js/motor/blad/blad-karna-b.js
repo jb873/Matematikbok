@@ -1118,6 +1118,104 @@ function provaMellanledLed(slag, t, n, k, vt, vn){
   return { ledOk: kt !== null && kt === kn && kt === k, orsak: ensam(vt) || ensam(vn) ? 'genvag' : null };
 }
 window.provaMellanledLed = provaMellanledLed;
+/* ══ BRÅK D5 (TILLÄGG, order Joachim 2026-12-23, "Bygg om Bråk d5 i k1-formatet") ══════════════════════════════════════
+   Två radfamiljer flyttade hit, bara tillägg: utan radtyperna ritas och rättas allt som förut.
+     brakSvar   BRÅKSVARSRADEN ur blad-k2-d5.js (svarBrakHTML och den femledade uppställningen, Joachim 2026-10-25):
+                svaret i enklaste form, över 1 i blandad form, rättat exakt (heltal, täljare och nämnare var för sig), så
+                9/6 underkänns där 1 1/2 krävs. Svarets rutor följer formen som i dag (heltal: en ruta; äkta bråk: täljare
+                och nämnare; blandad form: alla tre). rad.steg: femledad uppställning, uppgift = förlängningen (t · f)/(n · f)
+                = samma nämnare = sammanslaget = svaret; stegrutorna rättas på värdet (evalArith), var och en räknas, en tom
+                ruta färgas inte. rad.lucka: luckraden "☐ − 3/4 = 1 1/4" — luckan är svarsrutan med alla tre rutorna och
+                godtar ett heltal i heltalsrutan när svaret är ett heltal (2). rad.fraga: frågan och "Svar:". Utan
+                uttryck och fråga: lästalets "Svar:". rad.enhet efter rutan. Svaret är EN enhet och EN evidens (gruppens
+                löv); stegrutorna loggar inte.
+     formKedja  RÄKNA MED FORMER ur blad-k2-d2.js: formkedjan (uppgift = mellanled = svar, åttans fria kedja
+     blandKedja AK8_UI.kedjaRadHTML, rättad av Likhetsrattare.provaFormledKedja) och "Heltal och bråk" (svaret i blandad
+                form, frivilliga led bakom "+ led"). rad.fraga: radens rubrik (svarsformen) på bokstavens rad. Raden är EN
+                enhet och EN evidens på gruppens löv. ── */
+// ELEVTEXT som fält (ordagrant ur blad-k2-d5.js och blad-k2-d2.js).
+var BRAK5_TEXT = { svar: { etikett: 'Svar:' }.etikett, ratt: { text: 'rätt:' }.text };
+function brak5Text(s){ return s.t === 0 ? String(s.hel) : (s.hel ? s.hel + ' ' : '') + s.t + '/' + s.n; }
+function brak5Staplat(t, n){ return '<span class="ovn-brak"><span class="ovn-brak-taljare">' + t + '</span><span class="ovn-brak-strecket"></span><span class="ovn-brak-namnare">' + n + '</span></span>'; }
+function brak5Op(op){ return '<span class="ovn-text" style="margin:0 6px;">' + (op === '-' ? '\u2212' : op) + '</span>'; }
+// Svarets rutor (svarBrakHTML). hela: heltal, täljare och nämnare oavsett svaret (luckan).
+function brak5Rutor(svar, hela){
+  var c = function(kl, aria){ return '<input class="ovn-in brak-cell brak5-cell ' + kl + '" inputmode="numeric" autocomplete="off" aria-label="' + aria + '">'; };
+  if(!hela && svar.t === 0) return '<span class="brak-svar">' + c('brak-hel brak-heltal', 'heltal') + '</span>';
+  return '<span class="brak-svar">' + (hela || svar.hel > 0 ? c('brak-hel', 'heltal') : '')
+    + '<span class="ovn-brak brak-svar-frak">' + c('brak-t', 'täljare') + '<span class="ovn-brak-strecket"></span>' + c('brak-n', 'nämnare') + '</span></span>';
+}
+// Uppställningens rutor: ett bråk (gFrac) och förlängningen (t · f)/(n · f) (gProd), facit i data-svar.
+function brak5Steg(t, n){
+  var c = function(v){ return '<input class="ovn-in brak-steg-cell" data-svar="' + v + '" inputmode="numeric" autocomplete="off">'; };
+  return '<span class="ovn-brak brak-stegfrak"><span class="ovn-brak-taljare">' + c(t) + '</span><span class="ovn-brak-strecket"></span><span class="ovn-brak-namnare">' + c(n) + '</span></span>';
+}
+function brak5Prod(t, f, n){
+  var c = function(v){ return '<input class="ovn-in brak-steg-cell smal" data-svar="' + v + '" inputmode="numeric" autocomplete="off">'; };
+  var g = '<span class="prod-gng">\u00b7</span>';
+  return '<span class="ovn-brak brak-stegfrak brak-prodfrak"><span class="ovn-brak-taljare">' + c(t) + g + c(f) + '</span><span class="ovn-brak-strecket"></span>'
+    + '<span class="ovn-brak-namnare">' + c(n) + g + c(f) + '</span></span>';
+}
+/* BRÅKSVARETS PRÖVNING (ur blad-k2-d5.js): exakt — heltal, täljare och nämnare var för sig. hela (luckan): alla tre
+   rutorna finns; ett heltalssvar står i heltalsrutan med bråkrutorna tomma, ett äkta bråk med heltalsrutan tom (eller 0).
+   { status: 'tom' | 'ratt' | 'fel', ok }. Global (window.provaBrak5): grindarna prövar den utan sida. */
+function provaBrak5(svar, hel, t, n, hela){
+  var tom = function(v){ return String(v == null ? '' : v).replace(/[\s\u00a0\u202f]/g, '') === ''; };
+  var tal = function(v){ var s = String(v == null ? '' : v).replace(/[\s\u00a0\u202f]/g, ''); return /^\d+$/.test(s) ? parseInt(s, 10) : NaN; };
+  if(tom(hel) && tom(t) && tom(n)) return { status: 'tom', ok: false };
+  var ok;
+  if(svar.t === 0) ok = tal(hel) === svar.hel && (!hela || (tom(t) && tom(n)));
+  else if(svar.hel === 0) ok = (tom(hel) || tal(hel) === 0) && tal(t) === svar.t && tal(n) === svar.n;
+  else ok = tal(hel) === svar.hel && tal(t) === svar.t && tal(n) === svar.n;
+  return { status: ok ? 'ratt' : 'fel', ok: ok };
+}
+window.provaBrak5 = provaBrak5;
+/* "HELTAL OCH BRÅK" (ur blad-k2-d2.js, provaBlandKedja, Joachim 2026-11-10): svaret exakt i blandad form; rätt värde i
+   annan form underkänns med rättarens besked. Leden är frivilliga: ett ifyllt led rättas på värdet, och ett led som
+   redan är svaret underkänns. ledEls = de synliga ledens .ak8-expr i ordning. */
+function rk5Tom(s){ return String(s == null ? '' : s).replace(/[\s\u00a0\u202f]/g, '') === ''; }
+function rk5Heltal(s){ var x = String(s == null ? '' : s).replace(/[\s\u00a0\u202f]/g, '').replace(/[\u2212\u2013\u2014]/g, '-'); return /^-?\d+$/.test(x) ? parseInt(x, 10) : NaN; }
+function rk5ProvaBland(ledEls, helS, tS, nS, varde){
+  var R = window.Likhetsrattare, v = varde.t / varde.n, fin = { k: 'br', t: varde.t, n: varde.n };
+  var cellStatus = ledEls.map(function(){ return null; });
+  var fyllda = ledEls.filter(function(e){ return [].some.call(e.querySelectorAll('input'), function(i){ return !rk5Tom(i.value); }); });
+  var svarFylld = !rk5Tom(helS) || !rk5Tom(tS) || !rk5Tom(nS);
+  if(!fyllda.length && !svarFylld) return { status: 'tom', ok: false, svarOk: false, mellanOk: true, cellStatus: cellStatus, orsak: null, besked: '' };
+  var mellan = { ok: true, orsak: null };
+  fyllda.forEach(function(c){
+    var ok = Math.abs(R.mixedEval(c) - v) < 1e-9, o = ok ? null : 'fel';
+    if(ok && R.finalStatus(R.finalForm(c), fin, 'blandad').status === 'ratt'){ ok = false; o = 'genvagLed'; }
+    cellStatus[ledEls.indexOf(c)] = ok ? 'ok' : 'fel';
+    if(!ok && mellan.ok) mellan = { ok: false, orsak: o };
+  });
+  var st;
+  if(!svarFylld) st = { status: 'fel' };
+  else if(rk5Tom(tS) && rk5Tom(nS)){
+    var x = AK8_UI.pNum(helS);
+    st = (isFinite(x) && Math.abs(x - v) < 1e-9) ? { status: 'form', orsak: 'blandad' } : { status: 'fel' };
+  } else {
+    var h = rk5Tom(helS) ? 0 : rk5Heltal(helS);
+    st = isFinite(h) ? R.finalStatus(R.ffAv(h, rk5Heltal(tS), rk5Heltal(nS)), fin, 'blandad') : { status: 'fel' };
+  }
+  var svarOk = st.status === 'ratt', ok = svarOk && mellan.ok;
+  var orsak = (!mellan.ok && mellan.orsak !== 'fel') ? mellan.orsak : (st.status === 'form' ? st.orsak : null);
+  return { status: ok ? 'ratt' : 'fel', ok: ok, svarOk: svarOk, mellanOk: mellan.ok, cellStatus: cellStatus,
+           orsak: orsak, besked: orsak ? R.formledBesked(orsak) : '' };
+}
+// "+ led"/"− led" i Heltal och bråk följer läget; ett gömt led ritas om tomt (ur blad-k2-d2.js).
+function rk5Knappar(row){
+  var alla = row.querySelectorAll('.ak8-ledwrap').length, extra = row.querySelectorAll('.ak8-ledwrap.ak8-extra').length;
+  var mer = row.querySelector('[data-bmer]'), mindre = row.querySelector('[data-bmindre]');
+  if(mer) mer.hidden = extra === 0;
+  if(mindre) mindre.hidden = (alla - extra) === 0;
+}
+function rk5LedGom(row, w){
+  var roll = w.querySelector('[data-r]').getAttribute('data-r'), tmp = document.createElement('span');
+  tmp.innerHTML = AK8_UI.ledWrap(roll, 'ak8-extra');
+  w.parentNode.replaceChild(tmp.firstChild, w);
+  rk5Knappar(row);
+}
+/* ══ /BRÅK D5 ══ */
 /* INDRAG PÅ FORTSÄTTNINGSRADEN (Joachim 2026-12-23, Bråk d1 Bråk på tallinjen: "a) [tallinjen] A = ▢" och under den
    "B = ▢"): rad.forts med rad.indrag får en tom kolumn lika bred som bokstavens (ingen .ovn-label, så omnumreringen och K-A inte
    ser den), och kedjan står i linje med raden ovanför. Utan rad.indrag
@@ -1559,6 +1657,53 @@ function bladHTML(blad){
           + '<input class="ovn-in brak-cell" data-brakpar="' + encodeURIComponent(_bpar) + '" data-brakdel="n" data-visa="' + rad.svar + '" inputmode="numeric" autocomplete="off" aria-label="nämnare">'
           + '</span>';
         html += '</div>';
+        return;
+      }
+      /* ══ BRÅK D5 (2026-12-23): BRÅKSVARSRADEN (brakSvar) — se brak5Rutor. Klassen ovn-brak5 (inte brak-svar-rad: mellanled-grind
+         läser den klassen som "Skriv som bråk" med eget led). Raden bär facit (data-hel, data-t, data-n, data-facit). ══ */
+      if(rad.typ === 'brakSvar'){
+        var _b5 = rad.svar, _b5a = ' data-hel="' + _b5.hel + '" data-t="' + _b5.t + '" data-n="' + _b5.n + '" data-facit="' + brak5Text(_b5) + '"';
+        var _b5eq = '<span class="ovn-text femled-eq">=</span>', _b5en = rad.enhet ? '<span class="ovn-text brak5-enhet">' + rad.enhet + '</span>' : '';
+        if(rad.steg){
+          // FEMLEDAD UPPSTÄLLNING (blad-k2-d5.js): uppgift = (t · f)/(n · f) … = nt/L … = sammanslaget = svaret. Ett bråk som redan
+          // har den gemensamma nämnaren förlängs inte (f = 1) och står kvar. Tre termer: tätare (femled-tre). Mellanledet krävs.
+          var _s5 = rad.steg, _tm5 = function(del){ return _s5.termer.map(function(x){ return (x.op ? brak5Op(x.op) : '') + del(x); }).join(''); };
+          html += '<div class="ovn-brak-rad ovn-brak5 brak-femled' + (_s5.termer.length > 2 ? ' femled-tre' : '') + '" data-rad="' + radNummer + '" data-mellanled="kravt"' + _b5a + '>' + lbl(bokstav)
+            + '<span class="femled-grp">' + _tm5(function(x){ return brak5Staplat(x.t, x.n); }) + '</span>' + _b5eq
+            + '<span class="femled-grp">' + _tm5(function(x){ return x.f === 1 ? brak5Staplat(x.t, x.n) : brak5Prod(x.t, x.f, x.n); }) + '</span>' + _b5eq
+            + '<span class="femled-grp">' + _tm5(function(x){ return brak5Steg(x.nt, _s5.L); }) + '</span>' + _b5eq
+            + '<span class="femled-grp">' + brak5Steg(_s5.kombT, _s5.kombN) + '</span>' + _b5eq
+            + '<span class="femled-grp">' + brak5Rutor(_b5) + '</span>' + _b5en + '</div>';
+          return;
+        }
+        html += '<div class="ovn-brak-rad ovn-brak5' + (rad.lucka ? ' brak5-lucka' : rad.fraga ? ' brak-fragerad' : '') + '" data-rad="' + radNummer + '"' + (rad.lucka ? ' data-hela="1"' : '') + _b5a + '>' + lbl(bokstav);
+        if(rad.lucka) html += brak5Rutor(_b5, true) + '<span class="ovn-text ovn-num">' + matteUt(rad.lucka) + '</span>';
+        else if(rad.fraga) html += '<span class="ovn-text brak-fragetext">' + matteUt(rad.fraga) + '</span><span class="brak-svarlabel">' + BRAK5_TEXT.svar + '</span>' + brak5Rutor(_b5) + _b5en;
+        else if(rad.uttryck) html += '<span class="ovn-text ovn-num">' + matteUt(rad.uttryck) + '</span>' + _b5eq + brak5Rutor(_b5) + _b5en;
+        else html += '<span class="brak-svarlabel">' + BRAK5_TEXT.svar + '</span>' + brak5Rutor(_b5) + _b5en;
+        html += '</div>';
+        return;
+      }
+      /* ══ BRÅK D5 (2026-12-23): RÄKNA MED FORMER (formKedja, blandKedja), ur blad-k2-d2.js. Radens rubrik (rad.fraga,
+         svarsformen) står på bokstavens rad, kedjan under. Formkedjan: L0 och L1 synliga, L2 och L3 bakom "+ led"; varje cell
+         har sitt facit i data-visa (L0 ett korrekt led, de andra svaret). Heltal och bråk: två frivilliga led bakom egna
+         "+ led"/"− led" (attributen bytta, så att den delade "+ led"-logiken, som kräver två synliga led, inte tar raden). ══ */
+      if(rad.typ === 'formKedja' || rad.typ === 'blandKedja'){
+        var _rkL = lbl(bokstav), _rkF = rad.fraga ? fragaPaRaden(_rkL, bokstav, brakUt(rad.fraga)) : _rkL;
+        var _rkA = ' data-rad="' + radNummer + '" data-facit-html="' + encodeURIComponent(rad.facitHTML) + '"';
+        if(rad.typ === 'formKedja'){
+          var _rk = AK8_UI.kedjaRadHTML(radNummer, rad.vansterHTML).replace(/^<div class="ak8-rad ak8-rad-kedja ak8-lana" data-idx="\d+">/, function(){
+            return '<div class="ovn-brak-rad ak8-rad ak8-rad-kedja ak8-lana form-kedja"' + _rkA + ' data-formled="' + encodeURIComponent(JSON.stringify(rad.uppg)) + '"'
+              + (rad.ejExaktHTML ? ' data-ejexakt-html="' + encodeURIComponent(rad.ejExaktHTML) + '"' : '') + '>' + _rkF; });
+          _rk = _rk.replace('data-r="L0"', function(){ return 'data-r="L0" data-visa="' + rad.facitLed + '"'; });
+          ['L1', 'L2', 'L3'].forEach(function(r){ _rk = _rk.replace('data-r="' + r + '"', function(){ return 'data-r="' + r + '" data-visa="' + rad.facitSvar + '"'; }); });
+          html += _rk;
+        } else {
+          var _rkK = AK8_UI.kedjaRadHTML(0, '').match(/<button[\s\S]*<\/button>/)[0].replace('data-mer', 'data-bmer').replace('data-mindre', 'data-bmindre');
+          html += '<div class="ovn-brak-rad ak8-rad ak8-rad-kedja ak8-lana bland-kedja"' + _rkA + ' data-mellanled="frivilligt" data-varde="' + rad.varde.t + '/' + rad.varde.n + '">'
+            + _rkF + '<span class="ak8-q">' + rad.vansterHTML + '</span>' + AK8_UI.ledWrap('L0', 'ak8-extra') + AK8_UI.ledWrap('L1', 'ak8-extra')
+            + '<span class="bland-svar"><span class="ovn-text ak8-eq">=</span>' + brak5Rutor(rad.svar) + '</span>' + _rkK + '</div>';
+        }
         return;
       }
       // PRIOKEDJA: fri kedja med "+ led" — samma maskineri som Beräkna-kedjan (.ovn-berakna).
@@ -2962,6 +3107,37 @@ function bygg_blad(rotEl, blad){
     });
   });
   if(window.UppstYta && rotEl.querySelector('.ovn-uppst')) UppstYta.mult.bindMinne(rotEl);
+  /* BRÅK D5 (2026-12-23): RÄKNA MED FORMER. Formkedjans celler bygger staplade bråk med bråkknappen → åttans bindning
+     (AK8_UI.bindSheet: "+ led"/"− led", ⌫ ur ett byggt bråk, växande rutor), som på d2:s gamla blad; bara på ett blad med
+     kedjor. Heltal och bråk: egna "+ led"/"− led"; en ändrad ruta tar bort radens markering. Bråksvarsraden: en ändrad
+     svarsruta tar bort radens ✓/✗ och facit (svaret är en enhet). Utan raderna händer inget. */
+  if(window.AK8_UI && AK8_UI.bindSheet && rotEl.querySelector('.form-kedja, .bland-kedja')) AK8_UI.bindSheet(rotEl, { focus: false });
+  rotEl.querySelectorAll('.bland-kedja').forEach(function(row){
+    var mer = row.querySelector('[data-bmer]'), mindre = row.querySelector('[data-bmindre]');
+    mer.addEventListener('click', function(){
+      var d = row.querySelector('.ak8-ledwrap.ak8-extra'); if(!d) return;
+      d.classList.remove('ak8-extra'); var i0 = d.querySelector('input'); if(i0){ AK8_UI.grow(i0); i0.focus(); }
+      AK8_UI.rensaRad(row); rk5Knappar(row);
+    });
+    mindre.addEventListener('click', function(){
+      var syn = row.querySelectorAll('.ak8-ledwrap:not(.ak8-extra)'); if(!syn.length) return;
+      rk5LedGom(row, syn[syn.length - 1]); AK8_UI.rensaRad(row);
+      var kvar = row.querySelectorAll('.ak8-ledwrap:not(.ak8-extra) .ak8-in');
+      var f = kvar.length ? kvar[kvar.length - 1] : row.querySelector('.bland-svar input'); if(f) f.focus();
+    });
+    row.addEventListener('input', function(){
+      AK8_UI.rensaRad(row);
+      row.querySelectorAll('.bland-svar .brak-cell').forEach(function(c){ c.classList.remove('correct', 'wrong'); });
+    });
+    rk5Knappar(row);
+  });
+  rotEl.querySelectorAll('.ovn-brak5').forEach(function(row){
+    row.addEventListener('input', function(e){
+      if(!e.target.classList || !e.target.classList.contains('brak5-cell')) return;
+      row.querySelectorAll('.ovn-fasit, .ovn-mark').forEach(function(x){ x.remove(); });
+      row.querySelectorAll('.brak5-cell').forEach(function(c){ c.classList.remove('correct', 'wrong'); });
+    });
+  });
 
   // Flervalsknappar – markera valt alternativ
   rotEl.querySelectorAll('.ovn-val-grid').forEach(function(grid){
@@ -3139,6 +3315,8 @@ function bygg_blad(rotEl, blad){
     aktivaInputs = aktivaInputs.filter(function(inp){ return !inp.classList.contains('ovn-ml-in') && !inp.classList.contains('ovn-stam-in'); });
     // KONSTRUKTIONSRADEN rättas som EN enhet i egen loop nedan (rutorna har inget data-svar).    (2026-12-23, Bråk d4)
     aktivaInputs = aktivaInputs.filter(function(inp){ return !inp.classList.contains('ovn-konstr-in'); });
+    // BRÅK D5 (2026-12-23): bråksvarsraden (svaret en enhet, uppställningens steg) och Heltal och bråk rättas i egna loopar nedan.
+    aktivaInputs = aktivaInputs.filter(function(inp){ return !inp.classList.contains('brak5-cell') && !inp.classList.contains('brak-steg-cell'); });
     /* TRAPPAN (Joachims regel 2026-10-07): i förlängningens rad är rutorna EFTER radens första
        fel tysta — varken markering eller facitrad — tills ledet före är rätt. Bara den första
        felande rutan får sitt besked. Listan håller de rader som redan fått sitt fel och
@@ -3811,6 +3989,84 @@ function bygg_blad(rotEl, blad){
       var _gK = rad.closest('[data-logg]') || rad.closest('.ovn-grupp'), _nK = _gK && _gK.getAttribute('data-logg');
       if(_nK && window.AK8_UI && AK8_UI.loggaForstaForsoket) AK8_UI.loggaForstaForsoket(rad, loggStoreAv(_gK), _nK, resK.ok);
     });
+    /* BRÅK D5 (2026-12-23): BRÅKSVARSRADEN (ur blad-k2-d5.js). Uppställningens steg rättas på värdet (evalArith: "1·4", "8/2"
+       och "4" är rätt), var och en räknas, en tom ruta färgas inte och loggar inte. Svaret är EN enhet (provaBrak5): ✓/✗ och
+       facit efter raden, EN evidens på gruppens löv. */
+    rotEl.querySelectorAll('.ovn-brak5').forEach(function(row){
+      row.querySelectorAll('.brak-steg-cell').forEach(function(c){
+        c.classList.remove('correct', 'wrong', 'just-checked');
+        totalt++;
+        if(String(c.value).trim() === '') return;
+        var v5 = AK8_UI.evalArith(c.value), okC = isFinite(v5) && Math.abs(v5 - parseFloat(c.dataset.svar)) < 1e-9;
+        if(okC) ratt++;
+        c.classList.add(okC ? 'correct' : 'wrong');
+      });
+      totalt++;
+      row.querySelectorAll('.ovn-fasit, .ovn-mark').forEach(function(x){ x.remove(); });
+      var bx5 = [].slice.call(row.querySelectorAll('.brak-svar .brak5-cell'));
+      bx5.forEach(function(b){ b.classList.remove('correct', 'wrong', 'just-checked'); });
+      var v5r = function(k){ var e = row.querySelector('.brak-svar .brak-' + k); return e ? e.value : ''; };
+      var r5 = provaBrak5({ hel: +row.dataset.hel, t: +row.dataset.t, n: +row.dataset.n }, v5r('hel'), v5r('t'), v5r('n'), row.dataset.hela === '1');
+      if(r5.status === 'tom') return;   // obesvarad: räknas i nämnaren, ingen markering
+      bx5.forEach(function(b){ if(String(b.value).trim() !== '') b.classList.add(r5.ok ? 'correct' : 'wrong'); });
+      var mk5 = document.createElement('span'); mk5.className = 'ovn-mark ' + (r5.ok ? 'ok' : 'fel'); mk5.textContent = r5.ok ? '✓' : '✗';
+      row.appendChild(mk5);
+      if(r5.ok) ratt++;
+      else { var f5 = document.createElement('span'); f5.className = 'ovn-fasit'; f5.innerHTML = MELLANLED_TEXT.ratt + ' ' + matteUt(row.dataset.facit); row.appendChild(f5); }
+      var _g5 = row.closest('[data-logg]') || row.closest('.ovn-grupp'), _n5 = _g5 && _g5.getAttribute('data-logg');
+      if(_n5 && window.AK8_UI && AK8_UI.loggaForstaForsoket) AK8_UI.loggaForstaForsoket(row, loggStoreAv(_g5), _n5, r5.ok);
+    });
+    /* BRÅK D5 (2026-12-23): FORMKEDJAN (Räkna med former, ur blad-k2-d2.js). Mellanled, tillagda led och svar rättas som EN
+       enhet av Likhetsrattare.provaFormledKedja; beskedet säger vad som är fel, facit visar ett korrekt led och svaret.
+       Cellerna bakom "+ led" som inte lagts till räknas inte. */
+    rotEl.querySelectorAll('.form-kedja').forEach(function(row){
+      AK8_UI.rensaRad(row);
+      totalt++;
+      var celler = AK8_UI.kedjaCeller(row).filter(function(e){ return !e.closest('.ak8-extra'); });
+      var uppg = JSON.parse(decodeURIComponent(row.dataset.formled));
+      var rk = window.Likhetsrattare.provaFormledKedja(celler, uppg);
+      if(rk.status === 'tom') return;
+      celler.forEach(function(c, k){
+        var st = rk.cellStatus[k]; if(!st) return;
+        c.querySelectorAll('.ak8-in').forEach(function(inp){ if(String(inp.value).trim() !== '') inp.classList.add(st === 'ok' ? 'ak8-ok' : 'ak8-fel'); });
+      });
+      AK8_UI.markera(row, rk.ok);
+      if(rk.ok) ratt++;
+      else {
+        var bes = rk.besked && row.dataset.ejexaktHtml ? rk.besked.replace('{brak}', decodeURIComponent(row.dataset.ejexaktHtml)) : rk.besked;
+        var fk = document.createElement('span'); fk.className = 'ak8-fasit ovn-fasit';
+        fk.innerHTML = (bes ? bes + ' ' : '') + BRAK5_TEXT.ratt + ' ' + decodeURIComponent(row.dataset.facitHtml);
+        row.appendChild(fk);
+      }
+      var _gk = row.closest('[data-logg]'), _nk = _gk && _gk.getAttribute('data-logg');
+      if(_nk && AK8_UI.loggaForstaForsoket) AK8_UI.loggaForstaForsoket(row, loggStoreAv(_gk), _nk, rk.ok);
+    });
+    // BRÅK D5 (2026-12-23): HELTAL OCH BRÅK (ur blad-k2-d2.js): svaret i blandad form, frivilliga led (rk5ProvaBland).
+    rotEl.querySelectorAll('.bland-kedja').forEach(function(row){
+      AK8_UI.rensaRad(row);
+      var celler = row.querySelectorAll('.bland-svar .brak-cell');
+      celler.forEach(function(c){ c.classList.remove('correct', 'wrong', 'just-checked'); });
+      totalt++;
+      var leds = AK8_UI.kedjaCeller(row).filter(function(e){ return !e.closest('.ak8-extra'); });
+      var q5 = function(k){ var e = row.querySelector('.bland-svar .brak-' + k); return e ? e.value : ''; };
+      var vd = row.dataset.varde.split('/');
+      var rb = rk5ProvaBland(leds, q5('hel'), q5('t'), q5('n'), { t: parseInt(vd[0], 10), n: parseInt(vd[1], 10) });
+      if(rb.status === 'tom') return;
+      leds.forEach(function(c, k){
+        var st = rb.cellStatus[k]; if(!st) return;
+        c.querySelectorAll('.ak8-in').forEach(function(inp){ if(!rk5Tom(inp.value)) inp.classList.add(st === 'ok' ? 'ak8-ok' : 'ak8-fel'); });
+      });
+      celler.forEach(function(c){ if(!rk5Tom(c.value)) c.classList.add(rb.svarOk ? 'correct' : 'wrong'); });
+      AK8_UI.markera(row, rb.ok);
+      if(rb.ok) ratt++;
+      else {
+        var fb = document.createElement('span'); fb.className = 'ak8-fasit ovn-fasit';
+        fb.innerHTML = (rb.besked ? rb.besked + ' ' : '') + BRAK5_TEXT.ratt + ' ' + decodeURIComponent(row.dataset.facitHtml);
+        row.appendChild(fb);
+      }
+      var _gb = row.closest('[data-logg]'), _nb = _gb && _gb.getAttribute('data-logg');
+      if(_nb && AK8_UI.loggaForstaForsoket) AK8_UI.loggaForstaForsoket(row, loggStoreAv(_gb), _nb, rb.ok);
+    });
     // ÖPPEN TALFÖLJD: rättas mot villkoret, inte mot ett facit. Hela raden är ETT svar.
     rotEl.querySelectorAll('.ovn-oppenfoljd').forEach(function(rad){
       totalt++;
@@ -4018,6 +4274,25 @@ function bygg_blad(rotEl, blad){
     rotEl.querySelectorAll('.ovn-tecken .ak8-chip').forEach(function(c){ c.classList.remove('sel', 'ratt', 'fel'); });   // teckenrutan
     rotEl.querySelectorAll('.ovn-ftrad').forEach(function(d){ ftradRensa(d); if(d.__ft) d.__ft.satt(null); });   // faktorträden tomma
     rotEl.querySelectorAll('.ovn-rut').forEach(function(r){ r.classList.remove('fylld', 'ratt', 'fel'); });   // rutnätet (2026-12-23)
+    /* BRÅK D5 (2026-12-23, ur blad-k2-d2.js): formkedjans celler tomma (byggda bråk bort, en tom textruta kvar), tillagda
+       led gömda och knapparna i startläget; Heltal och bråk: leden gömda och tomma. */
+    rotEl.querySelectorAll('.form-kedja').forEach(function(row){
+      AK8_UI.rensaRad(row);
+      row.querySelectorAll('.ak8-expr').forEach(function(e){
+        e.querySelectorAll('[data-byggd]').forEach(function(w){ w.remove(); });
+        var txt = e.querySelectorAll('.ak8-exprtxt');
+        for(var k = 1; k < txt.length; k++) txt[k].remove();
+        if(txt[0]){ txt[0].value = ''; AK8_UI.grow(txt[0]); }
+      });
+      [].slice.call(row.querySelectorAll('.ak8-ledwrap')).forEach(function(w, k){ if(k >= 2) w.classList.add('ak8-extra'); });
+      var mer = row.querySelector('[data-mer]'), mindre = row.querySelector('[data-mindre]');
+      if(mer) mer.hidden = false;
+      if(mindre) mindre.hidden = true;
+    });
+    rotEl.querySelectorAll('.bland-kedja').forEach(function(row){
+      AK8_UI.rensaRad(row);
+      row.querySelectorAll('.ak8-ledwrap').forEach(function(w){ rk5LedGom(row, w); });
+    });
     rotEl.querySelectorAll('.ovn-fasit, .ovn-mark').forEach(function(f){ f.remove(); });
     // Nollställ flervalsknappar – ta bort vald, rätt och fel
     rotEl.querySelectorAll('.ovn-val-grid').forEach(function(grid){

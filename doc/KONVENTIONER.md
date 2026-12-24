@@ -516,6 +516,45 @@ NYCKLAR: inga (dagens sida hade en nivå utan spärr). EVIDENSEN: dagens blad lo
 samma löv som momenten, så ingen post flyttas. Grinden: verktyg/spec-fuzz-k2-moment.js (d4: 153 deluppgifter mot facit,
 texterna ordagrant, konstruktionsradernas villkor genom provaKonstr, spärrens ordning och den gamla adressen; --sabba d4).
 
+BRÅK D5 I K1-FORMATET (Joachim 2026-12-23): kapitel 2:s Del 5 Addition och subtraktion med bråk (ak7/k2/d5-addsub-brak) är
+en momentsida som d1–d4, med uppgift.html bredvid. Tre moment, ett per löv, alla kärna i åk 7 (märket ur taxonomin):
+Addition med bråk (as-add, brak-add:rakna, metodträning raknaEngine('addition'), ?ko=brak-add&formaga=rakna), Heltal minus
+bråk (as-heltal, brak-sub:heltal, ingen egen drill: "Metodträning: Kommer senare") och Subtraktion med bråk (as-sub,
+brak-sub:rakna, raknaEngine('subtraktion'), ?ko=brak-sub). Låna i blandad form (brak-lana:rakna, åk 8) ingår inte; lövet
+och lanaEngine står kvar orörda, lånuppgifterna följer inte med. I varje moment Blad 1–3 (A och B), spärren
+(k2d5_naddNiva<n>_as-<moment>), "<Momentet>, Test 1" (add1, heltal1, sub1). Innehållet: doc/innehall/k2-d5-addsub-brak-k1.md
+(162 deluppgifter). Momentfilen: js/motor/blad/blad-k2-d5-moment.js (BLAD_K2_AS); varje grupp loggar på momentets löv i
+kapitel 2:s store (avvikelse 1: addition i blandad form på brak-add:rakna, subtraktion utan lån på brak-sub:rakna, heltal
+minus bråk, också RK:s, på brak-sub:heltal, raderna via decimalform efter räknesättet). RADERNA, inga nya radtyper (dagens
+d5-rader och d2:s formkedja flyttade till bladkärnan, bara tillägg): BRÅKSVARSRADEN (typ 'brakSvar': svaret i enklaste
+form, över 1 i blandad form, rättat exakt — heltal, täljare och nämnare var för sig, så 9/6 underkänns där 1 1/2 krävs;
+rutorna följer svarets form; rad.steg den femledade uppställningen vid olika nämnare, (t · f)/(n · f) med f = L/n, ett
+bråk som redan har nämnaren L står kvar, stegen rättas på värdet och mellanledet krävs, data-mellanled 'kravt' på raden;
+rad.fraga "Vilket tal ska adderas …"; utan uttryck lästalets "Svar: ▢ km"; svaret är en enhet och en evidens; prövningen
+window.provaBrak5; klassen ovn-brak5, inte brak-svar-rad), LUCKRADEN ☐ − BRÅK (brakSvar med rad.lucka: luckan har alla
+tre rutorna, rättas som svarsrutan och godtar ett heltal i heltalsrutan när svaret är ett heltal, "☐ − 3/4 = 1 1/4" ger 2),
+luckraden i täljaren ("3/10 + ▢/10 = 7/10", lucka med tabb), formkedjan med decimalrutan (via decimalform: vänsterledet
+står, ett decimaltal; minuterna i den vanliga talrutan) och RÄKNA MED FORMER (typ 'formKedja' och 'blandKedja' ur
+blad-k2-d2.js: formkedjan rättad av Likhetsrattare.provaFormledKedja, "Heltal och bråk" med svaret i blandad form och
+frivilliga led; radens rubrik, svarsformen, på bokstavens rad; åttans kedjebindning AK8_UI.bindSheet på bladet; sidan laddar
+likhetsrattare.js). Blandad form räknas utan uppställning, som i dag. POOL FÖR NYTT BLAD (avvikelse 2): d2:s sex RK-pooler
+ordagrant i momentfilen (BLAD_K2_AS.RK), delade efter räknesätt: Addition alla med + (29), Heltal minus bråk heltal − bråk
+(7), Subtraktion övriga med − utom de fyra med lån (40). Blad 3 (A och B) har "Nytt blad med andra tal": Räkna med former
+ritas om med lika många rader, olika grupper ur momentets pool i gruppordning och inget tal från bladet före; resten av
+bladet står kvar (blad.nyttBlad, ingen genId). Räkna med former i d2 är borttagen: raden på momentsidan, rakna-former.html
+och blad-k2-d2.js (ingen annan sida läste den; k2-ramens skripttagg borta). blad-k2-d5.js (1018 → 509 rader) bär bara
+hjälparna, poolerna, generatorerna och talbanken (k2-ramens drillar och spec-fuzz-k2-blad); utdata oförändrad (sha256 med
+samma slump). DE GAMLA ADRESSERNA (?visa=uppgift:<n>, nivån i brak5_niva_<flik>): 1 Förläng en nämnare → Addition Blad 1A;
+2 Förläng båda nämnarna nivå 1 → Addition Blad 1A (4 mot 4 med Subtraktion), nivå 2 → Addition Blad 3A; 3 Blandad form
+nivå 1 → Addition Blad 3A, nivå 2 → Subtraktion Blad 3A; 4 Problem (tom) → sidan; ?visa=rakna (d2:s ?visa=uppgift:3 och
+?moment=rakna-former) → Subtraktion Blad 3A; ?ar= och ?retur= följer med, ett låst blad öppnar momentsidan. SPÄRRENS GAMLA
+NYCKLAR, generöst och bara tillägg: brak5_naddNiva2_forlang2 och brak5_naddNiva2_blandad öppnar Blad 3 i Addition och
+Subtraktion, brak2_naddNiva2_rakna Blad 3 i alla tre. EVIDENSEN: dagens d5-blad loggade inte, d2:s Räkna med former loggade
+på brak-add:rakna och brak-sub:rakna (samma löv som nu; heltal minus bråk går inte att skilja ut, loggen bär inte
+uppgiften), och ingen källa i åk 7 loggar additioner på brak-lana:rakna; ingen post flyttas. Grindarna:
+verktyg/spec-fuzz-k2-moment.js (d5: svar, uttryck och uppställningens faktorer mot facit, pooler, nytt blad, provaBrak5,
+spärren och de gamla adresserna; --sabba d5) och spec-fuzz-k2-blad.js (Räkna med former ur d5:s Blad 3).
+
 UPPGIFTER (blad)
 - Blad = nivå + ev. variant: "Blad 1A", "Blad 1B", "Blad 2" — utan mellanslag;
   bokstav BARA vid flera varianter (speglar K-A).
