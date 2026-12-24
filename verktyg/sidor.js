@@ -120,6 +120,11 @@ function blad(){
   return ut.filter(p => !GAMLA.has(p)).sort();
 }
 
+/* MELLANLEDETS MOTPROV (mellanled-grind --sabba-genvag, Joachim 2026-12-23 efter 013deaf punkt 9): bladet där
+   motprovet öppnar genvägen och grinden ska fälla — Bråk d3 Förlänga bråk Blad 1 (mellanledsraden, rättad i bladkärnan
+   med window.provaMellanledLed). Uppgiftssidorna står inte i blad() (de bygger ett blad per adress), så adressen står här. */
+function mellanledProv(){ return ['ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=1A']; }
+
 function allaHtml(){ return htmlUnder(ROOT).map(rel).filter(p => !GAMLA.has(p)).sort(); }
 
 /* --lista i varje verktyg: skriver verktygets egen sidmängd och slutar. Det är så
@@ -130,7 +135,7 @@ function lista(args, mangd){
   return true;
 }
 
-module.exports = { alla, blad, allaHtml, lista, motorfiler, MOTOR, MOTORMAPP, EJ_MOTOR, GAMLA, ROOT };
+module.exports = { alla, blad, allaHtml, mellanledProv, lista, motorfiler, MOTOR, MOTORMAPP, EJ_MOTOR, GAMLA, ROOT };
 
 if(require.main === module){
   const a = process.argv.slice(2);

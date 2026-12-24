@@ -370,15 +370,18 @@ function formRuta(f){
     return '<span class="ovn-blandad" style="display:inline-flex;align-items:center;gap:4px;">'
       + '<input class="ovn-in brak-cell brak-hel" data-blandadhel="1" data-svar="' + bm[1] + '"' + fri + ' inputmode="numeric" autocomplete="off" aria-label="heltal">'
       + formRuta({ form: 'enklaste', svar: bm[2] + '/' + bm[3], valfri: f.valfri })
+      + (f.enhet ? '<span class="ovn-text"> ' + f.enhet + '</span>' : '')   // ENHETEN (Joachim 2026-12-23): i samma omslutning
       + '</span>';
   }
   if(f.form === 'taljare'){
     var tpar = f.svar + '/' + f.namnare;
-    return '<span class="ovn-brak brak-svar-frak">'
+    return (f.enhet ? '<span class="ovn-enhetsruta" style="display:inline-flex;align-items:center;gap:4px;">' : '') + '<span class="ovn-brak brak-svar-frak">'
       + '<input class="ovn-in brak-cell" data-brakpar="' + encodeURIComponent(tpar) + '" data-brakensam="1"' + fri + ' data-brakdel="t" data-visa="' + tpar + '" inputmode="numeric" autocomplete="off" aria-label="täljare">'
       + '<span class="ovn-brak-strecket"></span>'
       + '<span class="ovn-brak-namnare">' + f.namnare + '</span>'
-      + '</span>';
+      + '</span>'
+      // ENHETEN EFTER TÄLJARRUTAN (Joachim 2026-12-23, Bråk d3: "▢/6 dl"): i samma omslutning; utan f.enhet som förut.
+      + (f.enhet ? '<span class="ovn-text"> ' + f.enhet + '</span></span>' : '');
   }
   if(f.form === 'brak' || f.form === 'enklaste' || f.form === 'hundradelar' || f.form === 'exakt'){
     /* FLERA PAR (f.svar 'a/b|c/d', procent Procentenheter 2026-12-18: "0,3/1,5" med decimalkomma eller punkt): rutorna
@@ -1061,6 +1064,36 @@ function loggStoreAv(el){
 /* Rutnätets och de tre sättens facit (ELEVTEXT som fält, ordagrant ur blad-k2-d1.js). */
 var RUTNAT_TEXT = { du: { text: 'du markerade' }.text, ska: { text: 'ska vara' }.text,
                     tre: { text: 'tre olika bråk lika med' }.text, tex: { text: 't.ex.' }.text };
+/* Mellanledsradens och stambråksradens texter (ELEVTEXT som fält, ordagrant ur blad-k2-d3.js; Bråk d3 2026-12-23). */
+var MELLANLED_TEXT = { ratt: { text: 'rätt svar:' }.text, stam: { text: 'Ett stambråk:' }.text,
+                       stamFacit: { text: '1 i täljaren, ett heltal ≥ 2 i nämnaren' }.text };
+/* Mellanledsradens facit, staplat så som eleven skriver det (ur blad-k2-d3.js, Joachim 2026-10-25): 4/2 över 6/2 = 2/3. */
+function mellanledFacitHTML(slag, t, n, k, blandad){
+  var tkn = slag === 'forlang' ? ' · ' : '/', T = slag === 'forlang' ? t * k : t / k, N = slag === 'forlang' ? n * k : n / k;
+  var st = function(a, b){ return '<span class="ovn-brak"><span class="ovn-brak-taljare">' + a + '</span><span class="ovn-brak-strecket"></span><span class="ovn-brak-namnare">' + b + '</span></span>'; };
+  var eq = '<span class="ovn-text" style="margin:0 4px;">=</span>';
+  var ut = st(t + tkn + k, n + tkn + k) + eq + st(T, N);
+  if(blandad && T > N) ut += eq + '<span class="ovn-text ovn-num" style="margin-right:4px;">' + Math.floor(T / N) + '</span>' + (T % N ? st(T % N, N) : '');
+  return ut;
+}
+/* MELLANLEDETS PRÖVNING (ur blad-k2-d3.js, Joachim 2026-10-25): vt och vn är ledets rutor. Förläng: talet och faktorn
+   (2 · 3 eller 3 · 2), förkorta: talet delat med faktorn (4/2). ledOk: samma faktor uppe och nere och den faktor uppgiften
+   säger. orsak 'genvag': en ruta i ledet är ett ensamt tal (svaret, inte steget) — fälls. Global (window.provaMellanledLed)
+   så att mellanled-grind --sabba-genvag kan öppna genvägen och se grinden fälla; rättningen anropar den globala. */
+function provaMellanledLed(slag, t, n, k, vt, vn){
+  var led = function(v, bas){
+    var s = AK8_UI.avTusental(String(v == null ? '' : v)).replace(/\s+/g, '').replace(/[*×x⋅]/g, '·');
+    var m = slag === 'forlang' ? s.match(/^(\d+)·(\d+)$/) : s.match(/^(\d+)[\/:÷](\d+)$/);
+    if(!m) return null;
+    var a = +m[1], b2 = +m[2];
+    if(slag === 'forkort') return a === bas ? b2 : null;
+    return a === bas ? b2 : (b2 === bas ? a : null);
+  };
+  var ensam = function(v){ return /^\d+$/.test(String(v == null ? '' : v).replace(/\s+/g, '')); };
+  var kt = led(vt, t), kn = led(vn, n);
+  return { ledOk: kt !== null && kt === kn && kt === k, orsak: ensam(vt) || ensam(vn) ? 'genvag' : null };
+}
+window.provaMellanledLed = provaMellanledLed;
 /* INDRAG PÅ FORTSÄTTNINGSRADEN (Joachim 2026-12-23, Bråk d1 Bråk på tallinjen: "a) [tallinjen] A = ▢" och under den
    "B = ▢"): rad.forts med rad.indrag får en tom kolumn lika bred som bokstavens (ingen .ovn-label, så omnumreringen och K-A inte
    ser den), och kedjan står i linje med raden ovanför. Utan rad.indrag
@@ -1766,9 +1799,19 @@ function bladHTML(blad){
       if(rad.typ === 'brak' || rad.typ === 'brakLucka'){
         html += '<div class="ovn-brak-rad" data-rad="' + radNummer + '">';
         html += lbl(bokstav);
+        /* FAKTORN I TÄLJARE OCH NÄMNARE (tillägg 2026-12-23, Bråk d3 luckraden: "3/7 = (3 · ▢)/(7 · ▢) = 12/28",
+           "21/28 = (21/▢)/(28/▢) = 3/4"): luckaPos 'bada', rad.vanster (bråket före, staplat), rad.taljare och rad.namnare
+           med '__', båda luckorna bär rad.svar; rad.hoger staplat. Utan luckaPos 'bada' som förut. */
+        var _lb = rad.typ === 'brakLucka' && rad.luckaPos === 'bada';
+        if(_lb && rad.vanster) html += '<span class="ovn-text ovn-num">' + matteUt(rad.vanster) + '</span><span class="ovn-text">=</span>';
         // Bråk-blocket
         html += '<span class="ovn-brak">';
-        if(rad.typ === 'brakLucka' && rad.luckaPos === 'taljare'){
+        if(_lb){
+          var _lbIn = '<input class="ovn-in lucka" data-svar="' + rad.svar + '" inputmode="numeric" autocomplete="off" style="width:56px;height:34px;font-size:17px;">';
+          html += '<span class="ovn-brak-taljare">' + rad.taljare.split('__').join(_lbIn) + '</span>'
+            + '<span class="ovn-brak-strecket"></span>'
+            + '<span class="ovn-brak-namnare">' + rad.namnare.split('__').join(_lbIn) + '</span>';
+        } else if(rad.typ === 'brakLucka' && rad.luckaPos === 'taljare'){
           // täljaren innehåller en lucka, t.ex. "706 · __"
           var tBitar = rad.taljare.split('__');
           html += '<span class="ovn-brak-taljare">' + tBitar[0]
@@ -1794,7 +1837,7 @@ function bladHTML(blad){
         html += '<span class="ovn-text">=</span>';
         if(rad.typ === 'brakLucka'){
           // facit står efter likhetstecknet (eleven löser luckan i bråket)
-          html += '<span class="ovn-text ovn-num">' + rad.hoger + '</span>';
+          html += '<span class="ovn-text ovn-num">' + (_lb ? matteUt(rad.hoger) : rad.hoger) + '</span>';
         } else {
           html += '<input class="ovn-in" data-svar="' + rad.svar
             + '" inputmode="decimal" autocomplete="off">';
@@ -1825,6 +1868,42 @@ function bladHTML(blad){
          rätt antal rutor så andelen stämmer"): rad.etikett (bråket, staplat) och rad.celler rutor att klicka (markerad eller
          inte). Rättas som dagens blad på ANTALET markerade rutor mot rad.antal: en enhet i nämnaren, en evidens. Ingen ruta
          markerad = obesvarad. Rättningen i Kontrollera (.ovn-rutnat). */
+      /* MELLANLEDSRADEN (Joachim 2026-10-25; flyttad ur blad-k2-d3.js till bladkärnan 2026-12-23, Bråk d3 i k1-formatet):
+         förläng 2/9 = (2 · 3)/(9 · 3) = 6/27, förkorta 4/14 = (4/2)/(14/2) = 2/7. rad.slag 'forlang' | 'forkort', rad.t, rad.n,
+         rad.k (faktorn). rad.fastN: svarets nämnare står ("= ▢/24"). rad.blandad: efter svaret blandad form ("72/20 =
+         (72/4)/(20/4) = 18/5 = 3 3/5"). rad.fore: text före bråket ("Förläng med 8:", "och"); rad.efter: text efter kedjan
+         ("och 3/8"). Raden är EN enhet och EN evidens och rättas i Kontrollera som dagens d3: samma faktor uppe och nere,
+         rätt faktor, ett led som redan är svaret (ett ensamt tal) fälls, och svarsrutorna rätt. */
+      if(rad.typ === 'mellanled'){
+        var _mk = rad.k, _mf = rad.slag === 'forlang', _mT = _mf ? rad.t * _mk : rad.t / _mk, _mN = _mf ? rad.n * _mk : rad.n / _mk;
+        var _mbl = rad.blandad && _mT > _mN ? { hel: Math.floor(_mT / _mN), t: _mT % _mN } : null;
+        var _min = function(kl, attr, im, aria, bred){ return '<input class="ovn-in brak-cell ovn-ml-in ' + kl + '"' + attr + ' inputmode="' + im
+          + '" autocomplete="off" aria-label="' + aria + '"' + (bred ? ' style="min-width:64px;"' : '') + '>'; };
+        var _mled = function(tal){ return _mf ? tal + '·' + _mk + '|' + _mk + '·' + tal : tal + '/' + _mk; };
+        var _msv = function(kl, v, aria){ return _min(kl, ' data-svar="' + v + '" data-visa="' + v + '"', 'numeric', aria); };
+        var _mst = function(t, n){ return '<span class="ovn-brak"><span class="ovn-brak-taljare">' + t + '</span><span class="ovn-brak-strecket"></span><span class="ovn-brak-namnare">' + n + '</span></span>'; };
+        var _meq = '<span class="ovn-text" style="margin:0 4px;">=</span>';
+        html += '<div class="ovn-rad ovn-mlrad" data-rad="' + radNummer + '" data-slag="' + (_mf ? 'forlang' : 'forkort') + '" data-t="' + rad.t
+          + '" data-n="' + rad.n + '" data-k="' + _mk + '"' + (_mbl ? ' data-blandad="1"' : '') + '>' + lbl(bokstav);
+        if(rad.fore) html += '<span class="ovn-text" style="margin-right:6px;">' + matteUt(rad.fore) + '</span>';
+        html += _mst(rad.t, rad.n) + _meq
+          + _mst(_min('ovn-ml-led ovn-ml-t', ' data-mellan="' + _mled(rad.t) + '" data-visa="' + _mled(rad.t).split('|')[0] + '"', 'text', 'täljarens led', true),
+                 _min('ovn-ml-led ovn-ml-n', ' data-mellan="' + _mled(rad.n) + '" data-visa="' + _mled(rad.n).split('|')[0] + '"', 'text', 'nämnarens led', true))
+          + _meq + _mst(_msv('ovn-ml-svt', _mT, 'täljare'), rad.fastN ? _mN : _msv('ovn-ml-svn', _mN, 'nämnare'));
+        if(_mbl) html += _meq + _msv('ovn-ml-hel', _mbl.hel, 'heltal') + (_mbl.t ? _mst(_msv('ovn-ml-blt', _mbl.t, 'täljare'), _msv('ovn-ml-bln', _mN, 'nämnare')) : '');
+        if(rad.efter) html += '<span class="ovn-text" style="margin-left:8px;">' + matteUt(rad.efter) + '</span>';
+        html += '</div>';
+        return;
+      }
+      /* STAMBRÅKSRADEN (flyttad ur blad-k2-d3.js 2026-12-23): öppen, alla 1/n med n ≥ 2 godkänns. EN enhet, EN evidens. */
+      if(rad.typ === 'stambrak'){
+        html += '<div class="ovn-rad ovn-stamrad" data-rad="' + radNummer + '">' + lbl(bokstav)
+          + '<span class="ovn-text" style="margin-right:10px;">' + MELLANLED_TEXT.stam + '</span>'
+          + '<span class="ovn-brak"><span class="ovn-brak-taljare"><input class="ovn-in brak-cell ovn-stam-in ovn-stam-t" data-visa="1" inputmode="numeric" autocomplete="off" aria-label="täljare"></span>'
+          + '<span class="ovn-brak-strecket"></span>'
+          + '<span class="ovn-brak-namnare"><input class="ovn-in brak-cell ovn-stam-in ovn-stam-n" data-visa="5" inputmode="numeric" autocomplete="off" aria-label="nämnare"></span></span></div>';
+        return;
+      }
       if(rad.typ === 'rutnat'){
         var _rn = '';
         for(var _ri = 0; _ri < rad.celler; _ri++) _rn += '<span class="ovn-rut" data-i="' + _ri + '"></span>';
@@ -3013,6 +3092,8 @@ function bygg_blad(rotEl, blad){
     aktivaInputs = aktivaInputs.filter(function(inp){ return !inp.classList.contains('ovn-oppen-in'); });
     // TRE OLIKA SÄTT rättas som EN enhet i egen loop nedan (rutorna har inget data-svar).    (2026-12-23)
     aktivaInputs = aktivaInputs.filter(function(inp){ return !inp.classList.contains('ovn-tresatt-in'); });
+    // MELLANLEDSRADEN och STAMBRÅKSRADEN rättas som EN enhet var i egna loopar nedan.    (2026-12-23, Bråk d3)
+    aktivaInputs = aktivaInputs.filter(function(inp){ return !inp.classList.contains('ovn-ml-in') && !inp.classList.contains('ovn-stam-in'); });
     /* TRAPPAN (Joachims regel 2026-10-07): i förlängningens rad är rutorna EFTER radens första
        fel tysta — varken markering eller facitrad — tills ledet före är rätt. Bara den första
        felande rutan får sitt besked. Listan håller de rader som redan fått sitt fel och
@@ -3620,6 +3701,51 @@ function bygg_blad(rotEl, blad){
              rad.appendChild(fT); }
       var _gT = rad.closest('[data-logg]') || rad.closest('.ovn-grupp'), _nT = _gT && _gT.getAttribute('data-logg');
       if(_nT && window.AK8_UI && AK8_UI.loggaForstaForsoket) AK8_UI.loggaForstaForsoket(rad, loggStoreAv(_gT), _nT, okT);
+    });
+    /* MELLANLEDSRADEN (2026-12-23, ur blad-k2-d3.js, Joachim 2026-10-25): raden är EN enhet, ledet och svaret. Ledet: i
+       täljaren det givna talet och faktorn (2 · 3 eller 3 · 2), i nämnaren samma faktor; vid förkortning talet delat med
+       faktorn (4/2). Samma faktor uppe och nere, och den faktor uppgiften säger. Ett led som är ett ensamt tal är genvägen
+       (svaret, inte steget) och fälls. */
+    rotEl.querySelectorAll('.ovn-mlrad').forEach(function(row){
+      totalt++;
+      row.querySelectorAll('.ovn-fasit, .ovn-mark').forEach(function(x){ x.remove(); });
+      var celler = [].slice.call(row.querySelectorAll('.ovn-ml-in'));
+      celler.forEach(function(c){ c.classList.remove('correct', 'wrong', 'just-checked'); });
+      if(celler.every(function(c){ return String(c.value).trim() === ''; })) return;   // obesvarad
+      var slag = row.dataset.slag, t = +row.dataset.t, n = +row.dataset.n, k = +row.dataset.k;
+      var ledOk = window.provaMellanledLed(slag, t, n, k, row.querySelector('.ovn-ml-t').value, row.querySelector('.ovn-ml-n').value).ledOk, svarOk = true;
+      row.querySelectorAll('.ovn-ml-in[data-svar]').forEach(function(c){
+        var cOk = String(c.value).trim() !== '' && AK8_UI.pInt(c.value) === +c.dataset.svar;
+        if(!cOk) svarOk = false;
+        if(String(c.value).trim() !== '') c.classList.add(cOk ? 'correct' : 'wrong');
+      });
+      row.querySelectorAll('.ovn-ml-led').forEach(function(c){ if(String(c.value).trim() !== '') c.classList.add(ledOk ? 'correct' : 'wrong'); });
+      var okM = ledOk && svarOk, mkM = document.createElement('span');
+      mkM.className = 'ovn-mark ' + (okM ? 'ok' : 'fel'); mkM.textContent = okM ? '✓' : '✗';
+      row.appendChild(mkM);
+      if(okM) ratt++;
+      else { var fM = document.createElement('span'); fM.className = 'ovn-fasit';
+             fM.innerHTML = MELLANLED_TEXT.ratt + ' ' + mellanledFacitHTML(slag, t, n, k, row.dataset.blandad === '1'); row.appendChild(fM); }
+      var _gM = row.closest('[data-logg]') || row.closest('.ovn-grupp'), _nM = _gM && _gM.getAttribute('data-logg');
+      if(_nM && window.AK8_UI && AK8_UI.loggaForstaForsoket) AK8_UI.loggaForstaForsoket(row, loggStoreAv(_gM), _nM, okM);
+    });
+    // STAMBRÅKSRADEN (2026-12-23, ur blad-k2-d3.js): täljaren 1, nämnaren ett heltal ≥ 2. Raden är EN enhet.
+    rotEl.querySelectorAll('.ovn-stamrad').forEach(function(rad){
+      totalt++;
+      rad.querySelectorAll('.ovn-fasit, .ovn-mark').forEach(function(x){ x.remove(); });
+      var tEl = rad.querySelector('.ovn-stam-t'), nEl = rad.querySelector('.ovn-stam-n');
+      tEl.classList.remove('correct', 'wrong'); nEl.classList.remove('correct', 'wrong');
+      var tv = String(tEl.value || '').trim(), nv = String(nEl.value || '').trim();
+      if(tv === '' && nv === '') return;   // obesvarad
+      var tOk = AK8_UI.avTusental(tv) === '1', nOk = /^\d+$/.test(AK8_UI.avTusental(nv)) && AK8_UI.pInt(nv) >= 2, okS = tOk && nOk;
+      if(tv !== '') tEl.classList.add(tOk ? 'correct' : 'wrong');
+      if(nv !== '') nEl.classList.add(nOk ? 'correct' : 'wrong');
+      var mkS = document.createElement('span'); mkS.className = 'ovn-mark ' + (okS ? 'ok' : 'fel'); mkS.textContent = okS ? '✓' : '✗';
+      rad.appendChild(mkS);
+      if(okS) ratt++;
+      else { var fS = document.createElement('span'); fS.className = 'ovn-fasit'; fS.textContent = MELLANLED_TEXT.stamFacit; rad.appendChild(fS); }
+      var _gS = rad.closest('[data-logg]') || rad.closest('.ovn-grupp'), _nS = _gS && _gS.getAttribute('data-logg');
+      if(_nS && window.AK8_UI && AK8_UI.loggaForstaForsoket) AK8_UI.loggaForstaForsoket(rad, loggStoreAv(_gS), _nS, okS);
     });
     // ÖPPEN TALFÖLJD: rättas mot villkoret, inte mot ett facit. Hela raden är ETT svar.
     rotEl.querySelectorAll('.ovn-oppenfoljd').forEach(function(rad){

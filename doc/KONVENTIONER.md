@@ -424,7 +424,7 @@ fem moment, ett per befintligt löv: Andel av en figur (aa-figur, andel-figur:ra
 andel-tallinje:begrepp), Andel av ett antal (aa-antal, andel-antal:rakna), Hela tal i bråkform (aa-hela,
 andel-hela:resonera) och Andel kontra antal (aa-kontra, andel-kontra:resonera). d2 har tre: Blandad form och bråkform
 (bf-blandad, brak-blandad:rakna), Decimaltal och blandad form (bf-decimal, brak-blandad:dec-blandad; ingen metodträning tills
-vidare; lövet har ingen åk 7 i taxonomin, så märket kommer ur momentets årskurs och roll) och Tid i bråkform (bf-tid,
+vidare; lövet har ak7 mål i taxonomin sedan Joachim 2026-12-23, och märket kommer ur taxonomin som för de andra) och Tid i bråkform (bf-tid,
 brak-tid:rakna). Alla kärna i åk 7. I varje moment Blad 1–3 (A och B: Metod, Lästal, Svårare), spärren per moment
 (k2d1_naddNiva<n>_aa-<moment>, k2d2_naddNiva<n>_bf-<moment>), "<Momentet>, Test 1" (figur1, tallinje1, antal1, hela1,
 kontra1; blandad1, decblandad1, tid1) och metodträningen: momentets drill i färdighetsträningen (generatorn i k2-ramen,
@@ -439,7 +439,8 @@ avvikelse 11): rutnätet (typ 'rutnat', "Markera rätt antal rutor", rättas på
 spegelbilden av luckan i en täljare. RÄKNA MED FORMER (dagens tredje Öva-blad i d2) ligger kvar tills d5 migreras: sist i
 d2:s lista, med bladet på rakna-former.html (blad-k2-d2.js, bantad till det bladet och dess kärna; nivånycklarna som förut).
 blad-k2-d1.js finns inte längre (ingen annan sida läste den). DE GAMLA ADRESSERNA: d1 ?visa=uppgift:1 (Öva-bladet) → Andel av
-en figur Blad 1A; d2 ?visa=uppgift:1 (Bråk ↔ decimal) → Decimaltal och blandad form Blad 3A, uppgift:2 (Blandad form) →
+en figur Blad 1A; d2 ?visa=uppgift:1 (Bråk ↔ decimal) → k1 d4:s moment Bråkform och decimalform (index.html?moment=brakdec,
+där de flesta av bladets uppgifter finns; Joachim 2026-12-23), med ?ar= och ?retur= tillbaka till d2, uppgift:2 (Blandad form) →
 Blandad form och bråkform Blad 1A, uppgift:3 → rakna-former.html; ?ar= och ?retur= följer med. Är bladet inte nått (spärren),
 öppnar den gamla adressen momentsidan för momentet i stället (uppgiftssidans spärr hade annars skickat eleven ut till
 retur-sidan). INDRAGET (kärnan, tillägg): en fortsättningsrad med rad.indrag (Bråk på tallinjen: "B = ▢" under "a)
@@ -447,7 +448,45 @@ retur-sidan). INDRAGET (kärnan, tillägg): en fortsättningsrad med rad.indrag 
 generöst, bara tillägg: brak2_naddNiva2_blandad öppnar Blad 3 i Blandad form och bråkform, brak2_naddNiva2_btform Blad 3 i
 Decimaltal och blandad form (d1:s gamla blad hade ingen spärr). Evidensen: de gamla Öva-bladen i d1 och d2 (Bråk ↔ decimal,
 Blandad form) loggade inget, och drillarna loggar på samma löv som förut, så ingen post flyttas. Grinden:
-verktyg/spec-fuzz-k2-moment.js (momentfilerna mot innehållsfilernas facit).
+verktyg/spec-fuzz-k2-moment.js (momentfilerna mot innehållsfilernas facit). ENHETEN EFTER BLANDAD FORM (kärnan, tillägg,
+Joachim 2026-12-23): formrutan blandad tar f.enhet, enheten efter rutan i samma omslutning (som decimal och procent); de fyra
+lästalen har den (Decimaltal och blandad form Blad 2 nr 2–3, km och kg; Tid i bråkform Blad 3 nr 3, timmar; A och B).
+
+BRÅK D3 I K1-FORMATET (Joachim 2026-12-23): kapitel 2:s Del 3 Förlänga och förkorta (ak7/k2/d3-forlanga-forkorta) är en
+momentsida som d1 och d2, med uppgift.html bredvid. Fyra moment, ett per befintligt löv: Förlänga bråk (ff-forlanga,
+brak-forlanga:rakna), Likformiga bråk (ff-likformig, brak-likformig:rakna), Förkorta bråk (ff-forkorta, brak-forkorta:rakna)
+och Minsta gemensamma nämnare (ff-mgn, brak-mgn:rakna). MÄRKET ur taxonomin (Momentsida.horisontLov på lövet, inte satt för
+hand): de tre första ak7 mål (7 i åk 7), Minsta gemensamma nämnare ak8 mål (FF från åk 7, 8 från ?ar=8). I varje moment
+Blad 1–3 (A och B: Metod, Lästal, Svårare), spärren per moment (k2d3_naddNiva<n>_ff-<moment>), "<Momentet>, Test 1"
+(forlanga1, likformig1, forkorta1, mgn1) och metodträningen: lövets befintliga drill i k2-ramen (?ko=brak-forlanga,
+brak-likformig, brak-forkorta, brak-mgn &formaga=rakna; undantaget B1). Innehållet: doc/innehall/k2-d3-forlanga-forkorta-k1.md.
+Momentfilen: js/motor/blad/blad-k2-d3-moment.js (BLAD_K2_FF); varje grupp loggar på momentets löv i kapitel 2:s store
+(loggStore 'k2'). RADERNA är dagens d3-rader, inga nya radtyper: MELLANLEDSRADEN (typ 'mellanled', flyttad ur blad-k2-d3.js
+till bladkärnan; Joachim 2026-10-25, rättas som förut: samma faktor uppe och nere, den faktor uppgiften säger, ett led som är
+ett ensamt tal fälls, och svaret rätt; fastN när nämnaren står, blandad efter förkortningen till blandad form; en enhet och en
+evidens per rad; gruppen bär mellanled: 'kravt'; prövningen är window.provaMellanledLed, så mellanled-grind --sabba-genvag kan
+öppna genvägen), luckraden (lucka med tabb, "3/5 = ▢/20", och faktorn i täljare och nämnare: brakLucka med luckaPos 'bada',
+"3/7 = (3 · ▢)/(7 · ▢) = 12/28", "21/28 = (21/▢)/(28/▢) = 3/4" — kärnan, tillägg), valrutan med fem alternativ,
+STAMBRÅKSRADEN (typ 'stambrak', flyttad till kärnan; öppen, alla 1/n med n ≥ 2, en enhet) och parningen (paraihop, A–D med de
+förkortade bråken). RUTVALET (innehållsfilen): ingen ruta godtar ett svar där eleven inte har förlängt eller förkortat — inget
+led med form 'brak' (värde-lika); "▢/15" är formRuta taljare (nämnaren står), "Vilket bråk var det från början?" och "Svara i
+enklaste form" formRuta enklaste, "6/12, 8/12 och 9/12" formRuta exakt, "▢/100 = ▢" taljare med nämnaren 100 följd av decimal
+(0,6 utan 60/100 fälls); "formRuta exakt" vid ett heltalssvar (bitar, faktorn, den minsta gemensamma nämnaren) är den vanliga
+talrutan, formRuta decimal, rättad på värde (gäller också d2). Taljarrutan tar f.enhet ("▢/6 dl"). Flera bråk i en deluppgift
+(Minsta gemensamma nämnare): en mellanledsrad per bråk, "och" efter raden, de följande fortsättningsrader med indrag.
+"Förläng med talet som står" (Förlänga bråk Blad 3): talet står före bråket ("Förläng med 8:", rad.fore). TECKEN < = >
+(FORL_TECKEN) följer inte med; det flyttar till d4 (brak-jmf-lika) när d4 migreras, och poolen står kvar i blad-k2-d3.js.
+blad-k2-d3.js (1041 → 182 rader) bär bara poolerna, generatorerna och talbanken (k2-ramens test och spec-fuzz-k2-blad);
+utdata oförändrad. DE GAMLA ADRESSERNA (?visa=uppgift:1 Förlänga, :2 Förkorta; nivån i brak3_niva_<flik>): Förlänga nivå 1 →
+Förlänga bråk Blad 1A, nivå 2 → Likformiga bråk Blad 1A; Förkorta nivå 1 → Förkorta bråk Blad 1A, nivå 2 → Förkorta bråk
+Blad 3A; ?ar= och ?retur= följer med, och ett låst blad öppnar momentsidan. SPÄRRENS GAMLA NYCKLAR, generöst och bara
+tillägg: brak3_naddNiva2_forlanga öppnar Blad 3 i Förlänga bråk, Likformiga bråk och Minsta gemensamma nämnare,
+brak3_naddNiva2_forkorta Blad 3 i Förkorta bråk. EVIDENSEN: dagens d3-blad loggade inte, så ingen post flyttas. Grinden:
+verktyg/spec-fuzz-k2-moment.js (d3: 194 deluppgifter mot facit, rutvalet, spärren och de gamla adresserna; --sabba d3).
+METODTRÄDETS ÅRSKURS (d3, 2026-12-23, efter momentsida-grinden): metodFor sätter trädets arskurs till elevens år om lövet
+gäller där, annars lövets första år med mål. Ett FF-moment (Minsta gemensamma nämnare från åk 7) är öppet på momentsidan med
+sina blad, och dess drill står då inte grå "ej åk 7" i trädet (grått är kartans överblick). Förut 'ak7' fast, så lövet var
+grått också med ?ar=8.
 
 UPPGIFTER (blad)
 - Blad = nivå + ev. variant: "Blad 1A", "Blad 1B", "Blad 2" — utan mellanslag;

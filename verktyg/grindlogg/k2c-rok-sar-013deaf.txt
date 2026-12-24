@@ -1,0 +1,5 @@
+✓ sär femton         {"sar":"femton","rutor":1,"namnarRuta":0,"text":"n har Sam ätit, skrivet i femtondelar?15","fel":"röd","ratt":"grön"}
+✓ sär fran           {"sar":"fran","rutor":2,"namnarRuta":1,"text":"r 1220. Vilket bråk var det från början?","fel":["röd","röd"],"ratt":["grön","grön"]}
+✓ sär hundra         {"sar":"hundra","text":" Skriv sedan andelen som decimaltal.100=","utanTaljare":["omärkt","grön"],"fel6":["röd","grön"],"ratt":["grön","grön"]}
+✓ sär genvag         {"sar":"genvag","genvag":{"mark":"✗","led":["röd","röd"],"fasit":"rätt svar: 4 · 25 · 2=810"},"ratt":{"mark":"✓","led":["grön","grön"]}}
+✓ alla gröna, inga JS-fel

@@ -3,7 +3,7 @@
    "<Momentet>, Test 1".
      Blandad form och bråkform    (moment-id bf-blandad)  lövet brak-blandad:rakna (finns)        kärna i åk 7
      Decimaltal och blandad form  (moment-id bf-decimal)  lövet brak-blandad:dec-blandad (finns)  kärna i åk 7 (märket
-                                                          ur ar/roll: lövet har ingen relevans i åk 7 i taxonomin)
+                                                          ur taxonomin: lövet har ak7 mål, Joachim 2026-12-23)
      Tid i bråkform               (moment-id bf-tid)      lövet brak-tid:rakna (finns)            kärna i åk 7
    Blad 1 Metod (A och B), Blad 2 Lästal, Blad 3 Svårare. Överst på momentsidan står Stöd: länken till k1 d4:s moment
    Bråkform och decimalform (ingen kopia). Räkna med former (dagens tredje Öva-flik) ligger kvar i blad-k2-d2.js tills d5
@@ -16,8 +16,8 @@
    (☐, som k1 d1 och d6: lucka med tabb, en lucka i täljaren när "/n" står direkt efter), valrutan (ett rätt
    alternativ). HELTALSSVAR ("Svar: 11", minuter, timmar — i filen "formRuta exakt"): decimalrutan (formRuta decimal,
    värdet) med enheten efter rutan (f.enhet), eftersom svaret är ett tal och inte ett bråk. Rutan för blandad form har
-   ingen enhetsplats: där står enheten bara i frågan (Blad 2 nr 2 och 3 i Decimaltal och blandad form, Blad 3 nr 3 i Tid
-   i bråkform).
+   enheten efter rutan i samma omslutning (f.enhet, Joachim 2026-12-23): Blad 2 nr 2 och 3 i Decimaltal och blandad
+   form (km, kg) och Blad 3 nr 3 i Tid i bråkform (timmar), A och B.
    SPÄRREN: NivaRad per moment (k2d2_naddNiva<n>_bf-<moment>), Blad 1 och 2 alltid öppna, Blad 3 vid 80 % rätta rutor på
    Blad 2. DE GAMLA NYCKLARNA (brak2_naddNiva2_<flik>, nivå 2 i dagens flikar) översätts generöst när filen laddas, bara
    tillägg (oversattSparren).
@@ -32,7 +32,7 @@
 var W = typeof window !== 'undefined' ? window : global;
 
 /* ── BYGGSTENAR ── */
-function bl(s){ return { form: 'blandad', svar: s }; }                  // blandad form: heltal + bråkdel i enklaste form
+function bl(s, enhet){ var f = { form: 'blandad', svar: s }; if(enhet) f.enhet = enhet; return f; }   // blandad form: heltal + bråkdel i enklaste form
 function br(s){ return { form: 'brak', svar: s }; }                     // bråk, likvärdiga godtas
 function en(s){ return { form: 'enklaste', svar: s }; }                 // bråket i enklaste form
 function de(v, enhet){ var f = { form: 'decimal', svar: v }; if(enhet) f.enhet = enhet; return f; }   // decimaltal / heltal
@@ -74,7 +74,8 @@ var R = {
   delTim:    { rubrik: 'Hur stor del av en timme är det? Svara i enklaste form.' }.rubrik,
   minuter:   { rubrik: 'Hur många minuter är det?' }.rubrik
 };
-var E = { min: { enhet: 'minuter' }.enhet, tim: { enhet: 'timmar' }.enhet, dl: { enhet: 'dl' }.enhet, liter: { enhet: 'liter' }.enhet };
+var E = { min: { enhet: 'minuter' }.enhet, tim: { enhet: 'timmar' }.enhet, dl: { enhet: 'dl' }.enhet, liter: { enhet: 'liter' }.enhet,
+          km: { enhet: 'km' }.enhet, kg: { enhet: 'kg' }.enhet };
 
 var MID = ['blandad', 'decimal', 'tid'];
 var LOV = { blandad: 'brak-blandad:rakna', decimal: 'brak-blandad:dec-blandad', tid: 'brak-tid:rakna' };
@@ -165,16 +166,16 @@ function bladen_decimal(){
       // 1 [OO B62]
       g({ rubrik: 'Ett recept behöver 1 1/2 dl mjölk. Skriv mängden i decimalform.' }.rubrik, [ kedja(null, de(1.5, E.dl)) ]),
       // 2 [OO G74, PP 3222]
-      g({ rubrik: 'Leo springer 2,75 km. Skriv sträckan i blandad form.' }.rubrik, [ kedja(null, bl('2 3/4')) ]),
+      g({ rubrik: 'Leo springer 2,75 km. Skriv sträckan i blandad form.' }.rubrik, [ kedja(null, bl('2 3/4', E.km)) ]),
       // 3 [OO G74]
-      g({ rubrik: 'En påse mjöl väger 3,2 kg. Skriv vikten i blandad form.' }.rubrik, [ kedja(null, bl('3 1/5')) ]),
+      g({ rubrik: 'En påse mjöl väger 3,2 kg. Skriv vikten i blandad form.' }.rubrik, [ kedja(null, bl('3 1/5', E.kg)) ]),
       // 4 [OO B62, PP 3113]
       g({ rubrik: 'En kanna rymmer 4 3/4 liter. Skriv mängden i decimalform.' }.rubrik, [ kedja(null, de(4.75, E.liter)) ])
     ]); },
     '2B': function(){ return s('2B', [
       g({ rubrik: 'Ett recept behöver 2 1/2 dl grädde. Skriv mängden i decimalform.' }.rubrik, [ kedja(null, de(2.5, E.dl)) ]),
-      g({ rubrik: 'Mia cyklar 6,25 km. Skriv sträckan i blandad form.' }.rubrik, [ kedja(null, bl('6 1/4')) ]),
-      g({ rubrik: 'En säck potatis väger 5,6 kg. Skriv vikten i blandad form.' }.rubrik, [ kedja(null, bl('5 3/5')) ]),
+      g({ rubrik: 'Mia cyklar 6,25 km. Skriv sträckan i blandad form.' }.rubrik, [ kedja(null, bl('6 1/4', E.km)) ]),
+      g({ rubrik: 'En säck potatis väger 5,6 kg. Skriv vikten i blandad form.' }.rubrik, [ kedja(null, bl('5 3/5', E.kg)) ]),
       g({ rubrik: 'En hink rymmer 7 1/4 liter. Skriv mängden i decimalform.' }.rubrik, [ kedja(null, de(7.25, E.liter)) ])
     ]); },
     '3A': function(){ return s('3A', [
@@ -236,14 +237,14 @@ function bladen_tid(){
       // 2 [QQ 44, OO B26]
       g({ rubrik: 'En arbetsdag är 7 timmar och 48 minuter. Skriv tiden i timmar i decimalform.' }.rubrik, [ kedja(null, de(7.8, E.tim)) ]),
       // 3 [II G45, OO D5]
-      g({ rubrik: 'Leo cyklar i 2 timmar och 20 minuter. Skriv tiden i timmar i blandad form.' }.rubrik, [ kedja(null, bl('2 1/3')) ]),
+      g({ rubrik: 'Leo cyklar i 2 timmar och 20 minuter. Skriv tiden i timmar i blandad form.' }.rubrik, [ kedja(null, bl('2 1/3', E.tim)) ]),
       // 4 [QQ 45, II G46]
       g({ rubrik: 'Hur många minuter är 1,2 timmar?' }.rubrik, [ kedja(null, de(72, E.min)) ])
     ]); },
     '3B': function(){ return s('3B', [
       g({ rubrik: 'Ett dygn är 24 timmar. Hur många timmar är 3/8 av ett dygn?' }.rubrik, [ kedja(null, de(9, E.tim)) ]),
       g({ rubrik: 'En resa tar 3 timmar och 36 minuter. Skriv tiden i timmar i decimalform.' }.rubrik, [ kedja(null, de(3.6, E.tim)) ]),
-      g({ rubrik: 'Mia springer i 1 timme och 40 minuter. Skriv tiden i timmar i blandad form.' }.rubrik, [ kedja(null, bl('1 2/3')) ]),
+      g({ rubrik: 'Mia springer i 1 timme och 40 minuter. Skriv tiden i timmar i blandad form.' }.rubrik, [ kedja(null, bl('1 2/3', E.tim)) ]),
       g({ rubrik: 'Hur många minuter är 2,3 timmar?' }.rubrik, [ kedja(null, de(138, E.min)) ])
     ]); }
   };
@@ -292,8 +293,7 @@ function moment(mid, B){
   var MO = { titel: NAMN[mid], varianter: ['A', 'B'], roll: 'karna', nod: LOV[mid],
              nivaPrefix: 'k2d2', nivaId: ID[mid], nivaKrav: { andel: 0.8 },
              blad: [1, 2, 3].map(function(n){ return { nr: n, titel: BLADNAMN[n] }; }) };
-  // Decimaltal och blandad form: lövet har ingen relevans i åk 7 i taxonomin — märket ur årskurs och roll (kärna i åk 7).
-  if(mid === 'decimal'){ MO.nod = null; MO.ar = 7; }
+  // Märket ur taxonomin (Momentsida.horisont på lövet): alla tre löven har ak7 mål (dec-blandad sedan Joachim 2026-12-23).
   return {
     MOMENT: MO,
     blad: function(bid){ var f = B[String(bid || '').toUpperCase()]; return f ? f() : null; },
@@ -321,16 +321,18 @@ function oversattSparren(){
 oversattSparren();
 
 /* ── DE GAMLA ADRESSERNA: index.html?visa=uppgift:<n>[:<grupp>] (dagens tre Öva-blad i ordning) → momentet och bladet
-   där de flesta av bladets uppgifter står nu (innehållsfilen, "Flyttat"): 1 Bråk ↔ decimal (sju tal flyttade, alla i
-   Decimaltal och blandad form Blad 3A; resten finns redan i k1 d4) → Decimaltal och blandad form Blad 3; 2 Blandad form
-   (startnivån, nivå 1, står i Blad 1) → Blandad form och bråkform Blad 1; 3 Räkna med former → sidan rakna-former.html
-   (ligger kvar tills d5 migreras). ── */
-var GAMLA = { 1: { moment: ID.decimal, blad: 3 }, 2: { moment: ID.blandad, blad: 1 }, 3: { sida: 'rakna-former.html' } };
+   där de flesta av bladets uppgifter står nu (innehållsfilen, "Flyttat"): 1 Bråk ↔ decimal → k1 d4:s moment Bråkform och
+   decimalform, där de flesta av bladets uppgifter finns (Joachim 2026-12-23; sju tal flyttade till Decimaltal och
+   blandad form Blad 3A), med ?ar= och ?retur= tillbaka till d2; 2 Blandad form (startnivån, nivå 1, står i Blad 1) →
+   Blandad form och bråkform Blad 1; 3 Räkna med former → sidan rakna-former.html (ligger kvar tills d5 migreras).
+   sida med "?" (k1 d4) får ?ar= och ?retur= med "&" efter sig (index.html). ── */
+var GAMLA = { 1: { sida: '../../k1/d4-brak-decimal/index.html?moment=brakdec', retur: true }, 2: { moment: ID.blandad, blad: 1 },
+              3: { sida: 'rakna-former.html' } };
 function gammalAdress(visa){
   var m = /^uppgift:(\d+)(?::\d+)?$/i.exec(String(visa || ''));
   var g0 = m && GAMLA[m[1]];
   if(!g0) return null;
-  return g0.sida ? { sida: g0.sida } : { moment: g0.moment, blad: g0.blad + 'A' };
+  return g0.sida ? (g0.retur ? { sida: g0.sida, retur: true } : { sida: g0.sida }) : { moment: g0.moment, blad: g0.blad + 'A' };
 }
 
 W.BLAD_K2_BF_BLANDAD = moment('blandad', bladen_blandad());

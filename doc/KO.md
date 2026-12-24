@@ -646,6 +646,53 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   **Godkänt 2026-12-13 (Joachim i nattens order: "jag godkänner allt"):** `elevtext-grind.js --uppdatera`, granskningslistan
   omskriven.
 
+## Bråk d3 i k1-formatet (order Joachim 2026-12-23)
+
+- [x] **Byggt:** `ak7/k2/d3-forlanga-forkorta` med fyra moment, ett per löv: Förlänga bråk (`brak-forlanga:rakna`), Likformiga
+  bråk (`brak-likformig:rakna`), Förkorta bråk (`brak-forkorta:rakna`) och Minsta gemensamma nämnare (`brak-mgn:rakna`).
+  Märket ur taxonomin (`Momentsida.horisontLov`): 7 för de tre första, FF för Minsta gemensamma nämnare från åk 7 (ak8 mål;
+  8 med `?ar=8`). I varje moment Blad 1–3 (A och B), spärren per moment (`k2d3`), "<Moment>, Test 1" (`forlanga1`,
+  `likformig1`, `forkorta1`, `mgn1`) och metodträningen med lövets drill i k2-ramen (forlangaEngine, likformigEngine,
+  forkortaEngine, mgnEngine). Innehållet: `doc/innehall/k2-d3-forlanga-forkorta-k1.md` (lika med den kontrollerade filen),
+  194 deluppgifter. Momentfilen `js/motor/blad/blad-k2-d3-moment.js` (BLAD_K2_FF); sidan `index.html` (momentsidan) och
+  `uppgift.html`. Bladkärnan fick dagens d3-rader (bara tillägg): mellanledsraden och stambråksraden, faktorn i täljare och
+  nämnare i luckraden (`luckaPos: 'bada'`) och enheten efter täljarrutan. `blad-k2-d3.js` (1041 → 182 rader) bär bara
+  poolerna, generatorerna och talbanken; utdata oförändrad (samma slump). Tecken < = > (FORL_TECKEN) följer inte med (till
+  d4). `spec-fuzz-k2-moment` prövar d3 (grön, röd med `--sabba d3`). momentsida-grind (GENERATORDRILL), navram-beteende
+  (d3 ur MASTE_HA_RAM), spec-fuzz-k2-blad (anteckning) och mellanled-grind (benet `--sabba-genvag` till d3). KONVENTIONER
+  (BRÅK D3 I K1-FORMATET).
+- [x] ~~**Röktest och grindarna med webbläsare**~~ **Körda 2026-12-23/24:** röktestet (1366×768, en sida i taget,
+  `verktyg/grindlogg/k2c-rok-013deaf.txt`, `k2c-rok-sar-013deaf.txt`): 24 blad och 4 test gröna med facit och röda med fel
+  (635 rutor, 23 val, 134 mellanledsrader, 2 stambråk), inget spill, inga JS-fel; de särskilda rutproven: 2 i "skrivet i
+  femtondelar" röd, 12/20 i "Vilket bråk var det från början?" röd, 0,6 utan 60/100 ger täljarrutan omärkt (tom) och
+  decimalrutan grön, 6 i täljaren röd, "8"/"10" som led ✗; gamla adresser, spärren och de fyra drillarna rätt. Grindarna
+  (`k2c-*-013deaf.txt`) gröna utom ekv-rattare-fuzz (samma 1 brott som förut) och sidlist-grind (se nästa punkt);
+  mellanled-grind `--sabba-genvag` röd som den ska (GENVÄGEN ÖPPEN på d3 Förlänga bråk Blad 1A). momentsida-grind fällde
+  först Minsta gemensamma nämnare ("inga klickbara löv": drillen grå "ej åk 7" i trädet); rättat i `index.html` (trädets
+  årskurs = elevens år om lövet gäller där, annars lövets första år med mål; förut 'ak7' fast), sedan grön.
+- [ ] **sidlist-grind röd sedan tidigare (14 brott, uppmätt 2026-12-24):** sidlistan i `verktyg/sidor.js` har inte följt
+  med k1-formatets sidor (k4 Grunder, Andelen, Delen, Det hela m.fl., åk 8 k3, k2 d1–d3): 16–32 bladsidor utanför
+  mätningen i kontroll-svep, yt-kontrakt, keypad-grind m.fl., 9 motorfiler utan räknad sida, handskrivna sökvägar i
+  hjalptext-grind, matpunkt och momentsida-grind. Inte orsakat av d3 (d3:s uppgift.html är en till i samma listor). Ingen
+  ändring utan order.
+- [ ] **"Förläng med talet som står"** (Förlänga bråk Blad 3): filen visar inte talet i uppgiften (bara i facit). Bygget
+  skriver det före bråket: "a) Förläng med 8: 5/7 = ▢ = ▢". Rätt så?
+- [ ] **Flera bråk i en deluppgift** (Minsta gemensamma nämnare Blad 1 nr 2, Blad 3, Test 1): en mellanledsrad per bråk,
+  "1/3 = ▢ = ▢ och" och under den "1/4 = ▢ = ▢" (indragen, ingen egen bokstav), inte på en rad. Varje rad rättas och loggas
+  för sig. Rätt så?
+- [ ] **Parningen** står i filens ordning (bokstäverna A–D är redan blandade mot bråken), inte omblandad vid varje besök som
+  dagens blad. Rätt så?
+- [ ] **Gamla adresser:** `?visa=uppgift:1` (Förlänga) → Förlänga bråk Blad 1A (nivå 1: 8 av 15, 3 till Likformiga bråk, 4
+  tecken till d4); med nivå 2 (`brak3_niva_forlanga`) → Likformiga bråk Blad 1A (3 där, 3 i Blad 3A, 2 i Minsta gemensamma
+  nämnare Blad 1A; lika många i Blad 1 och 3, Blad 1 är öppet). `?visa=uppgift:2` (Förkorta) → Förkorta bråk Blad 1A, med
+  nivå 2 Blad 3A (alla 7 där). Rätt?
+- [ ] **Spärren:** `brak3_naddNiva2_forlanga` öppnar Blad 3 i Förlänga bråk, Likformiga bråk och Minsta gemensamma nämnare;
+  `brak3_naddNiva2_forkorta` Blad 3 i Förkorta bråk (bara tillägg). Rätt?
+- [ ] **Evidensen:** ingen flyttad. Dagens d3-blad loggade inte (`blad-k2-d3.js` har ingen loggning); drillarna loggar som
+  förut.
+- [ ] **Märket för Minsta gemensamma nämnare** är FF från åk 7 (märkesregeln: årskursen över elevens ger FF) och 8 från
+  `?ar=8`. Filen säger "åk 8". Rätt så?
+
 ## Bråk d1 och d2 i k1-formatet (order Joachim 2026-12-23)
 
 - [x] **Byggt:** `ak7/k2/d1-andel-antal` med fem moment, ett per löv, alla kärna i åk 7: Andel av en figur (`andel-figur:rakna`),
@@ -673,27 +720,27 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   Metodträning "Kommer senare"), niva-las-upp (24 blad och 8 test upptäckta, Blad 3 upplåst; samma två upptäcktsfel i
   terminsprovssidorna som förut), uppgift (593 sidor, 6050 uppgifter), mellanled-grind och de andra fuzzarna; röd bara
   ekv-rattare-fuzz med samma 1 brott som förut.
-- [ ] **mellanled-grind `--sabba-genvag`** (inte i grindlistan) sabbar genvägen i rättningen av fliken Bråk ↔ decimal, som inte
+- [x] ~~**mellanled-grind `--sabba-genvag`** (inte i grindlistan) sabbar genvägen i rättningen av fliken Bråk ↔ decimal, som inte
   finns längre: körd med benet blev grinden grön (`k2b-mellanled-grind-sabba-genvag-0938a9f.txt`, 51 grupper i andra kapitel,
-  ingen i d2), så benet mäter inget. Ta bort benet eller peka om det?
-- [ ] **Gamla adresser:** d1 `?visa=uppgift:1` → Andel av en figur Blad 1A (9 av dagens 17 deluppgifter). d2
+  ingen i d2), så benet mäter inget. Ta bort benet eller peka om det?~~ **Rättat (Joachim 2026-12-23):** benet pekar på d3 Förlänga bråk Blad 1 (mellanledsraden; `Sidor.mellanledProv()` i `verktyg/sidor.js`, kärnans `window.provaMellanledLed` öppnas av motprovet), och hittar benet inget mellanled att pröva skrivs det ÖVERHOPPAT och grinden är röd (exit 1), aldrig grön.
+- [x] ~~**Gamla adresser:** d1 `?visa=uppgift:1` → Andel av en figur Blad 1A (9 av dagens 17 deluppgifter). d2
   `?visa=uppgift:1` (Bråk ↔ decimal) → Decimaltal och blandad form Blad 3A, där de sju flyttade talen står; resten av
   bladet finns redan i k1 d4. Ska den i stället gå till k1 d4 Bråkform och decimalform? `?visa=uppgift:2` → Blandad form
-  och bråkform Blad 1A, `?visa=uppgift:3` → Räkna med former (egen sida, `rakna-former.html`).
-- [ ] **Spärren:** d1 hade inga nivåer (inget att översätta). d2: `brak2_naddNiva2_blandad` öppnar Blandad form och
-  bråkform Blad 3, `brak2_naddNiva2_btform` Decimaltal och blandad form Blad 3 (bara tillägg). Rätt?
-- [ ] **Evidensen:** ingen flyttad. Dagens d1-blad och d2:s flikar Bråk ↔ decimal och Blandad form loggade inte; bara
-  Räkna med former loggar (på `brak-add`/`brak-sub`), och den ligger kvar. Drillarna loggar som förut.
-- [ ] **Räkna med former** står som fjärde rad i d2:s momentlista (bara Uppgifter, en länk till `rakna-former.html`, dagens
-  blad oförändrat) tills d5 migreras. Rätt så?
-- [ ] **Decimaltal och blandad form** (`brak-blandad:dec-blandad`) har bara åk 8 i taxonomin; märket visar kärna i åk 7 som
-  ordern säger (efter årskurs och roll). Ska lövet få åk 7 i `js/data/k2-taxonomi.js`?
-- [ ] **Metodträningen** öppnar dagens drill i k2-ramen i hela fönstret med Tillbaka hit (generatordrill, undantaget B1 i
-  KONVENTIONER utvidgat till kapitel 2). Rätt?
-- [ ] **Blandad form utan enhet:** rutan för blandad form har ingen enhet efter sig, så fyra lästal (Decimaltal och blandad
+  och bråkform Blad 1A, `?visa=uppgift:3` → Räkna med former (egen sida, `rakna-former.html`).~~ **Rättat (Joachim 2026-12-23):** d2 `?visa=uppgift:1` leder till k1 d4:s moment Bråkform och decimalform (`../../k1/d4-brak-decimal/index.html?moment=brakdec`, där de flesta uppgifterna finns), med `?ar=` och `?retur=` tillbaka till d2 (`blad-k2-d2-moment.js` GAMLA, `ak7/k2/d2-byta-form/index.html`, spec-fuzz-k2-moment). De andra som byggt.
+- [x] ~~**Spärren:** d1 hade inga nivåer (inget att översätta). d2: `brak2_naddNiva2_blandad` öppnar Blandad form och
+  bråkform Blad 3, `brak2_naddNiva2_btform` Decimaltal och blandad form Blad 3 (bara tillägg). Rätt?~~ **Svar (Joachim 2026-12-23):** ja, rätt som byggt.
+- [x] ~~**Evidensen:** ingen flyttad. Dagens d1-blad och d2:s flikar Bråk ↔ decimal och Blandad form loggade inte; bara
+  Räkna med former loggar (på `brak-add`/`brak-sub`), och den ligger kvar. Drillarna loggar som förut.~~ **Svar (Joachim 2026-12-23):** ja, rätt som byggt.
+- [x] ~~**Räkna med former** står som fjärde rad i d2:s momentlista (bara Uppgifter, en länk till `rakna-former.html`, dagens
+  blad oförändrat) tills d5 migreras. Rätt så?~~ **Svar (Joachim 2026-12-23):** ja, tills d5 migreras.
+- [x] ~~**Decimaltal och blandad form** (`brak-blandad:dec-blandad`) har bara åk 8 i taxonomin; märket visar kärna i åk 7 som
+  ordern säger (efter årskurs och roll). Ska lövet få åk 7 i `js/data/k2-taxonomi.js`?~~ **Rättat (Joachim 2026-12-23):** lövet har `ak7: "mal"` i `js/data/k2-taxonomi.js` (ak8 `repetition` står kvar), och momentet har sitt löv som nod (`blad-k2-d2-moment.js`; undantaget med `nod: null` och `ar: 7` borta), så märket kommer ur taxonomin.
+- [x] ~~**Metodträningen** öppnar dagens drill i k2-ramen i hela fönstret med Tillbaka hit (generatordrill, undantaget B1 i
+  KONVENTIONER utvidgat till kapitel 2). Rätt?~~ **Svar (Joachim 2026-12-23):** ja, samma undantag som B1.
+- [x] ~~**Blandad form utan enhet:** rutan för blandad form har ingen enhet efter sig, så fyra lästal (Decimaltal och blandad
   form Blad 2 nr 2–3, km och kg; Tid i bråkform Blad 3 nr 3, timmar; A och B) har enheten bara i frågan. Ska kärnan få en
-  enhet efter blandad form?
-- [ ] **Blad 3B i Andel av en figur** saknar L-figuren (innehållsfilens avvikelse 2), så 3A och 3B har olika antal uppgifter.
+  enhet efter blandad form?~~ **Rättat (Joachim 2026-12-23):** formrutan blandad tar `f.enhet` (enheten efter rutan i samma omslutning, som decimal och procent; `blad-karna-b.js`, bara tillägg), och de fyra lästalen har enheten (km, kg, timmar; A och B).
+- [x] ~~**Blad 3B i Andel av en figur** saknar L-figuren (innehållsfilens avvikelse 2), så 3A och 3B har olika antal uppgifter.~~ **Svar (Joachim 2026-12-23):** noterat, ingen ändring.
 
 ## Grunder i k1-formatet (order Joachim 2026-12-22)
 

@@ -1,12 +1,16 @@
-/* spec-fuzz-k2-moment.js — BRÅK D1 OCH D2 I K1-FORMATET (order Joachim 2026-12-23, "Bygg om Bråk d1 och d2 i
-   k1-formatet"): momentfilernas svar mot innehållsfilernas facit, tolkade oberoende av filerna.
+/* spec-fuzz-k2-moment.js — BRÅK D1, D2 OCH D3 I K1-FORMATET (order Joachim 2026-12-23, "Bygg om Bråk d1 och d2 i
+   k1-formatet" och "Bygg om Bråk d3 i k1-formatet"): momentfilernas svar mot innehållsfilernas facit, tolkade oberoende
+   av filerna.
      d1  js/motor/blad/blad-k2-d1-moment.js  mot doc/innehall/k2-d1-andel-och-antal-k1.md (fem moment, 197 deluppgifter)
      d2  js/motor/blad/blad-k2-d2-moment.js  mot doc/innehall/k2-d2-byta-form-k1.md (tre moment, 167 rutor)
+     d3  js/motor/blad/blad-k2-d3-moment.js  mot doc/innehall/k2-d3-forlanga-forkorta-k1.md (fyra moment, 194
+         deluppgifter): mellanledsraderna (bråket, faktorn och svaret ur facits "(4 · 2)/(5 · 2) = 8/10"), luckorna,
+         valrutorna, parningen, stambråket och lästalens rutor; rutvalet (ingen värde-lik bråkruta, form 'brak').
    Varje blad (1A–3B) och varje Test 1: svaren i ordning (bråk, blandad form, decimaltal, luckor, rutnätets antal, de
    tre sätten, valrutans rätta alternativ) mot facit-avsnitten; gruppernas löv och store ('k2'); bladlistan; de gamla
    adresserna och spärrens översättning (d2, med ett falskt localStorage). Figurernas SVG får inte vara tom.
-   --sabba d1 | d2  byter ett svar i innehållsfilens facit (i minnet) → grinden ska fälla.
-   KÖR:  node verktyg/spec-fuzz-k2-moment.js [--sabba d1|d2]     Ingen nätväg, ingen fil ändras. */
+   --sabba d1 | d2 | d3  byter ett svar i innehållsfilens facit (i minnet) → grinden ska fälla.
+   KÖR:  node verktyg/spec-fuzz-k2-moment.js [--sabba d1|d2|d3]     Ingen nätväg, ingen fil ändras. */
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
@@ -16,7 +20,8 @@ function las(fil, vem){
   if(SABBA === vem){
     // första facitsvaret efter "### Facit Blad 1" i Moment 1 byts mot ett annat tal (d1: "1/4"; d2: svaret efter
     // likhetstecknet, "7/2 = 3 1/2" → "7/2 = 99/100")
-    const i = t.indexOf('### Facit Blad 1'), re = vem === 'd2' ? /= (\d+ \d+\/\d+|\d+\/\d+)/ : /\d+\/\d+/;
+    // (d3: svaret efter mellanledet, "4/5 = (4 · 2)/(5 · 2) = 8/10" → "= 99/100")
+    const i = t.indexOf('### Facit Blad 1'), re = vem === 'd2' ? /= (\d+ \d+\/\d+|\d+\/\d+)/ : vem === 'd3' ? /\) = (\d+\/\d+)/ : /\d+\/\d+/;
     const mm = re.exec(t.slice(i)), m = mm[1] || mm[0], j = i + mm.index + mm[0].indexOf(m);
     console.log('  [SABBA ' + vem + ': ' + m + ' → 99/100 i facit]');
     t = t.slice(0, j) + '99/100' + t.slice(j + m.length);
@@ -130,7 +135,8 @@ function d2(){
   if(store['k2d2_naddNiva3_bf-tid'] !== '0') F('spärren: tid ändrad');
   // gamla adresser
   const ga = JSON.stringify([BF.gammalAdress('uppgift:1'), BF.gammalAdress('uppgift:2:3'), BF.gammalAdress('uppgift:3'), BF.gammalAdress('film:1'), BF.gammalAdress('')]);
-  if(ga !== JSON.stringify([{moment:'bf-decimal',blad:'3A'},{moment:'bf-blandad',blad:'1A'},{sida:'rakna-former.html'},null,null])) F('gamla adresser: ' + ga);
+  // Bråk ↔ decimal → k1 d4:s moment Bråkform och decimalform, med ?ar= och ?retur= tillbaka (Joachim 2026-12-23)
+  if(ga !== JSON.stringify([{sida:'../../k1/d4-brak-decimal/index.html?moment=brakdec',retur:true},{moment:'bf-blandad',blad:'1A'},{sida:'rakna-former.html'},null,null])) F('gamla adresser: ' + ga);
   // facit ur innehållsfilen
   const T = las('doc/innehall/k2-d2-byta-form-k1.md', 'd2');
   const ENH = /\s+(minuter|timmar|dl|km|kg|liter)$/;
@@ -194,11 +200,135 @@ function d2(){
   return fel;
 }
 
-console.log('SPEC-FUZZ K2-MOMENT — Bråk d1 och d2 i k1-formatet, momentfilerna mot innehållsfilernas facit\n');
+function d3(){
+  const store = {};
+  global.localStorage = { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); } };
+  store['brak3_naddNiva2_forkorta'] = '1';
+  require(path.join(ROOT, 'js/motor/blad/blad-k2-d3-moment.js'));
+  const FF = global.BLAD_K2_FF;
+  let fel = 0; const F = m => { fel++; console.log('  ✗ ' + m); };
+  if(!FF){ console.log('✗ BLAD_K2_FF saknas'); return 1; }
+  // spärrens översättning (generöst, bara tillägg)
+  if(store['k2d3_naddNiva3_ff-forkorta'] !== '1') F('spärren: förkorta inte översatt');
+  if('k2d3_naddNiva3_ff-forlanga' in store) F('spärren: förlänga satt utan gammal nyckel');
+  store['brak3_naddNiva2_forlanga'] = '1'; FF.oversattSparren();
+  ['ff-forlanga', 'ff-likformig', 'ff-mgn'].forEach(id => { if(store['k2d3_naddNiva3_' + id] !== '1') F('spärren: ' + id + ' inte översatt'); });
+  if(store['brak3_naddNiva2_forlanga'] !== '1') F('spärren: gammal nyckel ändrad');
+  // gamla adresser (nivån ur brak3_niva_<flik>)
+  const ga1 = JSON.stringify([FF.gammalAdress('uppgift:1'), FF.gammalAdress('uppgift:2:4'), FF.gammalAdress('uppgift:3'), FF.gammalAdress('film:1')]);
+  if(ga1 !== JSON.stringify([{moment:'ff-forlanga',blad:'1A'},{moment:'ff-forkorta',blad:'1A'},null,null])) F('gamla adresser nivå 1: ' + ga1);
+  store['brak3_niva_forlanga'] = '2'; store['brak3_niva_forkorta'] = '2';
+  const ga2 = JSON.stringify([FF.gammalAdress('uppgift:1'), FF.gammalAdress('uppgift:2')]);
+  if(ga2 !== JSON.stringify([{moment:'ff-likformig',blad:'1A'},{moment:'ff-forkorta',blad:'3A'}])) F('gamla adresser nivå 2: ' + ga2);
+
+  // ── facit ur innehållsfilen, tolkat oberoende av momentfilen ──
+  const T = las('doc/innehall/k2-d3-forlanga-forkorta-k1.md', 'd3');
+  const ENH = /\s+(bitar|dl|km|mil)$/;
+  const ML = /^\((\d+) ?([·\/]) ?(\d+)\)\/\((\d+) ?([·\/]) ?(\d+)\)$/;
+  function radSvar(l){
+    const ut = [];
+    let m = /\(☐ = (\d+)\)/.exec(l); if(m) return [m[1]];
+    const svarRad = /^\*\*\d+\.\*\* Svar:/.test(l);
+    l = l.replace(/^- [a-z]\)\s*/, '').replace(/^\*\*\d+\.\*\*\s*Svar:\s*/, '').replace(/\s+\(minsta gemensamma nämnare \d+\)$/, '').trim();
+    if(/^ett bråk med 1 i täljaren/.test(l)) return ['stam'];
+    if(/→/.test(l)) return l.split(/,\s*/).map(x => x.split('→')[1].trim());          // parningen
+    l = l.replace(ENH, '');
+    l.split(/\s+och\s+|,\s+/).forEach(function(seg){
+      const delar = seg.split(/\s+=\s+/);
+      const mi = delar.findIndex(d => ML.test(d));
+      if(mi > 0){
+        const x = ML.exec(delar[mi]), slag = x[2] === '·' ? 'forlang' : 'forkort';
+        if(x[3] !== x[6] || x[1] !== delar[0].split('/')[0] || x[4] !== delar[0].split('/')[1]) F('facit: mellanledet ' + seg + ' stämmer inte');
+        ut.push('ml:' + slag + ':' + delar[0] + ':' + x[3] + '=' + delar.slice(mi + 1).join('='));
+        return;
+      }
+      if(!svarRad && delar.length === 2 && delar[0] === delar[1]) return;                // "och 3/8 = 3/8": inga rutor
+      delar.forEach(d => ut.push(d.replace(ENH, '').trim()));
+    });
+    return ut;
+  }
+  function facit(mom, rubrik){
+    const i = T.indexOf('# Moment ' + mom), j = T.indexOf('\n# ', i + 5), sek = T.slice(i, j < 0 ? undefined : j);
+    let blk;
+    if(rubrik === 'Test'){ const a = sek.indexOf('### Facit Test 1'); blk = sek.slice(a, sek.indexOf('\n## ', a)); }
+    else {
+      const n = rubrik[0], v = rubrik[1], a = sek.indexOf('### Facit Blad ' + n), b = sek.indexOf('\n## ', a);
+      const fb = sek.slice(a, b < 0 ? undefined : b), s0 = fb.indexOf('**Blad ' + n + v + '**'), s1 = fb.indexOf('**Blad ', s0 + 5);
+      blk = fb.slice(s0, s1 < 0 ? undefined : s1);
+    }
+    const ut = [];
+    blk.split('\n').forEach(l => { l = l.trim(); if(/^- [a-z]\)/.test(l) || /^\*\*\d+\.\*\* Svar:/.test(l)) ut.push(...radSvar(l)); });
+    return ut;
+  }
+  // ── svaren ur momentfilen, i ordning ──
+  function modell(b){
+    const ut = []; let n = 0;
+    b.grupper.forEach(gr => {
+      if(gr.loggStore !== 'k2' || !gr.logg) F(b.titel + ': grupp utan löv/store');
+      gr.rader.forEach(r => {
+        if(!r.forts) n++;
+        if(r.typ === 'mellanled'){
+          const k = r.k, T0 = r.slag === 'forlang' ? r.t * k : r.t / k, N0 = r.slag === 'forlang' ? r.n * k : r.n / k;
+          if(T0 !== Math.round(T0) || N0 !== Math.round(N0)) F('mellanled ' + r.t + '/' + r.n + ' går inte jämnt med ' + k);
+          if(gr.mellanled !== 'kravt') F('mellanledsgrupp utan kravet i datan: ' + gr.rubrik);
+          let s = 'ml:' + r.slag + ':' + r.t + '/' + r.n + ':' + k + '=' + T0 + '/' + N0;
+          if(r.blandad) s += '=' + Math.floor(T0 / N0) + (T0 % N0 ? ' ' + (T0 % N0) + '/' + N0 : '');
+          ut.push(s);
+        }
+        else if(r.typ === 'flerled') r.led.forEach(l => {
+          if(l.form === 'brak') F('värde-lik bråkruta (form brak): ' + gr.rubrik);
+          ut.push(l.form === 'taljare' ? l.svar + '/' + l.namnare : String(l.svar));
+        });
+        else if(r.typ === 'valruta'){ if(r.alt.indexOf(r.ratt[0]) < 0) F('valruta: rätt saknas bland alternativen'); if(r.alt.length !== 5) F('valrutan ska ha fem alternativ'); ut.push(r.ratt[0]); }
+        else if(r.typ === 'lucka') r.svar.forEach(x => ut.push(String(x)));
+        else if(r.typ === 'brakLucka') ut.push(String(r.svar));
+        else if(r.typ === 'stambrak') ut.push('stam');
+        else if(r.typ === 'paraihop') r.par.forEach(p => { const i = r.alt.indexOf(p.ratt); ut.push(r.meningar[i].replace(/^[A-D]\.\s*/, '')); });
+        else F('okänd radtyp ' + r.typ);
+      });
+    });
+    return { svar: ut, delar: n };
+  }
+  function norm(x){
+    const s = String(x).trim().replace(/\s+/g, ' ');
+    if(/^-?\d+(?:[.,]\d+)?$/.test(s)) return String(Math.round(parseFloat(s.replace(',', '.')) * 1e9) / 1e9);
+    return s;
+  }
+  const LOV = ['brak-forlanga:rakna', 'brak-likformig:rakna', 'brak-forkorta:rakna', 'brak-mgn:rakna'];
+  const KO = ['brak-forlanga', 'brak-likformig', 'brak-forkorta', 'brak-mgn'];
+  const TID = ['forlanga1', 'likformig1', 'forkorta1', 'mgn1'];
+  let tot = 0, totDel = 0;
+  FF.momenten().forEach((D, mi) => {
+    const k = String(mi + 1); let n = 0, nd = 0;
+    if(D.idn().join() !== '1A,1B,2A,2B,3A,3B') F(D.MOMENT.titel + ': bladen ' + D.idn());
+    if(D.MOMENT.nod !== LOV[mi] || D.MOMENT.nivaPrefix !== 'k2d3') F(D.MOMENT.titel + ': nod/prefix');
+    if(!D.drill || D.drill.sida !== 'ak7-k2-ram.html' || D.drill.ko !== KO[mi] || D.drill.formaga !== 'rakna') F(D.MOMENT.titel + ': drill');
+    const lista = ['1A', '1B', '2A', '2B', '3A', '3B'].map(id => [id, D.blad(id)]).concat([['Test', FF.test(TID[mi])]]);
+    lista.forEach(([id, b]) => {
+      if(!b) return F('Moment ' + k + ' ' + id + ' saknas');
+      b.grupper.forEach(gr => { if(gr.logg !== LOV[mi]) F('Moment ' + k + ' ' + id + ' fel löv ' + gr.logg); });
+      const fa = facit(k, id), mo = modell(b);
+      if(fa.length !== mo.svar.length) F('Moment ' + k + ' ' + id + ': ' + mo.svar.length + ' svar i filen, ' + fa.length + ' i facit (' + mo.svar.join(' ') + ' | ' + fa.join(' ') + ')');
+      else fa.forEach((f, i) => { if(norm(f) !== norm(mo.svar[i])) F('Moment ' + k + ' ' + id + ' svar ' + (i + 1) + ': fil ' + mo.svar[i] + ', facit ' + f); });
+      console.log('  Moment ' + k + ' ' + id.padEnd(4) + ' ' + String(mo.delar).padStart(2) + ' delupg, ' + String(mo.svar.length).padStart(2) + ' svar (' + b.grupper.length + ' uppgifter)');
+      n += mo.svar.length; nd += mo.delar;
+    });
+    console.log('  Moment ' + k + ' ' + D.MOMENT.titel + ': ' + nd + ' delupg, ' + n + ' svar, nivaId ' + D.MOMENT.nivaId + ', drill ' + JSON.stringify(D.drill));
+    tot += n; totDel += nd;
+  });
+  if(totDel !== 194) F('deluppgifter: ' + totDel + ', innehållsfilen säger 194');
+  console.log('  Tester: ' + FF.TESTER.map(t => t.id + ':' + t.titel).join(' | '));
+  console.log(fel ? '✗ ' + fel + ' fel' : '✓ ' + totDel + ' deluppgifter, ' + tot + ' svar stämmer mot facit; rutval, löv, store, spärr och gamla adresser rätt');
+  return fel;
+}
+
+console.log('SPEC-FUZZ K2-MOMENT — Bråk d1, d2 och d3 i k1-formatet, momentfilerna mot innehållsfilernas facit\n');
 console.log('d1 Andel och antal');
 const f1 = d1();
 console.log('\nd2 Byta form');
 const f2 = d2();
-const brott = f1 + f2;
+console.log('\nd3 Förlänga och förkorta');
+const f3 = d3();
+const brott = f1 + f2 + f3;
 console.log('\n' + (brott ? '✗ SPEC-FUZZ K2-MOMENT RÖD: ' + brott + ' brott' : '✓ SPEC-FUZZ K2-MOMENT GRÖN'));
 process.exit(brott ? 1 : 0);

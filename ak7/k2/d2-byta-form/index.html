@@ -77,8 +77,8 @@
   <span>Byta form</span>
 </footer>
 
-<script src="../../../js/data/k2-taxonomi.js?v=781e37af"></script>
-<script src="../../../js/motor/blad/blad-k2-d2-moment.js?v=89eee4bc"></script>
+<script src="../../../js/data/k2-taxonomi.js?v=a27f383d"></script>
+<script src="../../../js/motor/blad/blad-k2-d2-moment.js?v=84d662ce"></script>
 <script src="../../../js/motor/blad/nivarad.js?v=c84c8bdb"></script>
 <script src="../../../js/motor/navram/navram.js?v=35d66bdb"></script>
 <script src="../../../js/motor/arbetsyta/arbetsyta.js?v=73c56b41"></script>
@@ -90,13 +90,18 @@
 (function(){
 'use strict';
 var BF = window.BLAD_K2_BF;
-/* DE GAMLA ADRESSERNA (?visa=uppgift:<n>[:grupp], de tre Öva-bladen): Bråk ↔ decimal och Blandad form → bladet där de
-   flesta av det gamla bladets uppgifter står nu; Räkna med former → dess egen sida. ?retur= följer med. ?visa=film:… och
-   ?visa=mina:… gällde den gamla ramen; sidan visas som vanligt. */
+/* DE GAMLA ADRESSERNA (?visa=uppgift:<n>[:grupp], de tre Öva-bladen): Bråk ↔ decimal → k1 d4:s moment Bråkform och
+   decimalform, där de flesta av bladets uppgifter finns (Joachim 2026-12-23), med ?ar= och ?retur= tillbaka hit (och
+   hitom med sidans egen ?ar= och ?retur=); Blandad form → bladet där de flesta av det gamla bladets uppgifter står nu;
+   Räkna med former → dess egen sida. ?retur= följer med. ?visa=film:… och ?visa=mina:… gällde den gamla ramen; sidan
+   visas som vanligt. */
 var q0 = new URLSearchParams(location.search), ga = BF && q0.get('visa') ? BF.gammalAdress(q0.get('visa')) : null;
 /* GAMMAL ADRESS → momentet och bladet (bladfilen, gammalAdress), med ?ar= och ?retur=. Är bladet inte nått (spärren),
    öppnas momentsidan i stället: uppgiftssidans spärr hade annars skickat eleven ut till retur-sidan. */
 if(ga){ var rq = ['ar', 'retur'].filter(function(k){ return q0.get(k); }).map(function(k){ return k + '=' + encodeURIComponent(q0.get(k)); }).join('&');
+        if(ga.retur){ var ar0 = q0.get('ar');
+          location.replace(ga.sida + (ar0 ? '&ar=' + encodeURIComponent(ar0) : '')
+            + '&retur=' + encodeURIComponent('../../k2/d2-byta-form/index.html' + (rq ? '?' + rq : ''))); return; }
         var gaLast = ga.moment && window.NivaRad && !window.NivaRad.nadd('k2d2', ga.moment, parseInt(ga.blad, 10));
         location.replace(ga.sida ? ga.sida + (rq ? '?' + rq : '') : gaLast ? 'index.html?moment=' + ga.moment + (rq ? '&' + rq : '')
           : 'uppgift.html?moment=' + ga.moment + '&blad=' + ga.blad + (rq ? '&' + rq : '')); return; }
@@ -131,8 +136,8 @@ function metodFor(m){
 }
 
 /* ── MOMENTEN: Blandad form och bråkform, Decimaltal och blandad form och Tid i bråkform, Blad 1–3 i A och B
-   (doc/innehall/k2-d2-byta-form-k1.md). Decimaltal och blandad form: lövet brak-blandad:dec-blandad har ingen åk 7 i
-   taxonomin, så märket kommer ur momentets årskurs och roll (kärna i åk 7, ordern), inte ur lövet (nod: null). ── */
+   (doc/innehall/k2-d2-byta-form-k1.md). Märket ur taxonomin (lövet, Momentsida.horisont); Decimaltal och blandad form:
+   lövet brak-blandad:dec-blandad har ak7 mål sedan Joachim 2026-12-23. ── */
 var MOMENT = (BF ? BF.momenten() : []).map(function(D){
   var MO = D.MOMENT;
   return { id: MO.nivaId, titel: MO.titel, ar: MO.ar || 7, roll: MO.roll, nod: MO.nod || undefined, bladen: MO.blad,

@@ -42,7 +42,11 @@ const SABBA_DRIFT = args.includes('drift');
 // RADENS FLAGGA (2026-11-10, v3 k2 d2): en rad kan bära sitt eget krav (data-mellanled på raden), och det går
 // före gruppens. Motprov, egna växlar (blandas inte med --sabba ovan):
 //   --sabba-rad     tar bort ledets rutor på rader med krävt led → "rad utan plats" ska fälla
-//   --sabba-genvag  öppnar genvägen i d2:s rättning (ett led som redan är svaret godkänns) → genvägen ska fälla
+//   --sabba-genvag  öppnar genvägen i mellanledets rättning (ett led som redan är svaret godkänns) → genvägen ska fälla.
+//                   Benet mäter Bråk d3 Förlänga bråk Blad 1 (Sidor.mellanledProv(), mellanledsraden i bladkärnan,
+//                   window.provaMellanledLed; Joachim 2026-12-23 efter 013deaf punkt 9 — d2:s rättning, som benet
+//                   pekade på förut, finns inte längre). Hittar benet inget mellanled att pröva skrivs det ÖVERHOPPAT
+//                   och grinden är inte grön (exit 1): ett motprov som inte körs är inget motprov.
 const SABBA_RAD = args.includes('--sabba-rad'), SABBA_GV = args.includes('--sabba-genvag');
 const NYTT = require('./niva-las-upp').nyttSnutt;   // varje steg också efter "Nytt blad" (k = 3)
 const fileUrl = p => 'file:///' + p.replace(/\\/g, '/').replace(/ /g, '%20');
@@ -70,6 +74,11 @@ const PROBE = `(function(){
   if(SABBA_GV && typeof window.provaDecBrakKravt === 'function'){
     window.provaDecBrakKravt = (function(f){ return function(a, b, c, d, fac){ var r = f(a, b, c, d, fac);
       if(r.orsak === 'genvagDecBrak'){ r.ledOk = true; r.ok = r.svarOk; r.status = r.ok ? 'ratt' : 'fel'; r.orsak = null; r.besked = ''; } return r; }; })(window.provaDecBrakKravt);
+  }
+  /* Mellanledsraden i bladkärnan (Bråk d3): genvägen öppen = ett led som är ett ensamt tal godkänns. */
+  if(SABBA_GV && typeof window.provaMellanledLed === 'function'){
+    window.provaMellanledLed = (function(f){ return function(){ var r = f.apply(this, arguments);
+      if(r.orsak === 'genvag'){ r.ledOk = true; r.orsak = null; } return r; }; })(window.provaMellanledLed);
   }
   var VOK = ${JSON.stringify(VOKABULAR.map(v => v.nyckel))};
   function synlig(el){ return !!el.offsetParent; }
@@ -210,7 +219,8 @@ let fel = 0, grupper = 0, markorGrupper = 0, legacyGrupper = 0, drift = 0;
 const sedda = {};          // vilka vokabulär-poster som faktiskt träffade en rubrik
 console.log('MELLANLED-GRIND — en uppgift som begär mellanled måste ha plats för det\n');
 
-Sidor.blad().forEach(sida => {
+let genvagProvade = 0;
+(SABBA_GV ? Sidor.mellanledProv() : Sidor.blad()).forEach(sida => {
   if(BARA && sida.indexOf(BARA) < 0) return;
   MP.forsok(sida);
   const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), fileUrl(path.join(ROOT, sida)), TMP,
@@ -230,7 +240,7 @@ Sidor.blad().forEach(sida => {
       + '": ' + d.varfor + ', men gruppen saknar mellanled i datan');
   });
   (u.grupper || []).forEach(g => {
-    grupper++;
+    grupper++; genvagProvade += g.genvagProvade || 0;
     markorGrupper++;   // alla flaggade grupper räknas lika: kravet står i datan
     MP.varde(sida, g.rubrik, { rader: g.rader, utanPlats: g.utanPlats.length });
     const adress = sida.replace(/\/index\.html$/, '') + ' · ' + g.yta + ' · "' + g.rubrik + '"';
@@ -257,6 +267,9 @@ VOKABULAR.forEach(v => {
 });
 
 fel += MP.granska();
+// MOTPROVET MÅSTE HA MÄTT NÅGOT: utan en enda prövad genväg är benet överhoppat, inte grönt.
+if(SABBA_GV && !genvagProvade){ fel++; console.log('\n✗ BENET --sabba-genvag ÖVERHOPPAT: inget mellanled att pröva på ' + Sidor.mellanledProv().join(', ') + ' — motprovet mätte ingenting'); }
+else if(SABBA_GV) console.log('\n  --sabba-genvag: ' + genvagProvade + ' mellanled prövade med genvägen öppen');
 console.log('\n' + grupper + ' grupper med mellanledskrav i DATAN'
   + (drift ? ' · ' + drift + ' med kravet bara i rubriken (drift)' : ' · ingen drift'));
 console.log(fel ? '✗ MELLANLED-GRIND RÖD (' + fel + ')' : '✓ MELLANLED-GRIND GRÖN');

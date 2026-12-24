@@ -75,6 +75,7 @@ const GENERATORDRILL = [
   // färdighetsträningen (generatorer utan fasta uppgifter, oförändrade), en per löv, i k2-ramen.
   { sida: 'ak7/k2/d1-andel-antal/index.html', bevis: 'blad-k2-d1-moment.js', ram: 'ak7-k2-ram.html' },
   { sida: 'ak7/k2/d2-byta-form/index.html', bevis: 'blad-k2-d2-moment.js', ram: 'ak7-k2-ram.html' },
+  { sida: 'ak7/k2/d3-forlanga-forkorta/index.html', bevis: 'blad-k2-d3-moment.js', ram: 'ak7-k2-ram.html' },
 ];
 function arGeneratordrill(sida, href){
   const g = GENERATORDRILL.filter(x => x.sida === sida)[0]; if(!g) return false;

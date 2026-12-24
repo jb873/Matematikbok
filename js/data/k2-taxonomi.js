@@ -108,7 +108,7 @@ window.K2_TAXONOMI = {
     },
     {
       "id": "brak-blandad:dec-blandad", "namn": "Decimaltal till blandad form", "parent": "brak-blandad", "niva": "lovnod",
-      "arskursRelevans": { "ak8": "repetition" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
+      "arskursRelevans": { "ak7": "mal", "ak8": "repetition" }, "nivamodell": "nytt", "roll": "karna", "formaga": "RAKNA", "generator": null,
       "begrepp": "Skriv decimaltalet i blandad form (t.ex. 1,6 = 1 3/5). Enkelriktad — blandad → decimal byggs när innehållet finns.",
       "visning": { "utbudslista": "k2d2", "grupp": "Byta form", "gruppordning": 0, "radordning": 3.5, "titel": "Decimaltal till blandad form", "etikett": "räkna", "formagaKey": "rakna", "niva": null }
     },

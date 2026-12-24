@@ -19,6 +19,9 @@
      (2) ≥30 000 RADER ur bladets generatorer: mellanledsraderna, luckan (ett steg), mgn-paren, tecken
          och flerval mot samma villkor, räknat oberoende ur radens tal; varje förläng- och förkortgrupp
          bär mellanled: 'kravt' i datan.
+     blad-k2-d3.js är bantad (Bråk d3 i k1-formatet, Joachim 2026-12-23): bladen står i blad-k2-d3-moment.js (prövade
+     av spec-fuzz-k2-moment.js mot innehållsfilen); här finns bara poolerna, generatorerna och talbanken kvar, och de
+     prövas som förut — talbanken bär k2-ramens test, och poolerna är dagens d3-tal (FORL_TECKEN till d4).
    --sabba d3   lägger [16,40] i poolen "Förläng med 3" → (1) och (2) ska fälla.
    --sabba d3t  lägger 2/2 mot 4/4 i tecken och 1/2 i flervalet → (1) och (2) ska fälla.
 
