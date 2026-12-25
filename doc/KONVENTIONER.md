@@ -518,10 +518,12 @@ NYCKLAR: inga (dagens sida hade en nivå utan spärr). EVIDENSEN: dagens blad lo
 samma löv som momenten, så ingen post flyttas. Grinden: verktyg/spec-fuzz-k2-moment.js (d4: 153 deluppgifter mot facit,
 texterna ordagrant, konstruktionsradernas villkor genom provaKonstr, spärrens ordning och den gamla adressen; --sabba d4).
 
+SIDLIST-GRIND (Joachim 2026-12-24, egen commit efter d7): k1-formatets sidor står i `verktyg/sidor.js` och letas upp på disk på funktionen, inte på namnet: `momentsidor()` (index.html som monterar skalet `js/motor/arbetsyta/momentsida.js`) och `uppgiftssidor()` (uppgift.html som laddar `js/motor/arbetsyta/arbetsyta.js`); `verktyg/uppgiftssidor.js` bygger adresserna (moment, blad, variant, test) ur sidornas datafiler. Grindarna mäter uppgiftssidorna per adress, med spärren upplåst och elevens skärm 1366 × 768. `ramar()` och `ramLaddar()`: metodträningens ramar och drillsidan; en motorfil som bara de laddar är inte död kod. `ARKIV_MOTOR`: en gammal bladfil som en momentfil ersatt (kapitel 1) är arkiv, inte död kod, och varje rad prövas av sidlist-grinden (den gamla filen finns, ingen räknad sida laddar den, momentfilen laddas). Ingen grind har en egen handskriven sidlista; en sida som inte ska mätas känns igen på funktionen (matpunkt: nians öva-sekvens och AK8_UI.keypadHTML). Spärren låses upp efter bladets nummer (`nr`), inte dess plats i listan (Konstruera bråk i k2 d4 har Blad 1 och 3). En regel som gäller sidfilen prövas på sidfilen, inte per adress: yt-kontraktets "sidan laddar uppställningens yta men ingen uppställning mättes" fäller bara när ingen av filens adresser gav en uppställning (ett blad utan uppställning i k1 d2 noteras).
+
 BRÅK D7 I K1-FORMATET (Joachim 2026-12-24): kapitel 2:s Del 7 Division med bråk (ak7/k2/d7-division-brak) är en
 momentsida som d1–d6, med uppgift.html bredvid. Tre moment, ett per löv (beslut C), alla fördjupning i åk 7 (F-märket ur
-taxonomin: ak7 fordjupning, ak8 mal): Bråk ÷ heltal (db-bh, brak-div-bh:rakna, divBrakHeltalEngine), Heltal ÷ bråk (db-hb,
-brak-div-hb:rakna, divHeltalBrakEngine) och Bråk ÷ bråk, visa metoden (db-bb, brak-div-bb:rakna, divBrakBrakEngine), med
+taxonomin: ak7 fordjupning, ak8 mal): Dividera bråk med heltal (db-bh, brak-div-bh:rakna, divBrakHeltalEngine), Dividera heltal med bråk (db-hb,
+brak-div-hb:rakna, divHeltalBrakEngine) och Dividera bråk med bråk (db-bb, brak-div-bb:rakna, divBrakBrakEngine), med
 ?ko=<löv>&formaga=rakna. Invertera (brak-div-inv) och Skriva reciprok (brak-div-reciprok) ingår inte; löven och drillarna
 står orörda. I varje moment Blad 1–3 (A och B), spärren (k2d7_naddNiva<n>_<id>) och "<Moment>, Test 1" (bh1, hb1, bb1).
 Innehållet: doc/innehall/k2-d7-div-brak-k1.md (62 deluppgifter; Joachims 18 uppgifter ordagrant där filen placerar dem).
@@ -533,9 +535,9 @@ täljare och nämnare exakt, så att 2/6 underkänns där 1/3 krävs; heltal i t
 färgas inte. SVAR ÖVER 1 (avvikelse 1, beslut 2026-12-23): bråket i enklaste form och sist blandad form ("= 10/3 = 3 1/3").
 Raden loggar EN evidens, bara när alla enheter är ifyllda (rätt om alla är rätt, som HEL KEDJA); ✓/✗ efter raden, vid fel
 hela uträkningen som facit. grupp.divExempel { a, b, c, d }: metodexemplet (1/2 ÷ 3/4) färdigräknat överst, utan bokstav
-(Bråk ÷ bråk Blad 1A och 1B). Lästalen: bråksvar i bråksvarsraden med enhet, heltalssvar i den vanliga talrutan med enhet.
-DEN GAMLA ADRESSEN (?visa=uppgift:1[:<grupp>], navramens enda Uppgifter-rad): grupp 1 och 4 → Bråk ÷ heltal, 2 och 5 →
-Heltal ÷ bråk, 3 och 6 → Bråk ÷ bråk, Blad 1A för grupp 1–3 och 1B för 4–6; utan grupp Bråk ÷ heltal Blad 1A; ?ar= och
+(Dividera bråk med bråk Blad 1A och 1B). MOMENTNAMNEN OCH ÷ (svar på yt-kontraktets fynd, Joachim 2026-12-24): momenten heter som löven, utan ÷ (momentsidan, bladens rubrik, testens namn och metodträningens kategori); division ritas staplad i bladen, ÷ är bara innehållsfilens skrivsätt (lästalens kontrollräkning ritas inte). Lästalen: bråksvar i bråksvarsraden med enhet, heltalssvar i den vanliga talrutan med enhet.
+DEN GAMLA ADRESSEN (?visa=uppgift:1[:<grupp>], navramens enda Uppgifter-rad): grupp 1 och 4 → Dividera bråk med heltal, 2 och 5 →
+Dividera heltal med bråk, 3 och 6 → Dividera bråk med bråk, Blad 1A för grupp 1–3 och 1B för 4–6; utan grupp Dividera bråk med heltal Blad 1A; ?ar= och
 ?retur= följer med. Dagens sida hade ingen spärr: inga gamla nycklar. blad-k2-d7.js borttagen (bara den gamla sidan läste
 den). Grinden: verktyg/spec-fuzz-k2-moment.js (d7: 62 deluppgifter och 156 svarsenheter mot facit, rubrikerna ordagrant,
 metodexemplet, den gamla adressen och provaBrak5; --sabba d7).
@@ -767,7 +769,7 @@ bryts. Står cellen tom finns ingen mätning, och regeln bärs bara av att någo
 | V6 | **Ett bevis på en vy säger inget om de andra.** Mät per flik, per blad, per årskurs/sida. | `verktyg/kontroll-svep.js` · `verktyg/delkapitel-grind.js` — mäter per flik och per blad |
 | V7 | **Mät innan du tror på utfallet.** Grinden har flera gånger fällt något som var rätt. |  |
 | V8 | **Kör grindarna en i taget.** Parallella körningar ger falska träffar. |  |
-| V9 | **Nya sidor måste in i grindarnas listor** — annars växer material utanför mätningen. | `verktyg/sidlist-grind.js` — mängderna bor i `verktyg/sidor.js` och letas upp på disk; en ny sida kommer in i alla sex svepen av sig själv |
+| V9 | **Nya sidor måste in i grindarnas listor** — annars växer material utanför mätningen. | `verktyg/sidlist-grind.js` — mängderna bor i `verktyg/sidor.js` och letas upp på disk; en ny sida kommer in i alla sex svepen av sig själv; k1-formatets momentsidor och uppgiftssidor (`Sidor.momentsidor()`, `Sidor.uppgiftssidor()`, adresserna ur `verktyg/uppgiftssidor.js`) likaså (SIDLIST-GRIND, 2026-12-24) |
 | V10 | **Generatorer: äkta oberoende slump**, verifierad med runs-test/autokorrelation — inte bara "inga dubbletter" (gäller varje ämne med slumpade uppgifter: matte, flipcards, tidslinjeövningar). | `verktyg/slump-fuzz.js` — runs-test + autokorrelation (lag 1–3) + upprepningsöverskott; fäller vid z-värde över 4 i minst två av tre omgångar |
 | V11 | **En grind får inte ha en väg ut som hoppar mätningen.** En early-return, en vakt eller ett undantag som avslutar grinden *utan att mäta* ger grönt utan bevis. Belagt: `if(vs.length < 2) return` i slumpfuzzen lät alla tre injicerade felen passera — grinden mätte inte, och grönt såg ut som ett godkännande. | **—** *byggs*: en negativ verifiering som fäller när mätningen hoppas över, och på sikt en lint mot tidiga returer före mätpunkten |
 | V12 | **Kör den negativa verifieringen i exakt det läge grinden ska köras i.** Annars godkänner provet ett läge som aldrig prövas. Belagt: samma fel som V11 — den negativa verifieringen kördes med en omgång och grinden med tre, och blev falskt grön i båda ändar. | *disciplin* — kan inte vaktas mekaniskt. Står i grindens huvud och bärs av praxis |

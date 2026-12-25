@@ -24,7 +24,9 @@ const path = require('path'), fs = require('fs'), os = require('os'), { spawnSyn
 const ROOT = path.resolve(__dirname, '..');
 const Sidor = require('./sidor');
 const args = process.argv.slice(2);
-if(Sidor.lista(args, sidor())) process.exit(0);
+// --lista: bladsidorna och uppgiftssidorna i nytt format (Sidor.uppgiftssidor). Upptäckten nedan går elevens väg från
+// momentsidorna (niva-las-upp.js); en listad uppgiftssida som den inte når fäller grinden (sidlist-grind 2026-12-24).
+if(Sidor.lista(args, sidor().concat(Sidor.uppgiftssidor()))) process.exit(0);
 const BARA = (i => i >= 0 ? args[i + 1] : null)(args.indexOf('--sida'));
 // --sabba uppst-klipp: uppställningens svarsruta görs för smal för en siffra — negativ verifiering.
 const SABBA = (i => i >= 0 ? args[i + 1] : null)(args.indexOf('--sabba'));

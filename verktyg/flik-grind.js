@@ -57,7 +57,12 @@ const ROOT = path.resolve(__dirname, '..');
 const Sidor = require('./sidor');
 const MP = require('./matpunkt').skapa('flik-grind.js');
 const args = process.argv.slice(2);
-if(Sidor.lista(args, Sidor.blad())) process.exit(0);
+/* UPPGIFTSSIDORNA I NYTT FORMAT (sidlist-grind, Joachim 2026-12-24): varje moment, blad, variant och test
+   (verktyg/uppgiftssidor.js, samma lista som keypad- och uppgift-grinden), spärren upplåst, elevens skärm 1366 × 768.
+   Flikarna där är växelns Blad A och B; spärren mellan bladen sitter på momentsidan (NivaRad) och mäts av
+   niva-las-upp.js. */
+const US = require('./uppgiftssidor'), UPPG = US.sidor();
+if(Sidor.lista(args, Sidor.blad().concat(US.filer()))) process.exit(0);
 const BARA = (i => i >= 0 ? args[i + 1] : null)(args.indexOf('--sida'));
 const SABBA = (i => i >= 0 ? args[i + 1] : null)(args.indexOf('--sabba'));
 const fileUrl = p => 'file:///' + p.replace(/\\/g, '/').replace(/ /g, '%20');
@@ -366,6 +371,7 @@ const PROBE = `(function(){
 
 const TMP = path.join(os.tmpdir(), 'flikgrind-' + process.pid + '.js');
 fs.writeFileSync(TMP, PROBE);
+const PRE_LAS = US.preLas('');
 
 let fel = 0, flikar = 0, klickbara = 0, nivarader = 0, graTomma = 0;
 console.log('FLIK-GRIND — en byggd flik är klickbar, nivålåset släpper när det ska'
@@ -378,17 +384,23 @@ if(OPARADE.length){ fel += OPARADE.length;
   console.log('✗ nyckeln som skrivs är inte den som läses: ' + OPARADE.join(' | ')); }
 console.log('');
 
-Sidor.blad().forEach(sida => {
+let uppgMatta = 0;
+Sidor.blad().concat(UPPG).forEach(sida => {
   if(BARA && sida.indexOf(BARA) < 0) return;
-  MP.forsok(sida);
-  const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), fileUrl(path.join(ROOT, sida)), TMP,
-    '--vanta-pa', 'blad', '--timeout', '60000'], { encoding: 'utf8', timeout: 120000 });
+  const ny = UPPG.indexOf(sida) >= 0, fil = sida.split('?')[0], fraga = sida.slice(fil.length);
+  if(!ny) MP.forsok(sida);
+  const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), fileUrl(path.join(ROOT, fil)) + fraga, TMP,
+    '--vanta-pa', 'blad', '--timeout', '60000'].concat(ny ? ['--pre', PRE_LAS, '--viewport', '1366x768'] : []), { encoding: 'utf8', timeout: 120000 });
   let u = null;
   try { u = JSON.parse((r.stdout || '').trim().split('\n').pop()); } catch(e){}
-  if(!u){ console.log('? ' + sida + ': inget svar'); return; }
+  if(!u){ if(ny) fel++; console.log((ny ? '✗ ' : '? ') + sida + ': inget svar'); return; }
   const kort = sida.replace(/\/index\.html$/, '');
   if(u.onerr && u.onerr.length){ fel++; console.log('✗ ' + kort + ': JS-fel ' + u.onerr.slice(0, 2).join(' | ')); }
-  MP.rakna(sida, (u.flikar || []).length + (u.nivaer || []).length + (u.enkelSida ? 1 : 0));
+  const matt = (u.flikar || []).length + (u.nivaer || []).length + (u.enkelSida ? 1 : 0);
+  if(!ny) MP.rakna(sida, matt);
+  else { uppgMatta++;
+    // Ett test har ingen växel (ett blad): inget att mäta här — noteras, fäller inte (som keypad-grindens sidor utan rutor).
+    if(!matt) console.log('· ' + kort + ' (ingen växel — ett blad)'); }
 
   (u.noter || []).forEach(n => console.log('   ' + n));
   (u.flikar || []).forEach(f => {
@@ -411,10 +423,10 @@ Sidor.blad().forEach(sida => {
     console.log('✗ ' + kort + ':\n     ' + u.brott.join('\n     '));
   }
 });
-try { fs.unlinkSync(TMP); } catch(e){}
+try { fs.unlinkSync(TMP); fs.unlinkSync(PRE_LAS); } catch(e){}
 
 fel += MP.granska();
 console.log('\n' + (fel ? '✗ FLIK-GRIND RÖD (' + fel + ')' : '✓ FLIK-GRIND GRÖN')
   + ' · ' + flikar + ' flikar (' + klickbara + ' klickbara, ' + graTomma + ' grå-och-tomma), '
-  + nivarader + ' nivårader');
+  + nivarader + ' nivårader · ' + uppgMatta + ' adresser på uppgiftssidorna');
 process.exit(fel ? 1 : 0);

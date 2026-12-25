@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Matematik · Bråk · Division med bråk</title>
 <!-- MOMENTSIDAN för kapitel 2 Bråk, Del 7 Division med bråk (åk 7) i K1-FORMATET (order Joachim 2026-12-24,
-     "Bygg om Bråk d7 i k1-formatet"), som d1–d6. Tre moment, ett per löv (beslut C): Bråk ÷ heltal (brak-div-bh:rakna),
-     Heltal ÷ bråk (brak-div-hb:rakna) och Bråk ÷ bråk, visa metoden (brak-div-bb:rakna), alla fördjupning i åk 7 (F;
+     "Bygg om Bråk d7 i k1-formatet"), som d1–d6. Tre moment, ett per löv (beslut C): Dividera bråk med heltal (brak-div-bh:rakna),
+     Dividera heltal med bråk (brak-div-hb:rakna) och Dividera bråk med bråk (brak-div-bb:rakna), alla fördjupning i åk 7 (F;
      märket ur taxonomin, Momentsida.horisontLov). Invertera (brak-div-inv) och Skriva reciprok (brak-div-reciprok) ingår
      inte. I varje moment Blad 1–3 (A och B), spärren (NivaRad), "<Moment>, Test 1" och metodträningen (lövets drill i
      färdighetsträningen, k2-ramen: divBrakHeltalEngine, divHeltalBrakEngine, divBrakBrakEngine — generatordrillen,
@@ -77,7 +77,7 @@
 </footer>
 
 <script src="../../../js/data/k2-taxonomi.js?v=441cb6fc"></script>
-<script src="../../../js/motor/blad/blad-k2-d7-moment.js?v=7b5e2517"></script>
+<script src="../../../js/motor/blad/blad-k2-d7-moment.js?v=c63b3b91"></script>
 <script src="../../../js/motor/blad/nivarad.js?v=c84c8bdb"></script>
 <script src="../../../js/motor/navram/navram.js?v=35d66bdb"></script>
 <script src="../../../js/motor/arbetsyta/arbetsyta.js?v=29f15a7d"></script>
@@ -90,8 +90,8 @@
 'use strict';
 var MB = window.BLAD_K2_DB;
 /* DE GAMLA ADRESSERNA (?visa=uppgift:1[:<grupp>], navramens enda Uppgifter-rad, dagens blad med sex grupper): grupp
-   1 och 4 → Bråk ÷ heltal, 2 och 5 → Heltal ÷ bråk, 3 och 6 → Bråk ÷ bråk (Blad 1A för grupp 1–3, 1B för 4–6); utan
-   grupp Bråk ÷ heltal Blad 1A. Med ?ar= och ?retur=. ?visa=film:… och ?visa=mina:… gällde den gamla ramen; sidan
+   1 och 4 → Dividera bråk med heltal, 2 och 5 → Dividera heltal med bråk, 3 och 6 → Dividera bråk med bråk (Blad 1A för grupp 1–3, 1B för 4–6); utan
+   grupp Dividera bråk med heltal Blad 1A. Med ?ar= och ?retur=. ?visa=film:… och ?visa=mina:… gällde den gamla ramen; sidan
    visas som vanligt. */
 var q0 = new URLSearchParams(location.search), ga = MB && q0.get('visa') ? MB.gammalAdress(q0.get('visa')) : null;
 /* GAMMAL ADRESS → momentet och bladet (bladfilen, gammalAdress), med ?ar= och ?retur=. Är bladet inte nått (spärren),
@@ -126,7 +126,7 @@ function metodFor(m){
                                     formaga: FORMAGA[m.drill.formaga] || 'RAKNA', drill: m.drill } ] } ] };
 }
 
-/* ── MOMENTEN: Bråk ÷ heltal, Heltal ÷ bråk och Bråk ÷ bråk, visa metoden, Blad 1–3 i A och B
+/* ── MOMENTEN: Dividera bråk med heltal, Dividera heltal med bråk och Dividera bråk med bråk, Blad 1–3 i A och B
    (doc/innehall/k2-d7-div-brak-k1.md). MÄRKET ur taxonomin: lövets årskurs och roll i elevens år
    (Momentsida.horisontLov), inte satt för hand. ── */
 var MOMENT = (MB ? MB.momenten() : []).map(function(D){

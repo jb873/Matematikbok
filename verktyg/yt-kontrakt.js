@@ -50,7 +50,11 @@ const LAS_UPP = require('./niva-las-upp').snutt;   // nivåstegen upplåsta inna
 const NYTT = require('./niva-las-upp').nyttSnutt;  // och varje steg också efter "Nytt blad" (k = 3)
 const MP = require('./matpunkt').skapa('yt-kontrakt.js');   // V14
 const args = process.argv.slice(2);
-if(Sidor.lista(args, sidor())) process.exit(0);
+/* UPPGIFTSSIDORNA I NYTT FORMAT (sidlist-grind, Joachim 2026-12-24): varje moment, blad, variant och test
+   (verktyg/uppgiftssidor.js, samma lista som keypad- och uppgift-grinden), spärren upplåst, elevens skärm 1366 × 768;
+   bredden mäts som på de andra sidorna, på telefonbredd. */
+const US = require('./uppgiftssidor'), UPPG = US.sidor();
+if(Sidor.lista(args, sidor().concat(US.filer()))) process.exit(0);
 const BARA = (i => i >= 0 ? args[i + 1] : null)(args.indexOf('--sida'));
 // --lasupp: låser upp keypaden i sidan före mätningen. För negativ verifiering av att det
 // borttagna gråningsbenet verkligen är borta: med allt tänt ska kontraktet vara GRÖNT, precis
@@ -566,23 +570,29 @@ const TMP_RP = path.join(os.tmpdir(), 'ytkontrakt-rp-' + process.pid + '.js');
 fs.writeFileSync(TMP_RP, RP.omslut(PROBE));
 const TMPB = path.join(os.tmpdir(), 'ytbredd-' + process.pid + '.js');
 fs.writeFileSync(TMPB, BREDD_PROBE);
+const PRE_LAS = US.preLas('');
 let fel = 0, ytor = 0, sidorMatta = 0;
+/* UPPSTÄLLNING PER SIDFIL (sidlist-grind, 2026-12-25): uppgiftssidans adresser delar sidfil, och filen laddar ytan för de
+   blad som har uppställningar. Ett blad utan uppställning fäller inte; sidfilen fäller om INGEN av dess adresser gav en. */
+const uppstPerFil = {};
 console.log('YT-KONTRAKT — keypad · tecken · autospace · grow · bråk · minus · tusental · platshållare · division'
   + (SABBA ? '  [SABBA: ' + SABBA + ']' : '') + '\n');
-sidor().forEach(sida => {
+sidor().concat(UPPG).forEach(sida => {
   if(BARA && sida.indexOf(BARA) < 0) return;
-  MP.forsok(sida);
-  const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), fileUrl(path.join(ROOT, sida)), RP.ar(ROOT, sida) ? TMP_RP : TMP,
-                               '--vanta-pa', 'blad', '--timeout', '60000'], { encoding: 'utf8', timeout: 120000 });
+  const ny = UPPG.indexOf(sida) >= 0, fil = sida.split('?')[0], url = fileUrl(path.join(ROOT, fil)) + sida.slice(fil.length);
+  const pre = ny ? ['--pre', PRE_LAS] : [];
+  if(!ny) MP.forsok(sida);
+  const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), url, RP.ar(ROOT, fil) ? TMP_RP : TMP,
+                               '--vanta-pa', 'blad', '--timeout', '60000'].concat(pre, ny ? ['--viewport', '1366x768'] : []), { encoding: 'utf8', timeout: 120000 });
   let u = null;
   try { u = JSON.parse((r.stdout || '').trim().split('\n').pop()); } catch(e){}
-  if(!u){ console.log('? ' + sida + ': inget svar'); return; }
+  if(!u){ if(ny) fel++; console.log((ny ? '✗ ' : '? ') + sida + ': inget svar'); return; }
   sidorMatta++;
   if(u.onerr && u.onerr.length){ fel++; console.log('✗ ' + sida + ': JS-fel ' + u.onerr.join(' | ')); }
   // BREDD — egen körning på telefonbredd. Ett dokument bredare än vyporten betyder att eleven
   // kan scrolla sidled på hela sidan; på telefon glider uppgiften ur bild medan hon skriver.
-  const rb = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), fileUrl(path.join(ROOT, sida)), TMPB,
-                                '--vanta-pa', 'laddad', '--timeout', '40000', '--viewport', BREDD + 'x800'],
+  const rb = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), url, TMPB,
+                                '--vanta-pa', 'laddad', '--timeout', '40000', '--viewport', BREDD + 'x800'].concat(pre),
                        { encoding: 'utf8', timeout: 90000 });
   let ub = null;
   try { ub = JSON.parse((rb.stdout || '').trim().split('\n').pop()); } catch(e){}
@@ -594,10 +604,10 @@ sidor().forEach(sida => {
   }
   // UPPSTÄLLNINGAR: Chromebook-bredderna FÖRST (full storlek, ryms), sedan telefonen (ryms).
   // Bara sidor som laddar uppställningens yta får de extra körningarna — en läsning av filen.
-  const harUppst = fs.readFileSync(path.join(ROOT, sida), 'utf8').indexOf('uppstallning-yta.js') >= 0;
+  const harUppst = fs.readFileSync(path.join(ROOT, fil), 'utf8').indexOf('uppstallning-yta.js') >= 0;
   const uppstKor = harUppst ? CHROMEBOOK.map(vp => {
-    const rc = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), fileUrl(path.join(ROOT, sida)), TMPB,
-                                  '--vanta-pa', 'laddad', '--timeout', '40000', '--viewport', vp], { encoding: 'utf8', timeout: 90000 });
+    const rc = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), url, TMPB,
+                                  '--vanta-pa', 'laddad', '--timeout', '40000', '--viewport', vp].concat(pre), { encoding: 'utf8', timeout: 90000 });
     let uc = null; try { uc = JSON.parse((rc.stdout || '').trim().split('\n').pop()); } catch(e){}
     return { vp, u: uc };
   }).concat([{ vp: BREDD + 'x800', u: ub }]) : [];
@@ -609,13 +619,17 @@ sidor().forEach(sida => {
     } else if(k.u.uppstMatta){
       console.log('✓ ' + sida.replace(/\/index\.html$/, '') + ' · UPPSTÄLLNING ' + k.vp + ': ' + k.u.uppstMatta + ' uppställningar ryms'
         + (parseInt(k.vp, 10) >= 1200 ? ', full storlek' : ''));
-    } else { fel++; console.log('✗ ' + sida.replace(/\/index\.html$/, '') + ' · UPPSTÄLLNING ' + k.vp + ': sidan laddar ytan men ingen uppställning mättes'); }
+    } else if(sida.indexOf('?') >= 0){ console.log('· ' + sida + ' · UPPSTÄLLNING ' + k.vp + ': inga uppställningar på bladet'); }
+    else { fel++; console.log('✗ ' + sida.replace(/\/index\.html$/, '') + ' · UPPSTÄLLNING ' + k.vp + ': sidan laddar ytan men ingen uppställning mättes'); }
+    if(sida.indexOf('?') >= 0){ const f0 = sida.split('?')[0]; uppstPerFil[f0] = (uppstPerFil[f0] || 0) + ((k.u.uppstMatta || (k.u.uppstOver || []).length) ? 1 : 0); }
   });
 
-  MP.rakna(sida, (u.ytor || []).length);
+  if(!ny) MP.rakna(sida, (u.ytor || []).length);
+  // En uppgiftsadress utan yta: rutor men ingen yta fäller; inga rutor alls (bara valrutor) noteras (som keypad-grinden).
+  else if(!(u.ytor || []).length) console.log('· ' + sida + ' (ingen yta med rutor — kontraktet mäts inte här)');
   (u.ytor || []).forEach(y => {
     ytor++;
-    MP.varde(sida, y.yta, { rutor: y.rutor, uttrycksrutor: y.uttrycksrutor });
+    if(!ny) MP.varde(sida, y.yta, { rutor: y.rutor, uttrycksrutor: y.uttrycksrutor });
     if(!y.brott.length){ console.log('✓ ' + sida.replace(/\/index\.html$/, '') + ' · ' + y.yta + ' (' + y.rutor + ' rutor, ' + y.uttrycksrutor + ' uttryck' + (y.uppst ? ', ' + y.uppst + ' uppställningar' : '') + ')'); return; }
     fel += y.brott.length;
     console.log('✗ ' + sida.replace(/\/index\.html$/, '') + ' · ' + y.yta + '\n     ' + y.brott.join('\n     '));
@@ -624,6 +638,9 @@ sidor().forEach(sida => {
 try { fs.unlinkSync(TMP); } catch(e){}
 try { fs.unlinkSync(TMPB); } catch(e){}
 try { fs.unlinkSync(TMP_RP); } catch(e){}
+try { fs.unlinkSync(PRE_LAS); } catch(e){}
+Object.keys(uppstPerFil).filter(f => !uppstPerFil[f]).forEach(f => { fel++;
+  console.log('✗ ' + f + ' · UPPSTÄLLNING: sidan laddar ytan men ingen uppställning mättes på någon av dess adresser'); });
 fel += MP.granska();   // V14: en sida i listan måste ge minst en mätpunkt
 console.log('\n' + (fel ? '✗ YT-KONTRAKT RÖTT (' + fel + ')' : '✓ YT-KONTRAKT GRÖNT') + ' · ' + ytor + ' ytor på ' + sidorMatta + ' sidor');
 process.exit(fel ? 1 : 0);

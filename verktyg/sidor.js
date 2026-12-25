@@ -54,6 +54,18 @@ const EJ_MOTOR = {
   'ak8-blad-ui.js': 'delat rut-UI (keypad, grow, markeraRutor) — definierar inget blad, men dess närvaro visar att sidan har rutor'
 };
 
+/* MOTORFILER SOM ERSATTS AV EN MOMENTFIL (sidlist-grind, Joachim 2026-12-24). Kapitel 1:s gamla bladfiler visas inte
+   längre: momentfilen bredvid bygger bladen, och de gamla filerna står kvar för verktygen som läser dem (momentfilernas
+   egna anteckningar; att ta bort blad-k1-d1.js väntar på order, KO). Ingen sida laddar dem, så de är arkiv, inte död kod
+   — som motorfilerna som bara Sidor.GAMLA laddar. Varje rad är ett påstående sidlist-grinden prövar: den gamla filen finns,
+   ingen räknad sida laddar den, och momentfilen som ersatt den laddas av en räknad sida. Ett påstående som slutar hålla
+   fäller grinden. */
+const ARKIV_MOTOR = {
+  'blad-k1-d1.js': 'blad-k1-d1-moment.js', 'blad-k1-d2.js': 'blad-k1-d2-moment.js', 'blad-k1-d3.js': 'blad-k1-d3-moment.js',
+  'blad-k1d4.js': 'blad-k1-d4-moment.js', 'blad-k1-d5.js': 'blad-k1-d5-moment.js', 'blad-k1-d6.js': 'blad-k1-d6-moment.js',
+  'blad-k1-d7.js': 'blad-k1-d7-moment.js'
+};
+
 /* prototyp/: sidor som prövas utanför boken (uppslaget, Joachim 2026-11-07). Ingen elevsida länkar dit,
    och grindarna ska inte räkna in dem — de verifieras med egna prov tills de blir en del av boken. */
 const HOPPA = new Set(['Arkiv', '.git', 'node_modules', 'fonts', 'mallar', 'prototyp']);
@@ -109,6 +121,10 @@ function blad(){
       if(fs.existsSync(p)) ut.push(rel(p));
     });
   });
+  // ak7/k4 och ak8/k3 (sidlist-grind, Joachim 2026-12-24): procentens avsnitts- och momentsidor, som k1:s och k2:s
+  // momentsidor ovan. Bara momentsidorna: ak7/k4/d1-procent/index.html leder vidare till Grunder och är ingen sida att
+  // mäta. Bladen mäts per adress på uppgiftssidan (uppgiftssidor() nedan, adresserna i verktyg/uppgiftssidor.js).
+  momentsidor().filter(p => /^(ak7\/k4|ak8\/k3)\//.test(p)).forEach(p => ut.push(p));
   ['ak8/k1', 'ak9/k1'].forEach(kap => {
     const d = path.join(ROOT, kap);
     if(!fs.existsSync(d)) return;
@@ -127,6 +143,49 @@ function mellanledProv(){ return ['ak7/k2/d3-forlanga-forkorta/uppgift.html?mome
 
 function allaHtml(){ return htmlUnder(ROOT).map(rel).filter(p => !GAMLA.has(p)).sort(); }
 
+/* K1-FORMATETS SIDOR (sidlist-grind, Joachim 2026-12-24: "För in k1-formatets sidor (k4, åk 8 k3, k2 d1–d7) i
+   verktyg/sidor.js … så att grindarna mäter dem"). Båda letas upp på disk, på FUNKTIONEN och inte på namnet:
+     momentsidor()    — index.html som laddar skalet js/motor/arbetsyta/momentsida.js och monterar det (Momentsida,
+                        K4Avsnitt eller M .montera); kartans sidor laddar momentsida.js bara för horisont-märket.
+     uppgiftssidor()  — uppgift.html som laddar skalet js/motor/arbetsyta/arbetsyta.js.
+   Förut bodde predikaten i niva-las-upp.js och uppgiftssidor.js, var för sig; nu läser de båda härifrån.
+   Adresserna (?moment=…&blad=…, ?test=…) bygger verktyg/uppgiftssidor.js ur sidornas datafiler. */
+function underAk(test){
+  const ut = [];
+  ['ak7', 'ak8', 'ak9'].forEach(a => htmlUnder(path.join(ROOT, a)).forEach(p => { const r = rel(p); if(test(r, p)) ut.push(r); }));
+  return ut.filter(p => !GAMLA.has(p)).sort();
+}
+function momentsidor(){
+  return underAk((r, p) => /\/index\.html$/.test(r) && (t => /js\/motor\/arbetsyta\/momentsida\.js/.test(t)
+    && /(Momentsida|K4Avsnitt|\bM)\.montera\(/.test(t))(fs.readFileSync(p, 'utf8')));
+}
+function uppgiftssidor(){
+  return underAk((r, p) => /\/uppgift\.html$/.test(r) && /js\/motor\/arbetsyta\/arbetsyta\.js/.test(fs.readFileSync(p, 'utf8')));
+}
+
+/* RAMARNA (sidlist-grind, Joachim 2026-12-24): metodträningens sidor — kapitlens ramar (<x>-ram.html i roten) och
+   drillsidan. De är elevens sidor men inga bladsidor; en motorfil som bara de laddar (k2:s talbanker, som ramens drillar
+   läser) är inte död kod. Skripten följs ett steg: en fil som ramen laddar och som själv laddar en motorfil på sökväg
+   (k3-forfattad-kalla.js → gen-prob-ak7.js) räknas också; bara motorkod (js/motor/) följs så. Svaret är sökvägarna
+   (från roten) som ramarna laddar. */
+function ramar(){
+  return fs.readdirSync(ROOT).filter(f => /-ram\.html$/.test(f)).concat(['js/motor/arbetsyta/drill.html'])
+    .filter(f => fs.existsSync(path.join(ROOT, f))).sort();
+}
+function ramLaddar(){
+  const ut = new Set();
+  const las = p => { try { return fs.readFileSync(path.join(ROOT, p), 'utf8'); } catch(e){ return ''; } };
+  ramar().forEach(sida => {
+    const t = las(sida);
+    (t.match(/<script src="[^"?]+/g) || []).map(x => rel(path.join(ROOT, path.dirname(sida), x.slice(13)))).forEach(js => {
+      ut.add(js);
+      // Bara motorkod följs: js/versionsmarken.js räknar upp varje fil i repot och laddar ingenting.
+      if(/^js\/motor\//.test(js)) (las(js).match(/['"](js\/motor\/[\w\/.-]+\.js)['"]/g) || []).forEach(q => ut.add(q.slice(1, -1)));
+    });
+  });
+  return [...ut].sort();
+}
+
 /* --lista i varje verktyg: skriver verktygets egen sidmängd och slutar. Det är så
    sidlist-grinden läser mängden — ur verktygets egen kod, inte ur dess källtext. */
 function lista(args, mangd){
@@ -135,7 +194,7 @@ function lista(args, mangd){
   return true;
 }
 
-module.exports = { alla, blad, allaHtml, mellanledProv, lista, motorfiler, MOTOR, MOTORMAPP, EJ_MOTOR, GAMLA, ROOT };
+module.exports = { alla, blad, allaHtml, momentsidor, uppgiftssidor, ramar, ramLaddar, mellanledProv, lista, motorfiler, MOTOR, MOTORMAPP, EJ_MOTOR, ARKIV_MOTOR, GAMLA, ROOT };
 
 if(require.main === module){
   const a = process.argv.slice(2);

@@ -7,7 +7,7 @@ Varje punkt säger vad som brister, var det mättes och när.
 
 ## Grindarna
 
-- [ ] **Sidlist-grinden är röd med 13 brott.** Uppgiftssidorna i nytt format (k3 d1, d3, d5 och procent) står utanför
+- [x] ~~**Sidlist-grinden är röd med 13 brott.** Uppgiftssidorna i nytt format (k3 d1, d3, d5 och procent) står utanför
   `kontroll-svep.js`, `yt-kontrakt.js` och `smalruta-svep.js` (V9: "ingen sida växer utanför mätningen"). Samma 13 på
   HEAD fadf77d, före 2026-11-27 års justeringar. Mätt 2026-11-27 (`verktyg/sidlist-grind.js`). 2026-11-28: samma 13,
   med procent delkapitel 2 Problemlösning (momentsidan och uppgiftssidan) varje brott omfattar 7 sidor i stället för 5. 2026-11-29:
@@ -28,7 +28,8 @@ Varje punkt säger vad som brister, var det mättes och när.
   sidor per brott (d7:s uppgiftssida tillkom) och 8 motorfiler som ingen sida laddar (`blad-k1-d7.js` tillkom)
   (`verktyg/grindlogg/d7-sidlist-620c72d.txt`).
   2026-12-18 (procent Förändring): samma 13; kontroll-svepet 11 utanför (nu med `ak7/k4/forandring/index.html`), övriga verktyg
-  27 sidor per brott, 8 motorfiler som ingen räknad sida laddar (`verktyg/grindlogg/forand-sidlist-c1cec62.txt`).
+  27 sidor per brott, 8 motorfiler som ingen räknad sida laddar (`verktyg/grindlogg/forand-sidlist-c1cec62.txt`).~~
+  **Rättat (sidlist-commiten, order Joachim 2026-12-24):** grön, se "sidlist-grind" under Bråk d7 nedan.
 
 - [x] **Alla svarsrutor växer (order Breda rutor, Joachim 2026-12-10: "inget nytt beslut", K-E och golvregeln).**
   Bladkärnan b: `BLAD_VAXER` är `.ovn-in`, så varje svarsruta växer, också de breda (`ovn-langsvar`: bredden efter
@@ -673,6 +674,21 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   dagens blad loggade varje svarsenhet för sig. (b) DEN GAMLA ADRESSEN `?visa=uppgift:1:<grupp>`: grupp 1–6 till momentet
   där gruppen står nu (Blad 1A för 1–3, 1B för 4–6), utan grupp Bråk ÷ heltal Blad 1A. (c) RUTORNA i Heltal ÷ bråk Blad 3
   och testet: andra rutan är bråket i enklaste form (14/3, inte 28/6), tredje blandad form, som filens regel. Stämmer det?
+- [x] **Svar på fyndet i yt-kontraktet (Bråk ÷ bråk Blad 1A), Joachim 2026-12-24:** inget fel i innehållet; d7-filens
+  Beteckningar säger att division skrivs som staplat bråk i bladet, ÷ är bara md-filens skrivsätt. **Rättat (i
+  sidlist-commiten):** (1) uppgifterna, exemplet 1/2 ÷ 3/4 och femstegskedjans första led ritas staplade (divBH, divHB,
+  divBB och divExempel i bladkärnan, som kvotFraga); ÷ står bara i lästalens kontrollräkning, som inte ritas, och i
+  kommentarer. (2) Momentnamnen heter som löven: "Dividera bråk med heltal", "Dividera heltal med bråk" och "Dividera
+  bråk med bråk" (`NAMN` i `blad-k2-d7-moment.js`): momentsidan, bladens rubrik, testens namn ("<Moment>, Test 1") och
+  metodträningens rubrik (kategorin i trädet, `metodFor`). (3) yt-kontraktet på d7:s sidor
+  (`verktyg/grindlogg/sl2-yt-kontrakt-d7-39db955.txt`): 18 blad och 3 test gröna, ingen ÷. Momentsidan
+  (`index.html`) ger noll mätpunkter (V14), som alla momentsidor i yt-kontraktet (13 i baslinjen); se nästa punkt.
+  elevtext-grind: de tre namnen är nya mallar utan godkännande (de gamla tre borttagna).
+- [ ] **yt-kontraktet: momentsidorna ger noll mätpunkter (V14)** (uppmätt 2026-12-24): momentsidan i k1-formatet har inga
+  rutor (uppgifterna står på uppgiftssidan, som mäts), men yt-kontraktet saknar det undantag som keypad-, kontroll-,
+  flerruts-, nämnare- och navram-grinden har (`SKAL` i `verktyg/matpunkt.js`, Joachim 2026-11-30 och 2026-12-07, beviset
+  `js/motor/arbetsyta/momentsida.js`). Därför är d7:s sidor inte gröna utan undantag. Ska yt-kontraktet få samma
+  undantag för momentsidorna?
 
 ## Svar efter 77b8077 (Joachim 2026-12-24)
 
@@ -753,8 +769,64 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   resultatet (`retur_txt`; utan den skriver ramen "← Till kunskapsläget" och Öva-sidans skal "← Alla delkapitel") står i `repprov-bok.js` (TEXT.tillbaka), med
   samma lydelse som metodträningens godkända "← Tillbaka" (`metodtrad.html`). elevtext-grind: 1 ny mall utan
   godkännande. Godkänns den?
-- [ ] **sidlist-grind (beställd 2026-12-24, efter d7, egen commit):** för in k1-formatets sidor (k4, åk 8 k3, k2 d1–d7) i
-  `verktyg/sidor.js` och ta bort de handskrivna sökvägarna, så att grindarna mäter dem. Grön sidlist-grind.
+- [x] ~~**sidlist-grind (beställd 2026-12-24, efter d7, egen commit):** för in k1-formatets sidor (k4, åk 8 k3, k2 d1–d7) i
+  `verktyg/sidor.js` och ta bort de handskrivna sökvägarna, så att grindarna mäter dem. Grön sidlist-grind.~~
+  **Rättat:** `verktyg/sidor.js` letar upp k1-formatets sidor på disk, på funktionen: `momentsidor()` (index.html som
+  monterar skalet `momentsida.js`) och `uppgiftssidor()` (uppgift.html som laddar `arbetsyta.js`); adresserna (moment,
+  blad, variant, test; 710 st) bygger `verktyg/uppgiftssidor.js` ur sidornas datafiler, också k2 d1–d7 och
+  problemlösningens ProbBank. `ramar()`/`ramLaddar()`: metodträningens ramar och drillsidan, så att en motorfil som bara
+  de laddar (k2:s talbanker) inte räknas som död kod. `ARKIV_MOTOR`: kapitel 1:s gamla bladfiler, ersatta av
+  momentfilerna, som påståenden sidlist-grinden prövar. De handskrivna sökvägarna borta ur hjalptext-grind, matpunkt
+  (nians fyra sidor känns igen på funktionen), momentsida-grind, niva-las-upp och de andra grindarna; alla läser
+  sidorna ur `verktyg/sidor.js`. sidlist-grind grön (`verktyg/grindlogg/sl2-sidlist-grind-39db955.txt`). Nya fynd när
+  sidorna mäts: se nästa punkt.
+- [ ] **Nya fynd när k1-formatets uppgiftssidor mäts** (sidlist-commiten, 2026-12-24, `verktyg/grindlogg/sl2-*-39db955.txt`;
+  inget rättat, ingen order):
+  - minus-grind 74 (förut 6, d10:s kända): 60 "SVAR MED SNEDSTRECK" i mellanledsrutor ("24/8" o.d.: k1 d2 prio 1–4,
+    d5 div 2 och test, d7 stora 1, storasma 2 och test, d8 överslag 1, 3 och test, k3 d1-nyformat prio 1, 2 och test
+    2/4/6) och 10 "BRÅK" med snedstreck i d4 ("Mot 1/2 och 1" i momentets och testets namn, som Joachim godkänt i
+    listan; "☐/9", "☐/11" i Mot 1/2 och 1 Blad 3A och 3B). Ska mellanledsrutorna få staplad ruta, eller ska grinden
+    godta kvoten som mellanled? Ska namnen i d4 undantas?
+  - mellanled-grind 66 (förut grön): k1 d2 (48) och k3 d3-nyformat (18): grupper vars rubrik säger "visa mellanled"
+    eller nämner en metod ("talsorterna var för sig", "dubbla och halvera") saknar mellanledskravet i datan
+    (`mellanled: 'kravt'`). `--sabba-genvag` röd som den ska (24).
+  - kontroll-svep 6 (förut 20): nians fyra kända och 2 nya nollor, d4 Konstruera bråk Blad 3A och 3B. Orsaken låg i
+    grindverktyget, inte på sidan: upplåsningen (`preLas` i `verktyg/uppgiftssidor.js`) satte spärrnycklarna efter
+    bladens plats i listan (Blad 2), inte efter deras nummer, och Konstruera bråk har Blad 1 och 3 (nyckeln
+    `k2d4_naddNiva3_jb-konstr`). **Rättat** i verktyget; d4 körs om i grindarna som använder upplåsningen (uppgift-grind, kontroll-svep, keypad-grind, mellanled-grind och flik-grind gröna på d4;
+    minus-grind bara d4:s 4 kända, `sl2-*-d4-39db955.txt`).
+  - uppgift-grind 15 (förut grön; nu 768 sidor och 6932 uppgifter mot 593 och 5975): samma 2 i d4 (se ovan) och 13 på
+    problemlösningssidan i nytt format (`ak7/k3/d5-problemlosning-nyformat/uppgift.html`, fem typer A och B, två test
+    och blandade), som nu mäts för första gången. Sidan ritas (kontroll-svep och keypad-grind mäter 30 rutor per blad)
+    men i ProbBlads format (`.prob-kort`), och uppgift-grind känner bara igen `.ovn-grupp`. Ska uppgift-grind lära sig
+    problemlösningens format, eller ska sidan stå utanför den (som i dag utan undantag: röd)?
+  - keypad-grind 4 (samma som förut).
+  - flik-grind 4: nians tre kända och "inget svar" på k1 d1 `?moment=tio&blad=3B`; omkörd ensam grön (64 flikar, 32
+    adresser), alltså tillfälligt.
+  - yt-kontrakt 133 i fullkörningen (förut 49; nu 886 ytor på 783 sidor mot 237 på 62). 84 av dem var ett fel i
+    grindverktyget: regeln "sidan laddar uppställningens yta men ingen uppställning mättes" gällde sidfilen men prövades
+    per adress, så k1 d2:s blad utan uppställning fälldes. **Rättat** (`verktyg/yt-kontrakt.js`: sidfilen fäller bara om
+    ingen av dess adresser gav en uppställning); d2 omkört grönt (`sl2-yt-kontrakt-d2-39db955.txt`). Kvar, 49: 31 V14-nollor
+    på momentsidorna (se frågan under Bråk d7), nians 4 kända, och 14 nya fynd: BREDD på telefon (360 px), dokumentet
+    393 px i k1 d1 Storlek Blad 1A och 1B och 465–795 px i k3 d2-nyformat (Fortsätta mönster Blad 1–3, Differensen Blad
+    2, Räkna Blad 3; `span.ovn-foljd-led.ovn-foljd-tabb`), och DIVISION: ÷ i texten i k3 d2-nyformat Räkna Blad 3A.
+    Rättas de, eller gäller 360 px inte för de här bladen?
+  - smalruta 2 (samma som förut): terminsproven i åk 7 och 8 ("inga länkar till uppgiftssidan"; momentsidans skal utan
+    uppgiftssida). 54 ruttyper på 668 sidor.
+  - figur-grind 4 (förut grön med 0 mätta sidor): nu 158 sidor, 1372 figurer; brotten är samma två terminsprov i två
+    bredder.
+- [ ] **Grindarna tar för lång tid (Joachim 2026-12-25, "skriv in det"):** sidlist-commitens fullkörning tog en natt
+  (uppgift-grind cirka 1 h, yt-kontrakt nära 3 h, smalruta cirka 2,5 h; dessutom cirka 4 h väntan på podd-sessionen),
+  eftersom grindarna nu mäter alla 710 uppgiftsadresser i k1-formatet och minnesregeln kör en webbläsare och en sida i
+  taget. Det mesta av tiden är att starta och stänga Edge för varje sida, inte mätningen; minnet (oftast 5–6 GB
+  ledigt) är inte flaskhalsen. Förslag, i ordning, inget byggt utan order:
+  1. **Kör bara det som berörs.** En commit kör grindarna på de sidor den ändrar (grindarna har redan `--sida`);
+     hela kedjan körs när grindverktygen ändras och annars t.ex. en natt i veckan. Kräver ingen ny dator.
+  2. **Återanvänd webbläsaren.** `verktyg/cdp-kor.js` startar en ny Edge per sida; ett verktyg som öppnar Edge en gång
+     och laddar många sidor i den gör fullkörningen troligen flera gånger snabbare. Fortfarande en webbläsare i taget.
+  3. **Kraftigare dator (32 GB räcker, 64 GB behövs inte).** Hjälper främst så att flera sessioner (matte, podd, kemi)
+     kan köra samtidigt utan att vänta på varandra. En enskild grind blir snabbare bara om minnesregeln ändras till
+     flera webbläsare samtidigt när minnet räcker.
 - [x] **Arbetskopiorna** `Matematikbok-d4`, `-d5`, `-d6` och de lokala grenarna `d3-bas`, `d4-arbete`, `d5-arbete`,
   `d6-arbete` borttagna (Joachim 2026-12-24).
 
@@ -2044,6 +2116,8 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
 - [ ] **`js/motor/blad/blad-k1-d1.js` laddas av ingen bladsida** (sidlist-grinden, "död kod", 2026-12-07 efter de nya
   bladen). Filen läses bara av verktygen (`ova-koppling.js`, `test-tacker-ova.js`). Förslag: ta bort filen och byt
   verktygens etiketter till `blad-k1-d1-moment.js`. Väntar på order.
+  **Svar (Joachim 2026-12-24):** filen tas inte bort nu; `ARKIV_MOTOR` i `verktyg/sidor.js` räcker (sidlist-grinden
+  prövar att ingen räknad sida laddar den och att momentfilen som ersatt den laddas).
 - [ ] **Delkapitel-grindens kända skulder: 13 på d232f87 (11 på f7639eb).** Samma 4 fel och 16 varningar; skillnaden är
   drillarnas slumpade upprepningskontroll (`div-rakna/sma`, `mult-rakna/storasma`), som tidigare (9, 10, 11).
   `verktyg/grindlogg/delkapitel-d232f87.txt`.

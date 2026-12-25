@@ -1,0 +1,10 @@
+FLIK-GRIND — en byggd flik är klickbar, nivålåset släpper när det ska
+
+NYCKLAR ur motorfilernas källa (letade, inte handskrivna): ak8k3d2_naddNiva2_<bladId> · ak8k3d3_naddNiva2_<bladId> · k1d1_naddNiva2_<bladId> · k1d2_naddNiva2_<bladId> · k1d3_naddNiva2_<bladId> · k1d4_naddNiva2_<bladId> · k1d5_naddNiva2_<bladId> · k1d6_naddNiva2_<bladId> · k1d7_naddNiva2_<bladId> · k1d8_naddNiva2_<bladId> · k2d1_naddNiva2_<bladId> · k2d2_naddNiva2_<bladId> · k2d3_naddNiva2_<bladId> · k2d4_naddNiva2_<bladId> · k2d5_naddNiva2_<bladId> · k2d6_naddNiva2_<bladId> · k2d7_naddNiva2_<bladId> · k3d1_naddNiva2_<bladId> · k3d2_naddNiva2_<bladId> · k3d3_naddNiva2_<bladId> · k4d1_naddNiva2_<bladId> · k4d2_naddNiva2_<bladId>
+
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 64 anmälda mätvärden blev verkliga värden
+
+✓ FLIK-GRIND GRÖN · 64 flikar (64 klickbara, 0 grå-och-tomma), 0 nivårader · 32 adresser på uppgiftssidorna

@@ -126,16 +126,40 @@ const sidtext = alla.map(p => fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const gamlaText = [...(Sidor.GAMLA || [])].filter(p => fs.existsSync(path.join(ROOT, p))).map(p => fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const ejRaknade = Sidor.motorfiler().filter(m => !sidtext.some(s => s.indexOf('/' + m.fil) >= 0));
 const arkiv = ejRaknade.filter(m => gamlaText.some(s => s.indexOf('/' + m.fil) >= 0));
-const oladdade = ejRaknade.filter(m => arkiv.indexOf(m) < 0);
+/* RAMARNA (sidlist-grind, Joachim 2026-12-24): en motorfil som bara metodträningens sidor laddar (Sidor.ramLaddar:
+   kapitlens ramar och drillsidan, ett steg in i motorkoden) är i bruk, inte död kod. Den skrivs ut, men fäller inte. */
+const ramLaddar = new Set(Sidor.ramLaddar());
+const ramensFiler = ejRaknade.filter(m => arkiv.indexOf(m) < 0 && ramLaddar.has(m.mapp + '/' + m.fil));
+/* ERSATTA AV EN MOMENTFIL (Sidor.ARKIV_MOTOR): arkiv med bevis. Påståendet prövas: ingen räknad sida och ingen ram
+   laddar den gamla filen, och momentfilen som ersatt den laddas av en räknad sida. */
+const ARK = Sidor.ARKIV_MOTOR || {};
+const ersatta = ejRaknade.filter(m => arkiv.indexOf(m) < 0 && ramensFiler.indexOf(m) < 0 && ARK[m.fil]);
+const oladdade = ejRaknade.filter(m => arkiv.indexOf(m) < 0 && ramensFiler.indexOf(m) < 0 && ersatta.indexOf(m) < 0);
 if(arkiv.length){
   console.log('  · ' + arkiv.length + ' motorfil(er) laddas bara av olänkade gamla sidor (arkiv, mäts inte):');
   arkiv.forEach(m => console.log('      ' + m.mapp + '/' + m.fil));
 }
+if(ramensFiler.length){
+  console.log('  · ' + ramensFiler.length + ' motorfil(er) laddas bara av metodträningens sidor (' + Sidor.ramar().join(', ') + '):');
+  ramensFiler.forEach(m => console.log('      ' + m.mapp + '/' + m.fil));
+}
+if(ersatta.length){
+  console.log('  · ' + ersatta.length + ' motorfil(er) ersatta av en momentfil (arkiv, Sidor.ARKIV_MOTOR — en skuld, inte ett godkännande):');
+  ersatta.forEach(m => console.log('      ' + m.mapp + '/' + m.fil + ' → ' + ARK[m.fil]));
+}
+Object.keys(ARK).forEach(f => {
+  const m = Sidor.motorfiler().filter(x => x.fil === f)[0];
+  if(!m){ F('ARKIV_MOTOR: ' + f + ' finns inte — ta bort raden'); return; }
+  const har = lista => lista.some(x => x.mapp === m.mapp && x.fil === m.fil);
+  if(!har(ejRaknade)) F('ARKIV_MOTOR: ' + f + ' laddas av en räknad sida — den är inget arkiv, ta bort raden');
+  else if(har(ramensFiler)) F('ARKIV_MOTOR: ' + f + ' laddas av metodträningens sidor — den är inget arkiv, ta bort raden');
+  if(!sidtext.some(s => s.indexOf('/' + ARK[f]) >= 0)) F('ARKIV_MOTOR: ' + f + ' sägs ersatt av ' + ARK[f] + ', men ingen räknad sida laddar den');
+});
 if(oladdade.length){
   F(oladdade.length + ' motorfil(er) laddas av ingen räknad bladsida — död kod, eller en sida som glömt sitt skript');
   oladdade.forEach(m => console.log('      ' + m.mapp + '/' + m.fil));
 } else {
-  console.log('  ✓ varje motorfil i ' + Sidor.MOTORMAPP.join(' och ') + ' laddas av minst en räknad sida');
+  console.log('  ✓ ' + (arkiv.length || ramensFiler.length || ersatta.length ? 'övriga motorfiler' : 'varje motorfil') + ' i ' + Sidor.MOTORMAPP.join(' och ') + ' laddas av minst en räknad sida');
 }
 
 const dodaUndantag = Object.keys(Sidor.EJ_MOTOR).filter(f =>

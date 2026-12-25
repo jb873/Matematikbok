@@ -132,10 +132,11 @@ function traffar(rad, sida){
    dem nu vore att låsa en struktur innan den är bestämd, och att skriva ett skäl vore att
    påstå att nollan är avsiktlig. Ingetdera är sant. De tas när nian arbetas igenom. */
 const ETIKETT = [
-  { sida: 'ak9/k1/rakna-med-brak-akr9-ova.html',    etikett: 'väntar genomgång', skal: 'nians struktur inte genomtänkt än — städas när nian arbetas igenom' },
-  { sida: 'ak9/k1/rakna-med-brak-fordjupning.html', etikett: 'väntar genomgång', skal: 'nians struktur inte genomtänkt än — städas när nian arbetas igenom' },
-  { sida: 'ak9/k1/rakna-med-brak-ova.html',         etikett: 'väntar genomgång', skal: 'nians struktur inte genomtänkt än — städas när nian arbetas igenom' },
-  { sida: 'ak9/k1/tal-och-berakna-ova.html',        etikett: 'väntar genomgång', skal: 'nians struktur inte genomtänkt än — städas när nian arbetas igenom' },
+  /* Sidorna känns igen på FUNKTIONEN, inte på en handskriven sökväg (sidlist-grind, Joachim 2026-12-24: mängden hör i
+     verktyg/sidor.js): nians sidor som kör öva-sekvensen (tre) och fördjupningssidan som bygger sin bladyta inline med
+     AK8_UI.keypadHTML (en) — samma fyra sidor som förut stod utskrivna här. */
+  { monster: /^ak9\//, kalla: 'ova-sekvens',       etikett: 'väntar genomgång', skal: 'nians struktur inte genomtänkt än — städas när nian arbetas igenom' },
+  { monster: /^ak9\//, kalla: 'AK8_UI.keypadHTML', etikett: 'väntar genomgång', skal: 'nians struktur inte genomtänkt än — städas när nian arbetas igenom' },
   /* d4 och d5 bygger uppgiftsytan som rutnät (eq-grid, prob-uppg). BESLUTAT för balansmetodens kedja (Joachim
      2026-10-21): K-F gäller, och kedjans rad är borta. BESLUTAT för problemlösningen (Joachim 2026-11-26): stegformen
      (KONVENTIONER, Problemlösning) är ett godkänt undantag från K-F och K-K, strecket mellan uppgifterna följer K-F,
@@ -265,7 +266,9 @@ if(require.main === module){
   console.log('V14 — skäl-listan (' + SKAL.length + ' rader):');
   SKAL.forEach(s => console.log('  ' + s.verktyg.padEnd(18) + (s.sida || (s.monster ? 'mönster ' + s.monster : 'motor ' + s.motor)) + '  [bevis: ' + s.bevis + ']  ' + s.skal));
   console.log('\nKända röda med orsak (' + ETIKETT.length + ' rader) — röda, inte gröna:');
-  ETIKETT.forEach(e => console.log('  [' + e.etikett + '] ' + (e.sida || (e.monster ? 'mönster ' + e.monster : 'motor ' + e.motor))));
+  ETIKETT.forEach(e => console.log('  [' + e.etikett + '] ' + (e.sida || (e.monster ? 'mönster ' + e.monster + (e.kalla ? ' med ' + e.kalla : '') : 'motor ' + e.motor))));
+  // Sidorna raderna träffar, utskrivna (Sidor.alla()): en rad som slutar träffa syns här.
+  ETIKETT.forEach(e => console.log('    ' + (e.etikett) + ': ' + Sidor.alla().filter(s => traffar(e, s)).join(', ')));
   console.log('\nUtanför V14:s räckvidd:');
   Object.keys(UTANFOR).forEach(k => console.log('  ' + k.padEnd(18) + UTANFOR[k]));
 }

@@ -42,7 +42,8 @@ const Sidor = require('./sidor');
 const MP = require('./matpunkt').skapa('uppgift-grind.js');
 const LAS_UPP = require('./niva-las-upp').snutt;   // nivåstegen upplåsta innan mätning
 const args = process.argv.slice(2);
-if(Sidor.lista(args, Sidor.blad())) process.exit(0);
+// --lista: bladsidorna och uppgiftssidorna som mäts per adress nedan (verktyg/uppgiftssidor.js; sidlist-grind 2026-12-24).
+if(Sidor.lista(args, Sidor.blad().concat(require('./uppgiftssidor').filer()))) process.exit(0);
 const BARA = (i => i >= 0 ? args[i + 1] : null)(args.indexOf('--sida'));
 const SABBA = (i => i >= 0 ? args[i + 1] : null)(args.indexOf('--sabba'));
 const fileUrl = p => 'file:///' + p.replace(/\\/g, '/').replace(/ /g, '%20');

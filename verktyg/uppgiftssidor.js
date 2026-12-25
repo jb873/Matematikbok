@@ -12,26 +12,26 @@
 const path = require('path'), fs = require('fs'), os = require('os'), vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
 
-function arSkal(fil){ try { return /js\/motor\/arbetsyta\/arbetsyta\.js/.test(fs.readFileSync(fil, 'utf8')); } catch(e){ return false; } }
-function sidfiler(){
-  const hitta = d => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).reduce((u, e) => {
-    const r = d + '/' + e.name;
-    if(e.isDirectory() && e.name !== 'Arkiv' && !e.name.startsWith('.')) return u.concat(hitta(r));
-    if(e.name === 'uppgift.html' && arSkal(path.join(ROOT, r))) u.push(r);
-    return u; }, []);
-  return ['ak7', 'ak8', 'ak9'].filter(a => fs.existsSync(path.join(ROOT, a))).reduce((u, a) => u.concat(hitta(a)), []).sort();
-}
+/* Filerna letas upp i verktyg/sidor.js (Sidor.uppgiftssidor, sidlist-grind 2026-12-24): samma predikat som förut, EN
+   upptäckare för alla grindar. */
+function sidfiler(){ return require('./sidor').uppgiftssidor(); }
 function sidor(){
   const ut = [];
   sidfiler().forEach(sida => {
     const html = fs.readFileSync(path.join(ROOT, sida), 'utf8');
     const karta = /MOMENTEN\s*=\s*\{([^}]*)\}/.exec(html);
     const test = /window\.(BLAD_\w+_TEST)\b/.exec(html);
-    if(!karta && !test) return;
+    /* KAPITEL 2 (sidlist-grind, Joachim 2026-12-24): sidan bygger MOMENTEN ur momentfilens lista,
+       "AA.momenten().forEach(…)", och testen står i samma objekt (AA.TESTER) — window.BLAD_K2_<xx>. */
+    const lista = /window\.(BLAD_\w+)\s*;[\s\S]*?\.momenten\(\)/.exec(html);
+    /* PROBLEMLÖSNING (k3 d5): uppgiftssidan väljer ur banken (js/motor/problemlosning/prob-bank-ak7.js),
+       ?typ=<typ>&blad=A|B, ?test=<id> och ?blandade=<nivå>, som momentsidan länkar dem. */
+    const prob = /js\/motor\/problemlosning\/prob-bank-ak7\.js/.test(html);
+    if(!karta && !test && !lista && !prob) return;
     const ctx = {}; ctx.window = ctx; ctx.document = {}; vm.createContext(ctx);
     // Figurfilerna också (js/motor/figur/*.js), i sidans ordning: Andelens momentfil bygger bladen när den laddas och ritar
     // rutnät med window.SvgAndel (Andelen i k1-formatet, 2026-12-22); utan dem kastar filen och momenten mäts inte.
-    (html.match(/<script src="[^"]*js\/motor\/(?:blad\/blad-|figur\/)[^"?]+\.js(\?[^"]*)?"/g) || []).forEach(t => {   // länken bär ?v=<märke>
+    (html.match(/<script src="[^"]*js\/motor\/(?:blad\/blad-|figur\/|problemlosning\/prob-bank-ak7)[^"?]*\.js(\?[^"]*)?"/g) || []).forEach(t => {   // länken bär ?v=<märke>
       const fil = path.resolve(path.dirname(path.join(ROOT, sida)), /src="([^"?]+)/.exec(t)[1]);
       try { vm.runInContext(fs.readFileSync(fil, 'utf8'), ctx, { filename: fil }); } catch(e){}
     });
@@ -43,6 +43,20 @@ function sidor(){
         ut.push(sida + '?moment=' + m[1] + '&blad=' + b.nr + v)));
     });
     if(test && ctx[test[1]]) (ctx[test[1]].TESTER || []).forEach(t => ut.push(sida + '?test=' + t.id));
+    if(lista && ctx[lista[1]] && typeof ctx[lista[1]].momenten === 'function'){
+      const AA = ctx[lista[1]];
+      AA.momenten().forEach(D => { const M = D && D.MOMENT; if(!M) return;
+        M.blad.filter(b => !b.kommer).forEach(b => (M.varianter || ['']).forEach(v =>
+          ut.push(sida + '?moment=' + M.nivaId + '&blad=' + b.nr + v))); });
+      (AA.TESTER || []).forEach(t => ut.push(sida + '?test=' + t.id));
+    }
+    if(prob && ctx.ProbBankAk7){
+      const B = ctx.ProbBankAk7;
+      (B.TYPER || []).forEach(t => ['A', 'B'].forEach(v => ut.push(sida + '?typ=' + t.id + '&blad=' + v)));
+      (B.TEST || []).forEach(t => ut.push(sida + '?test=' + t.id));
+      Object.keys(B.BLANDADE || {}).forEach(n => { const c = B.blandade && B.blandade(parseInt(n, 10));
+        if(c && c.blad && c.blad.length) ut.push(sida + '?blandade=' + n); });
+    }
   });
   return ut;
 }
@@ -53,7 +67,10 @@ function preLas(forst, opt){
   fs.writeFileSync(fil, (forst || '') + (opt && opt.utanTypval ? '' : require('./typval-visa').snutt) + "(function(){ var v; Object.defineProperty(window, 'NivaRad', { configurable: true,"
     + " get: function(){ return v; }, set: function(x){ v = x; Object.keys(window).forEach(function(k){"
     + " var M = /^BLAD_/.test(k) && window[k] && window[k].MOMENT; if(!M || !M.nivaPrefix) return;"
-    + " for(var n = 2; n <= M.blad.length; n++) try { localStorage.setItem(M.nivaPrefix + '_naddNiva' + n + '_' + M.nivaId, '1'); } catch(e){} }); } }); })();");
+    // Bladets eget nummer (nr), inte platsen i listan: Konstruera bråk i k2 d4 har Blad 1 och 3 (nyckeln naddNiva3).
+    + " M.blad.forEach(function(b, i){ var n = (b && b.nr) || i + 1; if(n >= 2) try { localStorage.setItem(M.nivaPrefix + '_naddNiva' + n + '_' + M.nivaId, '1'); } catch(e){} }); }); } }); })();");
   return fil;
 }
-module.exports = { sidfiler, sidor, preLas };
+// Filerna som adresserna ligger i — det verktygen mäter, skrivet med --lista (sidlist-grind, 2026-12-24).
+function filer(){ return sidor().map(a => a.split('?')[0]).filter((f, i, a) => a.indexOf(f) === i).sort(); }
+module.exports = { sidfiler, sidor, filer, preLas };

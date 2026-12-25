@@ -35,18 +35,8 @@ const los = (fran, lank) => P.normalize(P.join(P.dirname(fran), String(lank).spl
 const fraga = lank => new URLSearchParams((String(lank).split('#')[0].split('?')[1]) || '');
 const UTFIL = 'js/data/lov-mal.js';
 /* Momentsidorna och uppgiftssidorna: samma upptäckt som grindarna (verktyg/sidor.js, Sidor.momentsidor; uppgiftssidorna
-   ur verktyg/uppgiftssidor.js). Utan Sidor.momentsidor (före sidlist-grind, 2026-12-24): samma predikat här — en
-   index.html under ak7/ak8/ak9 som laddar skalet (momentsida.js) och monterar det. */
-function momentsidor(){
-  if(Sidor.momentsidor) return Sidor.momentsidor();
-  const arMomentsida = t => /js\/motor\/arbetsyta\/momentsida\.js/.test(t) && /(Momentsida|K4Avsnitt|\bM)\.montera\(/.test(t);
-  const hitta = d => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).reduce((u, e) => {
-    const r = d + '/' + e.name;
-    if(e.isDirectory() && !/^(Arkiv|\.)/.test(e.name)) return u.concat(hitta(r));
-    if(/\/index\.html$/.test(r) && arMomentsida(las(r))) u.push(r);
-    return u; }, []);
-  return ['ak7', 'ak8', 'ak9'].filter(finns).reduce((u, a) => u.concat(hitta(a)), []).sort();
-}
+   ur verktyg/uppgiftssidor.js). */
+const momentsidor = () => Sidor.momentsidor();
 const uppgiftssidor = () => require('./uppgiftssidor').sidfiler();
 const AR = [7, 8];   // årskurserna med prov på resultatsidan (js/data/repprov/ak7-*, ak8-*)
 

@@ -53,7 +53,8 @@ const LAS_UPP = require('./niva-las-upp').snutt;        // nivåstegen upplåsta
 const STEG = require('./niva-las-upp').stegSnutt;       // och stegade: nivå 2 och 3 mäts
 const NYTT = require('./niva-las-upp').nyttSnutt;       // och varje steg också efter "Nytt blad" (k = 3)
 const args = process.argv.slice(2);
-if(Sidor.lista(args, Sidor.blad())) process.exit(0);
+// --lista: bladsidorna och uppgiftssidorna som mäts per adress nedan (verktyg/uppgiftssidor.js; sidlist-grind 2026-12-24).
+if(Sidor.lista(args, Sidor.blad().concat(require('./uppgiftssidor').filer()))) process.exit(0);
 const BARA = (i => i >= 0 ? args[i + 1] : null)(args.indexOf('--sida'));
 // --lasupp: tar bort låsningen I SIDAN innan mätningen. Bara för negativ verifiering — samma
 // yta, samma läge, en gång med felet och en gång utan. Samma sorts krok som slump-fuzz --sabba.

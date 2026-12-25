@@ -1,16 +1,16 @@
 /* blad-k2-d7-moment.js — BRÅK D7 DIVISION MED BRÅK I K1-FORMATET (åk 7, kapitel 2 Bråk, delkapitel 7). Order Joachim
    2026-12-24, "Bygg om Bråk d7 i k1-formatet", som d1–d6: tre moment, ett per löv (beslut C), Blad 1–3 i A och B och
    "<Moment>, Test 1" i varje.
-     Bråk ÷ heltal              (moment-id db-bh)  lövet brak-div-bh:rakna  metodträning divBrakHeltalEngine
-     Heltal ÷ bråk              (moment-id db-hb)  lövet brak-div-hb:rakna  metodträning divHeltalBrakEngine
-     Bråk ÷ bråk, visa metoden  (moment-id db-bb)  lövet brak-div-bb:rakna  metodträning divBrakBrakEngine
+     Dividera bråk med heltal              (moment-id db-bh)  lövet brak-div-bh:rakna  metodträning divBrakHeltalEngine
+     Dividera heltal med bråk              (moment-id db-hb)  lövet brak-div-hb:rakna  metodträning divHeltalBrakEngine
+     Dividera bråk med bråk  (moment-id db-bb)  lövet brak-div-bb:rakna  metodträning divBrakBrakEngine
    Alla tre är fördjupning i åk 7 (F-märket ur taxonomin: arskursRelevans ak7 fordjupning, ak8 mal). Blad 1 Metod (A och
    B), Blad 2 Lästal, Blad 3 Svårare. Invertera (brak-div-inv:rakna) och Skriva reciprok (brak-div-reciprok:rakna) ingår
    inte (reciprok är mål först i åk 8): löven och drillarna står kvar orörda; dagens blad har inga uppgifter på dem.
    INNEHÅLLET: doc/innehall/k2-d7-div-brak-k1.md (innehållschatten, kontrollräknad av ramverkschatten 2026-12-23),
    ordagrant: uppgifterna, facit och rutorna. Joachims 18 uppgifter (dagens blad, "Division med bråk.docx", grupp 1–6) står
-   där filen placerar dem: grupp 1 och 4 i Bråk ÷ heltal Blad 1A och 1B, grupp 2 och 5 i Heltal ÷ bråk, grupp 3 och 6 i
-   Bråk ÷ bråk med metodexemplet 1/2 ÷ 3/4 överst. Kommentaren säger varifrån uppgiften kommer ("Joachims blad grupp n"
+   där filen placerar dem: grupp 1 och 4 i Dividera bråk med heltal Blad 1A och 1B, grupp 2 och 5 i Dividera heltal med bråk, grupp 3 och 6 i
+   Dividera bråk med bråk med metodexemplet 1/2 ÷ 3/4 överst. Kommentaren säger varifrån uppgiften kommer ("Joachims blad grupp n"
    = flyttad ur blad-k2-d7.js, hakparentesen är förlagan). Ändra innehållsfilen först, sedan här.
    SVARSRADERNA (bladkärnan b, blad-karna-b.js; dagens d7-rader, flyttade dit):
      divBH    (t/n)/h = t/n · [1/h] = [svaret]                    — två svarsenheter som i dag
@@ -24,7 +24,7 @@
    SPÄRREN: NivaRad (k2d7_naddNiva<n>_<moment-id>), Blad 1 och 2 alltid öppna, Blad 3 vid 80 % rätta rutor på Blad 2.
    Dagens sida hade ingen spärr: inga gamla nycklar.
    DE GAMLA ADRESSERNA (navramens index.html?visa=uppgift:1[:<grupp>], dagens enda blad med sex grupper): grupp 1–6 leder
-   till momentet där gruppen står nu (Blad 1A för grupp 1–3, 1B för 4–6); utan grupp Bråk ÷ heltal Blad 1A (de 18
+   till momentet där gruppen står nu (Blad 1A för grupp 1–3, 1B för 4–6); utan grupp Dividera bråk med heltal Blad 1A (de 18
    uppgifterna delas lika, 6 per moment: det första).
    METODTRÄNINGEN: lövets befintliga drill i k2-ramen (?ko=<löv>&formaga=rakna), oförändrad.
    Node + webbläsare. Ingen nätväg. */
@@ -64,11 +64,11 @@ function svarsEnheter(s){
 }
 
 /* ── BYGGSTENAR (dagens d7-rader) ── */
-// Bråk ÷ heltal: (t/n)/h = t/n · [1/h] = [svaret].
+// Dividera bråk med heltal: (t/n)/h = t/n · [1/h] = [svaret].
 function bh(t, n, h, s){ return { typ: 'divBH', t: t, n: n, h: h, enheter: [{ hel: 0, t: 1, n: h }].concat(svarsEnheter(s)) }; }
-// Heltal ÷ bråk: h/(t/n) = h · [n/t] = [svaret] (över 1 och inte heltal: [enklaste form] = [blandad form]).
+// Dividera heltal med bråk: h/(t/n) = h · [n/t] = [svaret] (över 1 och inte heltal: [enklaste form] = [blandad form]).
 function hb(h, t, n, s){ return { typ: 'divHB', h: h, t: t, n: n, enheter: [{ hel: 0, t: n, n: t }].concat(svarsEnheter(s)) }; }
-// Bråk ÷ bråk, femstegskedjan: steg 3–5 (produkterna, förkortat över 1, svaret; över 1 och inte heltal: blandad form sist).
+// Dividera bråk med bråk, femstegskedjan: steg 3–5 (produkterna, förkortat över 1, svaret; över 1 och inte heltal: blandad form sist).
 function bb(a, b, c, d, s){
   var sv = svarsEnheter(s);
   return { typ: 'divBB', a: a, b: b, c: c, d: d,
@@ -83,7 +83,7 @@ function g(rubrik, rader){ return { rubrik: rubrik, rader: rader }; }
 function gx(rubrik, rader){ return { rubrik: rubrik, divExempel: { a: 1, b: 2, c: 3, d: 4 }, rader: rader }; }
 
 /* ── ELEVTEXT som fält (elevtext-låset ser fältnamnen) ── */
-var NAMN = { bh: { titel: 'Bråk ÷ heltal' }.titel, hb: { titel: 'Heltal ÷ bråk' }.titel, bb: { titel: 'Bråk ÷ bråk, visa metoden' }.titel };
+var NAMN = { bh: { titel: 'Dividera bråk med heltal' }.titel, hb: { titel: 'Dividera heltal med bråk' }.titel, bb: { titel: 'Dividera bråk med bråk' }.titel };
 var BLADNAMN = { 1: { titel: 'Metod (A och B)' }.titel, 2: { titel: 'Lästal' }.titel, 3: { titel: 'Svårare' }.titel };
 var TESTNAMN = { test: { titel: 'Test 1' }.titel };
 var R = {
@@ -128,7 +128,7 @@ function sheet(mid, id, grupper){
   return { titel: NAMN[mid], dokument: dok(mid, id), grupper: grupper };
 }
 
-/* ═════════════ MOMENT 1 BRÅK ÷ HELTAL ═════════════ */
+/* ═════════════ MOMENT 1 DIVIDERA BRÅK MED HELTAL ═════════════ */
 var BLAD_BH = {
   '1A': function(){ return sheet('bh', '1A', [
     g(R.bh1, [ bh(1, 2, 3, '1/6'), bh(1, 3, 4, '1/12'), bh(1, 5, 3, '1/15') ]),      // 1 [Joachims blad grupp 1; RR B7:7, B7:8]
@@ -154,7 +154,7 @@ var BLAD_BH = {
   ]); }
 };
 
-/* ═════════════ MOMENT 2 HELTAL ÷ BRÅK ═════════════ */
+/* ═════════════ MOMENT 2 DIVIDERA HELTAL MED BRÅK ═════════════ */
 var BLAD_HB = {
   '1A': function(){ return sheet('hb', '1A', [
     g(R.hb1, [ hb(2, 1, 3, '6'), hb(4, 1, 2, '8'), hb(5, 1, 4, '20') ]),              // 1 [Joachims blad grupp 2; RR B8:4]
@@ -180,7 +180,7 @@ var BLAD_HB = {
   ]); }
 };
 
-/* ═════════════ MOMENT 3 BRÅK ÷ BRÅK, VISA METODEN ═════════════ */
+/* ═════════════ MOMENT 3 DIVIDERA BRÅK MED BRÅK ═════════════ */
 var BLAD_BB = {
   '1A': function(){ return sheet('bb', '1A', [
     // 1 [Joachims blad grupp 3; RR B8:5, B8:6] (a: blandad form som sista steg, beslut 2026-12-23)
@@ -254,8 +254,8 @@ MID.forEach(function(mid){ Object.keys(BLAD[mid]).forEach(function(k){ kolla(mid
 MID.forEach(function(mid){ kolla(mid, 'Test 1', TEST[TESTID[mid]]()); });
 
 /* ── DE GAMLA ADRESSERNA: index.html?visa=uppgift:1[:<grupp>] (navramens enda Uppgifter-rad, dagens blad med sex
-   grupper). Grupp 1 och 4 → Bråk ÷ heltal, 2 och 5 → Heltal ÷ bråk, 3 och 6 → Bråk ÷ bråk (innehållsfilen,
-   "Flyttat"): Blad 1A för grupp 1–3, 1B för 4–6. Utan grupp: Bråk ÷ heltal Blad 1A (de 18 uppgifterna delas lika, 6 per
+   grupper). Grupp 1 och 4 → Dividera bråk med heltal, 2 och 5 → Dividera heltal med bråk, 3 och 6 → Dividera bråk med bråk (innehållsfilen,
+   "Flyttat"): Blad 1A för grupp 1–3, 1B för 4–6. Utan grupp: Dividera bråk med heltal Blad 1A (de 18 uppgifterna delas lika, 6 per
    moment: det första). Annat → null (sidan visas som vanligt). ── */
 function gammalAdress(visa){
   var m = /^uppgift:1(?::(\d+))?$/i.exec(String(visa || ''));

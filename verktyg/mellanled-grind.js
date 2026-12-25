@@ -32,7 +32,10 @@ const Sidor = require('./sidor');
 const LAS_UPP = require('./niva-las-upp').snutt;   // nivåstegen upplåsta innan mätning
 const MP = require('./matpunkt').skapa('mellanled-grind.js');
 const args = process.argv.slice(2);
-if(Sidor.lista(args, Sidor.blad())) process.exit(0);
+/* UPPGIFTSSIDORNA I NYTT FORMAT (sidlist-grind, Joachim 2026-12-24): varje moment, blad, variant och test
+   (verktyg/uppgiftssidor.js, samma lista som keypad- och uppgift-grinden), spärren upplåst, elevens skärm 1366 × 768. */
+const US = require('./uppgiftssidor'), UPPG = US.sidor();
+if(Sidor.lista(args, Sidor.blad().concat(US.filer()))) process.exit(0);
 const BARA = (i => i >= 0 ? args[i + 1] : null)(args.indexOf('--sida'));
 // --sabba: för negativ verifiering. Behandlar en VANLIG grupp som om den bar markören, så att
 // en enkel ruta måste fälla. Samma sorts krok som slump-fuzz --sabba.
@@ -214,20 +217,22 @@ const PROBE = `(function(){
 
 const TMP = path.join(os.tmpdir(), 'mellanledgrind-' + process.pid + '.js');
 fs.writeFileSync(TMP, PROBE);
+const PRE_LAS = US.preLas('');
 
 let fel = 0, grupper = 0, markorGrupper = 0, legacyGrupper = 0, drift = 0;
 const sedda = {};          // vilka vokabulär-poster som faktiskt träffade en rubrik
 console.log('MELLANLED-GRIND — en uppgift som begär mellanled måste ha plats för det\n');
 
 let genvagProvade = 0;
-(SABBA_GV ? Sidor.mellanledProv() : Sidor.blad()).forEach(sida => {
+(SABBA_GV ? Sidor.mellanledProv() : Sidor.blad().concat(UPPG)).forEach(sida => {
   if(BARA && sida.indexOf(BARA) < 0) return;
+  const ny = !SABBA_GV && UPPG.indexOf(sida) >= 0, fil = sida.split('?')[0], fraga = sida.slice(fil.length);
   MP.forsok(sida);
-  const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), fileUrl(path.join(ROOT, sida)), TMP,
-    '--vanta-pa', 'blad', '--timeout', '60000'], { encoding: 'utf8', timeout: 120000 });
+  const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), fileUrl(path.join(ROOT, fil)) + fraga, TMP,
+    '--vanta-pa', 'blad', '--timeout', '60000'].concat(ny ? ['--pre', PRE_LAS, '--viewport', '1366x768'] : []), { encoding: 'utf8', timeout: 120000 });
   let u = null;
   try { u = JSON.parse((r.stdout || '').trim().split('\n').pop()); } catch(e){}
-  if(!u){ console.log('? ' + sida + ': inget svar'); return; }
+  if(!u){ if(ny) fel++; console.log((ny ? '✗ ' : '? ') + sida + ': inget svar'); return; }
   if(u.onerr && u.onerr.length){ fel++; console.log('✗ ' + sida + ': JS-fel ' + u.onerr.slice(0, 2).join(' | ')); }
   MP.rakna(sida, (u.grupper || []).length);
 
@@ -254,7 +259,7 @@ let genvagProvade = 0;
       + ' rader UTAN plats för mellanled\n     ' + g.utanPlats.slice(0, 6).join(' · '));
   });
 });
-try { fs.unlinkSync(TMP); } catch(e){}
+try { fs.unlinkSync(TMP); fs.unlinkSync(PRE_LAS); } catch(e){}
 
 // Vokabulären är bevis-prövad: en post som inte träffar någon rubrik är gammal och ska bort.
 console.log('\nLEGACY-VOKABULÄR (' + VOKABULAR.length + ' poster — mål: noll)');

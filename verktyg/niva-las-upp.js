@@ -151,17 +151,13 @@ function nyformatSidor(){
      funktionen, inte namnet. Förr bara <x>-nyformat/index.html; en momentsida utan gammal sida bredvid
      (ak7/k4/d1-procent, 2026-11-26) mättes då inte (V9). Sidan ska också MONTERA skalet (Momentsida.montera,
      M.montera eller K4Avsnitt.montera): kartans sidor laddar momentsida.js bara för horisont-märket (2026-12-20). */
-  const arMomentsida = r => { try { const t = fs.readFileSync(path.join(ROOT, r), 'utf8'); return /js\/motor\/arbetsyta\/momentsida\.js/.test(t) && /(Momentsida|K4Avsnitt|\bM)\.montera\(/.test(t); } catch(e){ return false; } };
-  const hitta = d => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).reduce((u, e) => {
-    const r = d + '/' + e.name;
-    if(e.isDirectory() && !/^(Arkiv|\.)/.test(e.name)) return u.concat(hitta(r));
-    if(/\/index\.html$/.test(r) && arMomentsida(r)) u.push(r);
-    return u; }, []);
+  /* Predikatet bor i verktyg/sidor.js (Sidor.momentsidor, sidlist-grind 2026-12-24) — samma som förut stod här. */
+  const Sidor = require('./sidor');
   const tmp = path.join(os.tmpdir(), 'nyformat-' + process.pid);
   fs.writeFileSync(tmp + '-pre.js', nyPre); fs.writeFileSync(tmp + '-upptack.js', UPPTACK);
   const fileUrl = p => 'file:///' + p.replace(/\\/g, '/').replace(/ /g, '%20');
   const ut = [], banker = {};
-  ['ak7', 'ak8', 'ak9'].filter(a => fs.existsSync(path.join(ROOT, a))).forEach(a => hitta(a).sort().forEach(index => {
+  Sidor.momentsidor().forEach(index => {
     ut.push({ fil: index, fraga: '' });
     let u = null;
     const harLankar = u => !!(u && ((u.lankar && u.lankar.length) || (u.andra && u.andra.length)));
@@ -183,7 +179,12 @@ function nyformatSidor(){
       if(!ut.some(x => x.fil === fil && x.fraga === fraga)) ut.push({ fil: fil, fraga: fraga });
     });
     (u.banker || []).forEach(b => { banker[b] = 1; });
-  }));
+  });
+  /* EN UPPGIFTSSIDA SOM INGEN MOMENTSIDA NÅR (sidlist-grind, 2026-12-24): grindarnas --lista skriver varje uppgiftssida
+     (Sidor.uppgiftssidor), och upptäckten här går elevens väg. En sida som står i listan men inte nås mäts inte — det är
+     ett brott, inte en tyst lucka. */
+  Sidor.uppgiftssidor().filter(f => !ut.some(x => x.fil === f)).forEach(f =>
+    ut.push({ fil: f, fraga: '', upptacktFel: 'uppgiftssidan nås inte från någon momentsida' }));
   Object.keys(banker).sort().forEach(b => ut.push({ fil: 'js/motor/arbetsyta/drill.html', fraga: '?bank=' + encodeURIComponent(b) }));
   try { fs.unlinkSync(tmp + '-pre.js'); fs.unlinkSync(tmp + '-upptack.js'); } catch(e){}
   return (_cache = ut);

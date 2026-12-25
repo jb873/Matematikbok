@@ -44,7 +44,11 @@ const ROOT = path.resolve(__dirname, '..');
 const Sidor = require('./sidor');
 const MP = require('./matpunkt').skapa('navram-beteende.js');
 const args = process.argv.slice(2);
-if(Sidor.lista(args, Sidor.blad())) process.exit(0);
+/* UPPGIFTSSIDORNA I NYTT FORMAT (sidlist-grind, Joachim 2026-12-24): varje uppgift.html öppnas EN gång (sidans första
+   moment och blad, spärren upplåst, 1366 × 768). Ramen hör till filen, inte till adressen; uppgiftssidan har ingen ram —
+   bladväxeln mäts av flik-grind.js — och frånvaron bevisas här som på de andra sidorna utan ram (V14). */
+const US = require('./uppgiftssidor'), UPPG_FILER = US.filer();
+if(Sidor.lista(args, Sidor.blad().concat(UPPG_FILER))) process.exit(0);
 const BARA = (i => i >= 0 ? args[i + 1] : null)(args.indexOf('--sida'));
 const SABBA = (i => i >= 0 ? args[i + 1] : null)(args.indexOf('--sabba'));
 const fileUrl = p => 'file:///' + p.replace(/\\/g, '/').replace(/ /g, '%20');
@@ -314,23 +318,25 @@ function provaLankar(sida, lankar){
 
 const TMP = path.join(os.tmpdir(), 'navrambet-' + process.pid + '.js');
 fs.writeFileSync(TMP, PROBE);
+const PRE_LAS = US.preLas('');
 
 let fel = 0, sidorMedRam = 0, varianter = 0;
 console.log('NAVRAM-BETEENDE — varje variant byter yta, nivåraden speglar datan'
   + (SABBA ? '  [SABBA: ' + SABBA + ']' : '') + '\n');
 
-Sidor.blad().forEach(sida => {
+Sidor.blad().concat(UPPG_FILER).forEach(sida => {
   if(BARA && sida.indexOf(BARA) < 0) return;
+  const ny = UPPG_FILER.indexOf(sida) >= 0;
   MP.forsok(sida);
   /* MOMENTSIDAN I NYTT FORMAT (Joachim 2026-12-07, nattens order 1a): inga uppgifter på sidan — de står på
      uppgiftssidan. Samma undantag som brytnings- och keypad-grinden (matpunkt.js SKAL); sidan mäts inte här. */
   if(/\/index\.html$/.test(sida) && /js\/motor\/arbetsyta\/momentsida\.js/.test(fs.readFileSync(path.join(ROOT, sida), 'utf8'))){
     console.log('· ' + sida.replace(/\/index\.html$/, '') + ': momentsida i nytt format — inga uppgifter på sidan (undantag)'); return; }
   const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), fileUrl(path.join(ROOT, sida)), TMP,
-    '--vanta-pa', 'laddad', '--timeout', '60000'], { encoding: 'utf8', timeout: 120000 });
+    '--vanta-pa', 'laddad', '--timeout', '60000'].concat(ny ? ['--pre', PRE_LAS, '--viewport', '1366x768'] : []), { encoding: 'utf8', timeout: 120000 });
   let u = null;
   try { u = JSON.parse((r.stdout || '').trim().split('\n').pop()); } catch(e){}
-  if(!u){ console.log('? ' + sida + ': inget svar'); return; }
+  if(!u){ if(ny) fel++; console.log((ny ? '✗ ' : '? ') + sida + ': inget svar'); return; }
   const kort = sida.replace(/\/index\.html$/, '');
   if(u.onerr && u.onerr.length){ fel++; console.log('✗ ' + kort + ': JS-fel ' + u.onerr.slice(0, 2).join(' | ')); }
 
@@ -357,7 +363,7 @@ Sidor.blad().forEach(sida => {
       + u.niva.ritade + ' nivåknappar = datans ' + u.niva.anmaltAntal + ')');
   }
 });
-try { fs.unlinkSync(TMP); } catch(e){}
+try { fs.unlinkSync(TMP); fs.unlinkSync(PRE_LAS); } catch(e){}
 // En listad sida som inte ens finns i sidlistan (omdöpt/borttagen) ska också synas.
 if(!BARA) MASTE_HA_RAM.forEach(k => { if(!Sidor.blad().some(s => s.replace(/\/index\.html$/, '') === k)){ fel++; console.log('✗ ' + k + ': står i MASTE_HA_RAM men finns inte bland bladsidorna'); } });
 

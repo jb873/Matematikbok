@@ -1,0 +1,44 @@
+KONTROLL-SVEP — en obesvarad ruta är inte fel
+
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-lika&blad=1A (0 rutor, 0 lämnades tomma, 6 valrutnät varav 5 obesvarade)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-lika&blad=1B (0 rutor, 0 lämnades tomma, 6 valrutnät varav 5 obesvarade)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-lika&blad=2A (0 rutor, 0 lämnades tomma, 3 valrutnät varav 2 obesvarade)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-lika&blad=2B (0 rutor, 0 lämnades tomma, 3 valrutnät varav 2 obesvarade)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-lika&blad=3A (0 rutor, 0 lämnades tomma, 2 valrutnät varav 1 obesvarade)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-lika&blad=3B (0 rutor, 0 lämnades tomma, 2 valrutnät varav 1 obesvarade)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=1A (0 rutor, 0 lämnades tomma, 15 valrutnät varav 14 obesvarade)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=1B (0 rutor, 0 lämnades tomma, 15 valrutnät varav 14 obesvarade)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=2A (0 rutor, 0 lämnades tomma, 3 valrutnät varav 2 obesvarade)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=2B (0 rutor, 0 lämnades tomma, 3 valrutnät varav 2 obesvarade)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=3A (0 rutor, 0 lämnades tomma, 5 valrutnät varav 4 obesvarade)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=3B (0 rutor, 0 lämnades tomma, 5 valrutnät varav 4 obesvarade)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-ordna&blad=1A (24 rutor, 23 lämnades tomma)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-ordna&blad=1B (24 rutor, 23 lämnades tomma)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-ordna&blad=2A (16 rutor, 15 lämnades tomma)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-ordna&blad=2B (16 rutor, 15 lämnades tomma)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-ordna&blad=3A (22 rutor, 21 lämnades tomma)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-ordna&blad=3B (22 rutor, 21 lämnades tomma)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-summa&blad=1A (0 rutor, 0 lämnades tomma, 4 valrutnät varav 3 obesvarade)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-summa&blad=1B (0 rutor, 0 lämnades tomma, 4 valrutnät varav 3 obesvarade)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-summa&blad=2A (0 rutor, 0 lämnades tomma, 2 valrutnät varav 1 obesvarade)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-summa&blad=2B (0 rutor, 0 lämnades tomma, 2 valrutnät varav 1 obesvarade)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-summa&blad=3A (0 rutor, 0 lämnades tomma, 3 valrutnät varav 2 obesvarade)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-summa&blad=3B (0 rutor, 0 lämnades tomma, 3 valrutnät varav 2 obesvarade)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-konstr&blad=1A (4 rutor, 3 lämnades tomma)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-konstr&blad=1B (4 rutor, 3 lämnades tomma)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-konstr&blad=3A (8 rutor, 7 lämnades tomma)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-konstr&blad=3B (8 rutor, 7 lämnades tomma)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?test=lika1 (0 rutor, 0 lämnades tomma, 2 valrutnät varav 1 obesvarade)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?test=riktmark1 (0 rutor, 0 lämnades tomma, 4 valrutnät varav 3 obesvarade)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?test=ordna1 (16 rutor, 15 lämnades tomma)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?test=summa1 (0 rutor, 0 lämnades tomma, 2 valrutnät varav 1 obesvarade)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?test=konstr1 (4 rutor, 3 lämnades tomma)
+
+PER ÅRSKURS
+  ak7: 33 blad, 0 ger bort facit
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 198 anmälda mätvärden blev verkliga värden
+
+✓ KONTROLL-SVEP GRÖNT · 33 blad på 33 sidor

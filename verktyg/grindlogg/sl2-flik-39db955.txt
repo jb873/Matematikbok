@@ -1,0 +1,62 @@
+FLIK-GRIND — en byggd flik är klickbar, nivålåset släpper när det ska
+
+NYCKLAR ur motorfilernas källa (letade, inte handskrivna): ak8k3d2_naddNiva2_<bladId> · ak8k3d3_naddNiva2_<bladId> · k1d1_naddNiva2_<bladId> · k1d2_naddNiva2_<bladId> · k1d3_naddNiva2_<bladId> · k1d4_naddNiva2_<bladId> · k1d5_naddNiva2_<bladId> · k1d6_naddNiva2_<bladId> · k1d7_naddNiva2_<bladId> · k1d8_naddNiva2_<bladId> · k2d1_naddNiva2_<bladId> · k2d2_naddNiva2_<bladId> · k2d3_naddNiva2_<bladId> · k2d4_naddNiva2_<bladId> · k2d5_naddNiva2_<bladId> · k2d6_naddNiva2_<bladId> · k2d7_naddNiva2_<bladId> · k3d1_naddNiva2_<bladId> · k3d2_naddNiva2_<bladId> · k3d3_naddNiva2_<bladId> · k4d1_naddNiva2_<bladId> · k4d2_naddNiva2_<bladId>
+
+· ak7/k1/d1-positionssystem · "Dagens träningKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k1/d1-positionssystem · "TestKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k1/d2-fyraraknesatt · "Dagens träningKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k1/d2-fyraraknesatt · "TestKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k1/d3-negativa-tal · "Dagens träningKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k1/d3-negativa-tal · "TestKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k1/d4-brak-decimal · "Dagens träningKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k1/d4-brak-decimal · "TestKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k1/d5-tiopotenser · "Dagens träningKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k1/d6-multiplikation · "Dagens träningKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k1/d7-division · "Dagens träningKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k1/d8-avrundning · "Dagens träningKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k2/d1-andel-antal · "Dagens träningKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k2/d2-byta-form · "Dagens träningKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k2/d3-forlanga-forkorta · "Dagens träningKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k2/d4-jamfora-brak · "Dagens träningKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k2/d5-addsub-brak · "Dagens träningKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k2/d6-multiplikation-brak · "Dagens träningKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k2/d7-division-brak · "Dagens träningKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k3/d1-algebraiska-uttryck-nyformat · "Dagens träningKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k3/d2-monster-nyformat · "Dagens träningKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k3/d2-monster-nyformat · "TestKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k3/d3-forenkla-uttryck-nyformat · "Dagens träningKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k3/d5-problemlosning-nyformat · "FFNivå 2" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k3/d5-problemlosning-nyformat · "FFNivå 3" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k3/d5-problemlosning-nyformat · "FFNivå 4" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k3/d5-problemlosning-nyformat · "Dagens träningKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k4/andelen · "Dagens träningKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k4/d2-problemlosning · "Dagens träningKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k4/delen · "Dagens träningKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k4/det-hela · "Dagens träningKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k4/forandring · "Dagens träningKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k4/grunder · "Dagens träningKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k4/procentenheter · "Dagens träningKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak8/k2/d1-algebraiska-uttryck · "Multiplicera och dela en termräkna" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak8/k2/d3-parentes · "Ta bort parentes och förenklaräkna" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak8/k2/d3-parentes · "Välja och para ihop uttryckbegrepp" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak8/k2/d3-parentes · "Problem med parentesproblemlösning" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak8/k2/d3-parentes · "Resonera om parenteserresonera" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak8/k2/d3-parentes · "Multiplicera in i parentesräkna" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak8/k2/d3-parentes · "Multiplicera två parenteserräkna" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak8/k2/d5-ekvationer-steg1 · "Lösa ekvationer (balansmetoden)räkna" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak8/k2/d5-ekvationer-steg1 · "Variabel i båda ledenräkna" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak8/k2/d5-ekvationer-steg1 · "Variabel i nämnarenräkna" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak8/k3/d2-repetition · "Dagens träningKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+✗ ak7/k1/d1-positionssystem/uppgift.html?moment=tio&blad=3B: inget svar
+· ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-konstr&blad=3A · "Dagens träningKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+· ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-konstr&blad=3B · "Dagens träningKommer senare" grå och TOM (0 svarsrutor) — platsen syns, men leder inte in i tomrum. Blir den fylld ska flaggan bort.
+
+V14 — mätpunkter per sida
+  ✗ 3 känd röd (räknas som brott, orsaken känd):
+      [väntar genomgång] ak9/k1/rakna-med-brak-akr9-ova.html — nians struktur inte genomtänkt än — städas när nian arbetas igenom
+      [väntar genomgång] ak9/k1/rakna-med-brak-fordjupning.html — nians struktur inte genomtänkt än — städas när nian arbetas igenom
+      [väntar genomgång] ak9/k1/rakna-med-brak-ova.html — nians struktur inte genomtänkt än — städas när nian arbetas igenom
+  ✓ V11: alla 1871 anmälda mätvärden blev verkliga värden
+  · etiketten för ak9/k1/tal-och-berakna-ova.html behövs inte för DEN HÄR grinden — sidan ger 1 mätpunkter här. Delad lista: pröva de andra grindarna före du tar bort den.
+
+✗ FLIK-GRIND RÖD (4) · 1491 flikar (1444 klickbara, 47 grå-och-tomma), 0 nivårader · 709 adresser på uppgiftssidorna

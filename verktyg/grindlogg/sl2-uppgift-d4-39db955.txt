@@ -1,0 +1,40 @@
+UPPGIFT-GRIND — K-A bokstav · K-A egen rad · K-B beräkna-kedjan · K-C två rutor
+
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-lika&blad=1A (6 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-lika&blad=1B (6 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-lika&blad=2A (6 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-lika&blad=2B (6 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-lika&blad=3A (6 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-lika&blad=3B (6 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=1A (8 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=1B (8 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=2A (6 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=2B (6 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=3A (4 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=3B (4 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-ordna&blad=1A (4 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-ordna&blad=1B (4 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-ordna&blad=2A (4 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-ordna&blad=2B (4 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-ordna&blad=3A (4 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-ordna&blad=3B (4 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-summa&blad=1A (2 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-summa&blad=1B (2 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-summa&blad=2A (4 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-summa&blad=2B (4 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-summa&blad=3A (2 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-summa&blad=3B (2 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-konstr&blad=1A (4 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-konstr&blad=1B (4 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-konstr&blad=3A (4 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-konstr&blad=3B (4 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?test=lika1 (2 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?test=riktmark1 (3 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?test=ordna1 (1 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?test=summa1 (1 uppgifter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?test=konstr1 (2 uppgifter)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+
+✓ UPPGIFT-GRIND GRÖN · 33 sidor, 137 uppgifter

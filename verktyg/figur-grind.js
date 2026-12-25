@@ -46,7 +46,9 @@ const ROOT = path.resolve(__dirname, '..');
 const Sidor = require('./sidor');
 const MP = require('./matpunkt').skapa('figur-grind.js');
 const args = process.argv.slice(2);
-if(Sidor.lista(args, Sidor.blad())) process.exit(0);
+// --lista: bladsidorna och uppgiftssidorna i nytt format (Sidor.uppgiftssidor). Upptäckten nedan går elevens väg från
+// momentsidorna (niva-las-upp.js); en listad uppgiftssida som den inte når fäller grinden (sidlist-grind 2026-12-24).
+if(Sidor.lista(args, Sidor.blad().concat(Sidor.uppgiftssidor()))) process.exit(0);
 const BARA = (i => i >= 0 ? args[i + 1] : null)(args.indexOf('--sida'));
 const SABBA = (i => i >= 0 ? args[i + 1] : null)(args.indexOf('--sabba'));
 const SABBA_BLAD = (i => i >= 0 ? +args[i + 1] : null)(args.indexOf('--sabba-blad'));

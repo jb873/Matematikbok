@@ -38,18 +38,9 @@ const fileUrl = p => 'file:///' + p.replace(/\\/g, '/').replace(/ /g, '%20');
    js/motor/arbetsyta/momentsida.js) — funktionen, inte namnet. Förr bara kataloger med namnet <x>-nyformat; en
    momentsida utan gammal sida bredvid (ak7/k4/d1-procent, 2026-11-26) fick då inget mått (V9). Sidan ska också
    MONTERA skalet (Momentsida.montera, M.montera eller K4Avsnitt.montera): kartans sidor laddar momentsida.js bara för
-   horisont-märket på löven (Joachim 2026-12-20) och är inga momentsidor. */
-function arMomentsida(fil){ try { const t = fs.readFileSync(fil, 'utf8'); return /js\/motor\/arbetsyta\/momentsida\.js/.test(t) && /(Momentsida|K4Avsnitt|\bM)\.montera\(/.test(t); } catch(e){ return false; } }
-function hitta(dir, ut){
-  fs.readdirSync(dir, { withFileTypes: true }).forEach(d => {
-    if(!d.isDirectory() || d.name === 'node_modules' || d.name.startsWith('.')) return;
-    const p = path.join(dir, d.name);
-    if(arMomentsida(path.join(p, 'index.html'))) ut.push(path.relative(ROOT, path.join(p, 'index.html')).replace(/\\/g, '/'));
-    hitta(p, ut);
-  });
-  return ut;
-}
-const SIDOR = ['ak7', 'ak8', 'ak9'].filter(a => fs.existsSync(path.join(ROOT, a))).reduce((u, a) => hitta(path.join(ROOT, a), u), []).sort();
+   horisont-märket på löven (Joachim 2026-12-20) och är inga momentsidor. Upptäckten bor i verktyg/sidor.js
+   (Sidor.momentsidor, sidlist-grind 2026-12-24): samma predikat som förut stod här, EN upptäckare för alla grindar. */
+const SIDOR = require('./sidor').momentsidor();
 
 /* UNDANTAG MED SKÄL OCH BEVIS (som SKAL i verktyg/matpunkt.js): en momentsida som med flit inte har Metodträning.
    Beviset måste stå i sidans källa; håller det inte, eller visar sidan ändå en Metodträning, är skälet gammalt och
@@ -68,22 +59,29 @@ const UTAN_METOD = [
    utan bank dagens generatordrill i ramen (ak7-k1-ram.html?ko=…&formaga=…) tills banken finns. Beviset står i sidan
    (den laddar delkapitlets momentfil); ett sådant löv godtas bara på de listade sidorna och bara som ?ko=&formaga= till
    ramen (aldrig ?view=, provbyggaren eller färdiga test). Ett löv med bank mäts som förut. */
-const GENERATORDRILL = [
-  { sida: 'ak7/k1/d1-positionssystem/index.html', bevis: 'blad-k1-d1-moment.js', ram: 'ak7-k1-ram.html' },
-  { sida: 'ak7/k1/d2-fyraraknesatt/index.html', bevis: 'blad-k1-d2-metod.js', ram: 'ak7-k1-ram.html' },
+const GENERATORDRILL_LOV = [
+  { bevis: 'blad-k1-d1-moment.js', ram: 'ak7-k1-ram.html' },
+  { bevis: 'blad-k1-d2-metod.js', ram: 'ak7-k1-ram.html' },
   // Bråk d1 och d2 i k1-formatet (Joachim 2026-12-23): innehållsfilernas metodträning är d1:s och d2:s drillar i
   // färdighetsträningen (generatorer utan fasta uppgifter, oförändrade), en per löv, i k2-ramen.
-  { sida: 'ak7/k2/d1-andel-antal/index.html', bevis: 'blad-k2-d1-moment.js', ram: 'ak7-k2-ram.html' },
-  { sida: 'ak7/k2/d2-byta-form/index.html', bevis: 'blad-k2-d2-moment.js', ram: 'ak7-k2-ram.html' },
-  { sida: 'ak7/k2/d3-forlanga-forkorta/index.html', bevis: 'blad-k2-d3-moment.js', ram: 'ak7-k2-ram.html' },
-  { sida: 'ak7/k2/d4-jamfora-brak/index.html', bevis: 'blad-k2-d4-moment.js', ram: 'ak7-k2-ram.html' },
+  { bevis: 'blad-k2-d1-moment.js', ram: 'ak7-k2-ram.html' },
+  { bevis: 'blad-k2-d2-moment.js', ram: 'ak7-k2-ram.html' },
+  { bevis: 'blad-k2-d3-moment.js', ram: 'ak7-k2-ram.html' },
+  { bevis: 'blad-k2-d4-moment.js', ram: 'ak7-k2-ram.html' },
   // Bråk d5 i k1-formatet (Joachim 2026-12-23): raknaEngine('addition') och ('subtraktion'); Heltal minus bråk "Kommer senare".
-  { sida: 'ak7/k2/d5-addsub-brak/index.html', bevis: 'blad-k2-d5-moment.js', ram: 'ak7-k2-ram.html' },
+  { bevis: 'blad-k2-d5-moment.js', ram: 'ak7-k2-ram.html' },
   // Bråk d6 i k1-formatet (Joachim 2026-12-23): multBrakEngine (brak-mult-rakna), ett moment.
-  { sida: 'ak7/k2/d6-multiplikation-brak/index.html', bevis: 'blad-k2-d6-moment.js', ram: 'ak7-k2-ram.html' },
+  { bevis: 'blad-k2-d6-moment.js', ram: 'ak7-k2-ram.html' },
   // Bråk d7 i k1-formatet (Joachim 2026-12-24): divBrakHeltalEngine, divHeltalBrakEngine, divBrakBrakEngine, ett moment per löv.
-  { sida: 'ak7/k2/d7-division-brak/index.html', bevis: 'blad-k2-d7-moment.js', ram: 'ak7-k2-ram.html' },
+  { bevis: 'blad-k2-d7-moment.js', ram: 'ak7-k2-ram.html' },
 ];
+/* SIDAN UR BEVISET (sidlist-grind, Joachim 2026-12-24: inga handskrivna sidsökvägar, mängden hör i verktyg/sidor.js):
+   undantaget gäller den momentsida som laddar beviset — exakt en. Laddar ingen eller flera sidor filen fäller grinden,
+   så undantaget kan inte tyst glida över på en annan sida. */
+const GENERATORDRILL = GENERATORDRILL_LOV.map(g => {
+  const sidor = SIDOR.filter(p => fs.readFileSync(path.join(ROOT, p), 'utf8').indexOf(g.bevis) >= 0);
+  return Object.assign({ sida: sidor.length === 1 ? sidor[0] : null, traff: sidor }, g);
+});
 function arGeneratordrill(sida, href){
   const g = GENERATORDRILL.filter(x => x.sida === sida)[0]; if(!g) return false;
   let u; try { u = new URL(href); } catch(e){ return false; }
@@ -219,6 +217,8 @@ function arGammal(href){
 
 console.log('MOMENTSIDE-GRIND — trädet, Test och inga gamla sidor' + (INJ ? '   [INJICERAT FEL: ' + INJ + ']' : '') + '\n');
 let fel = 0, matta = 0;
+GENERATORDRILL.filter(g => !g.sida).forEach(g => { fel++;
+  console.log('✗ UNDANTAG B1: ' + g.bevis + ' laddas av ' + g.traff.length + ' momentsidor (' + g.traff.join(', ') + ') — undantaget ska gälla exakt en'); });
 SIDOR.forEach(sida => {
   if(BARA && sida.indexOf(BARA) < 0) return;
   const u = kor(fileUrl(path.join(ROOT, sida)), TMP + '-probe.js');

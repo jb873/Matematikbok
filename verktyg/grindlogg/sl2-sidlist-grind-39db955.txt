@@ -1,0 +1,62 @@
+SIDLIST-GRIND — V9: ingen sida växer utanför mätningen
+
+BLADSIDOR PÅ DISK: 78
+
+TÄCKNING
+  ✓ kontroll-svep    97 sidor · täcker alla 78
+  ✓ yt-kontrakt      97 sidor · täcker alla 78
+  ✓ smalruta-svep    97 sidor · täcker alla 78
+  ✓ namnare-grind    74 sidor · täcker alla 74 (4 undantagna)
+  ✓ flerruts-grind   74 sidor · täcker alla 74 (4 undantagna)
+  ✓ tonad-svep       127 sidor · täcker alla 78
+  ✓ keypad-grind     97 sidor · täcker alla 78
+  ✓ mellanled-grind  97 sidor · täcker alla 78
+  ✓ flik-grind       97 sidor · täcker alla 78
+  ✓ navram-beteende  97 sidor · täcker alla 78
+  ✓ figur-grind      97 sidor · täcker alla 78
+  ✓ minus-grind      97 sidor · täcker alla 78
+  ✓ uppgift-grind    97 sidor · täcker alla 78
+
+MOTORER
+  · 7 motorfil(er) laddas bara av olänkade gamla sidor (arkiv, mäts inte):
+      js/motor/blad/blad-k3-d1.js
+      js/motor/blad/blad-k3-d2.js
+      js/motor/blad/blad-k3-d3.js
+      js/motor/blad/monster-villkor.js
+      js/motor/problemlosning/prob-blad3.js
+      js/motor/problemlosning/prob-blad4.js
+      js/motor/problemlosning/prob-blad5.js
+  · 4 motorfil(er) laddas bara av metodträningens sidor (ak7-k1-ram.html, ak7-k2-ram.html, ak7-k3-ram.html, ak8-k1-ram.html, js/motor/arbetsyta/drill.html):
+      js/motor/blad/blad-k2-d3.js
+      js/motor/blad/blad-k2-d5.js
+      js/motor/blad/blad-k2-d6.js
+      js/motor/problemlosning/gen-prob-ak7.js
+  · 7 motorfil(er) ersatta av en momentfil (arkiv, Sidor.ARKIV_MOTOR — en skuld, inte ett godkännande):
+      js/motor/blad/blad-k1-d1.js → blad-k1-d1-moment.js
+      js/motor/blad/blad-k1-d2.js → blad-k1-d2-moment.js
+      js/motor/blad/blad-k1-d3.js → blad-k1-d3-moment.js
+      js/motor/blad/blad-k1-d5.js → blad-k1-d5-moment.js
+      js/motor/blad/blad-k1-d6.js → blad-k1-d6-moment.js
+      js/motor/blad/blad-k1-d7.js → blad-k1-d7-moment.js
+      js/motor/blad/blad-k1d4.js → blad-k1-d4-moment.js
+  ✓ övriga motorfiler i js/motor/blad och js/motor/problemlosning och js/motor/ekvationer-balans laddas av minst en räknad sida
+  ✓ EJ_MOTOR: 2 undantagna filer finns och har skäl
+      delkapitel-skal.js — flikskalet (flikar, band, underflikar) — definierar inget blad
+      ak8-blad-ui.js — delat rut-UI (keypad, grow, markeraRutor) — definierar inget blad, men dess närvaro visar att sidan har rutor
+
+EGEN LISTA
+  ✓ inget verktyg bär en handskriven sidlista
+
+UNDANTAG (8) — varje rad är en skuld, inte ett godkännande
+  nians öva-sekvens — proben läser sjuans/åttans radtyper
+      namnare-grind · ak9/k1/rakna-med-brak-akr9-ova.html
+      namnare-grind · ak9/k1/rakna-med-brak-ova.html
+      namnare-grind · ak9/k1/tal-och-berakna-ova.html
+      flerruts-grind · ak9/k1/rakna-med-brak-akr9-ova.html
+      flerruts-grind · ak9/k1/rakna-med-brak-ova.html
+      flerruts-grind · ak9/k1/tal-och-berakna-ova.html
+  fördjupningssidan bygger sin bladyta inline, utan egen motorfil
+      namnare-grind · ak9/k1/rakna-med-brak-fordjupning.html
+      flerruts-grind · ak9/k1/rakna-med-brak-fordjupning.html
+
+✓ GRÖN — varje bladsida ligger i varje verktygs mätning

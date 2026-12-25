@@ -1,0 +1,653 @@
+MELLANLED-GRIND — en uppgift som begär mellanled måste ha plats för det
+
+✓ ak7/k1/d10-pluggtillprov · 4. Metoder i de fyra räkne · "2. Beräkna med talsorterna var för sig" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 4. Metoder i de fyra räkne · "6. Beräkna med talsorterna var för sig" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 7. Prioriteringsregeln · "1. Beräkna" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 7. Prioriteringsregeln · "2. Beräkna" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 7. Prioriteringsregeln · "3. Beräkna" [data:kravt] 2 rader, alla med plats · genvägen stängd (2 provade)
+✓ ak7/k1/d10-pluggtillprov · 13. Överslagsräkning · "1. Beräkna med överslagsräkning" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 13. Överslagsräkning · "2. Beräkna med överslagsräkning" [data:kravt] 2 rader, alla med plats · genvägen stängd (2 provade)
+✓ ak7/k1/d10-pluggtillprov · 13. Överslagsräkning · "3. Beräkna med överslagsräkning" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 13. Överslagsräkning · "4. Beräkna med överslagsräkning" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 13. Överslagsräkning · "5. Beräkna med överslagsräkning" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 13. Överslagsräkning · "6. Beräkna med överslagsräkning" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 13. Överslagsräkning · "7. Beräkna med överslagsräkning" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d10-pluggtillprov · 13. Överslagsräkning · "8. Beräkna med överslagsräkning" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k3/d7-pluggtillprov · 2Negativa tal› · "3. Beräkna – visa mellanled" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k3/d7-pluggtillprov · 2Negativa tal› · "4. Beräkna – visa mellanled" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak8/k1/addsub-brak.html · 1Blad 1 · "3. Beräkna – visa mellanled, svara i enklaste form" [data:kravt] 4 rader, alla med plats
+✓ ak8/k1/addsub-brak.html · 1Blad 1 · "4. Beräkna med bråktal – visa mellanled och svara i enklaste" [data:kravt] 4 rader, alla med plats
+✓ ak8/k1/addsub-brak.html · 1Blad 1 · "5. Beräkna med blandad form – visa mellanled, svara i enklas" [data:kravt] 4 rader, alla med plats
+✓ ak8/k1/addsub-brak.html · 2Blad 2 · "1. Beräkna – visa mellanled (behöver inte visa förlängning) " [data:kravt] 3 rader, alla med plats
+✓ ak8/k1/addsub-brak.html · 2Blad 2 · "2. Beräkna – visa mellanled och svara i enklaste form" [data:kravt] 3 rader, alla med plats
+✓ ak8/k1/addsub-brak.html · 2Blad 2 · "3. Beräkna – visa mellanled (behöver inte visa förlängning) " [data:kravt] 3 rader, alla med plats
+✓ ak8/k1/addsub-brak.html · 2Blad 2 · "4. Beräkna – visa mellanled (behöver inte visa förlängning) " [data:kravt] 2 rader, alla med plats
+✓ ak8/k1/addsub-brak.html · 2Blad 2 · "5. Beräkna – visa mellanled (behöver inte visa förlängning) " [data:kravt] 2 rader, alla med plats
+✓ ak8/k1/berakningar.html · 2Små tal · "2. Beräkna – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k1/berakningar.html · 2Små tal · "4. Beräkna – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k1/berakningar.html · 4Stora och små tal · "1. Beräkna – visa mellanled" [data:kravt] 3 rader, alla med plats
+✓ ak8/k1/berakningar.html · 4Stora och små tal · "2. Beräkna – visa mellanled" [data:kravt] 3 rader, alla med plats
+✓ ak8/k1/berakningar.html · 4Stora och små tal · "3. Beräkna – visa mellanled" [data:kravt] 3 rader, alla med plats
+✓ ak8/k1/berakningar.html · 4Stora och små tal · "4. Beräkna – visa mellanled" [data:kravt] 3 rader, alla med plats
+✓ ak8/k1/div-brak.html · 1Blad 1 · "4. Beräkna med metoden förlänga – visa mellanledet som stapl" [data:kravt] 3 rader, alla med plats
+✓ ak8/k1/div-brak.html · 1Blad 1 · "5. Beräkna med metoden invertera – visa mellanled, svara i e" [data:kravt] 3 rader, alla med plats
+✓ ak8/k1/div-brak.html · 2Blad 2 · "1. Beräkna – visa mellanled (två varianter går bra)" [data:kravt] 3 rader, alla med plats
+✓ ak8/k1/div-brak.html · 2Blad 2 · "3. Beräkna – visa mellanled, förkorta innan beräkning" [data:kravt] 2 rader, alla med plats
+✓ ak8/k1/div-brak.html · 2Blad 2 · "4. Beräkna – visa mellanled, svara i enklaste form" [data:kravt] 3 rader, alla med plats
+✓ ak8/k1/mult-brak.html · 1Blad 1 · "2. Beräkna – visa mellanled och svara i enklaste form" [data:kravt] 4 rader, alla med plats
+✓ ak8/k1/mult-brak.html · 2Blad 2 · "1. Beräkna – visa mellanled och förenkla innan beräkning, sv" [data:kravt] 3 rader, alla med plats
+✓ ak8/k1/mult-brak.html · 2Blad 2 · "3. Beräkna – visa mellanled, förenkla innan beräkning, svara" [data:kravt] 3 rader, alla med plats
+✓ ak8/k1/rakna-med-brak.html · 1Grunder i bråk · "7. Förläng — visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 1 · "1. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 1 · "2. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 1 · "6. Förenkla uttrycket – visa mellanled – och beräkna värdet " [data:kravt] 3 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 1 · "9. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 1 · "14. Förenkla uttrycket – visa mellanled – och beräkna värdet" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 2 · "1. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 2 · "2. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 2 · "3. Förenkla uttrycket – visa mellanled" [data:kravt] 3 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 2 · "4. Linus har (13x + 3) hockeybilder. Han ger bort (4x − 5) b" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 2 · "5. Förenkla uttrycket" [data:kravt] 3 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 2 · "6. Förenkla uttrycket" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 2 · "7. Skriv ett uttryck för längden av den röda sträckan och fö" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 2 · "9. Maja köper x kg äpplen och y kg päron. Noa köper y kg äpp" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 2 · "10. Bilden visar en rektangel och en liksidig triangel" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 3 · "1. Förenkla uttrycket – visa mellanled" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 3 · "2. Förenkla uttrycket – visa mellanled – och beräkna värdet " [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 3 · "3. Förenkla uttrycket – visa mellanled" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 3 · "4. Summan av två uttryck är 5x − 3b + 14. Det ena uttrycket " [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 3 · "5. Summan av två uttryck är x + y. Det ena uttrycket är x8 −" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 3 · "8. Figuren visar två rektanglar" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 1 · "2. Multiplicera in i parentesen och förenkla uttrycket" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 1 · "5. Skriv ett uttryck för vad tre suddgummin och två anteckni" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 2 · "1. Förenkla uttrycken" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 2 · "4. Förenkla uttrycket" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 2 · "7. Multiplicera in i parentesen och förenkla uttrycket" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 3 · "1. Förenkla uttrycket" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 3 · "5. Förenkla uttrycket" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 3 · "7. Förenkla uttrycket" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 3 · "8. Skriv ett förenklat uttryck för arean av" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · Nivå 3 · "9. Skriv ett förenklat uttryck för arean av det färgade områ" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · Fördjupning · "1. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · Fördjupning · "2. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · Fördjupning · "3. Skriv ett uttryck för figurens area och förenkla det" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · Fördjupning · "4. Förenkla uttrycket – visa mellanled" [data:kravt] 3 rader, alla med plats
+✓ ak8/k2/d3-parentes · Fördjupning · "5. Skriv ett uttryck för det färgade områdets area och fören" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 1Minus eller plus framför  · "1. Förenkla uttrycket – visa mellanled" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · 1Minus eller plus framför  · "2. Förenkla uttrycket – visa mellanled – och beräkna värdet " [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 1Minus eller plus framför  · "3. Förenkla uttrycket – visa mellanled" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · 1Minus eller plus framför  · "4. Summan av två uttryck är 5x − 3b + 14. Det ena uttrycket " [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 1Minus eller plus framför  · "5. Summan av två uttryck är x + y. Det ena uttrycket är x8 −" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 1Minus eller plus framför  · "8. Figuren visar två rektanglar" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 2Multiplikation med parent · "1. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · 2Multiplikation med parent · "2. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · 2Multiplikation med parent · "3. Skriv ett uttryck för figurens area och förenkla det" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 2Multiplikation med parent · "4. Förenkla uttrycket – visa mellanled" [data:kravt] 3 rader, alla med plats
+✓ ak8/k2/d3-parentes · 2Multiplikation med parent · "5. Skriv ett uttryck för det färgade områdets area och fören" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 1Nivå 1 · "1. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · 1Nivå 1 · "2. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · 1Nivå 1 · "3. Skriv ett uttryck för figurens area och förenkla det" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 1Nivå 1 · "4. Förenkla uttrycket – visa mellanled" [data:kravt] 3 rader, alla med plats
+✓ ak8/k2/d3-parentes · 1Nivå 1 · "5. Skriv ett uttryck för det färgade områdets area och fören" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 2Nivå 2 · "1. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · 2Nivå 2 · "2. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · 2Nivå 2 · "3. Skriv ett uttryck för figurens area och förenkla det" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 2Nivå 2 · "4. Förenkla uttrycket – visa mellanled" [data:kravt] 3 rader, alla med plats
+✓ ak8/k2/d3-parentes · 2Nivå 2 · "5. Skriv ett uttryck för det färgade områdets area och fören" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 3Nivå 3 · "1. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · 3Nivå 3 · "2. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · 3Nivå 3 · "3. Skriv ett uttryck för figurens area och förenkla det" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 3Nivå 3 · "4. Förenkla uttrycket – visa mellanled" [data:kravt] 3 rader, alla med plats
+✓ ak8/k2/d3-parentes · 3Nivå 3 · "5. Skriv ett uttryck för det färgade områdets area och fören" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 1Nivå 1 · "2. Multiplicera in i parentesen och förenkla uttrycket" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · 1Nivå 1 · "5. Skriv ett uttryck för vad tre suddgummin och två anteckni" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 2Nivå 2 · "1. Förenkla uttrycken" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · 2Nivå 2 · "4. Förenkla uttrycket" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · 2Nivå 2 · "7. Multiplicera in i parentesen och förenkla uttrycket" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · 3Nivå 3 · "1. Förenkla uttrycket" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · 3Nivå 3 · "5. Förenkla uttrycket" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · 3Nivå 3 · "7. Förenkla uttrycket" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · 3Nivå 3 · "8. Skriv ett förenklat uttryck för arean av" [data:kravt] 2 rader, alla med plats
+✓ ak8/k2/d3-parentes · 3Nivå 3 · "9. Skriv ett förenklat uttryck för arean av det färgade områ" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 4Fördjupning · "1. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · 4Fördjupning · "2. Förenkla uttrycket – visa mellanled" [data:kravt] 4 rader, alla med plats
+✓ ak8/k2/d3-parentes · 4Fördjupning · "3. Skriv ett uttryck för figurens area och förenkla det" [data:kravt] 1 rader, alla med plats
+✓ ak8/k2/d3-parentes · 4Fördjupning · "4. Förenkla uttrycket – visa mellanled" [data:kravt] 3 rader, alla med plats
+✓ ak8/k2/d3-parentes · 4Fördjupning · "5. Skriv ett uttryck för det färgade områdets area och fören" [data:kravt] 1 rader, alla med plats
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=addsub&blad=1A · ABlad A · "3. Beräkna med talsorterna var för sig": metodnamnet "talsorterna var för sig", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=addsub&blad=1A · BBlad B · "3. Beräkna med talsorterna var för sig": metodnamnet "talsorterna var för sig", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=addsub&blad=1A · Föreläsning · "3. Beräkna med talsorterna var för sig": metodnamnet "talsorterna var för sig", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=addsub&blad=1B · ABlad A · "3. Beräkna med talsorterna var för sig": metodnamnet "talsorterna var för sig", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=addsub&blad=1B · BBlad B · "3. Beräkna med talsorterna var för sig": metodnamnet "talsorterna var för sig", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=addsub&blad=1B · Föreläsning · "3. Beräkna med talsorterna var för sig": metodnamnet "talsorterna var för sig", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=mult&blad=1A · ABlad A · "3. Beräkna med talsorterna var för sig": metodnamnet "talsorterna var för sig", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=mult&blad=1A · BBlad B · "3. Beräkna med talsorterna var för sig": metodnamnet "talsorterna var för sig", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=mult&blad=1A · Föreläsning · "3. Beräkna med talsorterna var för sig": metodnamnet "talsorterna var för sig", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=mult&blad=1B · ABlad A · "3. Beräkna med talsorterna var för sig": metodnamnet "talsorterna var för sig", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=mult&blad=1B · BBlad B · "3. Beräkna med talsorterna var för sig": metodnamnet "talsorterna var för sig", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=mult&blad=1B · Föreläsning · "3. Beräkna med talsorterna var för sig": metodnamnet "talsorterna var för sig", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=mult&blad=2A · ABlad A · "3. Beräkna med dubbla och halvera": metodnamnet "dubbla och halvera", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=mult&blad=2A · BBlad B · "3. Beräkna med dubbla och halvera": metodnamnet "dubbla och halvera", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=mult&blad=2A · Föreläsning · "3. Beräkna med dubbla och halvera": metodnamnet "dubbla och halvera", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=mult&blad=2B · ABlad A · "3. Beräkna med dubbla och halvera": metodnamnet "dubbla och halvera", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=mult&blad=2B · BBlad B · "3. Beräkna med dubbla och halvera": metodnamnet "dubbla och halvera", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=mult&blad=2B · Föreläsning · "3. Beräkna med dubbla och halvera": metodnamnet "dubbla och halvera", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=1A · ABlad A · "1. Beräkna – visa mellanled": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=1A · ABlad A · "2. Beräkna – visa mellanled": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=1A · BBlad B · "1. Beräkna – visa mellanled": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=1A · BBlad B · "2. Beräkna – visa mellanled": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=1A · Föreläsning · "1. Beräkna – visa mellanled": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=1A · Föreläsning · "2. Beräkna – visa mellanled": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=1B · ABlad A · "1. Beräkna – visa mellanled": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=1B · ABlad A · "2. Beräkna – visa mellanled": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=1B · BBlad B · "1. Beräkna – visa mellanled": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=1B · BBlad B · "2. Beräkna – visa mellanled": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=1B · Föreläsning · "1. Beräkna – visa mellanled": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=1B · Föreläsning · "2. Beräkna – visa mellanled": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=2A · ABlad A · "1. Beräkna – visa mellanled": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=2A · ABlad A · "3. Beräkna – visa mellanled": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=2A · BBlad B · "1. Beräkna – visa mellanled": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=2A · BBlad B · "3. Beräkna – visa mellanled": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=2A · Föreläsning · "1. Beräkna – visa mellanled": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=2A · Föreläsning · "3. Beräkna – visa mellanled": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=2B · ABlad A · "1. Beräkna – visa mellanled": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=2B · ABlad A · "3. Beräkna – visa mellanled": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=2B · BBlad B · "1. Beräkna – visa mellanled": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=2B · BBlad B · "3. Beräkna – visa mellanled": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=2B · Föreläsning · "1. Beräkna – visa mellanled": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=2B · Föreläsning · "3. Beräkna – visa mellanled": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=2A · ABlad A · "1. Talsorterna var för sig: ett tal större än 1 gånger ett t" [data:kravt] 6 rader, alla med plats
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=2A · ABlad A · "2. Talsorterna var för sig: båda talen är större än 1" [data:kravt] 6 rader, alla med plats
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=2A · ABlad A · "3." [data:kravt] 8 rader, alla med plats
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=2A · BBlad B · "1. Talsorterna var för sig: ett tal större än 1 gånger ett t" [data:kravt] 6 rader, alla med plats
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=2A · BBlad B · "2. Talsorterna var för sig: båda talen är större än 1" [data:kravt] 6 rader, alla med plats
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=2A · BBlad B · "3." [data:kravt] 8 rader, alla med plats
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=2A · Föreläsning · "1. Talsorterna var för sig: ett tal större än 1 gånger ett t" [data:kravt] 6 rader, alla med plats
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=2A · Föreläsning · "2. Talsorterna var för sig: båda talen är större än 1" [data:kravt] 6 rader, alla med plats
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=2A · Föreläsning · "3." [data:kravt] 8 rader, alla med plats
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=2B · ABlad A · "1. Talsorterna var för sig: ett tal större än 1 gånger ett t" [data:kravt] 6 rader, alla med plats
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=2B · ABlad A · "2. Talsorterna var för sig: båda talen är större än 1" [data:kravt] 6 rader, alla med plats
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=2B · ABlad A · "3." [data:kravt] 8 rader, alla med plats
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=2B · BBlad B · "1. Talsorterna var för sig: ett tal större än 1 gånger ett t" [data:kravt] 6 rader, alla med plats
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=2B · BBlad B · "2. Talsorterna var för sig: båda talen är större än 1" [data:kravt] 6 rader, alla med plats
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=2B · BBlad B · "3." [data:kravt] 8 rader, alla med plats
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=2B · Föreläsning · "1. Talsorterna var för sig: ett tal större än 1 gånger ett t" [data:kravt] 6 rader, alla med plats
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=2B · Föreläsning · "2. Talsorterna var för sig: båda talen är större än 1" [data:kravt] 6 rader, alla med plats
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=2B · Föreläsning · "3." [data:kravt] 8 rader, alla med plats
+✓ ak7/k1/d6-multiplikation/uppgift.html?test=sma-test1 · Små tal, Test 1 · "4. Dela upp talet som är större än 1 i ental och tiondelar. " [data:kravt] 1 rader, alla med plats
+✓ ak7/k1/d6-multiplikation/uppgift.html?test=sma-test1 · Föreläsning · "4. Dela upp talet som är större än 1 i ental och tiondelar. " [data:kravt] 1 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2A · ABlad A · "1. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2A · ABlad A · "2. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2A · ABlad A · "3. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2A · ABlad A · "4. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2A · BBlad B · "1. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2A · BBlad B · "2. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2A · BBlad B · "3. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2A · BBlad B · "4. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2A · Föreläsning · "1. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2A · Föreläsning · "2. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2A · Föreläsning · "3. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2A · Föreläsning · "4. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2B · ABlad A · "1. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2B · ABlad A · "2. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2B · ABlad A · "3. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2B · ABlad A · "4. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2B · BBlad B · "1. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2B · BBlad B · "2. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2B · BBlad B · "3. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2B · BBlad B · "4. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2B · Föreläsning · "1. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2B · Föreläsning · "2. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2B · Föreläsning · "3. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2B · Föreläsning · "4. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=4A · ABlad A · "1. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=4A · BBlad B · "1. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=4A · Föreläsning · "1. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=4B · ABlad A · "1. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=4B · BBlad B · "1. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=4B · Föreläsning · "1. Beräkna med förlängning" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=1A · ABlad A · "1. Förläng så att nämnaren blir ett heltal. Skriv mellanlede" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=1A · BBlad B · "1. Förläng så att nämnaren blir ett heltal. Skriv mellanlede" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=1A · Föreläsning · "1. Förläng så att nämnaren blir ett heltal. Skriv mellanlede" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=1B · ABlad A · "1. Förläng så att nämnaren blir ett heltal. Skriv mellanlede" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=1B · BBlad B · "1. Förläng så att nämnaren blir ett heltal. Skriv mellanlede" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=1B · Föreläsning · "1. Förläng så att nämnaren blir ett heltal. Skriv mellanlede" [data:kravt] 4 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?test=sma-test1 · Små tal, Test 1 · "3. Beräkna med förlängning" [data:kravt] 1 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?test=sma-test1 · Föreläsning · "3. Beräkna med förlängning" [data:kravt] 1 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?test=storasma-test1 · Stora och små tal, Test 1 · "1. Förläng så att nämnaren blir ett heltal. Skriv mellanlede" [data:kravt] 1 rader, alla med plats
+✓ ak7/k1/d7-division/uppgift.html?test=storasma-test1 · Föreläsning · "1. Förläng så att nämnaren blir ett heltal. Skriv mellanlede" [data:kravt] 1 rader, alla med plats
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1A · ABlad A · "1. Gör en överslagsräkning. Avrunda varje tal till hundratal" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1A · ABlad A · "2. Gör en överslagsräkning. Avrunda varje tal till en siffra" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1A · ABlad A · "3. Gör en överslagsräkning. Avrunda nämnaren till en siffra " [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1A · BBlad B · "1. Gör en överslagsräkning. Avrunda varje tal till hundratal" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1A · BBlad B · "2. Gör en överslagsräkning. Avrunda varje tal till en siffra" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1A · BBlad B · "3. Gör en överslagsräkning. Avrunda nämnaren till en siffra " [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1A · Föreläsning · "1. Gör en överslagsräkning. Avrunda varje tal till hundratal" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1A · Föreläsning · "2. Gör en överslagsräkning. Avrunda varje tal till en siffra" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1A · Föreläsning · "3. Gör en överslagsräkning. Avrunda nämnaren till en siffra " [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1B · ABlad A · "1. Gör en överslagsräkning. Avrunda varje tal till hundratal" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1B · ABlad A · "2. Gör en överslagsräkning. Avrunda varje tal till en siffra" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1B · ABlad A · "3. Gör en överslagsräkning. Avrunda nämnaren till en siffra " [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1B · BBlad B · "1. Gör en överslagsräkning. Avrunda varje tal till hundratal" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1B · BBlad B · "2. Gör en överslagsräkning. Avrunda varje tal till en siffra" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1B · BBlad B · "3. Gör en överslagsräkning. Avrunda nämnaren till en siffra " [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1B · Föreläsning · "1. Gör en överslagsräkning. Avrunda varje tal till hundratal" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1B · Föreläsning · "2. Gör en överslagsräkning. Avrunda varje tal till en siffra" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1B · Föreläsning · "3. Gör en överslagsräkning. Avrunda nämnaren till en siffra " [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=2A · ABlad A · "2. Gör en överslagsräkning. Avrunda varje tal till en siffra" [data:kravt] 2 rader, alla med plats · genvägen stängd (2 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=2A · BBlad B · "2. Gör en överslagsräkning. Avrunda varje tal till en siffra" [data:kravt] 2 rader, alla med plats · genvägen stängd (2 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=2A · Föreläsning · "2. Gör en överslagsräkning. Avrunda varje tal till en siffra" [data:kravt] 2 rader, alla med plats · genvägen stängd (2 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=2B · ABlad A · "2. Gör en överslagsräkning. Avrunda varje tal till en siffra" [data:kravt] 2 rader, alla med plats · genvägen stängd (2 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=2B · BBlad B · "2. Gör en överslagsräkning. Avrunda varje tal till en siffra" [data:kravt] 2 rader, alla med plats · genvägen stängd (2 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=2B · Föreläsning · "2. Gör en överslagsräkning. Avrunda varje tal till en siffra" [data:kravt] 2 rader, alla med plats · genvägen stängd (2 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?test=overslag-test1 · Överslagsräkning, Test 1 · "1. Gör en överslagsräkning. Avrunda varje tal till hundratal" [data:kravt] 1 rader, alla med plats · genvägen stängd (1 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?test=overslag-test1 · Överslagsräkning, Test 1 · "2. Gör en överslagsräkning. Avrunda varje tal till en siffra" [data:kravt] 1 rader, alla med plats · genvägen stängd (1 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?test=overslag-test1 · Överslagsräkning, Test 1 · "3. Gör en överslagsräkning. Avrunda nämnaren till en siffra " [data:kravt] 1 rader, alla med plats · genvägen stängd (1 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?test=overslag-test1 · Överslagsräkning, Test 1 · "4. Gör en överslagsräkning. Avrunda varje tal till en siffra" [data:kravt] 1 rader, alla med plats · genvägen stängd (1 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?test=overslag-test1 · Föreläsning · "1. Gör en överslagsräkning. Avrunda varje tal till hundratal" [data:kravt] 1 rader, alla med plats · genvägen stängd (1 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?test=overslag-test1 · Föreläsning · "2. Gör en överslagsräkning. Avrunda varje tal till en siffra" [data:kravt] 1 rader, alla med plats · genvägen stängd (1 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?test=overslag-test1 · Föreläsning · "3. Gör en överslagsräkning. Avrunda nämnaren till en siffra " [data:kravt] 1 rader, alla med plats · genvägen stängd (1 provade)
+✓ ak7/k1/d8-avrundning/uppgift.html?test=overslag-test1 · Föreläsning · "4. Gör en överslagsräkning. Avrunda varje tal till en siffra" [data:kravt] 1 rader, alla med plats · genvägen stängd (1 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=1A · ABlad A · "1. Förläng med 2. Multiplicera täljare och nämnare med 2. Sk" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=1A · ABlad A · "2. Förläng med 3. Multiplicera täljare och nämnare med 3. Sk" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=1A · BBlad B · "1. Förläng med 2. Multiplicera täljare och nämnare med 2. Sk" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=1A · BBlad B · "2. Förläng med 3. Multiplicera täljare och nämnare med 3. Sk" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=1A · Föreläsning · "1. Förläng med 2. Multiplicera täljare och nämnare med 2. Sk" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=1A · Föreläsning · "2. Förläng med 3. Multiplicera täljare och nämnare med 3. Sk" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=1B · ABlad A · "1. Förläng med 2. Multiplicera täljare och nämnare med 2. Sk" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=1B · ABlad A · "2. Förläng med 3. Multiplicera täljare och nämnare med 3. Sk" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=1B · BBlad B · "1. Förläng med 2. Multiplicera täljare och nämnare med 2. Sk" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=1B · BBlad B · "2. Förläng med 3. Multiplicera täljare och nämnare med 3. Sk" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=1B · Föreläsning · "1. Förläng med 2. Multiplicera täljare och nämnare med 2. Sk" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=1B · Föreläsning · "2. Förläng med 3. Multiplicera täljare och nämnare med 3. Sk" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=3A · ABlad A · "1. Förläng med talet som står. Skriv mellanledet och svaret." [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=3A · BBlad B · "1. Förläng med talet som står. Skriv mellanledet och svaret." [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=3A · Föreläsning · "1. Förläng med talet som står. Skriv mellanledet och svaret." [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=3B · ABlad A · "1. Förläng med talet som står. Skriv mellanledet och svaret." [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=3B · BBlad B · "1. Förläng med talet som står. Skriv mellanledet och svaret." [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=3B · Föreläsning · "1. Förläng med talet som står. Skriv mellanledet och svaret." [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=1A · ABlad A · "1. Förläng till nämnaren som står. Skriv mellanledet och sva" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=1A · ABlad A · "3. Förläng så att nämnaren blir 12. Skriv mellanledet och sv" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=1A · BBlad B · "1. Förläng till nämnaren som står. Skriv mellanledet och sva" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=1A · BBlad B · "3. Förläng så att nämnaren blir 24. Skriv mellanledet och sv" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=1A · Föreläsning · "1. Förläng till nämnaren som står. Skriv mellanledet och sva" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=1A · Föreläsning · "3. Förläng så att nämnaren blir 24. Skriv mellanledet och sv" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=1B · ABlad A · "1. Förläng till nämnaren som står. Skriv mellanledet och sva" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=1B · ABlad A · "3. Förläng så att nämnaren blir 12. Skriv mellanledet och sv" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=1B · BBlad B · "1. Förläng till nämnaren som står. Skriv mellanledet och sva" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=1B · BBlad B · "3. Förläng så att nämnaren blir 24. Skriv mellanledet och sv" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=1B · Föreläsning · "1. Förläng till nämnaren som står. Skriv mellanledet och sva" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=1B · Föreläsning · "3. Förläng så att nämnaren blir 24. Skriv mellanledet och sv" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=3A · ABlad A · "1. Förläng så att nämnaren blir 60. Skriv mellanledet och sv" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=3A · ABlad A · "2. Förläng till hundradelar. Skriv mellanledet och svaret." [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=3A · BBlad B · "1. Förläng så att nämnaren blir 60. Skriv mellanledet och sv" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=3A · BBlad B · "2. Förläng till hundradelar. Skriv mellanledet och svaret." [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=3A · Föreläsning · "1. Förläng så att nämnaren blir 60. Skriv mellanledet och sv" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=3A · Föreläsning · "2. Förläng till hundradelar. Skriv mellanledet och svaret." [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=3B · ABlad A · "1. Förläng så att nämnaren blir 60. Skriv mellanledet och sv" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=3B · ABlad A · "2. Förläng till hundradelar. Skriv mellanledet och svaret." [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=3B · BBlad B · "1. Förläng så att nämnaren blir 60. Skriv mellanledet och sv" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=3B · BBlad B · "2. Förläng till hundradelar. Skriv mellanledet och svaret." [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=3B · Föreläsning · "1. Förläng så att nämnaren blir 60. Skriv mellanledet och sv" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=3B · Föreläsning · "2. Förläng till hundradelar. Skriv mellanledet och svaret." [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=1A · ABlad A · "1. Förkorta med 2. Dela täljare och nämnare med 2. Skriv mel" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=1A · ABlad A · "2. Förkorta med 5. Dela täljare och nämnare med 5. Skriv mel" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=1A · ABlad A · "3. Förkorta till enklaste form. Dela täljare och nämnare med" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=1A · BBlad B · "1. Förkorta med 2. Dela täljare och nämnare med 2. Skriv mel" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=1A · BBlad B · "2. Förkorta med 5. Dela täljare och nämnare med 5. Skriv mel" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=1A · BBlad B · "3. Förkorta till enklaste form. Dela täljare och nämnare med" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=1A · Föreläsning · "1. Förkorta med 2. Dela täljare och nämnare med 2. Skriv mel" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=1A · Föreläsning · "2. Förkorta med 5. Dela täljare och nämnare med 5. Skriv mel" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=1A · Föreläsning · "3. Förkorta till enklaste form. Dela täljare och nämnare med" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=1B · ABlad A · "1. Förkorta med 2. Dela täljare och nämnare med 2. Skriv mel" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=1B · ABlad A · "2. Förkorta med 5. Dela täljare och nämnare med 5. Skriv mel" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=1B · ABlad A · "3. Förkorta till enklaste form. Dela täljare och nämnare med" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=1B · BBlad B · "1. Förkorta med 2. Dela täljare och nämnare med 2. Skriv mel" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=1B · BBlad B · "2. Förkorta med 5. Dela täljare och nämnare med 5. Skriv mel" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=1B · BBlad B · "3. Förkorta till enklaste form. Dela täljare och nämnare med" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=1B · Föreläsning · "1. Förkorta med 2. Dela täljare och nämnare med 2. Skriv mel" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=1B · Föreläsning · "2. Förkorta med 5. Dela täljare och nämnare med 5. Skriv mel" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=1B · Föreläsning · "3. Förkorta till enklaste form. Dela täljare och nämnare med" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=3A · ABlad A · "1. Förkorta så långt som möjligt. Skriv mellanledet och svar" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=3A · ABlad A · "2. Förkorta till blandad form. Skriv mellanledet och svaret." [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=3A · BBlad B · "1. Förkorta så långt som möjligt. Skriv mellanledet och svar" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=3A · BBlad B · "2. Förkorta till blandad form. Skriv mellanledet och svaret." [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=3A · Föreläsning · "1. Förkorta så långt som möjligt. Skriv mellanledet och svar" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=3A · Föreläsning · "2. Förkorta till blandad form. Skriv mellanledet och svaret." [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=3B · ABlad A · "1. Förkorta så långt som möjligt. Skriv mellanledet och svar" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=3B · ABlad A · "2. Förkorta till blandad form. Skriv mellanledet och svaret." [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=3B · BBlad B · "1. Förkorta så långt som möjligt. Skriv mellanledet och svar" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=3B · BBlad B · "2. Förkorta till blandad form. Skriv mellanledet och svaret." [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=3B · Föreläsning · "1. Förkorta så långt som möjligt. Skriv mellanledet och svar" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=3B · Föreläsning · "2. Förkorta till blandad form. Skriv mellanledet och svaret." [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=1A · ABlad A · "1. Förläng det ena bråket så att bråken får samma nämnare. S" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=1A · ABlad A · "2. Förläng två bråk till minsta gemensamma nämnare. Skriv me" [data:kravt] 6 rader, alla med plats · genvägen stängd (6 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=1A · BBlad B · "1. Förläng det ena bråket så att bråken får samma nämnare. S" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=1A · BBlad B · "2. Förläng två bråk till minsta gemensamma nämnare. Skriv me" [data:kravt] 6 rader, alla med plats · genvägen stängd (6 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=1A · Föreläsning · "1. Förläng det ena bråket så att bråken får samma nämnare. S" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=1A · Föreläsning · "2. Förläng två bråk till minsta gemensamma nämnare. Skriv me" [data:kravt] 6 rader, alla med plats · genvägen stängd (6 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=1B · ABlad A · "1. Förläng det ena bråket så att bråken får samma nämnare. S" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=1B · ABlad A · "2. Förläng två bråk till minsta gemensamma nämnare. Skriv me" [data:kravt] 6 rader, alla med plats · genvägen stängd (6 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=1B · BBlad B · "1. Förläng det ena bråket så att bråken får samma nämnare. S" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=1B · BBlad B · "2. Förläng två bråk till minsta gemensamma nämnare. Skriv me" [data:kravt] 6 rader, alla med plats · genvägen stängd (6 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=1B · Föreläsning · "1. Förläng det ena bråket så att bråken får samma nämnare. S" [data:kravt] 3 rader, alla med plats · genvägen stängd (3 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=1B · Föreläsning · "2. Förläng två bråk till minsta gemensamma nämnare. Skriv me" [data:kravt] 6 rader, alla med plats · genvägen stängd (6 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=3A · ABlad A · "1. Förläng två bråk till minsta gemensamma nämnare. Skriv me" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=3A · ABlad A · "2. Förläng tre bråk till minsta gemensamma nämnare. Skriv me" [data:kravt] 6 rader, alla med plats · genvägen stängd (6 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=3A · BBlad B · "1. Förläng två bråk till minsta gemensamma nämnare. Skriv me" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=3A · BBlad B · "2. Förläng tre bråk till minsta gemensamma nämnare. Skriv me" [data:kravt] 6 rader, alla med plats · genvägen stängd (6 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=3A · Föreläsning · "1. Förläng två bråk till minsta gemensamma nämnare. Skriv me" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=3A · Föreläsning · "2. Förläng tre bråk till minsta gemensamma nämnare. Skriv me" [data:kravt] 6 rader, alla med plats · genvägen stängd (6 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=3B · ABlad A · "1. Förläng två bråk till minsta gemensamma nämnare. Skriv me" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=3B · ABlad A · "2. Förläng tre bråk till minsta gemensamma nämnare. Skriv me" [data:kravt] 6 rader, alla med plats · genvägen stängd (6 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=3B · BBlad B · "1. Förläng två bråk till minsta gemensamma nämnare. Skriv me" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=3B · BBlad B · "2. Förläng tre bråk till minsta gemensamma nämnare. Skriv me" [data:kravt] 6 rader, alla med plats · genvägen stängd (6 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=3B · Föreläsning · "1. Förläng två bråk till minsta gemensamma nämnare. Skriv me" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=3B · Föreläsning · "2. Förläng tre bråk till minsta gemensamma nämnare. Skriv me" [data:kravt] 6 rader, alla med plats · genvägen stängd (6 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?test=forlanga1 · Förlänga bråk, Test 1 · "1. Förläng med 4. Skriv mellanledet och svaret." [data:kravt] 2 rader, alla med plats · genvägen stängd (2 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?test=forlanga1 · Föreläsning · "1. Förläng med 4. Skriv mellanledet och svaret." [data:kravt] 2 rader, alla med plats · genvägen stängd (2 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?test=likformig1 · Likformiga bråk, Test 1 · "1. Förläng till nämnaren som står. Skriv mellanledet och sva" [data:kravt] 2 rader, alla med plats · genvägen stängd (2 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?test=likformig1 · Föreläsning · "1. Förläng till nämnaren som står. Skriv mellanledet och sva" [data:kravt] 2 rader, alla med plats · genvägen stängd (2 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?test=forkorta1 · Förkorta bråk, Test 1 · "1. Förkorta till enklaste form. Skriv mellanledet och svaret" [data:kravt] 2 rader, alla med plats · genvägen stängd (2 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?test=forkorta1 · Föreläsning · "1. Förkorta till enklaste form. Skriv mellanledet och svaret" [data:kravt] 2 rader, alla med plats · genvägen stängd (2 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?test=mgn1 · Minsta gemensamma nämnare, · "1. Förläng två bråk till minsta gemensamma nämnare. Skriv me" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?test=mgn1 · Föreläsning · "1. Förläng två bråk till minsta gemensamma nämnare. Skriv me" [data:kravt] 4 rader, alla med plats · genvägen stängd (4 provade)
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=1A · ABlad A · "3. Förläng en nämnare. Skriv mellanledet och svaret." [data:kravt] 3 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=1A · ABlad A · "4. Förläng båda nämnarna. Skriv mellanledet och svaret." [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=1A · BBlad B · "3. Förläng en nämnare. Skriv mellanledet och svaret." [data:kravt] 3 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=1A · BBlad B · "4. Förläng båda nämnarna. Skriv mellanledet och svaret." [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=1A · Föreläsning · "3. Förläng en nämnare. Skriv mellanledet och svaret." [data:kravt] 3 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=1A · Föreläsning · "4. Förläng båda nämnarna. Skriv mellanledet och svaret." [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=1B · ABlad A · "3. Förläng en nämnare. Skriv mellanledet och svaret." [data:kravt] 3 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=1B · ABlad A · "4. Förläng båda nämnarna. Skriv mellanledet och svaret." [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=1B · BBlad B · "3. Förläng en nämnare. Skriv mellanledet och svaret." [data:kravt] 3 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=1B · BBlad B · "4. Förläng båda nämnarna. Skriv mellanledet och svaret." [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=1B · Föreläsning · "3. Förläng en nämnare. Skriv mellanledet och svaret." [data:kravt] 3 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=1B · Föreläsning · "4. Förläng båda nämnarna. Skriv mellanledet och svaret." [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=3A · ABlad A · "1. Förläng båda nämnarna. Skriv mellanledet och svaret." [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=3A · ABlad A · "2. Förläng till gemensam nämnare. Skriv mellanledet och svar" [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=3A · ABlad A · "5. Räkna med former. Svara i den form som står i rubriken." [data:kravt] 3 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=3A · BBlad B · "1. Förläng båda nämnarna. Skriv mellanledet och svaret." [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=3A · BBlad B · "2. Förläng till gemensam nämnare. Skriv mellanledet och svar" [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=3A · BBlad B · "5. Räkna med former. Svara i den form som står i rubriken." [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=3A · Föreläsning · "1. Förläng båda nämnarna. Skriv mellanledet och svaret." [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=3A · Föreläsning · "2. Förläng till gemensam nämnare. Skriv mellanledet och svar" [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=3A · Föreläsning · "5. Räkna med former. Svara i den form som står i rubriken." [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=3B · ABlad A · "1. Förläng båda nämnarna. Skriv mellanledet och svaret." [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=3B · ABlad A · "2. Förläng till gemensam nämnare. Skriv mellanledet och svar" [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=3B · ABlad A · "5. Räkna med former. Svara i den form som står i rubriken." [data:kravt] 3 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=3B · BBlad B · "1. Förläng båda nämnarna. Skriv mellanledet och svaret." [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=3B · BBlad B · "2. Förläng till gemensam nämnare. Skriv mellanledet och svar" [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=3B · BBlad B · "5. Räkna med former. Svara i den form som står i rubriken." [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=3B · Föreläsning · "1. Förläng båda nämnarna. Skriv mellanledet och svaret." [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=3B · Föreläsning · "2. Förläng till gemensam nämnare. Skriv mellanledet och svar" [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=3B · Föreläsning · "5. Räkna med former. Svara i den form som står i rubriken." [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-heltal&blad=3A · ABlad A · "2. Räkna med former." [data:frivilligt] 1 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-heltal&blad=3A · BBlad B · "2. Räkna med former." [data:frivilligt] 1 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-heltal&blad=3A · Föreläsning · "2. Räkna med former." [data:frivilligt] 1 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-heltal&blad=3B · ABlad A · "2. Räkna med former." [data:frivilligt] 1 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-heltal&blad=3B · BBlad B · "2. Räkna med former." [data:frivilligt] 1 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-heltal&blad=3B · Föreläsning · "2. Räkna med former." [data:frivilligt] 1 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=1A · ABlad A · "3. Förläng en nämnare. Skriv mellanledet och svaret." [data:kravt] 3 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=1A · ABlad A · "4. Förläng båda nämnarna. Skriv mellanledet och svaret." [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=1A · BBlad B · "3. Förläng en nämnare. Skriv mellanledet och svaret." [data:kravt] 3 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=1A · BBlad B · "4. Förläng båda nämnarna. Skriv mellanledet och svaret." [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=1A · Föreläsning · "3. Förläng en nämnare. Skriv mellanledet och svaret." [data:kravt] 3 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=1A · Föreläsning · "4. Förläng båda nämnarna. Skriv mellanledet och svaret." [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=1B · ABlad A · "3. Förläng en nämnare. Skriv mellanledet och svaret." [data:kravt] 3 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=1B · ABlad A · "4. Förläng båda nämnarna. Skriv mellanledet och svaret." [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=1B · BBlad B · "3. Förläng en nämnare. Skriv mellanledet och svaret." [data:kravt] 3 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=1B · BBlad B · "4. Förläng båda nämnarna. Skriv mellanledet och svaret." [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=1B · Föreläsning · "3. Förläng en nämnare. Skriv mellanledet och svaret." [data:kravt] 3 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=1B · Föreläsning · "4. Förläng båda nämnarna. Skriv mellanledet och svaret." [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=3A · ABlad A · "1. Förläng båda nämnarna. Skriv mellanledet och svaret." [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=3A · ABlad A · "2. Förläng till gemensam nämnare. Skriv mellanledet och svar" [data:kravt] 1 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=3A · ABlad A · "5. Räkna med former. Svara i den form som står i rubriken." [data:kravt] 5 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=3A · BBlad B · "1. Förläng båda nämnarna. Skriv mellanledet och svaret." [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=3A · BBlad B · "2. Förläng till gemensam nämnare. Skriv mellanledet och svar" [data:kravt] 1 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=3A · BBlad B · "5. Räkna med former. Svara i den form som står i rubriken." [data:kravt] 5 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=3A · Föreläsning · "1. Förläng båda nämnarna. Skriv mellanledet och svaret." [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=3A · Föreläsning · "2. Förläng till gemensam nämnare. Skriv mellanledet och svar" [data:kravt] 1 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=3A · Föreläsning · "5. Räkna med former. Svara i den form som står i rubriken." [data:kravt] 5 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=3B · ABlad A · "1. Förläng båda nämnarna. Skriv mellanledet och svaret." [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=3B · ABlad A · "2. Förläng till gemensam nämnare. Skriv mellanledet och svar" [data:kravt] 1 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=3B · ABlad A · "5. Räkna med former. Svara i den form som står i rubriken." [data:kravt] 5 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=3B · BBlad B · "1. Förläng båda nämnarna. Skriv mellanledet och svaret." [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=3B · BBlad B · "2. Förläng till gemensam nämnare. Skriv mellanledet och svar" [data:kravt] 1 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=3B · BBlad B · "5. Räkna med former. Svara i den form som står i rubriken." [data:kravt] 5 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=3B · Föreläsning · "1. Förläng båda nämnarna. Skriv mellanledet och svaret." [data:kravt] 2 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=3B · Föreläsning · "2. Förläng till gemensam nämnare. Skriv mellanledet och svar" [data:kravt] 1 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=3B · Föreläsning · "5. Räkna med former. Svara i den form som står i rubriken." [data:kravt] 5 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?test=add1 · Addition med bråk, Test 1 · "1. Beräkna. Svara i enklaste form." [data:] 3 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?test=add1 · Föreläsning · "1. Beräkna. Svara i enklaste form." [data:] 3 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?test=sub1 · Subtraktion med bråk, Test · "1. Beräkna. Svara i enklaste form eller blandad form." [data:] 3 rader, alla med plats
+✓ ak7/k2/d5-addsub-brak/uppgift.html?test=sub1 · Föreläsning · "1. Beräkna. Svara i enklaste form eller blandad form." [data:] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=1A · ABlad A · "1. Multiplicera heltalet med täljaren, nämnaren står kvar. B" [data:] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=1A · ABlad A · "2. Beräkna andelen av antalet. Multiplicera täljaren med ant" [data:] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=1A · ABlad A · "4. Täljare gånger täljare, nämnare gånger nämnare. Beräkna." [data:] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=1A · ABlad A · "5. Hur mycket är …? "Av" betyder gånger." [data:] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=1A · BBlad B · "1. Multiplicera heltalet med täljaren, nämnaren står kvar. B" [data:] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=1A · BBlad B · "2. Beräkna andelen av antalet. Multiplicera täljaren med ant" [data:] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=1A · BBlad B · "4. Täljare gånger täljare, nämnare gånger nämnare. Beräkna." [data:] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=1A · BBlad B · "5. Hur mycket är …? "Av" betyder gånger." [data:] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=1A · Föreläsning · "1. Multiplicera heltalet med täljaren, nämnaren står kvar. B" [data:] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=1A · Föreläsning · "2. Beräkna andelen av antalet. Multiplicera täljaren med ant" [data:] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=1A · Föreläsning · "4. Täljare gånger täljare, nämnare gånger nämnare. Beräkna." [data:] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=1A · Föreläsning · "5. Hur mycket är …? "Av" betyder gånger." [data:] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=1B · ABlad A · "1. Multiplicera heltalet med täljaren, nämnaren står kvar. B" [data:] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=1B · ABlad A · "2. Beräkna andelen av antalet. Multiplicera täljaren med ant" [data:] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=1B · ABlad A · "4. Täljare gånger täljare, nämnare gånger nämnare. Beräkna." [data:] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=1B · ABlad A · "5. Hur mycket är …? "Av" betyder gånger." [data:] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=1B · BBlad B · "1. Multiplicera heltalet med täljaren, nämnaren står kvar. B" [data:] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=1B · BBlad B · "2. Beräkna andelen av antalet. Multiplicera täljaren med ant" [data:] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=1B · BBlad B · "4. Täljare gånger täljare, nämnare gånger nämnare. Beräkna." [data:] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=1B · BBlad B · "5. Hur mycket är …? "Av" betyder gånger." [data:] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=1B · Föreläsning · "1. Multiplicera heltalet med täljaren, nämnaren står kvar. B" [data:] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=1B · Föreläsning · "2. Beräkna andelen av antalet. Multiplicera täljaren med ant" [data:] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=1B · Föreläsning · "4. Täljare gånger täljare, nämnare gånger nämnare. Beräkna." [data:] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=1B · Föreläsning · "5. Hur mycket är …? "Av" betyder gånger." [data:] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=3A · ABlad A · "1. Beräkna." [data:] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=3A · ABlad A · "2. Beräkna andelen av antalet." [data:] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=3A · ABlad A · "4. Beräkna." [data:] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=3A · ABlad A · "5. Hur mycket är …?" [data:] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=3A · BBlad B · "1. Beräkna." [data:] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=3A · BBlad B · "2. Beräkna andelen av antalet." [data:] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=3A · BBlad B · "4. Beräkna." [data:] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=3A · BBlad B · "5. Hur mycket är …?" [data:] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=3A · Föreläsning · "1. Beräkna." [data:] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=3A · Föreläsning · "2. Beräkna andelen av antalet." [data:] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=3A · Föreläsning · "4. Beräkna." [data:] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=3A · Föreläsning · "5. Hur mycket är …?" [data:] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=3B · ABlad A · "1. Beräkna." [data:] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=3B · ABlad A · "2. Beräkna andelen av antalet." [data:] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=3B · ABlad A · "4. Beräkna." [data:] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=3B · ABlad A · "5. Hur mycket är …?" [data:] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=3B · BBlad B · "1. Beräkna." [data:] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=3B · BBlad B · "2. Beräkna andelen av antalet." [data:] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=3B · BBlad B · "4. Beräkna." [data:] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=3B · BBlad B · "5. Hur mycket är …?" [data:] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=3B · Föreläsning · "1. Beräkna." [data:] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=3B · Föreläsning · "2. Beräkna andelen av antalet." [data:] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=3B · Föreläsning · "4. Beräkna." [data:] 4 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=3B · Föreläsning · "5. Hur mycket är …?" [data:] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?test=mult1 · Multiplikation med bråk, T · "1. Beräkna." [data:] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?test=mult1 · Multiplikation med bråk, T · "2. Beräkna andelen av antalet." [data:] 1 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?test=mult1 · Föreläsning · "1. Beräkna." [data:] 3 rader, alla med plats
+✓ ak7/k2/d6-multiplikation-brak/uppgift.html?test=mult1 · Föreläsning · "2. Beräkna andelen av antalet." [data:] 1 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=1A · ABlad A · "1. Dividera bråktal med heltal: multiplicera med 1 genom hel" [data:] 3 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=1A · ABlad A · "2. Dividera bråktal med heltal: multiplicera med 1 genom hel" [data:] 2 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=1A · BBlad B · "1. Dividera bråktal med heltal: multiplicera med 1 genom hel" [data:] 3 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=1A · BBlad B · "2. Dividera bråktal med heltal: multiplicera med 1 genom hel" [data:] 2 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=1A · Föreläsning · "1. Dividera bråktal med heltal: multiplicera med 1 genom hel" [data:] 3 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=1A · Föreläsning · "2. Dividera bråktal med heltal: multiplicera med 1 genom hel" [data:] 2 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=1B · ABlad A · "1. Dividera bråktal med heltal: multiplicera med 1 genom hel" [data:] 3 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=1B · ABlad A · "2. Dividera bråktal med heltal: multiplicera med 1 genom hel" [data:] 2 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=1B · BBlad B · "1. Dividera bråktal med heltal: multiplicera med 1 genom hel" [data:] 3 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=1B · BBlad B · "2. Dividera bråktal med heltal: multiplicera med 1 genom hel" [data:] 2 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=1B · Föreläsning · "1. Dividera bråktal med heltal: multiplicera med 1 genom hel" [data:] 3 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=1B · Föreläsning · "2. Dividera bråktal med heltal: multiplicera med 1 genom hel" [data:] 2 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=3A · ABlad A · "1. Dividera bråktal med heltal. Förkorta svaret." [data:] 4 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=3A · BBlad B · "1. Dividera bråktal med heltal. Förkorta svaret." [data:] 4 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=3A · Föreläsning · "1. Dividera bråktal med heltal. Förkorta svaret." [data:] 4 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=3B · ABlad A · "1. Dividera bråktal med heltal. Förkorta svaret." [data:] 4 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=3B · BBlad B · "1. Dividera bråktal med heltal. Förkorta svaret." [data:] 4 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=3B · Föreläsning · "1. Dividera bråktal med heltal. Förkorta svaret." [data:] 4 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-hb&blad=1A · ABlad A · "1. Dividera heltal med bråktal: multiplicera med bråket uppo" [data:] 3 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-hb&blad=1A · ABlad A · "2. Dividera heltal med bråktal: multiplicera med bråket uppo" [data:] 2 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-hb&blad=1A · BBlad B · "1. Dividera heltal med bråktal: multiplicera med bråket uppo" [data:] 3 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-hb&blad=1A · BBlad B · "2. Dividera heltal med bråktal: multiplicera med bråket uppo" [data:] 2 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-hb&blad=1A · Föreläsning · "1. Dividera heltal med bråktal: multiplicera med bråket uppo" [data:] 3 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-hb&blad=1A · Föreläsning · "2. Dividera heltal med bråktal: multiplicera med bråket uppo" [data:] 2 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-hb&blad=1B · ABlad A · "1. Dividera heltal med bråktal: multiplicera med bråket uppo" [data:] 3 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-hb&blad=1B · ABlad A · "2. Dividera heltal med bråktal: multiplicera med bråket uppo" [data:] 2 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-hb&blad=1B · BBlad B · "1. Dividera heltal med bråktal: multiplicera med bråket uppo" [data:] 3 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-hb&blad=1B · BBlad B · "2. Dividera heltal med bråktal: multiplicera med bråket uppo" [data:] 2 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-hb&blad=1B · Föreläsning · "1. Dividera heltal med bråktal: multiplicera med bråket uppo" [data:] 3 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-hb&blad=1B · Föreläsning · "2. Dividera heltal med bråktal: multiplicera med bråket uppo" [data:] 2 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-hb&blad=3A · ABlad A · "1. Dividera heltal med bråktal. Förkorta svaret." [data:] 3 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-hb&blad=3A · BBlad B · "1. Dividera heltal med bråktal. Förkorta svaret." [data:] 3 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-hb&blad=3A · Föreläsning · "1. Dividera heltal med bråktal. Förkorta svaret." [data:] 3 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-hb&blad=3B · ABlad A · "1. Dividera heltal med bråktal. Förkorta svaret." [data:] 3 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-hb&blad=3B · BBlad B · "1. Dividera heltal med bråktal. Förkorta svaret." [data:] 3 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-hb&blad=3B · Föreläsning · "1. Dividera heltal med bråktal. Förkorta svaret." [data:] 3 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bb&blad=1A · ABlad A · "1. Dividera bråktal med bråktal. Skriv femstegskedjan." [data:] 4 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bb&blad=1A · BBlad B · "1. Dividera bråktal med bråktal. Skriv femstegskedjan." [data:] 4 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bb&blad=1A · Föreläsning · "1. Dividera bråktal med bråktal. Skriv femstegskedjan." [data:] 4 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bb&blad=1B · ABlad A · "1. Dividera bråktal med bråktal. Skriv femstegskedjan." [data:] 4 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bb&blad=1B · BBlad B · "1. Dividera bråktal med bråktal. Skriv femstegskedjan." [data:] 4 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bb&blad=1B · Föreläsning · "1. Dividera bråktal med bråktal. Skriv femstegskedjan." [data:] 4 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bb&blad=3A · ABlad A · "1. Dividera bråktal med bråktal. Skriv femstegskedjan." [data:] 3 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bb&blad=3A · BBlad B · "1. Dividera bråktal med bråktal. Skriv femstegskedjan." [data:] 3 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bb&blad=3A · Föreläsning · "1. Dividera bråktal med bråktal. Skriv femstegskedjan." [data:] 3 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bb&blad=3B · ABlad A · "1. Dividera bråktal med bråktal. Skriv femstegskedjan." [data:] 3 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bb&blad=3B · BBlad B · "1. Dividera bråktal med bråktal. Skriv femstegskedjan." [data:] 3 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bb&blad=3B · Föreläsning · "1. Dividera bråktal med bråktal. Skriv femstegskedjan." [data:] 3 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?test=bh1 · Dividera bråk med heltal,  · "1. Dividera bråktal med heltal." [data:] 2 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?test=bh1 · Föreläsning · "1. Dividera bråktal med heltal." [data:] 2 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?test=hb1 · Dividera heltal med bråk,  · "1. Dividera heltal med bråktal." [data:] 2 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?test=hb1 · Föreläsning · "1. Dividera heltal med bråktal." [data:] 2 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?test=bb1 · Dividera bråk med bråk, Te · "1. Dividera bråktal med bråktal. Skriv femstegskedjan." [data:] 2 rader, alla med plats
+✓ ak7/k2/d7-division-brak/uppgift.html?test=bb1 · Föreläsning · "1. Dividera bråktal med bråktal. Skriv femstegskedjan." [data:] 2 rader, alla med plats
+✗ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=1A · ABlad A · "4. Beräkna. Visa mellanled.": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=1A · BBlad B · "4. Beräkna. Visa mellanled.": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=1A · Föreläsning · "4. Beräkna. Visa mellanled.": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=1B · ABlad A · "4. Beräkna. Visa mellanled.": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=1B · BBlad B · "4. Beräkna. Visa mellanled.": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=1B · Föreläsning · "4. Beräkna. Visa mellanled.": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=2A · ABlad A · "2. Beräkna. Visa mellanled.": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=2A · BBlad B · "2. Beräkna. Visa mellanled.": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=2A · Föreläsning · "2. Beräkna. Visa mellanled.": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=2B · ABlad A · "2. Beräkna. Visa mellanled.": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=2B · BBlad B · "2. Beräkna. Visa mellanled.": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=2B · Föreläsning · "2. Beräkna. Visa mellanled.": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=3A · ABlad A · "1. Beräkna. Visa mellanled.": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=3A · ABlad A · "2. Beräkna. Visa mellanled.": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=3A · BBlad B · "1. Beräkna. Visa mellanled.": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=3A · BBlad B · "2. Beräkna. Visa mellanled.": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=3A · Föreläsning · "1. Beräkna. Visa mellanled.": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=3A · Föreläsning · "2. Beräkna. Visa mellanled.": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=3B · ABlad A · "1. Beräkna. Visa mellanled.": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=3B · ABlad A · "2. Beräkna. Visa mellanled.": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=3B · BBlad B · "1. Beräkna. Visa mellanled.": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=3B · BBlad B · "2. Beräkna. Visa mellanled.": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=3B · Föreläsning · "1. Beräkna. Visa mellanled.": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✗ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=3B · Föreläsning · "2. Beräkna. Visa mellanled.": rubriken säger "visa mellanled", men gruppen saknar mellanled i datan
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2A · ABlad A · "1. Beräkna." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2A · ABlad A · "2. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2A · ABlad A · "3. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2A · ABlad A · "5. Förenkla uttrycket och beräkna sedan värdet." [data:kravt] 2 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2A · BBlad B · "1. Beräkna." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2A · BBlad B · "2. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2A · BBlad B · "3. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2A · BBlad B · "5. Förenkla uttrycket och beräkna sedan värdet." [data:kravt] 2 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2A · Föreläsning · "1. Beräkna." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2A · Föreläsning · "2. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2A · Föreläsning · "3. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2A · Föreläsning · "5. Förenkla uttrycket och beräkna sedan värdet." [data:kravt] 2 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2B · ABlad A · "1. Beräkna." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2B · ABlad A · "2. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2B · ABlad A · "3. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2B · ABlad A · "5. Förenkla uttrycket och beräkna sedan värdet." [data:kravt] 2 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2B · BBlad B · "1. Beräkna." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2B · BBlad B · "2. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2B · BBlad B · "3. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2B · BBlad B · "5. Förenkla uttrycket och beräkna sedan värdet." [data:kravt] 2 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2B · Föreläsning · "1. Beräkna." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2B · Föreläsning · "2. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2B · Föreläsning · "3. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2B · Föreläsning · "5. Förenkla uttrycket och beräkna sedan värdet." [data:kravt] 2 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3A · ABlad A · "1. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3A · ABlad A · "2. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3A · ABlad A · "3. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3A · ABlad A · "5. Förenkla uttrycket och beräkna sedan värdet." [data:kravt] 2 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3A · BBlad B · "1. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3A · BBlad B · "2. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3A · BBlad B · "3. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3A · BBlad B · "5. Förenkla uttrycket och beräkna sedan värdet." [data:kravt] 2 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3A · Föreläsning · "1. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3A · Föreläsning · "2. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3A · Föreläsning · "3. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3A · Föreläsning · "5. Förenkla uttrycket och beräkna sedan värdet." [data:kravt] 2 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3B · ABlad A · "1. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3B · ABlad A · "2. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3B · ABlad A · "3. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3B · ABlad A · "5. Förenkla uttrycket och beräkna sedan värdet." [data:kravt] 2 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3B · BBlad B · "1. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3B · BBlad B · "2. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3B · BBlad B · "3. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3B · BBlad B · "5. Förenkla uttrycket och beräkna sedan värdet." [data:kravt] 2 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3B · Föreläsning · "1. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3B · Föreläsning · "2. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3B · Föreläsning · "3. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3B · Föreläsning · "5. Förenkla uttrycket och beräkna sedan värdet." [data:kravt] 2 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5A · ABlad A · "2. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5A · ABlad A · "3. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5A · ABlad A · "5. Förenkla uttrycket och beräkna sedan värdet." [data:kravt] 2 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5A · BBlad B · "1. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5A · BBlad B · "2. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5A · BBlad B · "3. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5A · BBlad B · "5. Förenkla uttrycket och beräkna sedan värdet." [data:kravt] 2 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5A · Föreläsning · "1. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5A · Föreläsning · "2. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5A · Föreläsning · "3. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5A · Föreläsning · "5. Förenkla uttrycket och beräkna sedan värdet." [data:kravt] 2 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5B · ABlad A · "2. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5B · ABlad A · "3. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5B · ABlad A · "5. Förenkla uttrycket och beräkna sedan värdet." [data:kravt] 2 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5B · BBlad B · "1. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5B · BBlad B · "2. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5B · BBlad B · "3. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5B · BBlad B · "5. Förenkla uttrycket och beräkna sedan värdet." [data:kravt] 2 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5B · Föreläsning · "1. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5B · Föreläsning · "2. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5B · Föreläsning · "3. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5B · Föreläsning · "5. Förenkla uttrycket och beräkna sedan värdet." [data:kravt] 2 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=6A · ABlad A · "5. Ella har (x + 30) kr. Hon köper en bok för (x − 10) kr." [data:kravt] 1 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=6A · BBlad B · "5. Mira har (3x + 20) kr. Hon köper en tröja för (2x + 5) kr" [data:kravt] 2 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=6A · Föreläsning · "5. Mira har (3x + 20) kr. Hon köper en tröja för (2x + 5) kr" [data:kravt] 2 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=6B · ABlad A · "5. Ella har (x + 30) kr. Hon köper en bok för (x − 10) kr." [data:kravt] 1 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=6B · BBlad B · "5. Mira har (3x + 20) kr. Hon köper en tröja för (2x + 5) kr" [data:kravt] 2 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=6B · Föreläsning · "5. Mira har (3x + 20) kr. Hon köper en tröja för (2x + 5) kr" [data:kravt] 2 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test7 · Test 7 · "2. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test7 · Test 7 · "3. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test7 · Test 7 · "5. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test7 · Test 7 · "7. Förenkla uttrycket och beräkna sedan värdet." [data:kravt] 2 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test7 · Föreläsning · "2. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test7 · Föreläsning · "3. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test7 · Föreläsning · "5. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test7 · Föreläsning · "7. Förenkla uttrycket och beräkna sedan värdet." [data:kravt] 2 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test8 · Test 8 · "2. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test8 · Test 8 · "3. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test8 · Test 8 · "5. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test8 · Test 8 · "7. Förenkla uttrycket och beräkna sedan värdet." [data:kravt] 2 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test8 · Föreläsning · "2. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test8 · Föreläsning · "3. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test8 · Föreläsning · "5. Förenkla." [data:kravt] 3 rader, alla med plats
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test8 · Föreläsning · "7. Förenkla uttrycket och beräkna sedan värdet." [data:kravt] 2 rader, alla med plats
+
+LEGACY-VOKABULÄR (2 poster — mål: noll)
+  · "talsorterna var för sig" — drift kvar: metoden ÄR ett mellanled: 232 + 378 räknas 200+300, 30+70, 2+8 och summeras. Utan en ruta för ledet finns ingen plats för metoden.
+  · "dubbla och halvera" — drift kvar: metoden byter om faktorerna i ett synligt steg (16 · 5 → 8 · 10). Steget är svaret på "hur", och det ska gå att skriva.
+
+578 grupper med mellanledskrav i DATAN · 66 med kravet bara i rubriken (drift)
+✗ MELLANLED-GRIND RÖD (66)

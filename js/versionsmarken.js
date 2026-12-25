@@ -155,7 +155,7 @@
     "js/motor/blad/blad-k2-d5.js": "346fd218",
     "js/motor/blad/blad-k2-d6-moment.js": "79d76bb3",
     "js/motor/blad/blad-k2-d6.js": "a8358271",
-    "js/motor/blad/blad-k2-d7-moment.js": "7b5e2517",
+    "js/motor/blad/blad-k2-d7-moment.js": "c63b3b91",
     "js/motor/blad/blad-k3-d1-metod.js": "b170c83c",
     "js/motor/blad/blad-k3-d1-prio.js": "8a00e2f2",
     "js/motor/blad/blad-k3-d1-rakna.js": "a80fa6c9",
