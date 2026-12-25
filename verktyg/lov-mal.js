@@ -17,7 +17,9 @@
       generator eller bank har ingen drill.
    c. INTE MIGRERAT: lövets nuvarande Öva-sida — en delkapitelsida i årets kapitel som inte är en momentsida, och som
       listar lövet (DelkapitelSkal: utbudslista: '<id>', eller bokens blad: { fil, blad: [{ noder }] }).
-   Ett löv utan mål enligt a–c ger null; koppling-grind (LÄNKEN EFTER PROVET) fäller varje lov i provfilerna utan mål
+   d. ETT MOMENT I EN ANNAN ÅRSKURS (Joachim 2026-12-25): ger a–c inget, och lövet tränas i ett moment i en annan
+      årskurs → det momentet (samma val som a), med elevens ?ar= (resultatsidan lägger till det); målet bär ar: <årskursen>.
+   Ett löv utan mål enligt a–d ger null; koppling-grind (LÄNKEN EFTER PROVET) fäller varje lov i provfilerna utan mål
    och en js/data/lov-mal.js som inte är aktuell.
 
    Kör:  node verktyg/lov-mal.js            (visar målen för provens löv; exit 1 om något lov saknar mål eller filen är gammal)
@@ -39,6 +41,16 @@ const UTFIL = 'js/data/lov-mal.js';
 const momentsidor = () => Sidor.momentsidor();
 const uppgiftssidor = () => require('./uppgiftssidor').sidfiler();
 const AR = [7, 8];   // årskurserna med prov på resultatsidan (js/data/repprov/ak7-*, ak8-*)
+/* VÄNTAR PÅ MIGRERING (Joachim 2026-12-25, svar efter d9ff360): löv utan mål enligt a–d står i resultatet som text utan
+   länk tills deras sidor byggs. Listan är namngiven, med skäl; ett löv här som får ett mål, eller ett löv utan mål som
+   inte står här, fäller koppling-grind (LÄNKEN EFTER PROVET). */
+const VANTAR = [
+  { ar: 8, lov: 'alg-prob-procent:problem', skal: 'väntar på migrering (problemlösning med procent i åk 8)' },
+  { ar: 8, lov: 'alg-ekv-parentes:resonera', skal: 'väntar på migrering (parentes i ekvation: ingen drill, ingen sida)' },
+  { ar: 8, lov: 'proc-ranta:rakna', skal: 'väntar på migrering (ränta, åk 8 procent)' },
+  { ar: 8, lov: 'proc-forandringsfaktor:rakna', skal: 'väntar på migrering (förändringsfaktor, åk 8 procent)' },
+  { ar: 8, lov: 'proc-ekvationer:rakna', skal: 'väntar på migrering (procent med ekvationer, åk 8 procent)' }
+];
 
 /* ── Taxonomierna (js/data/k<N>-taxonomi.js) ── */
 function taxonomier(){
@@ -81,7 +93,7 @@ function lovI(o, ut, sett){
   if(!o || typeof o !== 'object' || sett.has(o)) return; sett.add(o);
   for(const k of Object.keys(o)){
     const v = o[k];
-    if(typeof v === 'string' && /^(logg|nod|lov)$/.test(k) && /^[a-z0-9-]+(:[a-z0-9-]+)?$/.test(v)) ut[v] = (ut[v] || 0) + 1;
+    if(typeof v === 'string' && /^(logg|nod|lov)$/.test(k) && /^[a-z0-9åäö-]+(:[a-z0-9åäö-]+)?$/.test(v)) ut[v] = (ut[v] || 0) + 1;
     else if(v && typeof v === 'object') lovI(v, ut, sett);
   }
 }
@@ -205,30 +217,42 @@ function bygg(){
     ar[a] = { moment, ova };
   });
 
+  // Momentet i årskursen `a` som tränar lövet (fall a och d)
+  function momentI(lov, a){
+    const x = NOD[lov], A = ar[a];
+    if(!A) return null;
+    const kand = A.moment.filter(m => m.lov[lov]);
+    if(!kand.length) return null;
+    const tot = m => Object.values(m.lov).reduce((s, v) => s + v, 0);
+    kand.sort((p, q) => ((q.tax === (x && x.tax)) - (p.tax === (x && x.tax)))
+      || (q.lov[lov] / tot(q) - p.lov[lov] / tot(p)) || (q.lov[lov] - p.lov[lov]) || (p.ordning - q.ordning));
+    return { typ: 'moment', sida: kand[0].sida, moment: kand[0].id };
+  }
   function mal(lov, a){
     const x = NOD[lov], A = ar[a];
     if(!A) return null;
     // a. momentet
-    const kand = A.moment.filter(m => m.lov[lov]);
-    if(kand.length){
-      const tot = m => Object.values(m.lov).reduce((s, v) => s + v, 0);
-      kand.sort((p, q) => ((q.tax === (x && x.tax)) - (p.tax === (x && x.tax)))
-        || (q.lov[lov] / tot(q) - p.lov[lov] / tot(p)) || (q.lov[lov] - p.lov[lov]) || (p.ordning - q.ordning));
-      return { typ: 'moment', sida: kand[0].sida, moment: kand[0].id };
-    }
-    if(!x) return null;
-    // b. utanför året: lövets drill
-    if(!iUtbud(x.n, a)){
+    const m0 = momentI(lov, a);
+    if(m0) return m0;
+    // b. utanför året: lövets drill (finns ingen drill prövas c och d)
+    if(x && !iUtbud(x.n, a)){
       const n = x.n, ram = RAM[x.tax];
-      if(!ram || !(n.generator || n.bank) || (n.visning && n.visning.kommer)) return null;
-      if(n.bank && !n.generator) return { typ: 'drill', sida: ram, bank: n.bank };
-      const p = n.id.split(':');
-      const ko = p.length === 2 ? p[0] : n.parent, formaga = p.length === 2 ? p[1] : ((n.visning && n.visning.formagaKey) || 'rakna');
-      return { typ: 'drill', sida: ram, ko, formaga };
+      if(ram && (n.generator || n.bank) && !(n.visning && n.visning.kommer)){
+        if(n.bank && !n.generator) return { typ: 'drill', sida: ram, bank: n.bank };
+        const p = n.id.split(':');
+        const ko = p.length === 2 ? p[0] : n.parent, formaga = p.length === 2 ? p[1] : ((n.visning && n.visning.formagaKey) || 'rakna');
+        return { typ: 'drill', sida: ram, ko, formaga };
+      }
     }
     // c. inte migrerat: Öva-sidan
     const o = A.ova.filter(s => s.lov.has(lov)).sort((p, q) => p.ordning - q.ordning)[0];
-    return o ? { typ: 'ova', sida: o.sida } : null;
+    if(o) return { typ: 'ova', sida: o.sida };
+    // d. ett moment i en annan årskurs (Joachim 2026-12-25): det momentet, med elevens ?ar= (resultatsidan lägger till det)
+    for(const b of AR.filter(y => y !== a)){
+      const m = momentI(lov, b);
+      if(m) return Object.assign(m, { ar: b });
+    }
+    return null;
   }
   return { mal, NOD, ar };
 }
@@ -266,12 +290,15 @@ function text(d){
 }
 
 function kontroll(){
-  const B = bygg(), d = data(B), brott = [];
-  provLov().forEach(p => { if(!B.mal(p.lov, p.ar)) brott.push(p); });
+  const B = bygg(), d = data(B), brott = [], vantar = [], inaktuella = [];
+  const iVantar = p => VANTAR.find(v => v.ar === p.ar && v.lov === p.lov);
+  provLov().forEach(p => { if(!B.mal(p.lov, p.ar)){ const v = iVantar(p); if(v) vantar.push(Object.assign({}, p, { skal: v.skal })); else brott.push(p); } });
+  // En rad i VANTAR vars löv har fått ett mål (eller inte längre står i något prov) är gammal och fäller.
+  VANTAR.forEach(v => { if(B.mal(v.lov, v.ar) || !provLov().some(p => p.ar === v.ar && p.lov === v.lov)) inaktuella.push(v); });
   const aktuell = finns(UTFIL) && las(UTFIL) === text(d);
-  return { B, d, brott, aktuell, text: text(d) };
+  return { B, d, brott, vantar, inaktuella, aktuell, text: text(d) };
 }
-module.exports = { bygg, kontroll, provLov, UTFIL };
+module.exports = { bygg, kontroll, provLov, UTFIL, VANTAR };
 
 if(require.main === module){
   const k = kontroll();
@@ -283,6 +310,8 @@ if(require.main === module){
   });
   Object.keys(per).sort().forEach(n => { console.log(n + ' (' + per[n].length + ')'); per[n].forEach(r => console.log('   ' + r)); });
   console.log(k.aktuell ? '✓ ' + UTFIL + ' är aktuell' : '✗ ' + UTFIL + ' är inte aktuell — kör node verktyg/lov-mal.js --skriv');
-  console.log(k.brott.length ? '✗ ' + k.brott.length + ' lov i provfilerna utan mål' : '✓ alla lov i provfilerna har ett mål');
-  process.exit(k.brott.length || !k.aktuell ? 1 : 0);
+  k.vantar.forEach(v => console.log('· åk ' + v.ar + ' ' + v.lov + ': ' + v.skal + ' (text utan länk)'));
+  k.inaktuella.forEach(v => console.log('✗ VÄNTAR-raden åk ' + v.ar + ' ' + v.lov + ' är gammal: lövet har ett mål eller står inte i något prov'));
+  console.log(k.brott.length ? '✗ ' + k.brott.length + ' lov i provfilerna utan mål' : '✓ alla lov i provfilerna har ett mål (utom de namngivna, som väntar på migrering)');
+  process.exit(k.brott.length || k.inaktuella.length || !k.aktuell ? 1 : 0);
 }

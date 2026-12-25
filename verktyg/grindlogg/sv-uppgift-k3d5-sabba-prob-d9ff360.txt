@@ -1,0 +1,47 @@
+UPPGIFT-GRIND — K-A bokstav · K-A egen rad · K-B beräkna-kedjan · K-C två rutor · problemlösningens format  [SABBA: prob]
+
+   SABBA: tömde frågan i en problemuppgift
+✗ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=instruktion&blad=A (1):
+     PROBLEM i uppgift 1: ingen fråga med text
+   SABBA: tömde frågan i en problemuppgift
+✗ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=instruktion&blad=B (1):
+     PROBLEM i uppgift 1: ingen fråga med text
+   SABBA: tömde frågan i en problemuppgift
+✗ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=foljd&blad=A (1):
+     PROBLEM i uppgift 1: ingen fråga med text
+   SABBA: tömde frågan i en problemuppgift
+✗ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=foljd&blad=B (1):
+     PROBLEM i uppgift 1: ingen fråga med text
+   SABBA: tömde frågan i en problemuppgift
+✗ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=delar&blad=A (1):
+     PROBLEM i uppgift 1: ingen fråga med text
+   SABBA: tömde frågan i en problemuppgift
+✗ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=delar&blad=B (1):
+     PROBLEM i uppgift 1: ingen fråga med text
+   SABBA: tömde frågan i en problemuppgift
+✗ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=omkrets&blad=A (1):
+     PROBLEM i uppgift 1: ingen fråga med text
+   SABBA: tömde frågan i en problemuppgift
+✗ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=omkrets&blad=B (1):
+     PROBLEM i uppgift 1: ingen fråga med text
+   SABBA: tömde frågan i en problemuppgift
+✗ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=vinklar&blad=A (1):
+     PROBLEM i uppgift 1: ingen fråga med text
+   SABBA: tömde frågan i en problemuppgift
+✗ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=vinklar&blad=B (1):
+     PROBLEM i uppgift 1: ingen fråga med text
+   SABBA: tömde frågan i en problemuppgift
+✗ ak7/k3/d5-problemlosning-nyformat/uppgift.html?test=test1 (1):
+     PROBLEM i uppgift 1: ingen fråga med text
+   SABBA: tömde frågan i en problemuppgift
+✗ ak7/k3/d5-problemlosning-nyformat/uppgift.html?test=test2 (1):
+     PROBLEM i uppgift 1: ingen fråga med text
+   SABBA: tömde frågan i en problemuppgift
+✗ ak7/k3/d5-problemlosning-nyformat/uppgift.html?blandade=1 (1):
+     PROBLEM i uppgift 1: ingen fråga med text
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 2 anmälda mätvärden blev verkliga värden
+
+✗ UPPGIFT-GRIND RÖD (13) · 14 sidor, 148 uppgifter

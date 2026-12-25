@@ -1,0 +1,39 @@
+MINUS-GRIND — minus skrivs med minustecken (−), inte bindestreck
+
+✓ ak7/k3/d2-monster-nyformat (61 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=fortsatta&blad=1A (480 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=fortsatta&blad=1B (480 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=fortsatta&blad=2A (548 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=fortsatta&blad=2B (548 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=fortsatta&blad=3A (420 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=fortsatta&blad=3B (420 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=1A (608 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=1B (608 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=2A (508 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=2B (508 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=3A (392 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=3B (392 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=valja&blad=1A (444 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=valja&blad=1B (444 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=valja&blad=2A (444 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=valja&blad=2B (444 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=valja&blad=3A (296 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=valja&blad=3B (296 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=1A (740 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=1B (740 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=2A (396 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=2B (396 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=3A (300 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=3B (300 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=1A (640 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=1B (640 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=2A (364 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=2B (364 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=3A (256 texter)
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=3B (256 texter)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 2 anmälda mätvärden blev verkliga värden
+
+✓ MINUS-GRIND GRÖN · 31 sidor, 13733 texter lästa

@@ -313,7 +313,9 @@ function brakUt(s){
   /* ETT HELT TAL PÅ VAR SIDA (K-H, 2026-12-10): talet får ha tusentalsgrupper och decimaler, som i den delade punkten
      (AK8_UI.mattextUt, DEL). Förr var termen bara siffror utan mellanrum och komma, och talet klipptes: "1,8 / 0,06"
      blev "1," följt av bråket 8/0 och ",06", och "36 000 / 90" blev "36 " följt av 000/90 (k1 d7:s flerval). */
-  return String(s).replace(/(^|[^\w])(\d+(?:[  ]\d{3})*(?:,\d+)?[a-zA-Z]?|[a-zA-Z]?)\s*\/\s*(\d+(?:[  ]\d{3})*(?:,\d+)?[a-zA-Z]?|[a-zA-Z]?)(?![\w])/g, function(m, f, t, n){
+  /* RUTAN SOM TÄLJARE (TILLÄGG, Joachim 2026-12-25, svar efter d9ff360): "☐/9" i en uppgiftstext (k2 d4 Mot 1/2 och 1
+     Blad 3) är ett bråk och står staplat, med rutan i täljaren. */
+  return String(s).replace(/(^|[^\w])(\d+(?:[  ]\d{3})*(?:,\d+)?[a-zA-Z]?|\u2610|[a-zA-Z]?)\s*\/\s*(\d+(?:[  ]\d{3})*(?:,\d+)?[a-zA-Z]?|[a-zA-Z]?)(?![\w])/g, function(m, f, t, n){
     if(!t || !n) return m;                       // inte ett bråk: lämna som det är
     return f + '<span class="ovn-brak"><span class="ovn-brak-taljare">' + t
       + '</span><span class="ovn-brak-strecket"></span><span class="ovn-brak-namnare">' + n

@@ -1,0 +1,20 @@
+✓ k3 d2 Fortsätta 2A telefon (360x800) · bredd 360 · ÷ 0 · följdhöjd 92/92/92/92/257/92
+✗ k3 d2 Fortsätta 2A Chromebook (1366x768) · bredd 1366 · ÷ 0 · följdhöjd 42/42/42/42/86/42 · bredd 1366 höjder 42,42,42,42,86,42
+✓ k3 d2 Fortsätta 1A telefon (360x800) · bredd 360 · ÷ 0 · följdhöjd 92/92/92/92/92/92
+✓ k3 d2 Fortsätta 3B telefon (360x800) · bredd 360 · ÷ 0 · följdhöjd 82/82/92/82/92/92
+✓ k3 d2 Differensen 2A telefon (360x800) · bredd 360 · ÷ 0 · följdhöjd 92/92
+✓ k3 d2 Räkna 3A telefon (360x800) · bredd 360 · ÷ 0 · följdhöjd 92/92
+✓ k3 d2 Räkna 3A Chromebook (1366x768) · bredd 1366 · ÷ 0 · följdhöjd 42/42
+✓ k3 d2 Räkna 3B Chromebook (1366x768) · bredd 1366 · ÷ 0 · följdhöjd 42/42
+✓ k1 d1 Storlek 1A telefon (360x800) · bredd 360 · ÷ 0 · följdhöjd 92/92/92/92/92/92
+✓ k1 d1 Storlek 1B telefon (360x800) · bredd 360 · ÷ 0 · följdhöjd 92/92/92/92/92/92
+✓ k2 d4 Mot 1/2 och 1 Blad 3A (1366x768) · bredd 1366 · ÷ 0
+✓ k1 d2 Prioritering 1A mellanled (1366x768) · bredd 1366 · ÷ 0
+✓ k1 d2 Addition 1A mellanled (1366x768) · bredd 1366 · ÷ 0
+✓ k3 d3 Negativa 3A mellanled (1366x768) · bredd 1366 · ÷ 0
+✓ k3 d3 Samma 3A loggar faktor (1366x768) · bredd 1366 · ÷ 0
+✓ k3 d3 Samma 2A loggar som förut (1366x768) · bredd 1366 · ÷ 0
+✗ k2-ramen snabbknappar Del 7 (1366x768) · bredd 1366 · ÷ 0 · []
+✓ loggning Samma 3A: 3 rutor ifyllda · ["k3.algebra.lard.v1: \"alg-samla-faktor:rakna\"","k3.algebra.mastery.v1: \"alg-samla-faktor:rakna\""]
+
+✗ RÖKTEST: 2 röda

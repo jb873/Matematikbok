@@ -22,7 +22,8 @@
  *
  * BRÅK-BENET: ett snedstreck mellan två termer är ett bråk som inte staplats. Samma princip,
  * samma grind — båda handlar om vilket TECKEN som står i elevsynlig matematik. "kr/kg" är en
- * enhet och rörs inte.
+ * enhet och rörs inte. Namn med snedstreck som Joachim godkänt står i BRAK_NAMN, med skäl. Snedstreck som eleven
+ * skriver i en ruta är bråkinmatning och godtas (Joachim 2026-12-25).
  *
  * KÖR:  node verktyg/minus-grind.js [--sida <delsträng>] [--lista]
  *       --sabba   byter ett minustecken mot bindestreck i sidan → grinden MÅSTE fälla
@@ -43,11 +44,17 @@ const SABBA = args.includes('--sabba');
 // --sabba brak: motprov för BRÅK-benet (platt bråk i elevsynlig matematik).
 const SABBA_BRAK = args.includes('brak');
 const fileUrl = p => 'file:///' + p.replace(/\\/g, '/').replace(/ /g, '%20');
+/* NAMNGIVNA UNDANTAG FÖR BRÅK-BENET (Joachim 2026-12-25, svar efter d9ff360): ett namn som står i texten med
+   snedstreck, med skäl. Bara bråket i namnet undantas; andra bråk i samma text fäller som förut. */
+const BRAK_NAMN = [
+  { text: 'Mot 1/2 och 1', skal: 'momentets namn i k2 d4 (momentsidan, testets namn), godkänt av Joachim' }
+];
 
 const PROBE = `(function(){
   var SABBA = ${SABBA};
   var SABBA_BRAK = ${SABBA_BRAK};
   var ut = { onerr: window.__onerr || null, texter: 0, brott: [], noter: [] };
+  var BRAK_NAMN = ${JSON.stringify(BRAK_NAMN)};
 
   // En ensam variabel räknas som matteterm; ett ord gör det inte. Därför kräver bokstavsledet att
   // det INTE följer eller föregås av fler bokstäver: "x-axeln" är ett ord, "4x - 9" är matematik.
@@ -122,8 +129,10 @@ const PROBE = `(function(){
       })[0];
       if(!platt) return;
       var g = inp.closest('.ovn-grupp'), rub = g && g.querySelector('.ovn-grupp-rubrik');
-      var ny = 'SVAR MED SNEDSTRECK: rutan v\\u00e4ntar sig "' + platt + '" (' + (rub ? rub.textContent.replace(/\\s+/g, ' ').trim().slice(0, 40) : 'utan grupp') + ') \\u2014 ett br\\u00e5ksvar ska ha staplad ruta';
-      if(!_sedda[ny]){ _sedda[ny] = 1; ut.brott.push(ny); }
+      /* BRÅKINMATNING GODTAS (Joachim 2026-12-25, svar efter d9ff360): snedstrecket som eleven skriver i en ruta är
+         bråkinmatning och godtas. Rutan räknas och noteras, men fäller inte. Bråk i visad text fäller som förut. */
+      var ny = 'br\\u00e5kinmatning med snedstreck godtas: "' + platt + '" (' + (rub ? rub.textContent.replace(/\\s+/g, ' ').trim().slice(0, 40) : 'utan grupp') + ')';
+      if(!_sedda[ny]){ _sedda[ny] = 1; ut.inmatning = (ut.inmatning || 0) + 1; }
     });
   });
 
@@ -153,6 +162,7 @@ const PROBE = `(function(){
         var t2 = (d2[0] || '').trim(), n2 = (d2[1] || '').trim();
         if(!t2 || !n2) return;
         if(!/\\d/.test(t2) && !/\\d/.test(n2) && t2.length > 1 && n2.length > 1) return;   // enhet
+        if(BRAK_NAMN.some(function(x){ return txt.indexOf(x.text) >= 0 && x.text.indexOf(bit.trim()) >= 0; })) return;   // namngivet undantag
         var p2 = n.parentElement;
         var a2 = p2.tagName.toLowerCase() + (p2.getAttribute('class') ? '.' + p2.getAttribute('class').split(/\\s+/).join('.') : '');
         var ny = 'BR\\u00c5K: "' + bit.trim() + '" i "' + txt.slice(0, 50) + '" (' + a2 + ') \\u2014 br\\u00e5k st\\u00e5r staplade';
@@ -202,6 +212,7 @@ Sidor.blad().concat(UPPG).forEach(sida => {
   if(!ny){ MP.rakna(sida, u.texter); MP.varde(sida, 'minus', { texter: u.texter, brott: u.brott.length }); }
   sidor++; texter += u.texter;
   (u.noter || []).forEach(n => console.log('   ' + n));
+  if(u.inmatning) console.log('   · ' + kort + ': ' + u.inmatning + ' rutor med bråkinmatning (snedstreck godtas)');
   if(u.brott.length){
     fel += u.brott.length;
     console.log('✗ ' + kort + ' (' + u.brott.length + '):\n     ' + u.brott.slice(0, 6).join('\n     ')

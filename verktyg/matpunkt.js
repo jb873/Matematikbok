@@ -97,6 +97,8 @@ const SKAL = [
   { verktyg: 'flerruts-grind.js', monster: /\/index\.html$/, kalla: 'js/motor/arbetsyta/momentsida.js', bevis: 'js/motor/arbetsyta/momentsida.js', skal: 'inga rutor på momentsidan' },
   { verktyg: 'namnare-grind.js', monster: /\/index\.html$/, kalla: 'js/motor/arbetsyta/momentsida.js', bevis: 'js/motor/arbetsyta/momentsida.js', skal: 'inga uppgifter på momentsidan' },
   { verktyg: 'navram-beteende.js', monster: /\/index\.html$/, kalla: 'js/motor/arbetsyta/momentsida.js', bevis: 'js/motor/arbetsyta/momentsida.js', skal: 'inga uppgifter på momentsidan (uppgifterna står på uppgiftssidan)' },
+  /* Yt-kontraktet (Joachim 2026-12-25, svar efter d9ff360): samma undantag, samma form. */
+  { verktyg: 'yt-kontrakt.js', monster: /\/index\.html$/, kalla: 'js/motor/arbetsyta/momentsida.js', bevis: 'js/motor/arbetsyta/momentsida.js', skal: 'inga rutor på momentsidan (uppgifterna står på uppgiftssidan)' },
   /* REPETITIONSPROVET (nattens order 1b, 2026-12-07): sidan står i Sidor.alla() därför att den laddar ak8-blad-ui.js,
    * men den är ett prov i bokskalet. Uppgifterna ritas av provets kärna (rp-*) först efter "Starta testet", och
    * det finns inga blad, rader eller .ovn-rutor för notationens och brytningens enhet. Grinden kände inte igen

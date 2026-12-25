@@ -320,18 +320,21 @@ if (!bara || bara === '--nivatak') {
 }
 
 if (!bara || bara === '--lank') {
-  // ── LÄNKEN EFTER PROVET (Joachim 2026-12-24): varje lov i provfilerna (js/data/repprov/) ska ge ett mål enligt a–c
+  // ── LÄNKEN EFTER PROVET (Joachim 2026-12-24, (d) 2026-12-25): varje lov i provfilerna (js/data/repprov/) ska ge ett mål enligt a–d
   // (verktyg/lov-mal.js: momentet i elevens årskurs, lövets drill utanför året, Öva-sidan i ett kapitel som inte är
   // migrerat), och js/data/lov-mal.js — det resultatsidan läser — ska vara aktuell. ──────────────────────────────────
   const LM = require(path.join(__dirname, 'lov-mal.js')), k = LM.kontroll();
   console.log('\n── LÄNKEN EFTER PROVET: varje lov i provfilerna har ett mål ──');
   const prov = LM.provLov();
-  if (!k.brott.length) console.log('  ✓ alla ' + prov.length + ' lov (per årskurs) i provfilerna har ett mål.');
+  if (!k.brott.length) console.log('  ✓ alla ' + prov.length + ' lov (per årskurs) i provfilerna har ett mål' + (k.vantar.length ? ', utom ' + k.vantar.length + ' namngivna som väntar på migrering.' : '.'));
   else {
-    console.log('  ✗ lov utan mål (inget moment i årskursen, ingen drill utanför året, ingen Öva-sida i ett omigrerat kapitel):');
+    console.log('  ✗ lov utan mål (inget moment i årskursen, ingen drill utanför året, ingen Öva-sida i ett omigrerat kapitel, inget moment i en annan årskurs) och inte i listan VÄNTAR:');
     k.brott.forEach(b => console.log('      åk ' + b.ar + ' ' + b.lov + '  (först i ' + b.fil + ')'));
     fel += k.brott.length;
   }
+  // VÄNTAR PÅ MIGRERING (Joachim 2026-12-25): namngivna, med skäl — text utan länk i resultatet, inte ett tyst undantag.
+  k.vantar.forEach(v => console.log('  · åk ' + v.ar + ' ' + v.lov + ': ' + v.skal + ' (text utan länk; först i ' + v.fil + ')'));
+  k.inaktuella.forEach(v => { console.log('  ✗ VÄNTAR-raden åk ' + v.ar + ' ' + v.lov + ' är gammal: lövet har ett mål eller står inte i något prov'); fel++; });
   if (k.aktuell) console.log('  ✓ ' + LM.UTFIL + ' är aktuell.');
   else { console.log('  ✗ ' + LM.UTFIL + ' är inte aktuell — kör node verktyg/lov-mal.js --skriv'); fel++; }
 }

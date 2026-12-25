@@ -1,0 +1,21 @@
+UPPGIFT-GRIND — K-A bokstav · K-A egen rad · K-B beräkna-kedjan · K-C två rutor · problemlösningens format
+
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=instruktion&blad=A (12 uppgifter)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=instruktion&blad=B (12 uppgifter)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=foljd&blad=A (12 uppgifter)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=foljd&blad=B (12 uppgifter)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=delar&blad=A (12 uppgifter)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=delar&blad=B (12 uppgifter)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=omkrets&blad=A (12 uppgifter)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=omkrets&blad=B (12 uppgifter)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=vinklar&blad=A (12 uppgifter)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=vinklar&blad=B (12 uppgifter)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?test=test1 (6 uppgifter)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?test=test2 (6 uppgifter)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?blandade=1 (16 uppgifter)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 2 anmälda mätvärden blev verkliga värden
+
+✓ UPPGIFT-GRIND GRÖN · 14 sidor, 148 uppgifter

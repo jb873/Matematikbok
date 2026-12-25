@@ -16,6 +16,9 @@ Före VARJE grind eller webbläsarkörning (grind, röktest, skärmbild, mätnin
    kommandoraden. Före en körning ska det inte finnas några alls; en annan sessions processer stoppas aldrig.
 3. Är något av det inte uppfyllt: starta inte, vänta.
 
+**Joachims program (Edge eller annat) stängs aldrig för att frigöra minne** (Joachim 2026-12-25). Räcker minnet inte:
+vänta och rapportera.
+
 Under körningen:
 
 - **En webbläsare och en sida i taget**, och den stängs efteråt. Grindarna gör så redan: `cdp-kor.js` startar en

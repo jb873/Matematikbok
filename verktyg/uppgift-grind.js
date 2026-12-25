@@ -30,6 +30,7 @@
  *       --sabba berakna   tar bort kedjans led                             → BERÄKNA måste fälla
  *       --sabba rutor     tar bort den andra rutan i en skriv-och-förenkla → TVÅRUTOR måste fälla
  *       --sabba egenrad   lägger en bokstav på en egen rad                 → EGEN RAD måste fälla
+ *       --sabba prob      tömmer frågan i en problemuppgift (k3 d5)        → PROBLEM måste fälla
  *
  * SIDORNA: delkapitlens sidor (Sidor.blad()) och UPPGIFTSSIDORNA i nytt format (uppgift.html på skalet, verktyg/uppgiftssidor.js):
  * varje moment, blad och variant (?moment=…&blad=…) och varje författat test (?test=…), lästa ur sidans
@@ -86,9 +87,30 @@ const PROBE = `(function(){
       sedda.push(g);
       matGrupp(g, sedda.length - 1);
     });
+    /* PROBLEMLÖSNINGENS FORMAT (Joachim 2026-12-25, svar efter d9ff360): ProbBlad och ProbBlad2 (k3 d5 i nytt format)
+       ritar uppgiften som .prob-uppg, inte .ovn-grupp. Varje synlig .prob-uppg är en uppgift: den har en fråga med
+       text och minst en svarsyta (.sida-rutorna eller ett inmatningsfält). */
+    Array.prototype.filter.call(document.querySelectorAll('.prob-uppg'), synlig).forEach(function(g){
+      if(sedda.indexOf(g) >= 0) return;
+      sedda.push(g);
+      matProb(g, sedda.length - 1);
+    });
     });
   });
   return ut;
+
+  function matProb(g, gi){
+    ut.grupper++;
+    var namnP = 'uppgift ' + (gi + 1);
+    if(SABBA === 'prob' && !ut.__probSabbad){
+      Array.prototype.forEach.call(g.querySelectorAll('.prob-fraga'), function(f){ f.textContent = ''; });
+      ut.__probSabbad = true; ut.noter.push('SABBA: t\u00f6mde fr\u00e5gan i en problemuppgift');
+    }
+    var fr = Array.prototype.filter.call(g.querySelectorAll('.prob-fraga'), function(f){ return (f.textContent || '').trim(); });
+    if(!fr.length) ut.brott.push('PROBLEM i ' + namnP + ': ingen fr\u00e5ga med text');
+    var sv = Array.prototype.filter.call(g.querySelectorAll('.sida, input, [contenteditable]'), synlig);
+    if(!sv.length) ut.brott.push('PROBLEM i ' + namnP + ': ingen svarsyta');
+  }
 
   function matGrupp(g, gi){
 
@@ -252,7 +274,7 @@ const PRE_LAS = US.preLas('window.__BARA_EGENRAD = true; ');
    --viewport WxH väljer en annan. */
 const VY = (i => i >= 0 ? args[i + 1] : '1366x768')(args.indexOf('--viewport'));
 let fel = 0, grupper = 0, sidor = 0;
-console.log('UPPGIFT-GRIND — K-A bokstav · K-A egen rad · K-B beräkna-kedjan · K-C två rutor'
+console.log('UPPGIFT-GRIND — K-A bokstav · K-A egen rad · K-B beräkna-kedjan · K-C två rutor · problemlösningens format'
   + (SABBA ? '  [SABBA: ' + SABBA + ']' : '') + '\n');
 
 const UPPG = uppgiftsSidor();

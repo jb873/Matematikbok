@@ -1,0 +1,31 @@
+MINUS-GRIND — minus skrivs med minustecken (−), inte bindestreck  [SABBA]
+
+   SABBA: skrev in ett platt bråk "3x/4" i en uppgiftstext
+   SABBA: hittade inget minustecken att byta
+✗ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=1A (1):
+     BRÅK: "3x/4" i "67 3x/4" (span.ovn-text) — bråk står staplade
+   SABBA: skrev in ett platt bråk "3x/4" i en uppgiftstext
+   SABBA: hittade inget minustecken att byta
+✗ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=1B (1):
+     BRÅK: "3x/4" i "67 3x/4" (span.ovn-text) — bråk står staplade
+   SABBA: skrev in ett platt bråk "3x/4" i en uppgiftstext
+   SABBA: hittade inget minustecken att byta
+✗ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=2A (1):
+     BRÅK: "3x/4" i "3x/4" (span.ovn-text) — bråk står staplade
+   SABBA: skrev in ett platt bråk "3x/4" i en uppgiftstext
+   SABBA: hittade inget minustecken att byta
+✗ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=2B (1):
+     BRÅK: "3x/4" i "3x/4" (span.ovn-text) — bråk står staplade
+   SABBA: skrev in ett platt bråk "3x/4" i en uppgiftstext
+   SABBA: hittade inget minustecken att byta
+✗ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=3A (1):
+     BRÅK: "3x/4" i "☐ = 4 3x/4" (span.ovn-text) — bråk står staplade
+   SABBA: skrev in ett platt bråk "3x/4" i en uppgiftstext
+   SABBA: hittade inget minustecken att byta
+✗ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=3B (1):
+     BRÅK: "3x/4" i "☐ = 4 3x/4" (span.ovn-text) — bråk står staplade
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+
+✗ MINUS-GRIND RÖD (6) · 6 sidor, 1632 texter lästa

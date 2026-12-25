@@ -1,0 +1,23 @@
+MELLANLED-GRIND — en uppgift som begär mellanled måste ha plats för det
+
+✗ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=1A · ABlad A · "1. Förläng med 2. Multiplicera täljare och nämnare med 2. Sk" [data:kravt]: GENVÄGEN ÖPPEN — 4 mellanled godtog slutsvaret
+     rad 1: mellanledet "10" (= slutsvaret) godkändes · rad 2: mellanledet "8" (= slutsvaret) godkändes · rad 3: mellanledet "10" (= slutsvaret) godkändes · rad 4: mellanledet "18" (= slutsvaret) godkändes
+✗ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=1A · ABlad A · "2. Förläng med 3. Multiplicera täljare och nämnare med 3. Sk" [data:kravt]: GENVÄGEN ÖPPEN — 4 mellanled godtog slutsvaret
+     rad 1: mellanledet "27" (= slutsvaret) godkändes · rad 2: mellanledet "12" (= slutsvaret) godkändes · rad 3: mellanledet "21" (= slutsvaret) godkändes · rad 4: mellanledet "30" (= slutsvaret) godkändes
+✗ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=1A · BBlad B · "1. Förläng med 2. Multiplicera täljare och nämnare med 2. Sk" [data:kravt]: GENVÄGEN ÖPPEN — 4 mellanled godtog slutsvaret
+     rad 1: mellanledet "10" (= slutsvaret) godkändes · rad 2: mellanledet "6" (= slutsvaret) godkändes · rad 3: mellanledet "14" (= slutsvaret) godkändes · rad 4: mellanledet "20" (= slutsvaret) godkändes
+✗ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=1A · BBlad B · "2. Förläng med 3. Multiplicera täljare och nämnare med 3. Sk" [data:kravt]: GENVÄGEN ÖPPEN — 4 mellanled godtog slutsvaret
+     rad 1: mellanledet "24" (= slutsvaret) godkändes · rad 2: mellanledet "18" (= slutsvaret) godkändes · rad 3: mellanledet "15" (= slutsvaret) godkändes · rad 4: mellanledet "21" (= slutsvaret) godkändes
+✗ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=1A · Föreläsning · "1. Förläng med 2. Multiplicera täljare och nämnare med 2. Sk" [data:kravt]: GENVÄGEN ÖPPEN — 4 mellanled godtog slutsvaret
+     rad 1: mellanledet "10" (= slutsvaret) godkändes · rad 2: mellanledet "6" (= slutsvaret) godkändes · rad 3: mellanledet "14" (= slutsvaret) godkändes · rad 4: mellanledet "20" (= slutsvaret) godkändes
+✗ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=1A · Föreläsning · "2. Förläng med 3. Multiplicera täljare och nämnare med 3. Sk" [data:kravt]: GENVÄGEN ÖPPEN — 4 mellanled godtog slutsvaret
+     rad 1: mellanledet "24" (= slutsvaret) godkändes · rad 2: mellanledet "18" (= slutsvaret) godkändes · rad 3: mellanledet "15" (= slutsvaret) godkändes · rad 4: mellanledet "21" (= slutsvaret) godkändes
+
+LEGACY-VOKABULÄR (2 poster — mål: noll)
+  ✓ "talsorterna var för sig" — alla sådana grupper bär nu flaggan; posten kan tas bort
+  ✓ "dubbla och halvera" — alla sådana grupper bär nu flaggan; posten kan tas bort
+
+  --sabba-genvag: 24 mellanled prövade med genvägen öppen
+
+6 grupper med mellanledskrav i DATAN · ingen drift
+✗ MELLANLED-GRIND RÖD (24)

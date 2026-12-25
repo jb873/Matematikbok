@@ -726,8 +726,8 @@ function ritaResultat(){
   }
   /* LÄNKEN EFTER PROVET (Joachim 2026-12-24): en länk per löv med fel, i provets ordning, utan dubbletter
      (Repprov.lovMedFel); målet ur Repprov.tranaAdress (momentet i elevens årskurs, lövets drill utanför året, eller
-     Öva-sidan i ett kapitel som inte är migrerat), med ?ar= och ?retur= hit (?visa=resultat öppnar resultatet). Ett
-     löv utan mål står som text. Knappen leder dit länken för det första lövet med fel leder; inaktiv bara utan fel. */
+     Öva-sidan i ett kapitel som inte är migrerat, eller momentet i en annan årskurs), med ?ar= (elevens) och ?retur=
+     hit (?visa=resultat öppnar resultatet). Ett löv utan mål (verktyg/lov-mal.js, VÄNTAR) står som text utan länk. Knappen leder dit länken för det första lövet med fel leder; inaktiv bara utan fel. */
   var res = Repprov.ratta(def, f.svar), felLov = Repprov.lovMedFel(def, res), ar = Repprov.elevensAr();
   var hit = new URL(location.href); hit.hash = ''; hit.searchParams.set('visa', 'resultat');
   var mal = felLov.map(function(l){ return { lov: l, namn: Repprov.momentNamn(def, l), adress: Repprov.tranaAdress(l, ar, hit.href, TEXT.tillbaka.etikett) }; });

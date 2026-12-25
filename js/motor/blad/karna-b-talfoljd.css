@@ -12,3 +12,8 @@
 .ovn-foljd-led.ovn-foljd-tabb{gap:0;flex-wrap:nowrap;}
 .ovn-foljd-tabb > *{flex:none;white-space:nowrap;}
 .ovn-foljd-mellan{display:inline-block;width:1.6em;height:1px;flex:none;}
+
+/* TELEFON (Joachim 2026-12-25, svar efter d9ff360; KONVENTIONER "Inget dokument blir bredare än vyporten"): på en
+   smal skärm radbryts talföljden mellan talen och rutorna, så att dokumentet inte blir bredare än 360 px (yt-kontraktet,
+   BREDD). Mellanrummet och talen är desamma; på Chromebook (1366 och 1536 px) står följden på en rad som förut. */
+@media(max-width:600px){ .ovn-foljd-led.ovn-foljd-tabb{flex-wrap:wrap;row-gap:8px;max-width:100%;} }

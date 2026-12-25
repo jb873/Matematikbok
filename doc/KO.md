@@ -684,11 +684,23 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   (`verktyg/grindlogg/sl2-yt-kontrakt-d7-39db955.txt`): 18 blad och 3 test gröna, ingen ÷. Momentsidan
   (`index.html`) ger noll mätpunkter (V14), som alla momentsidor i yt-kontraktet (13 i baslinjen); se nästa punkt.
   elevtext-grind: de tre namnen är nya mallar utan godkännande (de gamla tre borttagna).
-- [ ] **yt-kontraktet: momentsidorna ger noll mätpunkter (V14)** (uppmätt 2026-12-24): momentsidan i k1-formatet har inga
+- [x] ~~**yt-kontraktet: momentsidorna ger noll mätpunkter (V14)** (uppmätt 2026-12-24): momentsidan i k1-formatet har inga
   rutor (uppgifterna står på uppgiftssidan, som mäts), men yt-kontraktet saknar det undantag som keypad-, kontroll-,
   flerruts-, nämnare- och navram-grinden har (`SKAL` i `verktyg/matpunkt.js`, Joachim 2026-11-30 och 2026-12-07, beviset
   `js/motor/arbetsyta/momentsida.js`). Därför är d7:s sidor inte gröna utan undantag. Ska yt-kontraktet få samma
-  undantag för momentsidorna?
+  undantag för momentsidorna?~~
+  **Svar (Joachim 2026-12-25, svar efter d9ff360):** samma undantag som de andra grindarna. **Rättat:** raden för
+  `yt-kontrakt.js` i `SKAL` (`verktyg/matpunkt.js`), samma form och bevis (`js/motor/arbetsyta/momentsida.js`).
+
+## Svar efter d9ff360 (Joachim 2026-12-25)
+
+- [x] ~~**Minnesregeln: stäng aldrig Joachims program (Edge eller annat) för att frigöra minne.**~~ Räcker minnet inte:
+  vänta och rapportera. Inskrivet i KONVENTIONER (MINNESREGELN) och doc/LEVERANSGUIDE.md avsnitt 1.
+- [x] ~~**Snabbknapparna i k2-ramen ("Bråk ÷ heltal" m.fl.)**~~ heter som momenten, utan ÷: "Dividera bråk med heltal",
+  "Dividera heltal med bråk", "Dividera bråk med bråk" (`ak7-k2-ram.html`, `G.mellanled`).
+- [ ] **÷ kvar i k2-ramens drilltexter för Del 7** (iakttagelse, inget ändrat utan order): uppgiftens text och facit i
+  metodträningen och drillarna (`ak7-k2-ram.html`: "Räkna ut steg för steg: 3/4 ÷ 2", förklaringen "… ÷ … = … · …",
+  och invertera-drillen) skriver division med ÷ och bråken platta. Ska de följa d7-bladen (staplat bråk)?
 
 ## Svar efter 77b8077 (Joachim 2026-12-24)
 
@@ -752,8 +764,8 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   (c: ak8/k2/d3-parentes, b: alg-berakna i k3-ramen) och repetitionsprovet i taluppfattning (a: k1 d1); 26 fall gröna,
   momentet öppet, vägen tillbaka från moment, drill och Öva-sida visar resultatet, inga JS-fel. Skärmbilder i Hämtade
   filer (lank-resultat-brak2.png, lank-resultat-ak8-alg3.png).
-- [ ] **Löv utan mål för länken efter provet** (uppmätt 2026-12-24, koppling-grind LÄNKEN EFTER PROVET, 17 brott): de
-  står som text på resultatsidan, utan länk. Inget av a–c ger ett mål:
+- [x] ~~**Löv utan mål för länken efter provet** (uppmätt 2026-12-24, koppling-grind LÄNKEN EFTER PROVET, 17 brott): de
+  står som text på resultatsidan, utan länk. Inget av a–c ger ett mål:~~
   - åk 7, kapitlet migrerat men inget moment loggar lövet: `rakneträning:rakna` (ak7-tp-tal-1),
     `alg-samla-faktor:rakna` (ak7-tp-alg-3).
   - åk 8, lövet utanför året utan drill (ingen generator): `alg-talfoljd:resonera`, `alg-monster-uttryck:kommunikation`,
@@ -765,10 +777,22 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
     `proc-ekvationer:rakna` (ak8-tp-proc-9).
   Ska de få ett mål (t.ex. sjuans momentsida med `?ar=8` för ett löv utan drill, eller en ny plats i åttan), eller ska
   grindpunkten ha undantag?
-- [ ] **Elevtext "← Tillbaka" på resultatsidan** (2026-12-24, länken efter provet): drillens väg tillbaka till
+  **Svar och rättat (Joachim 2026-12-25):** (d) efter a–c: ett moment i en annan årskurs → det momentet med elevens
+  `?ar=` (b utan drill går vidare till c och d). `rakneträning:rakna`: k1 d1 loggade redan lövet; kartläggningen
+  godtog inte "ä" i lövets namn (rättat) → Räkna i positionssystemet (`?moment=posrak`). `alg-samla-faktor:rakna`:
+  Samma variabel Blad 3A och 3B (Gånger och delat) loggar nu på lövet (förut `alg-samla:rakna`) → `?moment=samma`;
+  ingen evidens flyttad. Åk 8 genom (d): `alg-talfoljd`, `alg-monster-uttryck`, `alg-monster-rakna` (sjuans Mönster),
+  `avr-overslag` (sjuans Avrundning), `alg-prob-instruktion`, `-delar`, `-foljd`, `-omkrets`, `-vinklar` (sjuans
+  Problemlösning); `alg-samla-faktor` i åk 8 genom (c), Öva-sidan ak8/k2/d1. Utan mål, namngivna i `VANTAR`
+  (`verktyg/lov-mal.js`, "väntar på migrering", text utan länk): `alg-prob-procent:problem`, `alg-ekv-parentes:resonera`
+  (inte i ordens lista: ingen drill och ingen sida), `proc-ranta`, `proc-forandringsfaktor`, `proc-ekvationer`.
+  **Godkänt (Joachim 2026-12-25):** båda avvikelserna från ordens lista — (d) ger de fem alg-prob-löven i åk 8 sjuans
+  Problemlösning som mål, och `alg-ekv-parentes:resonera` står i väntelistan med skälet.
+- [x] ~~**Elevtext "← Tillbaka" på resultatsidan** (2026-12-24, länken efter provet): drillens väg tillbaka till
   resultatet (`retur_txt`; utan den skriver ramen "← Till kunskapsläget" och Öva-sidans skal "← Alla delkapitel") står i `repprov-bok.js` (TEXT.tillbaka), med
   samma lydelse som metodträningens godkända "← Tillbaka" (`metodtrad.html`). elevtext-grind: 1 ny mall utan
-  godkännande. Godkänns den?
+  godkännande. Godkänns den?~~
+  **Svar (Joachim 2026-12-25):** Joachim godkänner elevtexterna själv.
 - [x] ~~**sidlist-grind (beställd 2026-12-24, efter d7, egen commit):** för in k1-formatets sidor (k4, åk 8 k3, k2 d1–d7) i
   `verktyg/sidor.js` och ta bort de handskrivna sökvägarna, så att grindarna mäter dem. Grön sidlist-grind.~~
   **Rättat:** `verktyg/sidor.js` letar upp k1-formatets sidor på disk, på funktionen: `momentsidor()` (index.html som
@@ -780,8 +804,8 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   (nians fyra sidor känns igen på funktionen), momentsida-grind, niva-las-upp och de andra grindarna; alla läser
   sidorna ur `verktyg/sidor.js`. sidlist-grind grön (`verktyg/grindlogg/sl2-sidlist-grind-39db955.txt`). Nya fynd när
   sidorna mäts: se nästa punkt.
-- [ ] **Nya fynd när k1-formatets uppgiftssidor mäts** (sidlist-commiten, 2026-12-24, `verktyg/grindlogg/sl2-*-39db955.txt`;
-  inget rättat, ingen order):
+- [x] ~~**Nya fynd när k1-formatets uppgiftssidor mäts** (sidlist-commiten, 2026-12-24, `verktyg/grindlogg/sl2-*-39db955.txt`;
+  inget rättat, ingen order):~~
   - minus-grind 74 (förut 6, d10:s kända): 60 "SVAR MED SNEDSTRECK" i mellanledsrutor ("24/8" o.d.: k1 d2 prio 1–4,
     d5 div 2 och test, d7 stora 1, storasma 2 och test, d8 överslag 1, 3 och test, k3 d1-nyformat prio 1, 2 och test
     2/4/6) och 10 "BRÅK" med snedstreck i d4 ("Mot 1/2 och 1" i momentets och testets namn, som Joachim godkänt i
@@ -815,6 +839,13 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
     uppgiftssida). 54 ruttyper på 668 sidor.
   - figur-grind 4 (förut grön med 0 mätta sidor): nu 158 sidor, 1372 figurer; brotten är samma två terminsprov i två
     bredder.
+  **Svar och rättat (Joachim 2026-12-25, svar efter d9ff360):** minus: snedstreck som eleven skriver i en ruta är
+  bråkinmatning och godtas (benet noterar, fäller inte); "☐/9" och "☐/11" står staplade (bladkärnans `brakUt`, rutan som
+  täljare); "Mot 1/2 och 1" namngivet undantag (`BRAK_NAMN`). mellanled: `mellanled: 'kravt'` i datan på k1 d2:s 14
+  grupper (talsorterna var för sig, dubbla och halvera, visa mellanled) och k3 d3-nyformats "Beräkna. Visa mellanled.".
+  uppgift-grind mäter problemlösningens format (`.prob-uppg`). yt-kontrakt: momentsidornas undantag; BREDD på 360 px
+  rättad (talföljdsraden radbryts på smal skärm, `karna-b-talfoljd.css`); ÷ i k3 d2-nyformat Räkna Blad 3 staplat
+  ("84/3", "132/4"). Grindarna efter rättningen: se commiten.
 - [ ] **Grindarna tar för lång tid (Joachim 2026-12-25, "skriv in det"):** sidlist-commitens fullkörning tog en natt
   (uppgift-grind cirka 1 h, yt-kontrakt nära 3 h, smalruta cirka 2,5 h; dessutom cirka 4 h väntan på podd-sessionen),
   eftersom grindarna nu mäter alla 710 uppgiftsadresser i k1-formatet och minnesregeln kör en webbläsare och en sida i

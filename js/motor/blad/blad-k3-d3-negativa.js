@@ -13,7 +13,8 @@
 (function(){
 'use strict';
 var ADDSUB = 'neg-rakna:addsub', MULTDIV = 'neg-rakna:multdiv';
-function g(rubrik, rader, nod){ return { rubrik: rubrik, logg: nod || ADDSUB, rader: rader }; }
+/* Gruppen "Beräkna. Visa mellanled." bär kravet i datan (mellanled: 'kravt'; Joachim 2026-12-25, svar efter d9ff360). */
+function g(rubrik, rader, nod){ var x = { rubrik: rubrik, logg: nod || ADDSUB, rader: rader }; if(rubrik === R.mellanled) x.mellanled = 'kravt'; return x; }
 function ruta(uttryck, svar){ return { typ: 'lucka', text: uttryck + ' = __', svar: svar }; }
 function lucka(text, svar){ return { typ: 'lucka', text: text, svar: svar }; }
 function mellanled(uttryck, led, svar){

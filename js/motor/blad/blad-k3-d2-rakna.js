@@ -158,7 +158,7 @@ BLAD['3A'] = function(){ return { titel: TITEL, grupper: [
   g({ rubrik: 'Sara räknar ut tal nummer 50 i talföljden 5n + 22 så här: 5 · 50 = 250. Vad är fel?' }.rubrik,
     [ v('', abc('Hon glömde konstanten. Rätt är 272.', 'Hon satte in fel n. Rätt är 277.', 'Inget är fel. Talet är 250.', 'A')) ]),
   // [författad, GG 2163, GG 2173c]
-  g({ rubrik: 'Leo vill veta vilken figur som har 84 i mönstret 3n + 24. Han räknar: 84 ÷ 3 = 28 och 28 − 24 = 4. Figur 4. Vad är fel?' }.rubrik,
+  g({ rubrik: 'Leo vill veta vilken figur som har 84 i mönstret 3n + 24. Han räknar: 84/3 = 28 och 28 − 24 = 4. Figur 4. Vad är fel?' }.rubrik,
     [ v('', abc('Inget är fel. Det är figur 4.', 'Han ska ta bort 3 först. Figur 27.', 'Han ska ta bort 24 först. Figur 20.', 'C')) ]),
   // [författad, HH Tillsammans A, LL Aktivitet 1:1]
   g({ rubrik: 'Mönster P har uttrycket 2n + 33 och mönster Q har uttrycket 4n + 27.' }.rubrik,
@@ -186,7 +186,7 @@ BLAD['3B'] = function(){ return { titel: TITEL, grupper: [
     [ v('', abc('Inget är fel. Talet är 151.', 'Han glömde konstanten. Rätt är 120.', 'Han satte in 21 i stället för 20. Rätt är 145.', 'C')) ]),
   g({ rubrik: 'Elin räknar ut tal nummer 50 i talföljden 8n + 14 så här: 8 · 50 = 400. Vad är fel?' }.rubrik,
     [ v('', abc('Hon glömde konstanten. Rätt är 414.', 'Hon satte in fel n. Rätt är 422.', 'Inget är fel. Talet är 400.', 'A')) ]),
-  g({ rubrik: 'Viggo vill veta vilken figur som har 132 i mönstret 4n + 32. Han räknar: 132 ÷ 4 = 33 och 33 − 32 = 1. Figur 1. Vad är fel?' }.rubrik,
+  g({ rubrik: 'Viggo vill veta vilken figur som har 132 i mönstret 4n + 32. Han räknar: 132/4 = 33 och 33 − 32 = 1. Figur 1. Vad är fel?' }.rubrik,
     [ v('', abc('Han ska ta bort 32 först. Figur 25.', 'Inget är fel. Det är figur 1.', 'Han ska ta bort 4 först. Figur 32.', 'A')) ]),
   g({ rubrik: 'Mönster P har uttrycket 3n + 31 och mönster Q har uttrycket 5n + 25.' }.rubrik,
     [ v(T.flest, abc('Q', 'P', 'De har lika många.', 'A')),

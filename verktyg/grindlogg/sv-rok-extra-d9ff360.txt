@@ -1,0 +1,5 @@
+✓ k2-ramens testtitlar Del 7: ["brak-div-bh: Dividera bråk med heltal","brak-div-hb: Dividera heltal med bråk","brak-div-bb: Dividera bråk med bråk"]
+✓ k3 d2 Fortsätta 2A Chromebook: talföljdsrader utan bråk 42/42/42/42/42/42/42/42/42/42/42/42 px (en rad), med staplade bråk 86 px
+✓ k1 d1 Storlek 1A Chromebook: talföljdsrader utan bråk 42/42/42/42/42/42/42/42/42/42/42/42 px (en rad), med staplade bråk – px
+
+✓ RÖKTEST (komplettering): alla gröna, inga JS-fel

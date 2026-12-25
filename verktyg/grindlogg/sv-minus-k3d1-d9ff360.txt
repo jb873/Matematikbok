@@ -1,0 +1,36 @@
+MINUS-GRIND — minus skrivs med minustecken (−), inte bindestreck
+
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat (51 texter)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=tolka&blad=1A (234 texter)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=tolka&blad=1B (234 texter)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=tolka&blad=2A (256 texter)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=tolka&blad=2B (256 texter)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=tolka&blad=3A (468 texter)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=tolka&blad=3B (468 texter)
+   · ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=prio&blad=1A: 1 rutor med bråkinmatning (snedstreck godtas)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=prio&blad=1A (336 texter)
+   · ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=prio&blad=1B: 1 rutor med bråkinmatning (snedstreck godtas)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=prio&blad=1B (336 texter)
+   · ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=prio&blad=2A: 2 rutor med bråkinmatning (snedstreck godtas)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=prio&blad=2A (428 texter)
+   · ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=prio&blad=2B: 2 rutor med bråkinmatning (snedstreck godtas)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=prio&blad=2B (428 texter)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=rakna&blad=1A (476 texter)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=rakna&blad=1B (476 texter)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=rakna&blad=2A (456 texter)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=rakna&blad=2B (456 texter)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test1 (210 texter)
+   · ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test2: 1 rutor med bråkinmatning (snedstreck godtas)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test2 (256 texter)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test3 (204 texter)
+   · ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test4: 1 rutor med bråkinmatning (snedstreck godtas)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test4 (316 texter)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test5 (314 texter)
+   · ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test6: 1 rutor med bråkinmatning (snedstreck godtas)
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test6 (266 texter)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 2 anmälda mätvärden blev verkliga värden
+
+✓ MINUS-GRIND GRÖN · 21 sidor, 6925 texter lästa

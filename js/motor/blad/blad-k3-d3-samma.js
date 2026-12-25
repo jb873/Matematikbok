@@ -11,13 +11,17 @@
      nr 4        K-C "skriv ett uttryck och förenkla" (skrivforenkla, två rutor) med figuren och dess sidor
      nr 5a       K-B beräkningskedjan (berakna): ersätt variabeln, beräkna; ett led till är frivilligt ("+ led")
      nr 5b       förenkla och sedan K-B (parentes-raden med varde: förenkla = skriv av = ersätt = beräkna)
-   Inga hjälptexter. Mastery: alg-samla:rakna ("Förenkla uttryck", k3-taxonomin, utbudslista k3d3), k3-storen.
+   Inga hjälptexter. Mastery: alg-samla:rakna ("Förenkla uttryck", k3-taxonomin, utbudslista k3d3), k3-storen; Blad 3 (gånger och delat) på alg-samla-faktor:rakna.
    Ingen nätväg. */
 (function(){
 'use strict';
 var NOD = 'alg-samla:rakna';
 function F(){ return window.SvgAlgebraFigur; }
 function g(rubrik, rader){ return { rubrik: rubrik, logg: NOD, loggStore: 'k3', rader: rader }; }
+/* GÅNGER OCH DELAT (Blad 3A och 3B) tränar "Multiplicera och dela en term" och loggar på det lövet (Joachim 2026-12-25,
+   svar efter d9ff360: momentet som tränar lövet loggar på det). Blad 1 och 2 loggar på alg-samla:rakna som förut. */
+var NOD_FAKTOR = 'alg-samla-faktor:rakna';
+function gF(rubrik, rader){ var x = g(rubrik, rader); x.logg = NOD_FAKTOR; return x; }
 // Förenkla-rutan: likvärdiga svar godkänns, också koefficienten 1 utskriven ("1y" = "y"; Joachim 2026-11-24).
 function forenkla(uttryck, svar, vars){ return { typ: 'forenkla', fraga: uttryck, svar: svar, vars: vars, tillatEtta: true }; }
 function val(fraga, alt, ratt){ return { typ: 'valruta', fraga: fraga, alt: alt, ratt: [ratt] }; }
@@ -121,29 +125,29 @@ BLAD['2B'] = function(){ return { titel: 'Plus och minus', grupper: [
 /* ── BLAD 3A – gånger och delat (klartextens Blad 2A) ── */
 BLAD['3A'] = function(){ return { titel: 'Gånger och delat', grupper: [
   // [E 66a–b]
-  g(R2.forenkla, [ forenkla('2 · 3y', '6y', 'y'), forenkla('4 · 5x', '20x', 'x'), forenkla('3 · 2x', '6x', 'x') ]),
+  gF(R2.forenkla, [ forenkla('2 · 3y', '6y', 'y'), forenkla('4 · 5x', '20x', 'x'), forenkla('3 · 2x', '6x', 'x') ]),
   // [E 66c, exempel b]
-  g(R2.forenkla, [ forenkla('5y · 3', '15y', 'y'), forenkla('2x · 4', '8x', 'x'), forenkla('7x · 2', '14x', 'x') ]),
+  gF(R2.forenkla, [ forenkla('5y · 3', '15y', 'y'), forenkla('2x · 4', '8x', 'x'), forenkla('7x · 2', '14x', 'x') ]),
   // [E 66e–f, exempel c]
-  g(R2.forenkla, [ forenkla('8x/2', '4x', 'x'), forenkla('12y/3', '4y', 'y'), forenkla('10x/5', '2x', 'x') ]),
+  gF(R2.forenkla, [ forenkla('8x/2', '4x', 'x'), forenkla('12y/3', '4y', 'y'), forenkla('10x/5', '2x', 'x') ]),
   // [E 66, E 76]
-  g(R2.valj, [ val('4 · 2x:', ['6x', '8x', '42x'], '8x'), val('6y/2:', ['3y', '4y', '3'], '3y'), val('3x · 5:', ['8x', '35x', '15x'], '15x') ]),
+  gF(R2.valj, [ val('4 · 2x:', ['6x', '8x', '42x'], '8x'), val('6y/2:', ['3y', '4y', '3'], '3y'), val('3x · 5:', ['8x', '35x', '15x'], '15x') ]),
   // [E 79]
-  g(beraknaRubrik('x', 3), [ forenklaBerakna('', '4 · 2x', '8x', 3, 24, 'x'), forenklaBerakna('', '10x/2', '5x', 3, 15, 'x') ])
+  gF(beraknaRubrik('x', 3), [ forenklaBerakna('', '4 · 2x', '8x', 3, 24, 'x'), forenklaBerakna('', '10x/2', '5x', 3, 15, 'x') ])
 ] }; };
 
 /* ── BLAD 3B – gånger och delat (klartextens Blad 2B) ── */
 BLAD['3B'] = function(){ return { titel: 'Gånger och delat', grupper: [
   // [E 66a–b]
-  g(R2.forenkla, [ forenkla('6 · 4x', '24x', 'x'), forenkla('10 · 6y', '60y', 'y'), forenkla('8 · 3x', '24x', 'x') ]),
+  gF(R2.forenkla, [ forenkla('6 · 4x', '24x', 'x'), forenkla('10 · 6y', '60y', 'y'), forenkla('8 · 3x', '24x', 'x') ]),
   // [E 66c]
-  g(R2.forenkla, [ forenkla('9y · 4', '36y', 'y'), forenkla('2y · 6', '12y', 'y'), forenkla('5x · 5', '25x', 'x') ]),
+  gF(R2.forenkla, [ forenkla('9y · 4', '36y', 'y'), forenkla('2y · 6', '12y', 'y'), forenkla('5x · 5', '25x', 'x') ]),
   // [E 66e, g, h]
-  g(R2.forenkla, [ forenkla('24x/6', '4x', 'x'), forenkla('2y/2', 'y', 'y'), forenkla('8x/8', 'x', 'x') ]),
+  gF(R2.forenkla, [ forenkla('24x/6', '4x', 'x'), forenkla('2y/2', 'y', 'y'), forenkla('8x/8', 'x', 'x') ]),
   // [E 66, E 76]
-  g(R2.valj, [ val('18x/3:', ['6', '15x', '6x'], '6x'), val('3 · 4y:', ['7y', '12y', '34y'], '12y'), val('5x/5:', ['x', '5', '0'], 'x') ]),
+  gF(R2.valj, [ val('18x/3:', ['6', '15x', '6x'], '6x'), val('3 · 4y:', ['7y', '12y', '34y'], '12y'), val('5x/5:', ['x', '5', '0'], 'x') ]),
   // [E 79]
-  g(beraknaRubrik('y', 4), [ forenklaBerakna('', '3 · 5y', '15y', 4, 60, 'y'), forenklaBerakna('', '16y/8', '2y', 4, 8, 'y') ])
+  gF(beraknaRubrik('y', 4), [ forenklaBerakna('', '3 · 5y', '15y', 4, 60, 'y'), forenklaBerakna('', '16y/8', '2y', 4, 8, 'y') ])
 ] }; };
 
 /* MOMENTET: Blad 1–3 med varianterna A och B (Blad 1 = steg 1, Blad 2 = steg 2 plus och minus, Blad 3 = steg 2

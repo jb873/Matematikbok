@@ -1,0 +1,42 @@
+MINUS-GRIND — minus skrivs med minustecken (−), inte bindestreck
+
+✓ ak7/k2/d4-jamfora-brak (54 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-lika&blad=1A (396 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-lika&blad=1B (396 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-lika&blad=2A (124 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-lika&blad=2B (124 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-lika&blad=3A (172 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-lika&blad=3B (172 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=1A (480 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=1B (480 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=2A (100 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=2B (100 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=3A (236 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=3B (236 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-ordna&blad=1A (176 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-ordna&blad=1B (176 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-ordna&blad=2A (152 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-ordna&blad=2B (152 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-ordna&blad=3A (176 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-ordna&blad=3B (176 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-summa&blad=1A (148 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-summa&blad=1B (148 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-summa&blad=2A (88 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-summa&blad=2B (88 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-summa&blad=3A (116 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-summa&blad=3B (116 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-konstr&blad=1A (48 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-konstr&blad=1B (48 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-konstr&blad=3A (68 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-konstr&blad=3B (68 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?test=lika1 (84 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?test=riktmark1 (78 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?test=ordna1 (62 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?test=summa1 (42 texter)
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?test=konstr1 (30 texter)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 2 anmälda mätvärden blev verkliga värden
+
+✓ MINUS-GRIND GRÖN · 34 sidor, 5310 texter lästa

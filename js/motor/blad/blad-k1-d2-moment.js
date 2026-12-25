@@ -38,7 +38,7 @@ var ADDSUB = {
     { rubrik: 'Vilka tal?', rader: [
       { typ: 'term', fraga: 'Dela upp 18 i två termer', summa: 18, antal: 2, logg: 'add-begrepp:rakna' },
       { typ: 'tvatal', fraga: 'Summan av två tal är 18 och differensen är 10. Vilka är talen?', tal: [14, 4], logg: 'add-begrepp:begrepp' } ] },
-    { rubrik: 'Beräkna med talsorterna var för sig', logg: 'add-metoder:talsorterna', rader: [
+    { rubrik: 'Beräkna med talsorterna var för sig', mellanled: 'kravt', logg: 'add-metoder:talsorterna', rader: [
       { typ: 'mellan', vansterText: '245 + 378 =', mellan: '500 + 110 + 13|200 + 300 + 40 + 70 + 5 + 8', svar: 623 },
       { typ: 'mellan', vansterText: '568 + 79 =', mellan: '500 + 130 + 17|500 + 60 + 70 + 8 + 9', svar: 647 },
       { typ: 'mellan', vansterText: '14,5 + 3,9 =', mellan: '17 + 1,4|14 + 3 + 0,5 + 0,9', svar: 18.4 } ] },
@@ -66,7 +66,7 @@ var ADDSUB = {
     { rubrik: 'Vilka tal?', rader: [
       { typ: 'term', fraga: 'Dela upp 24 i två termer', summa: 24, antal: 2, logg: 'add-begrepp:rakna' },
       { typ: 'tvatal', fraga: 'Summan av två tal är 26 och differensen är 8. Vilka är talen?', tal: [17, 9], logg: 'add-begrepp:begrepp' } ] },
-    { rubrik: 'Beräkna med talsorterna var för sig', logg: 'add-metoder:talsorterna', rader: [
+    { rubrik: 'Beräkna med talsorterna var för sig', mellanled: 'kravt', logg: 'add-metoder:talsorterna', rader: [
       { typ: 'mellan', vansterText: '356 + 247 =', mellan: '500 + 90 + 13', svar: 603 },
       { typ: 'mellan', vansterText: '487 + 58 =', mellan: '400 + 130 + 15', svar: 545 },
       { typ: 'mellan', vansterText: '23,6 + 4,8 =', mellan: '27 + 1,4', svar: 28.4 } ] },
@@ -253,7 +253,7 @@ var MULT = {
     { rubrik: '', logg: 'mult-begrepp:begrepp', rader: [
       { typ: 'text', fraga: 'Beräkna produkten av 6 och 15.', svar: 90 },
       { typ: 'lucka', text: '7 · __ = 63', svar: 9 } ] },
-    { rubrik: 'Beräkna med talsorterna var för sig', logg: 'mult-metoder:talsorterna', rader: [
+    { rubrik: 'Beräkna med talsorterna var för sig', mellanled: 'kravt', logg: 'mult-metoder:talsorterna', rader: [
       { typ: 'mellan', vansterText: '67 · 5 =', mellan: '300 + 35|60 · 5 + 7 · 5', svar: 335 },
       { typ: 'mellan', vansterText: '346 · 4 =', mellan: '1200 + 160 + 24|300 · 4 + 40 · 4 + 6 · 4', svar: 1384 },
       { typ: 'mellan', vansterText: '872 · 3 =', mellan: '2400 + 210 + 6|800 · 3 + 70 · 3 + 2 · 3', svar: 2616 },
@@ -276,7 +276,7 @@ var MULT = {
     { rubrik: '', logg: 'mult-begrepp:begrepp', rader: [
       { typ: 'text', fraga: 'Beräkna produkten av 4 och 25.', svar: 100 },
       { typ: 'lucka', text: '8 · __ = 56', svar: 7 } ] },
-    { rubrik: 'Beräkna med talsorterna var för sig', logg: 'mult-metoder:talsorterna', rader: [
+    { rubrik: 'Beräkna med talsorterna var för sig', mellanled: 'kravt', logg: 'mult-metoder:talsorterna', rader: [
       { typ: 'mellan', vansterText: '78 · 4 =', mellan: '280 + 32', svar: 312 },
       { typ: 'mellan', vansterText: '257 · 3 =', mellan: '600 + 150 + 21', svar: 771 },
       { typ: 'mellan', vansterText: '693 · 5 =', mellan: '3000 + 450 + 15', svar: 3465 },
@@ -301,7 +301,7 @@ var MULT = {
       { typ: 'flerled', vansterText: '25 · 24', led: [{ visa: '25 · 4 · 6' }, { visa: '100 · 6' }, { svar: 600 }] },
       { typ: 'flerled', vansterText: '5 · 18', led: [{ visa: '5 · 2 · 9' }, { visa: '10 · 9' }, { svar: 90 }] },
       { typ: 'flerled', vansterText: '15 · 8', led: [{ visa: '15 · 2 · 4' }, { visa: '30 · 4' }, { svar: 120 }] } ] },
-    { rubrik: 'Beräkna med dubbla och halvera', logg: 'mult-metoder:dubbla', rader: [
+    { rubrik: 'Beräkna med dubbla och halvera', mellanled: 'kravt', logg: 'mult-metoder:dubbla', rader: [
       { typ: 'mellan', vansterText: '3 · 16 =', mellan: '6·8', svar: 48 },
       { typ: 'mellan', vansterText: '5 · 28 =', mellan: '10·14', svar: 140 },
       { typ: 'mellan', vansterText: '4 · 18 =', mellan: '8·9', svar: 72 },
@@ -326,7 +326,7 @@ var MULT = {
       { typ: 'flerled', vansterText: '50 · 14', led: [{ visa: '50 · 2 · 7' }, { visa: '100 · 7' }, { svar: 700 }] },
       { typ: 'flerled', vansterText: '5 · 16', led: [{ visa: '5 · 2 · 8' }, { visa: '10 · 8' }, { svar: 80 }] },
       { typ: 'flerled', vansterText: '35 · 4', led: [{ visa: '35 · 2 · 2' }, { visa: '70 · 2' }, { svar: 140 }] } ] },
-    { rubrik: 'Beräkna med dubbla och halvera', logg: 'mult-metoder:dubbla', rader: [
+    { rubrik: 'Beräkna med dubbla och halvera', mellanled: 'kravt', logg: 'mult-metoder:dubbla', rader: [
       { typ: 'mellan', vansterText: '3 · 14 =', mellan: '6 · 7', svar: 42 },
       { typ: 'mellan', vansterText: '5 · 36 =', mellan: '10 · 18', svar: 180 },
       { typ: 'mellan', vansterText: '4 · 22 =', mellan: '8 · 11', svar: 88 },
@@ -572,12 +572,12 @@ var DIV = {
 /* ═════════════ MOMENT 4 PRIORITERINGSREGELN ═════════════ */
 var PRIO = {
   '1A': [
-    { rubrik: 'Beräkna – visa mellanled', logg: 'prio-prioritering:rakna', rader: [
+    { rubrik: 'Beräkna – visa mellanled', mellanled: 'kravt', logg: 'prio-prioritering:rakna', rader: [
       { typ: 'mellan', vansterText: '2 + 5 · 6 =', mellan: '2+30', svar: 32 },
       { typ: 'mellan', vansterText: '(12 + 8) · 4 − 3 =', mellan: '80-3', svar: 77 },
       { typ: 'mellan', vansterText: '7 · 3 + 4 · 2 =', mellan: '21+8', svar: 29 },
       { typ: 'mellan', vansterText: '27 / 3 − 3 · 2 =', mellan: '9-6', svar: 3 } ] },
-    { rubrik: 'Beräkna – visa mellanled', logg: 'prio-prioritering:rakna', rader: [
+    { rubrik: 'Beräkna – visa mellanled', mellanled: 'kravt', logg: 'prio-prioritering:rakna', rader: [
       { typ: 'mellan', vansterText: '12 − 2 · 3 + 8 / 2 =', mellan: '12-6+4', svar: 10 },
       { typ: 'mellan', vansterText: '(32 − 8) / (4 + 6) =', mellan: '24/10', svar: 2.4 },
       { typ: 'mellan', vansterText: '32 − 8 / 4 + 6 =', mellan: '32-2+6', svar: 36 },
@@ -591,12 +591,12 @@ var PRIO = {
       { typ: 'lucka', text: '30 − __ · 4 = 10', svar: 5 } ] }
   ],
   '1B': [
-    { rubrik: 'Beräkna – visa mellanled', logg: 'prio-prioritering:rakna', rader: [
+    { rubrik: 'Beräkna – visa mellanled', mellanled: 'kravt', logg: 'prio-prioritering:rakna', rader: [
       { typ: 'mellan', vansterText: '3 + 4 · 7 =', mellan: '3 + 28', svar: 31 },
       { typ: 'mellan', vansterText: '(15 + 5) · 3 − 4 =', mellan: '60 − 4', svar: 56 },
       { typ: 'mellan', vansterText: '6 · 4 + 3 · 5 =', mellan: '24 + 15', svar: 39 },
       { typ: 'mellan', vansterText: '32 / 4 − 2 · 3 =', mellan: '8 − 6', svar: 2 } ] },
-    { rubrik: 'Beräkna – visa mellanled', logg: 'prio-prioritering:rakna', rader: [
+    { rubrik: 'Beräkna – visa mellanled', mellanled: 'kravt', logg: 'prio-prioritering:rakna', rader: [
       { typ: 'mellan', vansterText: '15 − 3 · 4 + 12 / 3 =', mellan: '15 − 12 + 4', svar: 7 },
       { typ: 'mellan', vansterText: '(28 − 4) / (3 + 5) =', mellan: '24 / 8', svar: 3 },
       { typ: 'mellan', vansterText: '30 − 9 / 3 + 4 =', mellan: '30 − 3 + 4', svar: 31 },
@@ -610,7 +610,7 @@ var PRIO = {
       { typ: 'lucka', text: '40 − __ · 6 = 16', svar: 4 } ] }
   ],
   '2A': [
-    { rubrik: 'Beräkna – visa mellanled', logg: 'prio-prioritering:rakna', rader: [
+    { rubrik: 'Beräkna – visa mellanled', mellanled: 'kravt', logg: 'prio-prioritering:rakna', rader: [
       { typ: 'mellan', vansterText: '20 + 8,3 · 100 =', mellan: '20+830', svar: 850 },
       { typ: 'mellan', vansterText: '100 − 270 / 9 =', mellan: '100-30', svar: 70 },
       { typ: 'mellan', vansterText: '5 · 8 + 10 · 2,1 =', mellan: '40+21', svar: 61 },
@@ -619,7 +619,7 @@ var PRIO = {
       { typ: 'mellan', vansterText: '6 · (10 + 4) =', mellan: '60 + 24', svar: 84 },
       { typ: 'flerled', vansterText: '102 · 7', led: [{ visa: '100 · 7 + 2 · 7' }, { visa: '700 + 14' }, { svar: 714 }] },
       { typ: 'mellan', vansterText: '93 · 4 + 7 · 4 =', mellan: '100 · 4', svar: 400 } ] },
-    { rubrik: 'Beräkna – visa mellanled', logg: 'prio-prioritering:rakna', rader: [
+    { rubrik: 'Beräkna – visa mellanled', mellanled: 'kravt', logg: 'prio-prioritering:rakna', rader: [
       { typ: 'mellan', vansterText: '(12 + 18) / (2 + 4) =', mellan: '30 / 6', svar: 5 },
       { typ: 'mellan', vansterText: '(7 · 4) / (10 − 3) =', mellan: '28 / 7', svar: 4 } ] },
     { rubrik: '', rader: [
@@ -627,7 +627,7 @@ var PRIO = {
       { typ: 'valruta', fraga: 'Vilket uttryck har värdet 20?', alt: ['A) 2 + 3 · 4', 'B) (2 + 3) · 4', 'C) 2 · 3 + 4', 'D) 2 + 3 + 4'], ratt: ['B) (2 + 3) · 4'], logg: 'prio-prioritering:rakna' } ] }
   ],
   '2B': [
-    { rubrik: 'Beräkna – visa mellanled', logg: 'prio-prioritering:rakna', rader: [
+    { rubrik: 'Beräkna – visa mellanled', mellanled: 'kravt', logg: 'prio-prioritering:rakna', rader: [
       { typ: 'mellan', vansterText: '30 + 6,4 · 100 =', mellan: '30 + 640', svar: 670 },
       { typ: 'mellan', vansterText: '200 − 360 / 9 =', mellan: '200 − 40', svar: 160 },
       { typ: 'mellan', vansterText: '4 · 9 + 10 · 3,2 =', mellan: '36 + 32', svar: 68 },
@@ -636,7 +636,7 @@ var PRIO = {
       { typ: 'mellan', vansterText: '7 · (10 + 3) =', mellan: '70 + 21', svar: 91 },
       { typ: 'flerled', vansterText: '103 · 6', led: [{ visa: '100 · 6 + 3 · 6' }, { visa: '600 + 18' }, { svar: 618 }] },
       { typ: 'mellan', vansterText: '86 · 5 + 14 · 5 =', mellan: '100 · 5', svar: 500 } ] },
-    { rubrik: 'Beräkna – visa mellanled', logg: 'prio-prioritering:rakna', rader: [
+    { rubrik: 'Beräkna – visa mellanled', mellanled: 'kravt', logg: 'prio-prioritering:rakna', rader: [
       { typ: 'mellan', vansterText: '(14 + 22) / (5 + 4) =', mellan: '36 / 9', svar: 4 },
       { typ: 'mellan', vansterText: '(6 · 9) / (11 − 5) =', mellan: '54 / 6', svar: 9 } ] },
     { rubrik: '', rader: [
