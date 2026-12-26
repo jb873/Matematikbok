@@ -186,6 +186,18 @@ function ramLaddar(){
   return [...ut].sort();
 }
 
+/* K2-RAMENS DEL 7 (Joachim 2026-12-26, svar på KO-punkten efter 45bd006): de tre drillarna och delkapitlets färdiga
+   test i k2-ramen. Ramarna står annars utanför bladsvepen; yt-kontrakt och minus mäter de här adresserna med --ram.
+   Varje adress mäts två gånger: uppgiften, och med #facit svarsvisningen (drillens "Rätt svar" efter ett tomt svar,
+   testets resultat efter "Klar – se resultat"). */
+function ramDel7(){
+  const bas = ['ak7-k2-ram.html?ko=brak-div-bh', 'ak7-k2-ram.html?ko=brak-div-hb', 'ak7-k2-ram.html?ko=brak-div-bb',
+               'ak7-k2-ram.html?view=test-fardigt&del=k2d7'];
+  return bas.concat(bas.map(a => a + '#facit'));
+}
+/* Ramlägets klick (sätts först i probens text): med #facit trycks drillens Kontrollera eller testets Klar, tomt. */
+const RAM_FACIT = "if(location.hash === '#facit'){ var _rk = document.getElementById('check') || document.getElementById('finish-test'); if(_rk) _rk.click(); }";
+
 /* --lista i varje verktyg: skriver verktygets egen sidmängd och slutar. Det är så
    sidlist-grinden läser mängden — ur verktygets egen kod, inte ur dess källtext. */
 function lista(args, mangd){
@@ -194,7 +206,7 @@ function lista(args, mangd){
   return true;
 }
 
-module.exports = { alla, blad, allaHtml, momentsidor, uppgiftssidor, ramar, ramLaddar, mellanledProv, lista, motorfiler, MOTOR, MOTORMAPP, EJ_MOTOR, ARKIV_MOTOR, GAMLA, ROOT };
+module.exports = { alla, blad, allaHtml, momentsidor, uppgiftssidor, ramar, ramLaddar, ramDel7, RAM_FACIT, mellanledProv, lista, motorfiler, MOTOR, MOTORMAPP, EJ_MOTOR, ARKIV_MOTOR, GAMLA, ROOT };
 
 if(require.main === module){
   const a = process.argv.slice(2);

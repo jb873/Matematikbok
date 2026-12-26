@@ -587,9 +587,9 @@ function jamforHeltal(s,m){ var v=parseInt(String(s).replace(/\s/g,''),10); retu
 <script src="js/motor/blad/blad-k2-d5.js?v=346fd218"></script>
 <script src="js/motor/blad/blad-k2-d6.js?v=a8358271"></script>
 <script src="js/motor/ovamer/ovamer-k2.js?v=c86b6d74"></script>
-<script src="js/motor/ovamer/ovamer-k2-div.js?v=40201514"></script>
+<script src="js/motor/ovamer/ovamer-k2-div.js?v=ab085782"></script>
 <script src="js/motor/ovamer/ovamer-k2-mult.js?v=0d4aff82"></script>
-<script src="js/versionsmarken.js?v=ba26272f"></script>   <!-- registret: ?v= för filer som laddas i kod (KONVENTIONER §2) -->
+<script src="js/versionsmarken.js?v=b9ef1cbe"></script>   <!-- registret: ?v= för filer som laddas i kod (KONVENTIONER §2) -->
 <script src="js/motor/ovamer/ovamer-k2-mult-ak8.js?v=f061700d"></script>   <!-- åttans multiplikationskort (?variant=), AK8_UI-ytan; åk7:s drill orörd -->
 <script src="js/motor/ovamer/ovamer-k2-jmf.js?v=8eb02714"></script>
 <script src="js/motor/figur/svg-andel.js?v=a2208063"></script>
@@ -704,6 +704,8 @@ function blandadEngine(){
   function rI(a,b){ return a + Math.floor(Math.random()*(b-a+1)); }
   function rP(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
   function gcd2(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ var t=b; b=a%b; a=t; } return a||1; }
+  // Staplat bråk i testets text (mattextUt staplar BRAK(t)(n), också nästlat). Del 7 skriver divisionen så.
+  function Bk(t,n){ return 'BRAK('+t+')('+n+')'; }
   // ── Mult-varianter (OPT2): samma mellanled-princip (produkt-led värde-rättat → slutsvar enklaste),
   //    en makeItem per variant. Speglar drillens kinds (hb/bb/mb/stora) — drillens motor rörs INTE. ──
   function multBB(){   // bråk · bråk
@@ -935,58 +937,61 @@ function blandadEngine(){
     'brak-mult-rakna': { snabb: [ G.mellanled('k2-mult','Multiplikation med bråk','brak-mult-rakna', multVariant) ] },
     // d7 — Division MED MELLANLED: invertera-led (skriv inversen) → produkt-led → slutsvar enklaste.
     // Spegel av drillens divBrakBrak-tresektion (multiplicera med inverterade nämnaren → produkter → förkorta).
+    // DIVISION SOM STAPLAT BRÅK (Joachim 2026-12-26, svar på KO-punkten efter 45bd006): texten följer d7-bladen och
+    // åttans ram (ak8-k1-ram dk7) — kvoten staplad (nästlat BRAK), inga platta bråk och inget divisionstecken i det
+    // eleven ser, också i facit och förklaringen. Talen, leden och rättningen som förut.
     'brak-div-bh': { snabb: [ G.mellanled('k2-div-bh','Dividera bråk med heltal','brak-div-bh', function(){
       var n=rP([2,3,4,5]), t=rI(1,n-1), h=rI(2,6);
-      var pt=t, pn=n*h, g=gcd2(pt,pn), T=pt/g, N=pn/g;
+      var pt=t, pn=n*h, g=gcd2(pt,pn), T=pt/g, N=pn/g, Q=Bk(Bk(t,n),h);
       return {
         key:t+'/'+n+'/'+h,
-        prompt:'Räkna ut steg för steg:    '+t+'/'+n+' ÷ '+h,
+        prompt:'Räkna ut steg för steg:    '+Q,
         led:[
-          { fraga:'inversen av '+h, varde: 1/h, facit:'1/'+h },
-          { fraga:t+' / '+n+'·'+h, varde: pt/pn, facit: pt+'/'+pn }
+          { fraga:'inversen av '+h, varde: 1/h, facit:Bk(1,h) },
+          { fraga:Bk(t, n+' · '+h), varde: pt/pn, facit: Bk(pt,pn) }
         ],
         slutTalj:T, slutNamn:N,
-        expl:t+'/'+n+' ÷ '+h+' = '+t+'/'+n+' · 1/'+h+' = '+pt+'/'+pn+' = '+T+'/'+N+'.'
+        expl:Q+' = '+Bk(t,n)+' · '+Bk(1,h)+' = '+Bk(pt,pn)+' = '+Bk(T,N)+'.'
       };
     }) ] },
     'brak-div-hb': { snabb: [ G.mellanled('k2-div-hb','Dividera heltal med bråk','brak-div-hb', function(){
       var n=rP([2,3,4,5]), t; do{ t=rI(1,n-1); }while(gcd2(t,n)!==1); var h=rI(1,4);
-      var pt=h*n, pn=t, g=gcd2(pt,pn), T=pt/g, N=pn/g;
+      var pt=h*n, pn=t, g=gcd2(pt,pn), T=pt/g, N=pn/g, Q=Bk(h,Bk(t,n));
       return {
         key:h+'-'+t+'/'+n,
-        prompt:'Räkna ut steg för steg:    '+h+' ÷ '+t+'/'+n,
+        prompt:'Räkna ut steg för steg:    '+Q,
         led:[
-          { fraga:'inversen av '+t+'/'+n, varde: n/t, facit: n+'/'+t },
-          { fraga:h+'·'+n+' / '+t, varde: pt/pn, facit: pt+'/'+pn }
+          { fraga:'inversen av '+Bk(t,n), varde: n/t, facit: Bk(n,t) },
+          { fraga:Bk(h+' · '+n, t), varde: pt/pn, facit: Bk(pt,pn) }
         ],
         slutTalj:T, slutNamn:N,
-        expl:h+' ÷ '+t+'/'+n+' = '+h+' · '+n+'/'+t+' = '+pt+'/'+pn+' = '+T+'/'+N+'.'
+        expl:Q+' = '+h+' · '+Bk(n,t)+' = '+Bk(pt,pn)+' = '+(N===1 ? T : Bk(T,N))+'.'
       };
     }) ] },
     'brak-div-bb': { snabb: [ G.mellanled('k2-div-bb','Dividera bråk med bråk','brak-div-bb', function(){
       var n1=rP([2,3,4,5]), t1=rI(1,n1-1), n2=rP([2,3,4,5]), t2=rI(1,n2-1);
-      var pt=t1*n2, pn=n1*t2, g=gcd2(pt,pn), T=pt/g, N=pn/g;
+      var pt=t1*n2, pn=n1*t2, g=gcd2(pt,pn), T=pt/g, N=pn/g, Q=Bk(Bk(t1,n1),Bk(t2,n2));
       return {
         key:t1+'/'+n1+'//'+t2+'/'+n2,
-        prompt:'Räkna ut steg för steg:    '+t1+'/'+n1+' ÷ '+t2+'/'+n2,
+        prompt:'Räkna ut steg för steg:    '+Q,
         led:[
-          { fraga:'inversen av '+t2+'/'+n2, varde: n2/t2, facit: n2+'/'+t2 },
-          { fraga:t1+'·'+n2+' / '+n1+'·'+t2, varde: pt/pn, facit: pt+'/'+pn }
+          { fraga:'inversen av '+Bk(t2,n2), varde: n2/t2, facit: Bk(n2,t2) },
+          { fraga:Bk(t1+' · '+n2, n1+' · '+t2), varde: pt/pn, facit: Bk(pt,pn) }
         ],
         slutTalj:T, slutNamn:N,
-        expl:t1+'/'+n1+' ÷ '+t2+'/'+n2+' = '+t1+'/'+n1+' · '+n2+'/'+t2+' = '+pt+'/'+pn+' = '+T+'/'+N+'.'
+        expl:Q+' = '+Bk(t1,n1)+' · '+Bk(n2,t2)+' = '+Bk(pt,pn)+' = '+(N===1 ? T : Bk(T,N))+'.'
       };
     }) ] },
     // SPEC-KONTROLL FAS 2.C: generatorn bad förr bara om reciproken — men noden brak-div-inv:rakna är
     // DIREKT invertera-och-multiplicera (svar i enklaste form, ingen femstegskedja; brak-div-bb är den
-    // guidade varianten). Omskriven till full division a/b ÷ c/d = a/b · d/c → enklaste form.
+    // guidade varianten). Omskriven till full division a/b ÷ c/d = a/b · d/c → enklaste form (staplad, se ovan).
     'brak-div-inv': { snabb: [ G.brak('k2-div-inv','Dividera bråk med bråk (invertera)','brak-div-inv', function(){
       var n1=rP([2,3,4,5]), t1=rI(1,n1-1), n2=rP([2,3,4,5]), t2=rI(1,n2-1);
-      var pt=t1*n2, pn=n1*t2, g=gcd2(pt,pn);
+      var pt=t1*n2, pn=n1*t2, g=gcd2(pt,pn), Q=Bk(Bk(t1,n1),Bk(t2,n2));
       return {key:'divi'+t1+'/'+n1+'÷'+t2+'/'+n2,
-        prompt:'Räkna ut (invertera och multiplicera):   '+t1+'/'+n1+' ÷ '+t2+'/'+n2,
+        prompt:'Räkna ut (invertera och multiplicera):   '+Q,
         talj:pt/g, namn:pn/g,
-        expl:t1+'/'+n1+' ÷ '+t2+'/'+n2+' = '+t1+'/'+n1+' · '+n2+'/'+t2+' = '+pt+'/'+pn+(g>1?(' = '+(pt/g)+'/'+(pn/g)):'')+'.'};
+        expl:Q+' = '+Bk(t1,n1)+' · '+Bk(n2,t2)+' = '+Bk(pt,pn)+(g>1?(' = '+(pn/g===1 ? pt/g : Bk(pt/g,pn/g))):'')+'.'};
     }) ] },
     // ── ÖVA-TÄCKNING (sjuan k2-sweep): quiz-bara luckor per delkapitel ──
     // k2d1: skriv andelen som bråk (antal→bråk, inversen av andel-noden) — brak

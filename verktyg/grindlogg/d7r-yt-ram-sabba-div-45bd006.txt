@@ -1,0 +1,9 @@
+YT-KONTRAKT — keypad · tecken · autospace · grow · bråk · minus · tusental · platshållare · division  [SABBA: div]
+
+✗ ak7-k2-ram.html?view=test-fardigt&del=k2d7 · (uppgiften)
+     GROW: "1234" behöver 36 px men rutan ger 34 — test-sub-input tsb-hel[data-sub-input]
+     DIVISION: ÷ i texten — division skrivs som staplat bråk
+✗ ak7-k2-ram.html?view=test-fardigt&del=k2d7#facit · (svarsvisningen)
+     DIVISION: ÷ i texten — division skrivs som staplat bråk
+
+✗ YT-KONTRAKT RÖTT (3) · 2 ytor på 2 sidor

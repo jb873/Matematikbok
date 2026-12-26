@@ -1,0 +1,44 @@
+YT-KONTRAKT — keypad · tecken · autospace · grow · bråk · minus · tusental · platshållare · division
+
+✗ ak7-k2-ram.html?ko=brak-div-bh · (uppgiften)
+     KEYPAD saknas
+✗ ak7-k2-ram.html?ko=brak-div-hb · (uppgiften)
+     KEYPAD saknas
+✗ ak7-k2-ram.html?ko=brak-div-bb · (uppgiften)
+     KEYPAD saknas
+✗ ak7-k2-ram.html?view=test-fardigt&del=k2d7 · (uppgiften)
+     GROW: "1234" behöver 36 px men rutan ger 34 — test-sub-input tsb-hel[data-sub-input]
+     DIVISION: ÷ i texten — division skrivs som staplat bråk
+✗ ak7-k2-ram.html?ko=brak-div-bh#facit · (svarsvisningen)
+     KEYPAD saknas
+✗ ak7-k2-ram.html?ko=brak-div-hb#facit · (svarsvisningen)
+     KEYPAD saknas
+✗ ak7-k2-ram.html?ko=brak-div-bb#facit · (svarsvisningen)
+     KEYPAD saknas
+✗ ak7-k2-ram.html?view=test-fardigt&del=k2d7#facit · (svarsvisningen)
+     DIVISION: ÷ i texten — division skrivs som staplat bråk
+
+✗ YT-KONTRAKT RÖTT (9) · 8 ytor på 8 sidor
+MINUS-GRIND — minus skrivs med minustecken (−), inte bindestreck
+
+✓ ak7-k2-ram.html?ko=brak-div-bh (10 texter)
+✓ ak7-k2-ram.html?ko=brak-div-hb (10 texter)
+✓ ak7-k2-ram.html?ko=brak-div-bb (23 texter)
+✓ ak7-k2-ram.html?view=test-fardigt&del=k2d7 (203 texter)
+✗ ak7-k2-ram.html?ko=brak-div-bh#facit (1):
+     BRÅK: "2/9" i "Rätt svar: 2/9" (div.ex-feedback.show.wrong) — bråk står staplade
+✓ ak7-k2-ram.html?ko=brak-div-hb#facit (11 texter)
+✗ ak7-k2-ram.html?ko=brak-div-bb#facit (3):
+     BRÅK: "6/5" i "Rätt svar: 6/5 (2/5 · 3/1 = 6/5)" (div.ex-feedback.show.wrong) — bråk står staplade
+     BRÅK: "(2/5" i "Rätt svar: 6/5 (2/5 · 3/1 = 6/5)" (div.ex-feedback.show.wrong) — bråk står staplade
+     BRÅK: "3/1" i "Rätt svar: 6/5 (2/5 · 3/1 = 6/5)" (div.ex-feedback.show.wrong) — bråk står staplade
+✗ ak7-k2-ram.html?view=test-fardigt&del=k2d7#facit (73):
+     BRÅK: "0 / 12" i "0 / 12" (div.test-result-score) — bråk står staplade
+     BRÅK: "1/2" i "Räkna ut steg för steg: 1/2 ÷ 6" (div.test-review-sub-q) — bråk står staplade
+     BRÅK: "1/6" i "1/6 → 1/12 →" (span.corr) — bråk står staplade
+     BRÅK: "1/12" i "1/6 → 1/12 →" (span.corr) — bråk står staplade
+     BRÅK: "1/2" i "(enklaste form) — 1/2 ÷ 6 = 1/2 · 1/6 = 1/12 = 1/1" (span.corr) — bråk står staplade
+     BRÅK: "1/6" i "(enklaste form) — 1/2 ÷ 6 = 1/2 · 1/6 = 1/12 = 1/1" (span.corr) — bråk står staplade
+     … och 67 till
+
+✗ MINUS-GRIND RÖD (77) · 8 sidor, 623 texter lästa

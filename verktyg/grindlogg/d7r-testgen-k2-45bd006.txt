@@ -1,0 +1,5 @@
+TESTGEN-FUZZ — 400 anrop × 5 frön per generator
+
+✓ ak7-k2-ram.html: 26 generatorer · 52000 anrop · tyngst: brak-jmf-narmevarde/snabb#0 0.05 ms/anrop, andel-brak/snabb#0 0.02 ms/anrop, brak-mgn/snabb#0 0.01 ms/anrop
+
+✓ TESTGEN-FUZZ GRÖN

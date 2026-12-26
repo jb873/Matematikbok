@@ -543,6 +543,7 @@ Dividera heltal med bråk, 3 och 6 → Dividera bråk med bråk, Blad 1A för gr
 ?retur= följer med. Dagens sida hade ingen spärr: inga gamla nycklar. blad-k2-d7.js borttagen (bara den gamla sidan läste
 den). Grinden: verktyg/spec-fuzz-k2-moment.js (d7: 62 deluppgifter och 156 svarsenheter mot facit, rubrikerna ordagrant,
 metodexemplet, den gamla adressen och provaBrak5; --sabba d7).
+K2-RAMENS DEL 7 FÖLJER D7-BLADEN (Joachim 2026-12-26, svar på KO-punkten efter 45bd006): division som staplat bråk, inga platta bråk och inget ÷ i det eleven ser, också i svarsvisningen. Testen i ak7-k2-ram.html (brak-div-bh, -hb, -bb och brak-div-inv) skriver kvoten med nästlat BRAK (hjälparen Bk, samma form som åttans dk7 i ak8-k1-ram.html), och ledens fråga och facit och förklaringen staplas; talen, leden och rättningen som förut. Drillarna (divBrakHeltalEngine, divHeltalBrakEngine, divBrakBrakEngine i js/motor/ovamer/ovamer-k2-div.js) staplade redan frågan; facit ("Rätt svar") staplas nu med frac. Grindarna: yt-kontrakt --ram och minus-grind --ram mäter Sidor.ramDel7() (de tre drillarna och testet k2d7, uppgiften och med #facit svarsvisningen) i #app; motprov yt-kontrakt --ram --sabba div och minus-grind --ram --sabba brak. Ramarna står annars utanför bladsvepen; utan --ram mäter grindarna som förut.
 
 BRÅK D6 I K1-FORMATET (Joachim 2026-12-23): kapitel 2:s Del 6 Multiplikation med bråk (ak7/k2/d6-multiplikation-brak) är
 en momentsida som d1–d5, med uppgift.html bredvid. Ett moment: Multiplikation med bråk (mb-mult, brak-mult-rakna:rakna,

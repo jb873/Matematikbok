@@ -40,7 +40,9 @@
        krävas för att mäta dem — står i doc/KONVENTIONER.md. Den listan bor på ETT ställe; skriv inte
        av den hit.
 
-   KÖR:  node verktyg/yt-kontrakt.js [--sida <delsträng>]
+   KÖR:  node verktyg/yt-kontrakt.js [--sida <delsträng>] [--sabba div]   (div: ett ÷ i uppgiftstexten, DIVISION ska fälla)
+         --ram   bara k2-ramens Del 7 (Sidor.ramDel7: de tre drillarna och testet, uppgift och svarsvisning),
+                 Joachim 2026-12-26. Ytan är #app; drillens rutor (.brak-in) och testets (.test-sub-input) räknas.
    Exit 1 vid brott. Ingen nätväg, ingen fil ändras. */
 'use strict';
 const path = require('path'), fs = require('fs'), os = require('os'), { spawnSync } = require('child_process');
@@ -56,6 +58,7 @@ const args = process.argv.slice(2);
 const US = require('./uppgiftssidor'), UPPG = US.sidor();
 if(Sidor.lista(args, sidor().concat(US.filer()))) process.exit(0);
 const BARA = (i => i >= 0 ? args[i + 1] : null)(args.indexOf('--sida'));
+const RAM = args.includes('--ram');
 // --lasupp: låser upp keypaden i sidan före mätningen. För negativ verifiering av att det
 // borttagna gråningsbenet verkligen är borta: med allt tänt ska kontraktet vara GRÖNT, precis
 // som keypad-grinden. Samma sorts krok som keypad-grind --lasupp och slump-fuzz --sabba.
@@ -71,7 +74,10 @@ const SABBA = (i => i >= 0 ? args[i + 1] : null)(args.indexOf('--sabba'));
 const fileUrl = p => 'file:///' + p.replace(/\\/g, '/').replace(/ /g, '%20');
 
 const PROBE = `(function(){
-  var LASUPP = ${LASUPP}, LAS = ${LAS}, SABBA = ${JSON.stringify(SABBA)};
+  var LASUPP = ${LASUPP}, LAS = ${LAS}, SABBA = ${JSON.stringify(SABBA)}, RAM = ${RAM};
+  if(RAM){ ${Sidor.RAM_FACIT} }
+  // SABBA div: ett ÷ i den första uppgiftstexten (bladets, drillens, testets eller resultatets) → DIVISION måste fälla.
+  if(SABBA === 'div'){ var _d0 = document.querySelector('.ovn-text, .brak-fraga, .test-sub-q, .test-review-sub-q'); if(_d0) _d0.appendChild(document.createTextNode(' 3 \u00f7 4')); }
   // Saboteringen läggs FÖRE all mätning, på den delade modulen själv — där felet satt.
   // SABBA tak: lägg tillbaka det gamla taket (340 px) i sidan, så TAK-benet måste fälla.
   // Växten går via AK8_UI.vaxMedGolv i sjuans kärnor och via AK8_UI.grow för åttans blad; båda
@@ -115,7 +121,8 @@ const PROBE = `(function(){
   // en YTA = ett blad/flik med rutor. Flikarna klickas fram; utan flikar är sidan en yta.
   function rutor(root){
     return Array.prototype.filter.call(
-      root.querySelectorAll('input.ovn-in, input.ak8-in, input.seg-text, input.ak8-exprtxt, input.rp-in'), synlig);
+      root.querySelectorAll('input.ovn-in, input.ak8-in, input.seg-text, input.ak8-exprtxt, input.rp-in'
+        + (RAM ? ', input.brak-in, input.test-sub-input' : '')), synlig);
   }
   // Samma lista som AK8_UI:s UTTRYCKSRUTOR, plus sjuans data-attribut och kedjans segment.
   function uttrycksruta(i){
@@ -138,13 +145,14 @@ const PROBE = `(function(){
   function mat(namn, root){
     var alla = rutor(root);
     var uppstYta = Array.prototype.filter.call(root.querySelectorAll('.ovn-uppst'), synlig);
-    if(!alla.length && !uppstYta.length) return;
+    // RAMLÄGET: svarsvisningen (testets resultat) har inga rutor men mäts ändå (DIVISION och texten).
+    if(!alla.length && !uppstYta.length && !RAM) return;
     var y = { yta: namn, rutor: alla.length, brott: [] };
 
     // KEYPAD
     var kpEl = synligKeypad();
     var kp = kpEl && kpEl.querySelector('.kp-key');
-    if(!kp) y.brott.push('KEYPAD saknas');
+    if(!kp && (alla.length || uppstYta.length)) y.brott.push('KEYPAD saknas');
 
     // TECKEN — mätt som EFFEKT, inte som attribut: data-kp/data-vars är ett sätt att säga det,
     // åttans celler graderas ur rättar-typen. Det som gäller är vad eleven ser tänt.
@@ -477,7 +485,9 @@ const PROBE = `(function(){
   /* NYTT BLAD (2026-11-10): varje steg är en yta också efter "Nytt blad" (k = 3). */
   function medNytt(namn){ nyttVarv(synligMount(), function(i){ mat(namn.slice(0, 20) + ' nytt ' + i, synligMount()); }); }
   var nav = Array.prototype.slice.call(document.querySelectorAll('#blad-nav .blad-nav-btn, .blad-nav-btn, .nr-rad'));
-  if(nav.length){
+  if(RAM){
+    mat(location.hash === '#facit' ? '(svarsvisningen)' : '(uppgiften)', document.getElementById('app') || document.body);
+  } else if(nav.length){
     nav.forEach(function(k){
       if(k.disabled) return;                      // tom plats — inget innehåll att mäta
       k.click();
@@ -505,6 +515,7 @@ const PROBE = `(function(){
 // Bredd-proben: vad som sticker ut, och vad som gör det. Utan adressen går brottet inte att
 // åtgärda — "sidan är för bred" säger inte vilket element som är för brett.
 const BREDD_PROBE = `(function(){
+  if(${RAM}){ ${Sidor.RAM_FACIT} }
   if(${JSON.stringify(SABBA)} === 'uppst-bredd'){ var _sb = document.createElement('style'); _sb.textContent = '.ovn-uppst .mult-upp-row .cell,.ovn-uppst .mult-upp-ans{width:60px !important}'; document.head.appendChild(_sb); }
   var d = document.documentElement, over = [];
   // Dokumentets bredd läses VID LADDNING, före uppställningsbenets flikvandring nedan. Läses den i
@@ -577,13 +588,14 @@ let fel = 0, ytor = 0, sidorMatta = 0;
 const uppstPerFil = {};
 console.log('YT-KONTRAKT — keypad · tecken · autospace · grow · bråk · minus · tusental · platshållare · division'
   + (SABBA ? '  [SABBA: ' + SABBA + ']' : '') + '\n');
-sidor().concat(UPPG).forEach(sida => {
+(RAM ? Sidor.ramDel7() : sidor().concat(UPPG)).forEach(sida => {
   if(BARA && sida.indexOf(BARA) < 0) return;
-  const ny = UPPG.indexOf(sida) >= 0, fil = sida.split('?')[0], url = fileUrl(path.join(ROOT, fil)) + sida.slice(fil.length);
-  const pre = ny ? ['--pre', PRE_LAS] : [];
+  // Ramläget mäts strikt som uppgiftssidorna (inget svar, ingen yta fäller), utan förlåsning och utan V14-listan.
+  const ny = RAM || UPPG.indexOf(sida) >= 0, fil = sida.split('?')[0], url = fileUrl(path.join(ROOT, fil)) + sida.slice(fil.length);
+  const pre = ny && !RAM ? ['--pre', PRE_LAS] : [];
   if(!ny) MP.forsok(sida);
   const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), url, RP.ar(ROOT, fil) ? TMP_RP : TMP,
-                               '--vanta-pa', 'blad', '--timeout', '60000'].concat(pre, ny ? ['--viewport', '1366x768'] : []), { encoding: 'utf8', timeout: 120000 });
+                               '--vanta-pa', RAM ? 'laddad' : 'blad', '--timeout', '60000'].concat(pre, ny ? ['--viewport', '1366x768'] : []), { encoding: 'utf8', timeout: 120000 });
   let u = null;
   try { u = JSON.parse((r.stdout || '').trim().split('\n').pop()); } catch(e){}
   if(!u){ if(ny) fel++; console.log((ny ? '✗ ' : '? ') + sida + ': inget svar'); return; }
@@ -641,6 +653,6 @@ try { fs.unlinkSync(TMP_RP); } catch(e){}
 try { fs.unlinkSync(PRE_LAS); } catch(e){}
 Object.keys(uppstPerFil).filter(f => !uppstPerFil[f]).forEach(f => { fel++;
   console.log('✗ ' + f + ' · UPPSTÄLLNING: sidan laddar ytan men ingen uppställning mättes på någon av dess adresser'); });
-fel += MP.granska();   // V14: en sida i listan måste ge minst en mätpunkt
+if(!RAM) fel += MP.granska();   // V14: en sida i listan måste ge minst en mätpunkt
 console.log('\n' + (fel ? '✗ YT-KONTRAKT RÖTT (' + fel + ')' : '✓ YT-KONTRAKT GRÖNT') + ' · ' + ytor + ' ytor på ' + sidorMatta + ' sidor');
 process.exit(fel ? 1 : 0);

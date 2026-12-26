@@ -258,7 +258,7 @@
     "js/motor/ovamer/k3-mastery-wiring.js": "30a98826",
     "js/motor/ovamer/nya-tal.js": "3cc023c3",
     "js/motor/ovamer/ovamer-k2-andel.js": "181a7f57",
-    "js/motor/ovamer/ovamer-k2-div.js": "40201514",
+    "js/motor/ovamer/ovamer-k2-div.js": "ab085782",
     "js/motor/ovamer/ovamer-k2-jmf.js": "8eb02714",
     "js/motor/ovamer/ovamer-k2-likvtid.js": "8331b314",
     "js/motor/ovamer/ovamer-k2-luckor.js": "f08503cd",

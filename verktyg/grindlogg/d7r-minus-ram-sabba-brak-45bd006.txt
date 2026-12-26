@@ -1,0 +1,12 @@
+MINUS-GRIND — minus skrivs med minustecken (−), inte bindestreck  [SABBA]
+
+   SABBA: skrev in ett platt bråk "3x/4" i en uppgiftstext
+   SABBA: hittade inget minustecken att byta
+✗ ak7-k2-ram.html?ko=brak-div-bb (1):
+     BRÅK: "3x/4" i "3513=35·13·multiplicera med inverterade nämnaren=r" (div.brak-fraga) — bråk står staplade
+   SABBA: skrev in ett platt bråk "3x/4" i en uppgiftstext
+   SABBA: hittade inget minustecken att byta
+✗ ak7-k2-ram.html?ko=brak-div-bb#facit (1):
+     BRÅK: "3x/4" i "2334=23·34·multiplicera med inverterade nämnaren=r" (div.brak-fraga) — bråk står staplade
+
+✗ MINUS-GRIND RÖD (2) · 2 sidor, 27 texter lästa

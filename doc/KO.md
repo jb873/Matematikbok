@@ -698,9 +698,29 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   vänta och rapportera. Inskrivet i KONVENTIONER (MINNESREGELN) och doc/LEVERANSGUIDE.md avsnitt 1.
 - [x] ~~**Snabbknapparna i k2-ramen ("Bråk ÷ heltal" m.fl.)**~~ heter som momenten, utan ÷: "Dividera bråk med heltal",
   "Dividera heltal med bråk", "Dividera bråk med bråk" (`ak7-k2-ram.html`, `G.mellanled`).
-- [ ] **÷ kvar i k2-ramens drilltexter för Del 7** (iakttagelse, inget ändrat utan order): uppgiftens text och facit i
+- [x] ~~**÷ kvar i k2-ramens drilltexter för Del 7** (iakttagelse, inget ändrat utan order): uppgiftens text och facit i
   metodträningen och drillarna (`ak7-k2-ram.html`: "Räkna ut steg för steg: 3/4 ÷ 2", förklaringen "… ÷ … = … · …",
-  och invertera-drillen) skriver division med ÷ och bråken platta. Ska de följa d7-bladen (staplat bråk)?
+  och invertera-drillen) skriver division med ÷ och bråken platta. Ska de följa d7-bladen (staplat bråk)?~~
+  **Svar (Joachim 2026-12-26):** ja, Del 7 följer d7-bladen: division som staplat bråk (som kvotFraga), inga platta bråk
+  och inget ÷ i det eleven ser, också i svarsvisningen. **Rättat:** testen i `ak7-k2-ram.html` (brak-div-bh, -hb, -bb och
+  brak-div-inv) skriver kvoten med nästlat BRAK (hjälparen `Bk`, som åttans dk7), och ledens fråga och facit och förklaringen
+  staplas; talen, leden och rättningen som förut. Drillarnas facit ("Rätt svar", `ovamer-k2-div.js`) staplas med `frac`;
+  frågan var redan staplad. Grindarna fick ramläget `--ram` (yt-kontrakt och minus, `Sidor.ramDel7()`: de tre drillarna och
+  testet k2d7, uppgiften och svarsvisningen). På en ren 45bd006 gav ramläget yt 9 och minus 77 (÷ i testet, platta bråk i
+  facit och förklaringar); efter rättningen yt 7 (keypaden 6, GROW 1) och minus 1 (poängen), de tre första fynden nedan, som fanns före.
+
+## K2-ramen Del 7 staplad (Joachim 2026-12-26), fynd ur ramläget
+
+- [ ] **Testets poäng "0 / 12" fälls av bråkbenet** (`minus-grind --ram`, `div.test-result-score` i
+  `provbyggar-motor.js`, gäller alla ramars test): poängen står med snedstreck, och raden under säger redan "0 av 12
+  rätt". Stapla, ta bort raden med snedstreck, eller namngivet undantag i `BRAK_NAMN`?
+- [ ] **Drillarnas keypad i k2-ramen är inte plattformens** (`yt-kontrakt --ram`, KEYPAD saknas på de tre drillarna, både
+  uppgift och svarsvisning): `korOvning` ritar en egen keypad (`.kp-btn`, bara siffror), inte AK8_UI:s (`.kp-key`). Gäller
+  alla korOvning-drillar i ramen. Ska de få plattformens keypad?
+- [ ] **GROW i testets heltalsruta** (`yt-kontrakt --ram`, testet k2d7): "1234" behöver 36 px men rutan
+  `test-sub-input tsb-hel` ger 34 (provbyggar-motorns slutsvarsruta för heltal).
+- [ ] **÷ och platta bråk i Del 6:s test "Lös ut faktorn"** (iakttagelse, `ak7-k2-ram.html`, `mult-losut`): förklaringen
+  skriver "x = 3/8 ÷ 1/2 = …" och frågan har platta bråk, som Del 7 hade. Ingår inte i ordern (bara Del 7); samma rättning?
 
 ## Svar efter 77b8077 (Joachim 2026-12-24)
 

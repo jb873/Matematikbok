@@ -1,0 +1,19 @@
+YT-KONTRAKT — keypad · tecken · autospace · grow · bråk · minus · tusental · platshållare · division
+
+✗ ak7-k2-ram.html?ko=brak-div-bh · (uppgiften)
+     KEYPAD saknas
+✗ ak7-k2-ram.html?ko=brak-div-hb · (uppgiften)
+     KEYPAD saknas
+✗ ak7-k2-ram.html?ko=brak-div-bb · (uppgiften)
+     KEYPAD saknas
+✗ ak7-k2-ram.html?view=test-fardigt&del=k2d7 · (uppgiften)
+     GROW: "1234" behöver 36 px men rutan ger 34 — test-sub-input tsb-hel[data-sub-input]
+✗ ak7-k2-ram.html?ko=brak-div-bh#facit · (svarsvisningen)
+     KEYPAD saknas
+✗ ak7-k2-ram.html?ko=brak-div-hb#facit · (svarsvisningen)
+     KEYPAD saknas
+✗ ak7-k2-ram.html?ko=brak-div-bb#facit · (svarsvisningen)
+     KEYPAD saknas
+✓ ak7-k2-ram.html?view=test-fardigt&del=k2d7#facit · (svarsvisningen) (0 rutor, 0 uttryck)
+
+✗ YT-KONTRAKT RÖTT (7) · 8 ytor på 8 sidor

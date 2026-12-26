@@ -1,0 +1,116 @@
+elevtext-grind: skannar 385 filer (255 js, 130 html) — exkluderat: Arkiv, .claude, verktyg, fonts, node_modules, .git, mallar
+
+ak7-k2-ram.html
+  + NY (ej godkänd):  prompt | Räkna ut (invertera och multiplicera):
+  + NY (ej godkänd):  prompt | Räkna ut steg för steg:
+  - borttagen:        fraga | inversen av {}/
+  - borttagen:        prompt | Räkna ut (invertera och multiplicera): {}/{} ÷ {}/
+  - borttagen:        prompt | Räkna ut steg för steg: {} ÷ {}/
+  - borttagen:        prompt | Räkna ut steg för steg: {}/{} ÷
+  - borttagen:        prompt | Räkna ut steg för steg: {}/{} ÷ {}/
+
+ak7/k2/d2-byta-form/index.html
+  - borttagen:        etikett | Blad
+  - borttagen:        titel | Räkna med former
+  - borttagen:        titel | {}Räkna med former
+
+js/data/repprov/ak7-tp-alg-1.js
+  - borttagen:        fraga | En biljett kostar y kr. Hur mycket kostar 8 biljetter?
+  - borttagen:        fraga | En påse väger y gram. Hur mycket väger 6 påsar?
+  - borttagen:        rubrik | Beräkna. Skriv mellanleden.
+  - borttagen:        rubrik | Skriv ett uttryck.
+  - borttagen:        rubrik | Svara med ett tal.
+
+js/data/repprov/ak7-tp-alg-2.js
+  - borttagen:        intro | Talföljden beskrivs av 4n + 6. Vilket nummer har talet 98 i talföljden? Ställ upp en ekvation och lös den med balansmetoden.
+  - borttagen:        intro | Talföljden beskrivs av 5n + 3. Vilket nummer har talet 103 i talföljden? Ställ upp en ekvation och lös den med balansmetoden.
+  - borttagen:        rubrik | Beräkna. Skriv mellanleden.
+  - borttagen:        rubrik | Lös uppgiften. Skriv uträkningen rad för rad.
+  - borttagen:        rubrik | Skriv de tre nästa talen.
+  - borttagen:        rubrik | Skriv ett uttryck för antalet stickor i figur n.
+  - borttagen:        rubrik | Skriv ett uttryck för tal nummer n.
+  - borttagen:        rubrik | Vilket av uttrycken beskriver talföljden? Skriv uttrycket.
+
+js/data/repprov/ak7-tp-alg-3.js
+  - borttagen:        fraga | 15y − y
+  - borttagen:        fraga | 17y − y
+  - borttagen:        fraga | 3y − 8y
+  - borttagen:        fraga | 4y · 6
+  - borttagen:        fraga | 9y · 3
+  - borttagen:        fraga | y + y + y + y + y + y + y + y + y
+  - borttagen:        rubrik | Förenkla.
+
+js/data/repprov/ak7-tp-alg-4.js
+  - borttagen:        rubrik | Lös ekvationen. Skriv mellanleden.
+
+js/data/repprov/ak7-tp-alg-5.js
+  - borttagen:        rubrik | Lös uppgiften. Skriv uträkningen rad för rad.
+
+js/data/repprov/ak7-tp-brak-1.js
+  - borttagen:        namn | Förlänga och förkorta
+  - borttagen:        namn | Jämföra bråk
+  - borttagen:        rubrik | Skriv i enklaste form.
+  - borttagen:        rubrik | Vilket tal saknas?
+
+js/data/repprov/ak7-tp-brak-2.js
+  - borttagen:        namn | Heltal och bråk
+  - borttagen:        namn | Lika nämnare
+  - borttagen:        namn | Olika nämnare
+  - borttagen:        rubrik | Beräkna. Skriv mellanleden.
+
+js/data/repprov/ak7-tp-brak-3.js
+  - borttagen:        namn | Division
+  - borttagen:        namn | Multiplikation
+  - borttagen:        rubrik | Beräkna. Skriv mellanleden.
+
+js/data/repprov/ak7-tp-tal-1.js
+  - borttagen:        rubrik | Vilket tal är jag? Jag är ett tvåsiffrigt jämnt tal. Jag är delbart med 7. Jag är större än 60 och mindre än 80.
+  - borttagen:        rubrik | Vilket tal är jag? Jag är ett tvåsiffrigt udda tal. Jag är delbart med 9. Jag är större än 50 och mindre än 70.
+
+js/data/repprov/ak7-tp-tal-2.js
+  - borttagen:        rubrik | Beräkna. Skriv mellanleden.
+
+js/data/repprov/ak7-tp-tal-5.js
+  - borttagen:        fraga | Minsta
+  - borttagen:        fraga | Största
+  - borttagen:        fraga | en decimal
+  - borttagen:        fraga | heltal
+  - borttagen:        fraga | hundratal
+  - borttagen:        fraga | tiotal
+  - borttagen:        fraga | tusental
+  - borttagen:        fraga | två decimaler
+  - borttagen:        rubrik | Avrunda 4,6372 till
+  - borttagen:        rubrik | Avrunda 58 349 till
+  - borttagen:        rubrik | Avrunda 73 586 till
+  - borttagen:        rubrik | Avrunda 8,2849 till
+  - borttagen:        rubrik | Du ska avrunda till hundratal. Skriv det minsta och det största heltalet som avrundas till 600.
+  - borttagen:        rubrik | Du ska avrunda till hundratal. Skriv det minsta och det största heltalet som avrundas till 900.
+
+js/data/repprov/ak8-tp-tal-2.js
+  - borttagen:        rubrik | Beräkna. Skriv mellanleden.
+
+js/motor/blad/blad-k2-d7-moment.js
+  + NY (ej godkänd):  titel | Dividera bråk med bråk
+  + NY (ej godkänd):  titel | Dividera bråk med heltal
+  + NY (ej godkänd):  titel | Dividera heltal med bråk
+  - borttagen:        titel | Bråk ÷ bråk, visa metoden
+  - borttagen:        titel | Bråk ÷ heltal
+  - borttagen:        titel | Heltal ÷ bråk
+
+js/motor/blad/blad-k3-d2-rakna.js
+  + NY (ej godkänd):  rubrik | Leo vill veta vilken figur som har 84 i mönstret 3n + 24. Han räknar: 84/3 = 28 och 28 − 24 = 4. Figur 4. Vad är fel?
+  + NY (ej godkänd):  rubrik | Viggo vill veta vilken figur som har 132 i mönstret 4n + 32. Han räknar: 132/4 = 33 och 33 − 32 = 1. Figur 1. Vad är fel?
+  - borttagen:        rubrik | Leo vill veta vilken figur som har 84 i mönstret 3n + 24. Han räknar: 84 ÷ 3 = 28 och 28 − 24 = 4. Figur 4. Vad är fel?
+  - borttagen:        rubrik | Viggo vill veta vilken figur som har 132 i mönstret 4n + 32. Han räknar: 132 ÷ 4 = 33 och 33 − 32 = 1. Figur 1. Vad är fel?
+
+js/motor/ovamer/ovamer-k2-jmf.js
+  - borttagen:        sub | Markera alla bråk som uppfyller villkoret.
+
+js/repprov/repprov-bok.js
+  + NY (ej godkänd):  etikett | ← Tillbaka
+
+────────────────────────────────────────
+Kopiorna (A9): 4 texter och 4 färger lika med ekvationssidans.
+Innehållsfilerna: 179 ny(a) mall(ar) står ordagrant i en innehållsfil i doc/innehall och räknas som godkända.
+Elevtext-låset: 8 ny(a) mall(ar) utan godkännande, 65 borttagna.
+En NY mall = elevtext som lagts till/ändrats. Granska den — är den din, kör --uppdatera för att godkänna.

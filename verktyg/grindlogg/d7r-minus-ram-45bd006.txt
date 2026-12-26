@@ -1,0 +1,13 @@
+MINUS-GRIND — minus skrivs med minustecken (−), inte bindestreck
+
+✓ ak7-k2-ram.html?ko=brak-div-bh (10 texter)
+✓ ak7-k2-ram.html?ko=brak-div-hb (10 texter)
+✓ ak7-k2-ram.html?ko=brak-div-bb (23 texter)
+✓ ak7-k2-ram.html?view=test-fardigt&del=k2d7 (187 texter)
+✓ ak7-k2-ram.html?ko=brak-div-bh#facit (13 texter)
+✓ ak7-k2-ram.html?ko=brak-div-hb#facit (11 texter)
+✓ ak7-k2-ram.html?ko=brak-div-bb#facit (36 texter)
+✗ ak7-k2-ram.html?view=test-fardigt&del=k2d7#facit (1):
+     BRÅK: "0 / 12" i "0 / 12" (div.test-result-score) — bråk står staplade
+
+✗ MINUS-GRIND RÖD (1) · 8 sidor, 865 texter lästa

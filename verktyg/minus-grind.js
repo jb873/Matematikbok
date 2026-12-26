@@ -26,6 +26,8 @@
  * skriver i en ruta är bråkinmatning och godtas (Joachim 2026-12-25).
  *
  * KÖR:  node verktyg/minus-grind.js [--sida <delsträng>] [--lista]
+ *       --ram     bara k2-ramens Del 7 (Sidor.ramDel7: de tre drillarna och testet, uppgift och svarsvisning),
+ *                 Joachim 2026-12-26. Texten läses i #app.
  *       --sabba   byter ett minustecken mot bindestreck i sidan → grinden MÅSTE fälla
  *       --sabba brak  skriver in ett platt bråk i en uppgiftstext → BRÅK-benet måste fälla
  * Exit 1 vid brott. Ingen nätväg, ingen fil ändras. */
@@ -41,6 +43,7 @@ const US = require('./uppgiftssidor'), UPPG = US.sidor();
 if(Sidor.lista(args, Sidor.blad().concat(US.filer()))) process.exit(0);
 const BARA = (i => i >= 0 ? args[i + 1] : null)(args.indexOf('--sida'));
 const SABBA = args.includes('--sabba');
+const RAM = args.includes('--ram');
 // --sabba brak: motprov för BRÅK-benet (platt bråk i elevsynlig matematik).
 const SABBA_BRAK = args.includes('brak');
 const fileUrl = p => 'file:///' + p.replace(/\\/g, '/').replace(/ /g, '%20');
@@ -53,6 +56,7 @@ const BRAK_NAMN = [
 const PROBE = `(function(){
   var SABBA = ${SABBA};
   var SABBA_BRAK = ${SABBA_BRAK};
+  if(${RAM}){ ${Sidor.RAM_FACIT} }
   var ut = { onerr: window.__onerr || null, texter: 0, brott: [], noter: [] };
   var BRAK_NAMN = ${JSON.stringify(BRAK_NAMN)};
 
@@ -66,7 +70,7 @@ const PROBE = `(function(){
 
   // Elevsynlig text i bladet. Keypaden och navigeringen är inte bokens text; elevens egna
   // inmatningar (input.value) är inte heller det.
-  var ROTAR = '.blad-mount, .ovn-sheet, .ovn-wrap, .ak8-blad, .sheet';
+  var ROTAR = ${RAM} ? '#app' : '.blad-mount, .ovn-sheet, .ovn-wrap, .ak8-blad, .sheet';
   var UTE = '.keypad, .blad-nav, .blad-subnav, .nr-nav, .tabs, script, style';
 
   function synlig(el){
@@ -90,7 +94,7 @@ const PROBE = `(function(){
     var b0 = null;
     rotar.forEach(function(rot){
       if(b0) return;
-      b0 = rot.querySelector('.ovn-num, .ovn-text');
+      b0 = rot.querySelector('.ovn-num, .ovn-text' + (${RAM} ? ', .brak-fraga, .test-sub-q, .test-review-sub-q' : ''));
     });
     if(b0){ b0.textContent += ' 3x/4'; ut.noter.push('SABBA: skrev in ett platt br\\u00e5k "3x/4" i en uppgiftstext'); }
   }
@@ -195,12 +199,13 @@ let fel = 0, texter = 0, sidor = 0;
 console.log('MINUS-GRIND — minus skrivs med minustecken (−), inte bindestreck'
   + (SABBA ? '  [SABBA]' : '') + '\n');
 
-Sidor.blad().concat(UPPG).forEach(sida => {
+(RAM ? Sidor.ramDel7() : Sidor.blad().concat(UPPG)).forEach(sida => {
   if(BARA && sida.indexOf(BARA) < 0) return;
-  const ny = UPPG.indexOf(sida) >= 0, fil = sida.split('?')[0], fraga = sida.slice(fil.length);
+  // Ramläget mäts strikt som uppgiftssidorna, utan förlåsning och utan V14-listan.
+  const ny = RAM || UPPG.indexOf(sida) >= 0, fil = sida.split('?')[0], fraga = sida.slice(fil.length);
   if(!ny) MP.forsok(sida);
   const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), fileUrl(path.join(ROOT, fil)) + fraga, TMP,
-    '--vanta-pa', 'blad', '--timeout', '60000'].concat(ny ? ['--pre', PRE_LAS, '--viewport', '1366x768'] : []), { encoding: 'utf8', timeout: 120000 });
+    '--vanta-pa', RAM ? 'laddad' : 'blad', '--timeout', '60000'].concat(RAM ? ['--viewport', '1366x768'] : ny ? ['--pre', PRE_LAS, '--viewport', '1366x768'] : []), { encoding: 'utf8', timeout: 120000 });
   let u = null;
   try { u = JSON.parse((r.stdout || '').trim().split('\n').pop()); } catch(e){}
   if(!u){ if(ny) fel++; console.log((ny ? '✗ ' : '? ') + sida + ': inget svar'); return; }
@@ -223,7 +228,7 @@ Sidor.blad().concat(UPPG).forEach(sida => {
 });
 try { fs.unlinkSync(TMP); fs.unlinkSync(PRE_LAS); } catch(e){}
 
-fel += MP.granska();
+if(!RAM) fel += MP.granska();
 console.log('\n' + (fel ? '✗ MINUS-GRIND RÖD (' + fel + ')' : '✓ MINUS-GRIND GRÖN')
   + ' · ' + sidor + ' sidor, ' + texter + ' texter lästa');
 process.exit(fel ? 1 : 0);

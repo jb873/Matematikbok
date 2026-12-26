@@ -81,7 +81,7 @@
           return {
             fragaHtml: '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:2px;">'
               + cfrac(frac(u.a, u.b), intg(u.h)) + LIKA + fracBoxes('dh-s-t', 'dh-s-n') + '</div>',
-            facitText: u.st + '/' + u.sn,
+            facitText: frac(u.st, u.sn),   // staplat, som d7-bladen (Joachim 2026-12-26)
             faltRatt: function(f){ return f.classList.contains('dh-s-t') ? num(u.st, 'dh-s-t') : num(u.sn, 'dh-s-n'); },
             check: function(){ return num(u.st, 'dh-s-t') && num(u.sn, 'dh-s-n'); }
           };
@@ -129,7 +129,9 @@
             + '</div>';
           return {
             fragaHtml: html,
-            facitText: u.st + '/' + u.sn + '  (' + u.a + '/' + u.b + ' · ' + u.d + '/' + u.c + ' = ' + u.ad + '/' + u.bc + ')',
+            // Facit staplat, som d7-bladen (Joachim 2026-12-26): svaret och uträkningen, inga platta bråk.
+            facitText: frac(u.st, u.sn) + '<span style="margin:0 8px;">(</span>' + frac(u.a, u.b) + GNG + frac(u.d, u.c) + LIKA
+              + frac(u.ad, u.bc) + '<span style="margin:0 0 0 8px;">)</span>',
             faltRatt: function(f){
               if(f.classList.contains('bb-r-t') || f.classList.contains('bb-r2t')) return parseInt(f.value, 10) === u.d;
               if(f.classList.contains('bb-r-n') || f.classList.contains('bb-r2n')) return parseInt(f.value, 10) === u.c;
