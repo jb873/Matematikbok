@@ -1,0 +1,24 @@
+Röktest, svar efter d8cccf2 (Joachim 2026-12-26). En sida och en webbläsare i taget, vakten före varje körning.
+
+1. 360 px, kedjans långa rader (scratch-sonden sond-lang: två långa rader ifyllda i första uppgiften)
+   ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=2A   360x740  spill 0  (före: 46)
+   ak8/k2/d5-ekvationer-steg1/index.html                       360x740  spill 0  (före: 62)
+   samma två sidor                                             1366x768 spill 0  (regeln gäller bara under 560 px)
+   Ledets geometri (360, d4 Blad 2A): ett långt led scrollar inne i rutan (clientWidth 135, scrollWidth 206 och 178);
+   vänsterkanten står kvar 3 px innanför (inget innehåll utom räckhåll åt vänster), överskottet ligger åt höger.
+2. 360 px, facit i alla rader (röktestets sond, alla uppgifter lösta)
+   ekv-par Blad 3A   spill 0, 4 av 4 lösta, inga JS-fel
+   ekv-bal Blad 2A   spill 0, inga JS-fel (före: 73-100 px med ifyllda rader)
+   ekv-bada Blad 3A  spill 0, inga JS-fel
+   Test par1         spill 0, inga JS-fel
+   Skärmbild: Hämtade filer/k3d4-360-par3A.png (Parentes i ekvation Blad 3A, uppg c och d ifyllda, 360 px).
+3. k3 d5 Problemlösning, första försöket (Följa en instruktion Blad A, uppgift 1)
+   första Kontrollera med fel svar (999):    alg-prob-instruktion:problem fel +1, inte löst
+   andra Kontrollera med rätt svar:          inget nytt försök, Löst!
+   tredje Kontrollera:                       inget nytt försök; uppgiften bär data-loggat
+4. loggnings-grind --sida d5-problemlosning (13 adresser: fem typer A och B, test1, test2, blandade 1): grön,
+   varje uppgift exakt ett försök på sitt löv; rabattuppgiften (3.2) i varje test loggar inte (Joachims beslut).
+   --sabba tyst (0 av 6), dubbel (12 av 6), nod (okänd nod) på delar Blad A: röda som de ska.
+5. loggnings-grind --sida d7-division-brak (k2-storen): grinden når nu MasteryK2. Blad och test där raderna är
+   bråkrutor (brak5-cell, facit finns inte i DOM) fylls fel av grindens fyllning och loggar 'fel'; Blad 2A/2B i
+   db-hb och db-bb gröna. Uppdelning per sida: verktyg/grindlogg/svd8-loggnings-grind-d8cccf2.txt och KO.

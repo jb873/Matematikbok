@@ -1,0 +1,904 @@
+LOGGNINGS-GRIND — varje räknegrupp loggar till en nod som finns (regel 20)
+
+✓ tio: 6 nod(er), position:begrepp +6, position:rakna +23, utvecklad:metod +6, utvecklad:rakna +3, siffror:begrepp +4, position:resonera +1
+✓ tallinjer: 1 nod(er), position:rakna +23
+✓ jobbatal: 6 nod(er), position:begrepp +3, position:rakna +19, rakneträning:rakna +14, position:enhet +3, add-rakna:rakna +4, sub-rakna:rakna +4
+✓ metoder: 6 nod(er), add-rakna:rakna +3, sub-rakna:rakna +3, add-metoder:talsorterna +6, add-metoder:flytta-over +3, mult-metoder:talsorterna +6, mult-metoder:uppstallning +3
+✓ tiopotens: 2 nod(er), mult-rakna:pow10 +6, div-rakna:pow10 +6
+✓ storasma: 5 nod(er), mult-rakna:stora +3, mult-rakna:sma +6, mult-rakna:storasma +3, div-rakna:stora +3, div-rakna:sma +6
+✓ prio: 1 nod(er), prio-prioritering:rakna +8
+✓ delbarhet: 1 nod(er), delbarhet:rakna +4
+✓ faktorisera: 3 nod(er), primtal:metod +1, primtal:rakna +8, primtal:begrepp +2
+✓ brak: 2 nod(er), bd-vaxla:rakna +16, bd-tillbrak:rakna +4
+✓ negativa: 1 nod(er), neg-rakna:addsub +9
+✓ avrundning: 1 nod(er), avr-avrundning:begrepp +19
+✓ overslag: 1 nod(er), avr-overslag:rakna +46
+✓ lastal: 2 nod(er), avr-overslag:rakna +14, add-problem:problem +2
+  ak7/k1/d10-pluggtillprov: 78 grupper i datan, 4 med loggarEj:
+    · metoder · 7. Beräkna med kort division — "bara svaret rättas, uppställningen väntar på divisionsordern"
+    · metoder · 8. Beräkna med kort division — "bara svaret rättas, uppställningen väntar på divisionsordern"
+    · faktorisera · 3. Vad menas med ett primtal? Ge tre exempel — "förståelse – fritext som eleven jämför själv mot facit, ingen rättning"
+    · faktorisera · 4. Vad menas med ett sammansatt tal? Ge tre exempel — "förståelse – fritext som eleven jämför själv mot facit, ingen rättning"
+
+KEDJAN — balansmetodens sidor loggar i k3-storen (hittade på motorn: 22 sidor)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=1A · sheet-ekv-bal-1A: 10 uppgifter → alg-ekv-ensidig:rakna +10
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=1A · sheet-ekv-bal-1B: 10 uppgifter → alg-ekv-ensidig:rakna +10
+  ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=1A: 2 blad, 20 uppgifter, 20 noder i datan
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=1B · sheet-ekv-bal-1A: 10 uppgifter → alg-ekv-ensidig:rakna +10
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=1B · sheet-ekv-bal-1B: 10 uppgifter → alg-ekv-ensidig:rakna +10
+  ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=1B: 2 blad, 20 uppgifter, 20 noder i datan
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=2A · sheet-ekv-bal-2A: 4 uppgifter → alg-ekv-ensidig:rakna +4
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=2A · sheet-ekv-bal-2B: 4 uppgifter → alg-ekv-ensidig:rakna +4
+  ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=2A: 2 blad, 8 uppgifter, 8 noder i datan
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=2B · sheet-ekv-bal-2A: 4 uppgifter → alg-ekv-ensidig:rakna +4
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=2B · sheet-ekv-bal-2B: 4 uppgifter → alg-ekv-ensidig:rakna +4
+  ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=2B: 2 blad, 8 uppgifter, 8 noder i datan
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=3A · sheet-ekv-bal-3A: 6 uppgifter → alg-ekv-ensidig:rakna +6
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=3A · sheet-ekv-bal-3B: 6 uppgifter → alg-ekv-ensidig:rakna +6
+  ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=3A: 2 blad, 12 uppgifter, 12 noder i datan
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=3B · sheet-ekv-bal-3A: 6 uppgifter → alg-ekv-ensidig:rakna +6
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=3B · sheet-ekv-bal-3B: 6 uppgifter → alg-ekv-ensidig:rakna +6
+  ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=3B: 2 blad, 12 uppgifter, 12 noder i datan
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=1A · sheet-ekv-bada-1A: 7 uppgifter → alg-ekv-badaled:rakna +7
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=1A · sheet-ekv-bada-1B: 7 uppgifter → alg-ekv-badaled:rakna +7
+  ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=1A: 2 blad, 14 uppgifter, 14 noder i datan
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=1B · sheet-ekv-bada-1A: 7 uppgifter → alg-ekv-badaled:rakna +7
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=1B · sheet-ekv-bada-1B: 7 uppgifter → alg-ekv-badaled:rakna +7
+  ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=1B: 2 blad, 14 uppgifter, 14 noder i datan
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=2A · sheet-ekv-bada-2A: 3 uppgifter → alg-ekv-badaled:rakna +3
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=2A · sheet-ekv-bada-2B: 3 uppgifter → alg-ekv-badaled:rakna +3
+  ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=2A: 2 blad, 6 uppgifter, 6 noder i datan
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=2B · sheet-ekv-bada-2A: 3 uppgifter → alg-ekv-badaled:rakna +3
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=2B · sheet-ekv-bada-2B: 3 uppgifter → alg-ekv-badaled:rakna +3
+  ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=2B: 2 blad, 6 uppgifter, 6 noder i datan
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=3A · sheet-ekv-bada-3A: 5 uppgifter → alg-ekv-badaled:rakna +5
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=3A · sheet-ekv-bada-3B: 5 uppgifter → alg-ekv-badaled:rakna +5
+  ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=3A: 2 blad, 10 uppgifter, 10 noder i datan
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=3B · sheet-ekv-bada-3A: 5 uppgifter → alg-ekv-badaled:rakna +5
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=3B · sheet-ekv-bada-3B: 5 uppgifter → alg-ekv-badaled:rakna +5
+  ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=3B: 2 blad, 10 uppgifter, 10 noder i datan
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=1A · sheet-ekv-par-1A: 4 uppgifter → alg-ekv-parentes:resonera +4
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=1A · sheet-ekv-par-1B: 4 uppgifter → alg-ekv-parentes:resonera +4
+  ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=1A: 2 blad, 8 uppgifter, 8 noder i datan
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=1B · sheet-ekv-par-1A: 4 uppgifter → alg-ekv-parentes:resonera +4
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=1B · sheet-ekv-par-1B: 4 uppgifter → alg-ekv-parentes:resonera +4
+  ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=1B: 2 blad, 8 uppgifter, 8 noder i datan
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=2A · sheet-ekv-par-2A: 2 uppgifter → alg-ekv-parentes:resonera +2
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=2A · sheet-ekv-par-2B: 2 uppgifter → alg-ekv-parentes:resonera +2
+  ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=2A: 2 blad, 4 uppgifter, 4 noder i datan
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=2B · sheet-ekv-par-2A: 2 uppgifter → alg-ekv-parentes:resonera +2
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=2B · sheet-ekv-par-2B: 2 uppgifter → alg-ekv-parentes:resonera +2
+  ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=2B: 2 blad, 4 uppgifter, 4 noder i datan
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=3A · sheet-ekv-par-3A: 4 uppgifter → alg-ekv-parentes:resonera +4
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=3A · sheet-ekv-par-3B: 4 uppgifter → alg-ekv-parentes:resonera +4
+  ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=3A: 2 blad, 8 uppgifter, 8 noder i datan
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=3B · sheet-ekv-par-3A: 4 uppgifter → alg-ekv-parentes:resonera +4
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=3B · sheet-ekv-par-3B: 4 uppgifter → alg-ekv-parentes:resonera +4
+  ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=3B: 2 blad, 8 uppgifter, 8 noder i datan
+✓ ak7/k3/d4-ekvationer/uppgift.html?test=bal1 · sheet-bal1: 3 uppgifter → alg-ekv-ensidig:rakna +3
+  ak7/k3/d4-ekvationer/uppgift.html?test=bal1: 1 blad, 3 uppgifter, 3 noder i datan
+✓ ak7/k3/d4-ekvationer/uppgift.html?test=bada1 · sheet-bada1: 3 uppgifter → alg-ekv-badaled:rakna +3
+  ak7/k3/d4-ekvationer/uppgift.html?test=bada1: 1 blad, 3 uppgifter, 3 noder i datan
+✓ ak7/k3/d4-ekvationer/uppgift.html?test=par1 · sheet-par1: 2 uppgifter → alg-ekv-parentes:resonera +2
+  ak7/k3/d4-ekvationer/uppgift.html?test=par1: 1 blad, 2 uppgifter, 2 noder i datan
+✓ ak8/k2/d5-ekvationer-steg1 · sheet-niva1: 9 uppgifter → alg-ekv-ensidig:rakna +6, alg-ekv-badaled:rakna +3
+✓ ak8/k2/d5-ekvationer-steg1 · sheet-niva2: 9 uppgifter → alg-ekv-ensidig:rakna +4, alg-ekv-badaled:rakna +5
+✓ ak8/k2/d5-ekvationer-steg1 · sheet-niva3: 13 uppgifter → alg-ekv-ensidig:rakna +2, alg-ekv-badaled:rakna +3, alg-ekv-namnare:rakna +8
+  ak8/k2/d5-ekvationer-steg1: 3 blad, 31 uppgifter, 31 noder i datan
+
+UPPGIFTSSIDORNA I NYTT FORMAT — uppgiftssidorna och kapitel 4:s drillar loggar i sin store (hittade på skalet: 763 sidor)
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=tio&blad=1A: 7 grupper → ·position:begrepp +9, ·siffror:namn +5, ·utvecklad:metod +4, ·utvecklad:rakna +3, ·siffror:begrepp +4
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=tio&blad=1B: 7 grupper → ·position:begrepp +9, ·siffror:namn +5, ·utvecklad:metod +4, ·utvecklad:rakna +3, ·siffror:begrepp +4
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=tio&blad=2A: 8 grupper → ·position:begrepp +14, ·position:enhet +9, ·utvecklad:metod +3, ·utvecklad:rakna +2, ·siffror:namn +1
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=tio&blad=2B: 8 grupper → ·position:begrepp +14, ·position:enhet +9, ·utvecklad:metod +3, ·utvecklad:rakna +2, ·siffror:namn +1
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=tio&blad=3A: 7 grupper → ·siffror:namn +2, ·position:begrepp +3, ·position:enhet +1, ·siffror:begrepp +1
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=tio&blad=3B: 7 grupper → ·siffror:namn +2, ·position:begrepp +3, ·position:enhet +1, ·siffror:begrepp +1
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=tio&blad=4A: 7 grupper → ·utvecklad:rakna +5, ·siffror:namn +3, ·position:begrepp +4, ·siffror:begrepp +1, ·position:enhet +3
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=tio&blad=4B: 7 grupper → ·utvecklad:rakna +5, ·siffror:namn +3, ·position:begrepp +4, ·siffror:begrepp +1, ·position:enhet +3
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=storlek&blad=1A: 10 grupper → ·position:rakna +48, ·rakneträning:rakna +3, ·position:resonera +3
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=storlek&blad=1B: 10 grupper → ·position:rakna +48, ·rakneträning:rakna +3, ·position:resonera +3
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=storlek&blad=2A: 8 grupper → ·position:rakna +22, ·rakneträning:rakna +6, ·position:resonera +5
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=storlek&blad=2B: 8 grupper → ·position:rakna +22, ·rakneträning:rakna +6, ·position:resonera +5
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=storlek&blad=3A: 7 grupper → ·position:rakna +13, ·position:resonera +3
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=storlek&blad=3B: 7 grupper → ·position:rakna +13, ·position:resonera +3
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=storlek&blad=4A: 7 grupper → ·position:rakna +6, ·position:resonera +12
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=storlek&blad=4B: 7 grupper → ·position:rakna +6, ·position:resonera +12
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=posrak&blad=1A: 7 grupper → ·rakneträning:rakna +21, ·position:enhet +2
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=posrak&blad=1B: 7 grupper → ·rakneträning:rakna +21, ·position:enhet +2
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=posrak&blad=2A: 7 grupper → ·position:resonera +11, ·rakneträning:rakna +13
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=posrak&blad=2B: 7 grupper → ·position:resonera +11, ·rakneträning:rakna +13
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=posrak&blad=3A: 7 grupper → ·rakneträning:rakna +7
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=posrak&blad=3B: 7 grupper → ·rakneträning:rakna +7
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=posrak&blad=4A: 7 grupper → ·rakneträning:rakna +10, ·position:begrepp +2
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=posrak&blad=4B: 7 grupper → ·rakneträning:rakna +10, ·position:begrepp +2
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=egen&blad=1A: 8 grupper → ·delbarhet:konstruera +4, ·siffror:begrepp +2, ·delbarhet:rakna +6, ·delbarhet:begrepp +1
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=egen&blad=1B: 8 grupper → ·delbarhet:konstruera +4, ·siffror:begrepp +2, ·delbarhet:rakna +6, ·delbarhet:begrepp +1
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=egen&blad=2A: 7 grupper → ·primtal:kommunikation +6, ·primtal:baklanges +3, ·primtal:rakna +5, ·primtal:begrepp +3, ·primtal:metod +4
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=egen&blad=2B: 7 grupper → ·primtal:kommunikation +6, ·primtal:baklanges +3, ·primtal:rakna +5, ·primtal:begrepp +3, ·primtal:metod +4
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=egen&blad=3A: 7 grupper → ·delbarhet:begrepp +4, ·primtal:problem +2, ·delbarhet:konstruera +1, ·delbarhet:rakna +4
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=egen&blad=3B: 7 grupper → ·delbarhet:begrepp +4, ·primtal:problem +2, ·delbarhet:konstruera +1, ·delbarhet:rakna +4
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=egen&blad=4A: 7 grupper → ·primtal:problem +1, ·delbarhet:konstruera +2, ·primtal:resonera +1, ·primtal:begrepp +2, ·delbarhet:begrepp +1, ·primtal:metod +3, ·delbarhet:rakna +2
+✓ ak7/k1/d1-positionssystem/uppgift.html?moment=egen&blad=4B: 7 grupper → ·primtal:problem +1, ·delbarhet:konstruera +2, ·primtal:resonera +1, ·delbarhet:begrepp +2, ·primtal:begrepp +1, ·primtal:metod +3, ·delbarhet:rakna +2
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=addsub&blad=1A: 7 grupper → ·sub-begrepp:begrepp +1, ·add-begrepp:begrepp +4, ·add-begrepp:rakna +1, ·add-metoder:talsorterna +6, ·add-metoder:flytta-over +12, ·add-metoder:uppstallning +2, ·add-rakna:rakna +1, ·prio-samband:rakna +2
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=addsub&blad=1B: 7 grupper → ·sub-begrepp:begrepp +1, ·add-begrepp:begrepp +4, ·add-begrepp:rakna +1, ·add-metoder:talsorterna +6, ·add-metoder:flytta-over +12, ·add-metoder:uppstallning +2, ·add-rakna:rakna +1, ·prio-samband:rakna +2
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=addsub&blad=2A: 7 grupper → ·sub-begrepp:begrepp +2, ·sub-begrepp:rakna +2, ·sub-metoder:uppstallning +3, ·sub-metoder:bakifran +6, ·sub-metoder:okaminska +6, ·prio-samband:rakna +4, ·sub-rakna:rakna +4
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=addsub&blad=2B: 7 grupper → ·sub-begrepp:begrepp +2, ·sub-begrepp:rakna +2, ·sub-metoder:uppstallning +3, ·sub-metoder:bakifran +6, ·sub-metoder:okaminska +6, ·prio-samband:rakna +4, ·sub-rakna:rakna +4
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=addsub&blad=3A: 12 grupper → ·add-problem:problem +12, ·sub-problem:problem +12
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=addsub&blad=3B: 12 grupper → ·add-problem:problem +12, ·sub-problem:problem +12
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=addsub&blad=4A: 7 grupper → ·prio-samband:rakna +5, ·add-begrepp:begrepp +2, ·sub-rakna:rakna +2, ·prio-lagar:kommutativa +2, ·sub-problem:problem +2, ·add-metoder:uppstallning +1
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=addsub&blad=4B: 7 grupper → ·prio-samband:rakna +5, ·add-begrepp:begrepp +2, ·sub-rakna:rakna +2, ·prio-lagar:kommutativa +2, ·sub-problem:problem +2, ·add-metoder:uppstallning +1
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=mult&blad=1A: 5 grupper → ·mult-tabell:rakna +3, ·mult-begrepp:begrepp +2, ·mult-metoder:talsorterna +10, ·mult-metoder:dubbla +1, ·mult-metoder:uppstallning +4
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=mult&blad=1B: 5 grupper → ·mult-tabell:rakna +3, ·mult-begrepp:begrepp +2, ·mult-metoder:talsorterna +10, ·mult-metoder:dubbla +1, ·mult-metoder:uppstallning +4
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=mult&blad=2A: 5 grupper → ·mult-metoder:faktorer +9, ·mult-metoder:dubbla +11, ·mult-metoder:kompensation +9, ·prio-samband:rakna +1, ·mult-metoder:talsorterna +1, ·mult-metoder:uppstallning-stora +4
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=mult&blad=2B: 5 grupper → ·mult-metoder:faktorer +9, ·mult-metoder:dubbla +11, ·mult-metoder:kompensation +9, ·prio-samband:rakna +1, ·mult-metoder:talsorterna +1, ·mult-metoder:uppstallning-stora +4
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=mult&blad=3A: 7 grupper → ·mult-problem:problem +14
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=mult&blad=3B: 7 grupper → ·mult-problem:problem +14
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=mult&blad=4A: 6 grupper → ·mult-metoder:termer +6, ·mult-metoder:uppstallning +2, ·mult-begrepp:rakna +1, ·mult-problem:problem +2, ·prio-lagar:distributiva +1, ·mult-metoder:dubbla +1, ·prio-samband:rakna +1, ·mult-metoder:talsorterna +1
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=mult&blad=4B: 6 grupper → ·mult-metoder:termer +6, ·mult-metoder:uppstallning +2, ·mult-begrepp:rakna +1, ·mult-problem:problem +2, ·prio-lagar:distributiva +1, ·mult-metoder:dubbla +1, ·prio-samband:rakna +1, ·mult-metoder:talsorterna +1
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=div&blad=1A: 5 grupper → ·div-tabell:rakna +3, ·div-begrepp:begrepp +2, ·div-metoder:kort +9, ·prio-samband:rakna +1, ·div-begrepp:rakna +1
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=div&blad=1B: 5 grupper → ·div-tabell:rakna +3, ·div-begrepp:begrepp +2, ·div-metoder:kort +9, ·prio-samband:rakna +1, ·div-begrepp:rakna +1
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=div&blad=2A: 4 grupper → ·div-metoder:kort +13, ·prio-samband:rakna +2
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=div&blad=2B: 4 grupper → ·div-metoder:kort +13, ·prio-samband:rakna +2
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=div&blad=3A: 7 grupper → ·div-problem:problem +14
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=div&blad=3B: 7 grupper → ·div-problem:problem +14
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=div&blad=4A: 7 grupper → ·div-metoder:lang +2, ·prio-samband:rakna +1, ·div-problem:problem +3, ·div-begrepp:begrepp +3, ·div-metoder:kort +1
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=div&blad=4B: 7 grupper → ·div-metoder:lang +2, ·prio-samband:rakna +1, ·div-problem:problem +3, ·div-begrepp:begrepp +3, ·div-metoder:kort +1
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=1A: 4 grupper → ·prio-prioritering:rakna +18, ·prio-lagar:kommutativa +2, ·prio-lagar:associativa +4
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=1B: 4 grupper → ·prio-prioritering:rakna +18, ·prio-lagar:kommutativa +2, ·prio-lagar:associativa +4
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=2A: 4 grupper → ·prio-prioritering:rakna +13, ·prio-lagar:distributiva +7, ·prio-prioritering:metod +2
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=2B: 4 grupper → ·prio-prioritering:rakna +13, ·prio-lagar:distributiva +7, ·prio-prioritering:metod +2
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=3A: 6 grupper → ·prio-prioritering:metod +12
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=3B: 6 grupper → ·prio-prioritering:metod +12
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=4A: 6 grupper → ·prio-prioritering:rakna +8, ·prio-lagar:distributiva +4
+✓ ak7/k1/d2-fyraraknesatt/uppgift.html?moment=prio&blad=4B: 6 grupper → ·prio-prioritering:rakna +8, ·prio-lagar:distributiva +4
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=1A: 8 grupper → ·neg-begrepp:begrepp +30
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=1B: 8 grupper → ·neg-begrepp:begrepp +30
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=2A: 5 grupper → ·neg-rakna:addsub +17
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=2B: 5 grupper → ·neg-rakna:addsub +17
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=3A: 5 grupper → ·neg-rakna:addsub +18
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=3B: 5 grupper → ·neg-rakna:addsub +18
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=4A: 6 grupper → ·neg-rakna:addsub +11
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=4B: 6 grupper → ·neg-rakna:addsub +11
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=5A: 7 grupper → ·neg-rakna:addsub +11, ·neg-begrepp:begrepp +3
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=negativa&blad=5B: 7 grupper → ·neg-rakna:addsub +11, ·neg-begrepp:begrepp +3
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=1A: 5 grupper → ·neg-rakna:multdiv +20
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=1B: 5 grupper → ·neg-rakna:multdiv +20
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=2A: 4 grupper → ·neg-rakna:multdiv +18
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=2B: 4 grupper → ·neg-rakna:multdiv +18
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=3A: 4 grupper → ·neg-rakna:multdiv +8
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=3B: 4 grupper → ·neg-rakna:multdiv +8
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=4A: 6 grupper → ·neg-rakna:multdiv +7
+✓ ak7/k1/d3-negativa-tal/uppgift.html?moment=multdiv&blad=4B: 6 grupper → ·neg-rakna:multdiv +7
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=1A: 4 grupper → ·bd-vaxla:rakna +8, ·bd-tillbrak:rakna +7
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=1B: 4 grupper → ·bd-vaxla:rakna +8, ·bd-tillbrak:rakna +7
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=2A: 6 grupper → ·bd-vaxla:rakna +12, ·bd-tillbrak:rakna +3
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=2B: 6 grupper → ·bd-vaxla:rakna +12, ·bd-tillbrak:rakna +3
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=3A: 6 grupper → ·bd-vaxla:rakna +11, ·bd-tillbrak:rakna +1
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=3B: 6 grupper → ·bd-vaxla:rakna +11, ·bd-tillbrak:rakna +1
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=4A: 8 grupper → ·bd-vaxla:rakna +9, ·bd-tillbrak:rakna +5, ·bd-forlang:rakna +2
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=brakdec&blad=4B: 8 grupper → ·bd-vaxla:rakna +9, ·bd-tillbrak:rakna +5, ·bd-forlang:rakna +2
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=1A: 4 grupper → ·bd-hundra:rakna +8, ·bd-forlang:rakna +4
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=1B: 4 grupper → ·bd-hundra:rakna +8, ·bd-forlang:rakna +4
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=2A: 4 grupper → ·bd-hundra:rakna +4, ·bd-forlang:rakna +7
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=2B: 4 grupper → ·bd-hundra:rakna +4, ·bd-forlang:rakna +7
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=3A: 5 grupper → ·bd-hundra:rakna +3, ·bd-forlang:rakna +4
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=3B: 5 grupper → ·bd-hundra:rakna +3, ·bd-forlang:rakna +4
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=4A: 4 grupper → ·bd-hundra:rakna +4, ·bd-forlang:rakna +3
+✓ ak7/k1/d4-brak-decimal/uppgift.html?moment=hundra&blad=4B: 4 grupper → ·bd-hundra:rakna +4, ·bd-forlang:rakna +3
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=mult&blad=1A: 4 grupper → ·mult-rakna:pow10 +14
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=mult&blad=1B: 4 grupper → ·mult-rakna:pow10 +14
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=mult&blad=2A: 4 grupper → ·mult-rakna:pow10 +14
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=mult&blad=2B: 4 grupper → ·mult-rakna:pow10 +14
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=mult&blad=3A: 6 grupper → ·mult-rakna:pow10 +12
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=mult&blad=3B: 6 grupper → ·mult-rakna:pow10 +12
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=mult&blad=4A: 6 grupper → ·mult-rakna:pow10 +9
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=mult&blad=4B: 6 grupper → ·mult-rakna:pow10 +9
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=div&blad=1A: 4 grupper → ·div-rakna:pow10 +15
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=div&blad=1B: 4 grupper → ·div-rakna:pow10 +15
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=div&blad=2A: 4 grupper → ·div-rakna:pow10 +14
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=div&blad=2B: 4 grupper → ·div-rakna:pow10 +14
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=div&blad=3A: 6 grupper → ·div-rakna:pow10 +12
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=div&blad=3B: 6 grupper → ·div-rakna:pow10 +12
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=div&blad=4A: 7 grupper → ·div-rakna:pow10 +13
+✓ ak7/k1/d5-tiopotenser/uppgift.html?moment=div&blad=4B: 7 grupper → ·div-rakna:pow10 +13
+✓ ak7/k1/d5-tiopotenser/uppgift.html?test=mult-test1: 8 grupper → ·mult-rakna:pow10 +13
+✓ ak7/k1/d5-tiopotenser/uppgift.html?test=div-test1: 8 grupper → ·div-rakna:pow10 +13
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=stora&blad=1A: 4 grupper → ·mult-rakna:stora +14
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=stora&blad=1B: 4 grupper → ·mult-rakna:stora +14
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=stora&blad=2A: 3 grupper → ·mult-rakna:stora +8
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=stora&blad=2B: 3 grupper → ·mult-rakna:stora +8
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=stora&blad=3A: 4 grupper → ·mult-rakna:stora +8
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=stora&blad=3B: 4 grupper → ·mult-rakna:stora +8
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=stora&blad=4A: 5 grupper → ·mult-rakna:stora +7
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=stora&blad=4B: 5 grupper → ·mult-rakna:stora +7
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=1A: 5 grupper → ·mult-rakna:sma +20
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=1B: 5 grupper → ·mult-rakna:sma +20
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=2A: 5 grupper → ·mult-rakna:sma +39
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=2B: 5 grupper → ·mult-rakna:sma +39
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=3A: 4 grupper → ·mult-rakna:sma +8
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=3B: 4 grupper → ·mult-rakna:sma +8
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=4A: 6 grupper → ·mult-rakna:sma +11
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=sma&blad=4B: 6 grupper → ·mult-rakna:sma +11
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=storasma&blad=1A: 4 grupper → ·mult-rakna:storasma +13
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=storasma&blad=1B: 4 grupper → ·mult-rakna:storasma +13
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=storasma&blad=2A: 3 grupper → ·mult-rakna:storasma +8
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=storasma&blad=2B: 3 grupper → ·mult-rakna:storasma +8
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=storasma&blad=3A: 5 grupper → ·mult-rakna:storasma +10
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=storasma&blad=3B: 5 grupper → ·mult-rakna:storasma +10
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=storasma&blad=4A: 5 grupper → ·mult-rakna:storasma +7
+✓ ak7/k1/d6-multiplikation/uppgift.html?moment=storasma&blad=4B: 5 grupper → ·mult-rakna:storasma +7
+✓ ak7/k1/d6-multiplikation/uppgift.html?test=stora-test1: 7 grupper → ·mult-rakna:stora +10
+✓ ak7/k1/d6-multiplikation/uppgift.html?test=sma-test1: 7 grupper → ·mult-rakna:sma +11
+✓ ak7/k1/d6-multiplikation/uppgift.html?test=storasma-test1: 7 grupper → ·mult-rakna:storasma +10
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=1A: 4 grupper → ·div-rakna:stora +14
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=1B: 4 grupper → ·div-rakna:stora +14
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=2A: 3 grupper → ·div-rakna:stora +9
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=2B: 3 grupper → ·div-rakna:stora +9
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=3A: 5 grupper → ·div-rakna:stora +10
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=3B: 5 grupper → ·div-rakna:stora +10
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=4A: 5 grupper → ·div-rakna:stora +5
+✓ ak7/k1/d7-division/uppgift.html?moment=stora&blad=4B: 5 grupper → ·div-rakna:stora +5
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=1A: 5 grupper → ·div-rakna:sma +22
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=1B: 5 grupper → ·div-rakna:sma +22
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2A: 5 grupper → ·div-rakna:sma +4
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=2B: 5 grupper → ·div-rakna:sma +4
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=3A: 5 grupper → ·div-rakna:sma +10
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=3B: 5 grupper → ·div-rakna:sma +10
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=4A: 6 grupper → ·div-rakna:sma +8
+✓ ak7/k1/d7-division/uppgift.html?moment=sma&blad=4B: 6 grupper → ·div-rakna:sma +8
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=1A: 4 grupper → ·div-rakna:storasma +11
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=1B: 4 grupper → ·div-rakna:storasma +11
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=2A: 3 grupper → ·div-rakna:storasma +8
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=2B: 3 grupper → ·div-rakna:storasma +8
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=3A: 5 grupper → ·div-rakna:storasma +10
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=3B: 5 grupper → ·div-rakna:storasma +10
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=4A: 5 grupper → ·div-rakna:storasma +7
+✓ ak7/k1/d7-division/uppgift.html?moment=storasma&blad=4B: 5 grupper → ·div-rakna:storasma +7
+✓ ak7/k1/d7-division/uppgift.html?test=stora-test1: 7 grupper → ·div-rakna:stora +9
+✓ ak7/k1/d7-division/uppgift.html?test=sma-test1: 7 grupper → ·div-rakna:sma +10
+✓ ak7/k1/d7-division/uppgift.html?test=storasma-test1: 7 grupper → ·div-rakna:storasma +7
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=1A: 4 grupper → ·avr-avrundning:begrepp +16
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=1B: 4 grupper → ·avr-avrundning:begrepp +16
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=2A: 5 grupper → ·avr-avrundning:begrepp +36
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=2B: 5 grupper → ·avr-avrundning:begrepp +36
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=3A: 5 grupper → ·avr-avrundning:begrepp +5
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=3B: 5 grupper → ·avr-avrundning:begrepp +5
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=4A: 4 grupper → ·avr-avrundning:begrepp +6
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=avrundning&blad=4B: 4 grupper → ·avr-avrundning:begrepp +6
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1A: 4 grupper → ·avr-overslag:rakna +22
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=1B: 4 grupper → ·avr-overslag:rakna +22
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=2A: 4 grupper → ·avr-overslag:rakna +10
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=2B: 4 grupper → ·avr-overslag:rakna +10
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=3A: 5 grupper → ·avr-overslag:rakna +9
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=3B: 5 grupper → ·avr-overslag:rakna +9
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=4A: 5 grupper → ·avr-overslag:rakna +6
+✓ ak7/k1/d8-avrundning/uppgift.html?moment=overslag&blad=4B: 5 grupper → ·avr-overslag:rakna +6
+✓ ak7/k1/d8-avrundning/uppgift.html?test=avrundning-test1: 7 grupper → ·avr-avrundning:begrepp +11
+✓ ak7/k1/d8-avrundning/uppgift.html?test=overslag-test1: 7 grupper → ·avr-overslag:rakna +12
+✓ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-figur&blad=1A: 4 grupper → k2·andel-figur:rakna +8
+✓ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-figur&blad=1B: 4 grupper → k2·andel-figur:rakna +8
+✓ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-figur&blad=2A: 4 grupper → k2·andel-figur:rakna +4
+✓ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-figur&blad=2B: 4 grupper → k2·andel-figur:rakna +4
+✓ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-figur&blad=3A: 3 grupper → k2·andel-figur:rakna +8
+✓ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-figur&blad=3B: 2 grupper → k2·andel-figur:rakna +5
+✓ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-tallinje&blad=1A: 4 grupper → k2·andel-tallinje:begrepp +13
+✓ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-tallinje&blad=1B: 4 grupper → k2·andel-tallinje:begrepp +13
+✓ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-tallinje&blad=2A: 4 grupper → k2·andel-tallinje:begrepp +4
+✓ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-tallinje&blad=2B: 4 grupper → k2·andel-tallinje:begrepp +4
+✓ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-tallinje&blad=3A: 2 grupper → k2·andel-tallinje:begrepp +12
+✓ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-tallinje&blad=3B: 2 grupper → k2·andel-tallinje:begrepp +12
+✓ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-antal&blad=1A: 3 grupper → k2·andel-antal:rakna +8
+✓ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-antal&blad=1B: 3 grupper → k2·andel-antal:rakna +8
+✓ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-antal&blad=2A: 4 grupper → k2·andel-antal:rakna +4
+✓ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-antal&blad=2B: 4 grupper → k2·andel-antal:rakna +4
+✓ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-antal&blad=3A: 3 grupper → k2·andel-antal:rakna +3
+✓ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-antal&blad=3B: 3 grupper → k2·andel-antal:rakna +3
+✗ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-hela&blad=1A: LIVE k2·andel-hela:resonera ratt fick 9 nya försök, väntat 10
+✗ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-hela&blad=1A: LIVE k2·andel-hela:resonera fel fick 1 nya försök, väntat 0
+✗ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-hela&blad=1B: LIVE k2·andel-hela:resonera ratt fick 9 nya försök, väntat 10
+✗ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-hela&blad=1B: LIVE k2·andel-hela:resonera fel fick 1 nya försök, väntat 0
+✓ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-hela&blad=2A: 4 grupper → k2·andel-hela:resonera +4
+✓ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-hela&blad=2B: 4 grupper → k2·andel-hela:resonera +4
+✗ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-hela&blad=3A: LIVE k2·andel-hela:resonera ratt fick 3 nya försök, väntat 4
+✗ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-hela&blad=3A: LIVE k2·andel-hela:resonera fel fick 1 nya försök, väntat 0
+✗ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-hela&blad=3B: LIVE k2·andel-hela:resonera ratt fick 3 nya försök, väntat 4
+✗ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-hela&blad=3B: LIVE k2·andel-hela:resonera fel fick 1 nya försök, väntat 0
+✓ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-kontra&blad=1A: 3 grupper → k2·andel-kontra:resonera +4
+✓ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-kontra&blad=1B: 3 grupper → k2·andel-kontra:resonera +4
+✓ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-kontra&blad=2A: 3 grupper → k2·andel-kontra:resonera +4
+✓ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-kontra&blad=2B: 3 grupper → k2·andel-kontra:resonera +4
+✓ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-kontra&blad=3A: 2 grupper → k2·andel-kontra:resonera +8
+✓ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-kontra&blad=3B: 2 grupper → k2·andel-kontra:resonera +8
+✓ ak7/k2/d1-andel-antal/uppgift.html?test=figur1: 2 grupper → k2·andel-figur:rakna +4
+✓ ak7/k2/d1-andel-antal/uppgift.html?test=tallinje1: 3 grupper → k2·andel-tallinje:begrepp +6
+✓ ak7/k2/d1-andel-antal/uppgift.html?test=antal1: 3 grupper → k2·andel-antal:rakna +3
+✓ ak7/k2/d1-andel-antal/uppgift.html?test=hela1: 3 grupper → k2·andel-hela:resonera +4
+✓ ak7/k2/d1-andel-antal/uppgift.html?test=kontra1: 3 grupper → k2·andel-kontra:resonera +5
+✓ ak7/k2/d2-byta-form/uppgift.html?moment=bf-blandad&blad=1A: 3 grupper → k2·brak-blandad:rakna +10
+✓ ak7/k2/d2-byta-form/uppgift.html?moment=bf-blandad&blad=1B: 3 grupper → k2·brak-blandad:rakna +10
+✓ ak7/k2/d2-byta-form/uppgift.html?moment=bf-blandad&blad=2A: 4 grupper → k2·brak-blandad:rakna +4
+✓ ak7/k2/d2-byta-form/uppgift.html?moment=bf-blandad&blad=2B: 4 grupper → k2·brak-blandad:rakna +4
+✓ ak7/k2/d2-byta-form/uppgift.html?moment=bf-blandad&blad=3A: 4 grupper → k2·brak-blandad:rakna +14
+✓ ak7/k2/d2-byta-form/uppgift.html?moment=bf-blandad&blad=3B: 4 grupper → k2·brak-blandad:rakna +14
+✓ ak7/k2/d2-byta-form/uppgift.html?moment=bf-decimal&blad=1A: 4 grupper → k2·brak-blandad:dec-blandad +14
+✓ ak7/k2/d2-byta-form/uppgift.html?moment=bf-decimal&blad=1B: 4 grupper → k2·brak-blandad:dec-blandad +14
+✓ ak7/k2/d2-byta-form/uppgift.html?moment=bf-decimal&blad=2A: 4 grupper → k2·brak-blandad:dec-blandad +4
+✓ ak7/k2/d2-byta-form/uppgift.html?moment=bf-decimal&blad=2B: 4 grupper → k2·brak-blandad:dec-blandad +4
+✓ ak7/k2/d2-byta-form/uppgift.html?moment=bf-decimal&blad=3A: 3 grupper → k2·brak-blandad:dec-blandad +10
+✓ ak7/k2/d2-byta-form/uppgift.html?moment=bf-decimal&blad=3B: 3 grupper → k2·brak-blandad:dec-blandad +10
+✓ ak7/k2/d2-byta-form/uppgift.html?moment=bf-tid&blad=1A: 3 grupper → k2·brak-tid:rakna +12
+✓ ak7/k2/d2-byta-form/uppgift.html?moment=bf-tid&blad=1B: 3 grupper → k2·brak-tid:rakna +12
+✓ ak7/k2/d2-byta-form/uppgift.html?moment=bf-tid&blad=2A: 4 grupper → k2·brak-tid:rakna +4
+✓ ak7/k2/d2-byta-form/uppgift.html?moment=bf-tid&blad=2B: 4 grupper → k2·brak-tid:rakna +4
+✓ ak7/k2/d2-byta-form/uppgift.html?moment=bf-tid&blad=3A: 4 grupper → k2·brak-tid:rakna +4
+✓ ak7/k2/d2-byta-form/uppgift.html?moment=bf-tid&blad=3B: 4 grupper → k2·brak-tid:rakna +4
+✓ ak7/k2/d2-byta-form/uppgift.html?test=blandad1: 3 grupper → k2·brak-blandad:rakna +5
+✓ ak7/k2/d2-byta-form/uppgift.html?test=decblandad1: 3 grupper → k2·brak-blandad:dec-blandad +6
+✓ ak7/k2/d2-byta-form/uppgift.html?test=tid1: 4 grupper → k2·brak-tid:rakna +4
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=1A: 4 grupper → k2·brak-forlanga:rakna +17
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=1B: 4 grupper → k2·brak-forlanga:rakna +17
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=2A: 4 grupper → k2·brak-forlanga:rakna +4
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=2B: 4 grupper → k2·brak-forlanga:rakna +4
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=3A: 1 grupper → k2·brak-forlanga:rakna +4
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forlanga&blad=3B: 1 grupper → k2·brak-forlanga:rakna +4
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=1A: 3 grupper → k2·brak-likformig:rakna +10
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=1B: 3 grupper → k2·brak-likformig:rakna +10
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=2A: 4 grupper → k2·brak-likformig:rakna +4
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=2B: 4 grupper → k2·brak-likformig:rakna +4
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=3A: 3 grupper → k2·brak-likformig:rakna +8
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-likformig&blad=3B: 3 grupper → k2·brak-likformig:rakna +8
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=1A: 5 grupper → k2·brak-forkorta:rakna +16
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=1B: 5 grupper → k2·brak-forkorta:rakna +16
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=2A: 4 grupper → k2·brak-forkorta:rakna +4
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=2B: 4 grupper → k2·brak-forkorta:rakna +4
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=3A: 5 grupper → k2·brak-forkorta:rakna +17
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-forkorta&blad=3B: 5 grupper → k2·brak-forkorta:rakna +17
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=1A: 3 grupper → k2·brak-mgn:rakna +12
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=1B: 3 grupper → k2·brak-mgn:rakna +12
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=2A: 4 grupper → k2·brak-mgn:rakna +8
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=2B: 4 grupper → k2·brak-mgn:rakna +8
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=3A: 2 grupper → k2·brak-mgn:rakna +10
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?moment=ff-mgn&blad=3B: 2 grupper → k2·brak-mgn:rakna +10
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?test=forlanga1: 3 grupper → k2·brak-forlanga:rakna +5
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?test=likformig1: 3 grupper → k2·brak-likformig:rakna +4
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?test=forkorta1: 2 grupper → k2·brak-forkorta:rakna +3
+✓ ak7/k2/d3-forlanga-forkorta/uppgift.html?test=mgn1: 2 grupper → k2·brak-mgn:rakna +5
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-lika&blad=1A: 3 grupper → k2·brak-jmf-lika:begrepp +10
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-lika&blad=1B: 3 grupper → k2·brak-jmf-lika:begrepp +10
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-lika&blad=2A: 3 grupper → k2·brak-jmf-lika:begrepp +3
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-lika&blad=2B: 3 grupper → k2·brak-jmf-lika:begrepp +3
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-lika&blad=3A: 3 grupper → k2·brak-jmf-lika:begrepp +5
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-lika&blad=3B: 3 grupper → k2·brak-jmf-lika:begrepp +5
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=1A: 4 grupper → k2·brak-jmf-riktmark:begrepp +19
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=1B: 4 grupper → k2·brak-jmf-riktmark:begrepp +19
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=2A: 3 grupper → k2·brak-jmf-riktmark:begrepp +3
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=2B: 3 grupper → k2·brak-jmf-riktmark:begrepp +3
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=3A: 2 grupper → k2·brak-jmf-riktmark:begrepp +8
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-riktmark&blad=3B: 2 grupper → k2·brak-jmf-riktmark:begrepp +8
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-ordna&blad=1A: 2 grupper → k2·brak-jmf-ordna:resonera +12
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-ordna&blad=1B: 2 grupper → k2·brak-jmf-ordna:resonera +12
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-ordna&blad=2A: 2 grupper → k2·brak-jmf-ordna:resonera +8
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-ordna&blad=2B: 2 grupper → k2·brak-jmf-ordna:resonera +8
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-ordna&blad=3A: 2 grupper → k2·brak-jmf-ordna:resonera +11
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-ordna&blad=3B: 2 grupper → k2·brak-jmf-ordna:resonera +11
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-summa&blad=1A: 1 grupper → k2·brak-jmf-summa:resonera +4
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-summa&blad=1B: 1 grupper → k2·brak-jmf-summa:resonera +4
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-summa&blad=2A: 2 grupper → k2·brak-jmf-summa:resonera +2
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-summa&blad=2B: 2 grupper → k2·brak-jmf-summa:resonera +2
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-summa&blad=3A: 1 grupper → k2·brak-jmf-summa:resonera +3
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-summa&blad=3B: 1 grupper → k2·brak-jmf-summa:resonera +3
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-konstr&blad=1A: 2 grupper → k2·brak-jmf-konstr:resonera +2
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-konstr&blad=1B: 2 grupper → k2·brak-jmf-konstr:resonera +2
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-konstr&blad=3A: 2 grupper → k2·brak-jmf-konstr:resonera +2
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?moment=jb-konstr&blad=3B: 2 grupper → k2·brak-jmf-konstr:resonera +2
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?test=lika1: 2 grupper → k2·brak-jmf-lika:begrepp +4
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?test=riktmark1: 3 grupper → k2·brak-jmf-riktmark:begrepp +5
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?test=ordna1: 1 grupper → k2·brak-jmf-ordna:resonera +8
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?test=summa1: 1 grupper → k2·brak-jmf-summa:resonera +2
+✓ ak7/k2/d4-jamfora-brak/uppgift.html?test=konstr1: 2 grupper → k2·brak-jmf-konstr:resonera +2
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=1A: LIVE k2·brak-add:rakna ratt fick 2 nya försök, väntat 13
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=1A: LIVE k2·brak-add:rakna fel fick 11 nya försök, väntat 0
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=1B: LIVE k2·brak-add:rakna ratt fick 2 nya försök, väntat 13
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=1B: LIVE k2·brak-add:rakna fel fick 11 nya försök, väntat 0
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=2A: LIVE k2·brak-add:rakna ratt fick 0 nya försök, väntat 4
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=2A: LIVE k2·brak-add:rakna fel fick 4 nya försök, väntat 0
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=2B: LIVE k2·brak-add:rakna ratt fick 0 nya försök, väntat 4
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=2B: LIVE k2·brak-add:rakna fel fick 4 nya försök, väntat 0
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=3A: LIVE k2·brak-add:rakna ratt fick 1 nya försök, väntat 10
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=3A: LIVE k2·brak-add:rakna fel fick 9 nya försök, väntat 0
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=3B: LIVE k2·brak-add:rakna ratt fick 1 nya försök, väntat 9
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-add&blad=3B: LIVE k2·brak-add:rakna fel fick 8 nya försök, väntat 0
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-heltal&blad=1A: LIVE k2·brak-sub:heltal ratt fick 2 nya försök, väntat 9
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-heltal&blad=1A: LIVE k2·brak-sub:heltal fel fick 7 nya försök, väntat 0
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-heltal&blad=1B: LIVE k2·brak-sub:heltal ratt fick 2 nya försök, väntat 9
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-heltal&blad=1B: LIVE k2·brak-sub:heltal fel fick 7 nya försök, väntat 0
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-heltal&blad=2A: LIVE k2·brak-sub:heltal ratt fick 0 nya försök, väntat 3
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-heltal&blad=2A: LIVE k2·brak-sub:heltal fel fick 3 nya försök, väntat 0
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-heltal&blad=2B: LIVE k2·brak-sub:heltal ratt fick 0 nya försök, väntat 3
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-heltal&blad=2B: LIVE k2·brak-sub:heltal fel fick 3 nya försök, väntat 0
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-heltal&blad=3A: LIVE k2·brak-sub:heltal ratt fick 1 nya försök, väntat 6
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-heltal&blad=3A: LIVE k2·brak-sub:heltal fel fick 5 nya försök, väntat 0
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-heltal&blad=3B: LIVE k2·brak-sub:heltal ratt fick 1 nya försök, väntat 6
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-heltal&blad=3B: LIVE k2·brak-sub:heltal fel fick 5 nya försök, väntat 0
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=1A: LIVE k2·brak-sub:rakna ratt fick 0 nya försök, väntat 11
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=1A: LIVE k2·brak-sub:rakna fel fick 11 nya försök, väntat 0
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=1B: LIVE k2·brak-sub:rakna ratt fick 0 nya försök, väntat 11
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=1B: LIVE k2·brak-sub:rakna fel fick 11 nya försök, väntat 0
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=2A: LIVE k2·brak-sub:rakna ratt fick 0 nya försök, väntat 4
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=2A: LIVE k2·brak-sub:rakna fel fick 4 nya försök, väntat 0
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=2B: LIVE k2·brak-sub:rakna ratt fick 0 nya försök, väntat 4
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=2B: LIVE k2·brak-sub:rakna fel fick 4 nya försök, väntat 0
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=3A: LIVE k2·brak-sub:rakna ratt fick 2 nya försök, väntat 9
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=3A: LIVE k2·brak-sub:rakna fel fick 7 nya försök, väntat 0
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=3B: LIVE k2·brak-sub:rakna ratt fick 2 nya försök, väntat 9
+✗ ak7/k2/d5-addsub-brak/uppgift.html?moment=as-sub&blad=3B: LIVE k2·brak-sub:rakna fel fick 7 nya försök, väntat 0
+✗ ak7/k2/d5-addsub-brak/uppgift.html?test=add1: LIVE k2·brak-add:rakna ratt fick 0 nya försök, väntat 4
+✗ ak7/k2/d5-addsub-brak/uppgift.html?test=add1: LIVE k2·brak-add:rakna fel fick 4 nya försök, väntat 0
+✗ ak7/k2/d5-addsub-brak/uppgift.html?test=heltal1: LIVE k2·brak-sub:heltal ratt fick 0 nya försök, väntat 3
+✗ ak7/k2/d5-addsub-brak/uppgift.html?test=heltal1: LIVE k2·brak-sub:heltal fel fick 3 nya försök, väntat 0
+✗ ak7/k2/d5-addsub-brak/uppgift.html?test=sub1: LIVE k2·brak-sub:rakna ratt fick 0 nya försök, väntat 4
+✗ ak7/k2/d5-addsub-brak/uppgift.html?test=sub1: LIVE k2·brak-sub:rakna fel fick 4 nya försök, väntat 0
+✗ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=1A: LIVE k2·brak-mult-rakna:rakna ratt fick 12 nya försök, väntat 31
+✗ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=1A: LIVE k2·brak-mult-rakna:rakna fel fick 19 nya försök, väntat 0
+✗ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=1B: LIVE k2·brak-mult-rakna:rakna ratt fick 12 nya försök, väntat 31
+✗ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=1B: LIVE k2·brak-mult-rakna:rakna fel fick 19 nya försök, väntat 0
+✗ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=2A: LIVE k2·brak-mult-rakna:rakna ratt fick 1 nya försök, väntat 4
+✗ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=2A: LIVE k2·brak-mult-rakna:rakna fel fick 3 nya försök, väntat 0
+✗ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=2B: LIVE k2·brak-mult-rakna:rakna ratt fick 2 nya försök, väntat 4
+✗ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=2B: LIVE k2·brak-mult-rakna:rakna fel fick 2 nya försök, väntat 0
+✗ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=3A: LIVE k2·brak-mult-rakna:rakna ratt fick 5 nya försök, väntat 28
+✗ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=3A: LIVE k2·brak-mult-rakna:rakna fel fick 23 nya försök, väntat 0
+✗ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=3B: LIVE k2·brak-mult-rakna:rakna ratt fick 5 nya försök, väntat 28
+✗ ak7/k2/d6-multiplikation-brak/uppgift.html?moment=mb-mult&blad=3B: LIVE k2·brak-mult-rakna:rakna fel fick 23 nya försök, väntat 0
+✗ ak7/k2/d6-multiplikation-brak/uppgift.html?test=mult1: LIVE k2·brak-mult-rakna:rakna ratt fick 1 nya försök, väntat 5
+✗ ak7/k2/d6-multiplikation-brak/uppgift.html?test=mult1: LIVE k2·brak-mult-rakna:rakna fel fick 4 nya försök, väntat 0
+✗ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=1A: LIVE k2·brak-div-bh:rakna ratt fick 0 nya försök, väntat 5
+✗ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=1A: LIVE k2·brak-div-bh:rakna fel fick 5 nya försök, väntat 0
+✗ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=1B: LIVE k2·brak-div-bh:rakna ratt fick 0 nya försök, väntat 5
+✗ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=1B: LIVE k2·brak-div-bh:rakna fel fick 5 nya försök, väntat 0
+✗ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=2A: LIVE k2·brak-div-bh:rakna ratt fick 0 nya försök, väntat 2
+✗ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=2A: LIVE k2·brak-div-bh:rakna fel fick 2 nya försök, väntat 0
+✗ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=2B: LIVE k2·brak-div-bh:rakna ratt fick 0 nya försök, väntat 2
+✗ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=2B: LIVE k2·brak-div-bh:rakna fel fick 2 nya försök, väntat 0
+✗ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=3A: LIVE k2·brak-div-bh:rakna ratt fick 0 nya försök, väntat 4
+✗ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=3A: LIVE k2·brak-div-bh:rakna fel fick 4 nya försök, väntat 0
+✗ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=3B: LIVE k2·brak-div-bh:rakna ratt fick 0 nya försök, väntat 4
+✗ ak7/k2/d7-division-brak/uppgift.html?moment=db-bh&blad=3B: LIVE k2·brak-div-bh:rakna fel fick 4 nya försök, väntat 0
+✗ ak7/k2/d7-division-brak/uppgift.html?moment=db-hb&blad=1A: LIVE k2·brak-div-hb:rakna ratt fick 0 nya försök, väntat 5
+✗ ak7/k2/d7-division-brak/uppgift.html?moment=db-hb&blad=1A: LIVE k2·brak-div-hb:rakna fel fick 5 nya försök, väntat 0
+✗ ak7/k2/d7-division-brak/uppgift.html?moment=db-hb&blad=1B: LIVE k2·brak-div-hb:rakna ratt fick 0 nya försök, väntat 5
+✗ ak7/k2/d7-division-brak/uppgift.html?moment=db-hb&blad=1B: LIVE k2·brak-div-hb:rakna fel fick 5 nya försök, väntat 0
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-hb&blad=2A: 2 grupper → k2·brak-div-hb:rakna +2
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-hb&blad=2B: 2 grupper → k2·brak-div-hb:rakna +2
+✗ ak7/k2/d7-division-brak/uppgift.html?moment=db-hb&blad=3A: LIVE k2·brak-div-hb:rakna ratt fick 0 nya försök, väntat 3
+✗ ak7/k2/d7-division-brak/uppgift.html?moment=db-hb&blad=3A: LIVE k2·brak-div-hb:rakna fel fick 3 nya försök, väntat 0
+✗ ak7/k2/d7-division-brak/uppgift.html?moment=db-hb&blad=3B: LIVE k2·brak-div-hb:rakna ratt fick 0 nya försök, väntat 3
+✗ ak7/k2/d7-division-brak/uppgift.html?moment=db-hb&blad=3B: LIVE k2·brak-div-hb:rakna fel fick 3 nya försök, väntat 0
+✗ ak7/k2/d7-division-brak/uppgift.html?moment=db-bb&blad=1A: LIVE k2·brak-div-bb:rakna ratt fick 0 nya försök, väntat 3
+✗ ak7/k2/d7-division-brak/uppgift.html?moment=db-bb&blad=1A: LIVE k2·brak-div-bb:rakna fel fick 3 nya försök, väntat 0
+✗ ak7/k2/d7-division-brak/uppgift.html?moment=db-bb&blad=1B: LIVE k2·brak-div-bb:rakna ratt fick 0 nya försök, väntat 3
+✗ ak7/k2/d7-division-brak/uppgift.html?moment=db-bb&blad=1B: LIVE k2·brak-div-bb:rakna fel fick 3 nya försök, väntat 0
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bb&blad=2A: 1 grupper → k2·brak-div-bb:rakna +1
+✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bb&blad=2B: 1 grupper → k2·brak-div-bb:rakna +1
+✗ ak7/k2/d7-division-brak/uppgift.html?moment=db-bb&blad=3A: LIVE k2·brak-div-bb:rakna ratt fick 0 nya försök, väntat 3
+✗ ak7/k2/d7-division-brak/uppgift.html?moment=db-bb&blad=3A: LIVE k2·brak-div-bb:rakna fel fick 3 nya försök, väntat 0
+✗ ak7/k2/d7-division-brak/uppgift.html?moment=db-bb&blad=3B: LIVE k2·brak-div-bb:rakna ratt fick 0 nya försök, väntat 3
+✗ ak7/k2/d7-division-brak/uppgift.html?moment=db-bb&blad=3B: LIVE k2·brak-div-bb:rakna fel fick 3 nya försök, väntat 0
+✗ ak7/k2/d7-division-brak/uppgift.html?test=bh1: LIVE k2·brak-div-bh:rakna ratt fick 0 nya försök, väntat 2
+✗ ak7/k2/d7-division-brak/uppgift.html?test=bh1: LIVE k2·brak-div-bh:rakna fel fick 2 nya försök, väntat 0
+✗ ak7/k2/d7-division-brak/uppgift.html?test=hb1: LIVE k2·brak-div-hb:rakna ratt fick 0 nya försök, väntat 2
+✗ ak7/k2/d7-division-brak/uppgift.html?test=hb1: LIVE k2·brak-div-hb:rakna fel fick 2 nya försök, väntat 0
+✗ ak7/k2/d7-division-brak/uppgift.html?test=bb1: LIVE k2·brak-div-bb:rakna ratt fick 0 nya försök, väntat 2
+✗ ak7/k2/d7-division-brak/uppgift.html?test=bb1: LIVE k2·brak-div-bb:rakna fel fick 2 nya försök, väntat 0
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=tolka&blad=1A: 8 grupper → k3·alg-berakna:rakna +3, k3·alg-skriva:kommunikation +8, k3·alg-tolka:begrepp +3
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=tolka&blad=1B: 8 grupper → k3·alg-berakna:rakna +6, k3·alg-skriva:kommunikation +5, k3·alg-tolka:begrepp +4
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=tolka&blad=2A: 8 grupper → k3·alg-skriva:kommunikation +11, k3·alg-berakna:rakna +2, k3·alg-tolka:begrepp +1
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=tolka&blad=2B: 8 grupper → k3·alg-skriva:kommunikation +14, k3·alg-berakna:rakna +3, k3·alg-tolka:begrepp +3
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=tolka&blad=3A: 8 grupper → k3·alg-skriva:kommunikation +11, k3·alg-berakna:rakna +6, k3·alg-tolka:begrepp +5
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=tolka&blad=3B: 8 grupper → k3·alg-tolka:begrepp +7, k3·alg-skriva:kommunikation +13, k3·alg-berakna:rakna +6
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=prio&blad=1A: 4 grupper → ·prio-prioritering:rakna +21
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=prio&blad=1B: 4 grupper → ·prio-prioritering:rakna +21
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=prio&blad=2A: 4 grupper → ·prio-prioritering:rakna +23
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=prio&blad=2B: 4 grupper → ·prio-prioritering:rakna +23
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=rakna&blad=1A: 5 grupper → k3·alg-berakna:rakna +30
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=rakna&blad=1B: 5 grupper → k3·alg-berakna:rakna +30
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=rakna&blad=2A: 5 grupper → k3·alg-berakna:rakna +27
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?moment=rakna&blad=2B: 5 grupper → k3·alg-berakna:rakna +27
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test1: 8 grupper → ·prio-prioritering:rakna +9, k3·alg-berakna:rakna +12, k3·alg-skriva:kommunikation +5, k3·alg-tolka:begrepp +2
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test2: 8 grupper → ·prio-prioritering:rakna +12, k3·alg-berakna:rakna +11, k3·alg-skriva:kommunikation +5, k3·alg-tolka:begrepp +2
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test3: 8 grupper → ·prio-prioritering:rakna +9, k3·alg-berakna:rakna +9, k3·alg-skriva:kommunikation +7, k3·alg-tolka:begrepp +2
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test4: 8 grupper → ·prio-prioritering:rakna +11, k3·alg-berakna:rakna +12, k3·alg-skriva:kommunikation +8, k3·alg-tolka:begrepp +4
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test5: 8 grupper → ·prio-prioritering:rakna +11, k3·alg-skriva:kommunikation +2, k3·alg-tolka:begrepp +8, k3·alg-berakna:rakna +9
+✓ ak7/k3/d1-algebraiska-uttryck-nyformat/uppgift.html?test=test6: 8 grupper → ·prio-prioritering:rakna +6, k3·alg-berakna:rakna +15, k3·alg-skriva:kommunikation +10, k3·alg-tolka:begrepp +1
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=fortsatta&blad=1A: 5 grupper → k3·alg-talfoljd:resonera +66
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=fortsatta&blad=1B: 5 grupper → k3·alg-talfoljd:resonera +66
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=fortsatta&blad=2A: 8 grupper → k3·alg-talfoljd:resonera +52
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=fortsatta&blad=2B: 8 grupper → k3·alg-talfoljd:resonera +52
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=fortsatta&blad=3A: 8 grupper → k3·alg-talfoljd:resonera +41
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=fortsatta&blad=3B: 8 grupper → k3·alg-talfoljd:resonera +41
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=1A: 5 grupper → k3·alg-differens:resonera +34
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=1B: 5 grupper → k3·alg-differens:resonera +34
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=2A: 8 grupper → k3·alg-differens:resonera +36
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=2B: 8 grupper → k3·alg-differens:resonera +36
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=3A: 8 grupper → k3·alg-differens:resonera +20
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=differensen&blad=3B: 8 grupper → k3·alg-differens:resonera +20
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=valja&blad=1A: 5 grupper → k3·alg-monster-uttryck:kommunikation +28
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=valja&blad=1B: 5 grupper → k3·alg-monster-uttryck:kommunikation +28
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=valja&blad=2A: 8 grupper → k3·alg-monster-uttryck:kommunikation +19
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=valja&blad=2B: 8 grupper → k3·alg-monster-uttryck:kommunikation +19
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=valja&blad=3A: 8 grupper → k3·alg-monster-uttryck:kommunikation +10
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=valja&blad=3B: 8 grupper → k3·alg-monster-uttryck:kommunikation +10
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=1A: 5 grupper → k3·alg-monster-uttryck:kommunikation +50
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=1B: 5 grupper → k3·alg-monster-uttryck:kommunikation +50
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=2A: 8 grupper → k3·alg-monster-uttryck:kommunikation +21
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=2B: 8 grupper → k3·alg-monster-uttryck:kommunikation +21
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=3A: 8 grupper → k3·alg-monster-uttryck:kommunikation +14
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=skapa&blad=3B: 8 grupper → k3·alg-monster-uttryck:kommunikation +14
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=1A: 5 grupper → k3·alg-monster-rakna:rakna +46
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=1B: 5 grupper → k3·alg-monster-rakna:rakna +46
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=2A: 8 grupper → k3·alg-monster-rakna:rakna +18
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=2B: 8 grupper → k3·alg-monster-rakna:rakna +18
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=3A: 8 grupper → k3·alg-monster-rakna:rakna +27
+✓ ak7/k3/d2-monster-nyformat/uppgift.html?moment=rakna&blad=3B: 8 grupper → k3·alg-monster-rakna:rakna +27
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=samma&blad=1A: 5 grupper → k3·alg-samla:rakna +21
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=samma&blad=1B: 5 grupper → k3·alg-samla:rakna +21
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=samma&blad=2A: 5 grupper → k3·alg-samla:rakna +20
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=samma&blad=2B: 5 grupper → k3·alg-samla:rakna +20
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=samma&blad=3A: 5 grupper → k3·alg-samla-faktor:rakna +20
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=samma&blad=3B: 5 grupper → k3·alg-samla-faktor:rakna +20
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=1A: 4 grupper → ·neg-rakna:addsub +15
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=1B: 4 grupper → ·neg-rakna:addsub +15
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=2A: 4 grupper → ·neg-rakna:addsub +15
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=2B: 4 grupper → ·neg-rakna:addsub +15
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=3A: 4 grupper → ·neg-rakna:addsub +13, ·neg-rakna:multdiv +5
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=negativa&blad=3B: 4 grupper → ·neg-rakna:addsub +13, ·neg-rakna:multdiv +5
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=1A: 5 grupper → k3·alg-samla:rakna +23
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=1B: 5 grupper → k3·alg-samla:rakna +23
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=2A: 5 grupper → k3·alg-samla:rakna +20
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=2B: 5 grupper → k3·alg-samla:rakna +20
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=3A: 5 grupper → k3·alg-samla:rakna +23
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=3B: 5 grupper → k3·alg-samla:rakna +23
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=4A: 5 grupper → k3·alg-samla:rakna +20
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=4B: 5 grupper → k3·alg-samla:rakna +20
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=5A: 5 grupper → k3·alg-samla:rakna +23
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=5B: 5 grupper → k3·alg-samla:rakna +23
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=6A: 5 grupper → k3·alg-samla:rakna +20
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=siffer&blad=6B: 5 grupper → k3·alg-samla:rakna +20
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=1A: 5 grupper → k3·alg-samla:rakna +20
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=1B: 5 grupper → k3·alg-samla:rakna +20
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=2A: 5 grupper → k3·alg-samla:rakna +20
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=2B: 5 grupper → k3·alg-samla:rakna +20
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=3A: 5 grupper → k3·alg-samla:rakna +21
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=3B: 5 grupper → k3·alg-samla:rakna +21
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=4A: 5 grupper → k3·alg-samla:rakna +21
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=tillampning&blad=4B: 5 grupper → k3·alg-samla:rakna +21
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=1A: 5 grupper → k3·alg-forenkla-parentes:rakna +31
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=1B: 5 grupper → k3·alg-forenkla-parentes:rakna +31
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2A: 5 grupper → k3·alg-forenkla-parentes:rakna +31
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=2B: 5 grupper → k3·alg-forenkla-parentes:rakna +31
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3A: 5 grupper → k3·alg-forenkla-parentes:rakna +31
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=3B: 5 grupper → k3·alg-forenkla-parentes:rakna +31
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=4A: 5 grupper → k3·alg-multiplicera-parentes:rakna +27
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=4B: 5 grupper → k3·alg-multiplicera-parentes:rakna +28
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5A: 5 grupper → k3·alg-multiplicera-parentes:rakna +31
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=5B: 5 grupper → k3·alg-multiplicera-parentes:rakna +31
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=6A: 5 grupper → k3·alg-forenkla-parentes:problem +22
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?moment=parenteser&blad=6B: 5 grupper → k3·alg-forenkla-parentes:problem +25
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test1: 8 grupper → k3·alg-samla:rakna +30
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test2: 8 grupper → ·neg-rakna:addsub +23, ·neg-rakna:multdiv +4, k3·alg-samla:rakna +8
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test3: 8 grupper → k3·alg-samla:rakna +27
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test4: 8 grupper → k3·alg-samla:rakna +32
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test5: 8 grupper → ·neg-rakna:addsub +3, k3·alg-samla:rakna +27
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test6: 8 grupper → ·neg-rakna:addsub +4, ·neg-rakna:multdiv +1, k3·alg-samla:rakna +23
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test7: 8 grupper → k3·alg-forenkla-parentes:rakna +24, k3·alg-multiplicera-parentes:rakna +18, k3·alg-forenkla-parentes:problem +5
+✓ ak7/k3/d3-forenkla-uttryck-nyformat/uppgift.html?test=test8: 8 grupper → k3·alg-forenkla-parentes:rakna +19, k3·alg-multiplicera-parentes:rakna +23, k3·alg-forenkla-parentes:problem +5
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=instruktion&blad=A: 6 grupper → k3·alg-prob-instruktion:problem +6
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=instruktion&blad=B: 6 grupper → k3·alg-prob-instruktion:problem +6
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=foljd&blad=A: 6 grupper → k3·alg-prob-foljd:problem +6
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=foljd&blad=B: 6 grupper → k3·alg-prob-foljd:problem +6
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=delar&blad=A: 6 grupper → k3·alg-prob-delar:problem +6
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=delar&blad=B: 6 grupper → k3·alg-prob-delar:problem +6
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=omkrets&blad=A: 6 grupper → k3·alg-prob-omkrets:problem +6
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=omkrets&blad=B: 6 grupper → k3·alg-prob-omkrets:problem +6
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=vinklar&blad=A: 6 grupper → k3·alg-prob-vinklar:problem +6
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=vinklar&blad=B: 6 grupper → k3·alg-prob-vinklar:problem +6
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?test=test1: 6 grupper → k3·alg-prob-omkrets:problem +1, k3·alg-prob-instruktion:problem +1, k3·alg-prob-foljd:problem +1, k3·alg-prob-vinklar:problem +1, k3·alg-prob-delar:problem +1
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?test=test2: 6 grupper → k3·alg-prob-delar:problem +1, k3·alg-prob-vinklar:problem +1, k3·alg-prob-foljd:problem +1, k3·alg-prob-omkrets:problem +1, k3·alg-prob-instruktion:problem +1
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?blandade=1: 8 grupper → k3·alg-prob-vinklar:problem +2, k3·alg-prob-delar:problem +2, k3·alg-prob-foljd:problem +1, k3·alg-prob-instruktion:problem +2, k3·alg-prob-omkrets:problem +1
+✓ d1-procent/uppgift.html?moment=gr-treformer&blad=1A: 4 grupper → k4·proc-tillprocent:rakna +35
+✓ d1-procent/uppgift.html?moment=gr-treformer&blad=1B: 4 grupper → k4·proc-tillprocent:rakna +35
+✓ d1-procent/uppgift.html?moment=gr-treformer&blad=2A: 3 grupper → k4·proc-tillprocent:rakna +9
+✓ d1-procent/uppgift.html?moment=gr-treformer&blad=2B: 3 grupper → k4·proc-tillprocent:rakna +9
+✓ d1-procent/uppgift.html?moment=gr-treformer&blad=3A: 3 grupper → k4·proc-tillprocent:rakna +18
+✓ d1-procent/uppgift.html?moment=gr-treformer&blad=3B: 3 grupper → k4·proc-tillprocent:rakna +18
+✓ d1-procent/uppgift.html?moment=gr-standardbrak&blad=1A: 6 grupper → k4·proc-standardbrak:rakna +48
+✓ d1-procent/uppgift.html?moment=gr-standardbrak&blad=1B: 6 grupper → k4·proc-standardbrak:rakna +48
+✓ d1-procent/uppgift.html?moment=gr-standardbrak&blad=2A: 3 grupper → k4·proc-standardbrak:rakna +9
+✓ d1-procent/uppgift.html?moment=gr-standardbrak&blad=2B: 3 grupper → k4·proc-standardbrak:rakna +9
+✓ d1-procent/uppgift.html?moment=gr-standardbrak&blad=3A: 2 grupper → k4·proc-standardbrak:rakna +10
+✓ d1-procent/uppgift.html?moment=gr-standardbrak&blad=3B: 2 grupper → k4·proc-standardbrak:rakna +10
+✓ d1-procent/uppgift.html?moment=gr-enklaste&blad=1A: 3 grupper → k4·proc-formenklast:rakna +42
+✓ d1-procent/uppgift.html?moment=gr-enklaste&blad=1B: 3 grupper → k4·proc-formenklast:rakna +42
+✓ d1-procent/uppgift.html?moment=gr-enklaste&blad=2A: 3 grupper → k4·proc-formenklast:rakna +9
+✓ d1-procent/uppgift.html?moment=gr-enklaste&blad=2B: 3 grupper → k4·proc-formenklast:rakna +9
+✓ d1-procent/uppgift.html?moment=gr-enklaste&blad=3A: 2 grupper → k4·proc-formenklast:rakna +4
+✓ d1-procent/uppgift.html?moment=gr-enklaste&blad=3B: 2 grupper → k4·proc-formenklast:rakna +4
+✓ d1-procent/uppgift.html?moment=gr-hundradelar&blad=1A: 6 grupper → k4·proc-hundradelar:rakna +84
+✓ d1-procent/uppgift.html?moment=gr-hundradelar&blad=1B: 6 grupper → k4·proc-hundradelar:rakna +84
+✓ d1-procent/uppgift.html?moment=gr-hundradelar&blad=2A: 3 grupper → k4·proc-hundradelar:rakna +9
+✓ d1-procent/uppgift.html?moment=gr-hundradelar&blad=2B: 3 grupper → k4·proc-hundradelar:rakna +9
+✓ d1-procent/uppgift.html?moment=gr-hundradelar&blad=3A: 2 grupper → k4·proc-hundradelar:rakna +19
+✓ d1-procent/uppgift.html?moment=gr-hundradelar&blad=3B: 2 grupper → k4·proc-hundradelar:rakna +19
+✓ d1-procent/uppgift.html?moment=gr-franprocent&blad=1A: 2 grupper → k4·proc-franprocent:rakna +24
+✓ d1-procent/uppgift.html?moment=gr-franprocent&blad=1B: 2 grupper → k4·proc-franprocent:rakna +24
+✓ d1-procent/uppgift.html?moment=gr-franprocent&blad=2A: 3 grupper → k4·proc-franprocent:rakna +12
+✓ d1-procent/uppgift.html?moment=gr-franprocent&blad=2B: 3 grupper → k4·proc-franprocent:rakna +12
+✓ d1-procent/uppgift.html?moment=gr-franprocent&blad=3A: 2 grupper → k4·proc-franprocent:rakna +7
+✓ d1-procent/uppgift.html?moment=gr-franprocent&blad=3B: 2 grupper → k4·proc-franprocent:rakna +7
+✓ d1-procent/uppgift.html?moment=gr-hundraprocent&blad=1A: 3 grupper → k4·proc-hundraprocent:rakna +10
+✓ d1-procent/uppgift.html?moment=gr-hundraprocent&blad=1B: 3 grupper → k4·proc-hundraprocent:rakna +10
+✓ d1-procent/uppgift.html?moment=gr-hundraprocent&blad=2A: 3 grupper → k4·proc-hundraprocent:rakna +4
+✓ d1-procent/uppgift.html?moment=gr-hundraprocent&blad=2B: 3 grupper → k4·proc-hundraprocent:rakna +4
+✓ d1-procent/uppgift.html?moment=gr-hundraprocent&blad=3A: 2 grupper → k4·proc-hundraprocent:rakna +2
+✓ d1-procent/uppgift.html?moment=gr-hundraprocent&blad=3B: 2 grupper → k4·proc-hundraprocent:rakna +2
+✓ d1-procent/uppgift.html?moment=fo-forandring&blad=1A: 4 grupper → k4·proc-forandring:rakna +72
+✓ d1-procent/uppgift.html?moment=fo-forandring&blad=1B: 4 grupper → k4·proc-forandring:rakna +72
+✓ d1-procent/uppgift.html?moment=fo-forandring&blad=2A: 7 grupper → k4·proc-forandring:rakna +35
+✓ d1-procent/uppgift.html?moment=fo-forandring&blad=2B: 7 grupper → k4·proc-forandring:rakna +35
+✓ d1-procent/uppgift.html?moment=fo-forandring&blad=3A: 4 grupper → k4·proc-forandring:rakna +24
+✓ d1-procent/uppgift.html?moment=fo-forandring&blad=3B: 4 grupper → k4·proc-forandring:rakna +24
+✓ d1-procent/uppgift.html?moment=fo-nyttvarde&blad=1A: 8 grupper → k4·proc-nyttvarde:rakna +9
+✓ d1-procent/uppgift.html?moment=fo-nyttvarde&blad=1B: 8 grupper → k4·proc-nyttvarde:rakna +9
+✓ d1-procent/uppgift.html?moment=fo-nyttvarde&blad=2A: 7 grupper → k4·proc-nyttvarde:rakna +15
+✓ d1-procent/uppgift.html?moment=fo-nyttvarde&blad=2B: 7 grupper → k4·proc-nyttvarde:rakna +15
+✓ d1-procent/uppgift.html?moment=fo-nyttvarde&blad=3A: 4 grupper → k4·proc-nyttvarde:rakna +17
+✓ d1-procent/uppgift.html?moment=fo-nyttvarde&blad=3B: 4 grupper → k4·proc-nyttvarde:rakna +17
+✓ d1-procent/uppgift.html?moment=fo-overhundra&blad=1A: 8 grupper → k4·proc-overhundra:rakna +36
+✓ d1-procent/uppgift.html?moment=fo-overhundra&blad=1B: 8 grupper → k4·proc-overhundra:rakna +36
+✓ d1-procent/uppgift.html?moment=fo-overhundra&blad=2A: 6 grupper → k4·proc-overhundra:rakna +30
+✓ d1-procent/uppgift.html?moment=fo-overhundra&blad=2B: 6 grupper → k4·proc-overhundra:rakna +30
+✓ d1-procent/uppgift.html?moment=fo-overhundra&blad=3A: 4 grupper → k4·proc-overhundra:rakna +13
+✓ d1-procent/uppgift.html?moment=fo-overhundra&blad=3B: 4 grupper → k4·proc-overhundra:rakna +13
+✓ d1-procent/uppgift.html?moment=pe-jamfor&blad=1A: 7 grupper → k4·proc-jamfor:rakna +100
+✓ d1-procent/uppgift.html?moment=pe-jamfor&blad=1B: 7 grupper → k4·proc-jamfor:rakna +100
+✓ d1-procent/uppgift.html?moment=pe-jamfor&blad=2A: 7 grupper → k4·proc-jamfor:rakna +45
+✓ d1-procent/uppgift.html?moment=pe-jamfor&blad=2B: 7 grupper → k4·proc-jamfor:rakna +45
+✓ d1-procent/uppgift.html?moment=pe-jamfor&blad=3A: 4 grupper → k4·proc-jamfor:rakna +18
+✓ d1-procent/uppgift.html?moment=pe-jamfor&blad=3B: 4 grupper → k4·proc-jamfor:rakna +18
+✓ d1-procent/uppgift.html?moment=pe-procentenheter&blad=1A: 5 grupper → k4·proc-procentenheter:rakna +42
+✓ d1-procent/uppgift.html?moment=pe-procentenheter&blad=1B: 5 grupper → k4·proc-procentenheter:rakna +42
+✓ d1-procent/uppgift.html?moment=pe-procentenheter&blad=2A: 9 grupper → k4·proc-procentenheter:rakna +58
+✓ d1-procent/uppgift.html?moment=pe-procentenheter&blad=2B: 9 grupper → k4·proc-procentenheter:rakna +58
+✓ d1-procent/uppgift.html?moment=pe-procentenheter&blad=3A: 8 grupper → k4·proc-procentenheter:rakna +29
+✓ d1-procent/uppgift.html?moment=pe-procentenheter&blad=3B: 8 grupper → k4·proc-procentenheter:rakna +29
+✓ d1-procent/uppgift.html?moment=pe-jamforandelar&blad=1A: 3 grupper → k4·proc-jamforandelar:rakna +19
+✓ d1-procent/uppgift.html?moment=pe-jamforandelar&blad=1B: 3 grupper → k4·proc-jamforandelar:rakna +19
+✓ d1-procent/uppgift.html?moment=pe-jamforandelar&blad=2A: 4 grupper → k4·proc-jamforandelar:rakna +27
+✓ d1-procent/uppgift.html?moment=pe-jamforandelar&blad=2B: 4 grupper → k4·proc-jamforandelar:rakna +27
+✓ d1-procent/uppgift.html?moment=pe-jamforandelar&blad=3A: 5 grupper → k4·proc-jamforandelar:rakna +26
+✓ d1-procent/uppgift.html?moment=pe-jamforandelar&blad=3B: 5 grupper → k4·proc-jamforandelar:rakna +26
+✓ d1-procent/uppgift.html?moment=an-forlanga&blad=1A: 4 grupper → k4·proc-andelforlanga:rakna +48
+✓ d1-procent/uppgift.html?moment=an-forlanga&blad=1B: 4 grupper → k4·proc-andelforlanga:rakna +48
+✓ d1-procent/uppgift.html?moment=an-forlanga&blad=2A: 4 grupper → k4·proc-andelforlanga:rakna +16
+✓ d1-procent/uppgift.html?moment=an-forlanga&blad=2B: 4 grupper → k4·proc-andelforlanga:rakna +16
+✓ d1-procent/uppgift.html?moment=an-forlanga&blad=3A: 3 grupper → k4·proc-andelforlanga:rakna +19
+✓ d1-procent/uppgift.html?moment=an-forlanga&blad=3B: 3 grupper → k4·proc-andelforlanga:rakna +19
+✓ d1-procent/uppgift.html?moment=an-forkorta&blad=1A: 4 grupper → k4·proc-andelforkorta:rakna +48
+✓ d1-procent/uppgift.html?moment=an-forkorta&blad=1B: 4 grupper → k4·proc-andelforkorta:rakna +48
+✓ d1-procent/uppgift.html?moment=an-forkorta&blad=2A: 5 grupper → k4·proc-andelforkorta:rakna +20
+✓ d1-procent/uppgift.html?moment=an-forkorta&blad=2B: 5 grupper → k4·proc-andelforkorta:rakna +20
+✓ d1-procent/uppgift.html?moment=an-forkorta&blad=3A: 3 grupper → k4·proc-andelforkorta:rakna +23
+✓ d1-procent/uppgift.html?moment=an-forkorta&blad=3B: 3 grupper → k4·proc-andelforkorta:rakna +23
+✓ d1-procent/uppgift.html?moment=an-enklast&blad=1A: 3 grupper → k4·proc-andelenklast:rakna +44
+✓ d1-procent/uppgift.html?moment=an-enklast&blad=1B: 3 grupper → k4·proc-andelenklast:rakna +44
+✓ d1-procent/uppgift.html?moment=an-enklast&blad=2A: 4 grupper → k4·proc-andelenklast:rakna +16
+✓ d1-procent/uppgift.html?moment=an-enklast&blad=2B: 4 grupper → k4·proc-andelenklast:rakna +16
+✓ d1-procent/uppgift.html?moment=an-enklast&blad=3A: 3 grupper → k4·proc-andelenklast:rakna +23
+✓ d1-procent/uppgift.html?moment=an-enklast&blad=3B: 3 grupper → k4·proc-andelenklast:rakna +23
+✓ d1-procent/uppgift.html?moment=an-lastal&blad=1A: 10 grupper → k4·proc-andelen:rakna +40
+✓ d1-procent/uppgift.html?moment=an-lastal&blad=1B: 10 grupper → k4·proc-andelen:rakna +40
+✓ d1-procent/uppgift.html?moment=an-lastal&blad=2A: 11 grupper → k4·proc-andelen:rakna +48
+✓ d1-procent/uppgift.html?moment=an-lastal&blad=2B: 11 grupper → k4·proc-andelen:rakna +48
+✓ d1-procent/uppgift.html?moment=an-lastal&blad=3A: 10 grupper → k4·proc-andelen:rakna +37
+✓ d1-procent/uppgift.html?moment=an-lastal&blad=3B: 10 grupper → k4·proc-andelen:rakna +37
+✓ d1-procent/uppgift.html?moment=an-jamfor&blad=1A: 4 grupper → k4·proc-andeljamfor:rakna +20
+✓ d1-procent/uppgift.html?moment=an-jamfor&blad=1B: 4 grupper → k4·proc-andeljamfor:rakna +20
+✓ d1-procent/uppgift.html?moment=an-jamfor&blad=2A: 3 grupper → k4·proc-andeljamfor:rakna +22
+✓ d1-procent/uppgift.html?moment=an-jamfor&blad=2B: 3 grupper → k4·proc-andeljamfor:rakna +22
+✓ d1-procent/uppgift.html?moment=an-jamfor&blad=3A: 4 grupper → k4·proc-andeljamfor:rakna +13
+✓ d1-procent/uppgift.html?moment=an-jamfor&blad=3B: 4 grupper → k4·proc-andeljamfor:rakna +13
+✓ d1-procent/uppgift.html?moment=an-miniraknare&blad=1A: 3 grupper → k4·proc-andelmr:rakna +20
+✓ d1-procent/uppgift.html?moment=an-miniraknare&blad=1B: 3 grupper → k4·proc-andelmr:rakna +20
+✓ d1-procent/uppgift.html?moment=an-miniraknare&blad=2A: 10 grupper → k4·proc-andelmr:rakna +10
+✓ d1-procent/uppgift.html?moment=an-miniraknare&blad=2B: 10 grupper → k4·proc-andelmr:rakna +10
+✓ d1-procent/uppgift.html?moment=an-miniraknare&blad=3A: 12 grupper → k4·proc-andelmr:rakna +24
+✓ d1-procent/uppgift.html?moment=an-miniraknare&blad=3B: 12 grupper → k4·proc-andelmr:rakna +24
+✓ d1-procent/uppgift.html?moment=de-enprocent&blad=1A: 6 grupper → k4·proc-delenenprocent:rakna +16
+✓ d1-procent/uppgift.html?moment=de-enprocent&blad=1B: 6 grupper → k4·proc-delenenprocent:rakna +16
+✓ d1-procent/uppgift.html?moment=de-enprocent&blad=2A: 4 grupper → k4·proc-delenenprocent:rakna +4
+✓ d1-procent/uppgift.html?moment=de-enprocent&blad=2B: 4 grupper → k4·proc-delenenprocent:rakna +4
+✓ d1-procent/uppgift.html?moment=de-enprocent&blad=3A: 3 grupper → k4·proc-delenenprocent:rakna +6
+✓ d1-procent/uppgift.html?moment=de-enprocent&blad=3B: 3 grupper → k4·proc-delenenprocent:rakna +6
+✓ d1-procent/uppgift.html?moment=de-tioprocent&blad=1A: 3 grupper → k4·proc-delentioprocent:rakna +11
+✓ d1-procent/uppgift.html?moment=de-tioprocent&blad=1B: 3 grupper → k4·proc-delentioprocent:rakna +11
+✓ d1-procent/uppgift.html?moment=de-tioprocent&blad=2A: 7 grupper → k4·proc-delentioprocent:rakna +7
+✓ d1-procent/uppgift.html?moment=de-tioprocent&blad=2B: 7 grupper → k4·proc-delentioprocent:rakna +7
+✓ d1-procent/uppgift.html?moment=de-tioprocent&blad=3A: 3 grupper → k4·proc-delentioprocent:rakna +5
+✓ d1-procent/uppgift.html?moment=de-tioprocent&blad=3B: 3 grupper → k4·proc-delentioprocent:rakna +5
+✓ d1-procent/uppgift.html?moment=de-brak&blad=1A: 2 grupper → k4·proc-delenbrak:rakna +8
+✓ d1-procent/uppgift.html?moment=de-brak&blad=1B: 2 grupper → k4·proc-delenbrak:rakna +8
+✓ d1-procent/uppgift.html?moment=de-brak&blad=2A: 6 grupper → k4·proc-delenbrak:rakna +6
+✓ d1-procent/uppgift.html?moment=de-brak&blad=2B: 6 grupper → k4·proc-delenbrak:rakna +6
+✓ d1-procent/uppgift.html?moment=de-brak&blad=3A: 3 grupper → k4·proc-delenbrak:rakna +5
+✓ d1-procent/uppgift.html?moment=de-brak&blad=3B: 3 grupper → k4·proc-delenbrak:rakna +5
+✓ d1-procent/uppgift.html?moment=de-lastal&blad=1A: 7 grupper → k4·proc-delen:rakna +7
+✓ d1-procent/uppgift.html?moment=de-lastal&blad=1B: 7 grupper → k4·proc-delen:rakna +7
+✓ d1-procent/uppgift.html?moment=de-lastal&blad=2A: 7 grupper → k4·proc-delen:rakna +17
+✓ d1-procent/uppgift.html?moment=de-lastal&blad=2B: 7 grupper → k4·proc-delen:rakna +17
+✓ d1-procent/uppgift.html?moment=de-lastal&blad=3A: 9 grupper → k4·proc-delen:rakna +9
+✓ d1-procent/uppgift.html?moment=de-lastal&blad=3B: 9 grupper → k4·proc-delen:rakna +9
+✓ d1-procent/uppgift.html?moment=de-jamfor&blad=1A: 3 grupper → k4·proc-delenjamfor:rakna +5
+✓ d1-procent/uppgift.html?moment=de-jamfor&blad=1B: 3 grupper → k4·proc-delenjamfor:rakna +5
+✓ d1-procent/uppgift.html?moment=de-jamfor&blad=2A: 3 grupper → k4·proc-delenjamfor:rakna +3
+✓ d1-procent/uppgift.html?moment=de-jamfor&blad=2B: 3 grupper → k4·proc-delenjamfor:rakna +3
+✓ d1-procent/uppgift.html?moment=de-jamfor&blad=3A: 3 grupper → k4·proc-delenjamfor:rakna +6
+✓ d1-procent/uppgift.html?moment=de-jamfor&blad=3B: 3 grupper → k4·proc-delenjamfor:rakna +6
+✓ d1-procent/uppgift.html?moment=de-miniraknare&blad=1A: 3 grupper → k4·proc-delenmr:rakna +20
+✓ d1-procent/uppgift.html?moment=de-miniraknare&blad=1B: 3 grupper → k4·proc-delenmr:rakna +20
+✓ d1-procent/uppgift.html?moment=de-miniraknare&blad=2A: 10 grupper → k4·proc-delenmr:rakna +10
+✓ d1-procent/uppgift.html?moment=de-miniraknare&blad=2B: 10 grupper → k4·proc-delenmr:rakna +10
+✓ d1-procent/uppgift.html?moment=de-miniraknare&blad=3A: 12 grupper → k4·proc-delenmr:rakna +19
+✓ d1-procent/uppgift.html?moment=de-miniraknare&blad=3B: 12 grupper → k4·proc-delenmr:rakna +19
+✓ d1-procent/uppgift.html?moment=he-enprocent&blad=1A: 3 grupper → k4·proc-helaenprocent:rakna +8
+✓ d1-procent/uppgift.html?moment=he-enprocent&blad=1B: 3 grupper → k4·proc-helaenprocent:rakna +8
+✓ d1-procent/uppgift.html?moment=he-enprocent&blad=2A: 4 grupper → k4·proc-helaenprocent:rakna +4
+✓ d1-procent/uppgift.html?moment=he-enprocent&blad=2B: 4 grupper → k4·proc-helaenprocent:rakna +4
+✓ d1-procent/uppgift.html?moment=he-enprocent&blad=3A: 3 grupper → k4·proc-helaenprocent:rakna +5
+✓ d1-procent/uppgift.html?moment=he-enprocent&blad=3B: 3 grupper → k4·proc-helaenprocent:rakna +5
+✓ d1-procent/uppgift.html?moment=he-tioprocent&blad=1A: 3 grupper → k4·proc-helatioprocent:rakna +12
+✓ d1-procent/uppgift.html?moment=he-tioprocent&blad=1B: 3 grupper → k4·proc-helatioprocent:rakna +12
+✓ d1-procent/uppgift.html?moment=he-tioprocent&blad=2A: 8 grupper → k4·proc-helatioprocent:rakna +8
+✓ d1-procent/uppgift.html?moment=he-tioprocent&blad=2B: 8 grupper → k4·proc-helatioprocent:rakna +8
+✓ d1-procent/uppgift.html?moment=he-tioprocent&blad=3A: 3 grupper → k4·proc-helatioprocent:rakna +5
+✓ d1-procent/uppgift.html?moment=he-tioprocent&blad=3B: 3 grupper → k4·proc-helatioprocent:rakna +5
+✓ d1-procent/uppgift.html?moment=he-brak&blad=1A: 5 grupper → k4·proc-helabrak:rakna +17
+✓ d1-procent/uppgift.html?moment=he-brak&blad=1B: 5 grupper → k4·proc-helabrak:rakna +17
+✓ d1-procent/uppgift.html?moment=he-brak&blad=2A: 10 grupper → k4·proc-helabrak:rakna +10
+✓ d1-procent/uppgift.html?moment=he-brak&blad=2B: 10 grupper → k4·proc-helabrak:rakna +10
+✓ d1-procent/uppgift.html?moment=he-brak&blad=3A: 4 grupper → k4·proc-helabrak:rakna +5
+✓ d1-procent/uppgift.html?moment=he-brak&blad=3B: 4 grupper → k4·proc-helabrak:rakna +5
+✓ d1-procent/uppgift.html?moment=he-lastal&blad=1A: 8 grupper → k4·proc-hela:rakna +8
+✓ d1-procent/uppgift.html?moment=he-lastal&blad=1B: 8 grupper → k4·proc-hela:rakna +8
+✓ d1-procent/uppgift.html?moment=he-lastal&blad=2A: 6 grupper → k4·proc-hela:rakna +6
+✓ d1-procent/uppgift.html?moment=he-lastal&blad=2B: 6 grupper → k4·proc-hela:rakna +6
+✓ d1-procent/uppgift.html?moment=he-lastal&blad=3A: 7 grupper → k4·proc-hela:rakna +7
+✓ d1-procent/uppgift.html?moment=he-lastal&blad=3B: 7 grupper → k4·proc-hela:rakna +7
+✓ d1-procent/uppgift.html?moment=he-jamfor&blad=1A: 2 grupper → k4·proc-helajamfor:rakna +4
+✓ d1-procent/uppgift.html?moment=he-jamfor&blad=1B: 2 grupper → k4·proc-helajamfor:rakna +4
+✓ d1-procent/uppgift.html?moment=he-jamfor&blad=2A: 3 grupper → k4·proc-helajamfor:rakna +3
+✓ d1-procent/uppgift.html?moment=he-jamfor&blad=2B: 3 grupper → k4·proc-helajamfor:rakna +3
+✓ d1-procent/uppgift.html?moment=he-jamfor&blad=3A: 3 grupper → k4·proc-helajamfor:rakna +6
+✓ d1-procent/uppgift.html?moment=he-jamfor&blad=3B: 3 grupper → k4·proc-helajamfor:rakna +6
+✓ d1-procent/uppgift.html?moment=he-miniraknare&blad=1A: 3 grupper → k4·proc-helamr:rakna +20
+✓ d1-procent/uppgift.html?moment=he-miniraknare&blad=1B: 3 grupper → k4·proc-helamr:rakna +20
+✓ d1-procent/uppgift.html?moment=he-miniraknare&blad=2A: 10 grupper → k4·proc-helamr:rakna +10
+✓ d1-procent/uppgift.html?moment=he-miniraknare&blad=2B: 10 grupper → k4·proc-helamr:rakna +10
+✓ d1-procent/uppgift.html?moment=he-miniraknare&blad=3A: 12 grupper → k4·proc-helamr:rakna +19
+✓ d1-procent/uppgift.html?moment=he-miniraknare&blad=3B: 12 grupper → k4·proc-helamr:rakna +19
+✓ d1-procent/uppgift.html?test=treformer1: 3 grupper → k4·proc-tillprocent:rakna +11
+✓ d1-procent/uppgift.html?test=standardbrak1: 3 grupper → k4·proc-standardbrak:rakna +13
+✓ d1-procent/uppgift.html?test=formenklast1: 3 grupper → k4·proc-formenklast:rakna +13
+✓ d1-procent/uppgift.html?test=hundradelar1: 4 grupper → k4·proc-hundradelar:rakna +22
+✓ d1-procent/uppgift.html?test=franprocent1: 3 grupper → k4·proc-franprocent:rakna +14
+✓ d1-procent/uppgift.html?test=hundraprocent1: 3 grupper → k4·proc-hundraprocent:rakna +4
+✓ d1-procent/uppgift.html?test=forlanga1: 3 grupper → k4·proc-andelforlanga:rakna +17
+✓ d1-procent/uppgift.html?test=forkorta1: 3 grupper → k4·proc-andelforkorta:rakna +9
+✓ d1-procent/uppgift.html?test=enklast1: 3 grupper → k4·proc-andelenklast:rakna +17
+✓ d1-procent/uppgift.html?test=andelen1: 4 grupper → k4·proc-andelen:rakna +20
+✓ d1-procent/uppgift.html?test=andeljamfor1: 3 grupper → k4·proc-andeljamfor:rakna +15
+✓ d1-procent/uppgift.html?test=andelmr1: 4 grupper → k4·proc-andelmr:rakna +6
+✓ d1-procent/uppgift.html?test=delenenprocent1: 3 grupper → k4·proc-delenenprocent:rakna +3
+✓ d1-procent/uppgift.html?test=delentioprocent1: 3 grupper → k4·proc-delentioprocent:rakna +3
+✓ d1-procent/uppgift.html?test=delenbrak1: 4 grupper → k4·proc-delenbrak:rakna +4
+✓ d1-procent/uppgift.html?test=delen1: 3 grupper → k4·proc-delen:rakna +4
+✓ d1-procent/uppgift.html?test=delenjamfor1: 3 grupper → k4·proc-delenjamfor:rakna +3
+✓ d1-procent/uppgift.html?test=delenmr1: 4 grupper → k4·proc-delenmr:rakna +5
+✓ d1-procent/uppgift.html?test=helaenprocent1: 3 grupper → k4·proc-helaenprocent:rakna +3
+✓ d1-procent/uppgift.html?test=helatioprocent1: 3 grupper → k4·proc-helatioprocent:rakna +3
+✓ d1-procent/uppgift.html?test=helabrak1: 5 grupper → k4·proc-helabrak:rakna +5
+✓ d1-procent/uppgift.html?test=hela1: 3 grupper → k4·proc-hela:rakna +3
+✓ d1-procent/uppgift.html?test=helajamfor1: 3 grupper → k4·proc-helajamfor:rakna +3
+✓ d1-procent/uppgift.html?test=helamr1: 4 grupper → k4·proc-helamr:rakna +5
+✓ d1-procent/uppgift.html?test=forandring1: 4 grupper → k4·proc-forandring:rakna +25
+✓ d1-procent/uppgift.html?test=nyttvarde1: 4 grupper → k4·proc-nyttvarde:rakna +5
+✓ d1-procent/uppgift.html?test=overhundra1: 4 grupper → k4·proc-overhundra:rakna +15
+✓ d1-procent/uppgift.html?test=jamfor1: 5 grupper → k4·proc-jamfor:rakna +25
+✓ d1-procent/uppgift.html?test=procentenheter1: 5 grupper → k4·proc-procentenheter:rakna +18
+✓ d1-procent/uppgift.html?test=jamforandelar1: 4 grupper → k4·proc-jamforandelar:rakna +24
+✓ d2-problemlosning/uppgift.html?moment=problemlosning&blad=1A: 12 grupper → k4·proc-valja:metod +12
+✓ d2-problemlosning/uppgift.html?moment=problemlosning&blad=2A: 6 grupper → k4·proc-valja:metod +18, k4·proc-delen:rakna +6, k4·proc-andelen:rakna +24, k4·proc-hela:rakna +6
+✓ d2-problemlosning/uppgift.html?moment=problemlosning&blad=3A: 12 grupper → k4·proc-valja:metod +12, k4·proc-delen:rakna +4, k4·proc-andelen:rakna +16, k4·proc-hela:rakna +4
+✓ d2-problemlosning/uppgift.html?moment=problemlosning&blad=4A: 11 grupper → k4·proc-valja:metod +13, k4·proc-andelen:rakna +20, k4·proc-delen:rakna +4, k4·proc-hela:rakna +4
+✓ d2-problemlosning/uppgift.html?moment=problemlosning&blad=5A: 8 grupper → k4·proc-valja:metod +8, k4·proc-hela:rakna +3, k4·proc-andelen:rakna +4, k4·proc-delen:rakna +2
+✓ d2-problemlosning/uppgift.html?test=test1: 8 grupper → k4·proc-valja:metod +10, k4·proc-delen:rakna +3, k4·proc-andelen:rakna +12, k4·proc-hela:rakna +4
+✓ d3-pluggtillprov/uppgift.html?moment=plugg&blad=1A: 10 grupper → k4·proc-tillprocent:rakna +30, k4·proc-franprocent:rakna +13
+✓ d3-pluggtillprov/uppgift.html?moment=plugg&blad=1B: 10 grupper → k4·proc-tillprocent:rakna +30, k4·proc-franprocent:rakna +13
+✓ d3-pluggtillprov/uppgift.html?moment=plugg&blad=2A: 10 grupper → k4·proc-andelen:rakna +65
+✓ d3-pluggtillprov/uppgift.html?moment=plugg&blad=2B: 10 grupper → k4·proc-andelen:rakna +65
+✓ d3-pluggtillprov/uppgift.html?moment=plugg&blad=3A: 10 grupper → k4·proc-delen:rakna +15
+✓ d3-pluggtillprov/uppgift.html?moment=plugg&blad=3B: 10 grupper → k4·proc-delen:rakna +15
+✓ d3-pluggtillprov/uppgift.html?moment=plugg&blad=4A: 10 grupper → k4·proc-hela:rakna +15
+✓ d3-pluggtillprov/uppgift.html?moment=plugg&blad=4B: 10 grupper → k4·proc-hela:rakna +15
+✓ d3-pluggtillprov/uppgift.html?moment=plugg&blad=5A: 10 grupper → k4·proc-valja:metod +12, k4·proc-andelen:rakna +16, k4·proc-delen:rakna +4, k4·proc-hela:rakna +4
+✓ d3-pluggtillprov/uppgift.html?moment=plugg&blad=5B: 10 grupper → k4·proc-valja:metod +12, k4·proc-andelen:rakna +16, k4·proc-delen:rakna +4, k4·proc-hela:rakna +4
+✓ d3-pluggtillprov/uppgift.html?moment=plugg&blad=6A: 9 grupper → k4·proc-valja:metod +9, k4·proc-tillprocent:rakna +9, k4·proc-andelen:rakna +16, k4·proc-delen:rakna +3, k4·proc-hela:rakna +2
+✓ d3-pluggtillprov/uppgift.html?moment=plugg&blad=6B: 9 grupper → k4·proc-valja:metod +9, k4·proc-tillprocent:rakna +9, k4·proc-andelen:rakna +16, k4·proc-delen:rakna +3, k4·proc-hela:rakna +2
+✓ d3-pluggtillprov/uppgift.html?moment=plugg&blad=7A: 9 grupper → k4·proc-valja:metod +7, k4·proc-tillprocent:rakna +6, k4·proc-franprocent:rakna +3, k4·proc-andelen:rakna +8, k4·proc-delen:rakna +2, k4·proc-hela:rakna +3
+✓ d3-pluggtillprov/uppgift.html?moment=plugg&blad=7B: 9 grupper → k4·proc-valja:metod +7, k4·proc-tillprocent:rakna +6, k4·proc-franprocent:rakna +3, k4·proc-andelen:rakna +8, k4·proc-delen:rakna +2, k4·proc-hela:rakna +3
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=1A: 6 grupper → k4·proc-tillprocent:rakna +55, k4·proc-franprocent:rakna +18
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=1B: 6 grupper → k4·proc-tillprocent:rakna +55, k4·proc-franprocent:rakna +18
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=2A: 8 grupper → k4·proc-andelen:rakna +88
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=2B: 8 grupper → k4·proc-andelen:rakna +88
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=3A: 8 grupper → k4·proc-delen:rakna +22
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=3B: 8 grupper → k4·proc-delen:rakna +22
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=4A: 8 grupper → k4·proc-hela:rakna +22
+✓ ak8/k3/d2-repetition/uppgift.html?moment=repetition&blad=4B: 8 grupper → k4·proc-hela:rakna +22
+✓ ak8/k3/d2-repetition/uppgift.html?test=test1: 14 grupper → k4·proc-tillprocent:rakna +11, k4·proc-franprocent:rakna +3, k4·proc-andelen:rakna +12, k4·proc-delen:rakna +3, k4·proc-hela:rakna +3
+✓ ak8/k3/d3-miniraknare/uppgift.html?moment=blandat&blad=1A: 12 grupper → k4·proc-valja:metod +12, k4·proc-delen:rakna +4, k4·proc-andelen:rakna +4, k4·proc-hela:rakna +4
+✓ ak8/k3/d3-miniraknare/uppgift.html?moment=blandat&blad=1B: 12 grupper → k4·proc-valja:metod +12, k4·proc-delen:rakna +4, k4·proc-andelen:rakna +4, k4·proc-hela:rakna +4
+✓ drill.html?bank=k4d1:B1: 1 grupper → k4·proc-tillprocent:rakna +3
+✓ drill.html?bank=k4d1:B2: 1 grupper → k4·proc-standardbrak:rakna +2
+✓ drill.html?bank=k4d1:B3: 1 grupper → k4·proc-formenklast:rakna +3
+✓ drill.html?bank=k4d1:B4: 1 grupper → k4·proc-hundradelar:rakna +3
+✓ drill.html?bank=k4d1:B5: 1 grupper → k4·proc-hundradelar:rakna +3
+✓ drill.html?bank=k4d1:B6: 1 grupper → k4·proc-franprocent:rakna +3
+✓ drill.html?bank=k4d1:B7: 1 grupper → k4·proc-hundraprocent:rakna +1
+✓ drill.html?bank=k4d1:A1: 1 grupper → k4·proc-andelforlanga:rakna +4
+✓ drill.html?bank=k4d1:A2: 1 grupper → k4·proc-andelforkorta:rakna +4
+✓ drill.html?bank=k4d1:A3: 1 grupper → k4·proc-andelenklast:rakna +4
+✓ drill.html?bank=k4d1:A4: 1 grupper → k4·proc-andelen:rakna +4
+✓ drill.html?bank=k4d1:A5: 1 grupper → k4·proc-andelen:rakna +4
+✓ drill.html?bank=k4d1:A6: 1 grupper → k4·proc-andelen:rakna +4
+✓ drill.html?bank=k4d1:A7: 1 grupper → k4·proc-andeljamfor:rakna +9
+✓ drill.html?bank=k4d1:A7b: 1 grupper → k4·proc-andelforlanga:rakna +9
+✓ drill.html?bank=k4d1:A7c: 1 grupper → k4·proc-andelforkorta:rakna +9
+✓ drill.html?bank=k4d1:A7d: 1 grupper → k4·proc-andelenklast:rakna +9
+✓ drill.html?bank=k4d1:D1: 1 grupper → k4·proc-delenenprocent:rakna +1
+✓ drill.html?bank=k4d1:D2: 1 grupper → k4·proc-delentioprocent:rakna +1
+✓ drill.html?bank=k4d1:D3: 1 grupper → k4·proc-delenbrak:rakna +1
+✓ drill.html?bank=k4d1:D4: 1 grupper → k4·proc-delen:rakna +1
+✓ drill.html?bank=k4d1:D5: 1 grupper → k4·proc-delen:rakna +3
+✓ drill.html?bank=k4d1:D6: 1 grupper → k4·proc-delenbrak:rakna +1
+✓ drill.html?bank=k4d1:D6b: 1 grupper → k4·proc-delentioprocent:rakna +1
+✓ drill.html?bank=k4d1:D7: 1 grupper → k4·proc-delenjamfor:rakna +3
+✓ drill.html?bank=k4d1:D7b: 1 grupper → k4·proc-delentioprocent:rakna +1
+✓ drill.html?bank=k4d1:D7c: 1 grupper → k4·proc-delenbrak:rakna +1
+✓ drill.html?bank=k4d1:H1: 1 grupper → k4·proc-helaenprocent:rakna +1
+✓ drill.html?bank=k4d1:H2: 1 grupper → k4·proc-helatioprocent:rakna +1
+✓ drill.html?bank=k4d1:H3: 1 grupper → k4·proc-helabrak:rakna +1
+✓ drill.html?bank=k4d1:H4: 1 grupper → k4·proc-helabrak:rakna +1
+✓ drill.html?bank=k4d1:H4b: 1 grupper → k4·proc-helaenprocent:rakna +1
+✓ drill.html?bank=k4d1:H4c: 1 grupper → k4·proc-helatioprocent:rakna +1
+✓ drill.html?bank=k4d1:H5: 1 grupper → k4·proc-hela:rakna +1
+✓ drill.html?bank=k4d1:H6: 1 grupper → k4·proc-helabrak:rakna +1
+✓ drill.html?bank=k4d1:H6b: 1 grupper → k4·proc-helatioprocent:rakna +1
+✓ drill.html?bank=k4d1:H7: 1 grupper → k4·proc-helajamfor:rakna +1
+✓ drill.html?bank=k4d1:H7b: 1 grupper → k4·proc-helatioprocent:rakna +1
+✓ drill.html?bank=k4d1:H7c: 1 grupper → k4·proc-helabrak:rakna +1
+✓ drill.html?bank=k4d1:F1: 1 grupper → k4·proc-forandring:rakna +5
+✓ drill.html?bank=k4d1:F2: 1 grupper → k4·proc-nyttvarde:rakna +1
+✓ drill.html?bank=k4d1:F3: 1 grupper → k4·proc-overhundra:rakna +4
+✓ drill.html?bank=k4d1:F4: 1 grupper → k4·proc-overhundra:rakna +5
+✓ drill.html?bank=k4d1:F5: 1 grupper → k4·proc-nyttvarde:rakna +2
+✓ drill.html?bank=k4d1:F6: 1 grupper → k4·proc-forandring:rakna +1
+✓ drill.html?bank=k4d1:F6b: 1 grupper → k4·proc-nyttvarde:rakna +1
+✓ drill.html?bank=k4d1:F6c: 1 grupper → k4·proc-overhundra:rakna +1
+✓ drill.html?bank=k4d1:E1: 1 grupper → k4·proc-jamfor:rakna +5
+✓ drill.html?bank=k4d1:E2: 1 grupper → k4·proc-jamfor:rakna +10
+✓ drill.html?bank=k4d1:E3: 1 grupper → k4·proc-procentenheter:rakna +5
+✓ drill.html?bank=k4d1:E4: 1 grupper → k4·proc-procentenheter:rakna +1
+✓ drill.html?bank=k4d1:E5: 1 grupper → k4·proc-procentenheter:rakna +9
+✓ drill.html?bank=k4d1:E6: 1 grupper → k4·proc-jamforandelar:rakna +1
+  uppgiftssidorna i nytt format: 763 sidor mätta, 11973 försök
+
+✗ LOGGNINGS-GRIND RÖD (98)

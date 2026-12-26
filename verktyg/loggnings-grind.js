@@ -219,7 +219,7 @@ fs.writeFileSync(TMP3, PROBE3);
 fs.writeFileSync(PRE3, "window.__e=[]; window.addEventListener('error', function(e){ window.__e.push(String(e.message)); });" + (SABBA ? ' window.__SABBA=' + JSON.stringify(SABBA) + ';' : ''));
 const PRE3US = KEDJE_US.size ? US.preLas(fs.readFileSync(PRE3, 'utf8'), { utanTypval: true }) : null;
 console.log('\nKEDJAN — balansmetodens sidor loggar i k3-storen (hittade på motorn: ' + KEDJESIDOR.length + ' sidor)' + (SABBA ? ' · SABOTAGE: ' + SABBA : ''));
-if(!KEDJESIDOR.length){ fel++; console.log('✗ inga kedjesidor hittades — benet mäter ingenting'); }
+if(!KEDJESIDOR.length && !BARA){ fel++; console.log('✗ inga kedjesidor hittades — benet mäter ingenting'); }   // med --sida: bara de valda
 KEDJESIDOR.forEach(sida => {
   const fil = sida.split('?')[0], fraga = sida.slice(fil.length);
   const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), fileUrl(path.join(ROOT, fil)) + fraga, TMP3, '--pre', KEDJE_US.has(sida) ? PRE3US : PRE3, '--vanta-pa', 'laddad', '--timeout', '120000'], { encoding: 'utf8', timeout: 180000 });

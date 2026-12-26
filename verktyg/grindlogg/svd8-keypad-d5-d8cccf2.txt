@@ -1,0 +1,42 @@
+KEYPAD-GRIND — keypaden är alltid helt upplåst
+
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=instruktion&blad=A · ABlad A (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=instruktion&blad=A · BBlad B (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=instruktion&blad=A · Föreläsning (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=instruktion&blad=B · ABlad A (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=instruktion&blad=B · BBlad B (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=instruktion&blad=B · Föreläsning (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=foljd&blad=A · ABlad A (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=foljd&blad=A · BBlad B (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=foljd&blad=A · Föreläsning (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=foljd&blad=B · ABlad A (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=foljd&blad=B · BBlad B (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=foljd&blad=B · Föreläsning (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=delar&blad=A · ABlad A (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=delar&blad=A · BBlad B (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=delar&blad=A · Föreläsning (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=delar&blad=B · ABlad A (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=delar&blad=B · BBlad B (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=delar&blad=B · Föreläsning (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=omkrets&blad=A · ABlad A (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=omkrets&blad=A · BBlad B (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=omkrets&blad=A · Föreläsning (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=omkrets&blad=B · ABlad A (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=omkrets&blad=B · BBlad B (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=omkrets&blad=B · Föreläsning (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=vinklar&blad=A · ABlad A (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=vinklar&blad=A · BBlad B (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=vinklar&blad=A · Föreläsning (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=vinklar&blad=B · ABlad A (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=vinklar&blad=B · BBlad B (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=vinklar&blad=B · Föreläsning (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?test=test1 · Föreläsning (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?test=test2 · Föreläsning (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?blandade=1 · Föreläsning (29 knappar, alla tända · 1 talruttyper)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?blandade=1 · Nästa blad (29 knappar, alla tända · 1 talruttyper)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt (1 undantagna med prövat skäl)
+      undantagen: ak7/k3/d5-problemlosning-nyformat/index.html — inga rutor på momentsidan
+
+✓ KEYPAD-GRIND GRÖN · 34 ytor, 986 knappar prövade, 1088 tryckningar

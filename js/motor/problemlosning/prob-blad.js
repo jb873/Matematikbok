@@ -76,7 +76,7 @@ function render(mount, blad){
   var rub = document.createElement('div'); rub.className = 'niva-rubrik'; rub.textContent = blad.titel;
   kort.appendChild(rub);
 
-  var state = [], opt = { numrering: blad.numrering };
+  var state = [], opt = { numrering: blad.numrering, forstaForsok: !!blad.forstaForsok };
   blad.uppgifter.forEach(function(u, idx){ state.push(renderUppgift(kort, u, idx, opt)); });
 
   var actions = document.createElement('div'); actions.className = 'actions';
@@ -143,7 +143,7 @@ function renderUppgift(kort, u, idx, opt){
 
     kort.appendChild(block);
     return { form: 'ekvation', u: u, ekvRad: ekvRad, kedja: kedja, svarIn: svarIn, svarStatus: svarStatus,
-             klarEl: klar, beskedEl: besked, delNyckel: u.delar[0].nyckel };
+             klarEl: klar, beskedEl: besked, delNyckel: u.delar[0].nyckel, block: block, forstaForsok: !!(opt && opt.forstaForsok) };
 }
 
 // Frågan med sitt nummer. 'tal': "1." inne i frågans rad. Annars: etiketten "a)" på egen rad ovanför (som förut).
@@ -219,7 +219,7 @@ function kontrolleraUppgift(s, opt){
       s.kedja.forEach(function(r){ if(!K.tomRad(r)) K.markera(r, true); });
       s.svarIn.classList.add('ratt'); s.svarStatus.textContent = '✓';   // klassen sitter på ytan
       s.klarEl.classList.add('show');
-      logga(s.u.nod, 'ratt');
+      logga(s.u.nod, 'ratt', s);
       return 'ratt';
     }
     // markera DÄR felet är, inte överallt
@@ -237,7 +237,7 @@ function kontrolleraUppgift(s, opt){
       s.svarIn.classList.add('fel'); s.svarStatus.textContent = '✗';
     }
     s.beskedEl.textContent = res.besked || '';
-    logga(s.u.nod, 'fel');
+    logga(s.u.nod, 'fel', s);
     return 'fel';
 }
 function kontrollera(state, hintEl, sammanfEl){
@@ -259,8 +259,14 @@ function kontrollera(state, hintEl, sammanfEl){
 }
 
 // En uppgift utan nod (testets författade 3.2-uppgifter, åttans stoff) loggas inte — ingen nod att bära den.
-function loggaForsok(nod, utfall){
-  if(nod && window.MasteryK3 && window.MasteryK3.loggaForsok) window.MasteryK3.loggaForsok(nod, utfall);
+// UPPGIFTSSIDAN (blad.forstaForsok, satt av d5:s uppgift.html; s.forstaForsok; Joachim 2026-12-26, svar efter d8cccf2): evidensen följer FÖRSTA försöket
+// per uppgift (KONVENTIONER, AK8_UI.loggaForstaForsoket, uppgiften märks data-loggat); senare tryck ändrar vad eleven
+// ser, inte vad som loggats. Utan flaggan (ramens drill) loggas som förut, varje rättning.
+function loggaForsok(nod, utfall, s){
+  if(!nod || !window.MasteryK3 || !window.MasteryK3.loggaForsok) return;
+  if(s && s.forstaForsok && s.block && window.AK8_UI && window.AK8_UI.loggaForstaForsoket){
+    window.AK8_UI.loggaForstaForsoket(s.block, window.MasteryK3, nod, utfall === 'ratt'); return; }
+  window.MasteryK3.loggaForsok(nod, utfall);
 }
 
 // ── MONTERING ─────────────────────────────────────────────────────────────────────────────────

@@ -1,0 +1,25 @@
+KONTROLL-SVEP — en obesvarad ruta är inte fel
+
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=instruktion&blad=A (30 rutor, 29 lämnades tomma)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=instruktion&blad=B (30 rutor, 29 lämnades tomma)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=foljd&blad=A (42 rutor, 41 lämnades tomma)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=foljd&blad=B (42 rutor, 41 lämnades tomma)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=delar&blad=A (42 rutor, 41 lämnades tomma)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=delar&blad=B (42 rutor, 41 lämnades tomma)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=omkrets&blad=A (43 rutor, 42 lämnades tomma)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=omkrets&blad=B (42 rutor, 41 lämnades tomma)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=vinklar&blad=A (42 rutor, 41 lämnades tomma)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?typ=vinklar&blad=B (42 rutor, 41 lämnades tomma)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?test=test1 (40 rutor, 39 lämnades tomma)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?test=test2 (41 rutor, 40 lämnades tomma)
+✓ ak7/k3/d5-problemlosning-nyformat/uppgift.html?blandade=1 (52 rutor, 51 lämnades tomma)
+
+PER ÅRSKURS
+  ak7: 13 blad, 0 ger bort facit
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt (1 undantagna med prövat skäl)
+      undantagen: ak7/k3/d5-problemlosning-nyformat/index.html — inga uppgifter på momentsidan
+  ✓ V11: alla 78 anmälda mätvärden blev verkliga värden
+
+✓ KONTROLL-SVEP GRÖNT · 13 blad på 14 sidor

@@ -730,14 +730,21 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   Metodträningen står som "Kommer senare". Innehållet är `doc/innehall/k3-d4-ekvationer-k1.md`, lika med den
   kontrollerade filen: 98 deluppgifter, varav 90 kedjor, 8 pröva-rader och 18 lästal. Bladen ritas med kedjan via datavägen
   (`EkvBlad.stegUrData`, `js/motor/ekvationer-balans/ekv-moment.js`). `ekvationer-balans.js` och `ekv-parser.js` är orörda.
-- [ ] **Radkravet ur facit, notering och fråga:** rättaren (`ekv-rattare.js`) har fått två regler som bara gäller när ett
+- [x] ~~**Radkravet ur facit, notering och fråga:** rättaren (`ekv-rattare.js`) har fått två regler som bara gäller när ett
   blad har dem (`regler.radkrav`, `regler.parentesrad`). Radkravet sätts till antalet rader i facit när det är lägre än
   sjuans eget krav. Det gäller 17 uppgifter: parentesen löst på en rad (Parentes i ekvation 1A/1B a–c, 2A/2B 1a och 2a,
   3A-1a, 3A-1c, 3B-1a, 3B-1c, Test 1 a) och vändningen i "27 = 5x − 8" (Lösa ekvationer Blad 3A och 3B 1a). Utan regeln
-  hade facit själv fått "för få rader". Ska facits radantal gälla, eller ska facit skrivas med fler rader?
-- [ ] **360 px: kedjans rader spiller när de fylls** (73–100 px när långa rader är ifyllda, 0 px på tom sida). Det beror på
+  hade facit själv fått "för få rader". Ska facits radantal gälla, eller ska facit skrivas med fler rader?~~
+  **Svar 2026-12-26 (Joachim, svar efter d8cccf2):** facits radantal gäller, och facit skrivs inte om. Regeln "radkravet
+  aldrig högre än facit" står kvar och är inskriven i KONVENTIONER (EKVATIONER D4 I K1-FORMATET).
+- [x] ~~**360 px: kedjans rader spiller när de fylls** (73–100 px när långa rader är ifyllda, 0 px på tom sida). Det beror på
   den gemensamma `ekv-kedja.css` och fanns före ordern: den gamla d4-sidan gav 74 px och åttans Ekvationer steg 1 gav 62 px
-  med samma rader, den nya sidan 46. Ingen ändring i ordern.
+  med samma rader, den nya sidan 46. Ingen ändring i ordern.~~
+  **Rättat 2026-12-26 (svar efter d8cccf2):** `ekv-kedja.css` har en regel för smal skärm (max 560 px): kolumnerna VL och
+  HL krymper (`minmax(0,1fr)`), och en lång sida scrollar inne i sin cell i stället för att skjuta ut sidan. Gäller
+  sjuans och åttans kedjor; `ekvationer-balans.js` och `ekv-parser.js` är orörda. Uppmätt med två långa rader ifyllda:
+  d4 Lösa ekvationer 2A 0 px (förut 46), åttans Ekvationer steg 1 0 px (förut 62), 1366 px oförändrat 0. yt-kontrakt
+  grönt på k3 d4 (24 ytor) och åttans Ekvationer (6 ytor). Skärmbild `k3d4-360-par3A.png` i Hämtade filer.
 - [x] **Gamla adresser:** `?ko=alg-ekv-ensidig` (dagens Steg 1 och 2) leder till Lösa ekvationer Blad 1A och
   `?ko=alg-ekv-badaled` (Steg 3) till Variabel i båda leden Blad 1A, med `?ar=` och `?retur=`. Steg 2 hade ingen egen
   adress. Den gamla sidan hade inga spärrnycklar, och loggen visar samma noder som förut, så ingen evidens flyttas.
@@ -747,10 +754,29 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
   i VANTAR (`verktyg/lov-mal.js`) är struken, och `js/data/lov-mal.js` är omskriven.
 - [ ] **Nya elevtexter (3):** "Kunskapsläge" och "Självskattning" på d4:s momentsida, och bladnamnet "Metod (A och B)" i
   `blad-k3-d4-moment.js`. Samma ord är redan godkända i d7. Joachim godkänner.
-- [ ] **Loggnings-grinden röd sedan tidigare (179 brott, inga i d4):** k2 d1–d7 (166 adresser): "sidan laddar ingen store".
+  **Svar 2026-12-26 (svar efter d8cccf2):** Joachim godkänner dem själv.
+- [x] ~~**Loggnings-grinden röd sedan tidigare (179 brott, inga i d4):** k2 d1–d7 (166 adresser): "sidan laddar ingen store".
   Sidorna loggar i `MasteryK2`, som grindens kapitel 4-ben inte känner till (`STORAR` i `verktyg/loggning-k4.js` har k1, k3
   och k4). k3 d5 Problemlösning (13 adresser): "inga loggade enheter efter rättningen". Grinden kördes senast före
-  k2-flytten. Ska grinden lära sig k2-storen och problemlösningens loggning?
+  k2-flytten. Ska grinden lära sig k2-storen och problemlösningens loggning?~~
+  **Rättat 2026-12-26 (svar efter d8cccf2):** grinden känner `MasteryK2` (`STORAR.k2`, `k2-taxonomi.js`). k3 d5
+  Problemlösning loggar nu första försöket per uppgift på sitt löv (`alg-prob-*`), och grinden fyller varje uppgift med
+  modellens lösningsförslag och mäter sidan: 13 adresser gröna (Blad A och B ger +6 på sitt löv, Test 1 och 2 ger +1 på
+  vart och ett av fem löv, blandade +8; Rabatter loggar inte, `nod:null`). Motprov på Delar A: tyst, dubbel och fel nod
+  röda. Hel körning: **98 brott kvar, alla i k2** (`verktyg/grindlogg/svd8-loggnings-grind-d8cccf2.txt`):
+  - k2 d2, d3 och d4: 0 (21, 28 och 33 adresser gröna). k3 d4: 0. k3 d5: 0.
+  - k2 d1 Andel och antal: 8 (4 adresser, aa-hela Blad 1A, 1B, 3A och 3B): en ruta per blad loggar fel när grinden fyller
+    facit (1A och 1B 9 av 10 rätt, 3A och 3B 3 av 4). Inte utrett om det är grindens fyllare eller sidan.
+  - k2 d5 Addition och subtraktion: 42 (21 adresser), k2 d6 Multiplikation: 14 (7 adresser), k2 d7 Division: 34 (17
+    adresser; db-hb och db-bb Blad 2A och 2B gröna): rutorna är bråkceller (`.brak5-cell`) som saknar facit i DOM:en
+    (bara `data-golv`). Grindens fyllare skriver därför inget giltigt, och raderna loggar fel. Det är grindens gräns, inte
+    sidornas loggning (röktestet av d7 loggade rätt). Ska fyllaren lära sig bråkcellerna?
+- [ ] **Problemlösningens drill i ramen loggar varje tryck:** d5:s uppgiftssida loggar första försöket (`forstaForsok`),
+  men drillen i ramen (`js/motor/ovamer/k3-forfattad-kalla.js`) ritar samma ProbBlad utan flaggan och loggar som förut, ett
+  försök per tryck på Kontrollera. Ska drillen också logga bara första försöket?
+- [ ] **flerruts-grind och namnare-grind röda sedan tidigare** (164 och 6 brott, `svd8-flerruts-grind-d8cccf2.txt`,
+  `svd8-namnare-grind-d8cccf2.txt`): d5 Problemlösning ger NOLL mätpunkter, som i `arret3-*-99ff0ce`; resten ligger på
+  k2-, k4- och åk 8-sidor utanför ordern. Ingen ändring.
 
 ## Svar efter 77b8077 (Joachim 2026-12-24)
 

@@ -23,8 +23,11 @@ const fileUrl = p => 'file:///' + p.replace(/\\/g, '/').replace(/ /g, '%20');
 
 /* STORARNA (nattens order 1c, 2026-12-07): benet mäter nu VARJE uppgiftssida i nytt format, inte bara kapitel 4:s.
    Gruppens data-logg-store väljer storen som kärnan (blad-karna-b.js): "k4" → MasteryK4, "k3" → MasteryK3, inget →
-   Mastery (k1). Noden prövas mot sin stores taxonomi. */
-const STORAR = { '': { tax: 'js/data/k1-taxonomi.js', namn: 'K1_TAXONOMI' }, k3: { tax: 'js/data/k3-taxonomi.js', namn: 'K3_TAXONOMI' },
+   Mastery (k1); "k2" → MasteryK2 (bråken, 2026-12-26). Noden prövas mot sin stores taxonomi. Problemlösningens sidor
+   (k3 d5, .prob-uppg med data-nod) mäts med egen fyllning, se PROBLEMLÖSNINGEN i proben. */
+/* K2 (Joachim 2026-12-26, svar efter d8cccf2): bråkens uppgiftssidor (k2 d1–d7) loggar i MasteryK2 (data-logg-store="k2"). */
+const STORAR = { '': { tax: 'js/data/k1-taxonomi.js', namn: 'K1_TAXONOMI' }, k2: { tax: 'js/data/k2-taxonomi.js', namn: 'K2_TAXONOMI' },
+                 k3: { tax: 'js/data/k3-taxonomi.js', namn: 'K3_TAXONOMI' },
                  k4: { tax: 'js/data/k4-taxonomi.js', namn: 'K4_TAXONOMI' } };
 function noder(){
   const ut = {};
@@ -62,13 +65,73 @@ const PROBE = String.raw`new Promise(function(res){
     for(var t = 0; t < 60 && !(rot() && rot().querySelector('[data-action="kontroll"]')); t++) await vanta(100);
     var m = rot();
     if(!m) return res({ FEL: 'inget blad' });
-    var ST = { '': window.Mastery, k3: window.MasteryK3, k4: window.MasteryK4 };
-    if(!ST[''] && !ST.k3 && !ST.k4) return res({ ingenStore: true });
+    var ST = { '': window.Mastery, k2: window.MasteryK2, k3: window.MasteryK3, k4: window.MasteryK4 };
+    if(!ST[''] && !ST.k2 && !ST.k3 && !ST.k4) return res({ ingenStore: true });
     var SABBA = window.__SABBA || null;
     Object.keys(ST).forEach(function(k){ var S = ST[k]; if(!S || !S.loggaForsok) return;
       if(SABBA === 'tyst') S.loggaForsok = function(){};
       if(SABBA === 'dubbel'){ var o = S.loggaForsok; S.loggaForsok = function(){ o.apply(this, arguments); o.apply(this, arguments); }; } });
     if(SABBA === 'nod'){ var g0 = m.querySelector('.ovn-grupp[data-logg]'); if(g0) g0.setAttribute('data-logg', 'finns-inte:rakna'); }
+    /* PROBLEMLÖSNINGEN (k3 d5 i nytt format; Joachim 2026-12-26, svar efter d8cccf2): ProbBlad/ProbBlad2 ritar .prob-uppg
+       med data-nod (k3-storen), inte bladkärnans grupper. Varje uppgift fylls med motorns eget lösningsförslag
+       (ProbModell.losningsforslag: delarnas namn och uttryck, ekvationen, kedjan, insättningen, svaret), rättas två
+       gånger och ska ge EXAKT ett försök 'ratt' till sin nod (data-loggat på uppgiften), ett andra tryck inget. En uppgift
+       utan nod är bara godtagen som kategori 3.2 (typ 'rabatter': åttans stoff, Joachims beslut, prob-bank-ak7.js). */
+    if(m.querySelector('.prob-kort') && window.ProbBankAk7 && window.ProbModell){
+      var BK = window.ProbBankAk7, PM = window.ProbModell, Q = new URLSearchParams(location.search), bl;
+      if(Q.get('test')) bl = BK.testBlad(Q.get('test')) || BK.testBlad('test1');
+      else if(Q.get('blandade')){ var cfgB = BK.blandade(parseInt(Q.get('blandade'), 10)), bidB = m.getAttribute('data-blad');
+        bl = ((window.ProbBlandade && cfgB) ? window.ProbBlandade.bladen(cfgB) : []).filter(function(x){ return x.id === bidB; })[0] || { uppgifter: [] }; }
+      else { var ty = BK.typ(Q.get('typ') || Q.get('blad')) || BK.TYPER[0]; bl = BK.blad(ty.id, (Q.get('blad') || 'A').toUpperCase()); }
+      var pu = [].slice.call(m.querySelectorAll('.prob-uppg'));
+      if(SABBA === 'nod' && pu[0]) pu[0].setAttribute('data-nod', 'finns-inte:problem');
+      function sk(y, v){ if(!y) return; var f = y.querySelector('.seg-text') || (y.matches && y.matches('input') ? y : null); if(!f) return; f.value = v; f.dispatchEvent(new Event('input', { bubbles: true })); }
+      function insatt(ut, x, v){ return String(ut).replace(new RegExp('(\\d)\\s*' + v, 'g'), '$1·(' + x + ')').replace(new RegExp(v, 'g'), '(' + x + ')').replace(/\(([0-9]+)\)/g, '$1'); }
+      var pd = { data: [], enheter: pu.length, utanNod: 0, enhetNoder: {}, live: null, ejLost: [] };
+      pu.forEach(function(el, i){ var u = bl.uppgifter[i] || {}, n = el.getAttribute('data-nod');
+        if(n && n !== 'undefined' && n !== 'null') pd.data.push({ grupp: 'uppgift ' + (i + 1), logg: n, store: 'k3', loggarEj: null });
+        else pd.data.push({ grupp: 'uppgift ' + (i + 1), logg: null, store: 'k3',
+          loggarEj: u.typ === 'rabatter' ? 'kategori 3.2 (rabatter) hör till åttan, Joachims beslut (prob-bank-ak7.js)' : null });
+        if(n && n !== 'undefined' && n !== 'null') pd.enhetNoder[n + '|k3'] = 1; });
+      var fore0 = rakna();
+      pu.forEach(function(el, i){
+        var u = bl.uppgifter[i]; if(!u) return; var l = PM.losningsforslag(u); if(!l){ pd.ejLost.push((i + 1) + ' (inget lösningsförslag)'); return; }
+        var nyk = PM.nycklarAv(u), v = u.variabel || 'x', x = l.varden[l.valdDel];
+        var namn = {}; (u.delar || []).forEach(function(d){ namn[d.nyckel] = d.namn; });
+        if(el.querySelectorAll('.prob-delrad').length){
+          var nd = el.querySelector('.prob-nydel'), g = 0;
+          while(el.querySelectorAll('.prob-delrad').length < nyk.length && nd && g++ < 9) nd.click();
+          nyk.forEach(function(k, ri){
+            var dr = el.querySelectorAll('.prob-delrad')[ri], ir = el.querySelectorAll('.prob-insattrad')[ri];
+            var nm = dr && dr.querySelector('.prob-namn'); if(nm){ nm.value = namn[k] || k; nm.dispatchEvent(new Event('input', { bubbles: true })); }
+            sk(dr && dr.querySelector('.prob-uttryck'), l.uttryck[k]);
+            var be = ir && ir.querySelector('.prob-berakning'); if(be && !be.hidden) sk(be, insatt(l.uttryck[k], x, v));
+            sk(ir && ir.querySelector('.prob-varde'), l.insattning[k]);
+            var sr = [].filter.call(el.querySelectorAll('.prob-svarrad2'), function(r){ return !r.classList.contains('prob-svarrad-en'); })[ri];
+            sk(sr && sr.querySelector('.prob-svar'), l.svar[k]);
+          });
+          var en = el.querySelector('.prob-svarrad-en .prob-svar');
+          if(en) sk(en, (u.svarDelar || nyk).map(function(k){ return (namn[k] || k) + ' ' + l.svar[k]; }).join(' och '));
+        } else sk(el.querySelector('.prob-svar'), l.svar[nyk[0]]);
+        if(el.querySelector('.prob-foljd') && u.foljdfraga){
+          var mal = PM.utvardera(u.foljdfraga.uttryck, l.varden); sk(el.querySelector('.prob-foljd'), String(mal).replace('.', ',') + ' ' + u.foljdfraga.enhet); }
+        var rader = [l.ekvation].concat(l.kedja);
+        var kn0 = [].filter.call(el.querySelectorAll('.mini-btn'), function(b){ return !b.classList.contains('prob-nydel'); })[0], g2 = 0;
+        while(el.querySelectorAll('.eq-vl .seg-text').length < rader.length && kn0 && g2++ < 9) kn0.click();
+        var evl = el.querySelectorAll('.eq-vl .seg-text'), ehl = el.querySelectorAll('.eq-hl .seg-text');
+        rader.forEach(function(r, ri){ if(!evl[ri]) return; evl[ri].value = r.vl; ehl[ri].value = r.hl;
+          evl[ri].dispatchEvent(new Event('input', { bubbles: true })); ehl[ri].dispatchEvent(new Event('input', { bubbles: true })); });
+      });
+      var knp = m.querySelector('[data-action="kontroll"]');
+      knp.click(); await vanta(300);
+      var ef1 = rakna(); knp.click(); await vanta(300); var ef2 = rakna();
+      var vantP = {};
+      pu.forEach(function(el, i){ var n = el.getAttribute('data-nod'), ok = !!el.querySelector('.uppg-klar.show');
+        if(bl.uppgifter[i] && bl.uppgifter[i].nod && !ok) pd.ejLost.push((i + 1) + ' (' + ((el.querySelector('.uppg-besked') || {}).textContent || 'inte klar').slice(0, 80) + ')');
+        if(el.hasAttribute('data-loggat') && n) vantP['k3·' + n + '|ratt'] = (vantP['k3·' + n + '|ratt'] || 0) + 1; });
+      pd.live = { nya: skillnad(fore0, ef1), andraTrycket: skillnad(ef1, ef2), vant: vantP };
+      return res(Object.assign(pd, { prob: true, jsFel: window.__e || [] }));
+    }
     function dek(s){ try { return decodeURIComponent(s); } catch(e){ return s; } }
     function rakna(){ var n = {}; Object.keys(ST).forEach(function(s){ if(!ST[s] || !ST[s].lasMatris) return; var x = ST[s].lasMatris() || {};
       Object.keys(x).forEach(function(k){ (x[k] || []).forEach(function(p){ var y = s + '·' + k + '|' + p.resultat; n[y] = (n[y] || 0) + 1; }); }); }); return n; }
@@ -168,7 +231,7 @@ function kor(opt){
     let u = null; try { u = JSON.parse((r.stdout || '').trim().split('\n').filter(l => l.trim().startsWith('{')).pop()); } catch(e){}
     const kort = sida.replace(/^ak7\/k4\//, '').replace(/^js\/motor\/arbetsyta\//, '');
     if(!u || u.FEL){ fel++; console.log('✗ ' + kort + ': ' + (u ? u.FEL : 'inget svar')); return; }
-    if(u.ingenStore){ fel++; console.log('✗ ' + kort + ': sidan laddar ingen store (Mastery, MasteryK3, MasteryK4) — ingenting kan loggas'); return; }
+    if(u.ingenStore){ fel++; console.log('✗ ' + kort + ': sidan laddar ingen store (Mastery, MasteryK2, MasteryK3, MasteryK4) — ingenting kan loggas'); return; }
     let b = 0;
     const brott = t => { b++; fel++; console.log('✗ ' + kort + ': ' + t); };
     if(u.jsFel && u.jsFel.length) brott('JS-fel: ' + u.jsFel.slice(0, 3).join(' | '));
@@ -186,6 +249,7 @@ function kor(opt){
       if(!NODER[s || '']) brott('DATA en svarsenhet med noden "' + n + '" har okänd store "' + s + '"');
       else if(!NODER[s || ''].has(n)) brott('DATA en svarsenhet loggar till "' + n + '", som inte finns i ' + (s || 'k1') + '-taxonomin'); });
     // LIVE
+    (u.ejLost || []).forEach(t => brott('LIVE problemuppgift ' + t + ' blev inte löst av lösningsförslaget — grinden kan inte mäta loggningen'));
     const L = u.live, nycklar = new Set(Object.keys(L.vant).concat(Object.keys(L.nya)));
     if(!Object.keys(L.vant).length) brott('LIVE inga loggade enheter efter rättningen — grinden kan inte mäta loggningen');
     [...nycklar].forEach(k => { if((L.nya[k] || 0) !== (L.vant[k] || 0)) brott('LIVE ' + k.replace('|', ' ') + ' fick ' + (L.nya[k] || 0) + ' nya försök, väntat ' + (L.vant[k] || 0)); });

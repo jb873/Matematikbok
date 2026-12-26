@@ -91,8 +91,8 @@
 <script src="../../../js/motor/problemlosning/prob-modell.js?v=497665e4"></script>
 <script src="../../../js/motor/problemlosning/prob-rattare.js?v=210e52e1"></script>
 <script src="../../../js/motor/figur/svg-algebrafigur.js?v=138601d4"></script>
-<script src="../../../js/motor/problemlosning/prob-blad.js?v=36c61ec4"></script>
-<script src="../../../js/motor/problemlosning/prob-blad2.js?v=f5919224"></script>
+<script src="../../../js/motor/problemlosning/prob-blad.js?v=ca79af15"></script>
+<script src="../../../js/motor/problemlosning/prob-blad2.js?v=cd880de6"></script>
 <script src="../../../js/motor/problemlosning/prob-bank-ak7.js?v=e1bad2c2"></script>
 <script src="../../../js/motor/problemlosning/prob-blandade.js?v=6864132b"></script>
 <script src="../../../js/data/forelasningar.js?v=921d627b"></script>
@@ -112,7 +112,9 @@
   // ARBETSYTAN (KONVENTIONER "Uppgiftssidan (arbetsytan)"): bladkomponentens egna val — numrering 'tal'
   // ("1." på frågans rad, som i boken) och arbetsyta (mindre rutor som växer, likhetstecknen under varandra,
   // beräkningsrutan i Sätt in värdet). Utan dem ritar komponenten som förut (ramens drill).
-  function medNummer(b){ var c = {}; Object.keys(b || {}).forEach(function(k){ c[k] = b[k]; }); c.numrering = 'tal'; c.arbetsyta = true; return c; }
+  // FÖRSTA FÖRSÖKET (Joachim 2026-12-26, svar efter d8cccf2): uppgiften loggar sitt första försök på sitt löv
+  // (alg-prob-*), inte varje Kontrollera (KONVENTIONER: evidensen följer första försöket).
+  function medNummer(b){ var c = {}; Object.keys(b || {}).forEach(function(k){ c[k] = b[k]; }); c.numrering = 'tal'; c.arbetsyta = true; c.forstaForsok = true; return c; }
 
   if(val.test){
     var tb = BANK.testBlad(val.test) || BANK.testBlad('test1');

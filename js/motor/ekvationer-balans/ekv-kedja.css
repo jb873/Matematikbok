@@ -57,6 +57,16 @@
 .global-hint.ok{color:var(--green-dk);} .global-hint.fel{color:var(--red-dk);}
 .niva-rubrik{font-family:var(--serif);font-size:24px;font-weight:600;margin:10px 0 8px;}
 @media (max-width:560px){ .eq-kort{padding:6px 16px 24px;} .eq-grid{gap:6px;} }
+/* SMAL SKÄRM, LÅNGA RADER (Joachim 2026-12-26, svar efter d8cccf2): en ifylld rad som är bredare än skärmen scrollar
+   INNE I SITT LED, inte hela sidan. Rutorna växer med det eleven skriver (ekv-kedja.js, size) och kan inte brytas, så
+   ledet får en egen scroll; likhetstecknen står kvar under varandra. Kolumnerna får krympa under sitt innehåll
+   (minmax(0, 1fr)), och ledets 3 px luft rymmer fokusringen. Den tryckta ekvationen bryts vid mellanslag. Bara under
+   560 px: på datorn är kedjan som förut. */
+@media (max-width:560px){
+  .eq-grid{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;}
+  .eq-vl,.eq-hl{min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:3px;}
+  .eq-uppg-vl,.eq-uppg-hl{min-width:0;}
+}
 
 /* Åttans Ekvationer steg 1: dokumentets grupper får en rubrik (1. Lös med balansmetoden), först i
    gruppen, under strecket. Sjuans sida har inga grupprubriker. */

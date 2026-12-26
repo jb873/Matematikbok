@@ -126,7 +126,7 @@ function render(mount, blad){
   var rub = document.createElement('div'); rub.className = 'niva-rubrik'; rub.textContent = blad.titel;
   kort.appendChild(rub);
 
-  var state = [], opt = { numrering: blad.numrering, arbetsyta: !!blad.arbetsyta };
+  var state = [], opt = { numrering: blad.numrering, arbetsyta: !!blad.arbetsyta, forstaForsok: !!blad.forstaForsok };
   blad.uppgifter.forEach(function(u, idx){
     state.push(arEkvation(u) ? window.ProbBlad.renderUppgift(kort, u, idx, opt) : renderUppgift(kort, u, idx, opt));
   });
@@ -322,7 +322,7 @@ function renderUppgift(kort, u, idx, opt){
   nyDelRad();                       // EN rad att börja i; resten lägger eleven till
   return { u: u, delRader: delRader, ekvRad: ekvRad, kedja: kedja, klarEl: klar, beskedEl: besked, block: block,
            foljdYta: foljdYta, foljdStatus: foljdStatus,
-           svarYta: svarRad && svarRad.yta, svarStatus: svarRad && svarRad.status };
+           svarYta: svarRad && svarRad.yta, svarStatus: svarRad && svarRad.status, forstaForsok: !!(opt && opt.forstaForsok) };
 }
 
 function steghuvudGrid(grid, text){
@@ -420,9 +420,9 @@ function kontrolleraMetod(s, opt){
   });
   if(s.svarYta){ satt(s.svarYta, res.svar); if(res.svar === true || res.svar === false) s.svarStatus.textContent = res.svar ? '✓' : '✗'; }
   if(s.foljdYta){ satt(s.foljdYta, res.foljd); if(res.foljd != null) s.foljdStatus.textContent = res.foljd ? '✓' : '✗'; }
-  if(res.status === 'ratt'){ s.klarEl.classList.add('show'); logga(s.u.nod, 'ratt'); return 'ratt'; }
+  if(res.status === 'ratt'){ s.klarEl.classList.add('show'); logga(s.u.nod, 'ratt', s); return 'ratt'; }
   s.beskedEl.textContent = res.besked || '';
-  logga(s.u.nod, 'fel');
+  logga(s.u.nod, 'fel', s);
   return 'fel';
 }
 
@@ -438,7 +438,7 @@ function kontrolleraFemsteg(s, opt){
     if(ord.fel){
       s.delRader.forEach(function(d){ d.uttryckYta.classList.add('fel'); });
       s.beskedEl.textContent = ord.fel.besked || '';
-      logga(s.u.nod, 'fel');
+      logga(s.u.nod, 'fel', s);
       return 'fel';
     }
     var radFor = {};
@@ -451,7 +451,7 @@ function kontrolleraFemsteg(s, opt){
       K.markera(s.ekvRad, true);
       s.kedja.forEach(function(r){ if(!K.tomRad(r)) K.markera(r, true); });
       s.klarEl.classList.add('show');
-      logga(s.u.nod, 'ratt');
+      logga(s.u.nod, 'ratt', s);
       return 'ratt';
     }
 
@@ -490,7 +490,7 @@ function kontrolleraFemsteg(s, opt){
 
     }
     s.beskedEl.textContent = res.besked || '';
-    logga(s.u.nod, 'fel');
+    logga(s.u.nod, 'fel', s);
     return 'fel';
 }
 // EN uppgift, vilken form den än har (ekvationsformen, metod-rättaren, femstegsformen). opt.utanLogg: inget försök
@@ -522,8 +522,14 @@ function kontrollera(state, hintEl, sammanfEl){
 }
 
 // En uppgift utan nod (testets författade 3.2-uppgifter, åttans stoff) loggas inte — ingen nod att bära den.
-function loggaForsok(nod, utfall){
-  if(nod && window.MasteryK3 && window.MasteryK3.loggaForsok) window.MasteryK3.loggaForsok(nod, utfall);
+// UPPGIFTSSIDAN (blad.forstaForsok, satt av d5:s uppgift.html; s.forstaForsok; Joachim 2026-12-26, svar efter d8cccf2): evidensen följer FÖRSTA försöket
+// per uppgift (KONVENTIONER, AK8_UI.loggaForstaForsoket, uppgiften märks data-loggat); senare tryck ändrar vad eleven
+// ser, inte vad som loggats. Utan flaggan (ramens drill) loggas som förut, varje rättning.
+function loggaForsok(nod, utfall, s){
+  if(!nod || !window.MasteryK3 || !window.MasteryK3.loggaForsok) return;
+  if(s && s.forstaForsok && s.block && window.AK8_UI && window.AK8_UI.loggaForstaForsoket){
+    window.AK8_UI.loggaForstaForsoket(s.block, window.MasteryK3, nod, utfall === 'ratt'); return; }
+  window.MasteryK3.loggaForsok(nod, utfall);
 }
 
 // ── MONTERING ─────────────────────────────────────────────────────────────────────────────────

@@ -1,0 +1,14 @@
+YT-KONTRAKT — keypad · tecken · autospace · grow · bråk · minus · tusental · platshållare · division
+
+✓ ak8/k2/d5-ekvationer-steg1 · Nivå 1 (18 rutor, 18 uttryck)
+✓ ak8/k2/d5-ekvationer-steg1 · Nivå 2 (18 rutor, 18 uttryck)
+✓ ak8/k2/d5-ekvationer-steg1 · Nivå 3 (26 rutor, 26 uttryck)
+✓ ak8/k2/d5-ekvationer-steg1 · 1Nivå 1 (19 rutor, 19 uttryck)
+✓ ak8/k2/d5-ekvationer-steg1 · 2Nivå 2 (19 rutor, 19 uttryck)
+✓ ak8/k2/d5-ekvationer-steg1 · 3Nivå 3 (27 rutor, 27 uttryck)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 12 anmälda mätvärden blev verkliga värden
+
+✓ YT-KONTRAKT GRÖNT · 6 ytor på 1 sidor
