@@ -1,0 +1,92 @@
+UPPGIFT-GRIND — K-A bokstav · K-A egen rad · K-B beräkna-kedjan · K-C två rutor · problemlösningens format  [SABBA: kedja]
+
+   SABBA: tog bort kedjans svarsyta i en uppgift
+✗ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=1A (2):
+     KEDJA i uppgift 1: ekvationen står inte tryckt
+     KEDJA i uppgift 1: ingen svarsyta (kedjans rutor)
+   SABBA: tog bort kedjans svarsyta i en uppgift
+✗ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=1B (2):
+     KEDJA i uppgift 1: ekvationen står inte tryckt
+     KEDJA i uppgift 1: ingen svarsyta (kedjans rutor)
+   SABBA: tog bort kedjans svarsyta i en uppgift
+✗ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=2A (2):
+     KEDJA i uppgift 1: ekvationen står inte tryckt
+     KEDJA i uppgift 1: ingen svarsyta (kedjans rutor)
+   SABBA: tog bort kedjans svarsyta i en uppgift
+✗ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=2B (2):
+     KEDJA i uppgift 1: ekvationen står inte tryckt
+     KEDJA i uppgift 1: ingen svarsyta (kedjans rutor)
+   SABBA: tog bort kedjans svarsyta i en uppgift
+✗ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=3A (2):
+     KEDJA i uppgift 1: ekvationen står inte tryckt
+     KEDJA i uppgift 1: ingen svarsyta (kedjans rutor)
+   SABBA: tog bort kedjans svarsyta i en uppgift
+✗ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=3B (2):
+     KEDJA i uppgift 1: ekvationen står inte tryckt
+     KEDJA i uppgift 1: ingen svarsyta (kedjans rutor)
+   SABBA: tog bort kedjans svarsyta i en uppgift
+✗ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=1A (2):
+     KEDJA i uppgift 1: ekvationen står inte tryckt
+     KEDJA i uppgift 1: ingen svarsyta (kedjans rutor)
+   SABBA: tog bort kedjans svarsyta i en uppgift
+✗ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=1B (2):
+     KEDJA i uppgift 1: ekvationen står inte tryckt
+     KEDJA i uppgift 1: ingen svarsyta (kedjans rutor)
+   SABBA: tog bort kedjans svarsyta i en uppgift
+✗ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=2A (2):
+     KEDJA i uppgift 1: ekvationen står inte tryckt
+     KEDJA i uppgift 1: ingen svarsyta (kedjans rutor)
+   SABBA: tog bort kedjans svarsyta i en uppgift
+✗ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=2B (2):
+     KEDJA i uppgift 1: ekvationen står inte tryckt
+     KEDJA i uppgift 1: ingen svarsyta (kedjans rutor)
+   SABBA: tog bort kedjans svarsyta i en uppgift
+✗ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=3A (2):
+     KEDJA i uppgift 1: ekvationen står inte tryckt
+     KEDJA i uppgift 1: ingen svarsyta (kedjans rutor)
+   SABBA: tog bort kedjans svarsyta i en uppgift
+✗ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=3B (2):
+     KEDJA i uppgift 1: ekvationen står inte tryckt
+     KEDJA i uppgift 1: ingen svarsyta (kedjans rutor)
+   SABBA: tog bort kedjans svarsyta i en uppgift
+✗ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=1A (2):
+     KEDJA i uppgift 1: ekvationen står inte tryckt
+     KEDJA i uppgift 1: ingen svarsyta (kedjans rutor)
+   SABBA: tog bort kedjans svarsyta i en uppgift
+✗ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=1B (2):
+     KEDJA i uppgift 1: ekvationen står inte tryckt
+     KEDJA i uppgift 1: ingen svarsyta (kedjans rutor)
+   SABBA: tog bort kedjans svarsyta i en uppgift
+✗ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=2A (2):
+     KEDJA i uppgift 1: ekvationen står inte tryckt
+     KEDJA i uppgift 1: ingen svarsyta (kedjans rutor)
+   SABBA: tog bort kedjans svarsyta i en uppgift
+✗ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=2B (2):
+     KEDJA i uppgift 1: ekvationen står inte tryckt
+     KEDJA i uppgift 1: ingen svarsyta (kedjans rutor)
+   SABBA: tog bort kedjans svarsyta i en uppgift
+✗ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=3A (2):
+     KEDJA i uppgift 1: ekvationen står inte tryckt
+     KEDJA i uppgift 1: ingen svarsyta (kedjans rutor)
+   SABBA: tog bort kedjans svarsyta i en uppgift
+✗ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=3B (2):
+     KEDJA i uppgift 1: ekvationen står inte tryckt
+     KEDJA i uppgift 1: ingen svarsyta (kedjans rutor)
+   SABBA: tog bort kedjans svarsyta i en uppgift
+✗ ak7/k3/d4-ekvationer/uppgift.html?test=bal1 (2):
+     KEDJA i uppgift 1: ekvationen står inte tryckt
+     KEDJA i uppgift 1: ingen svarsyta (kedjans rutor)
+   SABBA: tog bort kedjans svarsyta i en uppgift
+✗ ak7/k3/d4-ekvationer/uppgift.html?test=bada1 (2):
+     KEDJA i uppgift 1: ekvationen står inte tryckt
+     KEDJA i uppgift 1: ingen svarsyta (kedjans rutor)
+   SABBA: tog bort kedjans svarsyta i en uppgift
+✗ ak7/k3/d4-ekvationer/uppgift.html?test=par1 (2):
+     KEDJA i uppgift 1: ekvationen står inte tryckt
+     KEDJA i uppgift 1: ingen svarsyta (kedjans rutor)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 2 anmälda mätvärden blev verkliga värden
+
+✗ UPPGIFT-GRIND RÖD (42) · 22 sidor, 172 uppgifter

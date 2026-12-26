@@ -4,13 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Matematik · Algebra · Ekvationer</title>
+<!-- MOMENTSIDAN för kapitel 3 Algebra, Del 4 Ekvationer (åk 7) i K1-FORMATET (order Joachim 2026-12-26, "Bygg om k3 d4
+     Ekvationer i k1-formatet"), som bråkets d1–d7. Tre moment, ett per löv: Lösa ekvationer med balansmetoden
+     (alg-ekv-ensidig:rakna) och Variabel i båda leden (alg-ekv-badaled:rakna), kärna i åk 7, och Parentes i ekvation
+     (alg-ekv-parentes:resonera), fördjupning i åk 7 (märket ur taxonomin, Momentsida.horisontLov). Variabel i nämnaren
+     (alg-ekv-namnare) ingår inte. I varje moment Blad 1–3 (A och B), spärren (NivaRad) och "<Moment>, Test 1";
+     Metodträning "Kommer senare" (ingen drill finns). Momenten, bladen och testen: js/motor/blad/blad-k3-d4-moment.js (ur
+     doc/innehall/k3-d4-ekvationer-k1.md). Uppgiftssidan: uppgift.html bredvid (balanskedjan, ekvationer-balans.js).
+     Samma adress som den gamla ekvationssidan, så kapitelsidans kort leder hit; de gamla adresserna ?ko=<löv>&formaga=
+     (dagens Steg 1 och Steg 3) leder till det blad där de flesta av stegets uppgifter står nu (BLAD_K3_D4.gammalAdress).
+     Skalet: js/motor/arbetsyta/momentsida.js. -->
 <link rel="stylesheet" href="../../../fonts/fonts.css?v=d5d13317">
 <link rel="stylesheet" href="../../../js/motor/blad/ak7-delkapitel-kanon.css?v=3ed76829">
-<link rel="stylesheet" href="../../../js/motor/blad/ak7-k1blad-kanon.css?v=4b120c41">
-<!-- Keypadens formgivning: DELAD fil. Låg förr som en ordagrann kopia här. -->
-<link rel="stylesheet" href="../../../js/motor/keypad.css?v=854b92c9">
+<link rel="stylesheet" href="../../../js/motor/navram/navram.css?v=6ee6b4b0">
+<link rel="stylesheet" href="../../../js/motor/arbetsyta/momentsida.css?v=3af5936c">
 <style>
-/* Sidspecifika + isärdrivna regler (kvar efter css-flytten 2026-09-19). Det delade ligger i ak7-delkapitel-kanon.css + ak7-k1blad-kanon.css, länkade ovan. */
 :root{
   --ink:#12110f; --ink-soft:#3d3630; --ink-faint:#7a6e65;
   --paper:#f6f1e8; --paper-lt:#faf7f1; --paper-dk:#ede6d6;
@@ -18,100 +26,12 @@
   --gold:#9a7228; --gold-lt:#c49a40;
   --blue:#1b4b8a; --blue-lt:#2560a8;
   --green:#2d6a4f;
-
   --serif:'Cormorant Garamond', Georgia, serif;
   --cinzel:'Cinzel', 'Times New Roman', serif;
   --body:'Source Serif 4', Georgia, serif;
 }
-/* Variabler som motorns CSS refererar till (.ovn-in, .ovn-sammanf.delvis, .ovn-in.enhet.correct m.fl.) men som saknades
-   i den här sidfamiljen — bråksidorna fick dem 2025, k1-sidorna aldrig: .ovn-in hade INGEN kant här (border: none).
-   Samma block som i bråksidorna. Rättat 2026-09-20. */
-:root{
-  --c-rakna:#16a34a;
-  --success:#16a34a; --success-bg:#dcfce7;
-  --error:#dc2626;   --error-bg:#fee2e2;
-  --bg-warm:#f3ecdd;
-  --mono:'Source Serif 4',Georgia,serif;
-  --rod:#b23b2e; --rod-lt:#c0392b;
-  --las:#9a9388;
-}
-
-.placeholder-note{
-  display:flex;gap:13px;align-items:flex-start;
-  background:var(--paper-dk);border-radius:5px;padding:15px 17px;
-  font-size:13px;color:var(--ink-soft);line-height:1.6;
-}
-.placeholder-note .pn-icon{font-size:17px;flex-shrink:0;}
-/* ── FLIKRAD (delkapitlets undersidor) ── */.tab-row{
-  max-width:920px;margin:0 auto;padding:28px 28px 0;
-  display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;
-  border-bottom:1px solid var(--paper-dk);
-  -webkit-overflow-scrolling:touch;
-}
-.tab-btn{
-  flex-shrink:0;
-  font-family:var(--cinzel);font-size:12px;font-weight:500;letter-spacing:.06em;
-  color:var(--ink-faint);background:none;border:none;cursor:pointer;
-  padding:13px 17px;border-bottom:3px solid transparent;
-  transition:color .15s, border-color .15s;white-space:nowrap;
-}
-@keyframes panelIn{from{opacity:0}to{opacity:1}}
-@keyframes fadeUp{
-  from{opacity:0;transform:translateY(18px)}
-  to{opacity:1;transform:translateY(0)}
-}
-.ovn-grupp-rubrik{
-  font-family:'Source Serif 4',Georgia,serif;
-  font-size:21px;font-weight:700;
-  color:var(--ink);margin-bottom:14px;
-  letter-spacing:-.005em;
-}
-.ovn-in{
-  width:90px;height:42px;text-align:center;
-  font-family:'Source Serif 4',Georgia,serif;font-size:20px;font-weight:600;
-  border:2px solid var(--c-rakna);border-radius:6px;
-  background:#fff;color:var(--c-rakna);outline:none;padding:0 6px;
-  font-feature-settings:'tnum';
-  transition:background .2s, border-color .2s, color .2s;
-}
-/* Pulserande blink när rättning sker */@keyframes ovn-pulse{
-  0%   { transform:scale(1);   }
-  40%  { transform:scale(1.08);}
-  100% { transform:scale(1);   }
-}
-@keyframes ovn-mark-in{
-  from{ transform:scale(0); opacity:0; }
-  to  { transform:scale(1); opacity:1; }
-}
-/* Skärmtangentbord – samma stil som öva-delen */
-/* Delad AK8_UI-keypad (migrerad från egen .ovn-keypad). ALLTID fixed nedtill; keypad-clearance.js
-   sätter mätt body-padding. Universella nav-paletten (--paper-lt m.fl.) finns i sidans :root. */
-.kp-kbrakbtn{color:var(--navy);}
-.kp-kbrak{display:inline-flex;flex-direction:column;align-items:center;line-height:1;gap:1.5px;}
-.kp-kbrak-f{width:13px;height:7px;border:1.4px solid currentColor;border-radius:2px;}
-.kp-kbrak-l{width:18px;height:2.5px;background:currentColor;}
-@keyframes konfetti-fall{
-  0%   { transform:translateY(0) rotate(0deg);   opacity:1; }
-  100% { transform:translateY(110vh) rotate(720deg); opacity:1; }
-}
-@media print{
-  .topnav,.hero,.tab-row,.lecture-list,.lecture-player,footer,
-    .keypad,.ovn-keypad,.ovn-kontroll-rad,.ovn-skriv-ut,
-    .konfetti-lager,.ovn-mark{display:none !important;}
-}
-.ovn-ordna-in{width:56px;text-align:center;}
-.ovn-foljd-in{width:60px;text-align:center;}
-.valruta-grid{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;}
-.valruta-btn{font-family:var(--serif,'Cormorant Garamond');font-size:20px;font-weight:600;padding:10px 22px;cursor:pointer;border:2px solid var(--line,#e5e0d8);border-radius:10px;background:#fff;color:var(--ink,#12110f);transition:background .15s,border-color .15s,color .15s;}
-.valruta-btn:hover{border-color:var(--gold-lt,#c49a40);}
-/* Bladnavigering (A/B/C) — samma regler som k1-sidornas, som ännu inte flyttats till kanon-CSS:en. */
-.blad-nav-btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--cinzel,'Cinzel');font-size:12.5px;letter-spacing:.03em;color:var(--ink-soft,#3d3630);background:var(--paper-lt,#faf7f1);border:1px solid var(--paper-dk,#ede6d6);border-radius:8px;padding:9px 15px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s,box-shadow .15s;}
-.blad-nav-btn:hover{border-color:var(--gold-lt,#c49a40);color:var(--ink,#12110f);}
-.blad-nav-nr{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;flex-shrink:0;background:var(--paper-dk,#ede6d6);color:var(--ink-faint,#7a6e65);font-family:var(--cinzel,'Cinzel');font-size:11px;font-weight:600;transition:background .15s,color .15s;}
-.blad-nav-btn.is-active{background:var(--navy,#0f1e2e);border-color:var(--navy,#0f1e2e);color:#fff;box-shadow:0 3px 10px rgba(15,30,46,.18);}
-.blad-nav-btn.is-active .blad-nav-nr{background:var(--gold-lt,#c49a40);color:var(--navy,#0f1e2e);}
+/* Momentsidans formgivning (skalet): js/motor/arbetsyta/momentsida.css. */
 </style>
-<link rel="stylesheet" href="../../../js/motor/ekvationer-balans/ekv-kedja.css?v=30a2c927">
 </head>
 <body>
 
@@ -128,86 +48,107 @@
   </div>
 </nav>
 
-<header class="hero">
-  <div class="hero-eyebrow">Delkapitel 4 · Kapitel 3</div>
-  <h1 class="hero-title">Ekvationer med <em>balansmetoden</em></h1>
-  <p class="hero-desc">Bygg din egen lösning – skriv en ny rad i taget. Gör samma sak på båda sidor och skriv ut varje steg, så att någon annan kan följa din uträkning.</p>
-  <a class="hero-back" href="../../../ak7-k3.html">← Alla delkapitel</a>
+<div class="nf-topp"><a class="nf-tillbaka" id="nf-tillbaka" href="../../../ak7-k3.html">← Tillbaka</a></div>
+<header class="nf-huvud">
+  <span class="nf-kapitel">Algebra</span>
+  <h1>Ekvationer</h1>
 </header>
 
-<!-- FLIKRAD (val-rad) — samma fyra flikar som sjuans övriga delkapitel -->
-<div class="tab-row" id="tab-row">
-  <button class="tab-btn" data-tab="forelasningar">Föreläsning</button>
-  <button class="tab-btn is-active" data-tab="ova">Öva</button>
-  <button class="tab-btn" data-tab="fardighet">Färdighetsträning</button>
-  <button class="tab-btn" data-tab="test">Test</button>
-</div>
+<div id="navram"></div>
 
-<!-- PANEL: FÖRELÄSNING — panelen ägs av föreläsningsregistret -->
-<section class="tab-panel" data-panel="forelasningar"></section>
-
-<!-- PANEL: ÖVA — trappan i tre steg bakom bladnavigeringen -->
-<section class="tab-panel is-active" data-panel="ova">
-  <div class="blad-nav" id="blad-nav" role="tablist" aria-label="Delkapitlets blad"></div>
-  <div id="blad-steg1" class="blad-mount"><div class="ovn-wrap" id="sheet-steg1"></div></div>
-  <div id="blad-steg2" class="blad-mount" hidden><div class="ovn-wrap" id="sheet-steg2"></div></div>
-  <div id="blad-steg3" class="blad-mount" hidden><div class="ovn-wrap" id="sheet-steg3"></div></div>
-</section>
-
-<!-- PANEL: FÄRDIGHETSTRÄNING -->
-<section class="tab-panel" data-panel="fardighet">
-  <div class="fard-layout">
-    <div class="fard-lista" id="fardighet-lista" role="tablist" aria-label="Färdigheter"></div>
-    <div class="fard-scen" id="fard-scen">
-      <div class="fard-tom" id="fard-tom"><p>Välj en färdighet till vänster</p></div>
-      <iframe class="fard-frame" id="fard-frame" title="Färdighetsdrill" loading="lazy"></iframe>
-    </div>
+<!-- Vyerna byggs här och flyttas in i ramens ytor (samma mönster som referenssidan). Mina kunskaper: kapitel 3:s
+     kunskapslägessida (karta och självskattning), som förut. -->
+<div id="scener" hidden>
+  <div class="nr-scen" id="scen-moment"></div>
+  <div class="nr-mview is-on" id="mv-kunskapslage">
+    <iframe class="nr-karta-frame" id="karta-frame" title="Kunskapsläge" loading="lazy"
+            src="../kunskapslage/index.html?embed=1"></iframe>
   </div>
-</section>
-
-<!-- PANEL: TEST — fylls av k3-fardiga-test.js (auto-init) -->
-<section class="tab-panel" data-panel="test"></section>
+  <div class="nr-mview" id="mv-sjalvskattning">
+    <iframe class="nr-karta-frame" id="sjalv-frame" title="Självskattning" loading="lazy"
+            src="../kunskapslage/index.html?embed=1&amp;tab=sjalv"></iframe>
+  </div>
+</div>
 
 <footer>
   <div>Digitalt läromedel i matematik</div>
-  <span>Delkapitel 4</span>
+  <span>Ekvationer</span>
 </footer>
 
-<!-- MASTERY (k3-store) -->
-<script src="../../../js/mastery-karna.js?v=9bb61aab"></script>
-<script src="../../../js/mastery-k3.js?v=de52e592"></script>
-
-<!-- MOTOR: delad parser + balansmetodens kedja -->
-<script src="../../../js/motor/blad/ak8-blad-ui.js?v=25be6b72"></script>
-<script src="../../../js/motor/ekvationer-balans/ekv-parser.js?v=807a16b1"></script>
-<script src="../../../js/motor/ekvationer-balans/ekv-kedja.js?v=69b024cd"></script>
-<script src="../../../js/motor/ekvationer-balans/ekv-rattare.js?v=21a6e192"></script>
-<script src="../../../js/motor/ekvationer-balans/ekvationer-balans.js?v=a44ab8b8"></script>
-
-<!-- TAXONOMI + delade kontrakt: föreläsningsregistret, färdiga test, sidskalet -->
 <script src="../../../js/data/k3-taxonomi.js?v=a0c74499"></script>
-<script src="../../../js/data/forelasningar.js?v=921d627b"></script>
-<script src="../../../js/data/k3-fardiga-test.js?v=df334dc3"></script>
-<script src="../../../js/motor/blad/delkapitel-skal.js?v=75a647a1"></script>
-
+<script src="../../../js/motor/blad/blad-k3-d4-moment.js?v=37cba71a"></script>
+<script src="../../../js/motor/blad/nivarad.js?v=c84c8bdb"></script>
+<script src="../../../js/motor/navram/navram.js?v=35d66bdb"></script>
+<script src="../../../js/motor/arbetsyta/arbetsyta.js?v=29f15a7d"></script>
+<script src="../../../js/motor/arbetsyta/momentsida.js?v=15874115"></script>
 <script>
-// Sidan monteras av det delade skalet: flikväxling, blad-nav och färdighetshubben.
-// Bladen är redan renderade av ekvationer-balans.js (ett steg per mount).
-DelkapitelSkal.montera({
-  ova: [
-    { titel: 'En operation',            mount: 'steg1' },
-    { titel: 'Två operationer',         mount: 'steg2' },
-    { titel: 'Variabel i båda leden',   mount: 'steg3' }
-  ],
-  taxonomi:    function(){ return window.K3_TAXONOMI; },
-  utbudslista: 'k3d4',
-  ram:         '../../../ak7-k3-ram.html',
-  forel:       'ak7-k3-d4'
-});
-</script>
+/* MOMENTSIDAN I K1-FORMATET (Joachim 2026-12-23): skalet (momentsida.js) bär märket, de fällbara sektionerna och ramen;
+   här står delkapitlets innehåll — momenten och bladen, som bråkets d1–d7. Tillbaka: Arbetsyta.retur (?retur=, annars
+   kapitel 3). */
+(function(){
+'use strict';
+var MB = window.BLAD_K3_D4;
+/* DE GAMLA ADRESSERNA (dagens ekvationssida, ?ko=<löv>&formaga=rakna öppnade Steg 1 eller Steg 3): alg-ekv-ensidig →
+   Lösa ekvationer med balansmetoden Blad 1A, alg-ekv-badaled → Variabel i båda leden Blad 1A (bladfilen, gammalAdress).
+   Med ?ar= och ?retur=. Är bladet inte nått (spärren), öppnas momentsidan. */
+var q0 = new URLSearchParams(location.search), ga = MB && q0.get('ko') ? MB.gammalAdress(q0.get('ko')) : null;
+if(ga){ var rq = ['ar', 'retur'].filter(function(k){ return q0.get(k); }).map(function(k){ return k + '=' + encodeURIComponent(q0.get(k)); }).join('&');
+        var gaLast = !ga.blad || (window.NivaRad && !window.NivaRad.nadd('k3d4', ga.moment, parseInt(ga.blad, 10)));
+        location.replace(gaLast ? 'index.html?moment=' + ga.moment + (rq ? '&' + rq : '')
+          : 'uppgift.html?moment=' + ga.moment + '&blad=' + ga.blad + (rq ? '&' + rq : '')); return; }
+var M = window.Momentsida, el = M.el;
+var TAX = (window.K3_TAXONOMI && window.K3_TAXONOMI.noder) || [];
+var ELEVENS_AR = M.elevensAr(7);   // elevens årskurs från ingången (?ar=), annars 7
+if(window.Arbetsyta) window.Arbetsyta.retur();
+var UPPGIFT = 'uppgift.html';
+function nodAv(id){ return TAX.filter(function(n){ return n.id === id; })[0] || null; }
 
-<script src="../../../js/motor/ekvationer-balans/k3-balans-wiring.js?v=b3d481f1"></script>
-<script src="../../../js/motor/keypad-clearance.js?v=3acb2b62"></script>
+/* ── MOMENTEN: Lösa ekvationer med balansmetoden, Variabel i båda leden och Parentes i ekvation, Blad 1–3 i A och B
+   (doc/innehall/k3-d4-ekvationer-k1.md). MÄRKET ur taxonomin: lövets årskurs och roll i elevens år
+   (Momentsida.horisontLov), inte satt för hand. ── */
+var MOMENT = (MB ? MB.momenten() : []).map(function(D){
+  var MO = D.MOMENT;
+  return { id: MO.nivaId, titel: MO.titel, roll: MO.roll, nod: MO.nod, bladen: MO.blad,
+           niva: { prefix: MO.nivaPrefix, id: MO.nivaId } };
+});
+
+var scen = document.getElementById('scen-moment');
+function visaMoment(m){
+  scen.innerHTML = '';
+  // Uppgifter ÖPPEN, Föreläsningar "Kommer senare", Metodträning "Kommer senare" (ingen drill finns för löven).
+  var S1 = M.sektion(scen, 'Uppgifter');
+  M.sektionKommer(scen, 'Föreläsningar');
+  M.sektionKommer(scen, 'Metodträning');
+  // UPPGIFTER — ett blad per rad; Blad A/B väljs med växeln på uppgiftssidan. SPÄRREN (NivaRad, §3) — ett blad som
+  // inte är nått står med 🔒, utan länk.
+  var l1 = el('div', 'nf-lista');
+  m.bladen.forEach(function(b){
+    var oppet = !window.NivaRad || !m.niva || window.NivaRad.nadd(m.niva.prefix, m.niva.id, b.nr);
+    var a = el(oppet ? 'a' : 'span', 'nf-blad' + (oppet ? '' : ' is-locked'));
+    if(oppet) a.href = UPPGIFT + '?moment=' + m.id + '&blad=' + b.nr + 'A';
+    else a.setAttribute('aria-disabled', 'true');
+    a.appendChild(el('span', 'nf-nr', 'Blad ' + b.nr)); a.appendChild(el('span', null, b.titel + (oppet ? '' : ' 🔒')));
+    l1.appendChild(a);
+  });
+  S1.body.appendChild(l1);
+  S1.satt(true);
+}
+
+var moment = MOMENT.map(function(m){
+  return { titel: M.horisontLov(nodAv(m.nod), ELEVENS_AR) + m.titel, id: m.id, kommer: false, valj: function(){ visaMoment(m); } };
+});
+
+// TEST: "<Moment>, Test 1" (blad-k3-d4-moment.js), på uppgiftssidan (?test=<id>).
+var TESTER = MB ? MB.TESTER.map(function(t){ return { id: t.id, titel: t.titel }; }) : [];
+
+M.montera({
+  vard: document.getElementById('navram'), rubrik: 'Ekvationer', moment: moment, tester: TESTER,
+  testAdress: UPPGIFT + '?test=',
+  mina: [ { titel: 'Kunskapsläge', sub: '', vy: 'mv-kunskapslage' },
+          { titel: 'Självskattning', sub: '', vy: 'mv-sjalvskattning' } ]
+});
+})();
+</script>
 <script src="../../../js/elevfeedback.js?v=6ddfcedb" defer></script>
 </body>
 </html>

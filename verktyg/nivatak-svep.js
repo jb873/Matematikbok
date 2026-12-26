@@ -94,7 +94,8 @@ function k3Deeplinks() {
   const w = rd('js/motor/ovamer/k3-mastery-wiring.js');
   const re = /'([\w-]+):([\w-]+)':\s*\['(\w+)',\s*'(\w+)'\]/g; let m;
   while ((m = re.exec(w))) out.push({ kap: 'k3', nod: m[1] + ':' + m[2], fn: m[4] + 'Engine', args: [] });
-  const b = rd('js/motor/ekvationer-balans/k3-balans-wiring.js');
+  // k3-balans-wiring.js (dagens ekvationssidas djuplänk) togs bort 2026-12-26 (Ekvationer d4 i k1-formatet): ingen sida laddar den.
+  const BW = 'js/motor/ekvationer-balans/k3-balans-wiring.js', b = fs.existsSync(path.join(ROOT, BW)) ? rd(BW) : '';
   const re2 = /'([\w-]+):([\w-]+)'\s*:\s*'([\w-]+)'/g;
   while ((m = re2.exec(b))) out.push({ kap: 'k3', nod: m[1] + ':' + m[2], fn: 'balans:' + m[3], args: [] });
   return out;

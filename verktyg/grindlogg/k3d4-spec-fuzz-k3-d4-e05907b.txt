@@ -1,0 +1,8 @@
+ORDAGRANT — momentfilen mot doc/innehall/k3-d4-ekvationer-k1.md
+  ✓ 98 deluppgifter (8 pröva, 18 lästal) i 21 blad och test
+FACIT     ✓ 90 kedjor rättade med bladets regler, 0 inte lösta
+RADKRAV   radkravet ur facit sänker sjuans krav i 17 uppgifter: ekv-bal-3A-1a (5 rader, sjuans krav 7), ekv-bal-3B-1a (5 rader, sjuans krav 7), ekv-par-1A-1a (6 rader, sjuans krav 7), ekv-par-1A-1b (6 rader, sjuans krav 7), ekv-par-1A-1c (6 rader, sjuans krav 7), ekv-par-1B-1a (6 rader, sjuans krav 7), ekv-par-1B-1b (6 rader, sjuans krav 7), ekv-par-1B-1c (6 rader, sjuans krav 7), ekv-par-2A-1a (6 rader, sjuans krav 7), ekv-par-2A-2a (6 rader, sjuans krav 7), ekv-par-2B-1a (6 rader, sjuans krav 7), ekv-par-2B-2a (6 rader, sjuans krav 7), ekv-par-3A-1a (6 rader, sjuans krav 7), ekv-par-3A-1c (6 rader, sjuans krav 7), ekv-par-3B-1a (8 rader, sjuans krav 9), ekv-par-3B-1c (6 rader, sjuans krav 7), ekv-par-Test1-1a (6 rader, sjuans krav 7)
+FEL LED   ✓ 90 kedjor med operationen i bara ena ledet, 0 godtagna
+PARENTES  ✓ 2 uppgifter med parentesrad (väntat 2: Moment 3 Blad 3A och 3B uppg 1b)
+
+GRÖN

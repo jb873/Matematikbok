@@ -1,0 +1,29 @@
+UPPGIFT-GRIND — K-A bokstav · K-A egen rad · K-B beräkna-kedjan · K-C två rutor · problemlösningens format
+
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=1A (16 uppgifter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=1B (16 uppgifter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=2A (8 uppgifter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=2B (8 uppgifter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=3A (12 uppgifter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=3B (12 uppgifter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=1A (10 uppgifter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=1B (10 uppgifter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=2A (6 uppgifter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=2B (6 uppgifter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=3A (10 uppgifter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=3B (10 uppgifter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=1A (8 uppgifter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=1B (8 uppgifter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=2A (4 uppgifter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=2B (4 uppgifter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=3A (8 uppgifter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=3B (8 uppgifter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?test=bal1 (3 uppgifter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?test=bada1 (3 uppgifter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?test=par1 (2 uppgifter)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 2 anmälda mätvärden blev verkliga värden
+
+✓ UPPGIFT-GRIND GRÖN · 22 sidor, 172 uppgifter

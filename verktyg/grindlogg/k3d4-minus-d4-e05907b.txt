@@ -1,0 +1,30 @@
+MINUS-GRIND — minus skrivs med minustecken (−), inte bindestreck
+
+✓ ak7/k3/d4-ekvationer (48 texter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=1A (261 texter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=1B (261 texter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=2A (121 texter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=2B (121 texter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=3A (186 texter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=3B (186 texter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=1A (186 texter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=1B (186 texter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=2A (101 texter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=2B (101 texter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=3A (174 texter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=3B (174 texter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=1A (128 texter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=1B (128 texter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=2A (64 texter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=2B (64 texter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=3A (136 texter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=3B (136 texter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?test=bal1 (47 texter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?test=bada1 (53 texter)
+✓ ak7/k3/d4-ekvationer/uppgift.html?test=par1 (33 texter)
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt
+  ✓ V11: alla 2 anmälda mätvärden blev verkliga värden
+
+✓ MINUS-GRIND GRÖN · 22 sidor, 2895 texter lästa

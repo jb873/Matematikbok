@@ -1,0 +1,10 @@
+PROB    ✓ 40 kedjor: som förut 23 · upprepning fälld 17 · oförklarade skillnader 0
+MOTPROV: FLYTT steg1a och steg1b bytta
+DOM     ✗ stegens 18 uppgifter i momentbladen, där FLYTT säger, ritade som steget ritade dem (led, bokstav, nod, uppgiftsraden): 18 av 18
+  ✗ DOM: steg1a: står i ekv-bal-1A-1a, tabellen säger ekv-bal-1A-1b
+  ✗ DOM: steg1b: står i ekv-bal-1A-1b, tabellen säger ekv-bal-1A-1a
+D4      ✗ 40 kedjor: som förut 26 · förklarade skillnader: upprepning 12, bokstav 0, vändning 2 (varav förut lösta som nu fälls av en regel: 5) · OFÖRKLARADE 0 · mildare än förut 0 · JS-fel 0
+  ✗ D4: regeln bokstav slog aldrig till — provet är blint för den
+  ✗ D4: bara 40 kedjor (krav 30 000)
+
+RÖD · 4 brott

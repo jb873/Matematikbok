@@ -722,6 +722,36 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
 - [ ] **÷ och platta bråk i Del 6:s test "Lös ut faktorn"** (iakttagelse, `ak7-k2-ram.html`, `mult-losut`): förklaringen
   skriver "x = 3/8 ÷ 1/2 = …" och frågan har platta bråk, som Del 7 hade. Ingår inte i ordern (bara Del 7); samma rättning?
 
+## Ekvationer d4 i k1-formatet (order Joachim 2026-12-26)
+
+- [x] **Byggt:** `ak7/k3/d4-ekvationer` med tre moment, ett per löv: Lösa ekvationer med balansmetoden
+  (`alg-ekv-ensidig:rakna`) och Variabel i båda leden (`alg-ekv-badaled:rakna`), kärna i åk 7, och Parentes i ekvation
+  (`alg-ekv-parentes:resonera`), F i åk 7. Varje moment har Blad 1–3 (A och B), en spärr och "<Moment>, Test 1".
+  Metodträningen står som "Kommer senare". Innehållet är `doc/innehall/k3-d4-ekvationer-k1.md`, lika med den
+  kontrollerade filen: 98 deluppgifter, varav 90 kedjor, 8 pröva-rader och 18 lästal. Bladen ritas med kedjan via datavägen
+  (`EkvBlad.stegUrData`, `js/motor/ekvationer-balans/ekv-moment.js`). `ekvationer-balans.js` och `ekv-parser.js` är orörda.
+- [ ] **Radkravet ur facit, notering och fråga:** rättaren (`ekv-rattare.js`) har fått två regler som bara gäller när ett
+  blad har dem (`regler.radkrav`, `regler.parentesrad`). Radkravet sätts till antalet rader i facit när det är lägre än
+  sjuans eget krav. Det gäller 17 uppgifter: parentesen löst på en rad (Parentes i ekvation 1A/1B a–c, 2A/2B 1a och 2a,
+  3A-1a, 3A-1c, 3B-1a, 3B-1c, Test 1 a) och vändningen i "27 = 5x − 8" (Lösa ekvationer Blad 3A och 3B 1a). Utan regeln
+  hade facit själv fått "för få rader". Ska facits radantal gälla, eller ska facit skrivas med fler rader?
+- [ ] **360 px: kedjans rader spiller när de fylls** (73–100 px när långa rader är ifyllda, 0 px på tom sida). Det beror på
+  den gemensamma `ekv-kedja.css` och fanns före ordern: den gamla d4-sidan gav 74 px och åttans Ekvationer steg 1 gav 62 px
+  med samma rader, den nya sidan 46. Ingen ändring i ordern.
+- [x] **Gamla adresser:** `?ko=alg-ekv-ensidig` (dagens Steg 1 och 2) leder till Lösa ekvationer Blad 1A och
+  `?ko=alg-ekv-badaled` (Steg 3) till Variabel i båda leden Blad 1A, med `?ar=` och `?retur=`. Steg 2 hade ingen egen
+  adress. Den gamla sidan hade inga spärrnycklar, och loggen visar samma noder som förut, så ingen evidens flyttas.
+- [x] **`k3-balans-wiring.js` borttagen:** bara den gamla d4-sidan läste filen. `verktyg/nivatak-svep.js` tål nu att den
+  saknas, med samma utdata som förut.
+- [x] **Länken efter provet, åk 8:** `alg-ekv-parentes:resonera` leder nu till sjuans Parentes i ekvation (`?ar=7`). Raden
+  i VANTAR (`verktyg/lov-mal.js`) är struken, och `js/data/lov-mal.js` är omskriven.
+- [ ] **Nya elevtexter (3):** "Kunskapsläge" och "Självskattning" på d4:s momentsida, och bladnamnet "Metod (A och B)" i
+  `blad-k3-d4-moment.js`. Samma ord är redan godkända i d7. Joachim godkänner.
+- [ ] **Loggnings-grinden röd sedan tidigare (179 brott, inga i d4):** k2 d1–d7 (166 adresser): "sidan laddar ingen store".
+  Sidorna loggar i `MasteryK2`, som grindens kapitel 4-ben inte känner till (`STORAR` i `verktyg/loggning-k4.js` har k1, k3
+  och k4). k3 d5 Problemlösning (13 adresser): "inga loggade enheter efter rättningen". Grinden kördes senast före
+  k2-flytten. Ska grinden lära sig k2-storen och problemlösningens loggning?
+
 ## Svar efter 77b8077 (Joachim 2026-12-24)
 
 - [x] **1. Bråk d3 "____/100 = ____": raden rätt bara när båda rutorna är rätt.** Nytt radfält `rad.helKedja` i
@@ -1426,9 +1456,12 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
 - [x] **Uppgiftssidornas upptäckt rättad** (`verktyg/uppgiftssidor.js`, som uppgift-, keypad-, kontroll- och
   loggningsgrinden läser): nyckeln i MOMENTEN får stå inom citattecken och ha bindestreck (`'pe-jamfor'`). Förut hoppades
   de tre nya momenten över, och uppgift-grinden mätte bara de gamla adresserna (485 sidor); nu 503 sidor.
-- [ ] **ekv-rattare-fuzz röd med 1 brott, också före ordern:** "sjuans tre blad renderas som i e6a9554, utom K-F:s
+- [x] ~~**ekv-rattare-fuzz röd med 1 brott, också före ordern:** "sjuans tre blad renderas som i e6a9554, utom K-F:s
   gruppomslag — skiljer: steg1, steg2, steg3". Samma på en ren utcheckning av d8c2a09
-  (`verktyg/grindlogg/pek1-ekv-rattare-fuzz-HEAD-d8c2a09.txt`). Ekvationssidorna rörs inte av ordern.
+  (`verktyg/grindlogg/pek1-ekv-rattare-fuzz-HEAD-d8c2a09.txt`). Ekvationssidorna rörs inte av ordern.~~
+  **Rättat 2026-12-26 (Ekvationer d4 i k1-formatet):** DOM-jämförelsen pekar på de nya momentbladen. Stegens 18 uppgifter
+  står där tabellen FLYTT säger och ritas som steget ritade dem. Hela fuzzen är grön (32 000 kedjor), och `--sabba-dom`
+  är röd som den ska (`verktyg/grindlogg/k3d4-ekv-rattare-fuzz-e05907b.txt`).
 - [x] ~~**Gamla adresser, fråga:** ett gammalt blad leder dit det mesta av dess innehåll står nu: 1 och 2 → Jämför med
   procent Blad 1, 3 och 5 → Procentenheter Blad 2, 4 → Procentenheter Blad 3, 6 → Jämföra andelar Blad 3. Stämmer det?~~ **Svar 2026-12-21 (Joachim): rätt som byggt.**
 - [x] ~~**Spärren, fråga:** den gamla nyckeln för Blad 3 öppnar Jämför med procent Blad 3, den för Blad 4 Procentenheter

@@ -27,7 +27,10 @@
 
    KAPITEL 4 (2026-11-28): procentsidorna — uppgiftssidorna, testen och drillarna i k4-storen (verktyg/loggning-k4.js):
      DATA och LIVE som ovan, med EXAKT så många försök per nod som sidan har loggade enheter; samma tre sabotage.
-   KÖR:  node verktyg/loggnings-grind.js [--sabba tyst|dubbel|nod] [--sida <delsträng>, bara kapitel 4-benet]
+   KEDJAN PER ADRESS (k3 d4 Ekvationer i k1-formatet, 2026-12-26): en uppgift.html med kedjan mäts för varje moment, blad,
+     variant och test, med låsta blad öppnade; parentesraden (regler.parentesrad) står först i den ifyllda kedjan, och
+     pröva-raderna (Ja / Nej) väljs rätt och ska ge ett försök var till sin nod. Kapitel 4-benet hoppar över de sidorna.
+   KÖR:  node verktyg/loggnings-grind.js [--sabba tyst|dubbel|nod] [--sida <delsträng>, kapitel 4-benet och kedjebenet]
    Omfång: OMFANG (Plugg till prov k1 d10) + kedjesidorna (hittas på motorn). Noll nätväg, ingen fil
    ändras (proben skriver bara till den tillfälliga webbläsarens localStorage). */
 'use strict';
@@ -124,7 +127,15 @@ const MOTOR = 'ekvationer-balans/ekvationer-balans.js';
 const SABBA = (i => i >= 0 ? process.argv[i + 1] : null)(process.argv.indexOf('--sabba'));
 const w3 = {}; vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'js/data/k3-taxonomi.js'), 'utf8'), { window: w3 });
 const NODER3 = new Set(w3.K3_TAXONOMI.noder.map(n => n.id));
-const KEDJESIDOR = Sidor.alla().filter(s => fs.readFileSync(path.join(ROOT, s), 'utf8').indexOf(MOTOR) >= 0);
+const KEDJEFILER = Sidor.alla().filter(s => fs.readFileSync(path.join(ROOT, s), 'utf8').indexOf(MOTOR) >= 0);
+/* UPPGIFTSSIDOR MED KEDJAN (k3 d4 Ekvationer i k1-formatet, 2026-12-26): en uppgift.html som ritar sina blad med kedjan
+   mäts per adress — varje moment, blad och variant och varje test (verktyg/uppgiftssidor.js), med låsta blad öppnade
+   (US.preLas) — inte bara den adress sidan öppnar utan fråga. */
+const US = require('./uppgiftssidor'), US_SIDOR = US.sidor();
+const BARA = (i => i >= 0 ? process.argv[i + 1] : null)(process.argv.indexOf('--sida'));
+const KEDJESIDOR = [].concat(...KEDJEFILER.map(f => { const a = US_SIDOR.filter(u => u.split('?')[0] === f); return a.length ? a : [f]; }))
+  .filter(s => !BARA || s.indexOf(BARA) >= 0);
+const KEDJE_US = new Set(KEDJESIDOR.filter(s => s.indexOf('?') >= 0));
 const PROBE3 = String.raw`new Promise(function(res){
   var vanta = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); };
   (async function(){
@@ -153,13 +164,16 @@ const PROBE3 = String.raw`new Promise(function(res){
     }
     // En kedja som rättaren godtar: k·v = k·s för k = 2, 3, … tills radkravet nås, sist v = s.
     function kedja(upp){
-      var v = upp.vars || 'x', R = upp.regler, s, krav;
+      var v = upp.vars || 'x', R = upp.regler, s, krav, rader = [];
       if(R && R.namnare){ var mng = EkvParser.losningsmangd(upp.vl, upp.hl, { variabel: v }); s = mng && mng.x; }
       else { var e = EkvParser.parseEkvation(upp.vl, upp.hl, { variabel: v }); s = e.B / e.A; }
       krav = R ? EkvParser.minstaAntalRaderUtokad(upp.vl, upp.hl, { variabel: v, lage: upp.lage, spegling: R.spegling, samla: R.samla, namnare: R.namnare })
                : EkvParser.minstaAntalRader(upp.vl, upp.hl, { lage: upp.lage || EkvBlad.lage() });
       // En faktor vars rad upprepar raden före (2x = 5 ur uppgiften 2x = 5) hoppas över — den fälls, med rätta.
-      var rader = [], fore = { vl: upp.vl, hl: upp.hl };
+      // Parentesraden (k3 d4, regler.parentesrad): raden utan parentes krävs och står först, som i facit.
+      var pr = R && R.parentesrad && R.parentesrad[upp.vl + ' = ' + upp.hl];
+      if(pr) rader.push(pr[0] + ' = ' + pr[1]);
+      var fore = { vl: upp.vl, hl: upp.hl };
       for(var k = 2; rader.length < krav - 2; k++){
         var rad = { vl: k + v, hl: tal(k * s) };
         if(EkvParser.upprepar(fore, { vl: rad.vl, hl: rad.hl.replace(/−/g, '-').replace(',', '.') })) continue;
@@ -184,10 +198,17 @@ const PROBE3 = String.raw`new Promise(function(res){
         });
         uppg.push({ block: b, nod: b.getAttribute('data-nod') });
       });
+      // Pröva-raderna (k3 d4, knappraden Ja / Nej, ekv-moment.js): rätt knapp väljs; varje rad loggar ett försök till sin nod.
+      Array.prototype.forEach.call(sheet.querySelectorAll('.ekv-prova'), function(r, i){
+        var gr = r.querySelector('.valruta-grid'), ratt = gr && gr.getAttribute('data-ratt');
+        ut.data.push({ blad: sheet.id, uppgift: 'pröva ' + (i + 1), nod: r.getAttribute('data-nod') });
+        Array.prototype.forEach.call(r.querySelectorAll('.valruta-btn'), function(x){ if(x.getAttribute('data-val') === ratt) x.click(); });
+        uppg.push({ block: r, nod: r.getAttribute('data-nod'), prova: true });
+      });
       var fore = rakna(), kn = sheet.querySelector('.actions .btn.primary');
       kn.click(); await vanta(300);
       var efter1 = rakna(); kn.click(); await vanta(300); var efter2 = rakna();
-      ut.live.push({ blad: sheet.id, uppgifter: uppg.map(function(u){ return { nod: u.nod, klar: u.block.querySelector('.uppg-klar').classList.contains('show') }; }),
+      ut.live.push({ blad: sheet.id, uppgifter: uppg.map(function(u){ return { nod: u.nod, klar: u.prova ? !!u.block.querySelector('.valruta-btn.correct') : u.block.querySelector('.uppg-klar').classList.contains('show') }; }),
                      nya: skillnad(fore, efter1), andraTrycket: skillnad(efter1, efter2) });
     }
     res(Object.assign(ut, { jsFel: window.__e || [] }));
@@ -196,10 +217,12 @@ const PROBE3 = String.raw`new Promise(function(res){
 const TMP3 = path.join(os.tmpdir(), 'loggningsgrind-kedja-' + process.pid + '.js'), PRE3 = TMP3.replace(/\.js$/, '-pre.js');
 fs.writeFileSync(TMP3, PROBE3);
 fs.writeFileSync(PRE3, "window.__e=[]; window.addEventListener('error', function(e){ window.__e.push(String(e.message)); });" + (SABBA ? ' window.__SABBA=' + JSON.stringify(SABBA) + ';' : ''));
+const PRE3US = KEDJE_US.size ? US.preLas(fs.readFileSync(PRE3, 'utf8'), { utanTypval: true }) : null;
 console.log('\nKEDJAN — balansmetodens sidor loggar i k3-storen (hittade på motorn: ' + KEDJESIDOR.length + ' sidor)' + (SABBA ? ' · SABOTAGE: ' + SABBA : ''));
 if(!KEDJESIDOR.length){ fel++; console.log('✗ inga kedjesidor hittades — benet mäter ingenting'); }
 KEDJESIDOR.forEach(sida => {
-  const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), fileUrl(path.join(ROOT, sida)), TMP3, '--pre', PRE3, '--vanta-pa', 'laddad', '--timeout', '120000'], { encoding: 'utf8', timeout: 180000 });
+  const fil = sida.split('?')[0], fraga = sida.slice(fil.length);
+  const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), fileUrl(path.join(ROOT, fil)) + fraga, TMP3, '--pre', KEDJE_US.has(sida) ? PRE3US : PRE3, '--vanta-pa', 'laddad', '--timeout', '120000'], { encoding: 'utf8', timeout: 180000 });
   let u = null; try { u = JSON.parse((r.stdout || '').trim().split('\n').filter(l => l.trim().startsWith('{')).pop()); } catch(e){}
   const kort = sida.replace(/\/index\.html$/, '');
   if(!u || u.FEL){ fel++; console.log('✗ ' + kort + ': ' + (u ? u.FEL : 'inget svar')); return; }

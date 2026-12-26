@@ -292,6 +292,7 @@ const MASTE_HA_RAM = [
   // ak7/k2/d5-addsub-brak: likaså sedan 2026-12-23 (Bråk d5 i k1-formatet).
   // ak7/k2/d6-multiplikation-brak: likaså sedan 2026-12-23 (Bråk d6 i k1-formatet).
   // ak7/k2/d7-division-brak: likaså sedan 2026-12-24 (Bråk d7 i k1-formatet).
+  // ak7/k3/d4-ekvationer: likaså sedan 2026-12-26 (Ekvationer d4 i k1-formatet).
 ];
 
 /* BEN G i node: länkarna sidan samlade efter varje klick. Målet ska finnas, ligga ovanför sidans

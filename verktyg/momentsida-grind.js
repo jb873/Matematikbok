@@ -188,7 +188,8 @@ async function PROBE(){
 // PÅ TESTSIDAN: rubriken på det test som faktiskt ritas.
 async function TESTSIDA(){
   await new Promise(function(r){ setTimeout(r, 2500); });
-  return { titel: document.title, sheet: !!document.querySelector('.ovn-sheet, .prob-kort'), fel: window.__fel || [] };
+  // .eq-kort: balanskedjans blad (EkvBlad.renderSteg), som k3 d4 Ekvationer ritar sina test med (2026-12-26).
+  return { titel: document.title, sheet: !!document.querySelector('.ovn-sheet, .prob-kort, .eq-kort .uppgift'), fel: window.__fel || [] };
 }
 
 const TMP = path.join(os.tmpdir(), 'momentsida-grind-' + process.pid);

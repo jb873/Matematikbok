@@ -6,8 +6,13 @@
    samma indata, och varje skillnad måste förklaras EXAKT av en av de tre reglerna.
 
    BENEN
-     DOM    sjuans tre blad renderas byte för byte som i e6a9554 (fäst md5 av bladens DOM).
-     D4     sjuans riktiga sida i headless Chromium. Den GAMLA kontrolleraUppg och kontrollera,
+     DOM    (ompekad 2026-12-26, Ekvationer d4 i k1-formatet, order Joachim) sjuans tre steg finns inte längre som
+            blad: deras 18 uppgifter står ordagrant i momentbladen (js/motor/blad/blad-k3-d4-moment.js, innehållsfilens
+            "Flyttat"). Benet prövar att var och en står där tabellen FLYTT säger, en gång, och att den ritas av
+            datavägen (EkvBlad.stegUrData + renderSteg) som stegets uppgift ritades: samma led (egen termnyckel), samma
+            bokstav, samma nod och samma synliga text i uppgiftsraden. Förut: fäst md5 av den gamla sidans tre blad
+            (som e6a9554); det brottet ("skiljer: steg1, steg2, steg3") gällde en sida som inte finns kvar.
+     D4     sjuans riktiga uppgiftssida (ak7/k3/d4-ekvationer/uppgift.html, som laddar ekvationer-balans.js) i headless Chromium. Den GAMLA kontrolleraUppg och kontrollera,
             ordagrant ur e6a9554, mot den NYA (sidans Kontrollera-knapp), på 32 000 slumpade kedjor
             över sjuans 18 uppgifter. Raderna fylls som eleven fyller dem, staplade bråk som segment.
             En skillnad godtas bara om den är precis vad regeln säger:
@@ -22,7 +27,7 @@
             Enda tillåtna skillnad: upprepningen.
 
    Deterministisk slump. Noll nätväg (bara localhost-CDP). Ingen källfil ändras. Exit 1 vid brott.
-     node verktyg/ekv-rattare-fuzz.js [--n 32000] [--hoppa-d4] */
+     node verktyg/ekv-rattare-fuzz.js [--n 32000] [--hoppa-d4] [--sabba-dom] */
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os'), crypto = require('crypto');
 const { spawnSync } = require('child_process');
@@ -112,23 +117,20 @@ const EGEN_NYCKEL_SRC = egenNyckel.toString();
 })();
 
 // ══ BENEN DOM och D4 (headless Chromium) ═══════════════════════════════════════════════════════
-const DOM_MD5 = { steg1: 'b1f581f602648f4f369218a661823624', steg2: '780a732bdb6ed593e591cdd00f9feb52', steg3: '32eda4ae6e9e04e7101462f45e4271df' };
+/* FLYTT: var stegens uppgifter står nu (innehållsfilen doc/innehall/k3-d4-ekvationer-k1.md, "Flyttat"), som uppgiftens id i
+   momentfilen: <moment>-<blad>-<uppgift><deluppgift>. */
+const FLYTT = {
+  steg1a: 'ekv-bal-1A-1a', steg1b: 'ekv-bal-1A-1b', steg1c: 'ekv-bal-3A-1b', steg1d: 'ekv-bal-1A-1d', steg1e: 'ekv-bal-1B-1b', steg1f: 'ekv-bal-1A-1c',
+  steg2a: 'ekv-bal-1A-2a', steg2b: 'ekv-bal-1A-2b', steg2c: 'ekv-bal-1A-2c', steg2d: 'ekv-bal-1B-2c', steg2e: 'ekv-bal-1A-2d', steg2f: 'ekv-bal-1B-2b',
+  steg3a: 'ekv-bada-1A-1d', steg3b: 'ekv-bada-1A-1b', steg3c: 'ekv-bada-1A-1c', steg3d: 'ekv-bada-1B-1b', steg3e: 'ekv-bada-1A-1e', steg3f: 'ekv-bada-1B-1e'
+};
+// MOTPROV (--sabba-dom): två rader i tabellen bytta — DOM-benet ska fälla båda.
+if(process.argv.includes('--sabba-dom')){ const t = FLYTT.steg1a; FLYTT.steg1a = FLYTT.steg1b; FLYTT.steg1b = t; console.log('MOTPROV: FLYTT steg1a och steg1b bytta'); }
 const PROBE = String.raw`new Promise(function(res){
   var vanta = function(ms){ return new Promise(function(r){ setTimeout(r, ms); }); };
   (async function(){
     for(var t = 0; t < 50 && !(window.EkvBlad && window.EkvRattare && window.EkvKedja); t++) await vanta(100);
     var C = window.__FUZZ, ut = { dom: {}, n: 0, lika: 0, upprepning: 0, bokstav: 0, vandning: 0, olika: 0, mildare: 0, ex: [], regelTraffGammalLost: 0 };
-    // K-F (2026-10-21) lade EN sak till i DOM:en: gruppens omslag .eq-grupp. Det löses upp i en kopia, och
-    // resten ska vara byte för byte e6a9554 — så bevisas att omslaget är den enda ändringen.
-    ut.grupper = {};
-    ['steg1', 'steg2', 'steg3'].forEach(function(id){
-      var s = document.getElementById('sheet-' + id); if(!s){ ut.dom[id] = null; return; }
-      var k = s.cloneNode(true);
-      ut.grupper[id] = k.querySelectorAll('.eq-grupp').length;
-      Array.prototype.forEach.call(k.querySelectorAll('.eq-grupp'), function(g){ while(g.firstChild) g.parentNode.insertBefore(g.firstChild, g); g.remove(); });
-      ut.dom[id] = k.innerHTML;
-    });
-
     // ── GAMLA implementationen, ordagrant ur e6a9554 (ekvationer-balans.js r. 95–119 och 190–201).
     //    Enda ändringen: namnen (…Gammal), så att den inte krockar med den nya.
     function kontrolleraUppgGammal(upp){
@@ -170,6 +172,37 @@ const PROBE = String.raw`new Promise(function(res){
     }
 
     var egenNyckel = ` + EGEN_NYCKEL_SRC + String.raw`;
+    // DOM (ompekad 2026-12-26): stegens 18 uppgifter i momentbladen, ritade av datavägen.
+    ut.dom = { hittade: [], fel: [] };
+    (function(){
+      var AA = window.BLAD_K3_D4; if(!AA || !EkvBlad.stegUrData){ ut.dom.fel.push('momentbladen eller datavägen saknas på sidan'); return; }
+      var bladen = [];
+      AA.momenten().forEach(function(D){ D.idn().forEach(function(id){ bladen.push(D.blad(id)); }); });
+      AA.TESTER.forEach(function(t){ bladen.push(AA.test(t.id)); });
+      function rad(mount){ var b = mount.querySelector('.uppgift'); return b ? { vl: b.querySelector('.eq-uppg-vl').textContent, hl: b.querySelector('.eq-uppg-hl').textContent, nod: b.getAttribute('data-nod') } : null; }
+      EkvBlad.STEG.forEach(function(s){ s.uppg.forEach(function(u, i){
+        var namn = s.id + String.fromCharCode(97 + i), traffar = [];
+        bladen.forEach(function(bl){ bl.grupper.forEach(function(g){ g.uppgifter.forEach(function(x){
+          var d = x.uppg.split('=');
+          if(egenNyckel(d[0]) === egenNyckel(u.vl) && egenNyckel(d[1]) === egenNyckel(u.hl)) traffar.push({ bl: bl, x: x });
+        }); }); });
+        if(traffar.length !== 1){ ut.dom.fel.push(namn + ': står ' + traffar.length + ' gånger i momentbladen'); return; }
+        var t = traffar[0], x = t.x;
+        if(C.flytt[namn] !== x.id) ut.dom.fel.push(namn + ': står i ' + x.id + ', tabellen säger ' + C.flytt[namn]);
+        if((x.variabel || 'x') !== (u.variabel || 'x')) ut.dom.fel.push(namn + ': bokstaven ' + x.variabel);
+        if(x.nod !== s.nod) ut.dom.fel.push(namn + ': noden ' + x.nod + ', steget ' + s.nod);
+        // Ritad: stegets uppgift som förut (renderSteg med sjuans visaVL/visaHL) mot momentbladets via datavägen.
+        var mA = document.createElement('div'), mB = document.createElement('div'); document.body.appendChild(mA); document.body.appendChild(mB);
+        EkvBlad.renderSteg(mA, { id: 'domA-' + namn, mount: 'x', titel: null, nod: s.nod, uppg: [u] });
+        EkvBlad.renderSteg(mB, EkvBlad.stegUrData({ data: { regler: t.bl.data.regler, nivaer: { 1: { lage: 'utskriven', grupper: [{ rubrik: null, uppgifter: [x] }] } } }, niva: 1, id: 'domB-' + namn }));
+        var A = rad(mA), B = rad(mB);
+        if(JSON.stringify(A) !== JSON.stringify(B)) ut.dom.fel.push(namn + ': ritas ' + JSON.stringify(B) + ', steget ritades ' + JSON.stringify(A));
+        else ut.dom.hittade.push(namn + ' → ' + x.id);
+        mA.remove(); mB.remove();
+        uppgifter = uppgifter.filter(function(q){ return q.steg !== 'domA-' + namn && q.steg !== 'domB-' + namn; });
+      }); });
+    })();
+
     var fro = C.fro;
     function slump(){ fro = (fro * 1103515245 + 12345) & 0x7fffffff; return fro / 0x7fffffff; }
     function heltal(a, b){ return a + Math.floor(slump() * (b - a + 1)); }
@@ -290,31 +323,29 @@ if(process.argv.includes('--hoppa-d4')){ console.log('D4      (hoppat över)'); 
 else {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ekv-rattare-fuzz-'));
   const probeFil = path.join(tmp, 'probe.js'); fs.writeFileSync(probeFil, PROBE);
-  const url = 'file:///' + path.join(ROOT, 'ak7/k3/d4-ekvationer/index.html').replace(/\\/g, '/');
+  const url = 'file:///' + path.join(ROOT, 'ak7/k3/d4-ekvationer/uppgift.html').replace(/\\/g, '/') + '?moment=ekv-bal&blad=1A';
   const SATSER = 4, per = Math.ceil(N / SATSER);
   const sum = { n: 0, lika: 0, upprepning: 0, bokstav: 0, vandning: 0, olika: 0, mildare: 0, regelTraffGammalLost: 0 }, ex = [], jsFel = [];
-  let dom = null, grupperIDom = null;
+  let dom = null;
   for(let s = 0; s < SATSER; s++){
     const pre = path.join(tmp, 'pre' + s + '.js');
     fs.writeFileSync(pre, "window.__e=[]; window.addEventListener('error', function(e){ window.__e.push(String(e.message)); });\n" +
-      'window.__FUZZ = ' + JSON.stringify({ fro: 20261021 + s * 7919, n: per }) + ';\n');
+      'window.__FUZZ = ' + JSON.stringify({ fro: 20261021 + s * 7919, n: per, flytt: FLYTT }) + ';\n');
     const r = spawnSync('node', [path.join(__dirname, 'cdp-kor.js'), url, probeFil, '--pre', pre, '--vanta-pa', 'laddad', '--viewport', '1366x768', '--timeout', '900000'],
                         { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
     let j = null;
     try { j = JSON.parse(String(r.stdout).replace(/^﻿/, '').trim().split('\n').filter(l => l.trim().startsWith('{')).pop()); } catch(e){}
     if(!j || j.FEL){ fall('D4', 'sats ' + s + ' gav inget resultat: ' + (j && j.FEL ? j.FEL : String(r.stderr).slice(0, 300))); continue; }
-    if(!dom){ dom = j.dom; grupperIDom = j.grupper; }
+    if(!dom) dom = j.dom;
     Object.keys(sum).forEach(k => { sum[k] += j[k] || 0; });
     j.ex.forEach(e => { if(ex.length < 6) ex.push(e); });
     (j.jsFel || []).forEach(e => jsFel.push(e));
   }
   if(dom){
-    const avv = Object.keys(DOM_MD5).filter(k => crypto.createHash('md5').update(dom[k] || '', 'utf8').digest('hex') !== DOM_MD5[k]);
-    const enGrupp = Object.keys(DOM_MD5).every(k => grupperIDom && grupperIDom[k] === 1);
-    console.log('DOM     ' + (avv.length || !enGrupp ? '✗' : '✓') + ' sjuans tre blad renderas som i e6a9554, utom K-F:s gruppomslag (ett .eq-grupp per blad: '
-      + (grupperIDom ? Object.keys(DOM_MD5).map(k => grupperIDom[k]).join('/') : '?') + ')' + (avv.length ? ' — skiljer: ' + avv.join(', ') : ''));
-    if(avv.length) fall('DOM', 'sjuans blad renderas annorlunda: ' + avv.join(', '));
-    if(!enGrupp) fall('DOM', 'sjuans blad ska vara precis en grupp vardera (K-F)');
+    const ok = !dom.fel.length && dom.hittade.length === Object.keys(FLYTT).length;
+    console.log('DOM     ' + (ok ? '✓' : '✗') + ' stegens ' + Object.keys(FLYTT).length + ' uppgifter i momentbladen, där FLYTT säger, ritade som steget ritade dem (led, bokstav, nod, uppgiftsraden): ' + dom.hittade.length + ' av ' + Object.keys(FLYTT).length);
+    dom.fel.forEach(f => fall('DOM', f));
+    if(!dom.fel.length && dom.hittade.length !== Object.keys(FLYTT).length) fall('DOM', 'bara ' + dom.hittade.length + ' uppgifter prövade');
   }
   const ok = !sum.olika && !sum.mildare && sum.upprepning && sum.bokstav && sum.vandning && sum.n >= 30000 && !jsFel.length;
   console.log('D4      ' + (ok ? '✓' : '✗') + ' ' + sum.n + ' kedjor: som förut ' + sum.lika + ' · förklarade skillnader: upprepning ' + sum.upprepning +

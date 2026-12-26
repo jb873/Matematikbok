@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matematik · Algebra · Ekvationer</title>
+<!-- UPPGIFTSSIDAN för kapitel 3 Del 4 Ekvationer i K1-FORMATET (doc/KONVENTIONER.md "Uppgiftssidan (arbetsytan)";
+     order Joachim 2026-12-26, "Bygg om k3 d4 Ekvationer i k1-formatet", som bråkets d1–d7). Ett blad per sida, Blad A/B
+     som växel: ?moment=ekv-bal&blad=1A …, och "<Moment>, Test 1" (?test=bal1, bada1, par1). Bladen:
+     js/motor/blad/blad-k3-d4-moment.js (ur doc/innehall/k3-d4-ekvationer-k1.md), ritade av balanskedjan
+     (ekvationer-balans.js, läget utskriven) genom datavägen som finns (EkvBlad.stegUrData och renderSteg, som åttans
+     Ekvationer steg 1); pröva-raden (Ja / Nej), lästalens text och resultatet till spärren: ekv-moment.js. Rättaren
+     (ekv-rattare.js) med bladets regler: radkravet ur facit och parentesraden (MellanledRattare med AlgBrak, som
+     Terminsprov åk 8). Evidensen: kapitel 3:s store (MasteryK3), på momentets löv. Spärren: NivaRad (§3). Skalet:
+     js/motor/arbetsyta/. -->
+<link rel="stylesheet" href="../../../fonts/fonts.css?v=d5d13317">
+<link rel="stylesheet" href="../../../js/motor/blad/ak7-delkapitel-kanon.css?v=3ed76829">
+<link rel="stylesheet" href="../../../js/motor/blad/ak7-k1blad-kanon.css?v=4b120c41">
+<link rel="stylesheet" href="../../../js/motor/blad/karna-b-grund.css?v=3c176461">
+<link rel="stylesheet" href="../../../js/motor/keypad.css?v=854b92c9">
+<link rel="stylesheet" href="../../../js/motor/ekvationer-balans/ekv-kedja.css?v=30a2c927">
+<link rel="stylesheet" href="../../../js/motor/arbetsyta/arbetsyta.css?v=2f71b10b">
+<style>
+:root{
+  --ink:#12110f; --ink-soft:#3d3630; --ink-faint:#7a6e65;
+  --paper:#f6f1e8; --paper-lt:#faf7f1; --paper-dk:#ede6d6;
+  --navy:#0f1e2e; --navy-mid:#1a3045;
+  --gold:#9a7228; --gold-lt:#c49a40;
+  --blue:#1b4b8a; --blue-lt:#2560a8;
+  --green:#2d6a4f;
+  --serif:'Cormorant Garamond', Georgia, serif;
+  --cinzel:'Cinzel', 'Times New Roman', serif;
+  --body:'Source Serif 4', Georgia, serif;
+  --c-rakna:#16a34a;
+  --success:#16a34a; --success-bg:#dcfce7;
+  --error:#dc2626;   --error-bg:#fee2e2;
+  --bg-warm:#f3ecdd;
+  --mono:'Source Serif 4',Georgia,serif;
+  --rod:#b23b2e; --rod-lt:#c0392b;
+  --las:#9a9388;
+}
+/* Skalets formgivning (arbetsytan): arbetsyta.css. Kedjans: ekv-kedja.css. Valknapparna (pröva): karna-b-grund.css och
+   ak7-k1blad-kanon.css. Här bara pröva-raden och lästalets text (ekv-moment.js). */
+.eq-grupp-rubrik{font-family:'Source Serif 4',Georgia,serif;font-size:21px;font-weight:700;color:var(--ink);margin-bottom:14px;line-height:1.4;}
+.ekv-lastal .eq-grupp-rubrik{font-weight:500;}
+.ekv-text-brak{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.92em;margin:0 2px;}
+.ekv-text-brak .brak-streck{display:block;align-self:stretch;min-width:14px;height:0;border-top:1.6px solid currentColor;margin:2px 0;}
+.ekv-prova{padding:12px 0 14px;}
+.ekv-prova-fraga{font-family:var(--serif);font-size:22px;font-weight:600;margin:2px 0 10px;}
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="nav-brand">Matematik<span class="nav-sep">·</span><span>Åk 7</span></div>
+  <div class="nav-crumbs">
+    <a href="../../../index.html">Matematikbok</a>
+    <span class="crumb-sep">›</span>
+    <a href="../../../ak7.html">Årskurs 7</a>
+    <span class="crumb-sep">›</span>
+    <a href="../../../ak7-k3.html">Kapitel 3</a>
+    <span class="crumb-sep">›</span>
+    <a href="index.html">Ekvationer</a>
+  </div>
+</nav>
+<div class="nf-topp"><a class="nf-tillbaka" id="nf-tillbaka" href="index.html">← Tillbaka</a></div>
+<main class="nf-yta" id="nf-yta">
+  <!-- Blad A/B som växel (kanonens bladnavigering) + "Föreläsning"; filmen fälls ut överst, under raden. -->
+  <div class="nf-verktyg" id="nf-verktyg">
+    <div class="blad-nav" id="nf-bladnav" role="tablist" aria-label="Bladets varianter"></div>
+    <button type="button" class="blad-nav-btn nf-genomgang" id="nf-genomgang" aria-expanded="false" hidden>Föreläsning</button>
+  </div>
+  <section class="nf-film" id="nf-film" hidden></section>
+</main>
+<footer>
+  <div>Digitalt läromedel i matematik</div>
+  <span>Ekvationer</span>
+</footer>
+<!-- MASTERY (k3-storen). Varje uppgift loggar på momentets löv (data-nod, första försöket). -->
+<script src="../../../js/mastery-karna.js?v=9bb61aab"></script>
+<script src="../../../js/mastery-k3.js?v=de52e592"></script>
+<!-- MOTOR: balanskedjan (ekvationer-balans.js ritar inga egna blad: EKV_STEG är tom, bladen ritas genom datavägen) -->
+<script src="../../../js/motor/blad/ak8-blad-ui.js?v=25be6b72"></script>
+<script src="../../../js/motor/alg-brak.js?v=fb0a9f76"></script>
+<script src="../../../js/motor/mellanled-rattare.js?v=6e72e566"></script>
+<script src="../../../js/motor/ekvationer-balans/ekv-parser.js?v=807a16b1"></script>
+<script src="../../../js/motor/ekvationer-balans/ekv-kedja.js?v=69b024cd"></script>
+<script src="../../../js/motor/ekvationer-balans/ekv-rattare.js?v=2acc8b13"></script>
+<script>window.EKV_STEG = [];</script>
+<script src="../../../js/motor/ekvationer-balans/ekvationer-balans.js?v=a44ab8b8"></script>
+<script src="../../../js/motor/ekvationer-balans/ekv-moment.js?v=109668f4"></script>
+<script src="../../../js/motor/blad/blad-k3-d4-moment.js?v=37cba71a"></script>
+<script src="../../../js/motor/blad/nivarad.js?v=c84c8bdb"></script>
+<script src="../../../js/data/forelasningar.js?v=921d627b"></script>
+<script src="../../../js/motor/arbetsyta/arbetsyta.js?v=29f15a7d"></script>
+<script>
+/* ── VAD SOM VISAS: ?moment=<id>&blad=<nr><variant>, t.ex. ?moment=ekv-par&blad=3A, eller ?test=<id>. Utan moment:
+   Lösa ekvationer med balansmetoden. De gamla adresserna (?ko=<löv>) leder hit via momentsidan. Bladen kommer ur
+   datafilen; sidan väljer bara vilket. Skalet (Arbetsyta) bär Tillbaka, växeln och Föreläsning; kedjans knappsats är
+   ekvationer-balans.js:s egen (fast nedtill, keypad-clearance.js). ── */
+(function(){
+  var AY = window.Arbetsyta, AA = window.BLAD_K3_D4;
+  var q = AY.retur();
+  if(!AA || !window.EkvMoment || !window.EkvBlad) return;
+  /* TEST (?test=bal1, bada1, par1, KONVENTIONER "Arbetssidan", TEST): det författade testet, ett blad utan växel.
+     Tillbaka: momentsidan med testets moment. Aldrig provbyggaren. */
+  if(q.get('test')){
+    var tid = AA.test(q.get('test')) ? q.get('test') : AA.TESTER[0].id, tb = AA.test(tid);
+    var tinfo = AA.TESTER.filter(function(t){ return t.id === tid; })[0];
+    if(!q.get('retur') && tinfo) document.getElementById('nf-tillbaka').href = 'index.html?moment=' + tinfo.moment;
+    var nav0 = document.getElementById('nf-bladnav'); if(nav0) nav0.hidden = true;
+    document.title = 'Matematik · Algebra · ' + tb.titel;
+    AY.vaxel({ nav: nav0, yta: document.getElementById('nf-yta'), varianter: [''], start: '',
+      id: function(){ return 'sheet-' + tid; }, etikett: function(){ return tb.titel; },
+      rita: function(mnt){ EkvMoment.rita(mnt, tb, { id: 'test-' + tid }); },
+      vidVisa: function(){ window.NF_BLAD = tid; } });
+    return;
+  }
+  var MOMENTEN = {}; AA.momenten().forEach(function(D){ MOMENTEN[D.MOMENT.nivaId] = D; });
+  var forsta = AA.momenten()[0].MOMENT.nivaId;
+  var momentId = MOMENTEN[q.get('moment')] ? q.get('moment') : forsta, DATA = MOMENTEN[momentId];
+  // Tillbaka utan ?retur=: till momentsidan med DETTA moment öppet.
+  if(!q.get('retur')) document.getElementById('nf-tillbaka').href = 'index.html?moment=' + momentId;
+  var yta = document.getElementById('nf-yta'), nav = document.getElementById('nf-bladnav');
+  var m = /^(\d)([A-Za-z])?$/.exec(q.get('blad') || '') || [];
+  var MO = DATA.MOMENT;
+  var info = MO.blad.filter(function(b){ return String(b.nr) === m[1]; })[0] || MO.blad[0];
+  var start = (m[2] || 'A').toUpperCase(), NR = window.NivaRad;
+  /* SPÄRREN (NivaRad, KONVENTIONER §3): Blad 1 och 2 alltid öppna, Blad 3 vid 80 % lösta deluppgifter på Blad 2. En
+     direktlänk till ett låst blad går tillbaka till momentsidan. */
+  if(NR && MO.nivaPrefix && !NR.nadd(MO.nivaPrefix, MO.nivaId, info.nr)){ location.replace(document.getElementById('nf-tillbaka').href); return; }
+  var varianter = MO.varianter;
+  if(varianter.length < 2) nav.hidden = true;
+  document.title = 'Matematik · Algebra · ' + MO.titel + ' · Blad ' + info.nr;
+  AY.vaxel({ nav: nav, yta: yta, varianter: varianter, start: start,
+    id: function(b){ return 'sheet-' + momentId + '-' + info.nr + b; },
+    rita: function(mnt, b){
+      // Varje Kontrollera: lösta deluppgifter av alla → NivaRad, som låser upp nästa blad när kravet nås (80 %).
+      EkvMoment.rita(mnt, DATA.blad(info.nr + b), { id: momentId + '-' + info.nr + b, onResultat: function(ratt, totalt){
+        if(NR && MO.nivaPrefix) NR.klarade(MO.nivaPrefix, MO.nivaId, info.nr, MO.blad.length, ratt, totalt, MO.nivaKrav);
+      } });
+    },
+    vidVisa: function(b){
+      window.NF_BLAD = info.nr + b;
+      try { var r = q.get('retur'), ar = q.get('ar');
+            history.replaceState(null, '', '?moment=' + momentId + '&blad=' + info.nr + b + (ar ? '&ar=' + ar : '') + (r ? '&retur=' + encodeURIComponent(r) : '')); } catch(e){}
+    } });
+  /* FÖRELÄSNING: ingen film per blad — filmerna står på momentsidan (Föreläsningar kommer senare). */
+  AY.film({ knapp: document.getElementById('nf-genomgang'), yta: document.getElementById('nf-film'), video: null });
+})();
+</script>
+<script src="../../../js/motor/keypad-clearance.js?v=3acb2b62"></script>
+<script src="../../../js/elevfeedback.js?v=6ddfcedb" defer></script>
+</body>
+</html>

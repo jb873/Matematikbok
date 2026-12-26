@@ -1,0 +1,5 @@
+PROB    ✓ 32000 kedjor: som förut 16828 · upprepning fälld 15172 · oförklarade skillnader 0
+DOM     ✓ stegens 18 uppgifter i momentbladen, där FLYTT säger, ritade som steget ritade dem (led, bokstav, nod, uppgiftsraden): 18 av 18
+D4      ✓ 32000 kedjor: som förut 18951 · förklarade skillnader: upprepning 7222, bokstav 4301, vändning 1526 (varav förut lösta som nu fälls av en regel: 3979) · OFÖRKLARADE 0 · mildare än förut 0 · JS-fel 0
+
+GRÖN

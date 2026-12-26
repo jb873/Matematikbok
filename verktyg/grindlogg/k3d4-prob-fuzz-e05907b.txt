@@ -1,0 +1,94 @@
+PROB-FUZZ — rättaren prövad utan gränssnitt
+
+Modellen (unik lösning, läsbara villkor):
+  ✓ granska n1-instruktion
+  ✓ granska n1-delar-hugo-calle
+  ✓ granska n1-delar-jorma
+  ✓ granska n1-foljd
+  ✓ granska n1-vinklar
+  ✓ granska n1-omkrets
+  ✓ granska n2-area
+  ✓ granska n1-likbent
+
+Elevens eget val av x (lösningen byggd ur modellen):
+  ✓ n1-instruktion · x = T
+  ✓ n1-delar-hugo-calle · x = H
+  ✓ n1-delar-hugo-calle · x = C
+  ✓ n1-delar-hugo-calle · minst två olika x-val godkänns
+  ✓ n1-delar-jorma · x = J
+  ✓ n1-delar-jorma · x = M
+  ✓ n1-delar-jorma · minst två olika x-val godkänns
+  ✓ n1-foljd · x = A
+  ✓ n1-foljd · x = B
+  ✓ n1-foljd · x = C
+  ✓ n1-foljd · minst två olika x-val godkänns
+  ✓ n1-vinklar · x = B
+  ✓ n1-vinklar · x = C
+  ✓ n1-vinklar · minst två olika x-val godkänns
+  ✓ n1-omkrets · x = K
+  ✓ n1-omkrets · x = L
+  ✓ n1-omkrets · minst två olika x-val godkänns
+  ✓ n2-area · x = A
+  ✓ n1-likbent/topp · x = B
+  ✓ n1-likbent/topp · x = C
+  ✓ n1-likbent/topp · minst två olika x-val godkänns
+  ✓ n1-likbent/bas · x = C
+
+Likbenta triangeln — båda lösningarna:
+  ✓ 50° som toppvinkel (65 + 65)
+  ✓ 50° som basvinkel (50 + 80)
+
+Fel på rätt steg:
+  ✓ hela lösningen är rätt
+  ✓ tre rader i 2x + 12 = 48 godkänns (kort läge)
+  ✓ fel tecken i uttrycket → steg 1
+  ✓ en del utan uttryck → steg 1
+  ✓ ingen del är x → steg 1
+  ✓ rätt räknat ur fel modellering → steg 1 (inte svar)
+  ✓ påhittad ekvation → steg 2
+  ✓ 18 = x som ekvation → steg 2
+  ✓ x = 18 som ekvation → steg 2
+  ✓ rad som inte följer → steg 3
+  ✓ två rader i en treradsuppgift → steg 3
+  ✓ slutar utan x = tal → steg 3
+  ✓ 18 = x som SLUTRAD → steg 3
+  ✓ fel insättning → steg 4
+  ✓ fel svarsvärde → steg 5
+  ✓ svar utan enhet → steg 5 med eget besked
+  ✓ svar med text runt talet godtas
+  ✓ en del utan svar → steg 5
+
+Följdfråga (nivå 2, parentes i ekvationen):
+  ✓ area-uppgiften löst med parentes
+  ✓ fel omkrets → steg foljd
+
+Tal som följer på varandra (variant 3):
+  ✓ n1-foljd-a: alla 3 val av x godkänns
+  ✓ n1-foljd-b: alla 3 val av x godkänns
+  ✓ n1-foljd-c: alla 4 val av x godkänns
+  ✓ n1-foljd-d: alla 4 val av x godkänns
+  ✓ n1-foljd-e: alla 3 val av x godkänns
+  ✓ jämna tal med x + 1 i stället för x + 2 → steg 1
+  ✓ fyra tal med tre rader i steg 1 → steg 1
+
+Vinklar (variant 4):
+  ✓ n1-vinkel-a: alla 3 val av x godkänns
+  ✓ n1-vinkel-b: alla 3 val av x godkänns
+  ✓ n1-vinkel-c: alla 3 val av x godkänns
+  ✓ n1-vinkel-d: alla 3 val av x godkänns
+  ✓ n1-vinkel-e [topp]: alla 3 val av x godkänns
+  ✓ n1-vinkel-e [bas]: alla 3 val av x godkänns
+
+Omkrets (variant 5):
+  ✓ n1-omkrets-a: alla 2 val av x godkänns
+  ✓ n1-omkrets-b: alla 2 val av x godkänns
+  ✓ n1-omkrets-c: alla 2 val av x godkänns
+  ✓ n1-omkrets-d: alla 3 val av x godkänns
+  ✓ likbent: två skilda lösningar, båda godkända
+  ✓ arean rätt → hela uppgiften rätt
+  ✓ fel area → steg foljd
+  ✓ area utan enhet → steg foljd
+  ✓ vinkelsumman: ekvation utan 180 → steg 2
+  ✓ svar utan enhet (grader) → steg 5
+
+✓ PROB-FUZZ GRÖN · 75 prov · 0 fel

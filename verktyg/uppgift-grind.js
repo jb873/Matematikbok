@@ -31,6 +31,7 @@
  *       --sabba rutor     tar bort den andra rutan i en skriv-och-förenkla → TVÅRUTOR måste fälla
  *       --sabba egenrad   lägger en bokstav på en egen rad                 → EGEN RAD måste fälla
  *       --sabba prob      tömmer frågan i en problemuppgift (k3 d5)        → PROBLEM måste fälla
+ *       --sabba kedja     tar bort kedjans svarsyta i en uppgift (k3 d4)    → KEDJA måste fälla
  *
  * SIDORNA: delkapitlens sidor (Sidor.blad()) och UPPGIFTSSIDORNA i nytt format (uppgift.html på skalet, verktyg/uppgiftssidor.js):
  * varje moment, blad och variant (?moment=…&blad=…) och varje författat test (?test=…), lästa ur sidans
@@ -95,6 +96,16 @@ const PROBE = `(function(){
       sedda.push(g);
       matProb(g, sedda.length - 1);
     });
+    /* BALANSKEDJANS BLAD (k3 d4 Ekvationer i k1-formatet, 2026-12-26): EkvBlad.renderSteg ritar uppgiften som .uppgift i
+       .eq-kort, inte .ovn-grupp. Varje synlig .uppgift är en uppgift: den ska ha sin bokstav (a), b) …, utom lästalen,
+       där texten är uppgiften), ekvationen tryckt och kedjans svarsyta (.eq-grid med ledens rutor). K-A EGEN RAD, K-B och
+       K-C gäller bladkärnans rader och mäts inte här; kedjan och rättaren mäts av ekv-rattare-fuzz, spec-fuzz-k3-d4 och
+       loggnings-grind (KEDJAN). */
+    Array.prototype.filter.call(document.querySelectorAll('.eq-kort .uppgift'), synlig).forEach(function(g){
+      if(sedda.indexOf(g) >= 0) return;
+      sedda.push(g);
+      matKedja(g, sedda.length - 1);
+    });
     });
   });
   return ut;
@@ -110,6 +121,18 @@ const PROBE = `(function(){
     if(!fr.length) ut.brott.push('PROBLEM i ' + namnP + ': ingen fr\u00e5ga med text');
     var sv = Array.prototype.filter.call(g.querySelectorAll('.sida, input, [contenteditable]'), synlig);
     if(!sv.length) ut.brott.push('PROBLEM i ' + namnP + ': ingen svarsyta');
+  }
+
+  function matKedja(g, gi){
+    ut.grupper++;
+    var namnK = 'uppgift ' + (gi + 1), las = !!g.closest('.ekv-lastal');
+    if(SABBA === 'kedja' && !ut.__kedjaSabbad){ var gr0 = g.querySelector('.eq-grid'); if(gr0) gr0.remove(); ut.__kedjaSabbad = true; ut.noter.push('SABBA: tog bort kedjans svarsyta i en uppgift'); }
+    var et = g.querySelector('.uppg-etikett'), etT = et ? (et.textContent || '').trim() : '';
+    if(!las && !/^[a-z]\\)$/.test(etT)) ut.brott.push('KEDJA i ' + namnK + ': ingen bokstav (' + (etT || 'tom') + ')');
+    var vl = g.querySelector('.eq-uppg-vl'), hl = g.querySelector('.eq-uppg-hl');
+    if(!vl || !hl || !(vl.textContent || '').trim() || !(hl.textContent || '').trim()) ut.brott.push('KEDJA i ' + namnK + ': ekvationen st\u00e5r inte tryckt');
+    var grid = g.querySelector('.eq-grid');
+    if(!grid || !Array.prototype.filter.call(grid.querySelectorAll('.sida-vl, .sida-hl'), synlig).length) ut.brott.push('KEDJA i ' + namnK + ': ingen svarsyta (kedjans rutor)');
   }
 
   function matGrupp(g, gi){

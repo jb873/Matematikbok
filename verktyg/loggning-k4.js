@@ -150,7 +150,10 @@ function kor(opt){
   const NODER = noder(), US = require('./uppgiftssidor');
   /* Uppgiftssidorna: varje uppgiftssida i nytt format (verktyg/uppgiftssidor.js, hittad på skalet) — sedan nattens
      order 1c (2026-12-07) alla, inte bara de som laddar k4-storen; d1 Positionssystem och kapitel 3:s algebra med. */
-  const sidor = US.sidor().concat(drillar()).filter(s => !opt.bara || s.indexOf(opt.bara) >= 0);
+  /* Sidorna med balanskedjan (k3 d4 Ekvationer, ekvationer-balans.js) har ingen bladkärna att fylla: de mäts av
+     loggnings-grindens ben KEDJAN, adress för adress (2026-12-26). */
+  const kedja = f => fs.readFileSync(path.join(ROOT, f.split('?')[0]), 'utf8').indexOf('ekvationer-balans/ekvationer-balans.js') >= 0;
+  const sidor = US.sidor().filter(s => !kedja(s)).concat(drillar()).filter(s => !opt.bara || s.indexOf(opt.bara) >= 0);
   const TMP = path.join(os.tmpdir(), 'loggningsgrind-k4-' + process.pid + '.js');
   fs.writeFileSync(TMP, PROBE);
   const PRE = US.preLas("window.__e=[]; window.addEventListener('error', function(e){ window.__e.push(String(e.message)); });"

@@ -1,0 +1,33 @@
+KONTROLL-SVEP — en obesvarad ruta är inte fel
+
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=1A (16 rutor, 15 lämnades tomma, 2 valrutnät varav 2 obesvarade)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=1B (16 rutor, 15 lämnades tomma, 2 valrutnät varav 2 obesvarade)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=2A (8 rutor, 7 lämnades tomma)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=2B (8 rutor, 7 lämnades tomma)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=3A (12 rutor, 11 lämnades tomma)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bal&blad=3B (12 rutor, 11 lämnades tomma)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=1A (10 rutor, 9 lämnades tomma, 2 valrutnät varav 2 obesvarade)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=1B (10 rutor, 9 lämnades tomma, 2 valrutnät varav 2 obesvarade)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=2A (6 rutor, 5 lämnades tomma)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=2B (6 rutor, 5 lämnades tomma)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=3A (10 rutor, 9 lämnades tomma)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-bada&blad=3B (10 rutor, 9 lämnades tomma)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=1A (8 rutor, 7 lämnades tomma)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=1B (8 rutor, 7 lämnades tomma)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=2A (4 rutor, 3 lämnades tomma)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=2B (4 rutor, 3 lämnades tomma)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=3A (8 rutor, 7 lämnades tomma)
+✓ ak7/k3/d4-ekvationer/uppgift.html?moment=ekv-par&blad=3B (8 rutor, 7 lämnades tomma)
+✓ ak7/k3/d4-ekvationer/uppgift.html?test=bal1 (6 rutor, 5 lämnades tomma)
+✓ ak7/k3/d4-ekvationer/uppgift.html?test=bada1 (6 rutor, 5 lämnades tomma)
+✓ ak7/k3/d4-ekvationer/uppgift.html?test=par1 (4 rutor, 3 lämnades tomma)
+
+PER ÅRSKURS
+  ak7: 21 blad, 0 ger bort facit
+
+V14 — mätpunkter per sida
+  ✓ varje bladsida i listan gav minst en mätpunkt (1 undantagna med prövat skäl)
+      undantagen: ak7/k3/d4-ekvationer/index.html — inga uppgifter på momentsidan
+  ✓ V11: alla 126 anmälda mätvärden blev verkliga värden
+
+✓ KONTROLL-SVEP GRÖNT · 21 blad på 22 sidor

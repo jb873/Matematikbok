@@ -44,9 +44,10 @@ const AR = [7, 8];   // årskurserna med prov på resultatsidan (js/data/repprov
 /* VÄNTAR PÅ MIGRERING (Joachim 2026-12-25, svar efter d9ff360): löv utan mål enligt a–d står i resultatet som text utan
    länk tills deras sidor byggs. Listan är namngiven, med skäl; ett löv här som får ett mål, eller ett löv utan mål som
    inte står här, fäller koppling-grind (LÄNKEN EFTER PROVET). */
+/* Struket 2026-12-26 (Ekvationer d4 i k1-formatet): alg-ekv-parentes:resonera i åk 8 — sjuans Moment 3 Parentes i ekvation
+   (ak7/k3/d4-ekvationer, ?moment=ekv-par) är nu dess mål, med ?ar=7 som åttans lån. */
 const VANTAR = [
   { ar: 8, lov: 'alg-prob-procent:problem', skal: 'väntar på migrering (problemlösning med procent i åk 8)' },
-  { ar: 8, lov: 'alg-ekv-parentes:resonera', skal: 'väntar på migrering (parentes i ekvation: ingen drill, ingen sida)' },
   { ar: 8, lov: 'proc-ranta:rakna', skal: 'väntar på migrering (ränta, åk 8 procent)' },
   { ar: 8, lov: 'proc-forandringsfaktor:rakna', skal: 'väntar på migrering (förändringsfaktor, åk 8 procent)' },
   { ar: 8, lov: 'proc-ekvationer:rakna', skal: 'väntar på migrering (procent med ekvationer, åk 8 procent)' }

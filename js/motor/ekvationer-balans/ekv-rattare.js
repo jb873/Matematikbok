@@ -21,6 +21,14 @@
      svarsform   svaret exakt, i decimalform eller blandad form; äkta bråk godtas. Oäkta bråk fälls
                  ('blandad'), oförkortat fälls ('forkorta' — prövas först), ett uttryck som inte är
                  färdigräknat fälls ('raknaKlart').
+   och av sjuans Ekvationer i k1-formatet (k3 d4, order Joachim 2026-12-26; js/motor/blad/blad-k3-d4-moment.js). Båda
+   är tabeller per uppgift, nyckeln uppgiftens led i parserns skrivsätt 'VL = HL' (uppg.vl + ' = ' + uppg.hl):
+     radkrav     { nyckel: n } — kravet på antal rader blir aldrig högre än n (facits rader utom vändningar). Utan
+                 posten räknas kravet som förut.
+     parentesrad { nyckel: [vl, hl] } — minus framför parentes: raden utan parentes ska stå med, någon godkänd rad där
+                 båda leden rättas av åttans mellanledsrättare (MellanledRattare.grade, 'kravt') mot uppgiftens led —
+                 samma regel som Terminsprov åk 8 bok 7 (repprov-karna.js, ekvationDom, fältet parentesrad). Saknas den
+                 är uppgiften inte löst, den första ifyllda raden fälls och beskedet är 'parentesrad'.
 
    Node + browser. Ingen nätväg. */
 (function(){
@@ -28,6 +36,11 @@
 
 var EP = (typeof window !== 'undefined' && window.EkvParser) ||
          (typeof require === 'function' ? require('./ekv-parser.js') : null);
+// Åttans mellanledsrättare, bara för regeln parentesrad (sidan som slår på regeln laddar den och AlgBrak).
+function mellanled(){
+  if(typeof window !== 'undefined') return window.MellanledRattare || null;
+  try { var MR = require('../mellanled-rattare.js'); if(!MR._ab) MR._ab = require('../alg-brak.js'); return MR; } catch(e){ return null; }
+}
 
 /* BESKEDEN är ELEVTEXT, godkända av Joachim 2026-10-21. {v} är uppgiftens bokstav. De visas EFTER
    Kontrollera, på uppgiftens egen beskedrad — återkoppling, aldrig hjälptext före. */
@@ -38,7 +51,9 @@ var BESKED = {
   blandad:    { hint: 'Rätt värde – skriv svaret i blandad form' },
   forkorta:   { hint: 'Rätt värde – förkorta svaret' },
   raknaKlart: { hint: 'Rätt värde – räkna klart svaret.' },
-  forFaKort:  { hint: 'Skriv en ny rad för varje operation.' }
+  forFaKort:  { hint: 'Skriv en ny rad för varje operation.' },
+  // Ordagrant ur innehållsfilen (k3-d4-ekvationer-k1.md, Moment 3 Blad 3: "… Skriv raden utan parentes.").
+  parentesrad: { hint: 'Skriv raden utan parentes.' }
 };
 function beskedText(nyckel, v){
   var b = BESKED[nyckel]; return b ? b.hint.replace(/\{v\}/g, v || 'x') : '';
@@ -113,10 +128,27 @@ function domKedja(uppg, rader, opts){
   var krav = (R.spegling || R.samla || R.namnare)
     ? EP.minstaAntalRaderUtokad(uppg.vl, uppg.hl, { variabel: v, lage: opts.lage, spegling: R.spegling, samla: R.samla, namnare: R.namnare })
     : EP.minstaAntalRader(uppg.vl, uppg.hl, { lage: opts.lage });
+  var nyckel = uppg.vl + ' = ' + uppg.hl;
+  if(R.radkrav && R.radkrav[nyckel] != null && krav != null) krav = Math.min(krav, R.radkrav[nyckel]);
   var forFa = nadde && krav != null && (antal - vandningar) < krav;
   if(forFa && !besked) besked = 'forFa';
   var klar = allaOk && nadde && !forFa && !formfel;
-  return { status: status, forFa: forFa, klar: klar, ok: allaOk && !forFa && !formfel, hade: hade, krav: krav,
+
+  // PARENTESRADEN (sidans regel): en löst kedja utan raden utan parentes är inte löst.
+  var parentesFel = false;
+  if(klar && R.parentesrad && R.parentesrad[nyckel]){
+    var MR = mellanled(), finns = false;
+    try {
+      finns = !!MR && rader.some(function(r, i){
+        return status[i] === 'ok' && MR.grade(r.vl, uppg.vl, 'kravt').status === 'ratt' && MR.grade(r.hl, uppg.hl, 'kravt').status === 'ratt';
+      });
+    } catch(e){ finns = false; }
+    if(!finns){
+      parentesFel = true; klar = false; besked = 'parentesrad';
+      for(var f = 0; f < rader.length; f++){ if(!tom(rader[f])){ status[f] = 'fel'; break; } }
+    }
+  }
+  return { status: status, forFa: forFa, klar: klar, ok: allaOk && !forFa && !formfel && !parentesFel, hade: hade, krav: krav,
            besked: besked, sistIfylld: sistIfylld };
 }
 

@@ -1,0 +1,7 @@
+ORÖRT   ✓ texten före tillägget: md5 8128e57301705650ff0ed035e68455e2 = e6a9554
+PARSER  ✓ 40000 dragningar mot oraklet · olika 0 (unik lösning 24029, varav x i nämnaren 10302 · utanför steg 1 10978 · olagliga former avvisade 1329)
+TERMER  ✓ 15 fall: 10 ska slå till, 5 ska inte (negativ verifiering) · fel 0
+FACIT   ✓ 31 uppgifter: orakel = datans facit = kontrollfacit = parsern · fel 0
+RADKRAV ✓ 31 uppgifter mot den godkända tabellen · fel 0
+
+GRÖN
