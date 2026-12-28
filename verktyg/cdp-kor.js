@@ -16,7 +16,7 @@
 
    Noll nätväg (bara localhost-CDP). Rör aldrig källfiler. */
 'use strict';
-const { spawn, spawnSync } = require('child_process');
+const { spawn, execFileSync } = require('child_process');
 const fs = require('fs'), path = require('path'), os = require('os'), http = require('http');
 
 const args = process.argv.slice(2);
@@ -78,50 +78,112 @@ const SKARM_SHIM = `(function(){ var n = 0, vant = {};
   window.__skarm = function(clip){ return new Promise(function(res){ var id = ++n; vant[id] = res; window.__cdpSkarm(JSON.stringify({ id: id, clip: clip })); }); };
 })();`;
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const PORT = 9222 + Math.floor(Math.random() * 500);
 const expr = fs.readFileSync(path.resolve(jsFile), 'utf8');
 
-const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'cdp-kor-'));
-// STÄDNING (viktigt): dödas node utifrån (spawnSync-timeout → TerminateProcess på Windows) körs inga handlers,
-// och Chrome-barnet överlever som zombie som håller port/resurser → nästa körning hänger (kaskad). Därför:
-// (1) egen VAKTHUND som alltid hinner städa före yttre timeout, (2) TRÄD-kill (taskkill /T) så renderer/gpu dör med.
-/* Städningen dödar TVÅ vägar, och den andra är inte överflödig.
-   Träd-killen (/T på vår egen pid) biter bara om startprocessen fortfarande är förälder. Chrome
-   låter ibland startprocessen avsluta sig och lämnar webbläsarträdet föräldralöst — då dödar /T
-   ingenting, och en hel instans (~10 processer) står kvar. Mätt 2026-10-02 från rent läge:
-   körning 1 och 2 lämnade noll processer, körning 3 lämnade tio. Intermittent, alltså, och över
-   ett tiokörningsbevis (560 starter) blev det 197 kvarglömda processer som ströp maskinen — och
-   DET var vad som gjorde den fasta väntetiden till en förlorad kapplöpning.
-   Andra vägen matchar på profilmappens namn, som är unikt per körning (mkdtemp). Den kan
-   därför aldrig råka döda Joachims egen Chrome. */
-function dodaChrome(){
+/* STÄNG ORDENTLIGT, DÖDA INTE (Joachim 2026-12-27, som Geografibokens chrome-stad.js).
+   Varje webbläsarprofil lägger en atom "<Webbläsare>.<profilmapp>.Default" i Windows globala
+   atomtabell (16 384 platser, töms bara vid omstart). Browser.close tar bort atomen; en dödad
+   webbläsare (taskkill /T /F) lämnar den kvar. Med en ny slumpad profilmapp per körning (mkdtemp)
+   blev tabellen full 2026-12-27 (16 320 av 16 384), och då slutade Print Screen och urklippet att
+   fungera. Därför:
+     - webbläsaren stängs med Browser.close och dödas bara om den inte avslutats inom 10 s, och då
+       bara den egna processen (proc.kill på vår egen pid, aldrig ett träd eller en namnsökning);
+     - profilmappen har ett fast namn efter porten, <tmp>/cdp-kor-matte-<port>, så att en körning
+       som ändå måste döda lämnar högst en atom per port (100 portar);
+     - en webbläsare med vår profil vars körning inte lever (node dödades utifrån) stängs på samma
+       sätt när nästa körning startar, och dess profilmapp tas bort. Den letas bara efter när en
+       profilmapp ligger kvar, så en vanlig körning kostar ingen processökning. */
+const PREFIX = 'cdp-kor-matte-', PORT_BAS = 9222, PORT_ANTAL = 100;
+const EXE_NAMN = path.basename(CHROME).toLowerCase();   // msedge.exe eller chrome.exe
+const vanta = ms => new Promise(r => setTimeout(r, ms));
+const lever = pid => { try { process.kill(pid, 0); return true; } catch(e){ return e.code === 'EPERM'; } };
+
+// Browser.close via webbläsarens egen förbindelse (/json/version), oberoende av sidförbindelsen.
+async function browserClose(port){
   try {
-    if(process.platform !== 'win32'){ chrome.kill('SIGKILL'); return; }
-    spawnSync('taskkill', ['/PID', String(chrome.pid), '/T', '/F'], { stdio: 'ignore' });
-    const profNamn = path.basename(prof);
-    spawnSync('powershell', ['-NoProfile', '-Command',
-      "Get-CimInstance Win32_Process -Filter \"Name='chrome.exe'\" | " +
-      "Where-Object { $_.CommandLine -like '*" + profNamn + "*' } | " +
-      "ForEach-Object { try { Stop-Process -Id $_.ProcessId -Force -ErrorAction Stop } catch {} }"],
-      { stdio: 'ignore', timeout: 15000 });
-  } catch(e){}
+    const v = await getJson('/json/version', 'GET', port);
+    const ws = new WebSocket(v.webSocketDebuggerUrl);
+    await Promise.race([new Promise((ok, fel) => { ws.onopen = ok; ws.onerror = fel; }), vanta(3000)]);
+    if(ws.readyState === 1) ws.send(JSON.stringify({ id: 1, method: 'Browser.close' }));
+    setTimeout(() => { try { ws.close(); } catch(e){} }, 500);
+  } catch(e){ /* svarar inte: dödas efter tidsgränsen */ }
+}
+
+// Kvarlämnade instanser från en körning som dödades utifrån. Bara våra egna (profil <tmp>/cdp-kor-matte-…,
+// förälder död); en levande körning och alla andra webbläsare lämnas ifred.
+async function sopa(){
+  let kvar;
+  try { kvar = fs.readdirSync(os.tmpdir()).filter(n => n.startsWith(PREFIX)); } catch(e){ return; }
+  if(!kvar.length) return;
+  if(process.platform === 'win32'){
+    let lista = [];
+    try {
+      lista = JSON.parse(execFileSync('powershell', ['-NoProfile', '-Command',
+        "@(Get-CimInstance Win32_Process -Filter \"Name='" + EXE_NAMN + "'\" | Where-Object { $_.CommandLine -like '*" + PREFIX + "*' } | " +
+        "Select-Object ProcessId, ParentProcessId, CommandLine) | ConvertTo-Json -Compress"],
+        { encoding: 'utf8', timeout: 30000, windowsHide: true }) || '[]');
+    } catch(e){ return; }
+    if(!Array.isArray(lista)) lista = [lista];
+    const iBruk = new Set();
+    for(const p of lista){
+      const cmd = p.CommandLine || '';
+      const m = new RegExp(PREFIX + '(\\d+)').exec(cmd); if(!m) continue;
+      if(/--type=/.test(cmd)){ iBruk.add(m[1]); continue; }            // barnprocess: bara mappen räknas som i bruk
+      if(lever(p.ParentProcessId)){ iBruk.add(m[1]); continue; }       // körningen lever: inte vår sak
+      await browserClose(m[1]);
+      for(let i = 0; i < 20 && lever(p.ProcessId); i++) await vanta(500);
+      const dodad = lever(p.ProcessId);
+      if(dodad){ try { process.kill(p.ProcessId); } catch(e){} }       // bara huvudprocessen, efter 10 s
+      await vanta(1000);
+      console.error('cdp-kor: stängde en kvarlämnad webbläsare (' + PREFIX + m[1] + ', ' + (dodad ? 'dödad efter 10 s' : 'Browser.close') + ')');
+    }
+    kvar = kvar.filter(n => !iBruk.has(n.slice(PREFIX.length)));
+  }
+  for(const n of kvar){ try { fs.rmSync(path.join(os.tmpdir(), n), { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch(e){} }
+}
+
+let PORT = 0, prof = null, chrome = null, stangd = null;
+// Stäng: Browser.close, vänta högst 10 s; lever den ändå dödas bara den egna processen. Sedan bort med profilmappen.
+function stang(){
+  return stangd || (stangd = (async () => {
+    if(!chrome) return;
+    const slut = () => chrome.exitCode !== null || chrome.signalCode !== null;
+    const avslutad = ms => slut() ? Promise.resolve() : Promise.race([new Promise(r => chrome.once('exit', r)), vanta(ms)]);
+    // Browser.close skickas alltid: startprocessen kan ha lämnat över till en webbläsarprocess som lever vidare.
+    await browserClose(PORT); await avslutad(10000);
+    if(!slut()){ console.error('cdp-kor: webbläsaren stängde inte inom 10 s, dödar den egna processen (pid ' + chrome.pid + ')'); try { chrome.kill(); } catch(e){} await avslutad(5000); }
+    await vanta(300);   // barnprocesserna släpper profilen
+    try { fs.rmSync(prof, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }); } catch(e){}
+  })());
 }
 const DEADLINE = (VANTA ? VANTA_TAK + VANTA_NAD : WAIT) + TIMEOUT + 15000;
-const vakthund = setTimeout(() => { console.error('cdp-kor: vakthund — deadline ' + DEADLINE + ' ms passerad, städar Chrome'); dodaChrome(); try { fs.rmSync(prof, { recursive: true, force: true }); } catch(e){} process.exit(1); }, DEADLINE);
+const vakthund = setTimeout(async () => { console.error('cdp-kor: vakthund — deadline ' + DEADLINE + ' ms passerad, stänger webbläsaren'); await stang(); process.exit(1); }, DEADLINE);
 vakthund.unref && vakthund.unref();
+for(const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, async () => { await Promise.race([stang(), vanta(20000)]); process.exit(130); });
+process.on('exit', () => { if(chrome && chrome.exitCode === null && chrome.signalCode === null){ try { chrome.kill(); } catch(e){} } });
 /* NOLL NÄTVÄG OCH INGET SKRÄP I TEMP (2026-11-30): utan --disable-component-update och --disable-background-networking
    hämtade varje Chrome-start komponentpaket (CRX, "Cr24…", ~3 MB) till %TEMP% som <guid>.tmp och lämnade dem kvar —
    mätt 2026-11-30: tiotusentals filer, disken full. Flaggorna stänger komponentuppdateraren och bakgrundsnätet. */
-const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', '--allow-file-access-from-files', '--no-first-run',
-  '--disable-component-update', '--disable-background-networking', '--no-default-browser-check',
-  '--remote-debugging-port=' + PORT, '--user-data-dir=' + prof, '--window-size=' + SIZE[0] + ',' + SIZE[1], '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
+function starta(){
+  for(let i = 0; i < 20; i++){
+    PORT = PORT_BAS + Math.floor(Math.random() * PORT_ANTAL); prof = path.join(os.tmpdir(), PREFIX + PORT);
+    if(fs.existsSync(prof)){ prof = null; continue; }               // i bruk av en annan körning: en annan port
+    try { fs.mkdirSync(prof); break; } catch(e){ prof = null; }
+  }
+  if(!prof) throw new Error('hittade ingen ledig profilmapp ' + PREFIX + '<port>');
+  chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', '--allow-file-access-from-files', '--no-first-run',
+    '--disable-component-update', '--disable-background-networking', '--no-default-browser-check',
+    '--remote-debugging-port=' + PORT, '--user-data-dir=' + prof, '--window-size=' + SIZE[0] + ',' + SIZE[1], '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
+}
 
-function getJson(p, method){ return new Promise((res, rej) => { const rq = http.request({ host: '127.0.0.1', port: PORT, path: p, method: method || 'GET' }, r => { let s = ''; r.on('data', d => s += d); r.on('end', () => { try { res(JSON.parse(s)); } catch(e){ rej(e); } }); }); rq.on('error', rej); rq.end(); }); }
+function getJson(p, method, port){ return new Promise((res, rej) => { const rq = http.request({ host: '127.0.0.1', port: port || PORT, path: p, method: method || 'GET' }, r => { let s = ''; r.on('data', d => s += d); r.on('end', () => { try { res(JSON.parse(s)); } catch(e){ rej(e); } }); }); rq.on('error', rej); rq.setTimeout(3000, () => rq.destroy(new Error('timeout'))); rq.end(); }); }
 async function waitPort(){ for(let i = 0; i < 200; i++){ try { return await getJson('/json/version'); } catch(e){ await new Promise(r => setTimeout(r, 100)); } } throw new Error('Chrome svarade inte på CDP-porten'); }
 
 (async () => {
   let code = 0;
   try {
+    await sopa();
+    starta();
     await waitPort();
     // Nyare Chrome kräver PUT för /json/new; annars: första target av typen 'page' (ALDRIG extension-sidor).
     const target = await getJson('/json/new?about:blank', 'PUT').catch(() => null)
@@ -178,8 +240,7 @@ async function waitPort(){ for(let i = 0; i < 200; i++){ try { return await getJ
       }
       if(!stabil){
         console.error('cdp-kor: sidan blev aldrig laddad och stabil inom ' + VANTA_TAK + ' ms · ' + url);
-        clearTimeout(vakthund); dodaChrome();
-        try { fs.rmSync(prof, { recursive: true, force: true }); } catch(e){}
+        clearTimeout(vakthund); await stang();
         process.exit(1);
       }
 
@@ -207,5 +268,5 @@ async function waitPort(){ for(let i = 0; i < 200; i++){ try { return await getJ
     if(SHOT){ if(!VIEWPORT) await send('Emulation.setDeviceMetricsOverride', { width: SIZE[0], height: SIZE[1], deviceScaleFactor: 1, mobile: false }); const sh = await send('Page.captureScreenshot', { format: 'png' }); if(sh.result && sh.result.data){ fs.writeFileSync(SHOT, Buffer.from(sh.result.data, 'base64')); console.error('skärmdump: ' + SHOT); } }
     ws.close();
   } catch(e){ console.error('cdp-kor:', e.message); code = 1; }
-  finally { clearTimeout(vakthund); dodaChrome(); setTimeout(() => { try { fs.rmSync(prof, { recursive: true, force: true }); } catch(e){} process.exit(code); }, 300); }
+  finally { clearTimeout(vakthund); await stang(); process.exit(code); }
 })();

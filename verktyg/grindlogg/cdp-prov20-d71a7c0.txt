@@ -1,0 +1,69 @@
+Prov av verktyg/cdp-kor.js (Browser.close, fast profilmapp cdp-kor-matte-<port>), order Joachim 2026-12-27.
+Datorn omstartad 2026-12-28 17:31 (atomtabellen tömd). Samma sida 20 gånger efter varandra, Edge headless, en i taget.
+Sida: ak7/k2/d1-andel-antal/uppgift.html?moment=aa-hela&blad=1A, prob: titel och antal rutor.
+"mappar" = alla cdp-kor-*-mappar i %TEMP% (6013 gamla mkdtemp-mappar från före rättelsen, orörda); "Edge" = msedge.exe med cdp-kor i kommandoraden.
+
+== Prov 1 (första webbläsarkörningen efter omstarten) ==
+före: profilmappar cdp-kor-* = 6013, varav cdp-kor-matte-* = 0; Edge med cdp-kor = 0
+körning  1: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34} cdp-kor: webbläsaren stängde inte inom 10 s, dödar den egna processen (pid 20908) · 20096 ms · mappar 6013 · Edge 2
+körning  2: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 6682 ms · mappar 6013 · Edge 3
+körning  3: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 4273 ms · mappar 6013 · Edge 6
+körning  4: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 4315 ms · mappar 6013 · Edge 4
+körning  5: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 4472 ms · mappar 6013 · Edge 4
+körning  6: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 4774 ms · mappar 6013 · Edge 3
+körning  7: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 3706 ms · mappar 6013 · Edge 7
+körning  8: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 3674 ms · mappar 6013 · Edge 5
+körning  9: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 3439 ms · mappar 6013 · Edge 6
+körning 10: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 4663 ms · mappar 6013 · Edge 7
+körning 11: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 5538 ms · mappar 6013 · Edge 5
+körning 12: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 3664 ms · mappar 6013 · Edge 6
+körning 13: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 7404 ms · mappar 6013 · Edge 0
+körning 14: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 6377 ms · mappar 6013 · Edge 5
+körning 15: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 3108 ms · mappar 6013 · Edge 0
+körning 16: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 2175 ms · mappar 6013 · Edge 0
+körning 17: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 2319 ms · mappar 6013 · Edge 0
+körning 18: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 1904 ms · mappar 6013 · Edge 0
+körning 19: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 2293 ms · mappar 6013 · Edge 0
+körning 20: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 1954 ms · mappar 6013 · Edge 0
+efter: profilmappar cdp-kor-* = 6013, varav cdp-kor-matte-* = 0; Edge med cdp-kor = 0
+headless Edge/Chrome totalt: 0
+Körning 1 dödades efter 10 s (en atom); maskinen startade fortfarande. Edge 2-7 mellan körningarna = barnprocesser som höll på att avslutas (0 efter körning 15-20 och efter provet).
+
+== Följning av processerna under två körningar (0,4 s) ==
+17:37:47.6 0 []
+17:37:48.9 16 [HUVUD,crashpad-handler,gpu-process,utility,utility,renderer,renderer,renderer,renderer,renderer,renderer,renderer,renderer,renderer,renderer,renderer]
+17:37:49.5 7 [HUVUD,crashpad-handler,renderer,renderer,renderer,renderer,renderer]
+17:37:50.1 0 []
+17:37:50.7 12 [HUVUD,crashpad-handler,gpu-process,utility,utility,renderer,renderer,renderer,renderer,renderer,renderer,renderer]
+17:37:51.3 15 [HUVUD,crashpad-handler,gpu-process,utility,utility,renderer,renderer,renderer,renderer,renderer,renderer,renderer,renderer,renderer,renderer]
+17:37:51.9 0 []
+
+== Prov 2 (samma prov igen) ==
+före: profilmappar cdp-kor-* = 6013, varav cdp-kor-matte-* = 0; Edge med cdp-kor = 0
+körning  1: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 1709 ms · mappar 6013 · Edge 0
+körning  2: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 2110 ms · mappar 6013 · Edge 0
+körning  3: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 1672 ms · mappar 6013 · Edge 0
+körning  4: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 1903 ms · mappar 6013 · Edge 0
+körning  5: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 1434 ms · mappar 6013 · Edge 0
+körning  6: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 1421 ms · mappar 6013 · Edge 0
+körning  7: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 1662 ms · mappar 6013 · Edge 0
+körning  8: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 1545 ms · mappar 6013 · Edge 0
+körning  9: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 1698 ms · mappar 6013 · Edge 0
+körning 10: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 1523 ms · mappar 6013 · Edge 0
+körning 11: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 1916 ms · mappar 6013 · Edge 0
+körning 12: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 1618 ms · mappar 6013 · Edge 0
+körning 13: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 1413 ms · mappar 6013 · Edge 0
+körning 14: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 1419 ms · mappar 6013 · Edge 0
+körning 15: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 1571 ms · mappar 6013 · Edge 0
+körning 16: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 1531 ms · mappar 6013 · Edge 0
+körning 17: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 1451 ms · mappar 6013 · Edge 0
+körning 18: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 1545 ms · mappar 6013 · Edge 0
+körning 19: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 1506 ms · mappar 6013 · Edge 0
+körning 20: {"titel":"Matematik · Bråk · Hela tal i bråkform · Blad 1","rutor":34}  · 1539 ms · mappar 6013 · Edge 0
+efter: profilmappar cdp-kor-* = 6013, varav cdp-kor-matte-* = 0; Edge med cdp-kor = 0
+headless Edge/Chrome totalt: 0
+Dödade efter 10 s: 0 av 20. Nya profilmappar: 0. Edge kvar efter varje körning: 0.
+
+== Node dödad utifrån mitt i en körning, sedan en vanlig körning ==
+kvar efter dödad node: mappar cdp-kor-matte-*=1, Edge=0
+efter nästa körning: mappar cdp-kor-matte-*=0, Edge=0, headless totalt=0 (mappen sopad av nästa körning)
