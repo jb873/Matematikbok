@@ -271,7 +271,7 @@
     "js/motor/potens/potens-drill.js": "0c75f410",
     "js/motor/potens/tio-prefix-drill.js": "3cccf0dd",
     "js/motor/problemlosning/gen-prob-ak7.js": "44ee2197",
-    "js/motor/problemlosning/prob-bank-ak7.js": "e1bad2c2",
+    "js/motor/problemlosning/prob-bank-ak7.js": "fbe3692c",
     "js/motor/problemlosning/prob-blad.css": "86d5267c",
     "js/motor/problemlosning/prob-blad.js": "ca79af15",
     "js/motor/problemlosning/prob-blad2.js": "cd880de6",

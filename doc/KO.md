@@ -771,12 +771,35 @@ Problemlösning, i A och B (`js/data/repprov/ak7-tp-alg-1..5.js`), utan spärr. 
     adresser; db-hb och db-bb Blad 2A och 2B gröna): rutorna är bråkceller (`.brak5-cell`) som saknar facit i DOM:en
     (bara `data-golv`). Grindens fyllare skriver därför inget giltigt, och raderna loggar fel. Det är grindens gräns, inte
     sidornas loggning (röktestet av d7 loggade rätt). Ska fyllaren lära sig bråkcellerna?
-- [ ] **Problemlösningens drill i ramen loggar varje tryck:** d5:s uppgiftssida loggar första försöket (`forstaForsok`),
+  **Rättat 2026-12-28 (svar efter 249687e):** grindens fyllare läser bråkrutornas facit ur innehållsfilen
+  (`verktyg/k2-brak-facit.js`, `doc/innehall/k2-d5..d7-*-k1.md`, 49 adresser) och fyller rutorna i "tre olika sätt"
+  med radens värde (v/1, 2v/2, 3v/3). k2 d1 Hela: felet låg i **grinden**, inte på sidan. Fyllaren skrev "undefined"
+  i rutorna i "tre olika sätt" (de har inget facit i DOM:en), så den raden loggade fel. Sidan loggar rätt; inga löv
+  har fått fel evidens av det. Loggnings-grinden nu **grön på hela k2**: d1 35, d2 21, d3 28, d4 33, d5 21, d6 7 och
+  d7 21 adresser, 0 brott (`verktyg/grindlogg/svd9-loggnings-k2d*-8332d8a.txt`, d1 `…-k2d1-d71a7c0.txt`). Motprov
+  `--sabba tyst` på d7 rött (21). k3 d5 Problemlösning grön (13).
+- [x] ~~**Problemlösningens drill i ramen loggar varje tryck:** d5:s uppgiftssida loggar första försöket (`forstaForsok`),
   men drillen i ramen (`js/motor/ovamer/k3-forfattad-kalla.js`) ritar samma ProbBlad utan flaggan och loggar som förut, ett
-  försök per tryck på Kontrollera. Ska drillen också logga bara första försöket?
+  försök per tryck på Kontrollera. Ska drillen också logga bara första försöket?~~
+  **Rättat 2026-12-28 (svar efter 249687e):** `ProbBankAk7.drillKalla` sätter `forstaForsok`, så drillen i ramens
+  bankläge och på drillsidan loggar bara första försöket per uppgift, som d5. Röktest: fel svar loggas, rätt svar
+  efteråt loggar inget men uppgiften blir klar (`verktyg/grindlogg/svd9-rok-d71a7c0.txt`).
 - [ ] **flerruts-grind och namnare-grind röda sedan tidigare** (164 och 6 brott, `svd8-flerruts-grind-d8cccf2.txt`,
   `svd8-namnare-grind-d8cccf2.txt`): d5 Problemlösning ger NOLL mätpunkter, som i `arret3-*-99ff0ce`; resten ligger på
   k2-, k4- och åk 8-sidor utanför ordern. Ingen ändring.
+
+## cdp-kor.js och atomtabellen (Joachim 2026-12-27)
+
+- [x] ~~**Grindarnas webbläsare fyllde Windows atomtabell:** `verktyg/cdp-kor.js` startade varje körning med en ny
+  profilmapp (mkdtemp) och dödade webbläsaren med `taskkill /T /F`. Varje profil lämnade en atom; tabellen blev full
+  (16 320 av 16 384) och Print Screen och urklippet slutade fungera.~~
+  **Rättat 2026-12-28 (8332d8a):** Browser.close, dödas bara efter 10 s och bara den egna processen, fast profilmapp
+  `cdp-kor-matte-<port>`; regeln i KONVENTIONER (minnesregeln). Prov efter omstarten: 20 körningar efter varandra, 20
+  stängda med Browser.close, 0 nya profilmappar, 0 Edge kvar (`verktyg/grindlogg/cdp-prov20-d71a7c0.txt`).
+- [ ] **6013 gamla profilmappar `cdp-kor-*` ligger kvar i %TEMP%** från före rättelsen (mkdtemp, en per körning).
+  Ingen process använder dem. Ska de tas bort?
+- [ ] **Elevtext-låset: 11 mallar utan godkännande** sedan tidigare (`verktyg/grindlogg/svd9-elevtext-d71a7c0.txt`),
+  ingen från den här ordern. Joachim godkänner själv.
 
 ## Svar efter 77b8077 (Joachim 2026-12-24)
 

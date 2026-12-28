@@ -564,7 +564,12 @@ function drillKalla(ref){
       if(t.form === 'instruktion') u.form = 'ekvation';
       return blad1(bladBokstav(i), u);
     },
-    rita: function(mount, b){ return rita(mount, b, t.form); }
+    // FÖRSTA FÖRSÖKET (Joachim 2026-12-27, svar efter 249687e): drillen loggar bara första försöket per uppgift,
+    // som d5:s uppgiftssida (blad.forstaForsok, ProbBlad/ProbBlad2). Gäller ramens bankläge och drillsidan.
+    rita: function(mount, b){
+      var c = {}; Object.keys(b || {}).forEach(function(k){ c[k] = b[k]; }); c.forstaForsok = true;
+      return rita(mount, c, t.form);
+    }
   };
 }
 

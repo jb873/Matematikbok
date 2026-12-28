@@ -1,0 +1,25 @@
+Röktest, svar efter 249687e (Joachim 2026-12-27). En sida i taget, 1366x768, minnesregeln (3,55 GB ledigt, ingen annan headless).
+
+1. Problemlösningens drill loggar första försöket (prob-bank-ak7.js, drillKalla.rita sätter forstaForsok).
+   Följa instruktion, variant 1, Blad A, uppgift 1: fel svar → Kontrollera, rätt svar → Kontrollera, sedan Kontrollera igen.
+   js/motor/arbetsyta/drill.html?bank=prob-ak7:instruktion/1
+     {"forsta_fel":{"alg-prob-instruktion:problem|fel":1},"klar1":false,"andra_ratt":{},"klar2":true,"tredje":{},"loggat":"1","jsFel":[]}
+   ak7-k3-ram.html?bank=prob-ak7:instruktion/1 (ramens bankläge)
+     {"forsta_fel":{"alg-prob-instruktion:problem|fel":1},"klar1":false,"andra_ratt":{},"klar2":true,"tredje":{},"loggat":"1","jsFel":[]}
+   Första försöket loggas (fel), det rätta svaret efteråt loggar inget men uppgiften blir klar, ett tredje tryck loggar inget.
+
+2. Loggnings-grinden fyller bråkrutorna ur innehållsfilen (verktyg/k2-brak-facit.js) och "tre olika sätt" med radens värde.
+   node verktyg/loggnings-grind.js --sida "moment=db-bb&blad=1A"
+     ✓ ak7/k2/d7-division-brak/uppgift.html?moment=db-bb&blad=1A: 1 grupper → k2·brak-div-bb:rakna +3 (13 bråkenheter ur innehållsfilen)
+   node verktyg/loggnings-grind.js --sida "moment=aa-hela&blad=1A"
+     ✓ ak7/k2/d1-andel-antal/uppgift.html?moment=aa-hela&blad=1A: 4 grupper → k2·andel-hela:resonera +10
+   (förut: db-bb 1A ratt 0 / fel 3; aa-hela 1A ratt 9 / fel 1)
+
+3. node verktyg/k2-brak-facit.js: 49 adresser, 0 rader utan facit.
+
+4. Efter omstarten 2026-12-28 (cdp-kor.js rättad i 8332d8a), grindarna en i taget med minnesregeln:
+   k2 d5 och d6 gröna efter rättelsen "en uppgift med en enda deluppgift" (förut röda 4 och 1, svd9-loggnings-k2d5/k2d6-d71a7c0.txt).
+   k2 d7 först röd 6 (db-hb Blad 3A, 3B och test hb1: en rad var): facit har ett oförkortat mellansteg som inte är en ruta
+   ("4 · 7/6 = 28/6 = 14/3 = 4 2/3"), och parningen gav rutan 28/6 i stället för 14/3. Rättat i k2-brak-facit.js
+   (rutled efter det sista ledet med text paras från höger); bara de tre raderna ändrades av 49 adresser. Sedan grön.
+   k2 d2, d3, d4 gröna med den nya fyllaren. k3 d5 Problemlösning grön. Motprov --sabba tyst på k2 d7 rött (21).
